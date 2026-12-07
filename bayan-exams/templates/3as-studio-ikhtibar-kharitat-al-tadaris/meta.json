@@ -1,0 +1,23 @@
+{
+  "lang": "ar",
+  "difficulty": 3,
+  "design": "moderne",
+  "duration": "ساعتان",
+  "id": "3as-studio-ikhtibar-kharitat-al-tadaris",
+  "title": "اختبار الفصل الأول — خريطة التضاريس: عائلة دوال أسية",
+  "level": "3AS",
+  "stream": "علوم تجريبية",
+  "term": 1,
+  "type": "اختبار",
+  "chapters": [
+    "الدالة الأسية",
+    "المعادلات التفاضلية",
+    "النهايات والاستمرارية"
+  ],
+  "summary": "بهوية خريطة تضاريس: معادلة تكعيبية تقود إلى معادلة أسية، ومعادلة تفاضلية تقترب من حلها الثابت دون بلوغه، وعائلة دوال بوسيط: نقطة ثابتة ومناقشة القيم الحدية ووضع المنحنيات.",
+  "open": true,
+  "main": "sujet.tex",
+  "engine": "xelatex",
+  "reviewed": true,
+  "corrigeToggle": "\\def\\BayanSol{1}"
+}

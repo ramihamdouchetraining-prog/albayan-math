@@ -1,0 +1,23 @@
+{
+  "lang": "ar",
+  "difficulty": 3,
+  "design": "moderne",
+  "duration": "ساعتان",
+  "id": "3as-studio-ikhtibar-jaridat-al-bayan",
+  "title": "اختبار الفصل الأول — جريدة البيان العلمي: التبريد والدالة الأسية",
+  "level": "3AS",
+  "stream": "علوم تجريبية",
+  "term": 1,
+  "type": "اختبار",
+  "chapters": [
+    "الدالة الأسية",
+    "النهايات والاستمرارية",
+    "الجذر النوني"
+  ],
+  "summary": "بهوية صحيفة علمية: تبريد يُقرأ من مماسه ويربط بالجذر الرابع، جذر تكعيبي ونهايات وتنصيف، ومسألة بدالة مساعدة ودالة أسية ومقارب مائل ومناقشة بيانية وتحويل زوجي.",
+  "open": true,
+  "main": "sujet.tex",
+  "engine": "xelatex",
+  "reviewed": true,
+  "corrigeToggle": "\\def\\BayanSol{1}"
+}

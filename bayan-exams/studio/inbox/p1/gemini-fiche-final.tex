@@ -1,0 +1,819 @@
+% !TeX program = xelatex
+\documentclass[10pt, a4paper]{article}
+
+% ======================================================================
+% 1. الحزم الأساسية (تُحمَّل جميعها قبل polyglossia)
+% ======================================================================
+\usepackage[left=1.15cm, right=1.15cm, top=1.15cm, bottom=1.25cm, headheight=14pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta, positioning, shapes.geometric, shadows}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\usepackage{eso-pic}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+
+% ======================================================================
+% 2. اللغة العربية والخط (وفق العقد التقني لـ XeLaTeX / TeX Live 2026)
+% ======================================================================
+\providecommand\UseMathForPositioningText{}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\setmainfont[Script=Arabic]{Amiri}
+\newfontfamily\arabicfont[Script=Arabic, Scale=1.08]{Amiri}
+\newfontfamily\arabicfontsf[Script=Arabic, Scale=1.04]{Amiri}
+\newfontfamily\arabicfonttt[Script=Arabic, Scale=1.0]{Amiri}
+
+% ======================================================================
+% 3. الهوية البصرية: «اللوحةُ الدّوريّة للدّوالّ المرجعيّة»
+%    (ملصق جداري رباعيّ الألواح: العناصر الأربعة -> التفاعلات -> الورشات والأفخاخ -> شجرة القرار والاختبار)
+% ======================================================================
+\definecolor{pine}{RGB}{21, 82, 66}         % زمردي — الدالة التآلفية والإطار العام
+\definecolor{indigo}{RGB}{44, 58, 138}      % نيلي — الدالة مربّع وثلاثي الحدود
+\definecolor{ochre}{RGB}{178, 92, 22}       % كهرماني/نحاسي — الدالة مقلوب والتناظرية
+\definecolor{plum}{RGB}{106, 44, 112}       % أرجواني — الدالة الجذر التربيعي
+\definecolor{crimson}{RGB}{176, 34, 48}     % قرمزي — حقل الألغام والأفخاخ
+\definecolor{charcoal}{RGB}{30, 41, 59}     % حبر فحمي نقي للنصوص
+\definecolor{ivory}{RGB}{252, 250, 245}     % عاجي هادئ لبطاقات الملصق
+\definecolor{softgray}{RGB}{226, 232, 240}  % فواصل دقيقة
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlist[itemize]{leftmargin=*, itemsep=1.2pt, topsep=1.5pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=*, itemsep=1.8pt, topsep=1.5pt, parsep=0pt}
+
+% خلفية الملصق الجداري (إطار مزدوج نظيف وشريط فهرسة دوريّ أعلى كل لوحة)
+\AddToShipoutPictureBG{%
+    \begin{tikzpicture}[remember picture, overlay]
+        % الإطار الخارجي والداخلي
+        \draw[pine!80, line width=1.1pt]
+            ([xshift=0.58cm, yshift=0.58cm]current page.south west)
+            rectangle
+            ([xshift=-0.58cm, yshift=-0.58cm]current page.north east);
+        \draw[softgray, line width=0.55pt]
+            ([xshift=0.70cm, yshift=0.70cm]current page.south west)
+            rectangle
+            ([xshift=-0.70cm, yshift=-0.70cm]current page.north east);
+
+        % أربعة مربّعات لونية صغيرة في الأعلى ترمز للعناصر الدورية الأربعة
+        \fill[pine]   ([xshift=-2.60cm, yshift=-0.58cm]current page.north east) rectangle ([xshift=-2.15cm, yshift=-0.70cm]current page.north east);
+        \fill[indigo] ([xshift=-2.05cm, yshift=-0.58cm]current page.north east) rectangle ([xshift=-1.60cm, yshift=-0.70cm]current page.north east);
+        \fill[ochre]  ([xshift=-1.50cm, yshift=-0.58cm]current page.north east) rectangle ([xshift=-1.05cm, yshift=-0.70cm]current page.north east);
+        \fill[plum]   ([xshift=-0.95cm, yshift=-0.58cm]current page.north east) rectangle ([xshift=-0.58cm, yshift=-0.70cm]current page.north east);
+    \end{tikzpicture}
+}
+
+% التذييل
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{%
+    \footnotesize\textcolor{charcoal}{\textbf{اللوحةُ الدّوريّة للدّوالّ المرجعيّة — السنة الأولى ثانوي (ج.م.ع.ت)}}%
+    \quad\textcolor{pine}{\textbf{|}}\quad%
+    \footnotesize\textcolor{pine}{\textbf{اللوحة \thepage\ / 4}}%
+}
+
+% شارة عنوان اللوحة في أعلى الصفحات 2 و3 و4
+\newcommand{\plateheader}[3]{%
+    \begin{tcolorbox}[enhanced, colback=#1, colframe=#1, boxrule=0.8pt, arc=3pt,
+                      left=8pt, right=8pt, top=4.5pt, bottom=4.5pt, before=\noindent, after=\par\vspace{0.12cm}]
+        \textbf{\large\textcolor{white}{#2}}
+        \hfill
+        {\footnotesize\textcolor{ivory}{\textbf{#3}}}
+    \end{tcolorbox}
+}
+
+% بطاقة عنصر دوريّ (للدوال المرجعية الأربع في الصفحة الأولى)
+\newtcolorbox{elemcard}[5]{%
+    enhanced,
+    colback=ivory,
+    colframe=#1,
+    colbacktitle=#1,
+    boxrule=0.95pt,
+    arc=3.5pt,
+    left=5.5pt, right=5.5pt, top=4pt, bottom=4pt,
+    toptitle=3.5pt, bottomtitle=3.5pt,
+    drop shadow={opacity=0.12},
+    before=\par\noindent, after=\par,
+    title={%
+        \colorbox{white}{\textbf{\scriptsize\textcolor{#1}{\;#2\;}}}%
+        \;\;\textbf{\textcolor{white}{#3}}%
+        \hfill%
+        \textbf{\small\textcolor{white}{#4}}%
+        \;\;{\scriptsize\textcolor{ivory}{#5}}%
+    }
+}
+
+% بطاقة تفاعل/تحويل أو مهارة
+\newtcolorbox{panelbox}[3][]{%
+    enhanced,
+    colback=white,
+    colframe=#2,
+    colbacktitle=#2,
+    boxrule=0.85pt,
+    arc=3pt,
+    left=6pt, right=6pt, top=4pt, bottom=4pt,
+    toptitle=3pt, bottomtitle=3pt,
+    before=\par\noindent, after=\par,
+    title={\textbf{\small\textcolor{white}{#3}}},
+    #1
+}
+
+% شارة مصغّرة داخل النص
+\newcommand{\tagpill}[2]{\colorbox{#1!12}{\textbf{\scriptsize\textcolor{#1}{\;#2\;}}}}
+
+% ======================================================================
+% اللوحة 1/4 : الجدول الدوريّ للدوالّ المرجعيّة الأربع + بوصلة نسبة التزايد
+% ======================================================================
+\begin{document}
+
+% الترويسة الجدارية الرئيسية
+\begin{tcolorbox}[enhanced, colback=charcoal, colframe=pine, boxrule=1.1pt, arc=4pt,
+                  left=9pt, right=9pt, top=6pt, bottom=6pt, before=\noindent, after=\par\vspace{0.16cm}]
+    \begin{minipage}[c]{0.72\textwidth}
+        {\scriptsize\textcolor{softgray}{\textbf{ملخّصُ الدّرس الجداريّ \;\textbullet\; السنة الأولى ثانوي — جذع مشترك علوم وتكنولوجيا (المنهاج الجزائري)}}}\\[2pt]
+        {\LARGE\bfseries\textcolor{white}{اللوحةُ الدّوريّة للدّوالّ المرجعيّة}}
+        \quad{\small\textcolor{ivory}{من العناصر الأربع إلى التّحويلات والمهارات}}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.26\textwidth}
+        \raggedleft
+        \colorbox{pine}{\scriptsize\textbf{\textcolor{white}{\;تآ\;}}}\;
+        \colorbox{indigo}{\scriptsize\textbf{\textcolor{white}{\;مر\;}}}\;
+        \colorbox{ochre}{\scriptsize\textbf{\textcolor{white}{\;مق\;}}}\;
+        \colorbox{plum}{\scriptsize\textbf{\textcolor{white}{\;جذ\;}}}\\[3pt]
+        {\scriptsize\textcolor{softgray}{\faIcon{atom}\; 4 ألواح منظَّمة للمراجعة}}
+    \end{minipage}
+\end{tcolorbox}
+
+% --- الصف الأول من العناصر الدورية: الدالة التآلفية (يمين) + الدالة مربّع (يسار) ---
+\noindent
+\begin{minipage}[t]{0.492\textwidth}
+\begin{elemcard}{pine}{01 • تآ}{الدالة التآلفية}{$f(x)=ax+b$}{($a,b\in\mathbb{R}$)}
+    \begin{minipage}[c]{0.49\linewidth}
+        \begin{LTR}
+        \begin{tikzpicture}
+        \begin{axis}[
+            width=4.3cm, height=3.15cm,
+            axis lines=middle, axis line style={->, thin, charcoal},
+            xmin=-2.5, xmax=2.8, ymin=-1.6, ymax=3.2,
+            xtick=\empty, ytick=\empty, clip=true
+        ]
+            \addplot[pine, very thick, domain=-2.2:2.4] {0.8*x + 1.0};
+            \addplot[ochre, very thick, dashed, domain=-2.2:2.4] {-0.75*x + 1.0};
+            \filldraw[charcoal] (axis cs:0,1) circle (1.6pt) node[left=1pt, font=\tiny\bfseries] {$b$};
+            \node[pine, font=\tiny\bfseries] at (axis cs:1.85, 2.75) {$a>0$};
+            \node[ochre, font=\tiny\bfseries] at (axis cs:1.8, -0.8) {$a<0$};
+        \end{axis}
+        \end{tikzpicture}
+        \end{LTR}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.49\linewidth}
+        \footnotesize
+        \textbf{مجموعة التعريف:} $\mathcal{D}_f=\mathbb{R}$.\\[1.5pt]
+        \textbf{البيان:} مستقيم معامل توجيهه $a$ وترتيبه إلى المبدأ $b$.\\[1.5pt]
+        \textbf{الشفعية:} فردية إذا $b=0$ (خطية)؛ زوجية إذا $a=0$ (ثابتة).\\[1.5pt]
+        \textbf{نسبة التزايد:} $T(u\,;v)=a$ ثابتة.
+    \end{minipage}
+
+    \vspace{0.08cm}
+    \footnotesize
+    \textbf{\textcolor{pine}{اتجاه التغيّر:}} متزايدة تماماً على $\mathbb{R}$ إذا $a>0$؛ متناقصة تماماً إذا $a<0$؛ ثابتة إذا $a=0$.\\
+    \textbf{\textcolor{pine}{إشارة $ax+b$ ($a\neq 0$):}} تنعدم عند $x_0=-\dfrac{b}{a}$؛ عكس إشارة $a$ قبل $x_0$ ونفس إشارتها بعده.
+    \vspace{0.05cm}
+    \begin{center}
+    \begin{LTR}
+    \begin{tikzpicture}[x=1cm, y=1cm]
+        \draw[pine!80, thick] (0,0) rectangle (7.8, 1.05);
+        \draw[pine!80] (0,0.52) -- (7.8,0.52);
+        \draw[pine!80] (1.6,0) -- (1.6,1.05);
+        \draw[pine!50, dashed] (4.7,0) -- (4.7,0.52);
+        \node[font=\scriptsize\bfseries] at (0.8, 0.78) {$x$};
+        \node[font=\scriptsize\bfseries, pine] at (0.8, 0.26) {$ax+b$};
+        \node[font=\scriptsize] at (2.1, 0.78) {$-\infty$};
+        \node[font=\scriptsize\bfseries] at (4.7, 0.78) {$-\frac{b}{a}$};
+        \node[font=\scriptsize] at (7.3, 0.78) {$+\infty$};
+        \node[font=\tiny\bfseries, ochre] at (3.15, 0.26) {\RL{عكس إشارة } $a$};
+        \node[fill=ivory, inner sep=1pt, font=\scriptsize\bfseries] at (4.7, 0.26) {$0$};
+        \node[font=\tiny\bfseries, pine] at (6.25, 0.26) {\RL{نفس إشارة } $a$};
+    \end{tikzpicture}
+    \end{LTR}
+    \end{center}
+\end{elemcard}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.492\textwidth}
+\begin{elemcard}{indigo}{02 • مر}{الدالة مربّع}{$f(x)=x^2$}{($x\in\mathbb{R}$)}
+    \begin{minipage}[c]{0.49\linewidth}
+        \begin{LTR}
+        \begin{tikzpicture}
+        \begin{axis}[
+            width=4.3cm, height=3.15cm,
+            axis lines=middle, axis line style={->, thin, charcoal},
+            xmin=-2.4, xmax=2.4, ymin=-0.5, ymax=4.5,
+            xtick={-1,1}, ytick={1,4}, tick label style={font=\tiny}
+        ]
+            \addplot[indigo, very thick, domain=-2.05:2.05, samples=60] {x^2};
+            \filldraw[crimson] (axis cs:0,0) circle (1.7pt);
+            \draw[dashed, gray, thin] (axis cs:-1,1) -- (axis cs:1,1);
+        \end{axis}
+        \end{tikzpicture}
+        \end{LTR}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.49\linewidth}
+        \footnotesize
+        \textbf{مجموعة التعريف:} $\mathcal{D}_f=\mathbb{R}$.\\[1.5pt]
+        \textbf{البيان:} قطع مكافئ ذروته $O(0\,;0)$ ومحور تناظره $(Oy)$.\\[1.5pt]
+        \textbf{الشفعية:} \textbf{زوجية} لأن $(-x)^2=x^2$.\\[1.5pt]
+        \textbf{نسبة التزايد:} $T(u\,;v)=u+v$.
+    \end{minipage}
+
+    \vspace{0.08cm}
+    \footnotesize
+    \textbf{\textcolor{indigo}{المقارنة:}} تحفظ الترتيب على $[0\,;+\infty[$ وتعكسه على $]-\infty\,;0]$؛ قيمتها الصغرى $0$ عند $x=0$.\\
+    \textbf{\textcolor{indigo}{جدول التغيّرات:}} متناقصة تماماً على $]-\infty\,;0]$ ومتزايدة تماماً على $[0\,;+\infty[$.
+    \vspace{0.05cm}
+    \begin{center}
+    \begin{LTR}
+    \begin{tikzpicture}[x=1cm, y=1cm]
+        \draw[indigo!80, thick] (0,0) rectangle (7.8, 1.05);
+        \draw[indigo!80] (0,0.62) -- (7.8,0.62);
+        \draw[indigo!80] (1.3,0) -- (1.3,1.05);
+        \node[font=\scriptsize\bfseries] at (0.65, 0.83) {$x$};
+        \node[font=\scriptsize\bfseries, indigo] at (0.65, 0.31) {$x^2$};
+        \node[font=\scriptsize] at (1.85, 0.83) {$-\infty$};
+        \node[font=\scriptsize\bfseries] at (4.55, 0.83) {$0$};
+        \node[font=\scriptsize] at (7.25, 0.83) {$+\infty$};
+        \node[font=\scriptsize\bfseries, crimson] (z0) at (4.55, 0.16) {$0$};
+        \draw[->, thick, indigo] (2.0, 0.50) -- (z0.north west);
+        \draw[->, thick, indigo] (z0.north east) -- (7.1, 0.50);
+    \end{tikzpicture}
+    \end{LTR}
+    \end{center}
+\end{elemcard}
+\end{minipage}
+
+\vspace{0.18cm}
+
+% --- الصف الثاني من العناصر الدورية: الدالة مقلوب (يمين) + الدالة الجذر التربيعي (يسار) ---
+\noindent
+\begin{minipage}[t]{0.492\textwidth}
+\begin{elemcard}{ochre}{03 • مق}{الدالة مقلوب}{$f(x)=\dfrac{1}{x}$}{($x\neq 0$)}
+    \begin{minipage}[c]{0.49\linewidth}
+        \begin{LTR}
+        \begin{tikzpicture}
+        \begin{axis}[
+            width=4.3cm, height=3.15cm,
+            axis lines=middle, axis line style={->, thin, charcoal},
+            xmin=-3.2, xmax=3.2, ymin=-3.2, ymax=3.2,
+            xtick={-1,1}, ytick={-1,1}, tick label style={font=\tiny}
+        ]
+            \addplot[ochre, very thick, domain=-3.1:-0.33, samples=50] {1/x};
+            \addplot[ochre, very thick, domain=0.33:3.1, samples=50] {1/x};
+            \filldraw[crimson] (axis cs:0,0) circle (1.5pt);
+        \end{axis}
+        \end{tikzpicture}
+        \end{LTR}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.49\linewidth}
+        \footnotesize
+        \textbf{مجموعة التعريف:} $\mathcal{D}_f=\mathbb{R}^*$.\\[1.5pt]
+        \textbf{البيان:} قطع زائد مركز تناظره المبدأ $O(0\,;0)$.\\[1.5pt]
+        \textbf{الشفعية:} \textbf{فردية} لأن $\frac{1}{-x}=-\frac{1}{x}$.\\[1.5pt]
+        \textbf{نسبة التزايد:} $T(u\,;v)=-\dfrac{1}{uv}$.
+    \end{minipage}
+
+    \vspace{0.08cm}
+    \footnotesize
+    \textbf{\textcolor{ochre}{شرط المقارنة:}} تعكس الترتيب \textbf{بشرط} أن يكون العددان من \textbf{نفس الإشارة} ($0<u<v$ أو $u<v<0$).\\
+    \textbf{\textcolor{ochre}{جدول التغيّرات:}} متناقصة تماماً على $]-\infty\,;0[$ \textbf{وعلى} $]0\,;+\infty[$ (منفصلَين).
+    \vspace{0.05cm}
+    \begin{center}
+    \begin{LTR}
+    \begin{tikzpicture}[x=1cm, y=1cm]
+        \draw[ochre!80, thick] (0,0) rectangle (7.8, 1.05);
+        \draw[ochre!80] (0,0.62) -- (7.8,0.62);
+        \draw[ochre!80] (1.3,0) -- (1.3,1.05);
+        \draw[crimson, thick] (4.50,0) -- (4.50,0.62);
+        \draw[crimson, thick] (4.60,0) -- (4.60,0.62);
+        \node[font=\scriptsize\bfseries] at (0.65, 0.83) {$x$};
+        \node[font=\scriptsize\bfseries, ochre] at (0.65, 0.31) {$\frac{1}{x}$};
+        \node[font=\scriptsize] at (1.85, 0.83) {$-\infty$};
+        \node[font=\scriptsize\bfseries, crimson] at (4.55, 0.83) {$0$};
+        \node[font=\scriptsize] at (7.25, 0.83) {$+\infty$};
+        \draw[->, thick, ochre] (1.95, 0.50) -- (4.15, 0.14);
+        \draw[->, thick, ochre] (4.95, 0.50) -- (7.15, 0.14);
+    \end{tikzpicture}
+    \end{LTR}
+    \end{center}
+\end{elemcard}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.492\textwidth}
+\begin{elemcard}{plum}{04 • جذ}{الدالة الجذر التربيعي}{$f(x)=\sqrt{x}$}{($x\ge 0$)}
+    \begin{minipage}[c]{0.49\linewidth}
+        \begin{LTR}
+        \begin{tikzpicture}
+        \begin{axis}[
+            width=4.3cm, height=3.15cm,
+            axis lines=middle, axis line style={->, thin, charcoal},
+            xmin=-0.4, xmax=4.5, ymin=-0.3, ymax=2.7,
+            xtick={1,4}, ytick={1,2}, tick label style={font=\tiny}
+        ]
+            \addplot[plum, very thick, domain=0:4.3, samples=60] {sqrt(x)};
+            \addplot[gray, dashed, thin, domain=0:2.5] {x};
+            \filldraw[plum] (axis cs:1,1) circle (1.5pt);
+            \filldraw[plum] (axis cs:4,2) circle (1.5pt);
+            \node[gray, font=\tiny] at (axis cs:2.2, 2.35) {$y=x$};
+        \end{axis}
+        \end{tikzpicture}
+        \end{LTR}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.49\linewidth}
+        \footnotesize
+        \textbf{مجموعة التعريف:} $\mathcal{D}_f=[0\,;+\infty[$.\\[1.5pt]
+        \textbf{البيان:} نصف قطع مكافئ يقع في الربع الأوّل (بداية $O$).\\[1.5pt]
+        \textbf{الشفعية:} لا زوجية ولا فردية.\\[1.5pt]
+        \textbf{التزايد:} $T(u\,;v)=\dfrac{1}{\sqrt{v}+\sqrt{u}}$.
+    \end{minipage}
+
+    \vspace{0.08cm}
+    \footnotesize
+    \textbf{\textcolor{plum}{الوضع النسبي المهمّ:}} على $[0\,;1]$: $x^2 \le x \le \sqrt{x}$ ؛ وعلى $[1\,;+\infty[$: $\sqrt{x} \le x \le x^2$.\\
+    \textbf{\textcolor{plum}{جدول التغيّرات:}} متزايدة تماماً على $[0\,;+\infty[$؛ قيمتها الصغرى $0$ عند $x=0$.
+    \vspace{0.05cm}
+    \begin{center}
+    \begin{LTR}
+    \begin{tikzpicture}[x=1cm, y=1cm]
+        \draw[plum!80, thick] (0,0) rectangle (7.8, 1.05);
+        \draw[plum!80] (0,0.62) -- (7.8,0.62);
+        \draw[plum!80] (1.3,0) -- (1.3,1.05);
+        \node[font=\scriptsize\bfseries] at (0.65, 0.83) {$x$};
+        \node[font=\scriptsize\bfseries, plum] at (0.65, 0.31) {$\sqrt{x}$};
+        \node[font=\scriptsize\bfseries] at (1.85, 0.83) {$0$};
+        \node[font=\scriptsize] at (7.25, 0.83) {$+\infty$};
+        \node[font=\scriptsize\bfseries, crimson] (r0) at (1.85, 0.16) {$0$};
+        \draw[->, thick, plum] (r0.north east) -- (7.1, 0.50);
+    \end{tikzpicture}
+    \end{LTR}
+    \end{center}
+\end{elemcard}
+\end{minipage}
+
+\vspace{0.20cm}
+
+% --- الشريط السفلي في الصفحة الأولى: بوصلة نسبة التزايد واتجاه التغيّر ---
+\begin{panelbox}[colback=ivory]{charcoal}{\faIcon{compass}\;\; بوصلةُ نسبةِ التّزايد واتّجاه التّغيّر على مجال $I \subset \mathcal{D}_f$}
+\begin{minipage}[c]{0.45\linewidth}
+    \footnotesize
+    لكلّ عددين حقيقيين مختلفين $u$ و$v$ من مجال $I$، تُعرَّف \textbf{نسبة التزايد} بـ:
+    $$T(u\,;v) = \frac{f(v)-f(u)}{v-u}.$$
+    \begin{itemize}
+        \item $T(u\,;v) > 0$ لكل $u\neq v$ من $I \iff f$ \textbf{\textcolor{pine}{متزايدة تماماً}} على $I$.
+        \item $T(u\,;v) < 0$ لكل $u\neq v$ من $I \iff f$ \textbf{\textcolor{ochre}{متناقصة تماماً}} على $I$.
+        \item $T(u\,;v) = 0$ لكل $u\neq v$ من $I \iff f$ \textbf{\textcolor{charcoal}{ثابتة}} على $I$.
+    \end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.53\linewidth}
+    \begin{center}
+    \begin{LTR}
+    \begin{tikzpicture}[x=1cm, y=1cm]
+        \node[font=\scriptsize\bfseries, charcoal] at (4.6, 2.55) {\RL{نسبة التزايد } $T(u\,;v)$ \RL{ للدوال المرجعية الأربع (مفتاح البرهان السريع)}};
+        \node[draw=pine, thick, fill=pine!8, rounded corners=3pt, minimum width=4.4cm, minimum height=0.95cm, align=center] at (2.25, 1.75)
+            {\scriptsize\textcolor{pine}{\textbf{\RL{التآلفية } $ax+b$}}\\ \footnotesize $T(u\,;v) = a$};
+        \node[draw=indigo, thick, fill=indigo!8, rounded corners=3pt, minimum width=4.4cm, minimum height=0.95cm, align=center] at (6.95, 1.75)
+            {\scriptsize\textcolor{indigo}{\textbf{\RL{المربّع } $x^2$}}\\ \footnotesize $T(u\,;v) = u + v$};
+        \node[draw=ochre, thick, fill=ochre!8, rounded corners=3pt, minimum width=4.4cm, minimum height=0.95cm, align=center] at (2.25, 0.62)
+            {\scriptsize\textcolor{ochre}{\textbf{\RL{المقلوب } $1/x$}}\\ \footnotesize $T(u\,;v) = -\dfrac{1}{uv}$};
+        \node[draw=plum, thick, fill=plum!8, rounded corners=3pt, minimum width=4.4cm, minimum height=0.95cm, align=center] at (6.95, 0.62)
+            {\scriptsize\textcolor{plum}{\textbf{\RL{الجذر } $\sqrt{x}$}}\\ \footnotesize $T(u\,;v) = \dfrac{1}{\sqrt{v}+\sqrt{u}}$};
+    \end{tikzpicture}
+    \end{LTR}
+    \end{center}
+\end{minipage}
+\end{panelbox}
+
+% ======================================================================
+% اللوحة 2/4 : التفاعلات والتحويلات (الدوال المرفقة، الانسحاب، التناظرية، النموذجي)
+% ======================================================================
+\newpage
+\plateheader{indigo}{\faIcon{exchange-alt}\;\; اللوحة الثانية: التّحويلات الهندسيّة والدّوالّ المرفقة}{كيف نُولِّد الدوال المركّبة من العناصر الأربع؟}
+
+% --- الصف الأول: الضرب في ثابت k (يمين) + الانسحاب (يسار) ---
+\noindent
+\begin{minipage}[t]{0.492\textwidth}
+\begin{panelbox}[colback=ivory]{pine}{1. الضرب في عدد غير معدوم: الدالتان $ax^2$ و $\dfrac{a}{x}$}
+\footnotesize
+ليكن $a\in\mathbb{R}^*$ و$f$ دالة مرجعية معرّفة على مجال $I$:
+\begin{itemize}
+    \item إذا كان $\mathbf{a > 0}$: للدالتين $a\cdot f$ و$f$ \textbf{\textcolor{pine}{نفس اتجاه التغيّر}} على $I$.
+    \item إذا كان $\mathbf{a < 0}$: للدالتين $a\cdot f$ و$f$ \textbf{\textcolor{ochre}{اتجاه تغيّر متعاكس}} على $I$.
+\end{itemize}
+\textbf{الدالة $x\mapsto ax^2$:} قطع مكافئ ذروته $O(0\,;0)$ ومحور تناظره $(Oy)$؛ إذا $a>0$ فـ $0$ قيمة صغرى، وإذا $a<0$ فـ $0$ قيمة عظمى.\\
+\textbf{الدالة $x\mapsto \dfrac{a}{x}$:} قطع زائد مركزه $O$؛ متناقصة على كل من $]-\infty\,;0[$ و$]0\,;+\infty[$ إذا $a>0$، ومتزايدة على كل منهما إذا $a<0$.
+
+\vspace{0.08cm}
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}
+    % رسم ax^2 يساراً ورسم a/x يميناً
+    \begin{axis}[
+        name=ax1, width=4.4cm, height=3.35cm,
+        axis lines=middle, axis line style={->, thin, charcoal},
+        xmin=-2.3, xmax=2.3, ymin=-2.6, ymax=3.5,
+        xtick=\empty, ytick=\empty
+    ]
+        \addplot[indigo, thick, dashed, domain=-1.8:1.8, samples=40] {x^2};
+        \addplot[pine, very thick, domain=-1.3:1.3, samples=40] {2*x^2};
+        \addplot[ochre, very thick, domain=-2.1:2.1, samples=40] {-0.5*x^2};
+        \node[pine, font=\tiny\bfseries] at (axis cs:1.4, 2.95) {$2x^2$};
+        \node[indigo, font=\tiny] at (axis cs:-1.75, 2.2) {$x^2$};
+        \node[ochre, font=\tiny\bfseries] at (axis cs:1.45, -1.9) {$-\frac{1}{2}x^2$};
+    \end{axis}
+    \begin{axis}[
+        at={($(ax1.east)+(0.45cm,0)$)}, anchor=west,
+        width=4.4cm, height=3.35cm,
+        axis lines=middle, axis line style={->, thin, charcoal},
+        xmin=-2.8, xmax=2.8, ymin=-2.8, ymax=2.8,
+        xtick=\empty, ytick=\empty
+    ]
+        \addplot[ochre, very thick, domain=0.4:2.7, samples=35] {1/x};
+        \addplot[ochre, very thick, domain=-2.7:-0.4, samples=35] {1/x};
+        \addplot[pine, very thick, dashed, domain=0.4:2.7, samples=35] {-1/x};
+        \addplot[pine, very thick, dashed, domain=-2.7:-0.4, samples=35] {-1/x};
+        \node[ochre, font=\tiny\bfseries] at (axis cs:1.75, 1.55) {$a>0$};
+        \node[pine, font=\tiny\bfseries] at (axis cs:1.75, -1.55) {$a<0$};
+    \end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+\end{panelbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.492\textwidth}
+\begin{panelbox}[colback=ivory]{indigo}{2. الدوال المرفقة والانسحاب: $g(x) = f(x+\alpha) + \beta$}
+\footnotesize
+التمثيل البياني $(\mathcal{C}_g)$ للدالة $g(x) = f(x+\alpha)+\beta$ هو صورة $(\mathcal{C}_f)$ بالانسحاب الذي شعاعه:
+$$\vec{u}\begin{pmatrix}-\alpha \\ \beta\end{pmatrix} \qquad \text{حيث الإزاحة الأفقية هي } (-\alpha) \text{ والعمودية هي } \beta.$$
+\begin{itemize}
+    \item \textbf{حفظ الرتابة مع إزاحة المجال:} إذا كانت $f$ متزايدة على $[m\,;n]$ فإن $g$ متزايدة على $[m-\alpha\,; n-\alpha]$.
+    \item \textbf{انتبه للإشارة:} $f(x-2)$ ينسحب \textbf{يميناً} بـ $+2$؛ و$f(x+2)$ ينسحب \textbf{يساراً} بـ $-2$!
+\end{itemize}
+
+\vspace{0.05cm}
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=8.0cm, height=3.8cm,
+    axis lines=middle, axis line style={->, thin, charcoal},
+    xmin=-2.4, xmax=4.6, ymin=-0.5, ymax=4.8,
+    xtick={-1,1,2,3,4}, ytick={1,2,3,4},
+    grid=both, grid style={softgray!70, thin},
+    tick label style={font=\tiny}
+]
+    \addplot[gray, thick, dashed, domain=-2.1:2.1, samples=50] {x^2};
+    \addplot[indigo, very thick, domain=0.1:3.9, samples=50] {(x-2)^2 + 1};
+    \draw[->, ultra thick, crimson] (axis cs:0,0) -- (axis cs:2,1)
+        node[midway, below right=-1pt, font=\scriptsize\bfseries, crimson] {$\vec{u}\binom{2}{1}$};
+    \filldraw[charcoal] (axis cs:0,0) circle (1.8pt);
+    \filldraw[crimson] (axis cs:2,1) circle (2.0pt) node[above=2pt, font=\tiny\bfseries, crimson] {$S(2\,;1)$};
+    \node[gray, font=\tiny\bfseries] at (axis cs:-1.55, 3.8) {$y=x^2$};
+    \node[indigo, font=\tiny\bfseries] at (axis cs:3.55, 4.35) {$y=(x-2)^2+1$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+\end{panelbox}
+\end{minipage}
+
+\vspace{0.20cm}
+
+% --- الصف الثاني: الدالة التناظرية (يمين) + ثلاثي الحدود بالشكل النموذجي (يسار) ---
+\noindent
+\begin{minipage}[t]{0.492\textwidth}
+\begin{panelbox}[colback=ivory]{ochre}{3. الدالة $x\mapsto\dfrac{a}{x+b}$ والدالة التناظرية $\dfrac{cx+d}{ex+f}$}
+\footnotesize
+كلّ دالة تناظرية ($e\neq 0$ و$cf-de\neq 0$) معرّفة على $\mathbb{R}\setminus\{-\alpha\}$ تُكتب وحيداً على \textbf{الشكل المختزل}:
+$$f(x) = \beta + \frac{k}{x+\alpha} \qquad (k\neq 0).$$
+\textbf{طريقة التفكيك:} نُظهر المقام $(x+\alpha)$ في البسط ثم نفصل الكسر. مثال:
+$$\frac{2x+5}{x+1} = \frac{2(x+1)+3}{x+1} = 2 + \frac{3}{x+1}.$$
+\begin{itemize}
+    \item \textbf{الإنشاء:} صورة منحنى $x\mapsto\dfrac{k}{x}$ بالانسحاب $\vec{u}\begin{pmatrix}-\alpha\\\beta\end{pmatrix}$؛ والنقطة $\Omega(-\alpha\,;\beta)$ \textbf{مركز تناظر} لـ $(\mathcal{C}_f)$ (تُرسَم فيها محاور المعلم المنسحب $x=-\alpha$ و$y=\beta$).
+    \item \textbf{اتجاه التغيّر:} تحدّده إشارة $k$ وحدها على كلّ من $]-\infty\,;-\alpha[$ و$]-\alpha\,;+\infty[$ منفصلَين ($k>0$: متناقصة؛ $k<0$: متزايدة).
+\end{itemize}
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=8.0cm, height=4.15cm,
+    axis lines=middle, axis line style={->, thin, charcoal},
+    xmin=-4.6, xmax=3.2, ymin=-2.0, ymax=6.0,
+    xtick={-4,-3,-2,-1,1,2}, ytick={-1,1,2,3,4,5},
+    grid=both, grid style={softgray!65, thin},
+    tick label style={font=\tiny}
+]
+    \draw[dashed, thick, crimson] (axis cs:-1,-2) -- (axis cs:-1,6);
+    \draw[dashed, thick, crimson] (axis cs:-4.6,2) -- (axis cs:3.2,2);
+    \addplot[ochre, very thick, domain=-4.6:-1.75, samples=60] {2 + 3/(x+1)};
+    \addplot[ochre, very thick, domain=-0.25:3.2, samples=60] {2 + 3/(x+1)};
+    \filldraw[crimson] (axis cs:-1,2) circle (2pt) node[above left=1pt, font=\tiny\bfseries, crimson] {$\Omega(-1\,;2)$};
+    \node[ochre, font=\tiny\bfseries] at (axis cs:1.8, 4.35) {$y = 2 + \frac{3}{x+1}$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+\end{panelbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.492\textwidth}
+\begin{panelbox}[colback=ivory]{plum}{4. ثلاثي الحدود بالشكل النموذجي (من خلال المسائل)}
+\footnotesize
+كلّ عبارة $P(x)=ax^2+bx+c$ ($a\neq 0$) تُكتب بـ \textbf{إكمال المربّع} (باستعمال $x^2+px=\left(x+\frac{p}{2}\right)^2-\frac{p^2}{4}$) على \textbf{الشكل النموذجي}:
+$$P(x) = a(x-\alpha)^2 + \beta.$$
+\begin{itemize}
+    \item \textbf{الإنشاء:} صورة منحنى $x\mapsto ax^2$ بالانسحاب $\vec{u}\begin{pmatrix}\alpha\\\beta\end{pmatrix}$؛ \textbf{الذروة} هي $S(\alpha\,;\beta)$ و\textbf{محور التناظر} هو المستقيم $x=\alpha$.
+    \item \textbf{اتجاه التغيّر والقيمة الحدّية:}
+    \begin{itemize}
+        \item $a>0$: متناقصة على $]-\infty\,;\alpha]$، متزايدة على $[\alpha\,;+\infty[$، قيمة \textbf{صغرى} $\beta$ عند $\alpha$.
+        \item $a<0$: متزايدة على $]-\infty\,;\alpha]$، متناقصة على $[\alpha\,;+\infty[$، قيمة \textbf{عظمى} $\beta$ عند $\alpha$.
+    \end{itemize}
+    \item \textbf{حلّ $a(x-\alpha)^2+\beta = 0$:} نعزل $(x-\alpha)^2 = -\dfrac{\beta}{a} = m$:
+    إذا $m<0$ لا حلول؛ إذا $m=0$ حلّ وحيد $\alpha$؛ إذا $m>0$ حلّان $\alpha-\sqrt{m}$ و$\alpha+\sqrt{m}$.
+\end{itemize}
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=8.0cm, height=4.15cm,
+    axis lines=middle, axis line style={->, thin, charcoal},
+    xmin=-0.6, xmax=5.2, ymin=-2.8, ymax=3.8,
+    xtick={1,2,3,4}, ytick={-2,-1,1,2,3},
+    grid=both, grid style={softgray!65, thin},
+    tick label style={font=\tiny}
+]
+    \draw[dashed, thick, plum] (axis cs:2,-2.8) -- (axis cs:2,3.8);
+    \addplot[plum, very thick, domain=0.25:3.75, samples=60] {-2*(x-2)^2 + 3};
+    \filldraw[crimson] (axis cs:2,3) circle (2pt) node[above right=0pt, font=\tiny\bfseries, crimson] {$S(2\,;3)$};
+    \node[plum, font=\tiny\bfseries] at (axis cs:3.95, 1.3) {$y=-2(x-2)^2+3$};
+    \node[plum, font=\tiny] at (axis cs:2.55, -2.35) {$x=2$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+\end{panelbox}
+\end{minipage}
+
+% ======================================================================
+% اللوحة 3/4 : ورشة المهارات المحلولة + حقل الألغام (الأفخاخ الشائعة)
+% ======================================================================
+\newpage
+\plateheader{pine}{\faIcon{tools}\;\; اللوحة الثالثة: ورشةُ المهارات المحلولة وحقلُ الألغام}{طريقةٌ مضبوطة لكلّ مهارة + 5 فخاخ شائعة بمثال مضاد}
+
+% --- المهارات 1 و 2 ---
+\noindent
+\begin{minipage}[t]{0.492\textwidth}
+\begin{panelbox}[colback=ivory]{pine}{مهارة 1 : المقارنة دون حساب (سلسلة رتابة)}
+\footnotesize
+\textbf{السؤال:} قارن دون حساب بين $A=\left(\dfrac{1}{\sqrt{3}}-2\right)^2$ و$B=\left(\dfrac{1}{\sqrt{5}}-2\right)^2$.\\[2pt]
+\textbf{\textcolor{pine}{الحلّ المنهجي:}}
+\begin{enumerate}
+    \item $0<3<5$ والدالة $\sqrt{\cdot}$ متزايدة تماماً على $[0\,;+\infty[$ $\implies 0<\sqrt{3}<\sqrt{5}$.
+    \item الدالة مقلوب متناقصة تماماً على $]0\,;+\infty[$ $\implies 0<\dfrac{1}{\sqrt{5}}<\dfrac{1}{\sqrt{3}}<1$.
+    \item نطرح $2$: $\;-2 < \dfrac{1}{\sqrt{5}}-2 < \dfrac{1}{\sqrt{3}}-2 < -1 < 0$.
+    \item كلا العددين \textbf{سالب} في $]-\infty\,;0]$ حيث الدالة مربّع \textbf{متناقصة تماماً}، فينقلب الترتيب: $\left(\dfrac{1}{\sqrt{5}}-2\right)^2 > \left(\dfrac{1}{\sqrt{3}}-2\right)^2$، إذن $\mathbf{A < B}$.
+\end{enumerate}
+\end{panelbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.492\textwidth}
+\begin{panelbox}[colback=ivory]{ochre}{مهارة 2 : اتجاه تغيّر دالة تناظرية بالتفكيك}
+\footnotesize
+\textbf{السؤال:} ادرس اتجاه تغيّر $f(x)=\dfrac{2x-5}{x-2}$ على المجال $]2\,;+\infty[$.\\[2pt]
+\textbf{\textcolor{ochre}{الحلّ المنهجي:}}
+\begin{enumerate}
+    \item \textbf{التفكيك:} $f(x)=\dfrac{2(x-2)-1}{x-2}=2-\dfrac{1}{x-2}$.
+    \item ليكن $u,v\in ]2\,;+\infty[$ حيث $2 < u < v$:
+    \begin{itemize}
+        \item $0 < u-2 < v-2$؛
+        \item بالمقلوب على $]0\,;+\infty[$: $\;\dfrac{1}{u-2} > \dfrac{1}{v-2}$؛
+        \item بالضرب في $-1<0$ وإضافة $2$: $\;2-\dfrac{1}{u-2} < 2-\dfrac{1}{v-2}$.
+    \end{itemize}
+    \item وجدنا $f(u)<f(v)$، إذن $f$ \textbf{متزايدة تماماً} على $]2\,;+\infty[$.
+\end{enumerate}
+\end{panelbox}
+\end{minipage}
+
+\vspace{0.16cm}
+
+% --- المهارات 3 و 4 ---
+\noindent
+\begin{minipage}[t]{0.492\textwidth}
+\begin{panelbox}[colback=ivory]{indigo}{مهارة 3 : الشكل النموذجي والإنشاء بالانسحاب}
+\footnotesize
+\textbf{السؤال:} اكتب $g(x)=-2x^2+8x-5$ بالشكل النموذجي، وعيّن الذروة وشعاع الانسحاب.\\[2pt]
+\textbf{\textcolor{indigo}{الحلّ المنهجي:}}
+\begin{enumerate}
+    \item نخرج المعامل $-2$ من حدّي $x$:
+    $$g(x) = -2(x^2-4x)-5.$$
+    \item نكمل المربّع ($x^2-4x=(x-2)^2-4$):
+    $$g(x) = -2\big[(x-2)^2-4\big]-5 = -2(x-2)^2+8-5 = \mathbf{-2(x-2)^2+3}.$$
+    \item \textbf{الإنشاء:} $(\mathcal{C}_g)$ صورة منحنى $x\mapsto -2x^2$ بالانسحاب $\vec{u}\begin{pmatrix}2\\3\end{pmatrix}$؛ الذروة $S(2\,;3)$ ومحور التناظر $x=2$، والقيمة العظمى هي $3$ عند $x=2$.
+\end{enumerate}
+\end{panelbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.492\textwidth}
+\begin{panelbox}[colback=ivory]{plum}{مهارة 4 : حلّ المتراجحات بالشكل النموذجي وجدول الإشارة}
+\footnotesize
+\textbf{أ) حلّ $-2(x-2)^2+3 \ge 1$:}
+$$-2(x-2)^2 \ge -2 \iff (x-2)^2 \le 1$$
+$$\iff -1 \le x-2 \le 1 \iff x\in [1\,;3].$$
+\textbf{ب) حلّ $\dfrac{3}{x+1} \le 1$ ($x\neq -1$):} ننقل إلى طرف واحد دون ضرب في $(x+1)$:
+$$\frac{3}{x+1}-1 \le 0 \iff \frac{2-x}{x+1} \le 0.$$
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=1cm, y=1cm]
+    \draw[plum!80, thick] (0,0) rectangle (7.9, 1.35);
+    \draw[plum!80] (0,0.90) -- (7.9,0.90);
+    \draw[plum!50] (0,0.45) -- (7.9,0.45);
+    \draw[plum!80] (1.65,0) -- (1.65,1.35);
+    \draw[crimson, thick] (3.65,0) -- (3.65,0.45);
+    \draw[crimson, thick] (3.75,0) -- (3.75,0.45);
+    \draw[gray, dashed] (5.75,0) -- (5.75,0.90);
+    \node[font=\tiny\bfseries] at (0.82, 1.12) {$x$};
+    \node[font=\tiny\bfseries] at (0.82, 0.67) {$2-x\;/\;x+1$};
+    \node[font=\tiny\bfseries, plum] at (0.82, 0.22) {$\frac{2-x}{x+1}$};
+    \node[font=\tiny] at (2.1, 1.12) {$-\infty$};
+    \node[font=\tiny\bfseries, crimson] at (3.7, 1.12) {$-1$};
+    \node[font=\tiny\bfseries] at (5.75, 1.12) {$2$};
+    \node[font=\tiny] at (7.45, 1.12) {$+\infty$};
+    \node[font=\tiny] at (2.7, 0.67) {$+\;/\;-$};
+    \node[font=\tiny] at (4.7, 0.67) {$+\;/\;+$};
+    \node[font=\tiny] at (6.75, 0.67) {$-\;/\;+$};
+    \node[font=\scriptsize\bfseries, pine] at (2.7, 0.22) {$-$};
+    \node[font=\scriptsize\bfseries, crimson] at (4.7, 0.22) {$+$};
+    \node[fill=ivory, inner sep=1pt, font=\tiny\bfseries] at (5.75, 0.22) {$0$};
+    \node[font=\scriptsize\bfseries, pine] at (6.75, 0.22) {$-$};
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+ومنه مجموعة الحلول هي: $\mathbf{S = ]-\infty\,;-1[\cup[2\,;+\infty[}$.
+\end{panelbox}
+\end{minipage}
+
+\vspace{0.22cm}
+
+% --- حقل الألغام: 5 فخاخ شائعة مع مثال مضاد ---
+\begin{panelbox}[colback=crimson!3]{crimson}{\faIcon{exclamation-triangle}\;\; حقلُ الألغام: خمسةُ فخاخ شائعة وكيف تُسقطها بمثال مضادّ}
+\footnotesize
+\begin{tcolorbox}[colback=white, colframe=crimson!35, boxrule=0.6pt, arc=2.5pt, left=5pt, right=5pt, top=3pt, bottom=3pt, before=\par\noindent, after=\par\vspace{0.07cm}]
+    \tagpill{crimson}{فخ 1 • إشارة الانسحاب}\;
+    \textbf{الخطأ:} «منحنى $f(x+3)$ يُزاح نحو اليمين بـ $3$ وحدات».
+    \;\textcolor{crimson}{\textbf{|}}\; \textbf{المثال المضاد:} في $(x+3)^2$ تنعدم العبارة عند $x=-3$ لا $x=3$!
+    \;\textcolor{pine}{\textbf{| الصواب:}} $f(x+\alpha)$ ينسحب بشعاع فاصلته $\mathbf{-\alpha}$ (أي يساراً عند $+3$ ويميناً عند $-3$).
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=white, colframe=crimson!35, boxrule=0.6pt, arc=2.5pt, left=5pt, right=5pt, top=3pt, bottom=3pt, before=\par\noindent, after=\par\vspace{0.07cm}]
+    \tagpill{crimson}{فخ 2 • التربيع عبر الصفر}\;
+    \textbf{الخطأ:} «إذا كان $u < v$ فإن $u^2 < v^2$ دوماً».
+    \;\textcolor{crimson}{\textbf{|}}\; \textbf{المثال المضاد:} $-4 < 2$ لكن $(-4)^2 = 16 > 4 = 2^2$.
+    \;\textcolor{pine}{\textbf{| الصواب:}} لا يُربَّع الطرفان إلّا بعد التأكد أنّهما من \textbf{نفس الإشارة} (يحفظ الترتيب على $[0\,;+\infty[$ ويعكسه على $]-\infty\,;0]$).
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=white, colframe=crimson!35, boxrule=0.6pt, arc=2.5pt, left=5pt, right=5pt, top=3pt, bottom=3pt, before=\par\noindent, after=\par\vspace{0.07cm}]
+    \tagpill{crimson}{فخ 3 • الدالة مقلوب على $\mathbb{R}^*$}\;
+    \textbf{الخطأ:} «الدالة مقلوب متناقصة على $\mathbb{R}^*$».
+    \;\textcolor{crimson}{\textbf{|}}\; \textbf{المثال المضاد:} $-2 < 1$ لكن $\dfrac{1}{-2} = -0{,}5 < 1 = \dfrac{1}{1}$ (لم ينقلب الترتيب!).
+    \;\textcolor{pine}{\textbf{| الصواب:}} هي متناقصة تماماً على $]-\infty\,;0[$ \textbf{وعلى} $]0\,;+\infty[$ كلّ مجال على حدة، لأن اتحاد مجالين ليس مجالاً.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=white, colframe=crimson!35, boxrule=0.6pt, arc=2.5pt, left=5pt, right=5pt, top=3pt, bottom=3pt, before=\par\noindent, after=\par\vspace{0.07cm}]
+    \tagpill{crimson}{فخ 4 • جذر المربّع}\;
+    \textbf{الخطأ:} «$\sqrt{x^2}=x$ لكل $x\in\mathbb{R}$».
+    \;\textcolor{crimson}{\textbf{|}}\; \textbf{المثال المضاد:} من أجل $x=-5$ نجد $\sqrt{(-5)^2}=\sqrt{25}=5\neq -5$.
+    \;\textcolor{pine}{\textbf{| الصواب:}} الجذر التربيعي موجب دوماً، ومنه $\mathbf{\sqrt{x^2}=|x|}$ لكل $x\in\mathbb{R}$ (ولا يساوي $x$ إلا إذا $x\ge 0$).
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=white, colframe=crimson!35, boxrule=0.6pt, arc=2.5pt, left=5pt, right=5pt, top=3pt, bottom=3pt, before=\par\noindent, after=\par]
+    \tagpill{crimson}{فخ 5 • الضرب بمجهول في متراجحة}\;
+    \textbf{الخطأ:} «$\dfrac{1}{x}\ge 2 \iff 1\ge 2x \iff x\le \dfrac{1}{2}$».
+    \;\textcolor{crimson}{\textbf{|}}\; \textbf{المثال المضاد:} $x=-1 \le \dfrac{1}{2}$ لكن $\dfrac{1}{-1}=-1 < 2$!
+    \;\textcolor{pine}{\textbf{| الصواب:}} نُصفّر الطرف الثاني $\dfrac{1-2x}{x}\ge 0$ ثم نستعمل \textbf{جدول الإشارة}، فنجد $\left]0\,;\dfrac{1}{2}\right]$.
+\end{tcolorbox}
+\end{panelbox}
+
+% ======================================================================
+% اللوحة 4/4 : شجرة القرار السريع + الاختبار الذاتي + مفتاح الأجوبة
+% ======================================================================
+\newpage
+\plateheader{charcoal}{\faIcon{sitemap}\;\; اللوحة الرابعة: شجرةُ القرار السريع والاختبارُ الذّاتيّ}{كيف أختارُ الأداةَ الصحيحة في 10 ثوانٍ؟ + 6 أسئلة بأجوبتها}
+
+% --- شجرة القرار السريع في TikZ ---
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=1cm, y=1cm]
+    % العقدة العليا
+    \node[draw=charcoal, very thick, fill=charcoal, text=white, rounded corners=4pt, minimum width=6.6cm, minimum height=0.72cm, font=\small\bfseries] (root) at (8.7, 5.25) {\RL{أمام سؤال في الدوال المرجعية — ما المطلوب؟}};
+
+    % 4 مسارات قرار رئيسية
+    \node[draw=pine, very thick, fill=pine!10, rounded corners=3.5pt, minimum width=4.05cm, minimum height=0.82cm, align=center, font=\scriptsize\bfseries, text=pine] (p1) at (15.35, 3.75) {\RL{1. مقارنة عددين}\\ \RL{دون حساب}};
+    \node[draw=indigo, very thick, fill=indigo!10, rounded corners=3.5pt, minimum width=4.05cm, minimum height=0.82cm, align=center, font=\scriptsize\bfseries, text=indigo] (p2) at (10.92, 3.75) {\RL{2. دراسة اتجاه}\\ \RL{التغيّر على مجال } $I$};
+    \node[draw=ochre, very thick, fill=ochre!10, rounded corners=3.5pt, minimum width=4.05cm, minimum height=0.82cm, align=center, font=\scriptsize\bfseries, text=ochre] (p3) at (6.48, 3.75) {\RL{3. إنشاء منحنى}\\ \RL{دالة مرفقة } $(\mathcal{C}_g)$};
+    \node[draw=plum, very thick, fill=plum!10, rounded corners=3.5pt, minimum width=4.05cm, minimum height=0.82cm, align=center, font=\scriptsize\bfseries, text=plum] (p4) at (2.05, 3.75) {\RL{4. حلّ معادلة أو}\\ \RL{متراجحة جبرياً}};
+
+    % الوصلات من الجذر
+    \draw[thick, charcoal] (root.south) -- (8.7, 4.55);
+    \draw[thick, charcoal] (2.05, 4.55) -- (15.35, 4.55);
+    \foreach \n/\col in {p1/pine, p2/indigo, p3/ochre, p4/plum} {
+        \draw[->, thick, \col] (\n.north |- 0,4.55) -- (\n.north);
+    }
+
+    % صناديق التنفيذ لكل مسار
+    \node[draw=pine!80, thick, fill=ivory, rounded corners=3pt, text width=3.85cm, align=right, font=\scriptsize, inner sep=4pt] (a1) at (15.35, 1.55) {%
+        \RL{\textbf{\textcolor{pine}{$\bullet$ نفس مجال الرتابة؟}}}\\
+        \RL{طبّق اتجاه تغيّر الدالة مباشرة.}\\
+        \RL{\textbf{\textcolor{pine}{$\bullet$ مجالان مختلفان؟}}}\\
+        \RL{قارن بالإشارة، أو بالشفعية ($f(-x)=\pm f(x)$)، أو بقيمة وسيطة.}%
+    };
+
+    \node[draw=indigo!80, thick, fill=ivory, rounded corners=3pt, text width=3.85cm, align=right, font=\scriptsize, inner sep=4pt] (a2) at (10.92, 1.55) {%
+        \RL{\textbf{\textcolor{indigo}{$\bullet$ صيغة مركّبة؟}}}\\
+        \RL{اكتبها $a(x-\alpha)^2+\beta$ أو $\beta+\frac{k}{x+\alpha}$.}\\
+        \RL{\textbf{\textcolor{indigo}{$\bullet$ البرهان:}}}\\
+        \RL{سلسلة متباينات من $u<v$، أو حساب إشارة $T(u\,;v)$.}%
+    };
+
+    \node[draw=ochre!80, thick, fill=ivory, rounded corners=3pt, text width=3.85cm, align=right, font=\scriptsize, inner sep=4pt] (a3) at (6.48, 1.55) {%
+        \RL{\textbf{\textcolor{ochre}{$\bullet$ حدّد الدالة الأمّ:}}}\\
+        \RL{$ax^2$ أو $\frac{k}{x}$ أو $k\sqrt{x}$.}\\
+        \RL{\textbf{\textcolor{ochre}{$\bullet$ استخرج الشعاع:}}}\\
+        \RL{$\vec{u}\binom{-\alpha}{\beta}$، ثم ضع الذروة $S$ أو المركز $\Omega$ وارسم.}%
+    };
+
+    \node[draw=plum!80, thick, fill=ivory, rounded corners=3pt, text width=3.85cm, align=right, font=\scriptsize, inner sep=4pt] (a4) at (2.05, 1.55) {%
+        \RL{\textbf{\textcolor{plum}{$\bullet$ درجة ثانية:}}}\\
+        \RL{الشكل النموذجي: اعزل $(x-\alpha)^2=m$.}\\
+        \RL{\textbf{\textcolor{plum}{$\bullet$ كسر بمجهول:}}}\\
+        \RL{صفّر الطرف الآخر، وحّد المقامات، ثم جدول الإشارة.}%
+    };
+
+    \foreach \p/\a/\col in {p1/a1/pine, p2/a2/indigo, p3/a3/ochre, p4/a4/plum} {
+        \draw[->, very thick, \col] (\p.south) -- (\a.north);
+    }
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\vspace{0.08cm}
+
+% --- الاختبار الذاتي القصير (6 أسئلة موزّعة بذكاء على عمودين) ---
+\begin{panelbox}[colback=ivory]{pine}{\faIcon{clipboard-check}\;\; اختبارٌ ذاتيّ قصير (قيّم تمكّنك قبل النظر إلى مفتاح الأجوبة)}
+\footnotesize
+\noindent
+\begin{minipage}[t]{0.485\linewidth}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item \textbf{صحيح أم خطأ مع التعليل؟}\\
+    «الدالة $f(x)=\dfrac{1}{x-3}$ متناقصة تماماً على $\mathbb{R}\setminus\{3\}$.»
+    \item \textbf{الانسحاب والقيمة الحدّية:}\\
+    عيّن شعاع الانسحاب الذي ينقل منحنى $x\mapsto 3x^2$ إلى منحنى $g(x)=3(x+4)^2-7$، ثم حدّد القيمة الصغرى لـ $g$.
+    \item \textbf{المقارنة دون حساب:}\\
+    نضع $h(x)=-\dfrac{5}{x+1}$. قارن بين $h(-\sqrt{11})$ و$h(-3{,}2)$ مع التعليل.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\begin{enumerate}[label=\textbf{\arabic*.}, start=4]
+    \item \textbf{الدالة التناظرية:}\\
+    اكتب $f(x)=\dfrac{3x+1}{x+2}$ على الشكل $\beta+\dfrac{k}{x+\alpha}$، واستنتج مركز التناظر $\Omega$ واتجاه التغيّر على $]-2\,;+\infty[$.
+    \item \textbf{نسبة التزايد:}\\
+    احسب نسبة التزايد $T(1\,;4)$ للدالة $q(x)=2\sqrt{x}+1$، ثم برّر لماذا $T(4\,;9) < T(1\,;4)$.
+    \item \textbf{الشكل النموذجي وحلّ المعادلة والمتراجحة:}\\
+    اكتب $P(x)=x^2-6x+5$ بالشكل النموذجي، ثم حلّ في $\mathbb{R}$ المعادلة $P(x)=0$ والمتراجحة $P(x)<0$.
+\end{enumerate}
+\end{minipage}
+\end{panelbox}
+
+\vspace{0.16cm}
+
+% --- مفتاح الأجوبة المختصرة والمضبوطة (تظهر دائماً في أسفل اللوحة الرابعة) ---
+\begin{panelbox}[colback=white]{indigo}{\faIcon{key}\;\; مفتاحُ أجوبةِ الاختبارِ الذّاتيّ (مُحقَّقة ومختصرة)}
+\footnotesize
+\noindent
+\begin{minipage}[t]{0.485\linewidth}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item \textbf{\textcolor{crimson}{خطأ:}} الدالة متناقصة تماماً على $]-\infty\,;3[$ \textbf{وعلى} $]3\,;+\infty[$ منفصلَين. مثال مضادّ: $2<4$ لكن $f(2)=-1 < 1=f(4)$.
+    \item لدينا $g(x)=3(x-(-4))^2+(-7)$، إذن شعاع الانسحاب هو $\vec{u}\begin{pmatrix}-4\\-7\end{pmatrix}$. لأن $3(x+4)^2\ge 0$، فالقيمة الصغرى هي $\mathbf{-7}$ وتُبلغ عند $x=-4$.
+    \item $(3{,}2)^2=10{,}24 < 11 \implies 3{,}2<\sqrt{11} \implies -\sqrt{11}<-3{,}2<-1$. على $]-\infty\,;-1[$، الدالة $\frac{1}{x+1}$ متناقصة والضرب في $-5<0$ يجعل $h$ \textbf{متزايدة تماماً}، ومنه $\mathbf{h(-\sqrt{11}) < h(-3{,}2)}$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\begin{enumerate}[label=\textbf{\arabic*.}, start=4]
+    \item $f(x)=\dfrac{3(x+2)-5}{x+2}=\mathbf{3-\dfrac{5}{x+2}}$. مركز التناظر هو $\Omega(-2\,;3)$؛ وبما أن $k=-5<0$، فإن $f$ \textbf{متزايدة تماماً} على $]-2\,;+\infty[$.
+    \item $q(1)=3$ و$q(4)=5 \implies T(1\,;4)=\dfrac{5-3}{4-1}=\mathbf{\dfrac{2}{3}}$. عموماً $T(u\,;v)=\dfrac{2}{\sqrt{v}+\sqrt{u}}$، وبما أن $\sqrt{9}+\sqrt{4}=5 > 3=\sqrt{4}+\sqrt{1}$ فإن $T(4\,;9)=\dfrac{2}{5} < \dfrac{2}{3}=T(1\,;4)$.
+    \item $P(x)=\mathbf{(x-3)^2-4}$. ومنه $P(x)=0 \iff (x-3)^2=4 \iff x\in\mathbf{\{1\,;5\}}$؛ و$P(x)<0 \iff (x-3)^2<4 \iff -2<x-3<2 \iff x\in\mathbf{]1\,;5[}$.
+\end{enumerate}
+\end{minipage}
+\end{panelbox}
+
+\end{document}

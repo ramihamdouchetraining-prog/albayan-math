@@ -1,0 +1,183 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[cadre]{bayan-exam}
+
+\etablissement{الديوان الوطني للامتحانات والمسابقات}
+\enseignant{شهادة التعليم المتوسط — موضوع رسمي}
+\anneescolaire{2022/2021}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعتان}
+\titre{شهادة التعليم المتوسط — دورة جوان 2022 — مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{center}\bfseries\large الجزء الأول (12 نقطة)\end{center}
+
+\begin{exercice}[3][الجذور التربيعية وتنطيق المقام]
+$A$ و $B$ عددان حيث:
+\[
+A = \sqrt{80} + 2\sqrt{125} - 3\sqrt{20} \quad\text{و}\quad B = \frac{2 + \sqrt{2}}{\sqrt{2}}
+\]
+\begin{questions}
+  \item اكتب العدد $A$ على الشكل $a\sqrt{5}$ حيث $a$ عدد طبيعي.
+  \item اكتب العدد $B$ على شكل نسبة مقامها عدد ناطق.
+  \item بيّن أنّ $B \times (\sqrt{2} - 1)$ عدد طبيعي.
+\end{questions}
+\begin{solution}
+  \khatwa{1. كتابة $A$ على الشكل $a\sqrt{5}$:}
+  $A = \sqrt{16 \times 5} + 2\sqrt{25 \times 5} - 3\sqrt{4 \times 5} = 4\sqrt{5} + 10\sqrt{5} - 6\sqrt{5} = 8\sqrt{5}$ (حيث $a = 8$). \pts{1.0}\\
+  \khatwa{2. تنطيق مقام $B$:}
+  $B = \dfrac{(2 + \sqrt{2})\sqrt{2}}{\sqrt{2} \times \sqrt{2}} = \dfrac{2\sqrt{2} + 2}{2} = \dfrac{2(\sqrt{2} + 1)}{2} = \sqrt{2} + 1$. \pts{1.0}\\
+  \khatwa{3. تبيان أنّ $B \times (\sqrt{2} - 1)$ عدد طبيعي:}
+  $B \times (\sqrt{2} - 1) = (\sqrt{2} + 1)(\sqrt{2} - 1) = (\sqrt{2})^2 - 1^2 = 2 - 1 = 1 \in \N$. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][النشر والتحليل وحلّ معادلة جداء معدوم]
+\begin{questions}
+  \item انشر وبسّط العبارة $E$ حيث: $E = (2x - 3)(x - 2)$.
+  \item حلّل العبارة $F$ إلى جداء عاملين من الدرجة الأولى:
+        \[
+        F = 2x^2 - 7x + 6 - (2x - 3)(2x - 1)
+        \]
+  \item حلّ المعادلة: $(2x - 3)(-x - 1) = 0$.
+\end{questions}
+\begin{solution}
+  \khatwa{1. نشر وتبسيط العبارة $E$:}
+  $E = (2x - 3)(x - 2) = 2x^2 - 4x - 3x + 6 = 2x^2 - 7x + 6$. \pts{1.0}\\
+  \khatwa{2. تحليل العبارة $F$:}
+  بتعويض $2x^2 - 7x + 6$ بنتيجة السؤال الأوّل:
+  $F = (2x - 3)(x - 2) - (2x - 3)(2x - 1) = (2x - 3)\big[(x - 2) - (2x - 1)\big] = (2x - 3)(-x - 1)$. \pts{1.0}\\
+  \khatwa{3. حلّ المعادلة $(2x - 3)(-x - 1) = 0$:}
+  إمّا $2x - 3 = 0 \implies x = \dfrac{3}{2}$، أو $-x - 1 = 0 \implies x = -1$.\\
+  للمعادلة حلّان هما: $\dfrac{3}{2}$ و $-1$. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][جملة معادلتين من الدرجة الأولى]
+\begin{questions}
+  \item لتكن الثنائيّتان $(20\,;\,10)$ و $(10\,;\,20)$، أيّهما حلّ لهذه الجملة:
+        \[
+        \begin{cases}
+        x + y = 30 \\
+        x + \dfrac{5}{2}y = 45
+        \end{cases}
+        \]
+  \item حلّ الجملة التالية:
+        \[
+        \begin{cases}
+        x + y = 30 \qquad \dots (1) \\
+        2x + 5y = 90 \qquad \dots (2)
+        \end{cases}
+        \]
+\end{questions}
+\begin{solution}
+  \khatwa{1. اختبار الثنائيّتين:}
+  للثنائية $(10\,;\,20)$: $10 + 20 = 30$، لكن $10 + \dfrac{5}{2} \times 20 = 60 \neq 45$، فهي ليست حلّاً للجملة. \pts{0.5}\\
+  للثنائية $(20\,;\,10)$: $20 + 10 = 30$ و $20 + \dfrac{5}{2} \times 10 = 20 + 25 = 45$، إذن $(20\,;\,10)$ حلّ للجملة. \pts{0.5}\\
+  \khatwa{2. حلّ الجملة:}
+  نضرب المعادلة $(1)$ في $(-2)$: $-2x - 2y = -60 \;\dots (3)$.\\
+  بجمع $(2)$ و $(3)$ طرفاً لطرف: $3y = 30 \implies y = 10$.\\
+  بالتعويض في $(1)$: $x + 10 = 30 \implies x = 20$. إذن حلّ الجملة هو الثنائية $(20\,;\,10)$. \pts{2.0}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][المعالم والأشعة وإثبات المربّع]
+المستوى منسوب إلى مَعْلَم متعامد ومتجانس $(O\,;\,\vect{OI}\,;\,\vect{OJ})$ حيث: $OI = OJ = 1\,\mathrm{cm}$.\\
+لتكن النقط: $A(3\,;\,2)$، $B(1\,;\,-2)$، $C(-3\,;\,0)$.
+\begin{questions}
+  \item إذا كان: $AC = 2\sqrt{10}$ و $BC = 2\sqrt{5}$، ما نوع المثلث $ABC$؟
+  \item جد إحداثيّتَي النقطة $D$ صورة النقطة $C$ بالانسحاب الذي شعاعه $\vect{BA}$.
+  \item بيّن أنّ الرباعي $ABCD$ مربّع.
+\end{questions}
+\begin{solution}
+  \khatwa{1. تعيين نوع المثلث $ABC$:}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.38,line cap=round]
+    \rAxes{-4}{4}{-3}{5}
+    \coordinate (A) at (3,2);
+    \coordinate (B) at (1,-2);
+    \coordinate (C) at (-3,0);
+    \coordinate (D) at (-1,4);
+    \draw[bxmain,thick] (A)--(B)--(C)--(D)--cycle;
+    \rRight{A}{B}{C}
+    \rPt[bxmain]{A}{right}{A}
+    \rPt[bxmain]{B}{below}{B}
+    \rPt[bxmain]{C}{left}{C}
+    \rPt[bxsol]{D}{above}{D}
+  \end{tikzpicture}
+  \end{figltr}
+  $AB = \sqrt{(1 - 3)^2 + (-2 - 2)^2} = \sqrt{4 + 16} = \sqrt{20} = 2\sqrt{5}$.\\
+  لدينا $AB = BC = 2\sqrt{5}$، و $AB^2 + BC^2 = 20 + 20 = 40 = (2\sqrt{10})^2 = AC^2$.\\
+  فحسب الخاصية العكسية لفيثاغورس المثلث $ABC$ قائم في $B$ ومتساوي الساقين. \pts{1.5}\\
+  \khatwa{2. إحداثيّتا النقطة $D$:}
+  $\vect{CD} = \vect{BA}$، ولدينا $\vect{BA}\begin{pmatrix} 3 - 1 \\ 2 - (-2) \end{pmatrix} = \begin{pmatrix} 2 \\ 4 \end{pmatrix} = \vect{CD}\begin{pmatrix} x_D + 3 \\ y_D - 0 \end{pmatrix} \implies x_D = -1$ و $y_D = 4$؛ إذن $D(-1\,;\,4)$. \pts{1.25}\\
+  \khatwa{3. تبيان أنّ الرباعي $ABCD$ مربّع:}
+  بما أنّ $\vect{CD} = \vect{BA}$ فالرباعي $ABCD$ متوازي أضلاع، وفيه زاوية قائمة $\widehat{B} = 90^\circ$ وضلعان متتاليان متقايسان ($AB = BC$)، فهو إذن مربّع. \pts{0.25}
+\end{solution}
+\end{exercice}
+
+\begin{center}\bfseries\large الجزء الثاني: الوضعية الإدماجية (08 نقاط)\end{center}
+
+\begin{exercice}[8][القاسم المشترك والنسب المثلثية: المحصول]
+خصّص فلّاح قطعة أرض لإنتاج البطاطا والجَزَر، فكان المحصول: $1188$ صندوقاً من البطاطا و $528$ صندوقاً من الجَزَر.
+\begin{questions}
+  \item قصْد مساعدة دُور العجزة ومراكز الأيتام وذوي الاحتياجات الخاصّة، يريد هذا الفلّاح أن يجمّع الصناديق في تشكيلات متماثلة من حيث النوع والعدد (أي كلّ تشكيلة تحتوي على نفس عدد الصناديق من البطاطا ونفس عدد الصناديق من الجَزَر).
+        \begin{harfs}
+          \item ما هو أكبر عدد من التشكيلات التي يمكن تكوينها؟
+          \item ما هو عدد صناديق البطاطا وعدد صناديق الجَزَر في كلّ تشكيلة؟
+        \end{harfs}
+  \item استَخدم هذا الفلّاح شاحنات لنقل المحصول إلى مستودع أرضيّته مستطيلة الشكل، حيث فصل بين البطاطا والجَزَر بممرّ قبل توزيع التشكيلات (كما هو موضّح في الشكل المرفق).
+        ما هو عرض الممرّ الذي حدّده الفلّاح والذي من خلاله اختار الشاحنات المناسبة لنقل المحصول؟ (تعطى النتائج مدوّرة إلى الوحدة).
+\end{questions}
+\begin{figltr}
+\begin{tikzpicture}[scale=0.72,line cap=round,line join=round]
+  \coordinate (D) at (0,0);
+  \coordinate (C) at (4.0,0);
+  \coordinate (B) at (4.0,3.0);
+  \coordinate (A) at (0,3.0);
+  \coordinate (E) at (0.8,3.0);
+  \coordinate (F) at (4.0,0.6);
+  \coordinate (Q) at (1.4,1.95);
+  \coordinate (P) at (1.688,2.334);
+  \fill[bxaccent!12] (A)--(D)--(C)--cycle;
+  \fill[bxpts!10] (E)--(B)--(F)--cycle;
+  \fill[bxsol!10] (A)--(E)--(F)--(C)--cycle;
+  \draw[bxmain,thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[bxmain,thick] (A)--(C) (E)--(F);
+  \draw[bxpts,thick] (Q)--(P);
+  \rRight{A}{B}{C} \rRight{A}{D}{C} \rRight{A}{Q}{P}
+  \node[above left,font=\scriptsize\bfseries,bxmain] at (A) {$A$};
+  \node[above right,font=\scriptsize\bfseries,bxmain] at (B) {$B$};
+  \node[below right,font=\scriptsize\bfseries,bxmain] at (C) {$C$};
+  \node[below left,font=\scriptsize\bfseries,bxmain] at (D) {$D$};
+  \node[above,font=\scriptsize\bfseries,bxsol] at (E) {$E$};
+  \node[right,font=\scriptsize\bfseries,bxsol] at (F) {$F$};
+  \draw[<->,bxgrid!60!black,thin] (-0.28,0)--(-0.28,3.0) node[midway,left,font=\scriptsize\bfseries,bxmain]{$60\,\mathrm{m}$};
+  \draw[<->,bxgrid!60!black,thin] (0,-0.28)--(4.0,-0.28) node[midway,below,font=\scriptsize\bfseries,bxmain]{$80\,\mathrm{m}$};
+  \draw[<->,bxgrid!60!black,thin] (0.8,3.52)--(4.0,3.52) node[midway,above,font=\scriptsize\bfseries,bxmain]{$64\,\mathrm{m}$};
+  \draw[bxgrid,thin,dashed] (0.8,3.0)--(0.8,3.58) (4.0,3.0)--(4.0,3.58);
+  \node[font=\footnotesize\bfseries,bxmain] at (1.35,0.95) {\RL{بطاطا}};
+  \node[font=\footnotesize\bfseries,bxaccent!85!black] at (3.15,2.05) {\RL{جَزَر}};
+  \node[above right,font=\scriptsize\bfseries,bxpts,fill=white,fill opacity=0.85,text opacity=1,inner sep=1pt,rounded corners=1pt] at (1.68,2.24) {\RL{عرض الممرّ}};
+  \node[right,font=\scriptsize\bfseries,bxmain] at (4.15,1.75) {$(AC)\parallel(EF)$};
+\end{tikzpicture}
+\end{figltr}
+\begin{solution}
+  \khatwa{1. أ) أكبر عدد من التشكيلات المتماثلة:}
+  نحسب $\PGCD(1188\,;\,528)$ بخوارزمية إقليدس: $1188 = 528 \times 2 + 132$؛ $528 = 132 \times 4 + 0$.\\
+  إذن $\PGCD(1188\,;\,528) = 132$، وأكبر عدد من التشكيلات هو $132$ تشكيلة. \pts{1.5}\\
+  \khatwa{1. ب) عدد الصناديق في كلّ تشكيلة:}
+  صناديق البطاطا: $1188 \div 132 = 9$ صناديق؛ صناديق الجَزَر: $528 \div 132 = 4$ صناديق. \pts{1.5}\\
+  \khatwa{2. حساب عرض الممرّ $h$:}
+  في المثلث $ADC$ القائم في $D$: $\tan\widehat{DAC} = \dfrac{DC}{DA} = \dfrac{80}{60} = \dfrac{4}{3} \implies \widehat{DAC} \approx 53^\circ$.\\
+  الزاويتان $\widehat{BAC}$ و $\widehat{DAC}$ متتامتان ($\widehat{BAD} = 90^\circ$)، إذن $\widehat{BAC} = 90^\circ - 53^\circ = 37^\circ$.\\
+  ولدينا $AE = AB - EB = 80 - 64 = 16\,\mathrm{m}$. في المثلث القائم الذي وتره $[AE]$ وضلعاه الموازي والعمودي على $(AC)$:\\
+  $\sin 37^\circ = \dfrac{h}{AE} = \dfrac{h}{16} \implies h = 16\sin 37^\circ \approx 9{,}6\,\mathrm{m}$. بالتدوير إلى الوحدة، عرض الممرّ هو $10\,\mathrm{m}$. \pts{3.0}\\
+  انسجام الإجابة ($1{,}0$) وتنظيم وتقديم الورقة ($1{,}0$). \pts{2.0}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

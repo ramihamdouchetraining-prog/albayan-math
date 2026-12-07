@@ -1,0 +1,87 @@
+/* ======================= محرّر الأسئلة المتقدّم ======================= */
+.qe-head { display: grid; gap: 8px; margin-bottom: 8px; }
+.qe-head h2 { margin: 0; }
+.qe-head h2 small { font: 400 13px var(--body); color: var(--muted); }
+.qe-headtools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.seg { display: inline-flex; background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: transparent; color: var(--muted); border-radius: 9px; padding: 6px 12px; font-weight: 700; font-size: 13px; }
+.seg button.on { background: var(--navy); color: var(--card); box-shadow: var(--shadow-1); }
+.qe-draft { font-size: 12px; color: var(--ok-ink); margin-inline-start: auto; }
+.qe-help { background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 13px; color: var(--ink); }
+.qe-help dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 6px 0 0; }
+.qe-help dt { font: 700 12px ui-monospace, Consolas, monospace; color: var(--navy); background: var(--card); border: 1px solid var(--line-2); border-radius: 6px; padding: 1px 7px; justify-self: start; }
+.qe-help dd { margin: 0; color: var(--ink-2); }
+.qe-meta { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); align-items: end; background: var(--card-2); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; }
+.qe-meta label { margin: 0; } .qe-meta label small { color: var(--muted); font-weight: 400; }
+.qe-restore { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 10px; }
+.qe-main { display: grid; gap: 10px; min-width: 0; }
+
+/* حقيبة الأدوات */
+.qe-tools { position: sticky; top: 92px; z-index: 6; background: var(--card); border: 1px solid var(--line-2); border-radius: 14px; box-shadow: var(--shadow-1); overflow: hidden; }
+.qe-tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: thin; background: var(--card-2); border-bottom: 1px solid var(--line); padding: 4px; align-items: center; }
+.qe-tabs > button { flex: none; display: inline-flex; gap: 6px; align-items: center; border: 0; background: transparent; color: var(--muted); border-radius: 9px; padding: 6px 10px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.qe-tabs > button i { font: italic 700 12px/1 "Times New Roman", serif; color: var(--gold); min-width: 14px; text-align: center; }
+.qe-tabs > button:hover { color: var(--ink); background: var(--card); }
+.qe-tabs > button.on { background: var(--card); color: var(--navy); box-shadow: 0 0 0 1px var(--line-2); }
+.qe-search { flex: 1 0 180px; display: flex; align-items: center; gap: 6px; margin: 0 4px; background: var(--card); border: 1px solid var(--line-2); border-radius: 9px; padding: 0 8px; }
+.qe-search span { color: var(--muted); }
+.qe-search input { border: 0; padding: 6px 0; background: transparent; min-height: 0; font-size: 13px; box-shadow: none; outline: none; }
+.qe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 4px; padding: 8px; max-height: 172px; overflow-y: auto; }
+.qe-sym { min-height: 44px; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 9px; padding: 4px 6px; display: grid; place-items: center; overflow: hidden; font-size: 13px; transition: border-color .12s, transform .12s, background .12s; direction: ltr; }
+.qe-sym:hover { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 9%, var(--card)); transform: translateY(-1px); }
+.qe-sym .katex { font-size: 1em; max-width: 100%; }
+.qe-tpl { grid-column: span 2; border: 1px dashed var(--gold); background: color-mix(in srgb, var(--gold) 7%, var(--card)); color: var(--ink); border-radius: 10px; padding: 8px; display: grid; text-align: start; }
+.qe-tpl small { color: var(--muted); font-size: 11px; }
+
+/* الحقول */
+.qe-field { position: relative; display: grid; gap: 4px; }
+.qe-field > label { margin: 0; font-weight: 700; font-size: 14px; color: var(--ink-2); }
+.qe-field > label small { font-weight: 400; color: var(--muted); }
+.qe-field kbd { font: 11px ui-monospace, Consolas, monospace; border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; background: var(--card); }
+.qe-field textarea, .qe-field input[type=text] { font: 14.5px/1.7 ui-monospace, Consolas, "Cascadia Code", monospace; tab-size: 2; }
+.qe-field.big textarea { min-height: 96px; }
+.qe-ltr .qe-field textarea, .qe-ltr .qe-field input[type=text] { direction: ltr; text-align: left; }
+.qe-field.bad textarea, .qe-field.bad input { border-color: var(--red); box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 15%, transparent); }
+.qe-mini:empty, .qe-lint:empty { display: none; }
+.qe-mini { font-size: 15px; padding: 4px 10px; border-radius: 9px; background: var(--card-2); border: 1px dashed var(--line-2); color: var(--ink); line-height: 2; }
+.qe-err { color: var(--bad-ink); font-size: 13px; }
+.qe-lint { display: flex; flex-wrap: wrap; gap: 4px; }
+.qe-chip { font-size: 12px; background: var(--warn-bg); color: var(--warn-ink); border-radius: 9px; padding: 3px 8px; display: inline-flex; gap: 6px; align-items: center; }
+.qe-chip button { border: 1px solid currentColor; background: transparent; color: inherit; border-radius: 6px; font-size: 11px; font-weight: 700; padding: 0 6px; min-height: 22px; }
+.opt-edit .qe-field.trap > label { font-weight: 500; font-size: 13px; }
+#eSrc { min-height: 380px; font-size: 14px; line-height: 1.75; background: color-mix(in srgb, var(--navy) 4%, var(--card)); }
+
+/* الإكمال التلقائي */
+.qe-ac { position: absolute; inset-inline: 0; top: 100%; z-index: 30; background: var(--card); border: 1px solid var(--line-2); border-radius: 12px; box-shadow: var(--shadow-2); padding: 4px; display: grid; gap: 2px; max-width: 420px; }
+.qe-ac[hidden] { display: none; }
+.qe-ac button { display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 0; background: transparent; color: var(--ink); border-radius: 8px; padding: 5px 9px; text-align: start; min-height: 34px; }
+.qe-ac button.on, .qe-ac button:hover { background: color-mix(in srgb, var(--teal) 13%, var(--card)); }
+.qe-ac code { font-size: 13px; color: var(--navy); }
+.qe-ac small { color: var(--muted); font-size: 11px; padding: 2px 9px; }
+
+/* المعاينة */
+.pv-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; color: var(--ink); }
+.pv-bar span { display: flex; gap: 4px; }
+.pv-device { transition: max-width .35s ease, padding .35s ease; margin-inline: auto; max-width: 100%; }
+.pv-device.phone { max-width: 380px; padding: 26px 10px 18px; border-radius: 34px; background: #0B2545; box-shadow: 0 0 0 2px rgba(233,169,59,.4), var(--shadow-2); position: relative; }
+.pv-device.phone::before { content: ""; position: absolute; top: 10px; left: 50%; width: 70px; height: 6px; margin-left: -35px; border-radius: 9px; background: rgba(255,255,255,.2); }
+.pv-device.phone .qcard { border-radius: 20px; padding: 14px; }
+.pv-device.phone .qtext { font-size: 17px; }
+#pv .chip { font-size: 12px; }
+#pv .opt { width: 100%; cursor: pointer; }
+.linkbtn { border: 0; background: none; color: var(--teal); font-weight: 700; text-decoration: underline; padding: 0; }
+.pv-fb { margin-top: 10px; border-radius: 12px; padding: 8px 12px; font-weight: 700; }
+.pv-fb.ok { background: var(--ok-bg); color: var(--ok-ink); } .pv-fb.no { background: var(--bad-bg); color: var(--bad-ink); }
+.pv-fb p { margin: 4px 0 0; font-weight: 500; }
+.pv-fb + details.ex { margin-top: 8px; }
+.qe-qual { --q: 0; margin-top: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; color: var(--ink); }
+.qe-qhead { display: grid; grid-template-columns: auto auto 1fr; gap: 10px; align-items: center; }
+.qe-qhead > span { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--navy); }
+.qe-qhead i { height: 8px; border-radius: 99px; background: var(--bg-2); overflow: hidden; }
+.qe-qhead i span { display: block; height: 100%; width: calc(var(--q) * 100%); background: linear-gradient(90deg, #e06a6a, var(--gold) 55%, var(--teal)); background-size: 260% 100%; background-position: calc((1 - var(--q)) * 100%) 0; border-radius: 99px; transition: width .3s; }
+.qe-qual ul { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 3px; font-size: 13px; }
+.qe-qual li.ok { color: var(--ok-ink); } .qe-qual li.no { color: var(--muted); }
+.qe-qual li[title] { cursor: help; }
+#qeFixAll { margin-top: 8px; }
+.sticky-save .btn small { font-weight: 500; opacity: .6; font-size: 11px; }
+@media (max-width: 900px) { .qe-tools { top: 62px; } .qe-grid { max-height: 128px; } }

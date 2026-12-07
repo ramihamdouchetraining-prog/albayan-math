@@ -1,0 +1,360 @@
+%%EXO points=04 title="اختيار من متعدد: متتاليات وفوائد ونهاية" idea="تطبيق المتتاليات والفوائد والنهايات"
+في كل حالة من الحالات الآتية، اختر الإجابة الصحيحة من بين
+الإجابات الثلاث المقترحة، مع تبرير الاختيار.
+
+\begin{enumerate}
+  \item \((u_n)\) متتالية حسابية حدها الأول \(u_0=5\)
+  وأساسها \(3\). قيمة \(u_8\) هي:
+
+  \par \textbf{أ)} \(26\) \qquad \textbf{ب)} \(29\) \qquad \textbf{جـ)} \(32\)
+
+  \item وُضع مبلغ \(50\,000\) دج بفائدة مركبة سنوية نسبتها
+  \(4\%\). قيمة المبلغ بعد سنتين، بالدينار، هي:
+
+  \par \textbf{أ)} \(54\,000\) \qquad \textbf{ب)} \(52\,080\) \qquad \textbf{جـ)} \(54\,080\)
+
+  \item قيمة النهاية
+  \(\displaystyle\lim_{x\to+\infty}\dfrac{3x^2-2}{2x^2+1}\)
+  هي:
+
+  \par \textbf{أ)} \(0\) \qquad \textbf{ب)} \(\dfrac32\) \qquad \textbf{جـ)} \(3\)
+
+  \item قيمة المجموع
+  \(S=3+6+12+\cdots+384\) هي:
+
+  \par \textbf{أ)} \(381\) \qquad \textbf{ب)} \(768\) \qquad \textbf{جـ)} \(765\)
+\end{enumerate}
+%%ENDEXO
+%%SOL
+\begin{enumerate}
+  \item \bacq{1} الإجابة الصحيحة هي \(29\). \bacmark{0,25}\par
+  \(u_8=u_0+8\times3=29\). \bacmark{0,75}
+
+  \item \bacq{1} الإجابة الصحيحة هي \(54\,080\) دج.
+  \bacmark{0,25}\par
+  المبلغ بعد سنتين هو
+  \(50\,000(1{,}04)^2=54\,080\) دج. \bacmark{0,75}
+
+  \item \bacq{1} الإجابة الصحيحة هي \(\dfrac32\).
+  \bacmark{0,25}\par
+  بقسمة البسط والمقام على \(x^2\)، تؤول النسبة إلى
+  \(\dfrac32\). \bacmark{0,75}
+
+  \item \bacq{1} الإجابة الصحيحة هي \(765\). \bacmark{0,25}\par
+  الحدود تشكل متتالية هندسية أساسها \(2\)، وعددها \(8\)
+  لأن \(384=3\times2^7\). ومنه
+  \(S=3(2^8-1)=765\). \bacmark{0,75}
+\end{enumerate}
+%%ENDSOL
+
+%%EXO points=04 title="متتالية تراجعية" idea="تمثيل بياني وبرهان وتعبير صريح"
+لتكن المتتالية العددية \((u_n)\) المعرفة بـ:
+\[
+  u_0=0,\qquad
+  u_{n+1}=\frac12u_n+1.
+\]
+
+يمثل الشكل المستقيمين ذوي المعادلتين
+\(y=x\) و\(y=\dfrac12x+1\)، في معلم متعامد ومتجانس.
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=0.9cm,y=0.9cm]
+  \draw[gray!45,dotted,step=1] (0,0) grid (3,3);
+  \draw[->,black] (0,0) -- (3.65,0) node[right] {\(x\)};
+  \draw[->,black] (0,0) -- (0,3.65) node[above] {\(y\)};
+
+  \foreach \n in {1,2,3}{
+    \draw (\n,-0.05) -- (\n,0.05);
+    \node[below] at (\n,-0.08) {\(\n\)};
+    \draw (-0.05,\n) -- (0.05,\n);
+    \node[left] at (-0.08,\n) {\(\n\)};
+  }
+  \node[below left] at (0,0) {\(0\)};
+
+  \draw[black,dashed,line width=0.9pt] (0,0) -- (3.4,3.4);
+  \draw[black,line width=1pt] (0,1) -- (3.4,2.7);
+
+  \draw[black,dashed,line width=0.9pt] (4.05,2.8) -- (4.65,2.8);
+  \node[anchor=west] at (4.75,2.8) {\(y=x\)};
+  \draw[black,line width=1pt] (4.05,2.0) -- (4.65,2.0);
+  \node[anchor=west] at (4.75,2.0) {\(y=\frac12x+1\)};
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{enumerate}
+  \item باستعمال المستقيمين، مثّل على محور الفواصل الحدود
+  \(u_1\) و\(u_2\) و\(u_3\)، مع إظهار خطوط الإنشاء.
+
+  \item أثبت بالتراجع أنه من أجل كل \(n\in\mathbb{N}\):
+  \(0\leq u_n<2\).
+
+  \item ادرس اتجاه تغير المتتالية \((u_n)\)، ثم أثبت أنها
+  متقاربة وعيّن نهايتها.
+
+  \item نضع \(v_n=2-u_n\).
+  \begin{enumerate}
+    \item أثبت أن \((v_n)\) متتالية هندسية، وعيّن أساسها
+    وحدها الأول.
+    \item استنتج عبارة \(u_n\) بدلالة \(n\).
+  \end{enumerate}
+\end{enumerate}
+%%ENDEXO
+%%SOL
+\begin{enumerate}
+  \item \bacq{1}
+  يبدأ الإنشاء من \(u_0=0\)، ثم تُستعمل بالتناوب المستقيمات
+  الرأسية والأفقية بين المستقيمين. \bacmark{0,25}\par
+  نحصل على \(u_1=1\). \bacmark{0,25}\par
+  \(u_2=1{,}5\). \bacmark{0,25}\par
+  \(u_3=1{,}75\). \bacmark{0,25}
+
+  \item \bacq{1}
+  عند \(n=0\)، لدينا \(0\leq u_0<2\). \bacmark{0,25}\par
+  إذا كان \(0\leq u_n<2\)، فإن
+  \(1\leq u_{n+1}=\dfrac12u_n+1<2\). \bacmark{0,5}\par
+  إذن الخاصية صحيحة لكل \(n\in\mathbb{N}\). \bacmark{0,25}
+
+  \item \bacq{1}
+  \(u_{n+1}-u_n=\dfrac{2-u_n}{2}>0\). \bacmark{0,5}\par
+  المتتالية متزايدة ومحدودة من الأعلى بـ\(2\)، فهي متقاربة.
+  \bacmark{0,25}\par
+  إذا كانت نهايتها \(\ell\)، فإن
+  \(\ell=\dfrac12\ell+1\)، ومنه \(\ell=2\). \bacmark{0,25}
+
+  \item \bacq{1}
+  \(v_{n+1}=\dfrac12v_n\) و\(v_0=2\)، فهي هندسية
+  أساسها \(\dfrac12\). \bacmark{0,5}\par
+  \(v_n=2\left(\dfrac12\right)^n\)، ومنه
+  \(u_n=2-2\left(\dfrac12\right)^n\). \bacmark{0,5}
+\end{enumerate}
+%%ENDSOL
+
+%%EXO points=05 title="قرض بنكي بأقساط ثابتة ومقارنة عرضين" idea="أقساط ثابتة ورصيد نظري ومقارنة عرضين"
+اقترض شخص مبلغ \(100\,000\) دج. يزداد الدين في آخر كل سنة
+بنسبة \(5\%\)، ثم يدفع المقترض \(23\,000\) دج. إذا كان
+المبلغ المستحق بعد إضافة الفائدة أقل من \(23\,000\) دج،
+فإنه يدفع المبلغ المستحق فقط وينتهي القرض.
+
+نرمز بـ\(C_n\) إلى الرصيد الحسابي بعد \(n\) دفعات، إذا
+افترضنا دفع \(23\,000\) دج كل سنة دون توقف. إذا أصبح هذا
+الرصيد سالباً، فإنه لا يمثل ديناً حقيقياً، بل يدل على أن
+الدفعة الافتراضية تجاوزت المبلغ المستحق.
+
+نستعمل القيم الآتية:
+
+\begin{center}
+\begin{LTR}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\(n\) & \(4\) & \(5\) & \(6\) \\
+\hline
+\((1{,}05)^n\) & \(1{,}21550625\) & \(1{,}2762815625\)
+& \(1{,}340095640625\) \\
+\hline
+\end{tabular}
+\end{LTR}
+\end{center}
+
+لا تُقرَّب المبالغ الوسيطة. تُدوَّر النتائج المالية النهائية
+إلى أقرب جزء من مئة دينار.
+
+\begin{enumerate}
+  \item احسب \(C_1\)، ثم بيّن أن
+  \(C_{n+1}=1{,}05C_n-23\,000\).
+
+  \item نضع \(w_n=C_n-460\,000\).
+  \begin{enumerate}
+    \item أثبت أن المتتالية \((w_n)\) هندسية، وعيّن أساسها وحدها الأول.
+    \item استنتج عبارة \(C_n\) بدلالة \(n\).
+  \end{enumerate}
+
+  \item باستعمال الجدول، حدّد عدد الدفعات الكاملة، وسنة
+  انتهاء القرض، وقيمة الدفعة الأخيرة.
+
+  \item احسب الكلفة الإجمالية للقرض، أي مجموع ما دُفع
+  ناقص المبلغ المقترض. يعرض بنك ثانٍ تسديد القرض نفسه
+  بخمس دفعات سنوية قدر كل منها \(24\,000\) دج، دون رسوم
+  أخرى. قارن كلفتي العرضين.
+\end{enumerate}
+%%ENDEXO
+%%SOL
+\begin{enumerate}
+  \item \bacq{1}
+  بعد إضافة الفائدة الأولى ودفع القسط:
+  \(C_1=100\,000(1{,}05)-23\,000=82\,000\) دج.
+  \bacmark{0,5}\par
+  في كل سنة يضرب الرصيد في \(1{,}05\)، ثم يُطرح القسط،
+  ومنه \(C_{n+1}=1{,}05C_n-23\,000\). \bacmark{0,5}
+
+  \item \bacq{1,5}
+  \(w_{n+1}=C_{n+1}-460\,000=1{,}05w_n\)،
+  فالمتتالية هندسية أساسها \(1{,}05\). \bacmark{0,5}\par
+  \(w_0=100\,000-460\,000=-360\,000\). \bacmark{0,25}\par
+  \(w_n=-360\,000(1{,}05)^n\). \bacmark{0,25}\par
+  إذن \(C_n=460\,000-360\,000(1{,}05)^n\). \bacmark{0,5}
+
+  \item \bacq{1,5}
+  من الجدول \(C_5=538{,}6375>0\). \bacmark{0,25}\par
+  \(C_6=-22\,434{,}430625<0\). \bacmark{0,25}\par
+  الرصيد الحسابي متناقص، لذا تُدفع خمسة أقساط كاملة وينتهي
+  القرض في السنة السادسة. \bacmark{0,5}\par
+  الدفعة الأخيرة هي \(1{,}05C_5=565{,}569375\) دج،
+  أي \(565{,}57\) دج بعد التدوير. \bacmark{0,5}
+
+  \item \bacq{1}
+  مجموع ما دُفع في العرض الأول هو
+  \(115\,565{,}569375\) دج، أي \(115\,565{,}57\) دج.
+  \bacmark{0,25}\par
+  كلفته \(15\,565{,}57\) دج بعد التدوير. \bacmark{0,25}\par
+  مجموع دفعات العرض الثاني \(120\,000\) دج، وكلفته
+  \(20\,000\) دج. \bacmark{0,25}\par
+  العرض الأول أقل كلفة بمقدار \(4\,434{,}43\) دج بعد
+  التدوير، لكنه ينتهي في السنة السادسة لا الخامسة.
+  \bacmark{0,25}
+\end{enumerate}
+%%ENDSOL
+
+%%EXO points=07 title="مسألة: دالة ناطقة ومقاربان ومناقشة" idea="دالة مساعدة ومقاربات ومناقشة بيانية"
+\textbf{I)}
+
+لتكن الدالة \(g\) المعرفة على \(\mathbb{R}\) بـ:
+\[
+  g(x)=x^2-2x.
+\]
+
+\begin{enumerate}
+  \item حل المعادلة \(g(x)=0\)، ثم ادرس إشارة \(g(x)\)
+  على \(\mathbb{R}\).
+\end{enumerate}
+
+\textbf{II)}
+
+لتكن الدالة العددية \(f\) المعرفة على
+\(\mathbb{R}\setminus\{1\}\) بـ:
+\[
+  f(x)=x+1+\frac1{x-1}.
+\]
+و\((C_f)\) تمثيلها البياني في المستوي المنسوب إلى المعلم
+المتعامد والمتجانس \((O\,;\vec{i},\vec{j})\).
+
+\begin{enumerate}
+  \setcounter{enumi}{1}
+  \item
+  \begin{enumerate}
+    \item احسب نهايات \(f\) عند \(-\infty\) و\(+\infty\)،
+    وعند \(1\) من اليسار ومن اليمين.
+    \item استنتج معادلتي مستقيمين مقاربين لـ\((C_f)\)،
+    وادرس الوضع النسبي للمنحنى والمقارب المائل.
+  \end{enumerate}
+
+  \item
+  \begin{enumerate}
+    \item بيّن أنه لكل \(x\neq1\):
+    \(f'(x)=\dfrac{g(x)}{(x-1)^2}\).
+    \item شكّل جدول تغيرات \(f\).
+  \end{enumerate}
+
+  \item
+  \begin{enumerate}
+    \item عيّن معادلة المماس لـ\((C_f)\) عند النقطة ذات
+    الفاصلة \(3\).
+    \item ارسم المستقيمين المقاربين، ثم ارسم \((C_f)\).
+  \end{enumerate}
+
+  \item ناقش بيانياً، حسب قيم الوسيط الحقيقي \(m\)، عدد
+  حلول المعادلة \(f(x)=m\) في
+  \(\mathbb{R}\setminus\{1\}\).
+\end{enumerate}
+%%ENDEXO
+%%SOL
+\begin{enumerate}
+  \item \bacq{1}
+  \(g(x)=x(x-2)\)، فحلّا المعادلة هما \(0\) و\(2\).
+  \bacmark{0,5}\par
+  \(g\) موجبة على \(]-\infty\,;0[\cup]2\,;+\infty[\)،
+  وسالبة على \(]0\,;2[\)، وتنعدم عند \(0\) و\(2\).
+  \bacmark{0,5}
+
+  \item \bacq{2}
+  \(\displaystyle\lim_{x\to-\infty}f(x)=-\infty\) و
+  \(\displaystyle\lim_{x\to+\infty}f(x)=+\infty\).
+  \bacmark{0,5}\par
+  \(\displaystyle\lim_{x\to1^-}f(x)=-\infty\) و
+  \(\displaystyle\lim_{x\to1^+}f(x)=+\infty\).
+  \bacmark{0,5}\par
+  المستقيم \(x=1\) مقارب عمودي، والمستقيم
+  \(y=x+1\) مقارب مائل عند \(-\infty\) و\(+\infty\)،
+  لأن
+  \(\displaystyle\lim_{x\to\pm\infty}\bigl[f(x)-(x+1)\bigr]=\lim_{x\to\pm\infty}\dfrac{1}{x-1}=0\). \bacmark{0,5}\par
+  \((C_f)\) تحت المقارب المائل إذا \(x<1\)، وفوقه إذا
+  \(x>1\). \bacmark{0,5}
+
+  \item \bacq{2}
+  \(f'(x)=1-\dfrac1{(x-1)^2}
+  =\dfrac{x^2-2x}{(x-1)^2}
+  =\dfrac{g(x)}{(x-1)^2}\). \bacmark{0,5}\par
+  باستعمال إشارة \(g\)، تكون \(f\) متزايدة على
+  \(]-\infty\,;0]\)، ومتناقصة على \([0\,;1[\) وعلى
+  \(]1\,;2]\)، ومتزايدة على \([2\,;+\infty[\).
+  \bacmark{1}\par
+  \(f(0)=0\) و\(f(2)=4\)، وجدول التغيرات كما يأتي.
+  \bacmark{0,5}
+
+  \begin{center}
+  \begin{LTR}
+  \begin{tikzpicture}
+  \tkzTabInit[lgt=1.3,espcl=1.9]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.5}{$-\infty$,$0$,$1$,$2$,$+\infty$}
+  \tkzTabLine{,+,z,-,d,-,z,+,}
+  \tkzTabVar{-/$-\infty$,+/$0$,-D+/$-\infty$/$+\infty$,-/$4$,+/$+\infty$}
+\end{tikzpicture}
+  \end{LTR}
+  \end{center}
+
+  \item \bacq{1,25}
+  \(f(3)=\dfrac92\) و\(f'(3)=\dfrac34\). معادلة المماس هي
+  \(y=\dfrac34x+\dfrac94\). \bacmark{0,5}\par
+  يُرسم المنحنى باستعمال المقاربين والتغيرات والنقطتين
+  \((0;0)\) و\((2;4)\). \bacmark{0,75}
+
+  \begin{center}
+  \begin{LTR}
+  \begin{tikzpicture}[x=0.58cm,y=0.58cm]
+    \draw[gray!40,dotted,step=1] (-3,-4) grid (4,6);
+    \draw[->,black] (-3.35,0) -- (4.3,0) node[right] {\(x\)};
+    \draw[->,black] (0,-4.3) -- (0,6.35) node[above] {\(y\)};
+
+    \foreach \n in {-3,-2,-1,1,2,3,4}{
+      \draw (\n,-0.07) -- (\n,0.07);
+      \node[below,font=\footnotesize] at (\n,-0.10) {\(\n\)};
+    }
+    \foreach \n in {-4,-3,-2,-1,1,2,3,4,5,6}{
+      \draw (-0.07,\n) -- (0.07,\n);
+      \node[left,font=\footnotesize] at (-0.10,\n) {\(\n\)};
+    }
+    \node[below left] at (0,0) {\(O\)};
+
+    \draw[gray,dashed,line width=0.8pt] (1,-4.15) -- (1,6.15);
+    \draw[gray,dashed,line width=0.8pt] (-3,-2) -- (4,5);
+
+    \begin{scope}
+      \clip (-3.2,-4.1) rectangle (4.1,6.1);
+      \draw[black,line width=1pt,domain=-3.2:0.86,samples=180]
+        plot (\x,{\x+1+1/(\x-1)});
+      \draw[black,line width=1pt,domain=1.24:4.1,samples=180]
+        plot (\x,{\x+1+1/(\x-1)});
+    \end{scope}
+
+    \fill[black] (0,0) circle (1.5pt);
+    \fill[black] (2,4) circle (1.5pt);
+  \end{tikzpicture}
+  \end{LTR}
+  \end{center}
+
+  \item \bacq{0,75}
+  إذا \(m<0\) أو \(m>4\)، يوجد حلان. \bacmark{0,25}\par
+  إذا \(m=0\) أو \(m=4\)، يوجد حل وحيد. \bacmark{0,25}\par
+  إذا \(0<m<4\)، فلا يوجد حل. \bacmark{0,25}
+\end{enumerate}
+%%ENDSOL

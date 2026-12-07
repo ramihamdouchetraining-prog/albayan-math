@@ -1,0 +1,666 @@
+% يولّده studio_import.py من 3as-studio-bac-tajribi-ge-fasl1/sujet.tex — لا تعدّله بل أعد الاستيراد
+\documentclass{bayan-exam}
+\begin{document}
+
+\begin{exercice}[04][اختيار من متعدد: متتاليات وفوائد ونهاية]
+في كل حالة من الحالات الآتية، اختر الإجابة الصحيحة من بين
+الإجابات الثلاث المقترحة، مع تبرير الاختيار.
+
+\begin{enumerate}
+  \item \((u_n)\) متتالية حسابية حدها الأول \(u_0=5\)
+  وأساسها \(3\). قيمة \(u_8\) هي:
+
+  \par \textbf{أ)} \(26\) \qquad \textbf{ب)} \(29\) \qquad \textbf{جـ)} \(32\)
+
+  \item وُضع مبلغ \(50\,000\) دج بفائدة مركبة سنوية نسبتها
+  \(4\%\). قيمة المبلغ بعد سنتين، بالدينار، هي:
+
+  \par \textbf{أ)} \(54\,000\) \qquad \textbf{ب)} \(52\,080\) \qquad \textbf{جـ)} \(54\,080\)
+
+  \item قيمة النهاية
+  \(\displaystyle\lim_{x\to+\infty}\dfrac{3x^2-2}{2x^2+1}\)
+  هي:
+
+  \par \textbf{أ)} \(0\) \qquad \textbf{ب)} \(\dfrac32\) \qquad \textbf{جـ)} \(3\)
+
+  \item قيمة المجموع
+  \(S=3+6+12+\cdots+384\) هي:
+
+  \par \textbf{أ)} \(381\) \qquad \textbf{ب)} \(768\) \qquad \textbf{جـ)} \(765\)
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+  \item الإجابة الصحيحة هي \(29\). \hfill\textbf{(0{,}25 ن)}\par
+  \(u_8=u_0+8\times3=29\). \hfill\textbf{(0{,}75 ن)}
+
+  \item الإجابة الصحيحة هي \(54\,080\) دج.
+  \hfill\textbf{(0{,}25 ن)}\par
+  المبلغ بعد سنتين هو
+  \(50\,000(1{,}04)^2=54\,080\) دج. \hfill\textbf{(0{,}75 ن)}
+
+  \item الإجابة الصحيحة هي \(\dfrac32\).
+  \hfill\textbf{(0{,}25 ن)}\par
+  بقسمة البسط والمقام على \(x^2\)، تؤول النسبة إلى
+  \(\dfrac32\). \hfill\textbf{(0{,}75 ن)}
+
+  \item الإجابة الصحيحة هي \(765\). \hfill\textbf{(0{,}25 ن)}\par
+  الحدود تشكل متتالية هندسية أساسها \(2\)، وعددها \(8\)
+  لأن \(384=3\times2^7\). ومنه
+  \(S=3(2^8-1)=765\). \hfill\textbf{(0{,}75 ن)}
+\end{enumerate}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[04][متتالية تراجعية]
+لتكن المتتالية العددية \((u_n)\) المعرفة بـ:
+\[
+  u_0=0,\qquad
+  u_{n+1}=\frac12u_n+1.
+\]
+
+يمثل الشكل المستقيمين ذوي المعادلتين
+\(y=x\) و\(y=\dfrac12x+1\)، في معلم متعامد ومتجانس.
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=0.9cm,y=0.9cm]
+  \draw[gray!45,dotted,step=1] (0,0) grid (3,3);
+  \draw[->,black] (0,0) -- (3.65,0) node[right] {\(x\)};
+  \draw[->,black] (0,0) -- (0,3.65) node[above] {\(y\)};
+
+  \foreach \n in {1,2,3}{
+    \draw (\n,-0.05) -- (\n,0.05);
+    \node[below] at (\n,-0.08) {\(\n\)};
+    \draw (-0.05,\n) -- (0.05,\n);
+    \node[left] at (-0.08,\n) {\(\n\)};
+  }
+  \node[below left] at (0,0) {\(0\)};
+
+  \draw[black,dashed,line width=0.9pt] (0,0) -- (3.4,3.4);
+  \draw[black,line width=1pt] (0,1) -- (3.4,2.7);
+
+  \draw[black,dashed,line width=0.9pt] (4.05,2.8) -- (4.65,2.8);
+  \node[anchor=west] at (4.75,2.8) {\(y=x\)};
+  \draw[black,line width=1pt] (4.05,2.0) -- (4.65,2.0);
+  \node[anchor=west] at (4.75,2.0) {\(y=\frac12x+1\)};
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{enumerate}
+  \item باستعمال المستقيمين، مثّل على محور الفواصل الحدود
+  \(u_1\) و\(u_2\) و\(u_3\)، مع إظهار خطوط الإنشاء.
+
+  \item أثبت بالتراجع أنه من أجل كل \(n\in\mathbb{N}\):
+  \(0\leq u_n<2\).
+
+  \item ادرس اتجاه تغير المتتالية \((u_n)\)، ثم أثبت أنها
+  متقاربة وعيّن نهايتها.
+
+  \item نضع \(v_n=2-u_n\).
+  \begin{enumerate}
+    \item أثبت أن \((v_n)\) متتالية هندسية، وعيّن أساسها
+    وحدها الأول.
+    \item استنتج عبارة \(u_n\) بدلالة \(n\).
+  \end{enumerate}
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+  \item 
+  يبدأ الإنشاء من \(u_0=0\)، ثم تُستعمل بالتناوب المستقيمات
+  الرأسية والأفقية بين المستقيمين. \hfill\textbf{(0{,}25 ن)}\par
+  نحصل على \(u_1=1\). \hfill\textbf{(0{,}25 ن)}\par
+  \(u_2=1{,}5\). \hfill\textbf{(0{,}25 ن)}\par
+  \(u_3=1{,}75\). \hfill\textbf{(0{,}25 ن)}
+
+  \item 
+  عند \(n=0\)، لدينا \(0\leq u_0<2\). \hfill\textbf{(0{,}25 ن)}\par
+  إذا كان \(0\leq u_n<2\)، فإن
+  \(1\leq u_{n+1}=\dfrac12u_n+1<2\). \hfill\textbf{(0{,}5 ن)}\par
+  إذن الخاصية صحيحة لكل \(n\in\mathbb{N}\). \hfill\textbf{(0{,}25 ن)}
+
+  \item 
+  \(u_{n+1}-u_n=\dfrac{2-u_n}{2}>0\). \hfill\textbf{(0{,}5 ن)}\par
+  المتتالية متزايدة ومحدودة من الأعلى بـ\(2\)، فهي متقاربة.
+  \hfill\textbf{(0{,}25 ن)}\par
+  إذا كانت نهايتها \(\ell\)، فإن
+  \(\ell=\dfrac12\ell+1\)، ومنه \(\ell=2\). \hfill\textbf{(0{,}25 ن)}
+
+  \item 
+  \(v_{n+1}=\dfrac12v_n\) و\(v_0=2\)، فهي هندسية
+  أساسها \(\dfrac12\). \hfill\textbf{(0{,}5 ن)}\par
+  \(v_n=2\left(\dfrac12\right)^n\)، ومنه
+  \(u_n=2-2\left(\dfrac12\right)^n\). \hfill\textbf{(0{,}5 ن)}
+\end{enumerate}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[05][قرض بنكي بأقساط ثابتة ومقارنة عرضين]
+اقترض شخص مبلغ \(100\,000\) دج. يزداد الدين في آخر كل سنة
+بنسبة \(5\%\)، ثم يدفع المقترض \(23\,000\) دج. إذا كان
+المبلغ المستحق بعد إضافة الفائدة أقل من \(23\,000\) دج،
+فإنه يدفع المبلغ المستحق فقط وينتهي القرض.
+
+نرمز بـ\(C_n\) إلى الرصيد الحسابي بعد \(n\) دفعات، إذا
+افترضنا دفع \(23\,000\) دج كل سنة دون توقف. إذا أصبح هذا
+الرصيد سالباً، فإنه لا يمثل ديناً حقيقياً، بل يدل على أن
+الدفعة الافتراضية تجاوزت المبلغ المستحق.
+
+نستعمل القيم الآتية:
+
+\begin{center}
+\begin{LTR}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\(n\) & \(4\) & \(5\) & \(6\) \\
+\hline
+\((1{,}05)^n\) & \(1{,}21550625\) & \(1{,}2762815625\)
+& \(1{,}340095640625\) \\
+\hline
+\end{tabular}
+\end{LTR}
+\end{center}
+
+لا تُقرَّب المبالغ الوسيطة. تُدوَّر النتائج المالية النهائية
+إلى أقرب جزء من مئة دينار.
+
+\begin{enumerate}
+  \item احسب \(C_1\)، ثم بيّن أن
+  \(C_{n+1}=1{,}05C_n-23\,000\).
+
+  \item نضع \(w_n=C_n-460\,000\).
+  \begin{enumerate}
+    \item أثبت أن المتتالية \((w_n)\) هندسية، وعيّن أساسها وحدها الأول.
+    \item استنتج عبارة \(C_n\) بدلالة \(n\).
+  \end{enumerate}
+
+  \item باستعمال الجدول، حدّد عدد الدفعات الكاملة، وسنة
+  انتهاء القرض، وقيمة الدفعة الأخيرة.
+
+  \item احسب الكلفة الإجمالية للقرض، أي مجموع ما دُفع
+  ناقص المبلغ المقترض. يعرض بنك ثانٍ تسديد القرض نفسه
+  بخمس دفعات سنوية قدر كل منها \(24\,000\) دج، دون رسوم
+  أخرى. قارن كلفتي العرضين.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+  \item 
+  بعد إضافة الفائدة الأولى ودفع القسط:
+  \(C_1=100\,000(1{,}05)-23\,000=82\,000\) دج.
+  \hfill\textbf{(0{,}5 ن)}\par
+  في كل سنة يضرب الرصيد في \(1{,}05\)، ثم يُطرح القسط،
+  ومنه \(C_{n+1}=1{,}05C_n-23\,000\). \hfill\textbf{(0{,}5 ن)}
+
+  \item 
+  \(w_{n+1}=C_{n+1}-460\,000=1{,}05w_n\)،
+  فالمتتالية هندسية أساسها \(1{,}05\). \hfill\textbf{(0{,}5 ن)}\par
+  \(w_0=100\,000-460\,000=-360\,000\). \hfill\textbf{(0{,}25 ن)}\par
+  \(w_n=-360\,000(1{,}05)^n\). \hfill\textbf{(0{,}25 ن)}\par
+  إذن \(C_n=460\,000-360\,000(1{,}05)^n\). \hfill\textbf{(0{,}5 ن)}
+
+  \item 
+  من الجدول \(C_5=538{,}6375>0\). \hfill\textbf{(0{,}25 ن)}\par
+  \(C_6=-22\,434{,}430625<0\). \hfill\textbf{(0{,}25 ن)}\par
+  الرصيد الحسابي متناقص، لذا تُدفع خمسة أقساط كاملة وينتهي
+  القرض في السنة السادسة. \hfill\textbf{(0{,}5 ن)}\par
+  الدفعة الأخيرة هي \(1{,}05C_5=565{,}569375\) دج،
+  أي \(565{,}57\) دج بعد التدوير. \hfill\textbf{(0{,}5 ن)}
+
+  \item 
+  مجموع ما دُفع في العرض الأول هو
+  \(115\,565{,}569375\) دج، أي \(115\,565{,}57\) دج.
+  \hfill\textbf{(0{,}25 ن)}\par
+  كلفته \(15\,565{,}57\) دج بعد التدوير. \hfill\textbf{(0{,}25 ن)}\par
+  مجموع دفعات العرض الثاني \(120\,000\) دج، وكلفته
+  \(20\,000\) دج. \hfill\textbf{(0{,}25 ن)}\par
+  العرض الأول أقل كلفة بمقدار \(4\,434{,}43\) دج بعد
+  التدوير، لكنه ينتهي في السنة السادسة لا الخامسة.
+  \hfill\textbf{(0{,}25 ن)}
+\end{enumerate}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[07][مسألة: دالة ناطقة ومقاربان ومناقشة]
+\textbf{I)}
+
+لتكن الدالة \(g\) المعرفة على \(\mathbb{R}\) بـ:
+\[
+  g(x)=x^2-2x.
+\]
+
+\begin{enumerate}
+  \item حل المعادلة \(g(x)=0\)، ثم ادرس إشارة \(g(x)\)
+  على \(\mathbb{R}\).
+\end{enumerate}
+
+\textbf{II)}
+
+لتكن الدالة العددية \(f\) المعرفة على
+\(\mathbb{R}\setminus\{1\}\) بـ:
+\[
+  f(x)=x+1+\frac1{x-1}.
+\]
+و\((C_f)\) تمثيلها البياني في المستوي المنسوب إلى المعلم
+المتعامد والمتجانس \((O\,;\vec{i},\vec{j})\).
+
+\begin{enumerate}
+  \setcounter{enumi}{1}
+  \item
+  \begin{enumerate}
+    \item احسب نهايات \(f\) عند \(-\infty\) و\(+\infty\)،
+    وعند \(1\) من اليسار ومن اليمين.
+    \item استنتج معادلتي مستقيمين مقاربين لـ\((C_f)\)،
+    وادرس الوضع النسبي للمنحنى والمقارب المائل.
+  \end{enumerate}
+
+  \item
+  \begin{enumerate}
+    \item بيّن أنه لكل \(x\neq1\):
+    \(f'(x)=\dfrac{g(x)}{(x-1)^2}\).
+    \item شكّل جدول تغيرات \(f\).
+  \end{enumerate}
+
+  \item
+  \begin{enumerate}
+    \item عيّن معادلة المماس لـ\((C_f)\) عند النقطة ذات
+    الفاصلة \(3\).
+    \item ارسم المستقيمين المقاربين، ثم ارسم \((C_f)\).
+  \end{enumerate}
+
+  \item ناقش بيانياً، حسب قيم الوسيط الحقيقي \(m\)، عدد
+  حلول المعادلة \(f(x)=m\) في
+  \(\mathbb{R}\setminus\{1\}\).
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+  \item 
+  \(g(x)=x(x-2)\)، فحلّا المعادلة هما \(0\) و\(2\).
+  \hfill\textbf{(0{,}5 ن)}\par
+  \(g\) موجبة على \(]-\infty\,;0[\cup]2\,;+\infty[\)،
+  وسالبة على \(]0\,;2[\)، وتنعدم عند \(0\) و\(2\).
+  \hfill\textbf{(0{,}5 ن)}
+
+  \item 
+  \(\displaystyle\lim_{x\to-\infty}f(x)=-\infty\) و
+  \(\displaystyle\lim_{x\to+\infty}f(x)=+\infty\).
+  \hfill\textbf{(0{,}5 ن)}\par
+  \(\displaystyle\lim_{x\to1^-}f(x)=-\infty\) و
+  \(\displaystyle\lim_{x\to1^+}f(x)=+\infty\).
+  \hfill\textbf{(0{,}5 ن)}\par
+  المستقيم \(x=1\) مقارب عمودي، والمستقيم
+  \(y=x+1\) مقارب مائل عند \(-\infty\) و\(+\infty\)،
+  لأن
+  \(\displaystyle\lim_{x\to\pm\infty}\bigl[f(x)-(x+1)\bigr]=\lim_{x\to\pm\infty}\dfrac{1}{x-1}=0\). \hfill\textbf{(0{,}5 ن)}\par
+  \((C_f)\) تحت المقارب المائل إذا \(x<1\)، وفوقه إذا
+  \(x>1\). \hfill\textbf{(0{,}5 ن)}
+
+  \item 
+  \(f'(x)=1-\dfrac1{(x-1)^2}
+  =\dfrac{x^2-2x}{(x-1)^2}
+  =\dfrac{g(x)}{(x-1)^2}\). \hfill\textbf{(0{,}5 ن)}\par
+  باستعمال إشارة \(g\)، تكون \(f\) متزايدة على
+  \(]-\infty\,;0]\)، ومتناقصة على \([0\,;1[\) وعلى
+  \(]1\,;2]\)، ومتزايدة على \([2\,;+\infty[\).
+  \hfill\textbf{(1 ن)}\par
+  \(f(0)=0\) و\(f(2)=4\)، وجدول التغيرات كما يأتي.
+  \hfill\textbf{(0{,}5 ن)}
+
+  \begin{center}
+  \begin{LTR}
+  \begin{tikzpicture}
+  \tkzTabInit[lgt=1.3,espcl=1.9]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.5}{$-\infty$,$0$,$1$,$2$,$+\infty$}
+  \tkzTabLine{,+,z,-,d,-,z,+,}
+  \tkzTabVar{-/$-\infty$,+/$0$,-D+/$-\infty$/$+\infty$,-/$4$,+/$+\infty$}
+\end{tikzpicture}
+  \end{LTR}
+  \end{center}
+
+  \item 
+  \(f(3)=\dfrac92\) و\(f'(3)=\dfrac34\). معادلة المماس هي
+  \(y=\dfrac34x+\dfrac94\). \hfill\textbf{(0{,}5 ن)}\par
+  يُرسم المنحنى باستعمال المقاربين والتغيرات والنقطتين
+  \((0;0)\) و\((2;4)\). \hfill\textbf{(0{,}75 ن)}
+
+  \begin{center}
+  \begin{LTR}
+  \begin{tikzpicture}[x=0.58cm,y=0.58cm]
+    \draw[gray!40,dotted,step=1] (-3,-4) grid (4,6);
+    \draw[->,black] (-3.35,0) -- (4.3,0) node[right] {\(x\)};
+    \draw[->,black] (0,-4.3) -- (0,6.35) node[above] {\(y\)};
+
+    \foreach \n in {-3,-2,-1,1,2,3,4}{
+      \draw (\n,-0.07) -- (\n,0.07);
+      \node[below,font=\footnotesize] at (\n,-0.10) {\(\n\)};
+    }
+    \foreach \n in {-4,-3,-2,-1,1,2,3,4,5,6}{
+      \draw (-0.07,\n) -- (0.07,\n);
+      \node[left,font=\footnotesize] at (-0.10,\n) {\(\n\)};
+    }
+    \node[below left] at (0,0) {\(O\)};
+
+    \draw[gray,dashed,line width=0.8pt] (1,-4.15) -- (1,6.15);
+    \draw[gray,dashed,line width=0.8pt] (-3,-2) -- (4,5);
+
+    \begin{scope}
+      \clip (-3.2,-4.1) rectangle (4.1,6.1);
+      \draw[black,line width=1pt,domain=-3.2:0.86,samples=180]
+        plot (\x,{\x+1+1/(\x-1)});
+      \draw[black,line width=1pt,domain=1.24:4.1,samples=180]
+        plot (\x,{\x+1+1/(\x-1)});
+    \end{scope}
+
+    \fill[black] (0,0) circle (1.5pt);
+    \fill[black] (2,4) circle (1.5pt);
+  \end{tikzpicture}
+  \end{LTR}
+  \end{center}
+
+  \item 
+  إذا \(m<0\) أو \(m>4\)، يوجد حلان. \hfill\textbf{(0{,}25 ن)}\par
+  إذا \(m=0\) أو \(m=4\)، يوجد حل وحيد. \hfill\textbf{(0{,}25 ن)}\par
+  إذا \(0<m<4\)، فلا يوجد حل. \hfill\textbf{(0{,}25 ن)}
+\end{enumerate}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[04][صحيح أم خاطئ مع التبرير]
+أجب بـ \textbf{صحيح} أو \textbf{خاطئ} في كلّ حالة من الحالات الأربع التالية مع التبرير:
+\begin{enumerate}
+    \item لتكن $(v_n)$ متتالية هندسية حدودها موجبة تماماً، حدّها الأوّل $v_0 = 2$ وحدّها الثالث $v_2 = 18$. مجموع الحدود الخمسة الأولى $S = v_0 + v_1 + v_2 + v_3 + v_4$ يساوي $242$.
+    \item المتتالية $(u_n)$ المعرّفة على $\mathbb{N}$ بـ $u_n = \dfrac{3n + 1}{n + 2}$ متناقصة تماماً على $\mathbb{N}$.
+    \item المنحنى $(C_f)$ للدالّة العددية $f$ المعرّفة على $\mathbb{R}\setminus\{2\}$ بـ $f(x) = \dfrac{2x^2 - 3x + 5}{x - 2}$ يقبل المستقيم $(\Delta)$ ذا المعادلة $y = 2x + 1$ مقارباً مائلاً بجوار $+\infty$ و$-\infty$.
+    \item التكلفة الإجمالية لإنتاج $x$ وحدة ($x \in [0\,;20]$) في مؤسّسة تُعطى بـ $C_T(x) = 2x^2 + 10x + 50$. التكلفة الحدّية عند إنتاج $10$ وحدات تساوي $35$.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item \textbf{صحيح.} \hfill\textbf{(0{,}25 ن)}\par
+    لدينا $v_2 = v_0 q^2$ أي $18 = 2q^2$ ومنه $q^2 = 9$؛ وبما أنّ حدود $(v_n)$ موجبة تماماً فإنّ $q = 3$. \hfill\textbf{(0{,}25 ن)}\par
+    ومنه $S = v_0 \dfrac{q^5 - 1}{q - 1} = 2 \cdot \dfrac{3^5 - 1}{3 - 1} = 243 - 1 = 242$. \hfill\textbf{(0{,}5 ن)}
+
+    \item \textbf{خاطئ.} \hfill\textbf{(0{,}25 ن)}\par
+    من أجل كلّ $n\in\mathbb{N}$: $u_{n+1} - u_n = \dfrac{3n + 4}{n + 3} - \dfrac{3n + 1}{n + 2} = \dfrac{(3n^2 + 10n + 8) - (3n^2 + 10n + 3)}{(n + 3)(n + 2)} = \dfrac{5}{(n + 3)(n + 2)} > 0$. \hfill\textbf{(0{,}5 ن)}\par
+    إذن $(u_n)$ متزايدة تماماً على $\mathbb{N}$ (ويُقبل أيضاً المثال المضادّ $u_0 = 0{,}5 < \dfrac{4}{3} = u_1$). \hfill\textbf{(0{,}25 ن)}
+
+    \item \textbf{صحيح.} \hfill\textbf{(0{,}25 ن)}\par
+    من أجل كلّ $x \neq 2$: $f(x) - (2x + 1) = \dfrac{2x^2 - 3x + 5 - (2x + 1)(x - 2)}{x - 2} = \dfrac{7}{x - 2}$. \hfill\textbf{(0{,}5 ن)}\par
+    لدينا $\lim\limits_{x\to +\infty}\dfrac{7}{x - 2} = \lim\limits_{x\to -\infty}\dfrac{7}{x - 2} = 0$، إذن $(\Delta): y = 2x + 1$ مقارب مائل لـ $(C_f)$ بجوار $+\infty$ و$-\infty$. \hfill\textbf{(0{,}25 ن)}
+
+    \item \textbf{خاطئ.} \hfill\textbf{(0{,}25 ن)}\par
+    التكلفة الحدّية هي الدالّة المشتقة للتكلفة الإجمالية: $C_m(x) = C_T'(x) = 4x + 10$. \hfill\textbf{(0{,}5 ن)}\par
+    عند إنتاج $10$ وحدات نجد $C_m(10) = 4(10) + 10 = 50 \neq 35$ (العدد $35$ يمثّل التكلفة المتوسّطة). \hfill\textbf{(0{,}25 ن)}
+\end{enumerate}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[04][مقارنة عقدي أجر بمتتاليتين حسابية وهندسية]
+في سنة $2026$، عُرض على عاملٍ عقدا عملٍ براتب سنويّ ابتدائيّ واحد قدره $500$ ألف دينار جزائري، مع زيادة سنوية تبدأ من السنة الموالية كما يلي:
+\begin{itemize}
+    \item \textbf{العقد الأوّل:} زيادة سنوية ثابتة قدرها $50$ ألف دينار. نرمز بـ $u_n$ للراتب السنوي (بآلاف الدنانير) في سنة $2026 + n$ ($n\in\mathbb{N}$)، حيث $u_0 = 500$.
+    \item \textbf{العقد الثاني:} زيادة سنوية بنسبة $8\%$ من الراتب السنوي للسنة السابقة. نرمز بـ $v_n$ للراتب السنوي (بآلاف الدنانير) في سنة $2026 + n$ ($n\in\mathbb{N}$)، حيث $v_0 = 500$.
+\end{itemize}
+\begin{enumerate}
+    \item احسب $u_1$ و$u_2$، ثم احسب $v_1$ و$v_2$.
+    \item بيّن طبيعة كلّ من المتتاليتين $(u_n)$ و$(v_n)$ محدّداً أساسها، ثم اكتب عبارتي $u_n$ و$v_n$ بدلالة $n$.
+    \item نضع من أجل كلّ $n\in\mathbb{N}$: $S_n = u_0 + u_1 + \dots + u_n$ و$T_n = v_0 + v_1 + \dots + v_n$.\\
+    احسب بدلالة $n$ كلاً من المجموعين $S_n$ و$T_n$.
+    \item يُعطى الجدول التالي للقيم المقرّبة إلى $10^{-4}$:
+    \begin{center}
+    \begin{LTR}
+    \begin{tabular}{|c|c|c|c|c|}
+    \hline
+    $k$ & $6$ & $7$ & $10$ & $11$ \\
+    \hline
+    $(1{,}08)^k$ & $1{,}5869$ & $1{,}7138$ & $2{,}1589$ & $2{,}3316$ \\
+    \hline
+    \end{tabular}
+    \end{LTR}
+    \end{center}
+    \begin{enumerate}
+        \item انطلاقاً من أيّ سنة يصبح الراتب السنوي في العقد الثاني أكبر تماماً من الراتب السنوي في العقد الأوّل؟
+        \item قارن بين المجموعين $S_9$ و$T_9$ ثم بين $S_{10}$ و$T_{10}$، واستنتج أيّ العقدين أوفر للعامل على مدى $10$ سنوات ثم على مدى $11$ سنة.
+    \end{enumerate}
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item للعقد الأوّل: $u_1 = 500 + 50 = 550$ و$u_2 = 550 + 50 = 600$. \hfill\textbf{(0{,}25 ن)}\par
+    للعقد الثاني: $v_1 = 500 \times 1{,}08 = 540$. \hfill\textbf{(0{,}25 ن)}\par
+    و$v_2 = 540 \times 1{,}08 = 583{,}2$. \hfill\textbf{(0{,}25 ن)}
+
+    \item من أجل كلّ $n\in\mathbb{N}$: $u_{n+1} = u_n + 50$، إذن $(u_n)$ متتالية حسابية أساسها $r = 50$. \hfill\textbf{(0{,}25 ن)}\par
+    حدّها العام هو $u_n = u_0 + nr = 500 + 50n$. \hfill\textbf{(0{,}25 ن)}\par
+    ومن أجل كلّ $n\in\mathbb{N}$: $v_{n+1} = 1{,}08 v_n$، إذن $(v_n)$ متتالية هندسية أساسها $q = 1{,}08$. \hfill\textbf{(0{,}25 ن)}\par
+    حدّها العام هو $v_n = v_0 q^n = 500 \times (1{,}08)^n$. \hfill\textbf{(0{,}25 ن)}
+
+    \item للمتتالية الحسابية $(u_n)$: $S_n = \dfrac{n + 1}{2}(u_0 + u_n) = \dfrac{n + 1}{2}(1000 + 50n) = (n + 1)(500 + 25n)$. \hfill\textbf{(0{,}5 ن)}\par
+    للمتتالية الهندسية $(v_n)$: $T_n = v_0 \dfrac{q^{n+1} - 1}{q - 1} = 500 \cdot \dfrac{(1{,}08)^{n+1} - 1}{0{,}08} = 6250\big((1{,}08)^{n+1} - 1\big)$. \hfill\textbf{(0{,}5 ن)}
+
+    \item 
+    \begin{enumerate}
+        \item نضع $d_n = v_n - u_n$. الفرق $d_{n+1} - d_n = 0{,}08 v_n - 50$ متزايد تماماً، و$d_0 = 0$ و$d_6 < 0$، إذن $d_n < 0$ من أجل $1 \le n \le 6$. باستعمال الجدول: $u_6 = 800$ و$v_6 \approx 500 \times 1{,}5869 = 793{,}45 < u_6$؛ ثم $u_7 = 850$ و$v_7 \approx 500 \times 1{,}7138 = 856{,}9 > u_7$. \hfill\textbf{(0{,}25 ن)}\par
+        ابتداءً من $n = 7$ تفوق الزيادة السنوية في $(v_n)$ القيمة $50$ (لأنّ $0{,}08 v_n - 50 > 18 > 0$)؛ إذن يصبح الراتب في العقد الثاني أكبر تماماً انطلاقاً من سنة $2026 + 7 = 2033$. \hfill\textbf{(0{,}25 ن)}
+        \item على مدى $10$ سنوات ($n = 9$): $S_9 = 10(500 + 225) = 7250$ و$T_9 \approx 6250(2{,}1589 - 1) = 7243{,}125$، إذن $T_9 < S_9$. \hfill\textbf{(0{,}25 ن)}\par
+        على مدى $11$ سنة ($n = 10$): $S_{10} = 11(500 + 250) = 8250$ و$T_{10} \approx 6250(2{,}3316 - 1) = 8322{,}5$، إذن $T_{10} > S_{10}$. \hfill\textbf{(0{,}25 ن)}\par
+        نستنتج أنّ العقد الأوّل أوفر على مدى $10$ سنوات، بينما يصبح العقد الثاني أوفر على مدى $11$ سنة. \hfill\textbf{(0{,}25 ن)}
+    \end{enumerate}
+\end{enumerate}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[05][متتالية مساعدة لتطوّر عدد المشتركين]
+تُسيّر مؤسّسة اتصالات خدمة اشتراك سنويّ. في سنة $2026$ بلغ عدد المشتركين $2000$ مشترك. تُشير دراسة تسويقية إلى أنّه في كلّ سنة موالية:
+\begin{itemize}
+    \item يُلغي $20\%$ من المشتركين اشتراكهم؛
+    \item يُسجّل $600$ مشترك جديد.
+\end{itemize}
+نرمز بـ $u_n$ لعدد المشتركين في سنة $2026 + n$ ($n\in\mathbb{N}$)، حيث $u_0 = 2000$.
+\begin{enumerate}
+    \item برّر أنّه من أجل كلّ $n\in\mathbb{N}$: $u_{n+1} = 0{,}8 u_n + 600$، ثم احسب $u_1$ و$u_2$ والنسبة المئوية للتطوّر الإجمالي لعدد المشتركين بين سنتي $2026$ و$2028$.
+    \item نعتبر المتتالية $(v_n)$ المعرّفة على $\mathbb{N}$ بـ $v_n = u_n - 3000$.
+    \begin{enumerate}
+        \item بيّن أنّ $(v_n)$ متتالية هندسية أساسها $0{,}8$، يُطلب تعيين حدّها الأوّل $v_0$.
+        \item عبّر عن $v_n$ بدلالة $n$، ثم استنتج أنّه من أجل كلّ $n\in\mathbb{N}$: $u_n = 3000 - 1000 \times (0{,}8)^n$.
+    \end{enumerate}
+    \item ادرس اتجاه تغيّر المتتالية $(u_n)$، ثم احسب $\lim\limits_{n\to +\infty} u_n$ وفسّر النتيجة اقتصادياً.
+    \item يُعطى الجدول التالي للقيم المقرّبة إلى $10^{-4}$:
+    \begin{center}
+    \begin{LTR}
+    \begin{tabular}{|c|c|c|c|c|}
+    \hline
+    $n$ & $7$ & $8$ & $9$ & $10$ \\
+    \hline
+    $(0{,}8)^n$ & $0{,}2097$ & $0{,}1678$ & $0{,}1342$ & $0{,}1074$ \\
+    \hline
+    \end{tabular}
+    \end{LTR}
+    \end{center}
+    عيّن أصغر رتبة $n$ يتجاوز عندها عدد المشتركين $2850$ مشتركاً، ثم حدّد السنة الموافقة.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item إلغاء $20\%$ يعني الاحتفاظ بنسبة $80\%$ أي ضرب $u_n$ في $0{,}8$، وبإضافة $600$ مشترك جديد نجد $u_{n+1} = 0{,}8 u_n + 600$. \hfill\textbf{(0{,}25 ن)}\par
+    نحسب $u_1 = 0{,}8(2000) + 600 = 2200$ و$u_2 = 0{,}8(2200) + 600 = 2360$. \hfill\textbf{(0{,}25 ن)}\par
+    النسبة المئوية للتطوّر بين $2026$ و$2028$ هي $\dfrac{u_2 - u_0}{u_0} \times 100 = \dfrac{360}{2000} \times 100 = 18\%$ (زيادة بـ $18\%$). \hfill\textbf{(0{,}5 ن)}
+
+    \item 
+    \begin{enumerate}
+        \item من أجل كلّ $n\in\mathbb{N}$: $v_{n+1} = u_{n+1} - 3000 = 0{,}8 u_n + 600 - 3000 = 0{,}8 u_n - 2400 = 0{,}8(u_n - 3000) = 0{,}8 v_n$؛ إذن $(v_n)$ هندسية أساسها $0{,}8$. \hfill\textbf{(0{,}75 ن)}\par
+        حدّها الأوّل هو $v_0 = u_0 - 3000 = 2000 - 3000 = -1000$. \hfill\textbf{(0{,}25 ن)}
+        \item عبارة الحدّ العام هي $v_n = v_0 q^n = -1000 \times (0{,}8)^n$. \hfill\textbf{(0{,}25 ن)}\par
+        بما أنّ $u_n = v_n + 3000$، نستنتج أنّه من أجل كلّ $n\in\mathbb{N}$: $u_n = 3000 - 1000 \times (0{,}8)^n$. \hfill\textbf{(0{,}5 ن)}
+    \end{enumerate}
+
+    \item من أجل كلّ $n\in\mathbb{N}$: $u_{n+1} - u_n = -1000(0{,}8)^{n+1} + 1000(0{,}8)^n = 1000(0{,}8)^n(1 - 0{,}8) = 200(0{,}8)^n > 0$، إذن $(u_n)$ متزايدة تماماً على $\mathbb{N}$. \hfill\textbf{(0{,}5 ن)}\par
+    بما أنّ $-1 < 0{,}8 < 1$ فإنّ $\lim\limits_{n\to +\infty}(0{,}8)^n = 0$، ومنه $\lim\limits_{n\to +\infty} u_n = 3000$. \hfill\textbf{(0{,}5 ن)}\par
+    التفسير الاقتصادي: على المدى الطويل، يستقرّ عدد المشتركين نحو سقف قدره $3000$ مشترك دون تجاوزه. \hfill\textbf{(0{,}25 ن)}
+
+    \item لدينا $u_n > 2850$ تكافئ $3000 - 1000(0{,}8)^n > 2850$، أي $1000(0{,}8)^n < 150$ ومنه $(0{,}8)^n < 0{,}15$. \hfill\textbf{(0{,}5 ن)}\par
+    من الجدول (ولأنّ $(0{,}8)^n$ متناقصة): $(0{,}8)^8 \approx 0{,}1678 > 0{,}15$ بينما $(0{,}8)^9 \approx 0{,}1342 < 0{,}15$، إذن أصغر رتبة هي $n = 9$. \hfill\textbf{(0{,}25 ن)}\par
+    السنة الموافقة هي $2026 + 9 = 2035$. \hfill\textbf{(0{,}25 ن)}
+\end{enumerate}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[07][مسألة: دراسة التكلفة والربح والقرار الأمثل لمؤسّسة إنتاجية]
+\begin{minipage}[t]{0.55\linewidth}
+تنتج مؤسّسة صناعية يومياً كمّية $x$ من مادّة أوّلية، مقدّرة بالأطنان حيث $x \in [0\,;10]$، وتبيع كامل إنتاجها بسعر ثابت $p$ (بآلاف الدنانير للطنّ الواحد).
+
+التكلفة الإجمالية لإنتاج $x$ طناً (مقدّرة بآلاف الدنانير) معرّفة على $[0\,;10]$ بـ:
+\[C_T(x) = 2x^3 - 18x^2 + 60x + 50.\]
+في الشكل المقابل المنسوب إلى معلم متعامد، يمثّل المنحنى $(C_T)$ دالّة التكلفة الإجمالية، ويمثّل المستقيم $(D_R)$ دالّة الإيراد الإجمالي $R(x) = px$ المارّ بالمبدأ $O$ وبالنقطة $M$.
+
+\medskip
+\textbf{I)} \textit{قراءة بيانية ودراسة التكاليف:}
+\begin{enumerate}
+    \item بقراءة بيانية من الشكل المقابل:
+    \begin{enumerate}
+        \item عيّن التكاليف الثابتة $C_T(0)$ وسعر بيع الطنّ الواحد $p$، ثم استنتج عبارة $R(x)$ بدلالة $x$.
+        \item حدّد بيانياً قيمة الربح عند إنتاج $5$ أطنان، والمجال التقريبي لكمّيات الإنتاج التي تحقّق فيها المؤسّسة ربحاً.
+    \end{enumerate}
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=6.6cm, height=5.5cm,
+    axis lines=left,
+    axis line style={->, thick, black},
+    xlabel={$x$ \RL{(طن)}}, ylabel={\RL{(ألف دينار)}},
+    xmin=0, xmax=10.5, ymin=0, ymax=920,
+    xtick={0,2,4,6,8,10},
+    minor x tick num=1,
+    ytick={0,100,200,300,400,500,600,700,800,900},
+    minor y tick num=1,
+    grid=both,
+    grid style={gray!45, densely dotted},
+    tick label style={font=\tiny}
+]
+    \addplot[gray!80!black, very thick, dashed, domain=0:10, samples=2] {60*x};
+    \addplot[black, very thick, domain=0:10, samples=80] {2*x^3 - 18*x^2 + 60*x + 50};
+    \filldraw[black] (axis cs:0,50) circle (1.8pt);
+    \filldraw[black] (axis cs:5,150) circle (1.8pt);
+    \filldraw[black] (axis cs:5,300) circle (2pt);
+    \filldraw[black] (axis cs:10,600) circle (1.8pt);
+    \node[black, font=\scriptsize\bfseries] at (axis cs:4.45, 345) {$M$};
+    \node[gray!80!black, font=\scriptsize\bfseries] at (axis cs:7.0, 505) {$(D_R)$};
+    \node[black, font=\scriptsize\bfseries] at (axis cs:7.35, 165) {$(C_T)$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+\end{minipage}
+
+\begin{enumerate}
+    \setcounter{enumi}{1}
+    \item احسب التكلفة الحدّية $C_m(x) = C_T'(x)$ من أجل كلّ $x \in [0\,;10]$، وبيّن أنّ الدالّة $C_T$ متزايدة تماماً على $[0\,;10]$، ثم عيّن الكمّية التي تكون عندها التكلفة الحدّية أصغر ما يمكن.
+    \item نعرّف التكلفة المتوسّطة $C_M$ على المجال $]0\,;10]$ بـ $C_M(x) = \dfrac{C_T(x)}{x}$.
+    \begin{enumerate}
+        \item احسب $\lim\limits_{x\to 0^+} C_M(x)$ وفسّر النتيجة هندسياً، ثم بيّن أنّه من أجل كلّ $x \in ]0\,;10]$:
+        \[C_M'(x) = \frac{2(x - 5)(2x^2 + x + 5)}{x^2}.\]
+        \item استنتج اتجاه تغيّر الدالّة $C_M$ على $]0\,;10]$ وشكّل جدول تغيّراتها، ثم تحقّق أنّ $C_m(5) = C_M(5)$.
+    \end{enumerate}
+\end{enumerate}
+
+\textbf{II)} \textit{دالّة الربح، عتبة المردودية والقرار الأمثل:}
+نعتبر دالّة الربح اليومي $B$ المعرّفة على $[0\,;10]$ بـ $B(x) = R(x) - C_T(x)$.
+\begin{enumerate}
+    \item تحقّق أنّ $B(x) = -2x^3 + 18x^2 - 50$، ثم ادرس اتجاه تغيّر الدالّة $B$ وشكّل جدول تغيّراتها على $[0\,;10]$.
+    \item بيّن أنّ المعادلة $B(x) = 0$ تقبل في المجال $[0\,;6]$ حلاً وحيداً $\alpha$ (يُسمّى عتبة المردودية) يحقّق $1{,}8 < \alpha < 1{,}9$، وتقبل في المجال $[6\,;10]$ حلاً وحيداً ثانياً $\beta$ يحقّق $8{,}6 < \beta < 8{,}7$.
+    \item استنتج مجال الإنتاج الذي تكون فيه المؤسّسة رابحة، ثم قدّم القرار الأمثل للمؤسّسة (الكمّية الواجب إنتاجها وأعظم ربح بالدينار الجزائري)، وفسّر اقتصادياً لماذا يختلف هذا القرار عن الكمّية التي تُدنّي التكلفة المتوسّطة.
+\end{enumerate}
+\begin{solution}
+\textbf{I)}
+\begin{enumerate}
+    \item 
+    \begin{enumerate}
+        \item من الرسم نقرأ التكاليف الثابتة $C_T(0) = 50$ ألف دينار. \hfill\textbf{(0{,}25 ن)}\par
+        يشمل المستقيم $(D_R)$ النقطتين $O(0\,;0)$ و$M(5\,;300)$، إذن سعر بيع الطنّ الواحد هو $p = \dfrac{300}{5} = 60$ ألف دينار. \hfill\textbf{(0{,}25 ن)}\par
+        ومنه عبارة الإيراد الإجمالي هي $R(x) = 60x$. \hfill\textbf{(0{,}25 ن)}
+        \item عند $x = 5$ نقرأ $R(5) = 300$ و$C_T(5) = 150$، إذن الربح هو $300 - 150 = 150$ ألف دينار. \hfill\textbf{(0{,}25 ن)}\par
+        تحقّق المؤسّسة ربحاً عندما يقع $(D_R)$ فوق $(C_T)$، أي تقريباً على المجال $]1{,}9\,;8{,}7[$ (يُقبل كلّ تقريب سليم). \hfill\textbf{(0{,}25 ن)}
+    \end{enumerate}
+
+    \item من أجل كلّ $x \in [0\,;10]$: $C_m(x) = C_T'(x) = 6x^2 - 36x + 60$. \hfill\textbf{(0{,}25 ن)}\par
+    نكتب $C_m(x) = 6(x^2 - 6x + 10) = 6\big((x - 3)^2 + 1\big) \ge 6 > 0$، إذن $C_T$ متزايدة تماماً على $[0\,;10]$. \hfill\textbf{(0{,}5 ن)}\par
+    تبلغ التكلفة الحدّية أصغر قيمة لها وهي $6$ آلاف دينار عند الكمّية $x = 3$ أطنان. \hfill\textbf{(0{,}25 ن)}
+
+    \item 
+    \begin{enumerate}
+        \item لدينا $\lim\limits_{x\to 0^+} C_T(x) = 50 > 0$ ومنه $\lim\limits_{x\to 0^+} C_M(x) = +\infty$؛ هندسياً محور التراتيب ($x = 0$) مستقيم مقارب عمودي لمنحنى $C_M$. \hfill\textbf{(0{,}25 ن)}\par
+        لكلّ $x \in ]0\,;10]$: $C_M(x) = 2x^2 - 18x + 60 + \dfrac{50}{x}$، ومشتقتها $C_M'(x) = 4x - 18 - \dfrac{50}{x^2} = \dfrac{2(2x^3 - 9x^2 - 25)}{x^2} = \dfrac{2(x - 5)(2x^2 + x + 5)}{x^2}$. \hfill\textbf{(0{,}75 ن)}
+        \item على $]0\,;10]$ لدينا $2x^2 + x + 5 > 0$ و$x^2 > 0$، فإشارة $C_M'(x)$ من إشارة $(x - 5)$: متناقصة تماماً على $]0\,;5]$ ومتزايدة تماماً على $[5\,;10]$، مع $C_M(5) = 30$ و$C_M(10) = 85$.
+        \begin{center}
+        \begin{LTR}
+        \begin{tikzpicture}[x=1cm, y=1cm]
+            \draw[thick, black] (0,0) rectangle (8.4, 2.05);
+            \draw[thick, black] (0,1.52) -- (8.4,1.52);
+            \draw[gray] (0,1.00) -- (8.4,1.00);
+            \draw[thick, black] (1.45,0) -- (1.45,2.05);
+            \draw[thick, black] (1.92,0) -- (1.92,1.52);
+            \draw[thick, black] (2.00,0) -- (2.00,1.52);
+            \node[font=\footnotesize\bfseries] at (0.72, 1.78) {$x$};
+            \node[font=\footnotesize\bfseries] at (0.72, 1.26) {$C_M'(x)$};
+            \node[font=\footnotesize\bfseries] at (0.72, 0.50) {$C_M(x)$};
+            \node[font=\footnotesize] at (1.96, 1.78) {$0$};
+            \node[font=\footnotesize] at (4.95, 1.78) {$5$};
+            \node[font=\footnotesize] at (7.90, 1.78) {$10$};
+            \node[font=\footnotesize] at (3.45, 1.26) {$-$};
+            \node[font=\footnotesize] at (4.95, 1.26) {$0$};
+            \node[font=\footnotesize] at (6.45, 1.26) {$+$};
+            \node[font=\footnotesize] (c1) at (2.35, 0.80) {$+\infty$};
+            \node[font=\footnotesize] (c2) at (4.95, 0.22) {$30$};
+            \node[font=\footnotesize] (c3) at (7.90, 0.80) {$85$};
+            \draw[->, thick, black] (c1) -- (c2);
+            \draw[->, thick, black] (c2) -- (c3);
+        \end{tikzpicture}
+        \end{LTR}
+        \end{center}
+        صحّة جدول تغيّرات الدالّة $C_M$ على $]0\,;10]$. \hfill\textbf{(0{,}5 ن)}\par
+        بالتعويض عند $x = 5$: $C_m(5) = 6(5 - 3)^2 + 6 = 30 = C_M(5)$. \hfill\textbf{(0{,}25 ن)}
+    \end{enumerate}
+\end{enumerate}
+
+\textbf{II)}
+\begin{enumerate}
+    \item من أجل كلّ $x \in [0\,;10]$: $B(x) = 60x - (2x^3 - 18x^2 + 60x + 50) = -2x^3 + 18x^2 - 50$. \hfill\textbf{(0{,}25 ن)}\par
+    الدالّة $B$ قابلة للاشتقاق على $[0\,;10]$ ومشتقتها $B'(x) = -6x^2 + 36x = 6x(6 - x)$. \hfill\textbf{(0{,}25 ن)}\par
+    إذن $B$ متزايدة تماماً على $[0\,;6]$ ومتناقصة تماماً على $[6\,;10]$، مع $B(0) = -50$، $B(6) = 166$ و$B(10) = -250$.
+    \begin{center}
+    \begin{LTR}
+    \begin{tikzpicture}[x=1cm, y=1cm]
+        \draw[thick, black] (0,0) rectangle (8.4, 2.05);
+        \draw[thick, black] (0,1.52) -- (8.4,1.52);
+        \draw[gray] (0,1.00) -- (8.4,1.00);
+        \draw[thick, black] (1.35,0) -- (1.35,2.05);
+        \node[font=\footnotesize\bfseries] at (0.67, 1.78) {$x$};
+        \node[font=\footnotesize\bfseries] at (0.67, 1.26) {$B'(x)$};
+        \node[font=\footnotesize\bfseries] at (0.67, 0.50) {$B(x)$};
+        \node[font=\footnotesize] at (1.92, 1.78) {$0$};
+        \node[font=\footnotesize] at (4.85, 1.78) {$6$};
+        \node[font=\footnotesize] at (7.90, 1.78) {$10$};
+        \node[font=\footnotesize] at (3.40, 1.26) {$+$};
+        \node[font=\footnotesize] at (4.85, 1.26) {$0$};
+        \node[font=\footnotesize] at (6.40, 1.26) {$-$};
+        \node[font=\footnotesize] (d1) at (1.92, 0.22) {$-50$};
+        \node[font=\footnotesize] (d2) at (4.85, 0.80) {$166$};
+        \node[font=\footnotesize] (d3) at (7.85, 0.22) {$-250$};
+        \draw[->, thick, black] (d1) -- (d2);
+        \draw[->, thick, black] (d2) -- (d3);
+    \end{tikzpicture}
+    \end{LTR}
+    \end{center}
+    صحّة جدول تغيّرات الدالّة $B$ على $[0\,;10]$. \hfill\textbf{(0{,}5 ن)}
+
+    \item على $[0\,;6]$: $B$ مستمرّة ومتزايدة تماماً و$B(0) = -50 < 0 < 166 = B(6)$، فبمبرهنة القيم المتوسّطة تقبل $B(x) = 0$ حلاً وحيداً $\alpha \in ]0\,;6[$؛ ولدينا $B(1{,}8) = -3{,}344 < 0$ و$B(1{,}9) = 1{,}262 > 0$، ومنه $1{,}8 < \alpha < 1{,}9$. \hfill\textbf{(0{,}5 ن)}\par
+    على $[6\,;10]$: $B$ مستمرّة ومتناقصة تماماً و$B(6) = 166 > 0 > -250 = B(10)$، فتقبل $B(x) = 0$ حلاً وحيداً ثانياً $\beta \in ]6\,;10[$؛ ولدينا $B(8{,}6) = 9{,}168 > 0$ و$B(8{,}7) = -4{,}586 < 0$، ومنه $8{,}6 < \beta < 8{,}7$. \hfill\textbf{(0{,}5 ن)}
+
+    \item من جدول التغيّرات، تكون المؤسّسة رابحة ($B(x) > 0$) من أجل $x \in ]\alpha\,;\beta[$. \hfill\textbf{(0{,}25 ن)}\par
+    القرار الأمثل هو إنتاج وبيع $6$ أطنان يومياً، ليبلغ أعظم ربح يومي $166$ ألف دينار أي $166\,000$ دج. \hfill\textbf{(0{,}5 ن)}\par
+    يختلف هذا القرار عن $x = 5$ (أدنى تكلفة متوسّطة حيث $B(5) = 150 < 166$) لأنّ التكلفة الحدّية تبقى أصغر من سعر البيع $60$ على المجال $[5\,;6[$ ولا تساويه إلّا عند $x = 6$ ($C_m(6) = 60$). \hfill\textbf{(0{,}25 ن)}
+\end{enumerate}
+\end{solution}
+\end{exercice}
+
+\end{document}

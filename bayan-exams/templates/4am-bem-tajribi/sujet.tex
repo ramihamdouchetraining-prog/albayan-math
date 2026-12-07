@@ -1,0 +1,117 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[cadre]{bayan-exam}
+
+\etablissement{متوسطة ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعتان}
+\titre{امتحان تجريبي لشهادة التعليم المتوسط — مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{center}\bfseries الجزء الأول (12 نقطة)\end{center}
+
+\begin{exercice}[3]
+نعتبر العددين: \quad $A=\sqrt{45}-2\sqrt{20}+\sqrt{80}$ \quad و \quad $B=\left(3-\sqrt5\right)\left(3+\sqrt5\right)$.
+\begin{questions}
+  \item اكتب $A$ على الشكل $a\sqrt5$ حيث $a$ عدد طبيعي.
+  \item بيّن أن $B$ عدد طبيعي، ثم بيّن أن $\dfrac{A^2}{B}$ عدد عشري.
+\end{questions}
+\begin{solution}
+  $A=3\sqrt5-4\sqrt5+4\sqrt5=3\sqrt5$ \pts{1.5}\\
+  $B=9-5=4$ \ و \ $\dfrac{A^2}{B}=\dfrac{45}{4}=11{,}25$ \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3]
+\begin{questions}
+  \item احسب $\operatorname{PGCD}(408;216)$ ثم اختزل الكسر $\dfrac{216}{408}$.
+  \item هل العددان $408$ و $216$ أوليان فيما بينهما؟ علّل.
+\end{questions}
+\begin{solution}
+  $408=1\times216+192$ ، $216=1\times192+24$ ، $192=8\times24$: \ $\operatorname{PGCD}=24$ \ و \ $\dfrac{216}{408}=\dfrac{9}{17}$ \pts{2}\\
+  لا، لأن قاسمهما المشترك الأكبر $24\neq1$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3]
+نعتبر العبارة: \ $E=(x-3)^2-16$.
+\begin{questions}
+  \item حلّل $E$ إلى جداء عاملين.
+  \item حلّ المعادلة $(x-7)(x+1)=0$.
+\end{questions}
+\begin{solution}
+  $E=(x-3-4)(x-3+4)=(x-7)(x+1)$ \pts{1.5}\\
+  $x=7$ أو $x=-1$ \pts{1.5}
+  \begin{masyada}[فخ النشر قبل التحليل وتربيع معامل الجذور التربيعية]
+    \textbf{1) التحليل المباشر بالمتطابقة الثالثة:} عند تحليل العبارة $E = (x-3)^2 - 16$، \textbf{إياك أن تنشر العبارة} إلى $x^2-6x-7$! في السنة الرابعة متوسط، لم تدرس بعد طريقة المميز $\Delta$ لتحليل ثلاثي الحدود، ونشر العبارة سيعقد المسألة دون جدوى. الصواب هو تطبيق المتطابقة الشهيرة الثالثة مباشرة: $A^2 - B^2 = (A-B)(A+B)$ حيث $A = x-3$ و $B = 4$.\\
+    \textbf{2) تربيع معامل الجذر:} عند حساب $A^2$ حيث $A = 3\sqrt{5}$، يجب تربيع المعامل والجذر معاً: $(3\sqrt{5})^2 = 3^2 \times 5 = 9 \times 5 = 45$، والخطأ الشائع هو تربيع الجذر وإهمال المعامل $3 \times 5 = 15$.
+  \end{masyada}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3]
+\cotecote{0.6}{%
+$(\mathcal C)$ دائرة قطرها $[AB]$ حيث $AB=10\,\mathrm{cm}$، و $C$ نقطة منها حيث $AC=6\,\mathrm{cm}$.
+\begin{questions}
+  \item ما نوع المثلث $ABC$؟ علّل، ثم احسب $BC$.
+  \item احسب $\cos\widehat{ABC}$ ثم استنتج قيس الزاوية $\widehat{ABC}$ بالتدوير إلى الوحدة.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.32]
+  \draw[thick] (0,0) circle (5);
+  \coordinate (A) at (-5,0); \coordinate (B) at (5,0); \coordinate (C) at (-1.4,4.8);
+  \draw[thick,bxmain] (A)--(B)--(C)--cycle;
+  \fill (0,0) circle (3pt);
+  \node[left] at (A){$A$}; \node[right] at (B){$B$}; \node[above] at (C){$C$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  $C$ تنتمي إلى الدائرة ذات القطر $[AB]$: المثلث $ABC$ قائم في $C$. \pts{1}\\
+  $BC^2=AB^2-AC^2=100-36=64$ ومنه $BC=8\,\mathrm{cm}$ \pts{1}\\
+  $\cos\widehat{ABC}=\dfrac{BC}{AB}=0{,}8$ ومنه $\widehat{ABC}\approx37^\circ$ \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{center}\bfseries الجزء الثاني: الوضعية الإدماجية (8 نقاط)\end{center}
+
+\begin{exercice}[8][اختيار عرض الهاتف]
+يقترح متعامل للهاتف النقال على أحمد عرضين شهريين:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{العرض (1):} مبلغ جزافي قدره $1500\,$دج مهما كانت مدة المكالمات.
+  \item \textbf{العرض (2):} اشتراك قدره $600\,$دج و $3\,$دج لكل دقيقة مكالمة.
+\end{itemize}
+\begin{questions}
+  \item ما المبلغ الذي يدفعه أحمد في كل عرض إذا تكلّم $200$ دقيقة؟ ثم $400$ دقيقة؟
+  \item نسمي $x$ عدد الدقائق. عبّر بدلالة $x$ عن المبلغ $f(x)$ في العرض (1) والمبلغ $g(x)$ في العرض (2).
+  \item مثّل بيانياً الدالتين $f$ و $g$ في معلم متعامد (على محور الفواصل: $1\,\mathrm{cm}$ لـ $50$ دقيقة،
+        وعلى محور التراتيب: $1\,\mathrm{cm}$ لـ $200\,$دج).
+  \item بقراءة بيانية، عيّن عدد الدقائق الذي يكون من أجله العرضان متساويين، ثم ساعد أحمد على اختيار العرض الأنسب.
+  \item اشترى أحمد هاتفاً ثمنه $24000\,$دج بتخفيض $15\%$. كم دفع؟
+\end{questions}
+\begin{solution}
+  $200$ د: العرض (1) $1500$ دج، العرض (2) $600+600=1200$ دج ؛ \ $400$ د: $1500$ دج و $1800$ دج. \pts{1.5}\\
+  $f(x)=1500$ \ ؛ \ $g(x)=3x+600$ \pts{1.5}
+  \begin{figltr}
+  \begin{tikzpicture}[x=0.02cm,y=0.005cm]
+    \draw[bx grid,xstep=50,ystep=200] (0,0) grid (500,2200);
+    \draw[bx axes] (0,0)--(530,0) node[below left,font=\scriptsize]{$x$};
+    \draw[bx axes] (0,0)--(0,2300);
+    \foreach \x in {100,200,...,500}\node[below,font=\tiny] at (\x,0){$\x$};
+    \foreach \y in {400,800,...,2000}\node[left,font=\tiny] at (0,\y){$\y$};
+    \draw[very thick,bxmain] (0,1500)--(500,1500) node[above left,font=\scriptsize]{$f$};
+    \draw[very thick,bxaccent] (0,600)--(500,2100) node[left,font=\scriptsize]{$g$};
+    \draw[dashed] (300,0)--(300,1500); \fill (300,1500) circle (3pt);
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{2}\\
+  المستقيمان يتقاطعان عند $x=300$: إذا كان أقل من $300$ دقيقة فالعرض (2) أنسب، وإلا فالعرض (1). \pts{2}\\
+  $24000\times(1-0{,}15)=20400\,$دج \pts{1}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

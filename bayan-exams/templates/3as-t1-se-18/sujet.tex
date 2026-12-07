@@ -1,0 +1,194 @@
+\documentclass[classique]{bayan-exam}
+\theme[D97706]{7F1D1D}
+\etablissement{ثانوية .........................}
+\enseignant{الأستاذ(ة) .........................}
+\anneescolaire{2026/2025}
+\niveau{3 علوم تجريبية}
+\duree{ساعتان}
+\titre{اختبار الفصل الأول في الرياضيات — النموذج 18}
+
+\begin{document}
+\newgeometry{top=1.25cm,bottom=1.5cm,left=1.4cm,right=1.4cm,footskip=0.52cm,headheight=14pt,headsep=7pt}
+\makeatletter
+\AddToHook{shipout/background}{\put(0,0){\begin{tikzpicture}[remember picture,overlay]
+  \draw[bxmain,line width=1.2pt] ([xshift=1.0cm,yshift=-1.0cm]current page.north west) -- ([xshift=1.0cm,yshift=0.55cm]current page.south west);
+  \draw[bxmain,line width=1.2pt] ([xshift=-1.0cm,yshift=-1.0cm]current page.north east) -- ([xshift=-1.0cm,yshift=0.55cm]current page.south east);
+  \draw[bxaccent,line width=0.6pt] ([xshift=1.0cm,yshift=0.55cm]current page.south west) -- ([xshift=-1.0cm,yshift=0.55cm]current page.south east);
+\end{tikzpicture}}}
+\def\bx@entete@classique{%
+  \begin{tcolorbox}[enhanced,colback=white,frame hidden,sharp corners,borderline west={2.5pt}{0pt}{bxmain},borderline east={2.5pt}{0pt}{bxmain},
+      left=3mm,right=3mm,top=0.8mm,bottom=0.8mm]
+    {\centering{\bfseries\color{bxmain}\bx@republique}\par{\small\bx@ministere}\par\vspace{2pt}}
+    \renewcommand\arraystretch{1.25}\small
+    \begin{tabularx}{\linewidth}{>{\hsize=1.25\hsize}XX>{\hsize=.75\hsize}X}\toprule\bx@inforows{}\bottomrule\end{tabularx}\par\vspace{3pt}
+    {\centering\large\bfseries\color{bxmain}\bx@fulltitle\par}
+  \end{tcolorbox}\vspace{2pt}}
+\RenewDocumentEnvironment{exercice}{oo}{%
+  \stepcounter{bxexo}\def\bx@tt{\bx@exotitle{#1}{#2}}%
+  \bx@exogap{7pt}\needspace{3\baselineskip}\noindent
+  {\color{bxmain}\bfseries\bx@tt}\par\nopagebreak\vspace{1.5pt}%
+  \leavevmode\tikz\draw[bxaccent,line width=0.9pt](0,0)--(\dimexpr\linewidth-0.9pt\relax,0) node[midway,fill=bxaccent,diamond,inner sep=1.2pt]{};%
+  \par\nobreak\vspace{2pt}}{\par}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\color{bxmain}\bx@titre\ — \bx@niveau\fi}
+\renewcommand\headrule{\ifnum\value{page}>1 {\color{bxmain}\hrule height 0.5pt}\fi}
+\makeatother
+\entete
+
+\begin{exercice}[4][متتالية جذرية ومتتالية مربّعات حسابية]
+نعتبر المتتالية العددية $(u_n)_{n\in\N}$ المعرّفة بحدّها الأوّل $u_0=1$، ومن أجل كلّ $n\in\N$: \ $u_{n+1}=\sqrt{u_n^2+3}$.
+\begin{questions}
+  \item احسب الحدود الثلاثة الأولى الموالية: $u_1$ و $u_2$ و $u_3$.
+  \item أثبت بالتراجع أنّه من أجل كلّ $n\in\N$: \ $u_n \geqslant 1$، ثمّ ادرس اتّجاه تغيّر $(u_n)$.
+  \item نعرّف المتتالية $(v_n)$ على $\N$ بالعبارة \ $v_n=u_n^2$.
+    \begin{harfs}
+      \item برهن أنّ $(v_n)$ متتالية حسابية يُطلب تحديد أساسها $r$ وحدّها الأوّل $v_0$.
+      \item اكتب عبارة $v_n$ ثمّ استنتج عبارة $u_n$ بدلالة $n$.
+    \end{harfs}
+  \item احسب $\lim\limits_{n\to +\infty}u_n$، ثمّ جد بدلالة $n$ المجموع \ $S_n = u_0^2 + u_1^2 + \cdots + u_n^2$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $u_1=\sqrt{1+3}=2$، $u_2=\sqrt{4+3}=\sqrt{7}$، و $u_3=\sqrt{7+3}=\sqrt{10}$. \pts{0.5}
+    \item من أجل $n=0$: $u_0=1\geqslant 1$ محقّقة. نفرض $u_n\geqslant 1$، فنجد $u_n^2+3\geqslant 4$، ومنه $u_{n+1}\geqslant 2 \geqslant 1$.\\
+    من أجل كلّ $n\in\N$: $u_{n+1}-u_n=\dfrac{u_{n+1}^2-u_n^2}{u_{n+1}+u_n}=\dfrac{3}{u_{n+1}+u_n} > 0$ لأنّ $u_n>0$. المتتالية $(u_n)$ متزايدة تماماً على $\N$. \pts{1}
+    \item
+      \begin{harfs}
+        \item $v_{n+1}-v_n=u_{n+1}^2-u_n^2=(u_n^2+3)-u_n^2=3$، فالمتتالية $(v_n)$ حسابية أساسها $r=3$ وحدّها الأوّل $v_0=u_0^2=1$. \pts{0.75}
+        \item لدينا $v_n=1+3n$، وبما أنّ $u_n>0$ فإنّ $u_n=\sqrt{v_n}=\sqrt{3n+1}$. \pts{0.75}
+      \end{harfs}
+    \item $\lim\limits_{n\to+\infty}u_n=\lim\limits_{n\to+\infty}\sqrt{3n+1}=+\infty$. والمجموع هو مجموع حدود متتالية حسابية:
+    \[
+      S_n = \sum_{k=0}^{n}v_k = \dfrac{n+1}{2}(v_0+v_n) = \dfrac{(n+1)(3n+2)}{2}
+    \]
+    \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][استمرارية واشتقاقية دالة مجزّأة عند الصفر]
+لتكن $k$ الدالة المعرّفة على $\R$ كما يلي: \ $k(x)=x^2+2x+1$ إذا كان $x<0$، و $k(x)=\e^{2x}$ إذا كان $x\geqslant 0$.
+\begin{questions}
+  \item ادرس استمرارية الدالة $k$ عند العدد $0$.
+  \item ادرس قابلية اشتقاق الدالة $k$ على اليسار وعلى اليمين عند $0$. هل $k$ قابلة للاشتقاق عند $0$؟ اكتب معادلة المماس لمنحناها عند $0$.
+  \item ادرس اتّجاه تغيّر الدالة $k$ على $\R$ وشكّل جدول تغيّراتها.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item لدينا $k(0)=\e^0=1$، و $\lim\limits_{x\to 0^-}k(x)=\lim\limits_{x\to 0^-}(x^2+2x+1)=1$، و $\lim\limits_{x\to 0^+}k(x)=\lim\limits_{x\to 0^+}\e^{2x}=1=k(0)$؛ إذن $k$ مستمرة عند $0$. \pts{0.75}
+    \item من أجل $x<0$: $\dfrac{k(x)-k(0)}{x-0}=\dfrac{x^2+2x}{x}=x+2\xrightarrow[x\to 0^-]{}2=k'_g(0)$.\\
+    ومن أجل $x>0$: $\dfrac{k(x)-k(0)}{x-0}=\dfrac{\e^{2x}-1}{x}=2\cdot\dfrac{\e^{2x}-1}{2x}\xrightarrow[x\to 0^+]{}2=k'_d(0)$.\\
+    بما أنّ $k'_g(0)=k'_d(0)=2$، فإنّ $k$ قابلة للاشتقاق عند $0$ و $k'(0)=2$، ومعادلة المماس عند $(0\,;\,1)$ هي $y=2x+1$. \pts{1.25}
+    \item على $]-\infty\,;\,0[$: $k'(x)=2x+2$ تنعدم عند $x=-1$ (سالبة على $]-\infty\,;\,-1[$ وموجبة على $]-1\,;\,0[$)، مع $k(-1)=0$. وعلى $[0\,;\,+\infty[$: $k'(x)=2\e^{2x}>0$. إذن $k$ متناقصة تماماً على $]-\infty\,;\,-1]$ ومتزايدة تماماً على $[-1\,;\,+\infty[$.
+    \begin{figltr}
+    \begin{tikzpicture}[scale=0.72,font=\scriptsize]
+      \tkzTabInit[lgt=1.1,espcl=1.45]{$x$/0.7,$k'(x)$/0.7,$k(x)$/1.5}{$-\infty$,$-1$,$+\infty$}
+      \tkzTabLine{,-,z,+,}
+      \tkzTabVar{+/{$+\infty$},-/{$0$},+/{$+\infty$}}
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4][دراسة دالة أسية ومبرهنة القيم المتوسطة]
+نعتبر الدالة $g$ المعرّفة على $\R$ بالعبارة: \ $g(x)=x\e^{-x}+2x-1$. (يُعطى $\e^{-0{,}3}\approx 0{,}74$ و $\e^{-0{,}4}\approx 0{,}67$).
+\begin{questions}
+  \item احسب $\lim\limits_{x\to -\infty}g(x)$ و $\lim\limits_{x\to +\infty}g(x)$.
+  \item
+    \begin{harfs}
+      \item احسب $g'(x)$ و $g''(x)$ من أجل كلّ $x\in\R$.
+      \item ادرس تغيّرات الدالة $g'$، ثمّ استنتج أنّ $g'(x) > 0$ على $\R$ وشكّل جدول تغيّرات الدالة $g$.
+    \end{harfs}
+  \item بيّن أنّ المعادلة $g(x)=0$ تقبل حلاً وحيداً $\beta$ في $\R$، وتحقق أنّ $0{,}3 < \beta < 0{,}4$، ثمّ استنتج إشارة $g(x)$ على $\R$.
+  \item أثبت أنّ المستقيم $(\Delta):\ y=2x-1$ مقارب مائل لمنحنى $g$ بجوار $+\infty$، وعيّن نقطة الانعطاف لمنحنى $g$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item عند $-\infty$: $\lim\limits_{x\to -\infty}x\e^{-x}=-\infty$ و $\lim\limits_{x\to -\infty}(2x-1)=-\infty$، إذن $\lim\limits_{x\to -\infty}g(x)=-\infty$. وعند $+\infty$: بالتزايد المقارن $\lim\limits_{x\to +\infty}x\e^{-x}=0$ ومنه $\lim\limits_{x\to +\infty}g(x)=+\infty$. \pts{0.75}
+    \item
+      \begin{harfs}
+        \item من أجل كلّ $x\in\R$: $g'(x)=(1-x)\e^{-x}+2$، و $g''(x)=-\e^{-x}-(1-x)\e^{-x}=(x-2)\e^{-x}$. \pts{0.5}
+        \item $g''(x)$ سالبة على $]-\infty\,;\,2[$ وموجبة على $]2\,;\,+\infty[$، فـ $g'$ متناقصة على $]-\infty\,;\,2]$ ومتزايدة على $[2\,;\,+\infty[$. قيمتها الصغرى $g'(2)=2-\e^{-2}>0$ (لأنّ $\e^2>1$)، ومنه $g'(x)>0$ دوماً على $\R$ و $g$ متزايدة تماماً على $\R$. \pts{0.75}
+      \end{harfs}
+    \item الدالة $g$ مستمرة ومتزايدة تماماً على $\R$ وتمسح $\R$؛ لدينا $g(0{,}3)=0{,}3\e^{-0{,}3}-0{,}4\approx -0{,}178<0$ و $g(0{,}4)=0{,}4\e^{-0{,}4}-0{,}2\approx 0{,}068>0$، فالحل $\beta$ وحيد في $]0{,}3\,;\,0{,}4[$. الإشارة: $g(x)<0$ على $]-\infty\,;\,\beta[$ و $g(x)>0$ على $]\beta\,;\,+\infty[$. \pts{1.25}
+    \item $\lim\limits_{x\to +\infty}[g(x)-(2x-1)]=\lim\limits_{x\to +\infty}x\e^{-x}=0$، فالمستقيم $y=2x-1$ مقارب مائل بجوار $+\infty$. وتنعدم $g''$ مغيّرة إشارتها عند $2$، فنقطة الانعطاف هي $J(2\,;\,3+2\e^{-2})$. \pts{0.75}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[9][دالة تناظرية ومركز تناظر ومناقشة دورانية]
+لتكن $f$ الدالة العددية المعرّفة على $D_f=\R\setminus\{2\}$ بـ: \ $f(x)=\dfrac{x^2-3x+3}{x-2}$، وليكن $(C_f)$ منحناها البياني في معلم متعامد ومتجانس $\repere$.
+\begin{questions}
+  \item احسب نهايات الدالة $f$ عند حدود مجموعة التعريف $D_f$، وفسّر النتيجة عند $2$ هندسياً.
+  \item عيّن الأعداد الحقيقية $a$ و $b$ و $c$ بحيث يكون من أجل كلّ $x\in D_f$: \ $f(x)=ax+b+\dfrac{c}{x-2}$. استنتج أنّ $(C_f)$ يقبل مستقيماً مقارباً مائلاً $(D)$ وادرس الوضعية النسبية بينهما.
+  \item احسب $f'(x)$ من أجل كلّ $x\in D_f$، ثمّ ادرس اتّجاه تغيّر $f$ وشكّل جدول تغيّراتها.
+  \item برهن أنّ النقطة $\Omega(2\,;\,1)$ مركز تناظر للمنحنى $(C_f)$.
+  \item اكتب معادلة المماس $(T)$ للمنحنى $(C_f)$ عند النقطة ذات الفاصلة $0$.
+  \item ارسم $(D)$ و $(T)$ والمقارب العمودي و $(C_f)$ في المعلم $\repere$.
+  \item ناقش بيانياً، حسب قيم الوسيط الحقيقي $m$، عدد حلول المعادلة \ $f(x)=m(x-2)+1$ \ في $D_f$.
+  \item لتكن $h$ الدالة المعرّفة على $\R\setminus\{-2\,;\,2\}$ بـ $h(x)=f(|x|)$. بيّن أنّ $h$ زوجية، ثمّ ادرس قابلية اشتقاقها عند $0$ واشرح كيفية رسم $(C_h)$ انطلاقاً من $(C_f)$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $\lim\limits_{x\to -\infty}f(x)=-\infty$، $\lim\limits_{x\to +\infty}f(x)=+\infty$، $\lim\limits_{x\to 2^-}f(x)=-\infty$، $\lim\limits_{x\to 2^+}f(x)=+\infty$؛ المستقيم $x=2$ مقارب عمودي لـ $(C_f)$. \pts{1}
+    \item بقسمة إقليدية أو مطابقة: $x^2-3x+3=(x-2)(x-1)+1$، ومنه $f(x)=x-1+\dfrac{1}{x-2}$ ($a=1$، $b=-1$، $c=1$). لدينا $\lim\limits_{x\to\pm\infty}[f(x)-(x-1)]=0$، فالمستقيم $(D):\ y=x-1$ مقارب مائل. إشارة الفرق $\dfrac{1}{x-2}$: $(C_f)$ تحت $(D)$ على $]-\infty\,;\,2[$ وفوقه على $]2\,;\,+\infty[$. \pts{1.25}
+    \item من أجل كلّ $x\neq 2$: $f'(x)=1-\dfrac{1}{(x-2)^2}=\dfrac{(x-1)(x-3)}{(x-2)^2}$. موجبة على $]-\infty\,;\,1[$ و $]3\,;\,+\infty[$ وسالبة على $]1\,;\,2[$ و $]2\,;\,3[$. لدينا $f(1)=-1$ و $f(3)=3$.
+    \begin{figltr}
+    \begin{tikzpicture}[scale=0.70,font=\scriptsize]
+      \tkzTabInit[lgt=1.1,espcl=1.25]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.5}{$-\infty$,$1$,$2$,$3$,$+\infty$}
+      \tkzTabLine{,+,z,-,d,-,z,+,}
+      \tkzTabVar{-/{$-\infty$},+/{$-1$},-D+/{$-\infty$}/{ $+\infty$},-/{$3$},+/{$+\infty$}}
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{1.25}
+    \item من أجل كلّ $x\neq 0$: $2-x\in D_f$ و $2+x\in D_f$، ولدينا:
+    \[
+      \begin{aligned}
+        f(2-x)+f(2+x) &= \left(1-x-\dfrac{1}{x}\right)+\left(1+x+\dfrac{1}{x}\right) \\
+        &= 2 = 2(1)
+      \end{aligned}
+    \]
+    ومنه $\Omega(2\,;\,1)$ مركز تناظر للمنحنى $(C_f)$. \pts{1.25}
+    \item $f(0)=-\dfrac{3}{2}$ و $f'(0)=\dfrac{3}{4}$، فمعادلة المماس $(T)$ هي $y=\dfrac{3}{4}x-\dfrac{3}{2}$. \pts{1}
+    \item التمثيل البياني:
+    \begin{figltr}
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=7.8cm, height=4.6cm,
+        axis lines=middle,
+        axis line style={->, thick},
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-2.5, xmax=6.5, ymin=-5.0, ymax=7.0,
+        xtick={-2,-1,0,1,2,3,4,5,6}, ytick={-4,-2,0,2,4,6},
+        grid=both, grid style={gray!22, thin},
+        tick label style={font=\scriptsize}
+      ]
+        \addplot[bxaccent, thick, dashed, domain=-2.4:6.4, samples=2] {x-1};
+        \node[bxaccent, below right, font=\scriptsize] at (axis cs:4.7,3.6) {$(D)$};
+        \draw[bxpts, thick, dashed] (axis cs:2,-4.8) -- (axis cs:2,6.8);
+        \addplot[darkgray, thick, dotted, domain=-2.2:4.5, samples=2] {0.75*x-1.5};
+        \node[darkgray, below right, font=\scriptsize] at (axis cs:2.8,0.6) {$(T)$};
+        \addplot[bxmain, very thick, domain=-2.4:1.78, samples=65] {x-1+1/(x-2)};
+        \addplot[bxmain, very thick, domain=2.22:6.4, samples=65] {x-1+1/(x-2)};
+        \node[bxmain, above left, font=\scriptsize] at (axis cs:5.2,4.6) {$(C_f)$};
+        \filldraw[bxpts] (axis cs:2,1) circle (1.6pt);
+        \filldraw[bxmain] (axis cs:1,-1) circle (1.5pt);
+        \filldraw[bxmain] (axis cs:3,3) circle (1.5pt);
+      \end{axis}
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{1.25}
+    \item المستقيم $(D_m):\ y=m(x-2)+1$ يدور حول المركز $\Omega(2\,;\,1)$ بمعامل توجيه $m$ (وعند $m=1$ ينطبق على المقارب $(D)$):
+    \begin{harfs}
+      \item إذا كان $m \leqslant 1$: لا يوجد أيّ حلّ في $D_f$.
+      \item إذا كان $m > 1$: يوجد حلّان متمايزان متناظران بالنسبة إلى $2$.
+    \end{harfs}
+    \pts{1}
+    \item مجموعة تعريف $h$ متناظرة بالنسبة إلى $0$ و $h(-x)=f(|-x|)=h(x)$، فـ $h$ زوجية. لدينا $h'_d(0)=f'(0)=\dfrac{3}{4}$ و $h'_g(0)=-f'(0)=-\dfrac{3}{4}$؛ إذن $h$ غير قابلة للاشتقاق عند $0$ والنقطة $\left(0\,;\,-\frac{3}{2}\right)$ نقطة زاوية. يُرسم $(C_h)$ بالاحتفاظ بجزء $(C_f)$ على $[0\,;\,2[\cup]2\,;\,+\infty[$ وتناظره بالنسبة إلى $(Oy)$. \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

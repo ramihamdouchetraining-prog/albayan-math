@@ -1,0 +1,182 @@
+% =====================================================================
+% مكتبة البيان للمواضيع — أرشيف الشهادات
+% بكالوريا 2019، شعبتا آداب وفلسفة ولغات أجنبية: نص الموضوع الرسمي (الديوان الوطني للامتحانات والمسابقات)
+% مرقوناً بـ LaTeX، مع حل مفصّل وسلّم تنقيط من إعداد البيان (ليس التصحيح الرسمي).
+% صرّف بـ XeLaTeX. الحل: صرّف corrige.tex
+% =====================================================================
+\documentclass[bac]{bayan-exam}
+
+\session{2019}
+\niveau{آداب وفلسفة، لغات أجنبية}
+\duree{02 سا و30 د}
+\titre{اختبار في مادة: الرياضيات}
+
+% ترويسة الموضوع الرسمي (بدل ترويسة «البكالوريا التجريبية» في الصنف)
+\makeatletter
+\def\bx@entete@bac{%
+  {\centering\large\bfseries\bx@republique\par\bx@ministere\par الديوان الوطني للامتحانات والمسابقات\par}\vspace{3pt}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries امتحان بكالوريا التعليم الثانوي}{\bfseries الدورة: \bx@session}
+  \bx@bacline{\bfseries الشعبة: \bx@niveau}{}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries\bx@titre}{\bfseries\bx@lblduree: \bx@duree}
+  \hrule height 1.2pt\vspace{3pt}
+  {\centering\small نص الموضوع الرسمي مرقوناً%
+    \ifbx@sol\ — \textbf{الحل وسلّم التنقيط من إعداد منصة البيان، وليسا التصحيح الرسمي}\fi\par}
+  \vspace{4pt}
+  {\centering\bfseries على المترشح أن يختار أحد الموضوعين الآتيين:\par}\vspace{4pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\bx@titre\ / الشعبة: \bx@niveau\ / بكالوريا \bx@session\fi}
+\makeatother
+
+\begin{document}
+\entete
+
+%% =================================================================== الموضوع الأول
+\sujetbac{الأول}
+
+\begin{exercice}[6]
+$a$ و $b$ عددان طبيعيان حيث: $a=2019$ و $b=2969$.
+\begin{questions}
+  \item أ) عيّن باقي القسمة الاقليدية لكل من العددين $a$ و $b$ على $7$. \quad ب) استنتج أن العددين $a$ و $3b$ متوافقان بترديد $7$.
+  \item بيّن أنّ: $9a+b\equiv0\,[7]$.
+  \item تحقق أنّ: $2a\equiv-1\,[7]$ ثم استنتج باقي القسمة الاقليدية للعدد $2^{2969}\times a^{2969}$ على $7$.
+  \item عيّن قيم العدد الطبيعي $n$ حيث: $b^n+an+2\equiv0\,[7]$.
+\end{questions}
+\begin{solution}
+  $2019=7\times288+3$ و $2969=7\times424+1$: الباقيان $3$ و $1$. \pts{1.5}
+  $3b\equiv3\equiv a\,[7]$ \pts{0.75}
+  $9a+b\equiv27+1=28\equiv0\,[7]$ \pts{1}
+  $2a\equiv6\equiv-1\,[7]$ ، ومنه $2^{2969}a^{2969}=(2a)^{2969}\equiv-1\equiv6\,[7]$: الباقي $6$. \pts{1.25}
+  $1+3n+2\equiv0$ أي $3(n+1)\equiv0\,[7]$ ، و $\PGCD(3;7)=1$: $n\equiv6\,[7]$ ، $n=7k+6$ ، $k\in\N$. \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[6]
+$(u_n)$ متتالية عددية معرفة على $\N^*$ بـ: $u_n=\dfrac25n-1$.
+\begin{questions}
+  \item بيّن أنّ المتتالية $(u_n)$ حسابية أساسها $\dfrac25$ يطلب حساب حدها الأول $u_1$.
+  \item عيّن رتبة الحد الذي قيمته $575$.
+  \item احسب قيمة المجموع $S$ حيث: $S=u_1+u_2+\dots+u_{1440}$.
+  \item $(v_n)$ المتتالية المعرفة على $\N^*$ كما يلي: $v_n=4^{5u_n+6}$.\par
+        أ) بيّن أن المتتالية $(v_n)$ هندسية يطلب تعيين أساسها وحدها الأول $v_1$. \quad ب) احسب بدلالة $n$ المجموع: $S_n=v_1+v_2+\dots+v_n$.
+\end{questions}
+\begin{solution}
+  $u_{n+1}-u_n=\dfrac25$ و $u_1=-\dfrac35$ \pts{1}
+  $\frac25n-1=575$ يعطي $n=1440$: الحد ذو الرتبة $1440$. \pts{1}
+  $S=\dfrac{1440\left(u_1+u_{1440}\right)}2=720\left(-\dfrac35+575\right)=413\,568$ \pts{1.5}
+  $5u_n+6=2n+1$ ، فـ $v_n=4^{2n+1}$ و $\dfrac{v_{n+1}}{v_n}=16$: هندسية أساسها $16$ و $v_1=64$. \pts{1.25}
+  $S_n=64\times\dfrac{16^n-1}{15}$ \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[8]
+\textbf{I)} $f$ الدالة المعرفة على $\R-\{-2\}$ بـ: $f(x)=a-\dfrac1{x+2}$ ، حيث $a$ عدد حقيقي. $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد و المتجانس $\repere$.\par
+عيّن قيمة $a$ حتى يقطع المنحنى $(C_f)$ حامل محور التراتيب في النقطة ذات الترتيبة $\dfrac12$.\par
+\textbf{II)} نضع $a=1$.
+\begin{questions}
+  \item أ) احسب $\lim\limits_{\substack{x\to-2\\x<-2}}f(x)$ و $\lim\limits_{\substack{x\to-2\\x>-2}}f(x)$ ، ثم $\lim\limits_{x\to-\infty}f(x)$ و $\lim\limits_{x\to+\infty}f(x)$. \quad ب) فسّر النتائج المحصل عليها بيانيا.
+  \item أ) بيّن أن الدالة $f$ متزايدة تماما على كل من المجالين $]-\infty;-2[$ و $]-2;+\infty[$. \quad ب) شكّل جدول تغيرات الدالة $f$.
+  \item عيّن إحداثيي $A$ نقطة تقاطع المستقيمين المقاربين، ثم بيّن أنها مركز تناظر للمنحنى $(C_f)$.
+  \item اكتب معادلة للمماس $(\Delta)$ للمنحنى $(C_f)$ في النقطة ذات الفاصلة $0$.
+  \item احسب $f(-1)$ ثم ارسم المستقيمين المقاربين والمماس $(\Delta)$ ثمّ المنحنى $(C_f)$.
+  \item حل بيانيا المتراجحة ذات المجهول الحقيقي $x$ التالية: $1\le\dfrac1{x+2}$.
+\end{questions}
+\begin{solution}
+  $f(0)=a-\frac12=\frac12$ ومنه $a=1$. \pts{0.75}
+  $\lim\limits_{-2^-}f=+\infty$ ، $\lim\limits_{-2^+}f=-\infty$ ، $\lim\limits_{\pm\infty}f=1$ \pts{1}
+  المستقيم $x=-2$ مقارب عمودي، والمستقيم $y=1$ مقارب أفقي. \pts{0.75}
+  $f'(x)=\dfrac1{(x+2)^2}>0$ \pts{0.75} ؛ جدول التغيرات: متزايدة على كل مجال، مع النهايات السابقة. \pts{0.75}
+  $A(-2;1)$ ؛ $f(-4-x)+f(x)=2+\dfrac1{x+2}-\dfrac1{x+2}=2=2\times1$ \pts{1}
+  $f(0)=\frac12$ و $f'(0)=\frac14$: $(\Delta):\ y=\dfrac14x+\dfrac12$ \pts{0.75}
+  $f(-1)=0$ \pts{0.25}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.55]
+    \bxrepere{-7}{3}{-4}{5}
+    \draw[thick,dashed] (-2,-4)--(-2,5) (-7,1)--(3,1);
+    \draw[thick,dotted,bxaccent,domain=-4:3] plot (\x,{\x/4+0.5}) node[above,font=\scriptsize]{$(\Delta)$};
+    \draw[bx curve,domain=-7:-2.25,samples=80] plot (\x,{1-1/(\x+2)});
+    \draw[bx curve,domain=-1.8:3,samples=80] plot (\x,{1-1/(\x+2)});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1}
+  $1\le\dfrac1{x+2}\iff f(x)\le0$: $(C_f)$ تحت محور الفواصل أو عليه على $]-2;-1]$ ، فالحلول $]-2;-1]$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\finsujetbac{الأول}
+
+%% =================================================================== الموضوع الثاني
+\sujetbac{الثاني}
+
+\begin{exercice}[6]
+$a$ و $b$ العددان الطبيعيان حيث $a=2019$ ، $b=1441$.
+\begin{questions}
+  \item تحقق أنّ: $a\equiv13\,[17]$.
+  \item بيّن أنّ: $a$ و $b$ متوافقان بترديد $17$ ، ثم استنتج باقي القسمة الإقليدية للعدد $b$ على $17$.
+  \item بيّن أنّ $a\times b\equiv-1\,[17]$ ثمّ استنتج أنّ $3a^2\times b^2+14\equiv0\,[17]$.
+  \item أُدرس تبعا لقيم العدد الطبيعي $n$ بواقي القسمة الإقليدية للعدد $13^n$ على $17$.
+  \item بيّن أنّ: $2019^{1954}+169^{2n}+1441^{2969}-13\equiv0\,[17]$.
+  \item عيّن قيم العدد الطبيعي $n$ التي تحقق: $n+1954^{1962}+16\equiv0\,[17]$.
+\end{questions}
+\begin{solution}
+  $2019=17\times118+13$ \pts{0.75}
+  $1441=17\times84+13$: $b\equiv13\equiv a\,[17]$ ، والباقي $13$. \pts{1}
+  $ab\equiv169=17\times10-1\equiv-1$ ، و $3(ab)^2+14\equiv3+14=17\equiv0\,[17]$ \pts{1}
+  $13\equiv-4$: $13^0\equiv1$ ، $13^1\equiv13$ ، $13^2\equiv16$ ، $13^3\equiv4$ ، $13^4\equiv1\,[17]$: دورية دورها $4$. \pts{1}
+  $1954\equiv2$ و $2969\equiv1\,[4]$ ؛ $169^{2n}=13^{4n}\equiv1$: $16+1+13-13=17\equiv0\,[17]$ \pts{1.25}
+  $1954\equiv-1\,[17]$ فـ $1954^{1962}\equiv1$: $n+17\equiv0$ أي $n=17k$ ، $k\in\N$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[6]
+$(u_n)$ المتتالية الحسابية التي حدها الأول $u_0$ و أساسها $r$.
+\begin{questions}
+  \item علما أنّ: $u_0+u_1+u_2=6$ ، عيّن $u_1$.
+  \item علما أنّ: $2u_0-3u_1=-10$ ، عيّن الحد الأول $u_0$ ، ثم استنتج قيمة $r$ أساس المتتالية $(u_n)$.
+  \item اكتب عبارة الحد العام $u_n$ بدلالة $n$.
+  \item أ) عيّن قيمة $n$ حتى يكون $u_n=2018$. \quad ب) أحسب الحد الخامس عشر للمتتالية $(u_n)$.
+  \item أحسب بدلالة $n$ المجموع $S_n$ حيث: $S_n=u_0+u_1+u_2+\dots+u_n$.
+  \item عيّن العدد الطبيعي $n$ حتى يكون: $S_n=96$.
+\end{questions}
+\begin{solution}
+  $u_0+u_1+u_2=3u_1=6$ ومنه $u_1=2$. \pts{0.75}
+  $2u_0=-10+6=-4$: $u_0=-2$ و $r=u_1-u_0=4$. \pts{1}
+  $u_n=4n-2$ \pts{0.75}
+  $4n-2=2018$ ومنه $n=505$ \pts{0.75} ؛ الحد الخامس عشر هو $u_{14}=54$. \pts{0.75}
+  $S_n=\dfrac{(n+1)\left(u_0+u_n\right)}2=\dfrac{(n+1)(4n-4)}2=2n^2-2$ \pts{1}
+  $2n^2-2=96$ أي $n^2=49$: $n=7$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[8]
+$f$ الدالة العددية المعرفة على $\R$ بـ: $f(x)=2x^3+3x^2-5$ ، $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد و المتجانس $\repere$.
+\begin{questions}
+  \item أحسب نهايتي الدالة $f$ عند $-\infty$ و عند $+\infty$.
+  \item أ) أحسب $f'(x)$ ، ثمّ ادرس إشارتها على $\R$. \quad ب) احسب $f(0)$ و $f(-1)$ ، ثم شكل جدول تغيرات الدالة $f$.
+  \item أ) تحقق أنه: من أجل كل $x$ من $\R$ ، $f(x)=(x-1)\left(2x^2+5x+5\right)$. \quad ب) عيّن نقط تقاطع المنحنى $(C_f)$ مع حامل محور الفواصل.
+  \item بيّن أنّ المنحنى $(C_f)$ يقبل نقطة انعطاف $A$ فاصلتها $\left(-\dfrac12\right)$ ثم أكتب معادلة لـ $(T)$ مماس المنحنى $(C_f)$ عند النقطة $A$.
+  \item أنشئ المماس $(T)$ والمنحنى $(C_f)$.
+  \item حل بيانيا المتراجحة: $f(x)\ge0$.
+\end{questions}
+\begin{solution}
+  $\lim\limits_{-\infty}f=-\infty$ و $\lim\limits_{+\infty}f=+\infty$ \pts{1}
+  $f'(x)=6x^2+6x=6x(x+1)$: موجبة على $]-\infty;-1[\cup]0;+\infty[$ وسالبة على $]-1;0[$. \pts{1}
+  $f(0)=-5$ و $f(-1)=-4$ ؛ $f$ متزايدة على $]-\infty;-1]$ و $[0;+\infty[$ ، متناقصة على $[-1;0]$. \pts{1}
+  $(x-1)\left(2x^2+5x+5\right)=2x^3+3x^2-5$ \pts{0.75}
+  مميز $2x^2+5x+5$ هو $-15<0$: نقطة تقاطع وحيدة $(1;0)$. \pts{0.75}
+  $f''(x)=12x+6$ تنعدم عند $-\frac12$ مغيّرة إشارتها؛ $f\left(-\frac12\right)=-\frac92$ و $f'\left(-\frac12\right)=-\frac32$:
+  $(T):\ y=-\dfrac32x-\dfrac{21}4$ \pts{1.5}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.55]
+    \bxrepere{-3}{2}{-7}{3}
+    \draw[thick,dashed,bxaccent,domain=-1.5:0.8] plot (\x,{-1.5*\x-5.25}) node[right,font=\scriptsize]{$(T)$};
+    \draw[bx curve,domain=-2.15:1.35,samples=100] plot (\x,{2*\x*\x*\x+3*\x*\x-5});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1}
+  $(C_f)$ فوق محور الفواصل أو عليه لـ $x\ge1$: الحلول $[1;+\infty[$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\finsujetbac[]{الثاني}
+\end{document}

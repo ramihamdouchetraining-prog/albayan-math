@@ -1,0 +1,365 @@
+%% =====================================================================
+%% مكتبة البيان للمواضيع — بكالوريا تجريبية 3 — شعبة علوم تجريبية
+%% الموضوع: 3as-bac-se-03
+%% المحرّك: XeLaTeX | لإظهار الحل وسلّم التنقيط: صرّف corrige.tex
+%% =====================================================================
+\documentclass[bac]{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{3 علوم تجريبية}
+\duree{03 سا و30 د}
+\session{جوان 2026}
+\sujetunique
+\titre{اختبار في مادة: الرياضيات}
+
+\begin{document}
+\entete
+
+%% ==================== التمرين الأول (04 نقاط) ====================
+\begin{exercice}[4][المتتاليات العددية واللوغاريتم]
+نعتبر المتتالية العددية $(u_n)$ المعرّفة بـ: $u_0 = \e^3$ ومن أجل كل عدد طبيعي $n$: \ $u_{n+1} = \sqrt{u_n \cdot \e}$.
+\begin{questions}
+  \item برهن بالتراجع أنه من أجل كل عدد طبيعي $n$: \ $u_n > \e$.
+  \item بيّن أن المتتالية $(u_n)$ متناقصة تماماً على $\mathbb{N}$، واستنتج أنها متقاربة.
+  \item نعتبر المتتالية العددية $(v_n)$ المعرّفة على $\mathbb{N}$ بـ: \ $v_n = \ln(u_n) - 1$.
+  \begin{questions}
+    \item أثبت أن $(v_n)$ متتالية هندسية أساسها $\frac{1}{2}$، ويُطلب حساب حدّها الأول $v_0$.
+    \item اكتب عبارة $v_n$ بدلالة $n$، ثم استنتج عبارة $u_n$ بدلالة $n$ واحسب $\lim\limits_{n\to+\infty} u_n$.
+  \end{questions}
+  \item احسب بدلالة $n$ المجموع: \ $S_n = v_0 + v_1 + \dots + v_n$.
+  \item نضع من أجل كل $n \in \mathbb{N}$: \ $P_n = u_0 \times u_1 \times \dots \times u_n$.
+  بيّن أن $\ln(P_n) = S_n + n + 1$، ثم اكتب عبارة $P_n$ بدلالة $n$ واحسب $\lim\limits_{n\to+\infty}\dfrac{\ln P_n}{n}$.
+\end{questions}
+\begin{solution}
+  \khatwa{عناصر الإجابة للتمرين الأول (04 نقاط):}
+  \tadhkir{خواص اللوغاريتم في الجداء والجذور: $\ln(\sqrt{a\cdot b}) = \frac{1}{2}(\ln a + \ln b)$ و $\ln(a_0 \times \dots \times a_n) = \sum \ln(a_k)$.}
+  \textbf{1) البرهان بالتراجع:}
+  نضع $P(n): \ u_n > \e$.
+  من أجل $n=0$: $u_0 = \e^3 > \e$ لأن $3 > 1$، فـ $P(0)$ صحيحة.
+  نفرض أن $u_n > \e$ ونبرهن أن $u_{n+1} > \e$:
+  من الفرض: $u_n > \e \implies u_n \cdot \e > \e^2 \implies \sqrt{u_n \cdot \e} > \sqrt{\e^2} = \e \implies u_{n+1} > \e$.
+  إذن حسب مبدأ الاستدلال بالتراجع: من أجل كل $n \in \mathbb{N}$، $u_n > \e$. \pts{0.5}
+
+  \textbf{2) اتجاه التغير والتقارب:}
+  ندرس إشارة النسبة $\frac{u_{n+1}}{u_n}$:
+  لدينا $\frac{u_{n+1}}{u_n} = \frac{\sqrt{u_n \e}}{u_n} = \sqrt{\frac{\e}{u_n}}$.
+  بما أن $u_n > \e > 0$ فإن $\frac{\e}{u_n} < 1 \implies \sqrt{\frac{\e}{u_n}} < 1 \implies \frac{u_{n+1}}{u_n} < 1$.
+  وحيث إن حدود المتتالية موجبة تماماً، فإن $u_{n+1} < u_n$.
+  إذن المتتالية $(u_n)$ متناقصة تماماً. وبما أنها محدودة من الأسفل بالعدد $\e$، فإنها متقاربة. \pts{0.75}
+
+  \textbf{3) أ) إثبات أن $(v_n)$ هندسية:}
+  \[
+  v_{n+1} = \ln(u_{n+1}) - 1 = \ln(\sqrt{u_n \e}) - 1 = \frac{1}{2}(\ln u_n + \ln \e) - 1 = \frac{1}{2}\ln u_n + \frac{1}{2} - 1 = \frac{1}{2}(\ln u_n - 1) = \frac{1}{2} v_n
+  \]
+  إذن $(v_n)$ هندسية أساسها $q = \frac{1}{2}$، وحدّها الأول $v_0 = \ln(u_0) - 1 = \ln(\e^3) - 1 = 3 - 1 = 2$. \pts{0.75}
+
+  \textbf{ب) عبارة $v_n$ و $u_n$ والنهاية:}
+  عبارة الحد العام: $v_n = v_0 \cdot q^n = 2\left(\frac{1}{2}\right)^n = \left(\frac{1}{2}\right)^{n-1}$.
+  لدينا $v_n = \ln(u_n) - 1 \implies \ln(u_n) = v_n + 1 \implies u_n = \e^{v_n + 1} = \e^{2(1/2)^n + 1}$.
+  بما أن $-1 < \frac{1}{2} < 1$ فإن $\lim\limits_{n\to+\infty} 2(1/2)^n = 0$، ومنه: $\lim\limits_{n\to+\infty} u_n = \e^1 = \e$. \pts{0.75}
+
+  \textbf{4) حساب المجموع $S_n$:}
+  \[
+  S_n = v_0 \frac{1 - q^{n+1}}{1 - q} = 2 \frac{1 - (1/2)^{n+1}}{1 - 1/2} = 4\left(1 - \left(\frac{1}{2}\right)^{n+1}\right)
+  \]
+  \pts{0.5}
+
+  \textbf{5) حساب الجداء $P_n$ والنهاية:}
+  باستعمال خواص اللوغاريتم:
+  \[
+  \ln(P_n) = \ln(u_0 \times u_1 \times \dots \times u_n) = \sum_{k=0}^n \ln(u_k) = \sum_{k=0}^n (v_k + 1) = \sum_{k=0}^n v_k + \sum_{k=0}^n 1 = S_n + (n + 1)
+  \]
+  نعوض $S_n$: $\ln(P_n) = 4\left(1 - (1/2)^{n+1}\right) + n + 1 = n + 5 - 4(1/2)^{n+1}$.
+  وعليه عبارة $P_n$ هي: \ $P_n = \e^{n + 5 - 4(1/2)^{n+1}}$.
+  حساب النهاية: $\frac{\ln P_n}{n} = \frac{n + 5 - 4(1/2)^{n+1}}{n} = 1 + \frac{5}{n} - \frac{4}{n}\left(\frac{1}{2}\right)^{n+1} \xrightarrow[n\to+\infty]{} 1$. \pts{0.75}
+  \begin{masyada}[نسيان الواحد عند فك $\ln(u_k) = v_k + 1$]
+    يخطئ بعض المترشحين بوضع $\ln(P_n) = S_n$ مباشرة ناسين أن $v_k = \ln(u_k) - 1$ وبالتالي $\ln(u_k) = v_k + 1$، فالمجموع يحتوي على إضافة $n+1$ حد مساو لـ 1.
+  \end{masyada}
+\end{solution}
+\end{exercice}
+
+%% ==================== التمرين الثاني (04 نقاط) ====================
+\begin{exercice}[4][الهندسة في الفضاء — المكعب]
+نعتبر مكعباً $ABCDEFGH$ طول ضلعه 1.
+الفضاء منسوب إلى المعلم المتعامد والمتجانس $(A; \vec{AB}, \vec{AD}, \vec{AE})$.
+\begin{questions}
+  \item أَعْطِ إحداثيات النقط $B$، $D$، $E$ و $G$.
+  \item بيّن أن الشعاع $\vec{n}(1; 1; 1)$ ناظمي للمستوي $(BDE)$، واستنتج معادلته الديكارتية: $x + y + z - 1 = 0$.
+  \item
+  \begin{questions}
+    \item اكتب تمثيلاً وسيطياً للمستقيم $(AG)$.
+    \item أثبت أن المستقيم $(AG)$ عمودي على المستوي $(BDE)$، وعيّن إحداثيات نقطة تقاطعهما $K$.
+  \end{questions}
+  \item احسب المسافتين $d(A, (BDE))$ و $d(G, (BDE))$.
+  \item احسب حجم رباعي الوجوه $ABDE$، ثم استنتج مساحة المثلث المتساوي الأضلاع $BDE$.
+\end{questions}
+\begin{solution}
+  \khatwa{عناصر الإجابة للتمرين الثاني (04 نقاط):}
+  \tadhkir{حجم رباعي الوجوه هو $V = \frac{1}{3} \mathcal{B} \times h$. بالنسبة لرباعي الوجوه $ABDE$ القائم في $A$، الحجم هو $V = \frac{1}{6} AB \times AD \times AE$.}
+  \textbf{1) إحداثيات الرؤوس:}
+  في المعلم $(A; \vec{AB}, \vec{AD}, \vec{AE})$ لدينا:
+  $B(1; 0; 0)$ ، $D(0; 1; 0)$ ، $E(0; 0; 1)$ ، $G(1; 1; 1)$. \pts{0.5}
+
+  \textbf{2) ناظمية $\vec{n}$ ومعادلة $(BDE)$:}
+  مركبات شعاعي التوجيه: $\vec{BD}(-1; 1; 0)$ و $\vec{BE}(-1; 0; 1)$.
+  الجداء السلمي:
+  $\vec{n} \cdot \vec{BD} = (1)(-1) + (1)(1) + (1)(0) = -1 + 1 + 0 = 0$.
+  $\vec{n} \cdot \vec{BE} = (1)(-1) + (1)(0) + (1)(1) = -1 + 0 + 1 = 0$.
+  بما أن الشعاعين $\vec{BD}$ و $\vec{BE}$ غير مرتبطين خطياً وعموديان على $\vec{n}$، فإن $\vec{n}(1; 1; 1)$ ناظمي للمستوي $(BDE)$.
+  المعادلة: $1(x) + 1(y) + 1(z) + d = 0$. النقطة $B(1; 0; 0) \in (BDE) \implies 1 + 0 + 0 + d = 0 \implies d = -1$.
+  إذن معادلة $(BDE)$ هي: \ $x + y + z - 1 = 0$. \pts{0.75}
+
+  \textbf{3) أ) التمثيل الوسيطي لـ $(AG)$:}
+  لدينا $A(0; 0; 0)$ و $G(1; 1; 1)$، فالشعاع $\vec{AG}(1; 1; 1)$ موجه لـ $(AG)$:
+  \[
+  \begin{cases}
+    x = t \\
+    y = t \\
+    z = t
+  \end{cases}
+  \quad (t \in \mathbb{R})
+  \]
+  \pts{0.5}
+
+  \textbf{ب) تعامد $(AG)$ و $(BDE)$ وإحداثيات $K$:}
+  شعاع توجيه $(AG)$ هو $\vec{AG}(1; 1; 1) = \vec{n}$، إذن المستقيم $(AG)$ عمودي على المستوي $(BDE)$.
+  نقطة التقاطع $K$: نعوض إحداثيات المستقيم في معادلة المستوي:
+  $t + t + t - 1 = 0 \implies 3t = 1 \implies t = \frac{1}{3}$.
+  إذن إحداثيات $K$ هي: \ $K\left(\frac{1}{3};\, \frac{1}{3};\, \frac{1}{3}\right)$. \pts{0.75}
+
+  \textbf{4) حساب المسافتين:}
+  \[
+  d(A, (BDE)) = \frac{|0 + 0 + 0 - 1|}{\sqrt{1^2 + 1^2 + 1^2}} = \frac{1}{\sqrt{3}} = \frac{\sqrt{3}}{3}
+  \]
+  \[
+  d(G, (BDE)) = \frac{|1 + 1 + 1 - 1|}{\sqrt{3}} = \frac{2}{\sqrt{3}} = \frac{2\sqrt{3}}{3}
+  \]
+  \pts{0.75}
+
+  \textbf{5) حجم $ABDE$ ومساحة المثلث $BDE$:}
+  الأحرف $[AB]$ و $[AD]$ و $[AE]$ متعامدة مثنى مثنى وأطوالها 1:
+  قاعدة المثلث القائم $ABD$ مساحتها $\frac{1}{2} \times 1 \times 1 = \frac{1}{2}$، والارتفاع المتعلق بها هو $AE = 1$.
+  إذن الحجم هو: $V = \frac{1}{3} \times \frac{1}{2} \times 1 = \frac{1}{6}$ وحدة حجم.
+  من جهة أخرى، إذا اعتبرنا $BDE$ هي القاعدة فإن الارتفاع المتعلق بها هو $d(A, (BDE)) = \frac{\sqrt{3}}{3}$:
+  \[
+  V = \frac{1}{3} \mathcal{S}_{BDE} \times d(A, (BDE)) \implies \frac{1}{6} = \frac{1}{3} \mathcal{S}_{BDE} \times \frac{\sqrt{3}}{3} = \frac{\sqrt{3}}{9} \mathcal{S}_{BDE}
+  \]
+  وعليه: \ $\mathcal{S}_{BDE} = \frac{9}{6\sqrt{3}} = \frac{3}{2\sqrt{3}} = \frac{\sqrt{3}}{2}$ وحدة مساحة. \pts{0.75}
+  \begin{masyada}[استعمال المسقط العمودي لحساب المسافة بدلاً من القانون المباشر]
+    يمكن حساب $d(A, (BDE))$ بحساب الطول $AK = \sqrt{(1/3)^2+(1/3)^2+(1/3)^2} = \sqrt{3/9} = \frac{\sqrt{3}}{3}$، لكن قانون المسافة المباشر يوفر وقتاً ويضمن تفادي أخطاء الحساب.
+  \end{masyada}
+\end{solution}
+\end{exercice}
+
+\newpage
+
+%% ==================== التمرين الثالث (04 نقاط) ====================
+\begin{exercice}[4][الأعداد المركبة والتحويلات النقطية]
+في المستوي المركب المنسوب إلى المعلم المتعامد والمتجانس $(O; \vec{u}, \vec{v})$، نعتبر النقط $A$، $B$، $C$ لواحقها:
+$z_A = 2$ ، $z_B = 3 + 2\ii$ ، $z_C = \ii$.
+\begin{questions}
+  \item احسب النسبة $\dfrac{z_C - z_A}{z_B - z_A}$ واكتبها على الشكلين الجبري والأسي.
+  \item استنتج طبيعة المثلث $ABC$.
+  \item عيّن لاحقة النقطة $D$ بحيث يكون الرباعي $ABDC$ مربعاً.
+  \item ليكن $R$ الدوران الذي مركزه $A$ ويحوّل $B$ إلى $C$.
+  \begin{questions}
+    \item عيّن زاوية الدوران $R$، واكتب عبارته المركبة.
+    \item ما هي صورة النقطة $C$ بالدوران $R$؟
+  \end{questions}
+  \item عيّن وطبيعة المجموعة $(\Gamma)$ للنقط $M(z)$ التي تحقق: \ $|z - 2| = \sqrt{5}$.
+\end{questions}
+\begin{solution}
+  \khatwa{عناصر الإجابة للتمرين الثالث (04 نقاط):}
+  \tadhkir{إذا كانت $\frac{z_C - z_A}{z_B - z_A} = \ii = \e^{\ii \frac{\pi}{2}}$ فإن المثلث $ABC$ قائم ومتساوي الساقين في $A$.}
+  \textbf{1) حساب النسبة والشكل الأسي:}
+  $z_B - z_A = 3 + 2\ii - 2 = 1 + 2\ii$.
+  $z_C - z_A = \ii - 2 = -2 + \ii$.
+  \[
+  \frac{z_C - z_A}{z_B - z_A} = \frac{-2 + \ii}{1 + 2\ii} = \frac{(-2 + \ii)(1 - 2\ii)}{1^2 + 2^2} = \frac{-2 + 4\ii + \ii + 2}{5} = \frac{5\ii}{5} = \ii
+  \]
+  الشكل الأسي: $\dfrac{z_C - z_A}{z_B - z_A} = \e^{\ii \frac{\pi}{2}}$. \pts{0.75}
+
+  \textbf{2) طبيعة المثلث $ABC$:}
+  لدينا $\left|\frac{z_C - z_A}{z_B - z_A}\right| = |\ii| = 1 \implies \frac{AC}{AB} = 1 \implies AB = AC$.
+  و $\arg\left(\frac{z_C - z_A}{z_B - z_A}\right) = \arg(\ii) = \frac{\pi}{2} \pmod{2\pi} \implies (\vec{AB}, \vec{AC}) = \frac{\pi}{2} \pmod{2\pi}$.
+  إذن المثلث $ABC$ قائم ومتساوي الساقين في $A$. \pts{0.75}
+
+  \textbf{3) تعيين لاحقة النقطة $D$:}
+  ليكون $ABDC$ مربعاً يلزم ويكفي أن يكون $\vec{AD} = \vec{AB} + \vec{AC}$:
+  $z_D - z_A = (z_B - z_A) + (z_C - z_A) = (1 + 2\ii) + (-2 + \ii) = -1 + 3\ii$.
+  إذن: $z_D = z_A - 1 + 3\ii = 2 - 1 + 3\ii = 1 + 3\ii$. \pts{0.75}
+
+  \textbf{4) أ) زاوية الدوران $R$ وعبارته المركبة:}
+  بما أن $R(A) = A$ و $R(B) = C$ مع $\frac{z_C - z_A}{z_B - z_A} = \e^{\ii \frac{\pi}{2}}$، فإن زاوية الدوران هي $\theta = \frac{\pi}{2}$.
+  العبارة المركبة:
+  $z' - z_A = \e^{\ii \frac{\pi}{2}}(z - z_A) \implies z' - 2 = \ii(z - 2) \implies z' = \ii z + 2 - 2\ii$. \pts{0.5}
+
+  \textbf{ب) صورة النقطة $C$ بالدوران $R$:}
+  نحسب لاحقة النقطة $C' = R(C)$:
+  $z_{C'} = \ii(z_C) + 2 - 2\ii = \ii(\ii) + 2 - 2\ii = -1 + 2 - 2\ii = 1 - 2\ii$.
+  وهي النقطة النظيرة لـ $B$ بالنسبة للمركز $A$ لأن $\frac{z_B + z_{C'}}{2} = \frac{(3+2\ii) + (1-2\ii)}{2} = \frac{4}{2} = 2 = z_A$. \pts{0.5}
+
+  \textbf{5) تعيين المجموعة $(\Gamma)$:}
+  المساواة $|z - 2| = \sqrt{5}$ تكافئ $|z - z_A| = \sqrt{5}$ أي المسافة $AM = \sqrt{5}$.
+  ولاحظ أن $AB = |1 + 2\ii| = \sqrt{1^2+2^2} = \sqrt{5}$، و $AC = |-2+\ii| = \sqrt{5}$.
+  إذن $(\Gamma)$ هي الدائرة التي مركزها النقطة $A(2)$ ونصف قطرها $r = \sqrt{5}$، وهي تشمل النقطتين $B$ و $C$. \pts{0.75}
+  \begin{masyada}[الخطأ في حساب الجداء المرافق عند تبسيط الكسر المركب]
+    عند ضرب البسط والمقام في مرافق المقام $(1-2\ii)$، يجب الانتباه إلى أن $\ii \times (-2\ii) = -2\ii^2 = +2$، فالخطأ في إشارة $-2\ii^2$ يغير النتيجة تماماً.
+  \end{masyada}
+\end{solution}
+\end{exercice}
+
+%% ==================== التمرين الرابع: المسألة (08 نقاط) ====================
+\begin{exercice}[8][مسألة شاملة في الدالة الأسية الكسرية والحساب التكاملي]
+\textbf{الجزء الأول:}
+نعتبر الدالة العددية $g$ المعرّفة على $\mathbb{R}$ بـ: \ $g(x) = \e^x + x + 1$.
+\begin{questions}
+  \item احسب نهايتي الدالة $g$ عند $-\infty$ وعند $+\infty$، وادرس اتجاه تغيّرها على $\mathbb{R}$.
+  \item بيّن أن المعادلة $g(x) = 0$ تقبل حلاً وحيداً $\alpha$ في $\mathbb{R}$، ثم تحقّق أن: \ $-1{,}28 < \alpha < -1{,}27$.
+  \item استنتج إشارة $g(x)$ على $\mathbb{R}$.
+\end{questions}
+\textbf{الجزء الثاني:}
+نعتبر الدالة $f$ المعرّفة على $\mathbb{R}$ بـ: \ $f(x) = \dfrac{x}{1 + \e^{-x}}$، و $(C_f)$ تمثيلها البياني في معلم متعامد ومتجانس $(O; \vec{\imath}, \vec{\jmath})$.
+\begin{questions}
+  \item احسب $\lim\limits_{x\to-\infty} f(x)$ وفسّر النتيجة هندسياً، ثم احسب $\lim\limits_{x\to+\infty} f(x)$.
+  \item
+  \begin{questions}
+    \item بيّن أنه من أجل كل $x \in \mathbb{R}$: \ $f'(x) = \dfrac{\e^x g(x)}{(\e^x + 1)^2}$.
+    \item استنتج اتجاه تغيّر الدالة $f$ وشكّل جدول تغيّراتها.
+  \end{questions}
+  \item أثبت أن: \ $f(\alpha) = \alpha + 1$، ثم استنتج حصراً لـ $f(\alpha)$.
+  \item
+  \begin{questions}
+    \item بيّن أن المستقيم $(\Delta)$ ذا المعادلة $y = x$ مقارب مائل للمنحنى $(C_f)$ عند $+\infty$.
+    \item ادرس الوضع النسبي للمنحنى $(C_f)$ بالنسبة إلى المستقيم المقارب $(\Delta)$.
+  \end{questions}
+  \item
+  \begin{questions}
+    \item أثبت أن الدالة $h(x) = f(x) - \frac{1}{2}x$ دالة زوجية.
+    \item اكتب معادلة المماس $(T)$ للمنحنى $(C_f)$ عند المبدأ $O(0; 0)$.
+  \end{questions}
+  \item أنشئ المستقيمين المقاربين، المماس $(T)$ والمنحنى $(C_f)$.
+  \item
+  \begin{questions}
+    \item بيّن أنه من أجل كل $x \ge 0$: \ $\frac{1}{2}x \le f(x) \le x$.
+    \item استنتج حصراً للتكامل: \ $I = \int_0^2 f(x) \dx$.
+  \end{questions}
+\end{questions}
+\begin{solution}
+  \khatwa{عناصر الإجابة للتمرين الرابع (08 نقاط):}
+  \tadhkir{تكون الدالة زوجية إذا كان مجال تعريفها متناظراً بالنسبة إلى الصفر وكان $f(-x)=f(x)$، وحصر التكامل يستنتج مباشرة من مكاملة أطراف حصر الدالة مع الحفاظ على الترتيب.}
+  \textbf{الجزء الأول (دراسة إشارة $g$):}
+  \textbf{1) النهايات واتجاه التغير:}
+  $\lim\limits_{x\to-\infty} g(x) = 0 + (-\infty) + 1 = -\infty$ ، $\lim\limits_{x\to+\infty} g(x) = +\infty + (+\infty) + 1 = +\infty$.
+  الدالة $g$ قابلة للاشتقاق على $\mathbb{R}$: $g'(x) = \e^x + 1 > 0$ لجميع $x \in \mathbb{R}$.
+  إذن الدالة $g$ متزايدة تماماً على $\mathbb{R}$. \pts{0.5}
+
+  \textbf{2) مبرهنة القيم المتوسطة:}
+  الدالة $g$ مستمرة ومتزايدة تماماً على $[-1{,}28; -1{,}27]$.
+  $g(-1{,}28) = \e^{-1{,}28} - 1{,}28 + 1 \approx 0{,}2780 - 0{,}28 = -0{,}0020 < 0$.
+  $g(-1{,}27) = \e^{-1{,}27} - 1{,}27 + 1 \approx 0{,}2808 - 0{,}27 = +0{,}0108 > 0$.
+  بما أن $g(-1{,}28) \times g(-1{,}27) < 0$، فإنه حسب مبرهنة القيم المتوسطة يوجد حل وحيد $\alpha$ بحيث $g(\alpha) = 0$ و $-1{,}28 < \alpha < -1{,}27$. \pts{0.75}
+
+  \textbf{3) إشارة $g(x)$:}
+  بما أن $g$ متزايدة تماماً وتنعدم عند $\alpha$:
+  على $]-\infty; \alpha[$: $g(x) < 0$.
+  على $]\alpha; +\infty[$: $g(x) > 0$.
+  وعند $\alpha$: $g(\alpha) = 0$. \pts{0.5}
+
+  \textbf{الجزء الثاني (دراسة الدالة $f$):}
+  \textbf{1) النهايات والتفسير الهندسي:}
+  نلاحظ أن $f(x) = \frac{x}{1+\e^{-x}} = \frac{x\e^x}{\e^x + 1}$.
+  عند $-\infty$: $\lim\limits_{x\to-\infty} x\e^x = 0$ (تزايد مقارن) و $\lim\limits_{x\to-\infty}(\e^x+1) = 1$، إذن $\lim\limits_{x\to-\infty} f(x) = 0$.
+  التفسير الهندسي: المستقيم ذو المعادلة $y = 0$ (محور الفواصل) مقارب أفقي للمنحنى $(C_f)$ بجوار $-\infty$.
+  عند $+\infty$: $\lim\limits_{x\to+\infty}(1+\e^{-x}) = 1 + 0 = 1$، ومنه $\lim\limits_{x\to+\infty} f(x) = +\infty$. \pts{0.5}
+
+  \textbf{2) أ) إثبات أن $f'(x) = \frac{\e^x g(x)}{(\e^x+1)^2}$:}
+  نشتق العبارة $f(x) = \frac{x\e^x}{\e^x + 1}$:
+  \[
+  f'(x) = \frac{(\e^x + x\e^x)(\e^x + 1) - x\e^x(\e^x)}{(\e^x + 1)^2} = \frac{\e^{2x} + \e^x + x\e^{2x} + x\e^x - x\e^{2x}}{(\e^x + 1)^2} = \frac{\e^{2x} + (x+1)\e^x}{(\e^x + 1)^2} = \frac{\e^x(\e^x + x + 1)}{(\e^x + 1)^2} = \frac{\e^x g(x)}{(\e^x + 1)^2}
+  \]
+  \pts{0.5}
+
+  \textbf{ب) اتجاه التغير وجدول التغيرات:}
+  بما أن $\e^x > 0$ و $(\e^x+1)^2 > 0$ فإن إشارة $f'(x)$ من إشارة $g(x)$:
+  على $]-\infty; \alpha]$: $f'(x) \le 0$ فالدالة $f$ متناقصة تماماً.
+  على $[\alpha; +\infty[$: $f'(x) \ge 0$ فالدالة $f$ متزايدة تماماً.
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.75]
+    \tkzTabInit[lgt=1.5,espcl=2.5]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.5}{$-\infty$,$\alpha$,$+\infty$}
+    \tkzTabLine{,-,z,+,}
+    \tkzTabVar{+/$0$,-/$f(\alpha)$,+/$+\infty$}
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{0.75}
+
+  \textbf{3) إثبات أن $f(\alpha) = \alpha + 1$ وحصرها:}
+  لدينا $g(\alpha) = 0 \iff \e^\alpha + \alpha + 1 = 0 \iff \e^\alpha = -(\alpha + 1)$.
+  نعوض في عبارة $f(\alpha) = \frac{\alpha\e^\alpha}{\e^\alpha + 1}$:
+  \[
+  f(\alpha) = \frac{\alpha[-(\alpha+1)]}{-(\alpha+1)+1} = \frac{-\alpha(\alpha+1)}{-\alpha} = \alpha + 1
+  \]
+  الحصر: من $-1{,}28 < \alpha < -1{,}27$ بإضافة $1$ نجد: \ $-0{,}28 < f(\alpha) < -0{,}27$. \pts{0.75}
+
+  \textbf{4) أ) المقارب المائل $(\Delta)$:}
+  لدينا $f(x) - x = \frac{x}{1+\e^{-x}} - x = x\left(\frac{1 - 1 - \e^{-x}}{1+\e^{-x}}\right) = \frac{-x\e^{-x}}{1+\e^{-x}} = \frac{-x}{\e^x + 1}$.
+  عند $+\infty$: $\lim\limits_{x\to+\infty}\frac{-x}{\e^x+1} = \lim\limits_{x\to+\infty}\frac{-x/\e^x}{1+\e^{-x}} = 0$.
+  إذن المستقيم $(\Delta): y = x$ مقارب مائل للمنحنى $(C_f)$ بجوار $+\infty$. \pts{0.5}
+
+  \textbf{ب) الوضع النسبي:}
+  إشارة الفرق $f(x) - x = \frac{-x}{\e^x + 1}$ من إشارة $-x$ لأن $\e^x + 1 > 0$:
+  على $]-\infty; 0[$: الفرق موجب، إذن $(C_f)$ يقع تماماً فوق $(\Delta)$.
+  على $]0; +\infty[$: الفرق سالب، إذن $(C_f)$ يقع تماماً تحت $(\Delta)$.
+  نقطة التقاطع هي مبدأ المعلم $O(0; 0)$. \pts{0.5}
+
+  \textbf{5) أ) إثبات أن $h$ دالة زوجية:}
+  $h(x) = f(x) - \frac{1}{2}x = \frac{x\e^x}{\e^x + 1} - \frac{1}{2}x = x\left[\frac{\e^x - \frac{1}{2}\e^x - \frac{1}{2}}{\e^x + 1}\right] = \frac{x}{2}\frac{\e^x - 1}{\e^x + 1}$.
+  مجموعة التعريف $\mathbb{R}$ متناظرة بالنسبة إلى 0.
+  \[
+  h(-x) = \frac{-x}{2}\frac{\e^{-x} - 1}{\e^{-x} + 1} = \frac{-x}{2}\frac{\frac{1-\e^x}{\e^x}}{\frac{1+\e^x}{\e^x}} = \frac{-x}{2}\frac{1 - \e^x}{1 + \e^x} = \frac{x}{2}\frac{\e^x - 1}{\e^x + 1} = h(x)
+  \]
+  إذن الدالة $h$ زوجية. \pts{0.5}
+
+  \textbf{ب) معادلة المماس $(T)$ عند $O(0; 0)$:}
+  $f(0) = 0$ و $f'(0) = \frac{\e^0 g(0)}{(\e^0+1)^2} = \frac{1(2)}{4} = \frac{1}{2}$.
+  المعادلة: $(T): y = f'(0)(x - 0) + f(0) = \frac{1}{2}x$. \pts{0.5}
+
+  \textbf{6) رسم المنحنى والمستقيمات:}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.75]
+    \draw[->] (-3.5,0) -- (4.5,0) node[right] {\scriptsize $x$};
+    \draw[->] (0,-1) -- (0,4.5) node[above] {\scriptsize $y$};
+    \draw[gray!30,dashed] (-3.5,-1) grid (4.5,4.5);
+    \node[below left] at (0,0) {\scriptsize $O$};
+    \draw[thick,blue,domain=-1:4] plot (\x, {\x}) node[above left] {\scriptsize $(\Delta)$};
+    \draw[thick,orange,domain=-2:4] plot (\x, {0.5*\x}) node[right] {\scriptsize $(T)$};
+    \draw[very thick,red,domain=-3.5:4,samples=100] plot (\x, {\x/(1 + exp(-\x))});
+    \node[red] at (3.5,3) {\scriptsize $(C_f)$};
+    \fill[black] (-1.278,-0.278) circle (1.5pt) node[below] {\scriptsize $(\alpha,f(\alpha))$};
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{0.75}
+
+  \textbf{7) أ) الحصر للمقادير الموجبة:}
+  من أجل كل $x \ge 0$: لدينا $0 < \e^{-x} \le 1 \implies 1 \le 1 + \e^{-x} \le 2$.
+  بالمقلوب: $\frac{1}{2} \le \frac{1}{1 + \e^{-x}} \le 1$.
+  بما أن $x \ge 0$، بالضرب في $x$ نجد: \ $\frac{1}{2}x \le \frac{x}{1 + \e^{-x}} \le x$ أي $\frac{1}{2}x \le f(x) \le x$. \pts{0.5}
+
+  \textbf{ب) حصر التكامل $I$:}
+  بالمكاملة على المجال $[0; 2]$:
+  \[
+  \int_0^2 \frac{1}{2}x \dx \le \int_0^2 f(x) \dx \le \int_0^2 x \dx
+  \]
+  لدينا: $\int_0^2 \frac{1}{2}x \dx = \left[\frac{x^2}{4}\right]_0^2 = \frac{4}{4} = 1$.
+  و $\int_0^2 x \dx = \left[\frac{x^2}{2}\right]_0^2 = \frac{4}{2} = 2$.
+  إذن: \ $1 \le I \le 2$. \pts{0.5}
+  \begin{masyada}[استعمال المقلوب مع المتراجحات]
+    عند الانتقال من $1 \le 1 + \e^{-x} \le 2$ إلى المقلوب، تنقلب أطراف المتراجحة لتصبح $\frac{1}{2} \le \frac{1}{1+\e^{-x}} \le 1$. الخطأ الشائع هو الحفاظ على نفس الترتيب دون قلب الحدود.
+  \end{masyada}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

@@ -1,0 +1,89 @@
+%% =====================================================================
+%%  مكتبة البيان للمواضيع — اختبار تجريبي للسنة الأولى ثانوي (الفصل الثاني)
+%%  المصدر: كتاب «البيان» للسنة الأولى ثانوي — الفصل الثاني، الموضوع التجريبي 6
+%%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+%%  غيّر اسم المؤسسة واسمك أدناه؛ والتصميم من خيارات \documentclass:
+%%    classique | couleur | cadre | colonnes | bac   (و \theme{HEX} للون)
+%% =====================================================================
+%% الحل المفصّل (بيئة hall) يظهر في التصحيح فقط، وكذلك علامات \nuqta.
+\documentclass[couleur]{bayan-exam}
+\theme[E9A93B]{A4462A}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{جذع مشترك علوم وتكنولوجيا}
+\duree{ساعتان}
+\titre{الاختبار التجريبي السادس — الفصل الثاني}
+
+\begin{document}
+\entete
+
+\begin{exercice}[5][الحساب الشعاعي دون معلم]
+$ABCD$ متوازي أضلاع. نضع $\vec u=\vect{AB}$ و $\vec v=\vect{AD}$، ونعرّف $E$ و $F$ بـ $\vect{AE}=\frac32\vect{AB}$ و $\vect{AF}=3\vect{AD}$.
+\begin{enumerate}
+\item عبّر عن $\vect{CE}$ و $\vect{CF}$ بدلالة $\vec u$ و $\vec v$، واستنتج أن $C$ و $E$ و $F$ على استقامة واحدة. \nuqta{3}
+\item بسّط $\vect{AB}+\vect{DA}+\vect{CD}$. \nuqta{1}
+\item $K$ منتصف $[EF]$: عبّر عن $\vect{AK}$ بدلالة $\vec u$ و $\vec v$. \nuqta{1}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[6][طاليس والتشابه]
+$ABC$ مثلث مع $AB=10$ و $AC=15$ و $BC=12$. $M\in[AB]$ و $N\in[AC]$ مع $AM=4$ و $AN=6$.
+\begin{enumerate}
+\item بيّن أن $(MN)\parallel(BC)$. \nuqta{2}
+\item احسب $MN$. \nuqta{1.5}
+\item ما نسبة مساحة $AMN$ إلى مساحة $ABC$؟ احسب مساحة $AMN$ إذا كانت مساحة $ABC$ تساوي $50$. \nuqta{1.5}
+\item هل المثلث $ABC$ قائم؟ \nuqta{1}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[9][دالتان ووضع نسبي]
+$f(x)=x^2-4x+1$ و $g(x)=2x-4$.
+\begin{enumerate}
+\item اكتب $f(x)$ على الشكل النموذجي وعيّن رأس $(C_f)$. \nuqta{1.5}
+\item شكّل جدول تغيرات $f$. \nuqta{1.5}
+\item حل $f(x)=g(x)$ وعيّن نقطتي تقاطع $(C_f)$ و $(C_g)$. \nuqta{2}
+\item ادرس إشارة $f(x)-g(x)$ واستنتج الوضع النسبي للمنحنيين. \nuqta{2}
+\item ارسم $(C_f)$ و $(C_g)$ في معلم واحد. \nuqta{2}
+\end{enumerate}
+\end{exercice}
+
+\finsujet
+
+\begin{hall}[الحل المفصل للموضوع التجريبي السادس]
+\khatwa{التمرين الأول (05 نقاط):}
+\begin{enumerate}
+\item $\vect{AC}=\vec u+\vec v$. $\vect{CE}=\vect{AE}-\vect{AC}=\frac32\vec u-\vec u-\vec v=\frac12\vec u-\vec v$. \radarnuqta{1} $\vect{CF}=3\vec v-\vec u-\vec v=-\vec u+2\vec v=-2\left(\frac12\vec u-\vec v\right)$. \radarnuqta{1} إذن $\vect{CF}=-2\vect{CE}$: مرتبطان ولهما المبدأ $C$، فالنقط على استقامة واحدة. \radarnuqta{1}
+\item $\vect{DA}+\vect{AB}=\vect{DB}$ و $\vect{CD}+\vect{DB}=\vect{CB}$: المجموع $\vect{CB}$. \radarnuqta{1}
+\item $\vect{AK}=\frac12(\vect{AE}+\vect{AF})=\frac34\vec u+\frac32\vec v$. \radarnuqta{1}
+\end{enumerate}
+\khatwa{التمرين الثاني (06 نقاط):}
+\begin{enumerate}
+\item $\frac{AM}{AB}=\frac4{10}=0.4$ و $\frac{AN}{AC}=\frac6{15}=0.4$، والنقط $A,M,B$ و $A,N,C$ بالترتيب نفسه: حسب عكس طاليس $(MN)\parallel(BC)$. \radarnuqta{2}
+\item حسب طاليس $\frac{MN}{BC}=0.4$ فـ $MN=4.8$. \radarnuqta{1.5}
+\item $AMN$ و $ABC$ متشابهان بنسبة $0.4$، فنسبة المساحتين $0.16$، ومساحة $AMN=0.16\times50=8$. \radarnuqta{1.5}
+\item أطول ضلع $AC=15$: $10^2+12^2=244\neq225$: ليس قائماً. \radarnuqta{1}
+\end{enumerate}
+\khatwa{التمرين الثالث (09 نقاط):}
+\begin{enumerate}
+\item $f(x)=(x-2)^2-3$، الرأس $\xy2{-3}$. \radarnuqta{1.5}
+\item متناقصة على $]-\infty;2]$، متزايدة على $[2;+\infty[$، القيمة الصغرى $-3$. \radarnuqta{1.5}
+\item $x^2-4x+1=2x-4\iff x^2-6x+5=0\iff(x-1)(x-5)=0$. \radarnuqta{1.5} النقطتان $\xy1{-2}$ و $\xy56$. \radarnuqta{0.5}
+\item $f(x)-g(x)=(x-1)(x-5)$: موجبة على $]-\infty;1[\cup]5;+\infty[$ ($(C_f)$ فوق $(C_g)$)، وسالبة على $]1;5[$ ($(C_f)$ تحت $(C_g)$). \radarnuqta{2}
+\item \radarnuqta{2}
+\begin{center}\begin{shakl}\begin{tikzpicture}[scale=0.45,font=\small]
+\draw[gray!30,very thin] (-1,-4) grid (6,7);
+\draw[->,ramiGray] (-1,0)--(6.4,0) node[right] {$x$}; \draw[->,ramiGray] (0,-4)--(0,7.4) node[above] {$y$};
+\begin{scope}\clip (-1,-4) rectangle (6,7);
+\draw[line width=1.6pt,ramiTeal,domain=-1:5.6,samples=60,smooth] plot (\x,{\x*\x-4*\x+1});
+\draw[line width=1.6pt,ramiOrange,domain=-1:6] plot (\x,{2*\x-4});\end{scope}
+\fill[ramiRed] (1,-2) circle (4pt); \fill[ramiRed] (5,6) circle (4pt); \fill[ramiNavy] (2,-3) circle (4pt);
+\node[ramiTeal] at (-0.4,5.5) {$(C_f)$}; \node[ramiOrange] at (5.4,3.8) {$(C_g)$};
+\end{tikzpicture}\end{shakl}\end{center}
+\end{enumerate}
+\begin{masyada}
+في (4) «الوضع النسبي» يُجاب عنه بالمجالات مع ذكر أي المنحنيين فوق الآخر؛ ونقطتا التقاطع جزء من الجواب.
+\end{masyada}
+\end{hall}
+\end{document}

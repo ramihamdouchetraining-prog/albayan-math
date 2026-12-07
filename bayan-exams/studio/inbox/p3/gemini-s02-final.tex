@@ -1,0 +1,566 @@
+% !TeX program = xelatex
+\documentclass[10.5pt, a4paper]{article}
+
+% لتفعيل التصحيح النموذجي المفصّل وسلّم التنقيط، أزل علامة التعليق من السطر التالي أو مرّر \def\BayanSol{} عند التجميع:
+%\def\BayanSol{}
+
+% ======================================================================
+% 1. الحزم الأساسية (تُحمَّل جميعها قبل polyglossia)
+% ======================================================================
+\usepackage[left=1.2cm, right=1.2cm, top=1.15cm, bottom=1.3cm, headheight=14pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta, decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\usepackage{eso-pic}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+
+% ======================================================================
+% 2. اللغة العربية والخط (وفق العقد التقني لـ XeLaTeX / TeX Live 2026)
+% ======================================================================
+\providecommand\UseMathForPositioningText{}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\setmainfont[Script=Arabic]{Amiri}
+\newfontfamily\arabicfont[Script=Arabic, Scale=1.08]{Amiri}
+\newfontfamily\arabicfontsf[Script=Arabic, Scale=1.02]{Amiri}
+\newfontfamily\arabicfonttt[Script=Arabic, Scale=0.98]{Amiri}
+
+% ======================================================================
+% 3. الهوية البصرية: «لوحةُ تحكّمِ محطّةِ قياس» (Measurement Station Console)
+%    — مصمّمة لتكون شديدة التباين ومقروءة تماماً عند الطباعة بالأبيض والأسود —
+%    (جميع الألوان والأوامر المخصّصة تُستعمل حصراً خارج علامتي الاستخراج)
+% ======================================================================
+\definecolor{panelink}{RGB}{22, 32, 44}      % فحمي داكن للواجهات والنصوص
+\definecolor{steelcyan}{RGB}{18, 92, 118}    % فولاذي مزرقّ لمؤشرات القياس
+\definecolor{alertred}{RGB}{158, 34, 34}     % قرمزي تنبيهي لمؤشرات الحدود
+\definecolor{amberdial}{RGB}{172, 112, 14}   % كهرماني للعدّادات وسلّم التنقيط
+\definecolor{solgreen}{RGB}{24, 108, 68}     % أخضر مخبري لبروتوكول التصحيح
+\definecolor{consolebg}{RGB}{247, 249, 251}  % خلفية شاشات خفيفة جداً (تطبع بيضاء تقريباً)
+\definecolor{bezelgray}{RGB}{165, 176, 186}  % خطوط إطار المعدّات
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate]{leftmargin=*, itemsep=3pt, topsep=3pt, parsep=0pt}
+\setlist[itemize]{leftmargin=*, itemsep=2pt, topsep=2pt, parsep=0pt}
+
+% خلفية إطار لوحة التحكّم (حواف مشطوفة، براغي تثبيت زاوية، ومؤشرات تدريج جانبية)
+\AddToShipoutPictureBG{%
+    \LRE{%
+    \begin{tikzpicture}[remember picture, overlay]
+        % الإطار الخارجي مشطوف الزوايا (Rack-Mount Panel Bezel)
+        \draw[panelink!85, line width=0.95pt]
+            ([xshift=0.90cm, yshift=-0.55cm]current page.north west) --
+            ([xshift=-0.90cm, yshift=-0.55cm]current page.north east) --
+            ([xshift=-0.55cm, yshift=-0.90cm]current page.north east) --
+            ([xshift=-0.55cm, yshift=0.90cm]current page.south east) --
+            ([xshift=-0.90cm, yshift=0.55cm]current page.south east) --
+            ([xshift=0.90cm, yshift=0.55cm]current page.south west) --
+            ([xshift=0.55cm, yshift=0.90cm]current page.south west) --
+            ([xshift=0.55cm, yshift=-0.90cm]current page.north west) -- cycle;
+
+        % خط داخلي رقيق للشاشة
+        \draw[bezelgray, line width=0.45pt]
+            ([xshift=0.68cm, yshift=0.68cm]current page.south west)
+            rectangle
+            ([xshift=-0.68cm, yshift=-0.68cm]current page.north east);
+
+        % أربعة براغي تثبيت صغيرة في الزوايا
+        \foreach \c/\dx/\dy in {
+            north west/0.86/-0.86,
+            north east/-0.86/-0.86,
+            south west/0.86/0.86,
+            south east/-0.86/0.86
+        } {
+            \draw[panelink!70, line width=0.55pt, fill=white]
+                ([xshift=\dx cm, yshift=\dy cm]current page.\c) circle (0.10cm);
+            \draw[panelink!70, line width=0.45pt]
+                ([xshift=\dx cm-0.06cm, yshift=\dy cm-0.06cm]current page.\c) --
+                ([xshift=\dx cm+0.06cm, yshift=\dy cm+0.06cm]current page.\c);
+        }
+
+        % تدريجات معايرة دقيقة على الجانبين الأيمن والأيسر
+        \foreach \y in {3,5,...,25} {
+            \draw[bezelgray, line width=0.45pt]
+                ([xshift=0.55cm, yshift=-\y cm]current page.north west) --
+                ([xshift=0.72cm, yshift=-\y cm]current page.north west);
+            \draw[bezelgray, line width=0.45pt]
+                ([xshift=-0.55cm, yshift=-\y cm]current page.north east) --
+                ([xshift=-0.72cm, yshift=-\y cm]current page.north east);
+        }
+        \foreach \y in {5,10,15,20,25} {
+            \draw[panelink!75, line width=0.7pt]
+                ([xshift=0.55cm, yshift=-\y cm]current page.north west) --
+                ([xshift=0.80cm, yshift=-\y cm]current page.north west);
+            \draw[panelink!75, line width=0.7pt]
+                ([xshift=-0.55cm, yshift=-\y cm]current page.north east) --
+                ([xshift=-0.80cm, yshift=-\y cm]current page.north east);
+        }
+    \end{tikzpicture}%
+    }%
+}
+
+% التذييل التقني
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{%
+    \footnotesize\textcolor{panelink}{\textbf{منصّةُ البيان — فرض الفصل الأوّل (3 ثانوي علوم تجريبيّة) — الاستمراريّة وم.ق.م}}%
+    \quad\textcolor{steelcyan}{\textbf{|}}\quad%
+    \footnotesize\textcolor{panelink}{\textbf{الصفحة \thepage}}%
+}
+
+% ======================================================================
+% 4. شارات وحدات القياس (تُستعمل خارج علامتي الاستخراج فقط)
+% ======================================================================
+% شريط بداية التمرين على شكل واجهة قناة قياس مع عدّاد نقاط مصغّر
+\newcommand{\ChannelStart}[4]{%
+    \par\vspace{0.22cm}\noindent%
+    \begin{tcolorbox}[enhanced, colback=consolebg, colframe=panelink, boxrule=0.9pt, arc=2pt,
+                      left=6pt, right=6pt, top=3.5pt, bottom=3.5pt,
+                      before=\par\noindent, after=\par\vspace{0.10cm}]
+        \colorbox{panelink}{\textbf{\footnotesize\textcolor{white}{\;\faIcon{#4}\; القناة #1\;}}}%
+        \;\;\textbf{\textcolor{panelink}{#2}}%
+        \hfill%
+        \colorbox{steelcyan!12}{\textbf{\footnotesize\textcolor{panelink}{\;التنقيط: #3 / 20\;}}}%
+    \end{tcolorbox}%
+}
+
+% فاصل نهاية قناة القياس
+\newcommand{\ChannelEnd}{%
+    \par\vspace{0.08cm}\noindent{\color{bezelgray}\rule{\textwidth}{0.55pt}}\par\vspace{0.08cm}%
+}
+
+% شريط بداية ونهاية التصحيح النموذجي (يظهر فقط مع \BayanSol)
+\newcommand{\SolChannelStart}[3]{%
+    \par\vspace{0.14cm}\noindent%
+    \begin{tcolorbox}[enhanced, colback=solgreen!8, colframe=solgreen, boxrule=0.85pt, arc=2pt,
+                      left=6pt, right=6pt, top=3.5pt, bottom=3.5pt,
+                      before=\par\noindent, after=\par\vspace{0.08cm}]
+        \colorbox{solgreen}{\textbf{\scriptsize\textcolor{white}{\;\faIcon{check-double}\; سجلّ التصحيح #1\;}}}%
+        \;\;\textbf{\small\textcolor{solgreen}{#2}}%
+        \hfill%
+        {\scriptsize\textbf{\textcolor{panelink}{المجموع: #3 نقاط}}}%
+    \end{tcolorbox}%
+}
+
+\newcommand{\SolChannelEnd}{%
+    \par\vspace{0.10cm}\noindent{\color{solgreen!60}\rule{\textwidth}{0.75pt}}\par\vspace{0.16cm}%
+}
+
+% ======================================================================
+% بداية الوثيقة
+% ======================================================================
+\begin{document}
+
+% ----------------------------------------------------------------------
+% ترويسة لوحة تحكّم محطة القياس (عدّادات بـ TikZ + خانات التلميذ + سلّم التنقيط)
+% ----------------------------------------------------------------------
+\begin{tcolorbox}[enhanced, colback=white, colframe=panelink, boxrule=1.15pt, arc=3pt,
+                  left=0pt, right=0pt, top=0pt, bottom=0pt, before=\noindent, after=\par\vspace{0.12cm}]
+    % الشريط العلوي الداكن للوحة
+    \begin{tcolorbox}[colback=panelink, colframe=panelink, boxrule=0pt, sharp corners,
+                      left=8pt, right=8pt, top=5pt, bottom=5pt, before=\noindent, after=\par]
+        \begin{minipage}[c]{0.66\linewidth}
+            {\scriptsize\textcolor{bezelgray}{\textbf{منصّةُ البيان التّعليميّة \;\textbullet\; وحدة القياس التّحليليّ \;\textbullet\; الفصل الأوّل}}}\\[2pt]
+            {\Large\bfseries\textcolor{white}{فرضُ الفصلِ الأوّلِ في مادّةِ الرّياضيّات}}\\[2pt]
+            {\footnotesize\textcolor{consolebg}{\faIcon{graduation-cap}\; \textbf{المستوى:} السنة الثالثة ثانوي \;\textbullet\; \textbf{الشعبة:} علوم تجريبية \;\textbullet\; \textbf{المدة:} ساعة واحدة}}
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.32\linewidth}
+            \begin{center}
+            \begin{LTR}
+            \begin{tikzpicture}[x=1cm, y=1cm]
+                % عدّاد المدة (60 دقيقة)
+                \begin{scope}[shift={(0,0)}]
+                    \draw[white!85, thick] (180:0.52) arc (180:0:0.52);
+                    \foreach \a in {180,150,120,90,60,30,0} {
+                        \draw[white!70, thin] (\a:0.43) -- (\a:0.52);
+                    }
+                    \draw[amberdial!55!white, very thick, -{Latex[length=1.8mm]}] (0,0) -- (60:0.42);
+                    \fill[white] (0,0) circle (0.055);
+                    \node[white, font=\tiny\bfseries] at (0, -0.22) {60\text{ min}};
+                    \node[bezelgray, font=\tiny] at (0, -0.45) {\RL{المدّة}};
+                \end{scope}
+
+                % عدّاد العلامة القصوى (20 نقطة)
+                \begin{scope}[shift={(1.55,0)}]
+                    \draw[white!85, thick] (180:0.52) arc (180:0:0.52);
+                    \foreach \a in {180,135,90,45,0} {
+                        \draw[white!70, thin] (\a:0.43) -- (\a:0.52);
+                    }
+                    \draw[white, very thick, -{Latex[length=1.8mm]}] (0,0) -- (18:0.42);
+                    \fill[white] (0,0) circle (0.055);
+                    \node[white, font=\tiny\bfseries] at (0, -0.22) {20 / 20};
+                    \node[bezelgray, font=\tiny] at (0, -0.45) {\RL{السّلّم}};
+                \end{scope}
+
+                % مؤشرات القنوات الثلاث (LEDs)
+                \begin{scope}[shift={(3.1,0.12)}]
+                    \draw[white!60, rounded corners=2pt] (-0.52,-0.32) rectangle (0.52,0.34);
+                    \fill[white] (-0.28,0.12) circle (0.075);
+                    \fill[amberdial!55!white] (0,0.12) circle (0.075);
+                    \draw[white, thick] (0.28,0.12) circle (0.075);
+                    \node[white, font=\tiny\bfseries] at (0, -0.14) {CH 1-2-3};
+                    \node[bezelgray, font=\tiny] at (0, -0.57) {\RL{3 تمارين}};
+                \end{scope}
+            \end{tikzpicture}
+            \end{LTR}
+            \end{center}
+        \end{minipage}
+    \end{tcolorbox}
+
+    % شريط بيانات التلميذ وسلّم التنقيط
+    \begin{tcolorbox}[colback=consolebg, colframe=panelink, boxrule=0pt, sharp corners,
+                      left=8pt, right=8pt, top=4.5pt, bottom=4.5pt, before=\noindent, after=\par]
+        \footnotesize
+        \textbf{\textcolor{panelink}{الاسم واللّقب:}} \makebox[5.2cm]{\dotfill}
+        \quad\textbf{\textcolor{panelink}{القسم:}} \makebox[2.2cm]{\dotfill}
+        \hfill
+        \colorbox{white}{\textbf{\textcolor{panelink}{\;العلامة:\;\; \makebox[1.4cm]{\dotfill} / 20\;}}}
+
+        \vspace{0.10cm}
+        % شريط بصري لسلّم التنقيط (30% + 30% + 40% = 20 نقطة)
+        \begin{LTR}
+        \begin{tikzpicture}[x=1cm, y=1cm]
+            \draw[panelink, thick] (0,0) rectangle (17.7, 0.42);
+            \fill[panelink!18] (0,0) rectangle (7.08, 0.42);
+            \fill[steelcyan!14] (7.08,0) rectangle (12.39, 0.42);
+            \fill[white] (12.39,0) rectangle (17.7, 0.42);
+            \draw[panelink, thick] (7.08,0) -- (7.08,0.42);
+            \draw[panelink, thick] (12.39,0) -- (12.39,0.42);
+            \node[panelink, font=\scriptsize\bfseries] at (15.05, 0.21) {\RL{القناة 01: الاستمراريّة وحدود م.ق.م (06 ن)}};
+            \node[panelink, font=\scriptsize\bfseries] at (9.74, 0.21) {\RL{القناة 02: التّنصيف والمعايرة (06 ن)}};
+            \node[panelink, font=\scriptsize\bfseries] at (3.54, 0.21) {\RL{القناة 03: دالّة ناطقة ومناقشة (08 ن)}};
+        \end{tikzpicture}
+        \end{LTR}
+    \end{tcolorbox}
+\end{tcolorbox}
+
+% ======================================================================
+% التمرين الأوّل (06 نقاط) — 4 أسئلة
+% ======================================================================
+\ChannelStart{01}{التمرين الأوّل: قراءةُ شاشةِ المستشعرِ وحدودُ مبرهنة القيم المتوسّطة}{06}{tv}
+%%EXO points=06 title="قراءة شاشة المستشعر وحدود مبرهنة القيم المتوسطة" idea="استغلال رسم بياني متقطع لكشف حالتي إخفاق مبرهنة القيم المتوسطة (عدم الاستمرارية وغياب الرتابة التامة) ثم معالجة الاستمرارية بوسيط جبري"
+\textbf{الجزء الأوّل:} تعرض شاشة مستشعر حراري التمثيل البياني $(\mathcal{C}_u)$ لدالة عددية $u$ معرّفة على المجال $[-2\,;5]$ في معلم متعامد ومتجانس، حيث تُشير الدائرة المفرغة إلى نقطة غير منتمية إلى المنحنى والدائرة المملوءة إلى نقطة منتمية إليه.
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=12.6cm, height=5.0cm,
+    axis lines=middle,
+    axis line style={->, thick, black},
+    xlabel={$x$}, ylabel={$y$},
+    xmin=-2.5, xmax=5.55, ymin=-2.45, ymax=3.65,
+    xtick={-2,-1,1,2,3,4,5},
+    ytick={-2,-1,1,2,3},
+    grid=both,
+    grid style={gray!30, thin},
+    tick label style={font=\scriptsize}
+]
+    % خط مرجعي متقطع عند نقطة القفزة x=1
+    \draw[dashed, thick, gray] (axis cs:1,-1) -- (axis cs:1,3);
+
+    % الفرع الأوّل على [-2 ; 1[ : u(x) = -1 - (1/9)(x-1)^2
+    \addplot[blue, very thick, domain=-2:0.98, samples=60] {-1 - (1/9)*(x-1)^2};
+
+    % الفرع الثاني على [1 ; 5] : u(x) = 0.5*(x-3)^2 + 1
+    \addplot[blue, very thick, domain=1:5, samples=80] {0.5*(x-3)^2 + 1};
+
+    % النقاط الحدية والمميزة
+    \filldraw[blue] (axis cs:-2,-2) circle (2.2pt);
+    \filldraw[fill=white, draw=blue, very thick] (axis cs:1,-1) circle (2.5pt);
+    \filldraw[blue] (axis cs:1,3) circle (2.4pt);
+    \filldraw[blue] (axis cs:3,1) circle (2.1pt);
+    \filldraw[blue] (axis cs:5,3) circle (2.2pt);
+
+    % تسمية المنحنى بعيداً عن المحاور
+    \node[blue, font=\footnotesize\bfseries] at (axis cs:4.55, 1.35) {$(\mathcal{C}_u)$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{enumerate}
+    \item اقرأ من شاشة المستشعر القيم $u(-2)$ و$u(1)$ و$u(5)$، والنهايتين $\lim\limits_{x\to 1^-}u(x)$ و$\lim\limits_{x\to 1^+}u(x)$. هل الدالة $u$ مستمرّة عند العدد $1$؟ علّل إجابتك.
+    \item تحقّق من أن $u(-2)\cdot u(5) < 0$. هل تقبل المعادلة $u(x)=0$ حلاً في المجال $[-2\,;5]$؟ فسّر بدقّة لماذا لا تنطبق مبرهنة القيم المتوسّطة على $u$ في هذا المجال.
+    \item حدّد بيانياً عدد حلول المعادلة $u(x)=2$ في المجال $[1\,;5]$. الدالة $u$ مستمرّة على $[1\,;5]$، فلماذا لا تضمن مبرهنة القيم المتوسّطة \textbf{وحدانية} الحلّ على هذا المجال؟
+\end{enumerate}
+
+\textbf{الجزء الثاني:} لإصلاح انقطاع إشارة ثانية، نعتبر الدالة $h$ المعرّفة على $\mathbb{R}$ كما يلي:
+$$h(x) = \begin{cases} \dfrac{x^2 - 3x + 2}{\sqrt{x+2} - 2} & \text{إذا كان } x > 2 \\ mx + 2 & \text{إذا كان } x \le 2 \end{cases}$$
+حيث $m$ عدد حقيقي.
+\begin{enumerate}
+    \setcounter{enumi}{3}
+    \item عيّن قيمة العدد الحقيقي $m$ التي تجعل الدالة $h$ مستمرّة عند $2$، ثم علّل استمراريتها على $\mathbb{R}$ من أجل هذه القيمة.
+\end{enumerate}
+%%ENDEXO
+\ChannelEnd
+
+\ifdefined\BayanSol
+\SolChannelStart{01}{التمرين الأوّل: قراءةُ شاشةِ المستشعرِ وحدودُ م.ق.م}{06}
+%%SOL
+\begin{enumerate}
+    \item \textbf{القراءة البيانية والاستمرارية عند $1$ (1.5 ن):}
+    \begin{itemize}
+        \item $u(-2) = -2$، و$u(1) = 3$ (الدائرة المملوءة)، و$u(5) = 3$. \hfill \textbf{(0.5 ن)}
+        \item $\lim\limits_{x\to 1^-}u(x) = -1$ (الدائرة المفرغة) و$\lim\limits_{x\to 1^+}u(x) = 3$. \hfill \textbf{(0.5 ن)}
+        \item بما أن $\lim\limits_{x\to 1^-}u(x) \neq \lim\limits_{x\to 1^+}u(x)$ (أي $-1\neq 3$)، فإن الدالة $u$ \textbf{غير مستمرّة} عند $1$. \hfill \textbf{(0.5 ن)}
+    \end{itemize}
+    \item \textbf{حالة عدم انطباق مبرهنة القيم المتوسّطة (1.25 ن):}
+    \begin{itemize}
+        \item لدينا $u(-2)\cdot u(5) = (-2)\times 3 = -6 < 0$. \hfill \textbf{(0.25 ن)}
+        \item بيانياً، المنحنى $(\mathcal{C}_u)$ لا يقطع محور الفواصل أبداً (تأخذ $u$ قيمها في $[-2\,;-1[$ ثم تقفز إلى $[1\,;3]$)، إذن المعادلة $u(x)=0$ \textbf{لا تقبل أيّ حلّ} في $[-2\,;5]$. \hfill \textbf{(0.5 ن)}
+        \item \textbf{التفسير:} لا تنطبق مبرهنة القيم المتوسّطة لأن شرط \textbf{الاستمرارية} على كامل المجال $[-2\,;5]$ غير محقّق (الدالة منقطعة عند $1$). \hfill \textbf{(0.5 ن)}
+    \end{itemize}
+    \item \textbf{المعادلة $u(x)=2$ وشرط الوحدانية (1.25 ن):}
+    \begin{itemize}
+        \item المستقيم الأفقي $y=2$ يقطع $(\mathcal{C}_u)$ على المجال $[1\,;5]$ في نقطتين متمايزتين (إحداهما في $]1\,;3[$ والأخرى في $]3\,;5[$)، إذن للمعادلة \textbf{حلّان} في $[1\,;5]$. \hfill \textbf{(0.5 ن)}
+        \item \textbf{الشرط المختلّ:} الدالة $u$ \textbf{ليست رتيبة تماماً} على $[1\,;5]$ (متناقصة على $[1\,;3]$ ثم متزايدة على $[3\,;5]$)، لذا لا تضمن المبرهنة وحدانية الحلّ على كامل $[1\,;5]$. \hfill \textbf{(0.75 ن)}
+    \end{itemize}
+    \item \textbf{تعيين الوسيط $m$ للاستمرارية (2 ن):}
+    \begin{itemize}
+        \item من أجل $x > 2$ لدينا $\sqrt{x+2} > 2$ (المقام غير معدوم) و$x^2-3x+2=(x-2)(x-1)$. نضرب البسط والمقام في المرافق $(\sqrt{x+2}+2)$:
+        $$h(x) = \frac{(x-2)(x-1)(\sqrt{x+2}+2)}{(x+2)-4} = \frac{(x-2)(x-1)(\sqrt{x+2}+2)}{x-2} = (x-1)(\sqrt{x+2}+2).$$
+        ومنه $\lim\limits_{x\to 2^+}h(x) = (2-1)(\sqrt{4}+2) = 1\times 4 = 4$. \hfill \textbf{(1 ن)}
+        \item على اليسار: $\lim\limits_{x\to 2^-}h(x) = h(2) = 2m + 2$. تكون $h$ مستمرّة عند $2$ إذا وفقط إذا كان $2m+2=4$، أي $m = 1$. \hfill \textbf{(0.5 ن)}
+        \item \textbf{الاستمرارية على $\mathbb{R}$:} من أجل $m=1$، الدالة $h$ مستمرّة على $]-\infty\,;2[$ (دالة تآلفية)، ومستمرّة على $]2\,;+\infty[$ (حاصل قسمة دالتين مستمرّتين بمقام غير معدوم)، ومستمرّة عند $2$؛ فهي مستمرّة على $\mathbb{R}$. \hfill \textbf{(0.5 ن)}
+    \end{itemize}
+\end{enumerate}
+%%ENDSOL
+\SolChannelEnd
+\fi
+
+% ======================================================================
+% التمرين الثاني (06 نقاط) — 4 أسئلة
+% ======================================================================
+\ChannelStart{02}{التمرين الثاني: معايرةُ جهازِ القياسِ بخوارزميّة التّنصيف}{06}{sliders-h}
+%%EXO points=06 title="معايرة جهاز القياس بخوارزمية التنصيف" idea="إثبات وجود ووحدانية جذر ثم تعليل خوارزمية التنصيف وتنفيذها يدويا وتحديد أقل عدد خطوات لبلوغ دقة معينة دون آلة حاسبة"
+لضبط نقطة الصفر في جهاز قياس إلكتروني، ندرس الدالة $g$ المعرّفة على $\mathbb{R}$ بالعبارة:
+$$g(x) = x^3 + 2x - 1.$$
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=1cm, y=1cm]
+    % شريط معايرة يوضّح مبدأ تقسيم المجال [a ; b] في المنتصف c
+    \draw[thick, black] (0,0) -- (11.2,0);
+    \draw[very thick, blue] (1.6,0) -- (9.6,0);
+    \filldraw[black] (1.6,0) circle (2.2pt) node[below=3pt, font=\footnotesize\bfseries] {$a$};
+    \filldraw[black] (9.6,0) circle (2.2pt) node[below=3pt, font=\footnotesize\bfseries] {$b$};
+    \filldraw[red] (5.6,0) circle (2.4pt) node[below=3pt, font=\footnotesize\bfseries, red] {$c = \dfrac{a+b}{2}$};
+
+    \draw[decorate, decoration={brace, amplitude=4pt, raise=5pt}, thick, teal]
+        (1.6,0) -- (5.55,0) node[midway, above=9pt, font=\scriptsize\bfseries, teal] {\RL{النصف الأوّل: السّعة } $\frac{b-a}{2}$};
+    \draw[decorate, decoration={brace, amplitude=4pt, raise=5pt}, thick, orange]
+        (5.65,0) -- (9.6,0) node[midway, above=9pt, font=\scriptsize\bfseries, orange] {\RL{النصف الثّاني: السّعة } $\frac{b-a}{2}$};
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{enumerate}
+    \item ادرس اتجاه تغيّر الدالة $g$ على $\mathbb{R}$، ثم أثبت أن المعادلة $g(x)=0$ تقبل حلاً وحيداً $\alpha$ في $\mathbb{R}$، وتحقّق أن $\alpha \in ]0\,;1[$.
+    \item \textbf{تعليل خوارزمية التنصيف:} نفرض أننا نعلم أن $\alpha \in ]a\,;b[$ حيث $g(a)\cdot g(b) < 0$، ونضع $c = \dfrac{a+b}{2}$.\\
+    إذا كان $g(c)\neq 0$، علّل بدقّة لماذا يكون \textbf{واحد فقط} من الجداءين $g(a)\cdot g(c)$ أو $g(c)\cdot g(b)$ سالباً تماماً، واستنتج كيف نحدّد المجال الجديد الذي يحصر $\alpha$ ولماذا تتقلّص سعته إلى النصف.
+    \item \textbf{التنفيذ اليدوي:} طبّق هذا الإجراء يدوياً انطلاقاً من المجال $]0\,;1[$ على \textbf{ثلاث خطوات متتالية} (تُلخَّص نتائجها في جدول يضمّ $a$ و$b$ و$c$ وإشارة $g(c)$ والمجال الجديد)، لاستنتاج حصر للعدد $\alpha$ سعته $0.125$.
+    \item \textbf{ضبط الدقّة المطلوبة:} انطلاقاً من المجال الابتدائي $]0\,;1[$، ما سعة المجال الحاصر للعدد $\alpha$ بعد $k$ خطوة تنصيف ($k$ عدد طبيعي غير معدوم)؟ استنتج \textbf{دون استعمال الآلة الحاسبة} أقلّ عدد من الخطوات يلزم لضمان حصر للعدد $\alpha$ سعته أصغر تماماً من $10^{-3}$.
+\end{enumerate}
+%%ENDEXO
+\ChannelEnd
+
+\ifdefined\BayanSol
+\SolChannelStart{02}{التمرين الثاني: معايرةُ جهازِ القياسِ بخوارزميّة التّنصيف}{06}
+%%SOL
+\begin{enumerate}
+    \item \textbf{الرتابة ووجود ووحدانية $\alpha$ (1.5 ن):}
+    \begin{itemize}
+        \item $g$ دالة كثير حدود، فهي مستمرّة وقابلة للاشتقاق على $\mathbb{R}$، ومن أجل كل $x\in\mathbb{R}$: $g'(x) = 3x^2 + 2 > 0$. إذن $g$ \textbf{متزايدة تماماً} على $\mathbb{R}$. \hfill \textbf{(0.5 ن)}
+        \item لدينا $\lim\limits_{x\to -\infty}g(x)=-\infty$ و$\lim\limits_{x\to +\infty}g(x)=+\infty$. بما أن $g$ مستمرّة ومتزايدة تماماً على $\mathbb{R}$ والصفر محصور بين $-\infty$ و$+\infty$، فبمبرهنة القيم المتوسّطة تقبل المعادلة $g(x)=0$ حلاً \textbf{وحيداً} $\alpha$ في $\mathbb{R}$. \hfill \textbf{(0.5 ن)}
+        \item نحسب $g(0) = -1 < 0$ و$g(1) = 1 + 2 - 1 = 2 > 0$، إذن $g(0)\cdot g(1) < 0$، ومنه $\alpha \in ]0\,;1[$. \hfill \textbf{(0.5 ن)}
+    \end{itemize}
+    \item \textbf{تعليل خوارزمية التنصيف (1.5 ن):}
+    \begin{itemize}
+        \item بما أن $g(a)\cdot g(b)<0$، فالعددان $g(a)$ و$g(b)$ من إشارتين متعاكستين. وإذا كان $g(c)\neq 0$، فإشارته توافق إشارة أحدهما وتعاكس إشارة الآخر؛ إذن \textbf{أحد الجداءين فقط} ($g(a)\cdot g(c)$ أو $g(c)\cdot g(b)$) سالب تماماً والآخر موجب تماماً. \hfill \textbf{(0.75 ن)}
+        \item حسب مبرهنة القيم المتوسّطة (لأن $g$ مستمرّة ورتيبة تماماً)، ينتمي الحلّ الوحيد $\alpha$ إلى نصف المجال الذي تتغيّر فيه الإشارة ($]a\,;c[$ إذا كان $g(a)\cdot g(c)<0$، أو $]c\,;b[$ إذا كان $g(c)\cdot g(b)<0$). \hfill \textbf{(0.5 ن)}
+        \item سعة كلّ من هذين المجالين هي $c-a = b-c = \dfrac{b-a}{2}$، أي نصف السعة السابقة. \hfill \textbf{(0.25 ن)}
+    \end{itemize}
+    \item \textbf{التنفيذ اليدوي لثلاث خطوات (1.5 ن):}
+    \begin{itemize}
+        \item الخطوة 1: $c = 0.5 = \dfrac{1}{2}$، $g(0.5) = \dfrac{1}{8} + 1 - 1 = \dfrac{1}{8} = 0.125 > 0$.
+        \item الخطوة 2: $c = 0.25 = \dfrac{1}{4}$، $g(0.25) = \dfrac{1}{64} + \dfrac{1}{2} - 1 = -\dfrac{31}{64} < 0$.
+        \item الخطوة 3: $c = 0.375 = \dfrac{3}{8}$، $g(0.375) = \dfrac{27}{512} + \dfrac{3}{4} - 1 = \dfrac{27+384-512}{512} = -\dfrac{101}{512} < 0$.
+    \end{itemize}
+    \begin{center}
+    \begin{LTR}
+        \begin{tabular}{|c|c|c|c|c|c|}
+    \hline
+    \RL{الخطوة} & $a$ & $b$ & $c=\frac{a+b}{2}$ & \RL{إشارة } $g(c)$ & \RL{المجال الحاصر (السّعة)} \\
+    \hline
+    $1$ & $0$ & $1$ & $0.5$ & $+$ & $]0\,;0.5[$ \; ($0.5$) \\
+    \hline
+    $2$ & $0$ & $0.5$ & $0.25$ & $-$ & $]0.25\,;0.5[$ \; ($0.25$) \\
+    \hline
+    $3$ & $0.25$ & $0.5$ & $0.375$ & $-$ & $]0.375\,;0.5[$ \; ($0.125$) \\
+    \hline
+    \end{tabular}
+    \end{LTR}
+    \end{center}
+    نستنتج الحصر المطلوب بسعة $0.125$: $\;0.375 < \alpha < 0.5$. \hfill \textbf{(0.5 ن لكل خطوة صحيحة)}
+    \item \textbf{تحديد أقلّ عدد من الخطوات دون آلة حاسبة (1.5 ن):}
+    \begin{itemize}
+        \item السعة الابتدائية هي $1-0 = 1$، وتُقسم على $2$ في كل خطوة؛ إذن بعد $k$ خطوة تصبح السعة مساوية للعدد $\dfrac{1}{2^k}$. \hfill \textbf{(0.5 ن)}
+        \item نريد $\dfrac{1}{2^k} < 10^{-3} = \dfrac{1}{1000} \iff 2^k > 1000$. \hfill \textbf{(0.5 ن)}
+        \item نحسب قوى العدد $2$ يدوياً: $2^5 = 32$، $2^8 = 256$، $2^9 = 512 < 1000$، بينما $2^{10} = 1024 > 1000$. إذن أقلّ عدد من الخطوات هو $10$ خطوات. \hfill \textbf{(0.5 ن)}
+    \end{itemize}
+\end{enumerate}
+%%ENDSOL
+\SolChannelEnd
+\fi
+
+% ======================================================================
+% التمرين الثالث (08 نقاط) — 5 أسئلة
+% ======================================================================
+\ChannelStart{03}{التمرين الثالث: دراسةُ دالّة ناطقة وتقاطعُها مع مستقيمٍ مرجعيّ}{08}{chart-line}
+%%EXO points=08 title="دراسة دالة ناطقة وتقاطعها مع مستقيم مرجعي" idea="دراسة شاملة لدالة ناطقة بمقارب مائل وعمودي ثم استغلال تغيراتها لمناقشة وسيطية وإثبات تقاطع وحيد مع مستقيم دون حل جبري"
+نعتبر الدالة العددية $f$ المعرّفة على $\mathbb{R}\setminus\{1\}$ بالعبارة:
+$$f(x) = \frac{x^3 - x^2 - x + 5}{(x-1)^2}$$
+ونسمّي $(\mathcal{C}_f)$ تمثيلها البياني في معلم متعامد ومتجانس $(O\,;\vec{i},\vec{j})$.
+
+\begin{enumerate}
+    \item احسب نهايات الدالة $f$ عند $-\infty$ وعند $+\infty$ وعند $1$ (بقيم صغرى وبقيم كبرى)، ثم استنتج معادلة المستقيم المقارب العمودي لـ $(\mathcal{C}_f)$.
+    \item عيّن الأعداد الحقيقية $a$ و$b$ و$c$ بحيث يكون من أجل كلّ $x\neq 1$:
+    $$f(x) = ax + b + \frac{c}{(x-1)^2}.$$
+    استنتج أن المنحنى $(\mathcal{C}_f)$ يقبل مستقيماً مقارباً مائلاً $(\Delta)$ بجوار $-\infty$ و$+\infty$ يُطلب تعيين معادلته، ثم ادرس الوضع النسبي لـ $(\mathcal{C}_f)$ بالنسبة إلى $(\Delta)$.
+    \item احسب الدالة المشتقة $f'(x)$ من أجل كلّ $x\neq 1$ (انطلاقاً من الشكل المفكّك في السؤال السابق)، ثم ادرس إشارتها وشكّل جدول تغيّرات الدالة $f$.
+    \item أثبت أن المعادلة $f(x)=0$ تقبل حلاً وحيداً $\beta$ في $\mathbb{R}\setminus\{1\}$، وتحقّق أن $\beta \in ]-2\,;-1[$.
+    \item \begin{enumerate}
+        \item ناقش، اعتماداً على جدول تغيّرات الدالة $f$، عدد حلول المعادلة $f(x)=k$ في $\mathbb{R}\setminus\{1\}$ حسب قيم الوسيط الحقيقي $k$.
+        \item نضع $\varphi(x) = f(x) - (2x+1)$ على المجال $[2\,;3]$. \textbf{دون حلّ المعادلة جبرياً}، أثبت أن المنحنى $(\mathcal{C}_f)$ يقطع المستقيم $(D): y = 2x+1$ في نقطة وحيدة فاصلتها $\gamma$ تنتمي إلى المجال $]2\,;3[$.
+    \end{enumerate}
+\end{enumerate}
+%%ENDEXO
+\ChannelEnd
+
+% شريط نهاية الموضوع (يظهر بشكل مدمج في أسفل الصفحة الثانية عند الطباعة دون حلول)
+\ifdefined\BayanSol
+\else
+\vspace{0.18cm}
+\begin{tcolorbox}[enhanced, colback=consolebg, colframe=panelink, boxrule=0.85pt, arc=2.5pt,
+                  left=8pt, right=8pt, top=4.5pt, bottom=4.5pt, before=\noindent, after=\par]
+    \footnotesize\textbf{\textcolor{panelink}{\faIcon{check-square}\;\; نهاية موضوع الفرض}}
+    \;\textcolor{bezelgray}{|}\;
+    \textcolor{panelink}{تُحرَّر خطوات الاستدلال وشروط مبرهنة القيم المتوسّطة بدقّة ووضوح.}
+    \hfill
+    \colorbox{panelink}{\textbf{\scriptsize\textcolor{white}{\;المجموع: 20 / 20\;}}}
+\end{tcolorbox}
+\fi
+
+\ifdefined\BayanSol
+\SolChannelStart{03}{التمرين الثالث: دراسةُ دالّة ناطقة وتقاطعُها مع مستقيمٍ مرجعيّ}{08}
+%%SOL
+\begin{enumerate}
+    \item \textbf{حساب النهايات والمقارب العمودي (1.5 ن):}
+    \begin{itemize}
+        \item عند اللانهاية (حاصل قسمة الحدّين الأعلى درجة):
+        $$\lim_{x\to -\infty}f(x) = \lim_{x\to -\infty}\frac{x^3}{x^2} = -\infty \qquad \text{و} \qquad \lim_{x\to +\infty}f(x) = \lim_{x\to +\infty}\frac{x^3}{x^2} = +\infty.$$
+        \hfill \textbf{(0.5 ن)}
+        \item عند $1$: البسط يؤول إلى $1 - 1 - 1 + 5 = 4 > 0$، والمقام $(x-1)^2$ يؤول إلى $0^+$ من الجهتين، ومنه:
+        $$\lim_{x\to 1^-}f(x) = +\infty \qquad \text{و} \qquad \lim_{x\to 1^+}f(x) = +\infty.$$
+        إذن يقبل $(\mathcal{C}_f)$ \textbf{مستقيماً مقارباً عمودياً} معادلته $x = 1$. \hfill \textbf{(1 ن)}
+    \end{itemize}
+
+    \item \textbf{التفكيك، المقارب المائل والوضع النسبي (1.5 ن):}
+    \begin{itemize}
+        \item بتوحيد المقامات من أجل $x\neq 1$:
+        $$ax + b + \frac{c}{(x-1)^2} = \frac{(ax+b)(x^2-2x+1)+c}{(x-1)^2} = \frac{ax^3 + (b-2a)x^2 + (a-2b)x + (b+c)}{(x-1)^2}.$$
+        بالمطابقة مع البسط $x^3 - x^2 - x + 5$ نجد: $a = 1$، $b - 2 = -1 \implies b = 1$ (نتحقّق: $a-2b = -1$)، و$1 + c = 5 \implies c = 4$. إذن:
+        $$f(x) = x + 1 + \frac{4}{(x-1)^2}.$$
+        \hfill \textbf{(0.75 ن)}
+        \item لدينا $\lim\limits_{x\to\pm\infty}[f(x)-(x+1)] = \lim\limits_{x\to\pm\infty}\dfrac{4}{(x-1)^2} = 0$، إذن المستقيم $(\Delta): y = x + 1$ \textbf{مقارب مائل} لـ $(\mathcal{C}_f)$ عند $-\infty$ و$+\infty$. \hfill \textbf{(0.5 ن)}
+        \item \textbf{الوضع النسبي:} من أجل كل $x\neq 1$، الفرق $f(x)-(x+1) = \dfrac{4}{(x-1)^2} > 0$؛ إذن يقع المنحنى $(\mathcal{C}_f)$ \textbf{فوق} $(\Delta)$ تماماً على $\mathbb{R}\setminus\{1\}$. \hfill \textbf{(0.25 ن)}
+    \end{itemize}
+
+    \item \textbf{المشتقة وجدول التغيّرات (2 ن):}
+    \begin{itemize}
+        \item $f$ قابلة للاشتقاق على $]-\infty\,;1[$ وعلى $]1\,;+\infty[$، ومن الشكل المفكّك:
+        $$f'(x) = 1 + 4\cdot\frac{-2(x-1)}{(x-1)^4} = 1 - \frac{8}{(x-1)^3} = \frac{(x-1)^3 - 8}{(x-1)^3}.$$
+        (يمكن أيضاً التحليل: $(x-1)^3 - 2^3 = (x-3)(x^2+3)$). \hfill \textbf{(0.75 ن)}
+        \item \textbf{إشارة $f'(x)$:} ينعدم البسط عند $(x-1)^3=8 \iff x-1=2 \iff x=3$؛ وهو سالب على $]-\infty\,;3[$ وموجب على $]3\,;+\infty[$. أما المقام $(x-1)^3$ فسالب على $]-\infty\,;1[$ وموجب على $]1\,;+\infty[$. ومنه:
+        $f'(x) > 0$ على $]-\infty\,;1[$، و$f'(x) < 0$ على $]1\,;3[$، و$f'(x) > 0$ على $]3\,;+\infty[$.
+        نحسب القيمة الحدّية الصغرى المحلية: $f(3) = 3 + 1 + \dfrac{4}{4} = 5$. \hfill \textbf{(0.5 ن)}
+    \end{itemize}
+    \begin{center}
+    \begin{LTR}
+    \begin{tikzpicture}[x=1cm, y=1cm]
+        \draw[thick, black] (0,0) rectangle (10.4, 2.55);
+        \draw[thick, black] (0,1.95) -- (10.4,1.95);
+        \draw[black!70] (0,1.35) -- (10.4,1.35);
+        \draw[thick, black] (1.6,0) -- (1.6,2.55);
+
+        % خط القيمة الممنوعة المزدوج عند x=1
+        \draw[thick, red] (4.95,0) -- (4.95,1.95);
+        \draw[thick, red] (5.05,0) -- (5.05,1.95);
+
+        \node[font=\footnotesize\bfseries] at (0.8, 2.25) {$x$};
+        \node[font=\footnotesize\bfseries] at (0.8, 1.65) {$f'(x)$};
+        \node[font=\footnotesize\bfseries, blue] at (0.8, 0.67) {$f(x)$};
+
+        \node[font=\footnotesize] at (2.1, 2.25) {$-\infty$};
+        \node[font=\footnotesize\bfseries, red] at (5.0, 2.25) {$1$};
+        \node[font=\footnotesize\bfseries] at (7.5, 2.25) {$3$};
+        \node[font=\footnotesize] at (9.9, 2.25) {$+\infty$};
+
+        \node[font=\footnotesize\bfseries, teal] at (3.3, 1.65) {$+$};
+        \node[font=\footnotesize\bfseries, red] at (6.25, 1.65) {$-$};
+        \node[font=\footnotesize\bfseries] at (7.5, 1.65) {$0$};
+        \node[font=\footnotesize\bfseries, teal] at (8.75, 1.65) {$+$};
+
+        \node[font=\footnotesize] (a1) at (2.15, 0.25) {$-\infty$};
+        \node[font=\footnotesize] (a2) at (4.52, 1.10) {$+\infty$};
+        \node[font=\footnotesize] (a3) at (5.48, 1.10) {$+\infty$};
+        \node[font=\footnotesize\bfseries, blue] (a4) at (7.5, 0.25) {$5$};
+        \node[font=\footnotesize] (a5) at (9.85, 1.10) {$+\infty$};
+
+        \draw[->, very thick, blue] (a1) -- (a2);
+        \draw[->, very thick, blue] (a3) -- (a4);
+        \draw[->, very thick, blue] (a4) -- (a5);
+    \end{tikzpicture}
+    \end{LTR}
+    \end{center}
+    \hfill \textbf{(0.75 ن لجدول التغيّرات)}
+
+    \item \textbf{وجود ووحدانية الحلّ $\beta$ وحصره (1.5 ن):}
+    \begin{itemize}
+        \item على المجال $]1\,;+\infty[$: تقبل $f$ قيمة صغرى هي $f(3)=5 > 0$، إذن $f(x)\ge 5 > 0$ دوماً، فلا تقبل $f(x)=0$ أيّ حلّ في $]1\,;+\infty[$. \hfill \textbf{(0.5 ن)}
+        \item على المجال $]-\infty\,;1[$: الدالة $f$ مستمرّة ومتزايدة تماماً، وصورة هذا المجال هي $]-\infty\,;+\infty[$ (الذي يشمل $0$)؛ فبمبرهنة القيم المتوسّطة تقبل $f(x)=0$ حلاً \textbf{وحيداً} $\beta$ في $]-\infty\,;1[$ (وبالتالي في $\mathbb{R}\setminus\{1\}$). \hfill \textbf{(0.5 ن)}
+        \item \textbf{التحقّق من الحصر:} $f(-2) = -2 + 1 + \dfrac{4}{9} = -\dfrac{5}{9} < 0$ و$f(-1) = -1 + 1 + \dfrac{4}{4} = 1 > 0$. بما أن $f(-2)\cdot f(-1) < 0$، نستنتج أن $\beta \in ]-2\,;-1[$. \hfill \textbf{(0.5 ن)}
+    \end{itemize}
+
+    \item \textbf{المناقشة الوسيطية وتقاطع $(\mathcal{C}_f)$ مع $(D)$ (1.5 ن):}
+    \begin{enumerate}
+        \item \textbf{عدد حلول $f(x)=k$ من جدول التغيّرات (0.75 ن):}
+        \begin{itemize}
+            \item إذا كان $k < 5$: تقبل المعادلة \textbf{حلاً وحيداً} (في $]-\infty\,;1[$) لأن $f(x)\ge 5$ على $]1\,;+\infty[$.
+            \item إذا كان $k = 5$: تقبل المعادلة \textbf{حلّين} (حلّ في $]-\infty\,;1[$ والحلّ $x=3$).
+            \item إذا كان $k > 5$: تقبل المعادلة \textbf{ثلاثة حلول متمايزة} (حلّ في $]-\infty\,;1[$، وحلّ في $]1\,;3[$، وحلّ في $]3\,;+\infty[$).
+        \end{itemize}
+        \item \textbf{إثبات وجود نقطة تقاطع وحيدة على $]2\,;3[$ دون حلّ جبري (0.75 ن):}
+        \begin{itemize}
+            \item على المجال $[2\,;3]$، الدالة $\varphi(x)=f(x)-(2x+1)$ مستمرّة وقابلة للاشتقاق، ومشتقتها هي $\varphi'(x) = f'(x) - 2$.
+            \item نعلم من جدول التغيّرات أن $f'(x) \le 0$ على $[2\,;3]$، إذن $\varphi'(x) = f'(x) - 2 \le -2 < 0$ لكل $x\in[2\,;3]$؛ ومنه $\varphi$ \textbf{متناقصة تماماً} على $[2\,;3]$. \hfill \textbf{(0.35 ن)}
+            \item نحسب عند الطرفين: $f(2) = 2+1+\dfrac{4}{1} = 7 \implies \varphi(2) = 7 - 5 = 2 > 0$، و$f(3) = 5 \implies \varphi(3) = 5 - 7 = -2 < 0$. \hfill \textbf{(0.20 ن)}
+            \item بما أن $\varphi$ مستمرّة ومتناقصة تماماً على $[2\,;3]$ و$\varphi(2)\cdot\varphi(3) < 0$، فبمبرهنة القيم المتوسّطة تقبل $\varphi(x)=0$ حلاً \textbf{وحيداً} $\gamma\in]2\,;3[$، أي يقطع $(\mathcal{C}_f)$ المستقيم $(D)$ في نقطة وحيدة فاصلتها $\gamma\in]2\,;3[$. \hfill \textbf{(0.20 ن)}
+        \end{itemize}
+    \end{enumerate}
+\end{enumerate}
+%%ENDSOL
+\SolChannelEnd
+\fi
+
+\end{document}

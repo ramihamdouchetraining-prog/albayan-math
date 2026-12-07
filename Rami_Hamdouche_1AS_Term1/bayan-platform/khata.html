@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="bayan-build" content="50">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اصطد الخطأ — تحدّي الأسبوع في الرياضيات | منصة البيان</title>
+<meta name="description" content="كل أسبوع: حلّ يبدو صحيحاً وفيه خطأ واحد مخفي من الأخطاء الشائعة في الرياضيات. هل تصطاده من أول محاولة؟">
+<link rel="canonical" href="https://albayan-math.vercel.app/khata.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="اصطد الخطأ 🎯 — تحدّي الأسبوع في الرياضيات">
+<meta property="og:description" content="حلّ فيه خطأ واحد مخفي. هل تجده من أول محاولة؟">
+<meta property="og:url" content="https://albayan-math.vercel.app/khata.html">
+<meta property="og:image" content="https://albayan-math.vercel.app/img/og-khata.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B2545">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/asatida.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><span class="logo"><svg class="mk" viewBox="8 18 84 72" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M50 64 C40 54 28 50 14 52 L14 30 C28 28 40 32 50 42"/><path d="M50 64 C60 54 72 50 86 52 L86 30 C72 28 60 32 50 42"/></g><circle class="dot" cx="50" cy="80" r="6.5"/></svg></span><span><b>البيان</b><small>اصطد الخطأ</small></span></a>
+  <a class="iconbtn" href="asatida.html" title="مكتبة المواضيع" aria-label="مكتبة المواضيع">📚</a>
+  <button class="iconbtn" data-theme-toggle aria-label="الوضع الداكن">🌙</button>
+</header>
+
+<main class="ax kh">
+  <section class="hero ax-hero">
+    <p class="kicker">تحدّي الأسبوع</p>
+    <h1>اصطد الخطأ 🎯</h1>
+    <p class="lead">حلّ يبدو سليماً، لكن فيه <b>سطر خاطئ واحد</b> من الأخطاء التي تتكرر في أوراق الامتحان.
+      اضغط على السطر الذي تراه خاطئاً. تُحسب <b>أول محاولة</b> فقط، فتمهّل!</p>
+    <div class="ax-stats" id="kh-me"></div>
+  </section>
+
+  <div id="kh-now"></div>
+
+  <h2 class="sec">تحديات سابقة</h2>
+  <div class="kh-arch" id="kh-arch"></div>
+
+  <div class="panel">
+    <b>أستاذ؟</b>
+    <p class="small">انشر تحدّي الأسبوع في مجموعة قسمك بنقرة: نسخة نصية جاهزة مع الرابط، والإجابة لا تظهر إلا لمن يحاول.</p>
+    <button class="btn" type="button" id="kh-teacher">📋 نسخ تحدّي الأسبوع للمجموعة</button>
+  </div>
+  <p class="foot">كل أسبوع تحدٍّ جديد · مجاني · © الأستاذ رامي حمدوش</p>
+</main>
+
+<script>
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/waraqa-core.js"></script>
+<script src="js/khata-data.js"></script>
+<script src="js/mathcheck.js"></script>
+<script src="js/khata-content.js"></script>
+<script src="js/khata.js" defer></script>
+<script src="js/share.js" defer></script>
+<script src="js/legalfoot.js" defer></script>
+<script src="js/identity.js" defer></script>
+<script src="js/account.js" data-keys="bayan.khata.v1,bayan.profile" defer></script>
+</body>
+</html>

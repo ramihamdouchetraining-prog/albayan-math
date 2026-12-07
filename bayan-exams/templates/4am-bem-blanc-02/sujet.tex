@@ -1,0 +1,196 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[couleur]{bayan-exam}
+\theme[C8892B]{14365D}
+
+\etablissement{متوسطة الشهيد العربي بن مهيدي}
+\enseignant{أستاذ المادة}
+\anneescolaire{2026/2025}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعتان}
+\titre{امتحان تجريبي لشهادة التعليم المتوسط (نموذج 2) — مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{center}\bfseries\large الجزء الأول (12 نقطة)\end{center}
+
+\begin{exercice}[3][العمليات على الجذور والكتابة العلمية]
+\begin{questions}
+  \item اكتب العدد $A = 2\sqrt{80} - 3\sqrt{45} + \sqrt{125}$ على الشكل $a\sqrt{5}$ حيث $a$ عدد صحيح نسبي.
+  \item اجعل مقام النسبة $C = \dfrac{2\sqrt{5} - 1}{\sqrt{5}}$ عدداً ناطقاً.
+  \item اعط الكتابة العلمية للعدد: $B = \dfrac{1{,}2 \times 10^3 \times 5 \times 10^{-7}}{4 \times 10^{-2}}$.
+\end{questions}
+\begin{solution}
+  \khatwa{كتابة العدد $A$ على الشكل $a\sqrt{5}$:}
+  $A = 2\sqrt{16 \times 5} - 3\sqrt{9 \times 5} + \sqrt{25 \times 5}$ \pts{0.25}\\
+  $A = 2 \times 4\sqrt{5} - 3 \times 3\sqrt{5} + 5\sqrt{5}$ \pts{0.25}\\
+  $A = 8\sqrt{5} - 9\sqrt{5} + 5\sqrt{5} = (8 - 9 + 5)\sqrt{5}$ \pts{0.25}\\
+  $A = 4\sqrt{5}$ (حيث $a = 4$). \pts{0.25}\\
+  \khatwa{إنطاق مقام النسبة $C$ بالضرب في $\sqrt{5}$:}
+  $C = \dfrac{(2\sqrt{5} - 1) \times \sqrt{5}}{\sqrt{5} \times \sqrt{5}} = \dfrac{2 \times 5 - \sqrt{5}}{5} = \dfrac{10 - \sqrt{5}}{5}$. \pts{1.0}\\
+  \khatwa{الكتابة العلمية للعدد $B$:}
+  $B = \dfrac{1{,}2 \times 5}{4} \times \dfrac{10^3 \times 10^{-7}}{10^{-2}} = \dfrac{6}{4} \times \dfrac{10^{-4}}{10^{-2}} = 1{,}5 \times 10^{-4 - (-2)}$ \pts{0.5}\\
+  $B = 1{,}5 \times 10^{-2}$ وهي الكتابة العلمية المطلوبة ($1 \leqslant 1{,}5 < 10$). \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][المتطابقات الشهيرة والمتراجحات والتمثيل البياني]
+لتكن العبارة الجبرية: $F = (3x + 1)^2 - 25$.
+\begin{questions}
+  \item انشر وبسّط العبارة $F$.
+  \item حلّل العبارة $F$ إلى جداء عاملين من الدرجة الأولى باستعمال المتطابقة الشهيرة $a^2 - b^2$.
+  \item حلّ المتراجحة: $9x^2 + 6x - 24 \leqslant 9x^2 - 12$ ثم مثّل مجموعة حلولها على مستقيم مدرج.
+\end{questions}
+\begin{solution}
+  \khatwa{نشر وتبسيط العبارة $F$:}
+  $F = (9x^2 + 6x + 1) - 25 = 9x^2 + 6x - 24$. \pts{1.0}\\
+  \khatwa{تحليل $F$ بمتطابقة فرق المربعين $a^2 - b^2 = (a-b)(a+b)$ حيث $25 = 5^2$:}
+  $F = (3x + 1)^2 - 5^2 = \left[(3x + 1) - 5\right]\left[(3x + 1) + 5\right]$ \pts{0.5}\\
+  $F = (3x - 4)(3x + 6)$ [أو $3(3x - 4)(x + 2)$]. \pts{0.5}\\
+  \khatwa{حل المتراجحة والتمثيل البياني:}
+  $9x^2 + 6x - 24 \leqslant 9x^2 - 12 \iff 6x \leqslant -12 + 24 \iff 6x \leqslant 12$ \pts{0.25}\\
+  ومنه: $x \leqslant \dfrac{12}{6} \implies x \leqslant 2$. \pts{0.25}\\
+  حلول المتراجحة هي كل قيم $x$ الأصغر من أو تساوي $2$: \pts{0.5}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.7]
+    \draw[-{Stealth},thick] (-4,0)--(5,0);
+    \foreach \x in {-2,0,2,4} \draw (\x,0.15)--(\x,-0.15) node[below,font=\footnotesize]{$\x$};
+    \draw[ultra thick,bxmain] (-4,0)--(2,0);
+    \draw[thick,bxpts,pattern=north east lines,pattern color=bxpts!60] (2,-0.2) rectangle (4.5,0.2);
+    \node[bxmain,font=\bfseries] at (2,0) {$]$};
+    \node[above,font=\tiny\bfseries,bxmain] at (-1,0.2) {\RL{الحلول}};
+    \node[above,font=\tiny,bxpts] at (3.3,0.2) {\RL{مرفوض}};
+  \end{tikzpicture}
+  \end{figltr}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][الدائرة والمثلث القائم والزوايا المحيطية والمركزية]
+\cotecote{0.62}{%
+$(\mathcal{C})$ دائرة قطرها $[AB]$ حيث $AB = 10\,\mathrm{cm}$، و $M$ نقطة من الدائرة بحيث $AM = 6\,\mathrm{cm}$. النقطة $O$ هي مركز الدائرة.
+\begin{questions}
+  \item ما هي طبيعة المثلث $ABM$؟ علّل إجابتك.
+  \item احسب الطول $BM$، ثم احسب $\sin(\widehat{ABM})$.
+  \item احسب قيس الزاوية المركزية $\widehat{AOM}$ بالتدوير إلى الدرجة.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.4]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (-5,0);
+  \coordinate (B) at (5,0);
+  \coordinate (M) at (-1.4,4.8);
+  \draw[thick] (O) circle (5);
+  \draw[thick,dashed] (A)--(B);
+  \draw[thick,bxmain] (A)--(B)--(M)--cycle;
+  \draw[dashed,bxaccent] (O)--(M);
+  \fill[bxmain] (A) circle (2pt) node[left]{$A$};
+  \fill[bxmain] (B) circle (2pt) node[right]{$B$};
+  \fill[bxmain] (M) circle (2pt) node[above]{$M$};
+  \fill[bxaccent] (O) circle (2pt) node[below]{$O$};
+  \node[above right,font=\tiny] at (-0.6,0.5){$\widehat{AOM}$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  \khatwa{طبيعة المثلث $ABM$ وتبريره:}
+  بما أن النقطة $M$ تنتمي إلى الدائرة المحيطة التي قطرها أحد أضلاعه $[AB]$، فإن المثلث $ABM$ قائم في $M$. \pts{1.0}\\
+  \khatwa{حساب الطول $BM$ و $\sin(\widehat{ABM})$:}
+  بتطبيق خاصية فيثاغورس على المثلث القائم $ABM$ في $M$:\\
+  $BM^2 = AB^2 - AM^2 = 10^2 - 6^2 = 100 - 36 = 64 \implies BM = \sqrt{64} = 8\,\mathrm{cm}$. \pts{0.5}\\
+  $\sin(\widehat{ABM}) = \dfrac{\text{المقابل}}{\text{الوتر}} = \dfrac{AM}{AB} = \dfrac{6}{10} = 0{,}6$. \pts{0.5}\\
+  \khatwa{حساب قيس الزاوية المركزية $\widehat{AOM}$:}
+  الزاوية المحيطية $\widehat{ABM}$ والزاوية المركزية $\widehat{AOM}$ تحصران نفس القوس $AM$، إذن:\\
+  $\widehat{AOM} = 2 \times \widehat{ABM}$. \pts{0.5}\\
+  بما أن $\sin(\widehat{ABM}) = 0{,}6 \implies \widehat{ABM} \approx 36{,}87^\circ$، فإن:\\
+  $\widehat{AOM} = 2 \times 36{,}87^\circ = 73{,}74^\circ \approx 74^\circ$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][الأشعة والانسحاب وإثبات طبيعة المستطيل]
+في معلم متعامد ومتجانس $(O;\vec{\imath},\vec{\jmath})$، نعتبر النقط: $A(1,4)$، $B(5,2)$، $C(3,-2)$، $D(-1,0)$.
+\begin{questions}
+  \item احسب مركبات الشعاعين $\vect{AB}$ و $\vect{DC}$، وماذا تستنتج بالنسبة إلى الرباعي $ABCD$؟
+  \item احسب الأطوال $AB$ و $BC$ و $AC$ (أعطِ القيم المضبوطة).
+  \item بيّن أن المثلث $ABC$ قائم في $B$، ثم استنتج طبيعة الرباعي $ABCD$ بدقة.
+\end{questions}
+\begin{solution}
+  \khatwa{مركبات الشعاعين واستنتاج متوازي الأضلاع:}
+  $\vect{AB}(5 - 1 \,;\, 2 - 4) = \vect{AB}(4 \,;\,-2)$ \quad و \quad $\vect{DC}(3 - (-1) \,;\,-2 - 0) = \vect{DC}(4 \,;\,-2)$ \pts{0.5}\\
+  بما أن $\vect{AB} = \vect{DC}$، فإن الرباعي $ABCD$ متوازي أضلاع. \pts{0.5}\\
+  \khatwa{حساب الأطوال $AB$ و $BC$ و $AC$:}
+  $AB = \sqrt{4^2 + (-2)^2} = \sqrt{16 + 4} = \sqrt{20}\,\mathrm{cm}$. \pts{0.25}\\
+  $\vect{BC}(3 - 5 \,;\,-2 - 2) = \vect{BC}(-2 \,;\,-4) \implies BC = \sqrt{(-2)^2 + (-4)^2} = \sqrt{4 + 16} = \sqrt{20}\,\mathrm{cm}$. \pts{0.25}\\
+  $\vect{AC}(3 - 1 \,;\,-2 - 4) = \vect{AC}(2 \,;\,-6) \implies AC = \sqrt{2^2 + (-6)^2} = \sqrt{4 + 36} = \sqrt{40}\,\mathrm{cm}$. \pts{0.5}\\
+  \khatwa{إثبات أن المثلث $ABC$ قائم واستنتاج طبيعة الرباعي:}
+  $AB^2 + BC^2 = 20 + 20 = 40$ \quad و \quad $AC^2 = 40$.\\
+  بما أن $AB^2 + BC^2 = AC^2$، فحسب الخاصية العكسية لفيثاغورس المثلث $ABC$ قائم في $B$. \pts{0.5}\\
+  الاستنتاج: الرباعي $ABCD$ متوازي أضلاع به زاوية قائمة فهو مستطيل، وفيه ضلعان متجاوران متقايسان ($AB = BC = \sqrt{20}$) فهو مربع. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\newpage
+
+\begin{center}\bfseries\large الجزء الثاني: الوضعية الإدماجية (08 نقاط)\end{center}
+
+\begin{exercice}[8][المفاضلة بين عروض الاشتراك في قاعة اللياقة البدنية]
+افتُتحت قاعة جديدة لممارسة الرياضة واللياقة البدنية، واقترحت على المنخرطين ثلاث صيغ مختلفة لدفع مستحقات التدريب:
+\begin{itemize}[nosep]
+  \item \textbf{الصيغة (أ):} دفع مبلغ $400\,\text{دج}$ للحصة الواحدة دون أي اشتراك شهري.
+  \item \textbf{الصيغة (ب):} دفع اشتراك شهري ثابت قدره $1200\,\text{دج}$ مع دفع $200\,\text{دج}$ عن كل حصة تدريبية.
+  \item \textbf{الصيغة (ج):} دفع اشتراك شهري جزافي قدره $3200\,\text{دج}$ يسمح بحضور عدد غير محدود من الحصص.
+\end{itemize}
+
+\begin{questions}
+  \item نسمي $x$ عدد الحصص الرياضية التي يحضرها المنخرط في الشهر.\\
+        عبّر بدلالة $x$ عن المبالغ المدفوعة بكل صيغة: $f(x)$ بالصيغة (أ)، $g(x)$ بالصيغة (ب)، و $h(x)$ بالصيغة (ج).
+  \item في معلم متعامد، مثّل بيانياً الدوال $f$ و $g$ و $h$ وفق السلّم الآتي:
+        \begin{itemize}[nosep]
+          \item على محور الفواصل: $1\,\mathrm{cm}$ يمثل حصتين ($2$ حصص).
+          \item على محور التراتيب: $1\,\mathrm{cm}$ يمثل $400\,\text{دج}$.
+        \end{itemize}
+  \item حلّ المعادلتين: $f(x) = g(x)$ \ ثم \ $g(x) = h(x)$، ثم أعطِ التفسير البياني لكل منهما.
+  \item بالاعتماد على البيان والحساب الجبري، ساعد الشاب سامي في اختيار الصيغة الأقل تكلفة والأنسب له حسب عدد الحصص التي ينوي حضورها شهرياً.
+\end{questions}
+
+\begin{solution}
+  \khatwa{التعبير عن مبالغ الصيغ بدلالة $x$:}
+  الصيغة (أ) دالة خطية: $f(x) = 400x$. \pts{0.5}\\
+  الصيغة (ب) دالة تآلفية: $g(x) = 200x + 1200$. \pts{0.75}\\
+  الصيغة (ج) دالة ثابتة: $h(x) = 3200$. \pts{0.75}\\
+  \khatwa{التمثيل البياني للدوال الثلاث:} \pts{3.0}
+  \begin{figltr}
+  \begin{tikzpicture}[x=0.8cm,y=0.0022cm]
+    \draw[bx grid,xstep=2,ystep=400] (0,0) grid (14,4400);
+    \draw[bx axes] (0,0)--(15,0) node[below left,font=\scriptsize]{$x$};
+    \draw[bx axes] (0,0)--(0,4600) node[below left,font=\scriptsize]{\RL{دج}};
+    \foreach \x in {2,4,6,8,10,12,14}\node[below,font=\tiny] at (\x,0){$\x$};
+    \foreach \y in {800,1600,2400,3200,4000}\node[left,font=\tiny] at (0,\y){$\y$};
+    \draw[very thick,bxmain] (0,0)--(10,4000) node[above left,font=\scriptsize]{$(D_1): f$};
+    \draw[very thick,bxaccent] (0,1200)--(14,4000) node[above left,font=\scriptsize]{$(D_2): g$};
+    \draw[very thick,teal] (0,3200)--(14,3200) node[above left,font=\scriptsize]{$(D_3): h$};
+    \draw[dashed,thick,red] (6,0)--(6,2400)--(0,2400);
+    \fill[red] (6,2400) circle (2.5pt) node[above left,font=\tiny]{$I_1(6, 2400)$};
+    \draw[dashed,thick,blue] (10,0)--(10,3200)--(0,3200);
+    \fill[blue] (10,3200) circle (2.5pt) node[above left,font=\tiny]{$I_2(10, 3200)$};
+  \end{tikzpicture}
+  \end{figltr}
+  \khatwa{حل المعادلتين والتفسير البياني:}
+  المعادلة الأولى: $f(x) = g(x) \iff 400x = 200x + 1200 \iff 200x = 1200 \iff x = 6$.\\
+  التفسير البياني: المستقيمان $(D_1)$ و $(D_2)$ يتقاطعان في النقطة $I_1(6, 2400)$؛ أي تتساوى تكلفة الصيغة (أ) والصيغة (ب) عند $6$ حصص بمبلغ $2400\,\text{دج}$. \pts{1.0}\\
+  المعادلة الثانية: $g(x) = h(x) \iff 200x + 1200 = 3200 \iff 200x = 2000 \iff x = 10$.\\
+  التفسير البياني: المستقيمان $(D_2)$ و $(D_3)$ يتقاطعان في النقطة $I_2(10, 3200)$؛ أي تتساوى تكلفة الصيغة (ب) والصيغة (ج) عند $10$ حصص بمبلغ $3200\,\text{دج}$. \pts{1.0}\\
+  \khatwa{مساعدة سامي في اختيار الصيغة الأنسب:} \pts{1.0}\\
+  -- إذا كان ينوي التدريب أقل من $6$ حصص ($x \in [0; 5]$): الصيغة (أ) هي الأفضل والأقل تكلفة لأن $(D_1)$ يقع تحت بقية المستقيمات.\\
+  -- إذا كان ينوي التدريب بين $6$ و $10$ حصص ($x \in [7; 9]$): الصيغة (ب) هي الأفضل والأقل تكلفة لأن $(D_2)$ يقع تحت $(D_1)$ و $(D_3)$.\\
+  -- إذا كان ينوي التدريب أكثر من $10$ حصص شهرياً ($x \geqslant 11$): الصيغة (ج) هي الأفضل لأن $(D_3)$ هو الأدنى تكلفة.\\
+  -- عند $x = 6$ حصص: الصيغتان (أ) و (ب) متساويتان ($2400\,\text{دج}$).\\
+  -- عند $x = 10$ حصص: الصيغتان (ب) و (ج) متساويتان ($3200\,\text{دج}$).
+\end{solution}
+\end{exercice}
+
+\begin{masyada}[انتبه في حل المتراجحات وقراءة المنحنيات]
+عند قراءة المنحنيات المتعددة لتحديد «العرض الأفضل»، نبحث دائماً عن المنحنى الأدنى شاقولياً (الأقرب لمحور الفواصل) في كل مجال، ومحطات التغيير تقع تماماً عند فواصل نقاط التقاطع!
+\end{masyada}
+
+\finsujet
+\end{document}

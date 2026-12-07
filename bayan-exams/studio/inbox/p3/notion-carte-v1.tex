@@ -1,0 +1,416 @@
+\documentclass[10pt,a4paper,landscape]{article}
+
+\usepackage[landscape,margin=0.65cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[most]{tcolorbox}
+
+\providecommand\UseMathForPositioningText{}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\setotherlanguage{english}
+\setmainfont{Amiri}
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.02]{Amiri}
+
+\definecolor{night}{HTML}{142C43}
+\definecolor{branchA}{HTML}{235F9A}
+\definecolor{branchB}{HTML}{A54B23}
+\definecolor{branchC}{HTML}{257A60}
+\definecolor{branchD}{HTML}{713D97}
+\definecolor{branchE}{HTML}{A43C63}
+\definecolor{branchF}{HTML}{356D80}
+\definecolor{paperA}{HTML}{EAF2FA}
+\definecolor{paperB}{HTML}{FCF0E7}
+\definecolor{paperC}{HTML}{EAF6EF}
+\definecolor{paperD}{HTML}{F3ECF8}
+\definecolor{paperE}{HTML}{FAECF1}
+\definecolor{paperF}{HTML}{EAF3F5}
+\definecolor{gold}{HTML}{FFE18A}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\fboxsep}{5pt}
+
+\newif\ifpractice
+\practicefalse
+
+% فراغ مرقّم بعرض ثابت، حتى يبقى موضع عناصر الخريطة ثابتاً.
+\newcommand{\Slot}[3]{%
+  \makebox[#2][c]{%
+    \ifpractice
+      \textcolor{night}{%
+        \underline{\makebox[#2][c]{\textbf{#1}\ \ldots}}%
+      }%
+    \else
+      #3%
+    \fi
+  }%
+}
+
+% الخريطة نفسها في الصفحتين؛ تتغير الفراغات فقط.
+\newcommand{\MindMap}{%
+\begin{tikzpicture}[
+  x=1cm,
+  y=0.95cm,
+  >=Stealth,
+  line cap=round,
+  line join=round
+]
+  \path[use as bounding box] (0,-0.15) rectangle (28,14.3);
+
+  % مسارات الفروع: تُرسم أولاً حتى لا تمر فوق النصوص.
+  \draw[branchA,line width=1.2pt,->] (10.6,7.70) -- (9.35,11.25);
+  \draw[branchB,line width=1.2pt,->] (10.6,6.82) -- (9.35,6.82);
+  \draw[branchC,line width=1.2pt,->] (10.6,5.95) -- (9.35,2.32);
+
+  \draw[branchD,line width=1.2pt,->] (17.4,7.70) -- (18.65,11.25);
+  \draw[branchE,line width=1.2pt,->] (17.4,6.82) -- (18.65,6.82);
+  \draw[branchF,line width=1.2pt,->] (17.4,5.95) -- (18.65,2.32);
+
+  % روابط بين فروع متجاورة؛ توضع تسمياتها خارج مسار الأسهم.
+  \draw[branchD,dashed,line width=0.8pt,->]
+    (9.05,13.05) -- (9.05,13.58) -- (18.95,13.58) -- (18.95,13.05);
+  \node[font=\footnotesize,text=branchD,anchor=south,fill=white,
+        inner sep=2pt] at (14,13.60)
+    {\RL{النهاية تحدّد المقارب}};
+
+  \draw[branchC,dashed,line width=0.8pt,->]
+    (4.70,5.10) -- (4.70,4.05);
+  \node[font=\footnotesize,text=branchC,anchor=west,fill=white,
+        inner sep=2pt] at (4.90,4.58)
+    {\RL{أو جرّب الحصر}};
+
+  \draw[branchF,dashed,line width=0.8pt,->]
+    (23.30,5.10) -- (23.30,4.05);
+  \node[font=\footnotesize,text=branchF,anchor=east,fill=white,
+        inner sep=2pt] at (23.10,4.58)
+    {\RL{وجود ثم تضييق}};
+
+  % المركز.
+  \path[fill=night,rounded corners=3pt]
+    (10.6,5.65) rectangle (17.4,8.00);
+  \node[anchor=north,align=center,text=white,
+        font=\small\bfseries,text width=6.25cm]
+    at (14,7.82) {\RL{من أين أبدأ؟}};
+  \node[anchor=north,align=center,text=white,
+        font=\small,text width=6.25cm]
+    at (14,7.30) {
+      \RL{حدّد المجال وجهة الاقتراب}\\
+      \RL{عوّض إن أمكن، ثم تعرّف الشكل}\\
+      \RL{اختر الأداة وتحقّق من شروطها}
+    };
+
+  % ==========================================================
+  % الفرع 1: النهايات المرجعية والعمليات والتركيب.
+  % ==========================================================
+  \path[fill=paperA,draw=branchA,rounded corners=2pt]
+    (0.20,9.60) rectangle (9.35,13.05);
+  \path[fill=branchA,rounded corners=2pt]
+    (0.20,12.55) rectangle (9.35,13.05);
+  \node[anchor=east,text=white,font=\small\bfseries]
+    at (9.08,12.80) {\RL{1 \quad أعوّض وأركّب}};
+  \node[anchor=north east,align=right,text=night,
+        font=\footnotesize,text width=8.65cm]
+    at (9.08,12.45) {
+      \RL{عند} \(x\to a\): \(x^n\to a^n\)،
+      \(\sqrt{x}\to\sqrt a\) \((a\geq0)\).\\
+      \(\displaystyle\lim_{x\to\pm\infty}1/x=\)
+      \Slot{1}{0.65cm}{\(0\)}؛
+      \(e^x\to0\) \RL{عند} \(x\to-\infty\)،
+      \(e^x\to+\infty\) \RL{عند} \(x\to+\infty\).\\
+      \RL{للنهايات المنتهية: جمع وضرب؛ والقسمة إذا نهاية المقام غير صفرية.}\\
+      \RL{تركيب:} \(g(x)\to\ell\)، \(f(t)\to L\) \RL{عندما} \(t\to\ell\)،
+      \RL{فينتج} \(f(g(x))\to L\).\\
+      \RL{بشرط التعريف؛ وإذا كانت} \(\ell\) \RL{حقيقية:}
+      \Slot{2}{1.70cm}{\(g(x)\ne\ell\)}
+      \RL{قرب الموضع، أو} \(f(\ell)=L\).
+    };
+
+  % ==========================================================
+  % الفرع 2: أشكال عدم التعيين.
+  % ==========================================================
+  \path[fill=paperB,draw=branchB,rounded corners=2pt]
+    (0.20,5.10) rectangle (9.35,8.55);
+  \path[fill=branchB,rounded corners=2pt]
+    (0.20,8.05) rectangle (9.35,8.55);
+  \node[anchor=east,text=white,font=\small\bfseries]
+    at (9.08,8.30) {\RL{2 \quad ظهر شكل غير معيّن}};
+  \node[anchor=north east,align=right,text=night,
+        font=\footnotesize,text width=8.65cm]
+    at (9.08,7.95) {
+      \(0/0\): \RL{حلّل واختزل عاملاً غير منعدم قرب النقطة.}\\
+      \(\infty/\infty\): \RL{في كسر كثيرَي حدود، أبرز أعلى قوة.}\\
+      \(\infty-\infty\): \RL{وحّد المقام أو استعمل المرافق.}\\
+      \(0\cdot\infty\): \RL{حوّل إلى كسر إذا كان المقلوب معرّفاً.}\\
+      \RL{مع جذر، مثال المرافق:}\\
+      \((\sqrt{1+x}-1)/x=\)
+      \Slot{3}{2.85cm}{\(1/(\sqrt{1+x}+1)\)}
+      \quad \((x\geq-1,\ x\ne0)\).
+    };
+
+  % ==========================================================
+  % الفرع 3: الحصر والمقارنة.
+  % ==========================================================
+  \path[fill=paperC,draw=branchC,rounded corners=2pt]
+    (0.20,0.60) rectangle (9.35,4.05);
+  \path[fill=branchC,rounded corners=2pt]
+    (0.20,3.55) rectangle (9.35,4.05);
+  \node[anchor=east,text=white,font=\small\bfseries]
+    at (9.08,3.80) {\RL{3 \quad أرى حصراً أو مقارنة}};
+  \node[anchor=north east,align=right,text=night,
+        font=\footnotesize,text width=8.65cm]
+    at (9.08,3.45) {
+      \RL{يجب أن تصح المتراجحات قرب موضع الاقتراب.}\\
+      \(u\leq f\leq v\)، \(\lim u=\lim v=L\)
+      \RL{حيث} \(L\) \RL{حقيقي}\\
+      \(\Rightarrow\ \lim f=\)
+      \Slot{4}{0.65cm}{\(L\)}.\\
+      \(f\geq u\)، \(\lim u=+\infty\)
+      \(\Rightarrow\ \lim f=\)
+      \Slot{5}{0.85cm}{\(+\infty\)}.\\
+      \(f\leq v\)، \(\lim v=-\infty\)
+      \(\Rightarrow\ \lim f=-\infty\).
+    };
+
+  % ==========================================================
+  % الفرع 4: المستقيمات المقاربة والوضع النسبي.
+  % ==========================================================
+  \path[fill=paperD,draw=branchD,rounded corners=2pt]
+    (18.65,9.60) rectangle (27.80,13.05);
+  \path[fill=branchD,rounded corners=2pt]
+    (18.65,12.55) rectangle (27.80,13.05);
+  \node[anchor=east,text=white,font=\small\bfseries]
+    at (27.53,12.80) {\RL{4 \quad أبحث عن مقارب}};
+  \node[anchor=north east,align=right,text=night,
+        font=\footnotesize,text width=8.65cm]
+    at (27.53,12.45) {
+      \RL{إذا كانت نهاية إحدى جهتي} \(a\) \RL{هي} \(+\infty\) \RL{أو} \(-\infty\):\\
+      \Slot{6}{1.25cm}{\(x=a\)} \RL{مقارب عمودي.}\\
+      \RL{إذا} \(f(x)\to L\) \RL{عند إحدى اللانهايتين، و} \(L\) \RL{حقيقي:}\\
+      \Slot{7}{1.25cm}{\(y=L\)} \RL{مقارب أفقي عند تلك الجهة.}\\
+      \RL{إذا كان} \(m\ne0\) \RL{و}
+      \(f(x)-(mx+p)\to\)
+      \Slot{8}{0.65cm}{\(0\)}:\\
+      \(y=mx+p\) \RL{مقارب مائل؛ ويمكن حساب}
+      \(m=\lim f(x)/x\)، \(p=\lim(f(x)-mx)\) \RL{إن كانا منتهيين.}\\
+      \(f(x)-(mx+p)>0\): \RL{المنحنى}
+      \Slot{9}{1.15cm}{\RL{فوق}}
+      \RL{المستقيم؛ والسالب يعني تحته.}
+    };
+
+  % ==========================================================
+  % الفرع 5: الاستمرارية والقيم المتوسطة.
+  % ==========================================================
+  \path[fill=paperE,draw=branchE,rounded corners=2pt]
+    (18.65,5.10) rectangle (27.80,8.55);
+  \path[fill=branchE,rounded corners=2pt]
+    (18.65,8.05) rectangle (27.80,8.55);
+  \node[anchor=east,text=white,font=\small\bfseries]
+    at (27.53,8.30) {\RL{5 \quad أبحث عن حل للمعادلة}};
+  \node[anchor=north east,align=right,text=night,
+        font=\footnotesize,text width=8.65cm]
+    at (27.53,7.95) {
+      \RL{الاستمرارية في} \(a\):
+      \(\displaystyle\lim_{x\to a}f(x)=\)
+      \Slot{10}{1.00cm}{\(f(a)\)}.\\
+      \RL{عند طرف المجال نأخذ النهاية من الجهة المناسبة.}\\
+      \RL{إذا كانت} \(f\)
+      \Slot{11}{1.35cm}{\RL{مستمرة}}
+      \RL{على} \([a,b]\)، وكان} \(k\)\\
+      \RL{بين} \(f(a)\) \RL{و} \(f(b)\)،
+      \RL{فيوجد} \(\alpha\in[a,b]\) \RL{بحيث} \(f(\alpha)=k\).\\
+      \RL{إذا كانت} \(f\) \RL{رتيبة}
+      \Slot{12}{1.10cm}{\RL{تماماً}}
+      \RL{على المجال، فالحل وحيد.}
+    };
+
+  % ==========================================================
+  % الفرع 6: التنصيف.
+  % ==========================================================
+  \path[fill=paperF,draw=branchF,rounded corners=2pt]
+    (18.65,0.60) rectangle (27.80,4.05);
+  \path[fill=branchF,rounded corners=2pt]
+    (18.65,3.55) rectangle (27.80,4.05);
+  \node[anchor=east,text=white,font=\small\bfseries]
+    at (27.53,3.80) {\RL{6 \quad أحصر الجذر بالتنصيف}};
+  \node[anchor=north east,align=right,text=night,
+        font=\footnotesize,text width=8.65cm]
+    at (27.53,3.45) {
+      \RL{ضع} \(F=f-k\)، \RL{مع استمرارية} \(F\) \RL{على} \([a,b]\).\\
+      \RL{إذا انعدم أحد الطرفين فهو حل؛ وإلا ابدأ بـ}
+      \(F(a)F(b)<0\).\\
+      \RL{احسب المنتصف} \(m=\)
+      \Slot{13}{1.65cm}{\((a+b)/2\)}.
+      \RL{إذا} \(F(m)=0\) \RL{توقّف.}\\
+      \RL{وإلا احتفظ بنصف المجال الذي تتعاكس فيه إشارتا الطرفين.}\\
+      \RL{بعد} \(n\) \RL{خطوات: طول المجال}
+      \Slot{14}{1.85cm}{\((b-a)/2^n\)}.\\
+      \RL{خطأ منتصفه لا يتجاوز}
+      \Slot{15}{2.05cm}{\((b-a)/2^{n+1}\)}.
+    };
+\end{tikzpicture}%
+}
+
+\begin{document}
+
+% ============================================================
+% الصفحة 1: الخريطة الكاملة.
+% ============================================================
+
+\noindent
+\colorbox{night}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \color{white}
+    {\large\bfseries بوصلة الاقتراب}
+    \quad
+    {\color{gold}\bfseries خريطة قرار للنهايات والاستمرارية}
+    \hfill
+    {\small السنة الثالثة ثانوي \quad | \quad علوم تجريبية}
+  }%
+}
+
+\vspace{2pt}
+
+\begin{LTR}
+\begin{center}
+\MindMap
+\end{center}
+\end{LTR}
+
+\vspace{1pt}
+
+\noindent
+\begin{minipage}[t]{0.325\linewidth}
+\vspace{0pt}
+\begin{tcolorbox}[
+  colback=paperB,colframe=branchB,boxrule=0.45pt,arc=0pt,
+  left=5pt,right=5pt,top=4pt,bottom=4pt
+]
+\footnotesize
+{\bfseries\color{branchB} جذر \(\longrightarrow\) مرافق}
+
+إذا \(x\ne0\) و\(x\geq-1\):
+\[
+\frac{\sqrt{1+x}-1}{x}
+=\frac{1}{\sqrt{1+x}+1}.
+\]
+لذلك النهاية عند \(x\to0\) هي \(\frac12\).
+\end{tcolorbox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.325\linewidth}
+\vspace{0pt}
+\begin{tcolorbox}[
+  colback=paperD,colframe=branchD,boxrule=0.45pt,arc=0pt,
+  left=5pt,right=5pt,top=4pt,bottom=4pt
+]
+\footnotesize
+{\bfseries\color{branchD} نهاية \(\longrightarrow\) مقارب}
+
+إذا \(f(x)=x+1+1/x\)، فإن
+\[
+f(x)-(x+1)=1/x\to0
+\]
+عند \(x\to+\infty\). المقارب \(y=x+1\)، والمنحنى فوقه عندما \(x>0\).
+\end{tcolorbox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.325\linewidth}
+\vspace{0pt}
+\begin{tcolorbox}[
+  colback=paperF,colframe=branchF,boxrule=0.45pt,arc=0pt,
+  left=5pt,right=5pt,top=4pt,bottom=4pt
+]
+\footnotesize
+{\bfseries\color{branchF} وجود \(\longrightarrow\) تنصيف}
+
+للمعادلة \(x^2=2\) على \([1,2]\)، توجد قيمة وحيدة بالاستمرارية والرتابة التامة. المنتصف \(\frac32\)، و\(\left(\frac32\right)^2>2\)، لذا يبقى الحل في \([1,\frac32]\).
+\end{tcolorbox}
+\end{minipage}
+
+\clearpage
+
+% ============================================================
+% الصفحة 2: الخريطة المفرغة، ثم الأسئلة والمفتاح.
+% ============================================================
+
+\practicetrue
+
+\noindent
+\colorbox{night}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \color{white}
+    {\large\bfseries بوصلة الاقتراب \quad / \quad استدعاء من الذاكرة}
+    \hfill
+    {\color{gold}\bfseries املأ الفراغات قبل قراءة المفتاح}
+  }%
+}
+
+\vspace{2pt}
+
+\begin{LTR}
+\begin{center}
+\MindMap
+\end{center}
+\end{LTR}
+
+\vspace{1pt}
+
+\begin{tcolorbox}[
+  colback=paperE,colframe=branchE,boxrule=0.45pt,arc=0pt,
+  left=6pt,right=6pt,top=3pt,bottom=3pt,
+  before skip=1pt,after skip=2pt
+]
+\footnotesize
+{\bfseries\color{branchE} اربط بين فرعين}
+
+1. لتكن \(g(x)=(\sqrt{1+x}-1)/x\) من أجل \(x>0\). كيف تستعمل المرافق لتحديد القيمة التي تجعل تمديد \(g\) عند \(0\) مستمراً من اليمين؟
+
+2. للمعادلة \(x^2=2\) على \([1,2]\)، كيف تربط القيم المتوسطة بالتنصيف؟ ما المجال المحفوظ بعد خطوة واحدة؟
+
+3. إذا كان \(x\geq1\) و
+\[
+\left|f(x)-(2x+1)\right|\leq\frac{1}{x^2},
+\]
+فكيف تستعمل الحصر لإيجاد مقارب مائل؟ هل تكفي المعطيات لتحديد الوضع النسبي؟
+\end{tcolorbox}
+
+\begin{tcolorbox}[
+  colback=paperC,colframe=branchC,boxrule=0.45pt,arc=0pt,
+  left=6pt,right=6pt,top=3pt,bottom=3pt,
+  before skip=1pt,after skip=0pt
+]
+\footnotesize
+{\bfseries\color{branchC} مفتاح الفراغات}
+
+1: \(0\)؛
+2: \(g(x)\ne\ell\)؛
+3: \(1/(\sqrt{1+x}+1)\)؛
+4: \(L\)؛
+5: \(+\infty\)؛
+6: \(x=a\)؛
+7: \(y=L\)؛
+8: \(0\).
+
+9: فوق؛
+10: \(f(a)\)؛
+11: مستمرة؛
+12: تماماً؛
+13: \((a+b)/2\)؛
+14: \((b-a)/2^n\)؛
+15: \((b-a)/2^{n+1}\).
+
+{\bfseries\color{branchC} أجوبة الربط}
+
+1. بالمرافق \(g(x)=1/(\sqrt{1+x}+1)\)، فنهاية \(g\) من اليمين عند \(0\) هي \(\frac12\). نعرّف \(g(0)=\frac12\).
+
+2. الاستمرارية وتعاكس إشارتَي \(x^2-2\) عند الطرفين يثبتان الوجود؛ والرتابة التامة تثبت الوحدانية. بعد فحص \(\frac32\) يبقى الحل في \([1,\frac32]\).
+
+3. نحصر الفرق بين \(-1/x^2\) و\(1/x^2\)، فنهايته \(0\)، والمقارب هو \(y=2x+1\). لا تحدّد المتراجحة إشارة الفرق، فلا تكفي لتحديد الوضع النسبي.
+\end{tcolorbox}
+
+\end{document}

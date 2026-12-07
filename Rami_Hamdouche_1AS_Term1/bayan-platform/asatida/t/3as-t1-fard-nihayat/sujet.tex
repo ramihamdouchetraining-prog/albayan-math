@@ -1,0 +1,58 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[colonnes]{bayan-exam}
+\theme{00695C}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{3 علوم تجريبية}
+\duree{ساعة ونصف}
+\titre{الفرض الأول للفصل الأول في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{exercice}[10][استغلال جدول تغيّرات]
+$f$ دالة معرّفة على $\R\setminus\{1\}$، جدول تغيّراتها:
+\begin{figltr}
+\begin{tikzpicture}[scale=0.62]
+  \tkzTabInit[lgt=1.2,espcl=2]{$x$/0.7,$f(x)$/1.6}{$-\infty$,$1$,$3$,$+\infty$}
+  \tkzTabVar{-/$2$,+D-/$+\infty$/$-\infty$,+/$4$,-/$2$}
+\end{tikzpicture}
+\end{figltr}
+\begin{questions}
+  \item عيّن المستقيمات المقاربة لمنحنى $f$.
+  \item ما عدد حلول المعادلة $f(x)=0$؟ ثم $f(x)=3$؟
+  \item احسب: \ $\lim\limits_{x\to0^+}f\!\left(\dfrac1x\right)$ \ و \ $\lim\limits_{x\to+\infty}\dfrac{1}{f(x)-2}$.
+  \item نضع $h(x)=\dfrac1{f(x)}$ حيث $f(x)\neq0$. احسب $\lim\limits_{x\to1^-}h(x)$ و $\lim\limits_{x\to1^+}h(x)$.
+  \item ارسم منحنياً ممكناً للدالة $f$.
+\end{questions}
+\begin{solution}
+  $y=2$ بجوار $\pm\infty$، و $x=1$ مقارب عمودي. \pts{1.5}\\
+  $f(x)=0$: حل وحيد في $]1;3[$ ؛ \ $f(x)=3$: ثلاثة حلول (في كل مجال من $]-\infty;1[$ ، $]1;3[$ ، $]3;+\infty[$). \pts{2.5}\\
+  $\dfrac1x\to+\infty$ ومنه النهاية $2$ ؛ \ $f(x)\to2^+$ ومنه $\dfrac{1}{f(x)-2}\to+\infty$ \pts{2.5}\\
+  $\lim\limits_{1^-}f=+\infty$ ومنه $\lim\limits_{1^-}h=0^+$ ؛ $\lim\limits_{1^+}f=-\infty$ ومنه $\lim\limits_{1^+}h=0^-$ \pts{2}\\
+  منحنى يحترم الجدول والمقاربات. \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[10][نهايات واستمرارية]
+\begin{questions}
+  \item احسب: \ $\lim\limits_{x\to+\infty}\left(\sqrt{x^2+x}-x\right)$ \ ؛ \ $\lim\limits_{x\to0}\dfrac{\sqrt{x+4}-2}{x}$.
+  \item $g(x)=x^2+a$ إذا كان $x\leqslant1$، و $g(x)=3x-1$ إذا كان $x>1$. عيّن $a$ حتى تكون $g$ مستمرة عند $1$.
+  \item بيّن أن المعادلة $x^3+x-1=0$ تقبل حلاً وحيداً $\alpha$ في $]0;1[$، ثم عيّن حصراً له سعته $10^{-2}$.
+  \item احسب: \ $\lim\limits_{x\to+\infty}\dfrac{2x^2-3x+1}{x^2+5}$ \ و \ $\lim\limits_{x\to-\infty}\left(x^3-2x^2+1\right)$.
+\end{questions}
+\begin{solution}
+  بالمرافق: $\dfrac{x}{\sqrt{x^2+x}+x}=\dfrac{1}{\sqrt{1+\frac1x}+1}\to\dfrac12$ ؛ \
+  $\dfrac{1}{\sqrt{x+4}+2}\to\dfrac14$ \pts{3}\\
+  $1+a=2$ ومنه $a=1$ \pts{2}\\
+  $h(x)=x^3+x-1$: $h'(x)=3x^2+1>0$، $h(0)=-1$ و $h(1)=1$: حل وحيد. \pts{1.5}\\
+  $h(0{,}68)\approx-0{,}006$ و $h(0{,}69)\approx0{,}019$: $0{,}68<\alpha<0{,}69$ \pts{1.5}\\
+  نهاية دالة ناطقة عند اللانهاية = نهاية حاصل قسمة الحدين الأعليين: $2$ ؛ ونهاية كثير الحدود = نهاية $x^3$: $-\infty$ \pts{2}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

@@ -1,0 +1,60 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[colonnes]{bayan-exam}
+\theme[EF6C00]{263238}
+
+\etablissement{..............................}
+\enseignant{أستاذ المادة}
+\anneescolaire{2027/2026}
+\niveau{السنة الثانية ثانوي — الشعب العلمية}
+\duree{ساعة واحدة}
+\titre{فرض الفصل الثاني: المتتاليات العددية}
+
+\begin{document}
+\entete
+
+\begin{exercice}[10][متتالية حسابية]
+$(u_n)$ متتالية حسابية حيث $u_3=11$ و $u_7=23$.
+\begin{questions}
+  \item عيّن أساسها $r$ وحدّها الأول $u_0$.
+  \item اكتب $u_n$ بدلالة $n$.
+  \item هل العدد $2027$ حد من حدود المتتالية $(u_n)$؟ علّل.
+  \item احسب المجموع $S=u_0+u_1+\dots+u_{20}$.
+\end{questions}
+\begin{solution}
+  \khatwa{الأساس والحد الأول:}
+  $u_7-u_3=4r=12$ ومنه $r=3$ \pts{1.5}، و $u_0=u_3-3r=2$. \pts{1}
+  \khatwa{الحد العام:}
+  $u_n=2+3n$ \pts{2.5}
+  \khatwa{العدد $2027$:}
+  $2+3n=2027$ يعني $n=675\in\mathbb{N}$، إذن $2027=u_{675}$. \pts{2.5}
+  \khatwa{المجموع:}
+  $S=\dfrac{21\left(u_0+u_{20}\right)}{2}=\dfrac{21(2+62)}{2}=672$ \pts{2.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[10][متتالية مساعدة هندسية]
+$(u_n)$ المتتالية المعرّفة بـ: $u_0=2$ ومن أجل كل عدد طبيعي $n$: $u_{n+1}=3u_n-2$. نضع $v_n=u_n-1$.
+\begin{questions}
+  \item احسب $u_1$ و $u_2$.
+  \item بيّن أن $(v_n)$ متتالية هندسية يُطلب تعيين أساسها وحدّها الأول.
+  \item اكتب $v_n$ ثم $u_n$ بدلالة $n$.
+  \item احسب بدلالة $n$ المجموع $S_n=v_0+v_1+\dots+v_n$، ثم استنتج $T_n=u_0+u_1+\dots+u_n$.
+  \item ادرس اتجاه تغير المتتالية $(u_n)$.
+\end{questions}
+\begin{solution}
+  \khatwa{الحدود الأولى:}
+  $u_1=6-2=4$ و $u_2=12-2=10$ \pts{1.5}
+  \khatwa{الطبيعة:}
+  $v_{n+1}=u_{n+1}-1=3u_n-3=3\left(u_n-1\right)=3v_n$: هندسية أساسها $3$ وحدّها الأول $v_0=1$. \pts{2.5}
+  \khatwa{الحد العام:}
+  $v_n=3^n$ \pts{1}، و $u_n=3^n+1$. \pts{1}
+  \khatwa{المجموعان:}
+  $S_n=\dfrac{3^{n+1}-1}{3-1}=\dfrac{3^{n+1}-1}{2}$ \pts{1.5}، و $T_n=S_n+(n+1)$. \pts{1}
+  \khatwa{اتجاه التغير:}
+  $u_{n+1}-u_n=3^{n+1}-3^n=2\times3^n>0$: $(u_n)$ متزايدة تماماً. \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

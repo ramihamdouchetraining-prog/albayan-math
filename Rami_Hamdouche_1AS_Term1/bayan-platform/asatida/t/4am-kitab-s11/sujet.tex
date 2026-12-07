@@ -1,0 +1,510 @@
+% مكتبة البيان للمواضيع — سلسلة تمارين — صرّف بـ XeLaTeX
+\documentclass[serie,colonnes]{bayan-exam}
+\theme[C8892B]{14365D}
+
+\etablissement{متوسطة ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{السنة الرابعة متوسط}
+\axe{الأشعة في المعلم}
+\titre{السلسلة 11: الأشعة في المعلم}
+
+\begin{document}
+\entete
+
+\souspartie{أولاً: التمارين}
+
+\begin{exercice}[][تعليم نقط والتناظر ومركبتا شعاع]
+المستوي مزوّد بمعلم متعامد ومتجانس مبدؤه النقطة $O$ (الوحدة $1\,\mathrm{cm}$). $A$ و $B$ نقطتان حيث $A(1\,;\,3)$ و $B(-2\,;\,-3)$.
+\begin{questions}
+\item علّم النقطتين $A$ و $B$.
+\item عيّن النقط $C$، $D$، $E$، $F$ بحيث:
+  \begin{itemize}
+  \item $C$ نظيرة $A$ بالنسبة إلى $O$.
+  \item $D$ نظيرة $B$ بالنسبة لمحور التراتيب.
+  \item $E$ نظيرة $D$ بالنسبة لمحور التراتيب.
+  \item $\vect{FB}\binom{1}{0}$.
+  \end{itemize}
+\end{questions}
+\begin{solution}
+\khatwa{1 و 2. تعيين الإحداثيات وتعليم النقط}
+\begin{itemize}
+\item $C$ نظيرة $A(1\,;\,3)$ بالنسبة للمبدأ $O$ $\implies$ نعكس الإشارتين معاً: $C(-1\,;\,-3)$.
+\item $D$ نظيرة $B(-2\,;\,-3)$ بالنسبة لمحور التراتيب $\implies$ نعكس الفاصلة ونحتفظ بالترتيب: $D(2\,;\,-3)$.
+\item $E$ نظيرة $D(2\,;\,-3)$ بالنسبة لمحور التراتيب $\implies$ $E(-2\,;\,-3)$ (أي $E$ تنطبق على $B$).
+\item $\vect{FB}\binom{1}{0}$ معناه $\binom{x_B - x_F}{y_B - y_F} = \binom{1}{0}$، أي $-2 - x_F = 1$ و $-3 - y_F = 0$؛ ومنه $x_F = -3$ و $y_F = -3$، إذن $F(-3\,;\,-3)$.
+\end{itemize}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.45,line cap=round]
+  \rAxes{-3.6}{3.2}{-3.6}{3.6}
+  \draw[ramiTeal,dashed] (1,3)--(-1,-3);
+  \draw[ramiOrange,dashed] (-2,-3)--(2,-3);
+  \draw[rvec,ramiRed] (-3,-3)--(-2,-3);
+  \rPt[ramiNavy]{1,3}{above right}{$A$}
+  \rPt[ramiBlue]{-2,-3}{below}{$B(E)$}
+  \rPt[ramiTeal]{-1,-3}{above left}{$C$}
+  \rPt[ramiOrange]{2,-3}{below right}{$D$}
+  \rPt[ramiRed]{-3,-3}{left}{$F$}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][المثلث القائم ومركز الدائرة المحيطة]
+المستوي مزوّد بمعلم متعامد ومتجانس مبدؤه $O$ (الوحدة $1\,\mathrm{cm}$).
+\begin{questions}
+\item علّم النقط: $A(-2\,;\,-5)$، $B(5\,;\,-3)$، $C(3\,;\,4)$.
+\item احسب الأطوال: $AB$، $BC$، $AC$.
+\item عيّن مركبتَي كلّ شعاع من الأشعة $\vect{AB}$، $\vect{BC}$، $\vect{AC}$.
+\item بيّن أنّ المثلث $ABC$ قائم في $B$.
+\item أوجد إحداثيّتَي النقطة $K$ مركز الدائرة المحيطة بالمثلث $ABC$.
+\end{questions}
+\begin{solution}
+\khatwa{1 و 2. حساب الأطوال}
+\begin{align*}
+AB &= \sqrt{(5+2)^2+(-3+5)^2} = \sqrt{53}\,\mathrm{cm}\\
+BC &= \sqrt{(3-5)^2+(4+3)^2} = \sqrt{53}\,\mathrm{cm}\\
+AC &= \sqrt{(3+2)^2+(4+5)^2} = \sqrt{106}\,\mathrm{cm}
+\end{align*}
+\khatwa{3. مركبات الأشعة}
+$\vect{AB}\binom{5-(-2)}{-3-(-5)} = \binom{7}{2}$؛ $\vect{BC}\binom{3-5}{4-(-3)} = \binom{-2}{7}$؛ $\vect{AC}\binom{3-(-2)}{4-(-5)} = \binom{5}{9}$.
+\khatwa{4. إثبات أنّ $ABC$ قائم في $B$}
+لدينا $AC^2 = (\sqrt{106})^2 = 106$ و $AB^2 + BC^2 = 53 + 53 = 106$. بما أنّ $AC^2 = AB^2 + BC^2$، فحسب \textbf{الخاصية العكسية لمبرهنة فيثاغورس} المثلث $ABC$ \colorbox{bxsol!15}{\textbf{قائم في $B$}} (ومتساوي الساقين).
+\khatwa{5. مركز الدائرة المحيطة $K$}
+بما أنّ $ABC$ قائم في $B$، فإنّ $K$ هي \textbf{منتصف الوتر $[AC]$}:
+\begin{align*}
+x_K &= \dfrac{-2+3}{2} = 0{,}5\text{ ؛}\quad y_K = \dfrac{-5+4}{2} = -0{,}5\\
+&\implies K(0{,}5\,;\,-0{,}5)
+\end{align*}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.33,line cap=round]
+  \rAxes{-3.2}{6.2}{-6.2}{5.2}
+  \coordinate (A) at (-2,-5);
+  \coordinate (B) at (5,-3);
+  \coordinate (C) at (3,4);
+  \draw[ramiTeal,dashed] (0.5,-0.5) circle (5.1478);
+  \draw[ramiNavy,thick] (-2,-5)--(5,-3)--(3,4)--cycle;
+  \rRight{A}{B}{C}
+  \rPt[ramiNavy]{-2,-5}{below left}{$A$}
+  \rPt[ramiNavy]{5,-3}{right}{$B$}
+  \rPt[ramiNavy]{3,4}{above right}{$C$}
+  \rPt[ramiTeal]{0.5,-0.5}{left}{$K$}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][المركبات والمنتصف ومتوازي الأضلاع]
+في معلم متعامد ومتجانس $(O\,;\,\vec{i},\vec{j})$ وحدة الطول هي السنتيمتر. علّم النقط: $A(1\,;\,-1)$، $B(3\,;\,1)$، $C(-3\,;\,3)$.
+\begin{questions}
+\item احسب مركبتَي الشعاع $\vect{AB}$ ثمّ الطول $AB$.
+\item أوجد إحداثيّتَي النقطة $E$ منتصف $[BC]$.
+\item أوجد إحداثيّتَي النقطة $D$ حتّى يكون $ABCD$ متوازي أضلاع.
+\end{questions}
+\begin{solution}
+\khatwa{1. مركبتا $\vect{AB}$ والطول $AB$}
+$\vect{AB}\binom{3-1}{1-(-1)} = \binom{2}{2}$؛ ومنه $AB = \sqrt{2^2+2^2} = \sqrt{8} = 2\sqrt{2}\,\mathrm{cm}$.
+\khatwa{2. إحداثيّتا $E$ منتصف $[BC]$}
+$x_E = \dfrac{3+(-3)}{2} = 0$ و $y_E = \dfrac{1+3}{2} = 2$، إذن $E(0\,;\,2)$.
+\khatwa{3. إحداثيّتا $D$ حيث $ABCD$ متوازي أضلاع}
+$ABCD$ متوازي أضلاع $\iff \vect{AB} = \vect{DC}$. لدينا $\vect{DC}\binom{-3-x_D}{3-y_D} = \binom{2}{2}$، ومنه $-3-x_D = 2 \implies x_D = -5$ و $3-y_D = 2 \implies y_D = 1$. إذن $D(-5\,;\,1)$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.38,line cap=round]
+  \rAxes{-5.6}{3.6}{-1.6}{3.8}
+  \draw[ramiNavy,thick] (1,-1)--(3,1)--(-3,3)--(-5,1)--cycle;
+  \draw[ramiGray,dashed] (3,1)--(-3,3);
+  \rPt[ramiNavy]{1,-1}{below}{$A$}
+  \rPt[ramiNavy]{3,1}{right}{$B$}
+  \rPt[ramiNavy]{-3,3}{above}{$C$}
+  \rPt[ramiRed]{-5,1}{left}{$D$}
+  \rPt[ramiTeal]{0,2}{above}{$E$}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][نوع المثلث والرباعي والمساحات]
+في معلم متعامد ومتجانس $(O\,;\,\vect{OI},\vect{OJ})$ بحيث $OI=OJ=1\,\mathrm{cm}$:
+\begin{questions}
+\item علّم النقط: $A(-4\,;\,2)$، $B(5\,;\,0)$، $C(4\,;\,4)$.
+\item بيّن نوع المثلث $ABC$.
+\item أنشئ النقطة $M$ بحيث $\vect{CM} = \vect{CA} + \vect{CB}$.
+\item ما نوع الرباعي $ACBM$؟
+\item احسب إحداثيّتَي $M$.
+\item احسب مساحة الرباعي $ACBM$.
+\item أنشئ النقطة $N$ صورة $C$ بالانسحاب الذي شعاعه $\vect{AB}$ ثمّ احسب إحداثيّتَي $N$.
+\item احسب مساحة الرباعي $ACNM$.
+\end{questions}
+\begin{solution}
+\khatwa{1 و 2. نوع المثلث $ABC$}
+$AB^2 = (5+4)^2+(0-2)^2 = 85$؛ $BC^2 = (4-5)^2+(4-0)^2 = 17$؛ $AC^2 = (4+4)^2+(4-2)^2 = 68$. بما أنّ $BC^2+AC^2 = 17+68 = 85 = AB^2$، فالمثلث $ABC$ \colorbox{bxsol!15}{\textbf{قائم في $C$}}.
+\khatwa{3 و 4. إنشاء $M$ ونوع الرباعي $ACBM$}
+العلاقة $\vect{CM} = \vect{CA} + \vect{CB}$ تعني أنّ $ACBM$ متوازي أضلاع؛ وبما أنّ $\widehat{ACB}=90^\circ$ فهو \colorbox{bxsol!15}{\textbf{مستطيل}}.
+\khatwa{5. إحداثيّتا $M$}
+$\vect{AM} = \vect{CB}\binom{5-4}{0-4} = \binom{1}{-4}$، ومنه $x_M = -4+1 = -3$ و $y_M = 2-4 = -2$، أي $M(-3\,;\,-2)$.
+\khatwa{6. مساحة المستطيل $ACBM$}
+\begin{align*}
+\mathcal{A}_{ACBM} &= AC \times BC = \sqrt{68}\times\sqrt{17}\\
+                   &= 2\times 17 = 34\,\mathrm{cm}^2
+\end{align*}
+\khatwa{7. إحداثيّتا $N$}
+$\vect{CN} = \vect{AB}\binom{9}{-2} \implies x_N = 4+9 = 13$ و $y_N = 4-2 = 2$، إذن $N(13\,;\,2)$.
+\khatwa{8. مساحة الرباعي $ACNM$}
+بما أنّ $\vect{MB} = \vect{AC}$ و $\vect{BN} = \vect{AC}$ (لأنّ $ABNC$ متوازي أضلاع)، فإنّ $(MN)\parallel(AC)$ و $MN = 2AC$، والرباعي $ACNM$ شبه منحرف قائم ارتفاعه $BC$؛ ومنه:
+\begin{align*}
+\mathcal{A}_{ACNM} &= \dfrac{(AC + MN)\times BC}{2} = \dfrac{3\,AC \times BC}{2}\\
+                   &= \dfrac{3}{2}\times 34 = 51\,\mathrm{cm}^2
+\end{align*}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.22,line cap=round]
+  \rAxes{-4.8}{13.8}{-2.8}{4.8}
+  \fill[ramiTeal!10] (-4,2)--(4,4)--(13,2)--(-3,-2)--cycle;
+  \draw[ramiNavy,thick] (-4,2)--(5,0)--(4,4)--cycle;
+  \draw[ramiTeal,thick] (-4,2)--(-3,-2)--(5,0);
+  \draw[ramiOrange,thick] (4,4)--(13,2)--(5,0);
+  \rPt[ramiNavy]{-4,2}{above left}{$A$}
+  \rPt[ramiNavy]{5,0}{below}{$B$}
+  \rPt[ramiNavy]{4,4}{above}{$C$}
+  \rPt[ramiTeal]{-3,-2}{below}{$M$}
+  \rPt[ramiOrange]{13,2}{above}{$N$}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][نوع مثلث والدوران والرباعي $ABDC$ (BEM 2010)]
+$(O\,;\,\vec{i},\vec{j})$ معلم متعامد ومتجانس للمستوي.
+\begin{questions}
+\item علّم النقط: $A(0\,;\,2)$، $B(1\,;\,0)$، $C(-1\,;\,0)$.
+\item ما نوع المثلث $ABC$؟ علّل.
+\item عيّن إحداثيّتَي النقطة $D$ صورة النقطة $A$ بالدوران الذي مركزه $O$ وزاويته $180^\circ$ ثمّ استنتج نوع الرباعي $ABDC$.
+\end{questions}
+\begin{solution}
+\khatwa{1 و 2. نوع المثلث $ABC$}
+$AB = \sqrt{(1-0)^2+(0-2)^2} = \sqrt{5}$ و $AC = \sqrt{(-1-0)^2+(0-2)^2} = \sqrt{5}$ و $BC = 2$. بما أنّ $AB = AC = \sqrt{5}$ فالمثلث $ABC$ \colorbox{bxsol!15}{\textbf{متساوي الساقين رأسه الأساسي $A$}}.
+\khatwa{3. إحداثيّتا $D$ ونوع الرباعي $ABDC$}
+الدوران الذي مركزه $O$ وزاويته $180^\circ$ هو تناظر مركزي مركزه $O$؛ إذن $O$ منتصف $[AD]$ ومنه $D(0\,;\,-2)$.\\
+في الرباعي $ABDC$: القطران $[AD]$ و $[BC]$ لهما نفس المنتصف $O$ ومتعامدان (محورا المعلم) و $AB=AC$، إذن الرباعي $ABDC$ \colorbox{bxsol!15}{\textbf{معيّن}}.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.45,line cap=round]
+  \rAxes{-1.8}{1.8}{-2.5}{2.5}
+  \coordinate (A) at (0,2);
+  \coordinate (O) at (0,0);
+  \coordinate (B) at (1,0);
+  \draw[ramiNavy,thick] (0,2)--(1,0)--(0,-2)--(-1,0)--cycle;
+  \rRight{A}{O}{B}
+  \rPt[ramiNavy]{0,2}{above right}{$A$}
+  \rPt[ramiNavy]{1,0}{below right}{$B$}
+  \rPt[ramiNavy]{-1,0}{below left}{$C$}
+  \rPt[ramiRed]{0,-2}{below right}{$D$}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][إثبات صورة نقطة بدوران بالمسافات (BEM 2011)]
+المستوي مزوّد بمعلم متعامد ومتجانس $(O\,;\,\vec{i},\vec{j})$.
+\begin{questions}
+\item علّم النقط: $A(-1\,;\,2)$، $B(3\,;\,2)$، $M(1\,;\,-1)$.
+\item بيّن أنّ $B$ هي صورة $A$ بالدوران الذي مركزه $M$ وزاويته $\widehat{AMB}$.
+\end{questions}
+\begin{solution}
+\khatwa{1 و 2. إثبات تساوي المسافتين $MA = MB$}
+نحسب المسافتين $MA$ و $MB$:
+\begin{align*}
+MA &= \sqrt{(-1-1)^2 + (2+1)^2} = \sqrt{4+9} = \sqrt{13}\\
+MB &= \sqrt{(3-1)^2 + (2+1)^2} = \sqrt{4+9} = \sqrt{13}
+\end{align*}
+بما أنّ $MA = MB$، فإنّ $B$ هي فعلاً \colorbox{bxsol!15}{\textbf{صورة $A$}} بالدوران الذي مركزه $M$ وزاويته $\widehat{AMB}$ (في الاتّجاه السالب).
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.42,line cap=round]
+  \rAxes{-1.8}{3.8}{-1.6}{2.8}
+  \draw[ramiTeal,dashed] (-1,2) arc (123.7:56.3:3.605);
+  \draw[ramiNavy,thick] (1,-1)--(-1,2) (1,-1)--(3,2);
+  \draw[rvec,ramiOrange] (-0.3,1.7) to[bend left=25] (2.3,1.7);
+  \rPt[ramiNavy]{-1,2}{above left}{$A$}
+  \rPt[ramiNavy]{3,2}{above right}{$B$}
+  \rPt[ramiRed]{1,-1}{below}{$M$}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][المثلث المتساوي الساقين والمعيّن (BEM 2012)]
+$(O\,;\,\vec{i},\vec{j})$ معلم متعامد ومتجانس للمستوي.
+\begin{questions}
+\item علّم النقط: $A(2\,;\,-1)$، $B(-2\,;\,3)$، $C(-4\,;\,-3)$.
+\item احسب الطول $AC$ واستنتج نوع المثلث $ABC$ علماً أنّ $BC = 2\sqrt{10}$.
+\item احسب إحداثيّتَي النقطة $D$ حتّى يكون $\vect{BD} = \vect{CA}$.
+\item بيّن أنّ $(CD)\perp(AB)$.
+\end{questions}
+\begin{solution}
+\khatwa{1 و 2. حساب $AC$ ونوع المثلث $ABC$}
+$AC = \sqrt{(-6)^2 + (-2)^2} = \sqrt{40} = 2\sqrt{10}$.\\
+بما أنّ $AC = BC = 2\sqrt{10}$، فالمثلث $ABC$ \colorbox{bxsol!15}{\textbf{متساوي الساقين رأسه الأساسي $C$}}.
+\khatwa{3. إحداثيّتا $D$ حيث $\vect{BD}=\vect{CA}$}
+$\vect{CA}\binom{2-(-4)}{-1-(-3)} = \binom{6}{2}$ و $\vect{BD}\binom{x_D+2}{y_D-3}$. بالتساوي: $x_D+2=6 \implies x_D=4$ و $y_D-3=2 \implies y_D=5$، إذن $D(4\,;\,5)$.
+\khatwa{4. تبيان أنّ $(CD)\perp(AB)$}
+بما أنّ $\vect{BD}=\vect{CA}$ فإنّ $CADB$ متوازي أضلاع، وفيه ضلعان متتاليان متقايسان ($CA=CB$)؛ فهو إذن \textbf{معيّن} وقطراه متعامدان: $(CD)\perp(AB)$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.31,line cap=round]
+  \rAxes{-4.6}{4.8}{-3.6}{5.6}
+  \draw[ramiNavy,thick] (-4,-3)--(2,-1)--(4,5)--(-2,3)--cycle;
+  \draw[ramiTeal,dashed] (-4,-3)--(4,5) (2,-1)--(-2,3);
+  \rPt[ramiNavy]{2,-1}{right}{$A$}
+  \rPt[ramiNavy]{-2,3}{above left}{$B$}
+  \rPt[ramiNavy]{-4,-3}{below left}{$C$}
+  \rPt[ramiRed]{4,5}{above right}{$D$}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الانسحاب وتقاطع مستقيمين (BEM 2013)]
+المستوي منسوب إلى معلم متعامد ومتجانس $(O\,;\,\vec{i},\vec{j})$.
+\begin{questions}
+\item علّم النقط: $A(2\,;\,0)$، $B(-4\,;\,3)$، $C(5\,;\,3)$.
+\item احسب مركبتَي الشعاع $\vect{AB}$ ثمّ الطول $AB$.
+\item عيّن النقطة $D$ صورة النقطة $C$ بالانسحاب الذي شعاعه $\vect{AB}$ ثمّ احسب إحداثيّتَي النقطة $D$.
+\item أوجد إحداثيّتَي $M$ نقطة تقاطع المستقيمين $(AD)$ و $(BC)$.
+\end{questions}
+\begin{solution}
+\khatwa{1 و 2. مركبتا $\vect{AB}$ والطول $AB$}
+$\vect{AB}\binom{-4-2}{3-0} = \binom{-6}{3}$، ومنه $AB = \sqrt{(-6)^2+3^2} = \sqrt{45} = 3\sqrt{5}$.
+\khatwa{3. إحداثيّتا النقطة $D$}
+$D$ صورة $C$ بالانسحاب $\vect{AB} \iff \vect{CD} = \vect{AB}$، أي $\binom{x_D-5}{y_D-3} = \binom{-6}{3}$؛ ومنه $x_D = 5-6 = -1$ و $y_D = 3+3 = 6$، إذن $D(-1\,;\,6)$.
+\khatwa{4. نقطة تقاطع $(AD)$ و $(BC)$}
+بما أنّ $\vect{CD}=\vect{AB}$ فإنّ $ABDC$ متوازي أضلاع، وقطراه $[AD]$ و $[BC]$ يتقاطعان في منتصفهما المشترك $M$:
+\[
+x_M = \dfrac{2+(-1)}{2} = 0{,}5\text{ ؛}\quad y_M = \dfrac{0+6}{2} = 3
+\]
+إذن $M(0{,}5\,;\,3)$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.31,line cap=round]
+  \rAxes{-4.6}{5.6}{-0.8}{6.6}
+  \draw[ramiNavy,thick] (2,0)--(-4,3)--(-1,6)--(5,3)--cycle;
+  \draw[ramiTeal,dashed] (2,0)--(-1,6) (-4,3)--(5,3);
+  \rPt[ramiNavy]{2,0}{below}{$A$}
+  \rPt[ramiNavy]{-4,3}{left}{$B$}
+  \rPt[ramiNavy]{5,3}{right}{$C$}
+  \rPt[ramiRed]{-1,6}{above}{$D$}
+  \rPt[ramiTeal]{0.5,3}{above right}{$M$}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][المثلث القائم والانسحاب والمستطيل (BEM 2014)]
+المستوي منسوب إلى معلم متعامد ومتجانس $(O\,;\,\vec{i},\vec{j})$.
+\begin{questions}
+\item علّم النقط: $A(-2\,;\,-3)$، $B(4\,;\,1)$، $C(2\,;\,4)$.
+\item \begin{harfs}
+  \item أعطِ القيمة المضبوطة للطول $AB$.
+  \item علماً أنّ $BC = \sqrt{13}$ و $AC = \sqrt{65}$، بيّن أنّ المثلث $ABC$ قائم.
+  \end{harfs}
+\item أنشئ النقطة $E$ صورة النقطة $A$ بالانسحاب الذي شعاعه $\vect{BC}$. أثبت أنّ $ABCE$ مستطيل.
+\end{questions}
+\begin{solution}
+\khatwa{1 و 2. القيمة المضبوطة لـ $AB$ وإثبات التعامد}
+أ) $AB = \sqrt{(4+2)^2 + (1+3)^2} = \sqrt{52} = 2\sqrt{13}$.\\
+ب) لدينا $AC^2 = 65$ و $AB^2+BC^2 = 52+13 = 65$. بما أنّ $AC^2 = AB^2+BC^2$ فالمثلث $ABC$ \colorbox{bxsol!15}{\textbf{قائم في $B$}}.
+\khatwa{3. إحداثيّتا $E$ وإثبات المستطيل}
+$E$ صورة $A$ بالانسحاب $\vect{BC} \iff \vect{AE} = \vect{BC} = \binom{2-4}{4-1} = \binom{-2}{3}$، ومنه $E(-2-2\,;\,-3+3) = E(-4\,;\,0)$.\\
+بما أنّ $\vect{AE}=\vect{BC}$ فإنّ $ABCE$ متوازي أضلاع، وبما أنّ زاويته $\widehat{ABC}=90^\circ$ فهو \colorbox{bxsol!15}{\textbf{مستطيل}}.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.33,line cap=round]
+  \rAxes{-4.6}{4.6}{-3.6}{4.6}
+  \coordinate (A) at (-2,-3);
+  \coordinate (B) at (4,1);
+  \coordinate (C) at (2,4);
+  \draw[ramiNavy,thick] (-2,-3)--(4,1)--(2,4)--(-4,0)--cycle;
+  \draw[ramiTeal,dashed] (-2,-3)--(2,4);
+  \rRight{A}{B}{C}
+  \rPt[ramiNavy]{-2,-3}{below}{$A$}
+  \rPt[ramiNavy]{4,1}{right}{$B$}
+  \rPt[ramiNavy]{2,4}{above}{$C$}
+  \rPt[ramiRed]{-4,0}{above left}{$E$}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][المنتصف والدوران $180^\circ$ والمستطيل $ABDC$]
+المستوي منسوب إلى معلم متعامد ومتجانس $(O\,;\,I,J)$.
+\begin{questions}
+\item علّم النقط: $A(0\,;\,4)$، $B(-3\,;\,1)$، $C(5\,;\,-1)$.
+\item احسب إحداثيّتَي النقطة $E$ منتصف $[BC]$.
+\item أنشئ النقطة $D$ صورة النقطة $A$ بالدوران الذي مركزه $E$ وزاويته $180^\circ$ ثمّ استنتج إحداثيّتَي $D$.
+\item بيّن طبيعة الرباعي $ABDC$ (مستطيل).
+\end{questions}
+\begin{solution}
+\khatwa{1 و 2. إحداثيّتا $E$ منتصف $[BC]$}
+$x_E = \dfrac{-3+5}{2} = 1$ و $y_E = \dfrac{1+(-1)}{2} = 0$، إذن $E(1\,;\,0)$.
+\khatwa{3. إحداثيّتا النقطة $D$}
+$D$ صورة $A$ بالدوران الذي مركزه $E$ وزاويته $180^\circ \iff E$ منتصف $[AD]$؛ أي $\dfrac{0+x_D}{2}=1$ و $\dfrac{4+y_D}{2}=0$، ومنه $D(2\,;\,-4)$.
+\khatwa{4. طبيعة الرباعي $ABDC$}
+للقطرين $[AD]$ و $[BC]$ نفس المنتصف $E$، إذن $ABDC$ متوازي أضلاع. ونحسب طولي القطرين:
+\begin{align*}
+AD &= \sqrt{2^2+(-8)^2} = \sqrt{4+64} = \sqrt{68}\\
+BC &= \sqrt{(5+3)^2+(-1-1)^2} = \sqrt{64+4} = \sqrt{68}
+\end{align*}
+بما أنّ القطرين متناصفان ومتقايسان ($AD=BC$)، فإنّ $ABDC$ \colorbox{bxsol!15}{\textbf{مستطيل}}.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.31,line cap=round]
+  \rAxes{-3.6}{5.6}{-4.6}{4.6}
+  \draw[ramiNavy,thick] (0,4)--(-3,1)--(2,-4)--(5,-1)--cycle;
+  \draw[ramiTeal,dashed] (0,4)--(2,-4) (-3,1)--(5,-1);
+  \rPt[ramiNavy]{0,4}{above right}{$A$}
+  \rPt[ramiNavy]{-3,1}{left}{$B$}
+  \rPt[ramiNavy]{5,-1}{right}{$C$}
+  \rPt[ramiRed]{2,-4}{below}{$D$}
+  \rPt[ramiTeal]{1,0}{above right}{$E$}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الأطوال والدوران $180^\circ$ والمربّع $ABCD$]
+المستوي منسوب إلى معلم متعامد ومتجانس $(O\,;\,\vec{i},\vec{j})$.
+\begin{questions}
+\item علّم النقط: $A(-1\,;\,5)$، $B(2\,;\,2)$، $C(-1\,;\,-1)$.
+\item احسب الطولين $AB$ و $BC$.
+\item $F$ منتصف $[AC]$، عيّن النقطة $D$ صورة النقطة $B$ بالدوران الذي مركزه $F$ وزاويته $180^\circ$. استنتج من الشكل إحداثيّتَي النقطة $D$.
+\item بيّن طبيعة الرباعي $ABCD$.
+\end{questions}
+\begin{solution}
+\khatwa{1 و 2. حساب الطولين $AB$ و $BC$}
+\begin{align*}
+AB &= \sqrt{(2+1)^2+(2-5)^2} = \sqrt{18} = 3\sqrt{2}\\
+BC &= \sqrt{(-1-2)^2+(-1-2)^2} = \sqrt{18} = 3\sqrt{2}
+\end{align*}
+\khatwa{3. إحداثيّتا $F$ و $D$}
+$F\left(\dfrac{-1-1}{2}\,;\,\dfrac{5-1}{2}\right) = F(-1\,;\,2)$. وبالتناظر المركزي بالنسبة إلى $F$ نقرأ (ونتحقّق): $D(-4\,;\,2)$.
+\khatwa{4. طبيعة الرباعي $ABCD$}
+القطران $[AC]$ و $[BD]$ متناصفان في $F$؛ وطولاهما $AC = 5-(-1) = 6$ و $BD = 2-(-4) = 6$ متقايسان، إذن $ABCD$ مستطيل؛ وبما أنّ فيه ضلعين متتاليين متقايسين ($AB=BC=3\sqrt{2}$) فهو \colorbox{bxsol!15}{\textbf{مربّع}}.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.33,line cap=round]
+  \rAxes{-4.6}{2.8}{-1.6}{5.6}
+  \draw[ramiNavy,thick] (-1,5)--(2,2)--(-1,-1)--(-4,2)--cycle;
+  \draw[ramiTeal,dashed] (-1,5)--(-1,-1) (2,2)--(-4,2);
+  \rPt[ramiNavy]{-1,5}{above}{$A$}
+  \rPt[ramiNavy]{2,2}{right}{$B$}
+  \rPt[ramiNavy]{-1,-1}{below}{$C$}
+  \rPt[ramiRed]{-4,2}{left}{$D$}
+  \rPt[ramiTeal]{-1,2}{above right}{$F$}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\souspartie{ثانياً: الوضعيات الإدماجية}
+
+\begin{exercice}[][مزرعة الدواجن — إحداثيات الباب والحنفية]
+يملك مستثمر قطعة أرض مستطيلة الشكل خصّصها لتربية الدواجن حيث أنّ النقط $A$، $B$، $C$، $D$ حدود القطعة الأرضية.
+\begin{questions}
+\item علّم على مستوٍ منسوب إلى معلم متعامد ومتجانس $(O\,;\,\vec{i},\vec{j})$ النقط:
+  $A(0\,;\,2)$؛ $B(4\,;\,2)$؛ $C(4\,;\,-1)$؛ $D(0\,;\,-1)$؛ $E(1{,}5\,;\,2)$.
+\item يريد المستثمر إنشاء باب في النقطة $F$ منتصف الجدار $[DE]$. ساعده في تحديد إحداثيّتَي النقطة $F$ موقع الباب.
+\item بداخل المدجنة أراد المستثمر وضع حنفية في نقطة $G$ بحيث $\vect{FG} = \vect{AE}$. جد إحداثيّتَي النقطة $G$.
+\end{questions}
+\begin{solution}
+\khatwa{1 و 2. إحداثيّتا موقع الباب $F$}
+بما أنّ $F$ منتصف $[DE]$ مع $D(0\,;\,-1)$ و $E(1{,}5\,;\,2)$، فإنّ:
+\[
+x_F = \dfrac{0+1{,}5}{2} = 0{,}75 \quad\text{و}\quad y_F = \dfrac{-1+2}{2} = 0{,}5
+\]
+إذن موقع الباب هو النقطة $F(0{,}75\,;\,0{,}5)$.
+\khatwa{3. إحداثيّتا موقع الحنفية $G$}
+نحسب مركبتَي $\vect{AE}$: $x_E-x_A = 1{,}5-0 = 1{,}5$ و $y_E-y_A = 2-2 = 0$، أي $\vect{AE}\binom{1{,}5}{0}$.\\
+ومن تساوي $\vect{FG} = \vect{AE}$ نجد: $x_G - 0{,}75 = 1{,}5 \implies x_G = 2{,}25$ و $y_G - 0{,}5 = 0 \implies y_G = 0{,}5$. إذن موقع الحنفية هو $G(2{,}25\,;\,0{,}5)$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.42,line cap=round]
+  \rAxes{-0.8}{4.6}{-1.6}{2.6}
+  \fill[ramiGold!10] (0,2) rectangle (4,-1);
+  \draw[ramiNavy,thick] (0,2)--(4,2)--(4,-1)--(0,-1)--cycle;
+  \draw[ramiGray,dashed] (0,-1)--(1.5,2);
+  \draw[rvec,ramiTeal] (0,2)--(1.5,2);
+  \draw[rvec,ramiOrange] (0.75,0.5)--(2.25,0.5);
+  \rPt[ramiNavy]{0,2}{above left}{$A$}
+  \rPt[ramiNavy]{4,2}{above right}{$B$}
+  \rPt[ramiNavy]{4,-1}{below right}{$C$}
+  \rPt[ramiNavy]{0,-1}{below left}{$D$}
+  \rPt[ramiTeal]{1.5,2}{above}{$E$}
+  \rPt[ramiRed]{0.75,0.5}{below left}{$F$}
+  \rPt[ramiOrange]{2.25,0.5}{below right}{$G$}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][سباق العدّاءين — مقارنة طولَي مسارين]
+يتدرّب عدّاءان استعداداً لمنافسة دولية على مسارين ممثّلين بالمنحنيين $(1)$ و $(2)$ في الشكل المقابل.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.38,line cap=round,line join=round]
+  \rAxes{-2.6}{4.6}{-2.4}{4.2}
+  \foreach \xx in {-2,-1,1,2,3,4} \node[below,font=\tiny] at (\xx,0) {$\xx$};
+  \foreach \yy in {-2,-1,1,2,3,4} \node[left,font=\tiny] at (0,\yy) {$\yy$};
+  % المسار (1): ثلاث أنصاف دوائر نصف قطر كل منها 1 من A(-2,0) إلى B(4,0)
+  \draw[ramiRed,line width=1.4pt] (-2,0) arc (180:0:1) arc (180:360:1) arc (180:0:1);
+  \node[ramiRed,font=\scriptsize\bfseries] at (-1,1.35) {$(1)$};
+  % المسار (2): خط منكسر M(-2,3) -> (1,1) -> (3,2) -> N(4,-2)
+  \draw[ramiBlue,line width=1.4pt] (-2,3)--(1,1)--(3,2)--(4,-2);
+  \node[ramiBlue,font=\scriptsize\bfseries] at (0.8,1.8) {$(2)$};
+  \rPt[ramiRed]{-2,0}{above left}{$A$}
+  \rPt[ramiRed]{4,0}{above right}{$B$}
+  \rPt[ramiBlue]{-2,3}{left}{$M$}
+  \rPt[ramiBlue]{1,1}{below}{}
+  \rPt[ramiBlue]{3,2}{above}{}
+  \rPt[ramiBlue]{4,-2}{below right}{$N$}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{itemize}
+\item حدّد أقصر المسارين $(1)$ و $(2)$.
+\end{itemize}
+\begin{solution}
+\khatwa{1. طول المسار $(1)$}
+ينطلق المسار $(1)$ من $A(-2\,;\,0)$ إلى $B(4\,;\,0)$ ومكوّن من \textbf{$3$ أنصاف دوائر} متقايسة نصف قطر كلّ منها $r = 1$ (قطر كلّ نصف دائرة $2$). طول نصف دائرة هو $\pi r = \pi$، إذن:
+\[
+L_1 = 3 \times \pi \times 1 = 3\pi \approx 9{,}42\text{ وحدة}
+\]
+\khatwa{2. طول المسار $(2)$}
+المسار $(2)$ خطّ منكسر يربط بالتتالي $M(-2\,;\,3)$، $P(1\,;\,1)$، $Q(3\,;\,2)$، $N(4\,;\,-2)$. نحسب كلّ قطعة بقانون المسافة:
+\begin{align*}
+MP &= \sqrt{(1+2)^2+(1-3)^2} = \sqrt{13} \approx 3{,}606\\
+PQ &= \sqrt{(3-1)^2+(2-1)^2} = \sqrt{5} \approx 2{,}236\\
+QN &= \sqrt{(4-3)^2+(-2-2)^2} = \sqrt{17} \approx 4{,}123
+\end{align*}
+المجموع: $L_2 = \sqrt{13} + \sqrt{5} + \sqrt{17} \approx 9{,}965\text{ وحدة}$.
+\khatwa{3. المقارنة والاستنتاج}
+بما أنّ $L_1 \approx 9{,}42 < L_2 \approx 9{,}965$، فإنّ \colorbox{bxsol!15}{\textbf{المسار $(1)$ هو الأقصر}}.
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

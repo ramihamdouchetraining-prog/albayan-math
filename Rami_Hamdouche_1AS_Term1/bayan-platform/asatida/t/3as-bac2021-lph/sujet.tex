@@ -1,0 +1,185 @@
+% =====================================================================
+% مكتبة البيان للمواضيع — أرشيف الشهادات
+% بكالوريا 2021، شعبتا آداب وفلسفة ولغات أجنبية: نص الموضوع الرسمي (الديوان الوطني للامتحانات والمسابقات)
+% مرقوناً بـ LaTeX، مع حل مفصّل وسلّم تنقيط من إعداد البيان (ليس التصحيح الرسمي).
+% صرّف بـ XeLaTeX. الحل: صرّف corrige.tex
+% =====================================================================
+\documentclass[bac]{bayan-exam}
+
+\session{2021}
+\niveau{آداب وفلسفة، لغات أجنبية}
+\duree{02 سا و30 د}
+\titre{اختبار في مادة: الرياضيات}
+
+% ترويسة الموضوع الرسمي (بدل ترويسة «البكالوريا التجريبية» في الصنف)
+\makeatletter
+\def\bx@entete@bac{%
+  {\centering\large\bfseries\bx@republique\par\bx@ministere\par الديوان الوطني للامتحانات والمسابقات\par}\vspace{3pt}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries امتحان بكالوريا التعليم الثانوي}{\bfseries الدورة: \bx@session}
+  \bx@bacline{\bfseries الشعبة: \bx@niveau}{}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries\bx@titre}{\bfseries\bx@lblduree: \bx@duree}
+  \hrule height 1.2pt\vspace{3pt}
+  {\centering\small نص الموضوع الرسمي مرقوناً%
+    \ifbx@sol\ — \textbf{الحل وسلّم التنقيط من إعداد منصة البيان، وليسا التصحيح الرسمي}\fi\par}
+  \vspace{4pt}
+  {\centering\bfseries على المترشح أن يختار أحد الموضوعين الآتيين:\par}\vspace{4pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\bx@titre\ / الشعبة: \bx@niveau\ / بكالوريا \bx@session\fi}
+\makeatother
+
+\begin{document}
+\entete
+
+%% =================================================================== الموضوع الأول
+\sujetbac{الأول}
+
+\begin{exercice}[6]
+ليكن $a$ و $b$ عددين طبيعيين حيث: $a=2926$ و $b=1715$.
+\begin{questions}
+  \item عيّن باقي القسمة الإقليدية لكلّ من العددين $a$ و $b$ على العدد $13$.
+  \item أ) بيّن أنّ: $b+1\equiv0\,[13]$ ثم استنتج أنّ: $b\equiv-1\,[13]$.\par
+        ب) بيّن أنّ العدد $a^{1442}+b^{2021}$ يقبل القسمة على $13$.
+  \item نضع من أجل كلّ عدد طبيعي $n$: $A_n=27^n+1$.\par
+        أ) تحقّق أنّ: $27\equiv1\,[13]$ ثم استنتج أنّ: $A_n\equiv2\,[13]$.\par
+        ب) عيّن الأعداد الطبيعية $n$ حتى يكون: $A_n+n+11\equiv0\,[13]$.
+\end{questions}
+\begin{solution}
+  $2926=13\times225+1$: الباقي $1$ ؛ $1715=13\times131+12$: الباقي $12$. \pts{1.5}
+  $b+1=1716=13\times132$ ، إذن $b+1\equiv0$ ومنه $b\equiv-1\,[13]$. \pts{1}
+  $a^{1442}+b^{2021}\equiv1^{1442}+(-1)^{2021}=1-1=0\,[13]$ \pts{1.5}
+  $27=2\times13+1$ ، ومنه $27^n\equiv1$ و $A_n\equiv2\,[13]$. \pts{1}
+  $A_n+n+11\equiv n+13\equiv n\,[13]$ ، فالشرط $n\equiv0\,[13]$: $n=13k$ ، $k\in\N$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[6]
+المتتالية العددية $(u_n)$ هندسية حدودها موجبة تماماً، حدّها الأول $u_0$ وأساسها $q$ حيث: $u_0=3$ و $u_1\times u_3=144$.
+\begin{questions}
+  \item احسب $u_2$ ثم بيّن أنّ: $q=2$.
+  \item تحقّق أنّه من أجل كلّ عدد طبيعي $n$ ، $u_n=3\times2^n$.
+  \item بيّن أنّ المتتالية $(u_n)$ متزايدة تماماً.
+  \item عيّن قيمة الحدّ الخامس للمتتالية $(u_n)$.
+  \item من أجل كلّ عدد طبيعي $n$ نضع: $S_n=u_0+u_1+\dots+u_n$.\par
+        أ) بيّن أنّ: $S_n=3\left(2^{n+1}-1\right)$. \quad ب) عيّن العدد الطبيعي $n$ حتى يكون: $S_n=381$. \ (لاحظ أنّ: $2^7=128$)
+\end{questions}
+\begin{solution}
+  $u_1\times u_3=u_2^2=144$ و $u_2>0$: $u_2=12$ ؛ $u_2=u_0q^2=3q^2=12$ ومنه $q^2=4$ و $q=2$ (لأن الحدود موجبة). \pts{1.5}
+  $u_n=u_0q^n=3\times2^n$ \pts{1}
+  $u_{n+1}-u_n=3\times2^n>0$: متزايدة تماماً. \pts{1}
+  الحدّ الخامس هو $u_4=3\times16=48$. \pts{0.5}
+  $S_n=3\times\dfrac{2^{n+1}-1}{2-1}=3\left(2^{n+1}-1\right)$ \pts{1}
+  $2^{n+1}-1=127$ أي $2^{n+1}=128=2^7$ ومنه $n=6$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[8]
+الدالة العددية $f$ معرّفة على $\R$ بـ: $f(x)=x^3+3x^2-4$ و $(C)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد المتجانس $\repere$.
+\begin{questions}
+  \item احسب $\lim\limits_{x\to-\infty}f(x)$ و $\lim\limits_{x\to+\infty}f(x)$.
+  \item أ) بيّن أنّه من أجل كلّ عدد حقيقي $x$ ، $f'(x)=3x(x+2)$.\par
+        ب) ادرس حسب قيم العدد الحقيقي $x$ إشارة $f'(x)$.\par
+        جـ) استنتج أنّ الدالة $f$ متزايدة تماماً على كلّ من $]-\infty;-2]$ و $[0;+\infty[$ ومتناقصة تماماً على $[-2;0]$.
+  \item شكّل جدول تغيّرات الدالة $f$.
+  \item أ) تحقّق أنّه من أجل كلّ عدد حقيقي $x$ ، $f(x)=(x-1)(x+2)^2$.\par
+        ب) استنتج إحداثيات نقطتي تقاطع المنحنى $(C)$ مع حامل محور الفواصل.
+  \item بيّن أنّ: $y=-3x-5$ معادلة لـ $(T)$ المماس لـ $(C)$ عند النقطة $I(-1;-2)$.
+  \item أ) احسب $f(-3)$ ، $f(-2)$ ، $f(0)$ و $f(1)$. \quad ب) ارسم المماس $(T)$ ثمّ المنحنى $(C)$.
+\end{questions}
+\begin{solution}
+  $\lim\limits_{-\infty}f=\lim x^3=-\infty$ و $\lim\limits_{+\infty}f=+\infty$ \pts{1}
+  $f'(x)=3x^2+6x=3x(x+2)$ \pts{1}
+  $f'(x)>0$ على $]-\infty;-2[\,\cup\,]0;+\infty[$ ، $f'(x)<0$ على $]-2;0[$ ، وتنعدم عند $-2$ و $0$. \pts{1}
+  ومنه اتجاه التغيّر المطلوب. \pts{0.5}
+  $f(-2)=0$ قيمة حدية عظمى و $f(0)=-4$ قيمة حدية صغرى. \pts{1}
+  $(x-1)\left(x^2+4x+4\right)=x^3+3x^2-4$ \pts{0.75}
+  $f(x)=0\iff x=1$ أو $x=-2$: النقطتان $(1;0)$ و $(-2;0)$. \pts{0.75}
+  $f(-1)=-2$ و $f'(-1)=-3$: $y=-3(x+1)-2=-3x-5$ \pts{1}
+  $f(-3)=-4$ ، $f(-2)=0$ ، $f(0)=-4$ ، $f(1)=0$ \pts{0.5}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.55]
+    \bxrepere{-4}{2}{-5}{3}
+    \draw[thick,dashed,bxaccent,domain=-2.6:-0.65] plot (\x,{-3*\x-5}) node[right,font=\scriptsize]{$(T)$};
+    \draw[bx curve,domain=-3.3:1.4,samples=120] plot (\x,{\x*\x*\x+3*\x*\x-4});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\finsujetbac{الأول}
+
+%% =================================================================== الموضوع الثاني
+\sujetbac{الثاني}
+
+\begin{exercice}[6]
+لتكن الأعداد الطبيعية $a$ ، $b$ و $c$ حيث: $a=2021$ ، $b=1442$ و $c=1954$.
+\begin{questions}
+  \item عيّن باقي القسمة الإقليدية للعددين $a$ و $c$ على $3$.
+  \item بيّن أنّ العددين $a$ و $b$ متوافقان بترديد $3$.
+  \item أ) بيّن أنّ العدد $a+b-c$ يقبل القسمة على $3$.\par
+        ب) استنتج الأعداد الطبيعية $n$ حتى يكون: $n+a+b-c\equiv0\,[3]$.
+  \item عيّن باقي قسمة العدد $(a\times c)^{1442}+(b\times c)^{2021}$ على $3$.
+\end{questions}
+\begin{solution}
+  $2021=3\times673+2$: الباقي $2$ ؛ $1954=3\times651+1$: الباقي $1$. \pts{1.5}
+  $1442=3\times480+2$ ، فـ $a\equiv b\equiv2\,[3]$. \pts{1}
+  $a+b-c\equiv2+2-1=3\equiv0\,[3]$ \pts{1}
+  $n+0\equiv0\,[3]$ ومنه $n=3k$ ، $k\in\N$. \pts{1}
+  $ac\equiv2\equiv-1$ و $bc\equiv2\equiv-1\,[3]$: $(-1)^{1442}+(-1)^{2021}=1-1=0$ ، الباقي $0$. \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[6]
+المتتاليتان العدديتان $(u_n)$ و $(v_n)$ معرّفتان على $\N$ بـ: $u_n=3\times4^n$ و $v_n=3n+2$.\par
+لكلّ سؤال جواب واحد فقط صحيح من بين الأجوبة الثلاثة المقترحة، عيّنه مع التبرير.
+\begin{questions}
+  \item الحدّ الخامس للمتتالية $(u_n)$ يساوي: \quad أ) $3072$ \qquad ب) $768$ \qquad جـ) $12288$
+  \item $(v_n)$ هي متتالية: \quad أ) حسابية. \qquad ب) هندسية. \qquad جـ) لا حسابية ولا هندسية.
+  \item $(u_n)$ هي متتالية: \quad أ) متناقصة تماماً. \qquad ب) غير رتيبة. \qquad جـ) متزايدة تماماً.
+  \item المجموع: $v_0+v_1+\dots+v_{35}$ يساوي: \quad أ) $3815$ \qquad ب) $1962$ \qquad جـ) $1890$
+\end{questions}
+\begin{solution}
+  \textbf{ب)} الحدّ الخامس هو $u_4=3\times4^4=768$. \pts{1.5}
+  \textbf{أ)} $v_{n+1}-v_n=3$: حسابية أساسها $3$. \pts{1.5}
+  \textbf{جـ)} $u_{n+1}-u_n=9\times4^n>0$. \pts{1.5}
+  \textbf{ب)} $36$ حداً: $\dfrac{36\left(v_0+v_{35}\right)}2=18\times(2+107)=1962$ \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[8]
+الدالة العددية $g$ معرّفة على $\R$ بـ: $g(x)=x^3-6x^2+9x$ و $(C)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد المتجانس $\repere$.
+\begin{questions}
+  \item احسب $\lim\limits_{x\to-\infty}g(x)$ و $\lim\limits_{x\to+\infty}g(x)$.
+  \item أ) بيّن أنّه من أجل كلّ عدد حقيقي $x$ ، $g'(x)=3(x-3)(x-1)$.\par
+        ب) ادرس حسب قيم العدد الحقيقي $x$ إشارة $g'(x)$.
+  \item استنتج أنّ الدالة $g$ متزايدة تماماً على كلّ من $]-\infty;1]$ و $[3;+\infty[$ ومتناقصة تماماً على $[1;3]$.
+  \item شكّل جدول تغيّرات الدالة $g$.
+  \item أ) بيّن أنّه من أجل كلّ عدد حقيقي $x$ ، $g(x)=x(x-3)^2$.\par
+        ب) استنتج احداثيات نقطتي تقاطع المنحنى $(C)$ مع حامل محور الفواصل.
+  \item بيّن أنّ: $y=-3x+8$ معادلة لـ $(T)$ المماس لـ $(C)$ عند النقطة $A(2;2)$.
+  \item أ) احسب $g(0)$ و $g(4)$. \quad ب) ارسم المماس $(T)$ و المنحنى $(C)$.
+\end{questions}
+\begin{solution}
+  $\lim\limits_{-\infty}g=-\infty$ و $\lim\limits_{+\infty}g=+\infty$ \pts{1}
+  $g'(x)=3x^2-12x+9=3\left(x^2-4x+3\right)=3(x-1)(x-3)$ \pts{1}
+  $g'(x)>0$ على $]-\infty;1[\,\cup\,]3;+\infty[$ و $g'(x)<0$ على $]1;3[$. \pts{1}
+  ومنه اتجاه التغيّر المطلوب. \pts{0.5}
+  $g(1)=4$ قيمة حدية عظمى و $g(3)=0$ قيمة حدية صغرى. \pts{1}
+  $x(x-3)^2=x\left(x^2-6x+9\right)=x^3-6x^2+9x$ \pts{0.75}
+  $g(x)=0\iff x=0$ أو $x=3$: النقطتان $O(0;0)$ و $(3;0)$. \pts{0.75}
+  $g(2)=2$ و $g'(2)=-3$: $y=-3(x-2)+2=-3x+8$ \pts{1}
+  $g(0)=0$ و $g(4)=4$ \pts{0.5}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.55]
+    \bxrepere{-1}{5}{-2}{5}
+    \draw[thick,dashed,bxaccent,domain=1.1:3.2] plot (\x,{-3*\x+8}) node[right,font=\scriptsize]{$(T)$};
+    \draw[bx curve,domain=-0.4:4.3,samples=120] plot (\x,{\x*(\x-3)*(\x-3)});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\finsujetbac[]{الثاني}
+\end{document}

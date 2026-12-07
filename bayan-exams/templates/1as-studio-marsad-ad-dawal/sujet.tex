@@ -1,0 +1,576 @@
+% !TeX program = xelatex
+\documentclass[10pt, a4paper]{article}
+
+% لتفعيل الحلول المفصّلة، أزل علامة التعليق من السطر التالي أو مرّر \def\BayanSol{} عند التجميع:
+%\def\BayanSol{}
+
+% ======================================================================
+% 1. الحزم الأساسية (تُحمَّل جميعها قبل polyglossia)
+% ======================================================================
+\usepackage[left=1.25cm, right=1.25cm, top=1.25cm, bottom=1.35cm, headheight=14pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta, decorations.pathreplacing, patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\usepackage{eso-pic}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+
+% ======================================================================
+% 2. العربية والخط (وفق العقد التقني لـ XeLaTeX / TeX Live 2026)
+% ======================================================================
+\providecommand\UseMathForPositioningText{}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\setmainfont[Script=Arabic]{Amiri}
+\newfontfamily\arabicfont[Script=Arabic, Scale=1.12]{Amiri}
+\newfontfamily\arabicfontsf[Script=Arabic, Scale=1.05]{Amiri}
+\newfontfamily\arabicfonttt[Script=Arabic, Scale=1.0]{Amiri}
+
+% ======================================================================
+% 3. الهوية البصرية: «مختبر الإشارة والمدار» (Signal & Orbit Lab Broadsheet)
+%    — صفحة أولى تبدأ بالرياضيات فوراً، إخراج مضغوط دون فراغات ضائعة —
+%    (جميع الألوان والأوامر المخصّصة تُستعمل حصراً خارج علامتي الاستخراج)
+% ======================================================================
+\definecolor{inkdark}{RGB}{17, 24, 39}      % حبر داكن للنصوص والعناوين
+\definecolor{vermilion}{RGB}{184, 59, 42}   % قرمزي تقني للشارات والمفارقات
+\definecolor{labcyan}{RGB}{14, 116, 144}    % سماوي مخبري للحلول والتأشيرات
+\definecolor{warmpaper}{RGB}{251, 250, 246} % ورق دافئ لصناديق المسائل
+\definecolor{hairline}{RGB}{203, 213, 225}  % خطوط هندسية فائقة الرقة
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlist[enumerate]{leftmargin=*, itemsep=2pt, topsep=2pt, parsep=0pt}
+\setlist[itemize]{leftmargin=*, itemsep=1.5pt, topsep=1.5pt, parsep=0pt}
+
+% خلفية صحيفة المختبر (إطار رقيق مفتوح الزوايا وشريط معايرة علوي — بلا هوامش مهدورة)
+\AddToShipoutPictureBG{%
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw[hairline, line width=0.5pt]
+            ([xshift=0.65cm, yshift=0.65cm]current page.south west)
+            rectangle
+            ([xshift=-0.65cm, yshift=-0.65cm]current page.north east);
+        % زوايا تسجيل مخبرية دقيقة
+        \foreach \c/\sx/\sy in {north west/1/-1, north east/-1/-1, south west/1/1, south east/-1/1} {
+            \draw[vermilion, line width=1pt]
+                ([xshift=\sx*0.65cm, yshift=\sy*0.65cm]current page.\c) --
+                ([xshift=\sx*1.05cm, yshift=\sy*0.65cm]current page.\c);
+            \draw[vermilion, line width=1pt]
+                ([xshift=\sx*0.65cm, yshift=\sy*0.65cm]current page.\c) --
+                ([xshift=\sx*0.65cm, yshift=\sy*1.05cm]current page.\c);
+        }
+        % شريط تدريج أفقي ناعم في أسفل الإطار
+        \foreach \x in {-8,-7,...,8} {
+            \draw[inkdark!30, line width=0.4pt]
+                ([xshift=\x cm, yshift=0.65cm]current page.south) --
+                ([xshift=\x cm, yshift=0.78cm]current page.south);
+        }
+    \end{tikzpicture}
+}
+
+% التذييل التقني
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{%
+    \footnotesize\textcolor{inkdark!80}{\textbf{مختبر الدوال المرجعية — 1 ثانوي ج.م.ع.ت (الجزائر)}}%
+    \quad\textcolor{vermilion}{\textbf{\textbullet}}\quad%
+    \footnotesize\textcolor{inkdark}{\textbf{صفحة \thepage}}%
+}
+
+% إطار التمرين (خارج علامتي الاستخراج)
+\newtcolorbox{labexo}[4]{%
+    enhanced,
+    colback=warmpaper,
+    colframe=inkdark,
+    colbacktitle=inkdark,
+    boxrule=0.85pt,
+    arc=2.5pt,
+    left=7pt, right=7pt, top=4.5pt, bottom=4.5pt,
+    toptitle=3.5pt, bottomtitle=3.5pt,
+    before=\par\vspace{0.22cm}\noindent,
+    after=\par\vspace{0.12cm},
+    title={%
+        \textbf{\textcolor{white}{\faIcon{#4}\;\; التمرين #1 \;\textcolor{vermilion!55!white}{|}\; #2}}%
+        \hfill%
+        \colorbox{vermilion}{\textbf{\scriptsize\textcolor{white}{\; #3 نقاط \;}}}%
+    }
+}
+
+% ترويسة الحل وانسيابه الحر عبر الصفحات
+\newcommand{\LabSolStart}[2]{%
+    \par\vspace{0.1cm}\noindent%
+    \begin{tcolorbox}[enhanced, colback=labcyan!8, colframe=labcyan, boxrule=0.8pt, arc=2pt,
+                      left=6pt, right=6pt, top=3pt, bottom=3pt, before=\par\noindent, after=\par\vspace{0.08cm}]
+        \textbf{\small\textcolor{labcyan}{\faIcon{check-double}\;\; الحلّ المفصّل — التمرين #1 : #2}}
+    \end{tcolorbox}%
+}
+\newcommand{\LabSolEnd}{%
+    \par\vspace{0.08cm}\noindent{\color{labcyan!45}\rule{\textwidth}{0.6pt}}\par\vspace{0.16cm}%
+}
+
+% ======================================================================
+% بداية الوثيقة — الصفحة الأولى تبدأ بالرياضيات مباشرة
+% ======================================================================
+\begin{document}
+
+% ترويسة الصحيفة المدمجة (ارتفاع ~1.9cm فقط — بلا صفحة غلاف فارغة)
+\begin{tcolorbox}[enhanced, colback=inkdark, colframe=vermilion, boxrule=1pt, arc=3pt,
+                  left=9pt, right=9pt, top=5.5pt, bottom=5.5pt, before=\noindent, after=\par\vspace{0.08cm}]
+    \begin{minipage}[c]{0.68\textwidth}
+        {\scriptsize\textcolor{vermilion!45!white}{\textbf{العدد 02 \;\textbullet\; سلسلة مسائل أصلية في الهندسة المتحرّكة والنمذجة وقراءة الرسوم}}}\\[2pt]
+        {\LARGE\bfseries\textcolor{white}{مختبرُ الدّوالّ المرجعيّة}}
+        \quad{\small\textcolor{hairline}{\textbf{السنة الأولى ثانوي — ج.م.ع.ت}}}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.30\textwidth}
+        \raggedleft
+        {\scriptsize\textcolor{white}{\faIcon{drafting-compass}\; 4 مسائل غير نمطيّة (20 ن)}}\\
+        {\scriptsize\textcolor{hairline}{\faIcon{sliders-h}\; $ax+b$ \;|\; $x^2$ \;|\; $1/x$ \;|\; $\sqrt{x}$}}
+    \end{minipage}
+\end{tcolorbox}
+
+% ======================================================================
+% التمرين الأول (04 نقاط) — يبدأ مباشرة في الصفحة الأولى!
+% ======================================================================
+\begin{labexo}{01}{التدقيق البيانيّ: ثلاثةُ منحنياتٍ وفجوةٌ خادعة}{04}{search}
+%%EXO points=04 title="التدقيق البياني: ثلاثة منحنيات وفجوة خادعة" idea="التمييز بين ثلاث دوال مرجعية منسحبة مشتركة الطرفين عبر نسبة التزايد وتفنيد حدس المنتصف للفجوة العظمى"
+تُبرمج طابعة ثلاثية الأبعاد حركة رأسها بين النقطتين $A(-1\,;-1)$ و$D(8\,;5)$ وفق أحد ثلاثة مسارات على المجال $[-1\,;8]$: مسار خطّي $g(x)=ax+b$، ومسار مكافئ $h(x)=c(x+1)^2-1$ ذروته $A$، ومسار جذري $f(x)=2\sqrt{x+1}-1$.
+
+أظهر الراسم المنحنيات الثلاثة $(\mathcal{C}_1)$ و$(\mathcal{C}_2)$ و$(\mathcal{C}_3)$ في المعلم المتعامد والمتجانس الموالي \textbf{دون تسمية كلّ دالة}.
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=12.8cm, height=4.8cm,
+    axis lines=middle,
+    axis line style={->, thick, black},
+    xlabel={$x$}, ylabel={$y$},
+    xmin=-1.6, xmax=8.6, ymin=-1.6, ymax=5.7,
+    xtick={-1,0,1,2,3,4,5,6,7,8},
+    ytick={-1,1,2,3,4,5},
+    grid=both,
+    grid style={gray!26, thin},
+    tick label style={font=\scriptsize}
+]
+    \addplot[blue, very thick, domain=-1:8, samples=100] {2*sqrt(x+1) - 1};
+    \addplot[orange, very thick, domain=-1:8, samples=2] {(2/3)*x - 1/3};
+    \addplot[red, very thick, domain=-1:8, samples=80] {(2/27)*(x+1)^2 - 1};
+
+    \filldraw[teal] (axis cs:-1,-1) circle (2.2pt) node[below left=1pt, font=\scriptsize\bfseries, teal] {$A$};
+    \filldraw[teal] (axis cs:8,5) circle (2.2pt) node[above left=1pt, font=\scriptsize\bfseries, teal] {$D$};
+    \filldraw[blue] (axis cs:0,1) circle (1.7pt);
+    \filldraw[blue] (axis cs:3,3) circle (1.7pt);
+    \filldraw[orange] (axis cs:2,1) circle (1.7pt);
+    \filldraw[orange] (axis cs:5,3) circle (1.7pt);
+
+    \node[blue, font=\footnotesize\bfseries] at (axis cs:2.4, 3.35) {$(\mathcal{C}_1)$};
+    \node[orange, font=\footnotesize\bfseries] at (axis cs:4.7, 3.45) {$(\mathcal{C}_2)$};
+    \node[red, font=\footnotesize\bfseries] at (axis cs:5.8, 1.45) {$(\mathcal{C}_3)$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{enumerate}
+    \item \begin{enumerate}
+        \item أثبت أنه من أجل كل $u$ و$v$ من $[-1\,;8]$ حيث $u < v$، فإن نسبة تزايد الدالة $f$ هي:
+        $$T_f(u\,;v) = \frac{2}{\sqrt{v+1}+\sqrt{u+1}}.$$
+        \item بالاعتماد على نسبة التزايد وعلى القراءة البيانية، اربط كلّ منحنى من $(\mathcal{C}_1)$ و$(\mathcal{C}_2)$ و$(\mathcal{C}_3)$ بدالته الموافقة مع التعليل.
+    \end{enumerate}
+    \item عيّن العددين $a$ و$b$ والعدد $c$ لتحديد العبارتين الجبريتين للدالتين $g$ و$h$، ثم بيّن كيف يُستنتج $(\mathcal{C}_1)$ انطلاقاً من منحنى الدالة $x\mapsto 2\sqrt{x}$ باستعمال انسحاب يُطلب شعاعه.
+    \item نسمّي $E(x)=f(x)-g(x)$ \textbf{الفجوة العمودية} بين المنحنيين $(\mathcal{C}_1)$ و$(\mathcal{C}_2)$ من أجل $x\in [-1\,;8]$. خمّن تلميذ أن أعظم فجوة تتحقّق عند منتصف المجال أي $x=3{,}5$.
+    \begin{enumerate}
+        \item بوضع $u = \sqrt{x+1}$ (حيث $u\in [0\,;3]$)، أثبت أن $E(x) = -\dfrac{2}{3}u^2 + 2u = -\dfrac{2}{3}\left(u-\dfrac{3}{2}\right)^2 + \dfrac{3}{2}$.
+        \item استنتج القيمة العظمى للفجوة $E(x)$ والفاصلة $x_0$ التي تبلغها عندها، ثم فنّد تخمين التلميذ.
+    \end{enumerate}
+    \item استنتج \textbf{دون حساب} مقارنة بين الفجوتين $E(2)$ و$E(4)$ (باستغلال اتجاه تغيّر الدالة $u\mapsto -\dfrac{2}{3}\left(u-\dfrac{3}{2}\right)^2+\dfrac{3}{2}$ على $\left[\dfrac{3}{2}\,;3\right]$).
+\end{enumerate}
+%%ENDEXO
+\end{labexo}
+
+\ifdefined\BayanSol
+\LabSolStart{01}{التدقيق البيانيّ: ثلاثةُ منحنياتٍ وفجوةٌ خادعة}
+%%SOL
+\begin{enumerate}
+    \item \begin{enumerate}
+        \item من أجل $-1\le u < v\le 8$:
+        $$T_f(u\,;v) = \frac{(2\sqrt{v+1}-1)-(2\sqrt{u+1}-1)}{v-u} = \frac{2(\sqrt{v+1}-\sqrt{u+1})}{(v+1)-(u+1)}$$
+$$ = \frac{2(\sqrt{v+1}-\sqrt{u+1})}{(\sqrt{v+1}-\sqrt{u+1})(\sqrt{v+1}+\sqrt{u+1})} = \frac{2}{\sqrt{v+1}+\sqrt{u+1}}.$$
+        \item \textbf{الربط والتعليل:}
+        \begin{itemize}
+            \item الدالة التآلفية $g$ لها نسبة تزايد ثابتة ومنحناها مستقيم، إذن $(\mathcal{C}_2)$ هو منحنى $g$.
+            \item عبارة $T_f(u\,;v)$ تبيّن أن نسبة تزايد $f$ \textbf{تتناقص} كلّما كبر $u$ و$v$ (مثلاً $T_f(-1\,;0)=2$ بينما $T_f(3\,;8)=\dfrac{2}{5}$)، إذن منحناها ينحني نحو الأسفل ويشمل $(0\,;1)$ و$(3\,;3)$: فهو $(\mathcal{C}_1)$.
+            \item بالاستبعاد (ولأن نسبة تزايد $h$ متزايدة ومنحناها قطع مكافئ ذروته $A$)، يكون $(\mathcal{C}_3)$ هو منحنى $h$.
+        \end{itemize}
+    \end{enumerate}
+    \item \textbf{تعيين $g$ و$h$ والانسحاب:}
+    \begin{itemize}
+        \item يشمل المستقيم $(\mathcal{C}_2)$ النقطتين $A(-1\,;-1)$ و$D(8\,;5)$، إذن $a=\dfrac{5-(-1)}{8-(-1)}=\dfrac{6}{9}=\dfrac{2}{3}$، ومن $g(-1)=-1$ نجد $b=-\dfrac{1}{3}$، أي $g(x)=\dfrac{2}{3}x-\dfrac{1}{3}$.
+        \item يشمل $(\mathcal{C}_3)$ النقطة $D(8\,;5)$، ومنه $c(8+1)^2-1=5 \implies 81c=6 \implies c=\dfrac{2}{27}$، أي $h(x)=\dfrac{2}{27}(x+1)^2-1$.
+        \item لدينا $f(x)=2\sqrt{x-(-1)}+(-1)$، إذن $(\mathcal{C}_1)$ هو صورة منحنى $x\mapsto 2\sqrt{x}$ (على $[0\,;9]$) بانسحاب شعاعه $\vec{u}\begin{pmatrix}-1\\-1\end{pmatrix}$.
+    \end{itemize}
+    \item \begin{enumerate}
+        \item بوضع $u=\sqrt{x+1}\in [0\,;3]$ نجد $x = u^2 - 1$، وبالتعويض:
+        $$E(x) = (2u - 1) - \left(\frac{2}{3}(u^2 - 1) - \frac{1}{3}\right) = 2u - 1 - \frac{2}{3}u^2 + \frac{2}{3} + \frac{1}{3} = -\frac{2}{3}u^2 + 2u.$$
+        وبنشر الشكل النموذجي:
+        $$-\frac{2}{3}\left(u-\frac{3}{2}\right)^2 + \frac{3}{2} = -\frac{2}{3}\left(u^2 - 3u + \frac{9}{4}\right) + \frac{3}{2} = -\frac{2}{3}u^2 + 2u = E(x).$$
+        \item لكل $u\in [0\,;3]$ لدينا $-\dfrac{2}{3}\left(u-\dfrac{3}{2}\right)^2 \le 0$، ومنه $E(x) \le \dfrac{3}{2}$ وتبلغ قيمتها العظمى $\dfrac{3}{2}=1{,}5$ فقط عندما $u=\dfrac{3}{2}$، أي $\sqrt{x_0+1}=\dfrac{3}{2} \iff x_0+1=\dfrac{9}{4} \iff x_0=\dfrac{5}{4}=1{,}25$.\\
+        وبما أن $1{,}25\neq 3{,}5$ (عند $x=3{,}5$ يكون $u=\sqrt{4{,}5}\neq \dfrac{3}{2}$ فـ $E(3{,}5) < 1{,}5$)، فإن \textbf{تخمين التلميذ خاطئ}.
+    \end{enumerate}
+    \item \textbf{المقارنة دون حساب:}
+    للفاصلتين $x_1=2$ و$x_2=4$ يوافق المتغيّران $u_1=\sqrt{3}$ و$u_2=\sqrt{5}$. بما أن $\dfrac{9}{4}=2{,}25 < 3 < 5 < 9$ والدالة جذر تربيعي متزايدة تماماً على $[0\,;+\infty[$، نجد $\dfrac{3}{2} < \sqrt{3} < \sqrt{5} < 3$.\\
+    وعلى $\left[\dfrac{3}{2}\,;3\right]$ الدالة $u\mapsto \left(u-\dfrac{3}{2}\right)^2$ متزايدة تماماً، وبالضرب في $-\dfrac{2}{3}<0$ تصبح $q(u)=-\dfrac{2}{3}\left(u-\dfrac{3}{2}\right)^2+\dfrac{3}{2}$ \textbf{متناقصة تماماً}، ومنه $q(\sqrt{3}) > q(\sqrt{5})$ أي $E(2) > E(4)$.
+\end{enumerate}
+%%ENDSOL
+\LabSolEnd
+\fi
+
+% ======================================================================
+% التمرين الثاني (05 نقاط)
+% ======================================================================
+\begin{labexo}{02}{الظلُّ الذي يتسلّقُ الجدار (هندسة متحرّكة ودالة المقلوب)}{05}{sun}
+%%EXO points=05 title="الظل الذي يتسلق الجدار" idea="نمذجة ارتفاع ظل مشاة يتسلق جدارا بدالة مقلوب منسحبة وتفسير تباطؤ الظل رغم ثبات سرعة المشي"
+في رواق مستقيم طوله $OB = 6\text{ m}$، يقف عمود إنارة عمودي $[OL]$ ارتفاعه $OL = 4\text{ m}$ مقابل جدار عمودي في $B$. يسير شخص طوله $PM = 2\text{ m}$ مبتعداً عن العمود نحو الجدار بسرعة ثابتة $1\text{ m/s}$؛ ونضع $OP = x$ حيث $x\in ]0\,;6]$.
+
+ما دام $x\le 3$ يقع ظلّ الشخص كلّه على الأرض، وعندما يتجاوز $x=3$ يبدأ الظلّ في \textbf{تسلّق الجدار} ليبلغ ارتفاعاً نرمز له بـ $h(x) = BN$ (بالمتر)، كما يوضّح الرسم التقني الموالي (حيث $L$ و$I$ و$R$ على استقامة واحدة أفقية عند الارتفاع $4\text{ m}$).
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=1.22cm, y=0.88cm]
+    % الأرض والجدار واللوحة الفنية
+    \fill[gray!18] (6,0) rectangle (6.35,4.15);
+    \draw[very thick, black] (-0.35,0) -- (6.35,0);
+    \draw[very thick, black] (6,0) -- (6,4.15);
+
+    % اللوحة المعلّقة على الجدار بين 1m و 1.6m
+    \draw[line width=3.5pt, teal] (6,1.0) -- (6,1.6);
+    \node[right=10pt, font=\scriptsize\bfseries, teal] at (6.05, 1.3) {\RL{لوحة } $[1\,;1{,}6]\text{ m}$};
+
+    % عمود الإنارة
+    \draw[ultra thick, black] (0,0) -- (0,4);
+    \filldraw[orange] (0,4) circle (3.2pt);
+
+    % الخط الأفقي المساعد (L-I-R) والمثلث القائم لطالس
+    \draw[dashed, gray, thick] (0,4) -- (6,4);
+    \draw[dashed, gray, thick] (4.5,2) -- (4.5,4);
+
+    % الشخص عند x=4.5 (ارتفاع الظل الدقيق h(4.5) = 4 - 12/4.5 = 1.333)
+    \draw[ultra thick, blue] (4.5,0) -- (4.5,2);
+    \filldraw[blue] (4.5,2) circle (2.2pt);
+
+    % الشعاع الضوئي (L -> M -> N)
+    \draw[thick, orange, dashed] (0,4) -- (4.5,2) -- (6,1.3333);
+
+    % الظل على الأرض وعلى الجدار
+    \draw[line width=2.8pt, red] (4.5,0) -- (6,0) -- (6,1.3333);
+
+    % سهم الحركة
+    \draw[->, thick, blue] (3.1, 0.55) -- (4.15, 0.55) node[midway, above=1pt, font=\scriptsize\bfseries, blue] {$1\text{ m/s}$};
+
+    % أقواس الأبعاد
+    \draw[decorate, decoration={brace, amplitude=4pt, mirror, raise=6pt}, thick, blue]
+        (0,0) -- (4.5,0) node[midway, below=10pt, font=\scriptsize\bfseries, blue] {$x$};
+    \draw[decorate, decoration={brace, amplitude=4pt, mirror, raise=20pt}, thick, black]
+        (0,0) -- (6,0) node[midway, below=24pt, font=\scriptsize\bfseries] {$OB = 6\text{ m}$};
+    \draw[decorate, decoration={brace, amplitude=4pt, raise=6pt}, thick, black]
+        (0,0) -- (0,4) node[midway, left=10pt, font=\scriptsize\bfseries] {$4\text{ m}$};
+
+    % النقط
+    \filldraw[black] (0,0) circle (1.8pt) node[below left=1pt, font=\footnotesize\bfseries] {$O$};
+    \node[above left=1pt, font=\footnotesize\bfseries, orange] at (0,4) {$L$};
+    \filldraw[gray] (4.5,4) circle (1.5pt) node[above=1pt, font=\footnotesize\bfseries, gray] {$I$};
+    \filldraw[black] (6,4) circle (1.5pt) node[above right=1pt, font=\footnotesize\bfseries] {$R$};
+    \filldraw[blue] (4.5,0) circle (1.8pt) node[below=1pt, font=\footnotesize\bfseries, blue] {$P$};
+    \node[above right=0pt, font=\footnotesize\bfseries, blue] at (4.5,2) {$M$};
+    \filldraw[black] (6,0) circle (1.8pt) node[below right=1pt, font=\footnotesize\bfseries] {$B$};
+    \filldraw[red] (6,1.3333) circle (2pt) node[left=2pt, font=\footnotesize\bfseries, red] {$N$};
+
+    \node[left=2pt, font=\scriptsize\bfseries, blue] at (4.5, 1.05) {$2\text{ m}$};
+    \node[left=2pt, font=\scriptsize\bfseries, red] at (5.95, 0.62) {$h(x)$};
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{enumerate}
+    \item برهن باستعمال مبرهنة طالس أن طرف الظلّ على الأرض يلامس قاعدة الجدار $B$ بالضبط عند $x = 3\text{ m}$.
+    \item من أجل $x\in [3\,;6]$، طبّق مبرهنة طالس في المثلث $LRN$ (مع $(IM)\parallel(RN)$) لإثبات أن:
+    $$h(x) = 4 - \frac{12}{x}.$$
+    \item \begin{enumerate}
+        \item ليكن $a$ و$b$ من $[3\,;6]$ حيث $a < b$. أثبت أن نسبة التزايد هي $T(a\,;b) = \dfrac{12}{ab}$، واستنتج اتجاه تغيّر $h$ على $[3\,;6]$.
+        \item رغم أن الشخص يسير نحو الجدار بسرعة ثابتة، احسب السرعة المتوسّطة لتسلّق الظلّ على المجال $[3\,;4]$ ثم على المجال $[4\,;6]$. كيف تفسّر تباطؤ الظلّ انطلاقاً من عبارة $T(a\,;b)$؟
+    \end{enumerate}
+    \item قارن \textbf{دون حساب} بين ارتفاع الظلّ عند الموضعين $x_1 = \sqrt{17}\text{ m}$ و$x_2 = 4{,}2\text{ m}$.
+    \item عُلّقت على الجدار لوحة فنية يمتدّ إطارها العمودي بين الارتفاعين $1\text{ m}$ و$1{,}6\text{ m}$. عيّن جبرياً مجال المواضع $x\in [3\,;6]$ التي يقع فيها طرف الظلّ $N$ داخل إطار اللوحة، ثم اشرح كيف يُرسم $(\mathcal{C}_h)$ على $[3\,;6]$ بانسحاب لمنحنى الدالة $x\mapsto -\dfrac{12}{x}$.
+\end{enumerate}
+%%ENDEXO
+\end{labexo}
+
+\ifdefined\BayanSol
+\LabSolStart{02}{الظلُّ الذي يتسلّقُ الجدار}
+%%SOL
+\begin{enumerate}
+    \item \textbf{لحظة بلوغ الجدار:} عندما يلامس طرف الظلّ النقطة $B(6\,;0)$، يكون $(PM)\parallel(OL)$ في المثلث $OLB$؛ فبمبرهنة طالس:
+    $$\frac{BP}{BO} = \frac{PM}{OL} \implies \frac{6-x}{6} = \frac{2}{4} = \frac{1}{2} \implies 6 - x = 3 \implies x = 3\text{ m}.$$
+    \item \textbf{عبارة $h(x)$ على $[3\,;6]$:} في المثلث $LRN$ لدينا $LI = x$، $LR = 6$، $IM = 4 - 2 = 2$، و$RN = 4 - h(x)$. بما أن $(IM)\parallel(RN)$ (عموديان على $(LR)$)، فبمبرهنة طالس:
+    $$\frac{LI}{LR} = \frac{IM}{RN} \implies \frac{x}{6} = \frac{2}{4 - h(x)} \implies 4 - h(x) = \frac{12}{x} \implies h(x) = 4 - \frac{12}{x}.$$
+    \item \begin{enumerate}
+        \item من أجل $3\le a < b\le 6$:
+        $$T(a\,;b) = \frac{\left(4-\frac{12}{b}\right)-\left(4-\frac{12}{a}\right)}{b-a} = \frac{12\left(\frac{1}{a}-\frac{1}{b}\right)}{b-a} = \frac{12\cdot\frac{b-a}{ab}}{b-a} = \frac{12}{ab}.$$
+        بما أن $a>0$ و$b>0$ فإن $T(a\,;b)>0$، ومنه $h$ \textbf{متزايدة تماماً} على $[3\,;6]$ (من $h(3)=0$ إلى $h(6)=2$).
+        \item بما أن سرعة المشي $1\text{ m/s}$، فإن نسبة التزايد تساوي السرعة المتوسّطة لتسلّق الظلّ (بـ $\text{m/s}$):
+        $$T(3\,;4) = \frac{12}{3\times 4} = 1\text{ m/s} \qquad \text{و} \qquad T(4\,;6) = \frac{12}{4\times 6} = 0{,}5\text{ m/s}.$$
+        كلّما اقترب الشخص من الجدار، كبر الجداء $ab$ في المقام، فتصغر النسبة $\dfrac{12}{ab}$ ويتباطأ صعود الظلّ باستمرار.
+    \end{enumerate}
+    \item \textbf{المقارنة دون حساب:} لدينا $9 < 17 < 17{,}64 = (4{,}2)^2 < 36$، وبما أن الدالة جذر تربيعي متزايدة تماماً على $[0\,;+\infty[$ نجد $3 < \sqrt{17} < 4{,}2 < 6$. وبما أن $h$ متزايدة تماماً على $[3\,;6]$، فإن $h(\sqrt{17}) < h(4{,}2)$.
+    \item \textbf{تغطية اللوحة والانسحاب:} نحلّ $1 \le 4 - \dfrac{12}{x} \le 1{,}6$ على $[3\,;6]$:
+    $$-3 \le -\frac{12}{x} \le -2{,}4 \iff 2{,}4 \le \frac{12}{x} \le 3 \iff \frac{1}{3} \le \frac{x}{12} \le \frac{1}{2{,}4} \iff 4 \le x \le 5.$$
+    إذن يقع طرف الظلّ داخل إطار اللوحة من أجل $x\in [4\,;5]$.\\
+    ويُستنتج $(\mathcal{C}_h)$ على $[3\,;6]$ من منحنى الدالة $x\mapsto -\dfrac{12}{x}$ (على $[3\,;6]$) بانسحاب عمودي شعاعه $\vec{v}\begin{pmatrix}0\\4\end{pmatrix}$.
+\end{enumerate}
+%%ENDSOL
+\LabSolEnd
+\fi
+
+% ======================================================================
+% التمرين الثالث (05 نقاط)
+% ======================================================================
+\begin{labexo}{03}{المنضدةُ البصريةُ والعدسةُ التي تُبادلُ الأدوار}{05}{eye}
+%%EXO points=05 title="المنضدة البصرية والعدسة التي تبادل الأدوار" idea="نمذجة علاقة العدسة الرقيقة بدالة تناظرية تملك خاصية التبديل الذاتي d(d(x))=x والمنطقة الممنوعة"
+على منضدة بصرية، ثُبّتت عدسة مقربة رقيقة مسافتها المحرقية $2\text{ dm}$ في المركز $O$. نضع جسماً مضيئاً أمام العدسة على بُعد $x$ (بـ $\text{dm}$ حيث $x > 2$)، فتتشكّل صورة واضحة على شاشة متحرّكة خلف العدسة على بُعد $d(x)$ يحقّق قانون البصريات:
+$$\frac{1}{x} + \frac{1}{d(x)} = \frac{1}{2}.$$
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=1.08cm, y=0.82cm]
+    % المنطقة الممنوعة ]0 ; 2] خلف العدسة
+    \fill[red!9] (0, -1.75) rectangle (2, 1.75);
+    \node[red, font=\tiny\bfseries, align=center] at (1, 1.35) {\RL{منطقة}\\ \RL{ممنوعة}};
+
+    % المحور البصري
+    \draw[->, thick, black] (-4.4, 0) -- (5.6, 0);
+
+    % العدسة المقربة في O
+    \fill[blue!12] (0, -1.7) .. controls (0.28, -0.7) and (0.28, 0.7) .. (0, 1.7)
+                   .. controls (-0.28, 0.7) and (-0.28, -0.7) .. (0, -1.7);
+    \draw[<->, very thick, blue] (0, -1.75) -- (0, 1.75);
+
+    % الجسم عند x = -3.5 والصورة المضبوطة عند d(3.5) = 4.667
+    \draw[->, ultra thick, teal] (-3.5, 0) -- (-3.5, 1.2) node[above=1pt, font=\scriptsize\bfseries, teal] {\RL{الجسم}};
+    \draw[->, ultra thick, orange] (4.667, 0) -- (4.667, -1.6);
+
+    % الشاشة المتحرّكة
+    \draw[ultra thick, black] (4.667, -1.85) -- (4.667, 1.15) node[above=1pt, font=\scriptsize\bfseries] {\RL{الشاشة}};
+    \draw[<->, thick, gray] (4.25, 0.75) -- (5.08, 0.75);
+
+    % الشعاعان الضوئيان الدقيقان هندسياً
+    \draw[thick, orange] (-3.5, 1.2) -- (0, 1.2) -- (4.667, -1.6);
+    \draw[thick, orange, dashed] (-3.5, 1.2) -- (4.667, -1.6);
+
+    % المحرقان F و F' والمركز O
+    \filldraw[red] (-2, 0) circle (2pt) node[below=2pt, font=\scriptsize\bfseries, red] {$F$};
+    \filldraw[red] (2, 0) circle (2pt) node[above=2pt, font=\scriptsize\bfseries, red] {$F'$};
+    \filldraw[blue] (0, 0) circle (1.8pt) node[below left=1pt, font=\scriptsize\bfseries, blue] {$O$};
+
+    % أقواس المسافات
+    \draw[decorate, decoration={brace, amplitude=4pt, mirror, raise=18pt}, thick, teal]
+        (-3.5, 0) -- (0, 0) node[midway, below=22pt, font=\scriptsize\bfseries, teal] {$x$};
+    \draw[decorate, decoration={brace, amplitude=4pt, mirror, raise=18pt}, thick, orange]
+        (0, 0) -- (4.667, 0) node[midway, below=22pt, font=\scriptsize\bfseries, orange] {$d(x)$};
+    \node[font=\tiny\bfseries, red] at (1, -0.35) {$2\text{ dm}$};
+    \node[font=\tiny\bfseries, red] at (-1, -0.35) {$2\text{ dm}$};
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{enumerate}
+    \item انطلاقاً من قانون البصريات، أثبت أنه من أجل كل $x > 2$: $\;d(x) = \dfrac{2x}{x-2} = 2 + \dfrac{4}{x-2}$.
+    \item \begin{enumerate}
+        \item بيّن أن منحنى الدالة $d$ على $]2\,;+\infty[$ هو صورة جزء من منحنى الدالة $x\mapsto \dfrac{4}{x}$ بانسحاب يُطلب شعاعه، ثم استنتج اتجاه تغيّر $d$ على $]2\,;+\infty[$.
+        \item علّل لماذا سُمّي المجال $]0\,;2]$ خلف العدسة «منطقة ممنوعة» لا تتشكّل فيها أي صورة واضحة.
+    \end{enumerate}
+    \item حرّك المصوّر الجسم من الموضع $x_1 = 2+\sqrt{5}$ إلى الموضع $x_2 = 2+\sqrt{7}$. \textbf{دون أي حساب}، هل يجب تقريب الشاشة من العدسة أم إبعادها عنها لاستعادة وضوح الصورة؟ علّل.
+    \item \begin{enumerate}
+        \item أثبت الخاصية التبادلية المدهشة: من أجل كل $x > 2$، فإن $d\big(d(x)\big) = x$. ماذا تعني هذه النتيجة عملياً لو بادلنا موقعَي الجسم والشاشة؟
+        \item عيّن الموضع الوحيد $x > 2$ الذي يكون فيه الجسم والشاشة على نفس المسافة من العدسة ($d(x)=x$).
+    \end{enumerate}
+    \item طول سكة الشاشة خلف العدسة لا يتعدّى $10\text{ dm}$ (أي $d(x)\le 10$). عيّن أصغر مسافة $x$ يُسمح بوضع الجسم عندها أمام العدسة.
+\end{enumerate}
+%%ENDEXO
+\end{labexo}
+
+\ifdefined\BayanSol
+\LabSolStart{03}{المنضدةُ البصريةُ والعدسةُ التي تُبادلُ الأدوار}
+%%SOL
+\begin{enumerate}
+    \item \textbf{إثبات عبارة $d(x)$:} لكل $x > 2$:
+    $$\frac{1}{d(x)} = \frac{1}{2} - \frac{1}{x} = \frac{x-2}{2x} \implies d(x) = \frac{2x}{x-2} = \frac{2(x-2)+4}{x-2} = 2 + \frac{4}{x-2}.$$
+    \item \begin{enumerate}
+        \item لدينا $d(x) = \dfrac{4}{x-2} + 2$، إذن $(\mathcal{C}_d)$ على $]2\,;+\infty[$ هو صورة منحنى الدالة $x\mapsto \dfrac{4}{x}$ على $]0\,;+\infty[$ بانسحاب شعاعه $\vec{w}\begin{pmatrix}2\\2\end{pmatrix}$.\\
+        وبما أن الدالة مقلوب متناقصة تماماً على $]0\,;+\infty[$ والضرب في $4>0$ والانسحاب يحفظان اتجاه التغيّر، فإن $d$ \textbf{متناقصة تماماً} على $]2\,;+\infty[$.
+        \item لكل $x > 2$ لدينا $x-2 > 0$، ومنه $\dfrac{4}{x-2} > 0$، وبالتالي $d(x) = 2 + \dfrac{4}{x-2} > 2$ دوماً؛ لذا يستحيل تشكّل صورة واضحة على مسافة أصغر من أو تساوي $2\text{ dm}$.
+    \end{enumerate}
+    \item \textbf{اتجاه تحريك الشاشة دون حساب:} لدينا $0 < 5 < 7$، ومنه $\sqrt{5} < \sqrt{7}$، أي $2 < x_1 < x_2$. وبما أن $d$ متناقصة تماماً على $]2\,;+\infty[$، نستنتج أن $d(x_2) < d(x_1)$، فيجب \textbf{تقريب الشاشة من العدسة}.
+    \item \begin{enumerate}
+        \item لكل $x > 2$ أثبتنا أن $d(x) > 2$، فالعبارة $d\big(d(x)\big)$ معرّفة، ونحسب:
+        $$d\big(d(x)\big) = 2 + \frac{4}{d(x)-2} = 2 + \frac{4}{\left(2+\frac{4}{x-2}\right)-2} = 2 + \frac{4}{\frac{4}{x-2}} = 2 + (x-2) = x.$$
+        \textbf{المعنى العملي:} إذا وضعنا الجسم على المسافة السابقة للشاشة، تتشكّل صورته الواضحة في الموضع السابق للجسم تماماً (تبادل الأدوار).
+        \item نحلّ $d(x)=x$ في $]2\,;+\infty[$:
+        $$2 + \frac{4}{x-2} = x \iff \frac{4}{x-2} = x - 2 \iff (x-2)^2 = 4.$$
+        لأن $x > 2$ فإن $x-2 > 0$، ومنه $x - 2 = 2 \iff x = 4\text{ dm}$ (وعندها $d(4)=4\text{ dm}$).
+    \end{enumerate}
+    \item \textbf{قيد طول السكة:} نحلّ $d(x)\le 10$ من أجل $x > 2$:
+    $$2 + \frac{4}{x-2} \le 10 \iff \frac{4}{x-2} \le 8 \iff x - 2 \ge \frac{4}{8} = 0{,}5 \iff x \ge 2{,}5\text{ dm}.$$
+    إذن أصغر مسافة مسموحة لوضع الجسم هي $2{,}5\text{ dm}$.
+\end{enumerate}
+%%ENDSOL
+\LabSolEnd
+\fi
+
+% ======================================================================
+% التمرين الرابع (06 نقاط)
+% ======================================================================
+\begin{labexo}{04}{شاشةُ المدفعِ الرقميّ — التصويبُ بين البرجِ والجسرِ والدرون}{06}{crosshairs}
+%%EXO points=06 title="شاشة المدفع الرقمي والتصويب بين الحواجز" idea="ضبط مسار قذيفة في لعبة فيديو عبر انسحاب القطع المكافئ ومعايرة ثابت الجاذبية لتفادي حواجز متعددة"
+في مرحلة من لعبة فيديو ثنائية الأبعاد (الوحدة هي المتر)، يُطلق مدفع مثبّت في النقطة $A(0\,;2)$ قذيفة نحو هدف في النقطة $C(8\,;2)$. يفرض محرّك الفيزياء في المرحلة الأولى مساراً مكافئاً معادلته $f(x) = -\dfrac{1}{4}(x-\alpha)^2 + \beta$ من أجل $x\in [0\,;8]$.
+
+يحتوي الميدان على ثلاثة عناصر: \textbf{برج مركزي} عند $x=4$ ارتفاعه $5{,}5\text{ m}$، و\textbf{جسر معلّق} عند $x=6$ تنزل حافته السفلى حتى الارتفاع $5{,}2\text{ m}$، و\textbf{درون استطلاع} يحلّق أفقياً على الارتفاع الثابت $y=5\text{ m}$.
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=12.8cm, height=4.7cm,
+    axis lines=left,
+    axis line style={->, thick, black},
+    xlabel={$x\;(\text{m})$}, ylabel={$y\;(\text{m})$},
+    xmin=0, xmax=8.6, ymin=0, ymax=7.1,
+    xtick={0,1,2,3,4,5,6,7,8},
+    ytick={0,1,2,3,4,5,6,7},
+    grid=both,
+    grid style={gray!24, thin},
+    tick label style={font=\scriptsize}
+]
+    % قاعدة المدفع عند A(0;2) وقاعدة الهدف عند C(8;2)
+    \fill[gray!35] (axis cs:0,0) rectangle (axis cs:0.35,2);
+    \fill[gray!35] (axis cs:7.65,0) rectangle (axis cs:8,2);
+
+    % البرج المركزي عند x=4 بارتفاع 5.5m
+    \fill[gray!55] (axis cs:3.85,0) rectangle (axis cs:4.15,5.5);
+    \draw[thick, black] (axis cs:3.85,0) rectangle (axis cs:4.15,5.5);
+    \node[above=1pt, font=\scriptsize\bfseries, black] at (axis cs:4, 5.5) {\RL{برج } $5{,}5$};
+
+    % الجسر المعلّق عند x=6 من 5.2m إلى الأعلى
+    \fill[orange!45] (axis cs:5.85,5.2) rectangle (axis cs:6.15,7.1);
+    \draw[thick, orange] (axis cs:5.85,5.2) rectangle (axis cs:6.15,7.1);
+    \node[right=3pt, font=\scriptsize\bfseries, orange] at (axis cs:6.15, 5.45) {\RL{جسر } $5{,}2$};
+
+    % خط طيران الدرون y=5
+    \draw[dashed, thick, teal] (axis cs:0.8,5) -- (axis cs:7.2,5);
+    \filldraw[teal] (axis cs:2.1,5) circle (2.2pt) node[below=2pt, font=\scriptsize\bfseries, teal] {\RL{درون } $(y=5)$};
+
+    % سهم إرشادي لانطلاق القذيفة من A
+    \draw[->, ultra thick, blue] (axis cs:0,2) -- (axis cs:0.9,3.4);
+
+    % المدفع والهدف
+    \filldraw[blue] (axis cs:0,2) circle (2.4pt) node[above right=1pt, font=\scriptsize\bfseries, blue] {$A(0\,;2)$};
+    \filldraw[red] (axis cs:8,2) circle (2.6pt) node[above left=1pt, font=\scriptsize\bfseries, red] {$C(8\,;2)$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{enumerate}
+    \item باستغلال مرور المسار بالنقطتين $A(0\,;2)$ و$C(8\,;2)$، أثبت جبرياً أن $\alpha = 4$ ثم عيّن $\beta$، واستنتج شعاع الانسحاب الذي يحوّل منحنى $x\mapsto -\dfrac{1}{4}x^2$ (على $[-4\,;4]$) إلى مسار القذيفة $(\mathcal{C}_f)$.
+    \item ادرس اتجاه تغيّر الدالة $f$ على $[0\,;8]$ اعتماداً على الدالة المرجعية «مربّع» وشكّل جدول تغيّراتها. هل تنجح القذيفة في تجاوز البرج من الأعلى والمرور تحت الجسر المعلّق في آنٍ واحد؟ علّل حسابياً.
+    \item عيّن جبرياً مجال الفواصل $x\in [0\,;8]$ التي تحلّق فيها القذيفة \textbf{فوق} ارتفاع الدرون تماماً ($f(x) > 5$)، وما طول هذه المنطقة الأفقية؟
+    \item \textbf{المرحلة الثانية (معايرة الجاذبية):} يُزال الجسر المعلّق، وتُضاعف صعوبة المرحلة برفع البرج عند $x=4$ إلى $8\text{ m}$ تحت سقف صخري أفقي ارتفاعه $10\text{ m}$. يسمح للاعب بتغيير معامل الجاذبية $a > 0$ في المسار $g_a(x) = -a(x-4)^2 + \beta$ مع بقاء الانطلاق من $A(0\,;2)$ والوصول إلى $C(8\,;2)$.
+    \begin{enumerate}
+        \item عبّر عن أقصى ارتفاع $\beta$ بدلالة $a$.
+        \item عيّن المجال المفتوح لقيم $a$ التي تجعل القذيفة تعبر بأمان بين قمة البرج ($8\text{ m}$) والسقف الصخري ($10\text{ m}$)، ثم تحقّق من الارتفاع الأقصى عند القيمة الوسطى $a=\dfrac{7}{16}$.
+    \end{enumerate}
+\end{enumerate}
+%%ENDEXO
+\end{labexo}
+
+\ifdefined\BayanSol
+\LabSolStart{04}{شاشةُ المدفعِ الرقميّ — التصويبُ بين البرجِ والجسرِ والدرون}
+%%SOL
+\begin{enumerate}
+    \item \textbf{تعيين $\alpha$ و$\beta$ وشعاع الانسحاب:}
+    يمرّ المسار بـ $A(0\,;2)$ و$C(8\,;2)$، ومنه $f(0) = f(8) = 2$:
+    $$-\frac{1}{4}(0-\alpha)^2 + \beta = -\frac{1}{4}(8-\alpha)^2 + \beta \iff \alpha^2 = (8-\alpha)^2.$$
+    إمّا $\alpha = 8 - \alpha \implies 2\alpha = 8 \implies \alpha = 4$، وإمّا $\alpha = -(8-\alpha) \implies 0 = -8$ (مستحيل).\\
+    بتعويض $\alpha=4$ في $f(0)=2$: $\;-\dfrac{1}{4}(16)+\beta = 2 \implies -4 + \beta = 2 \implies \beta = 6$.\\
+    إذن $f(x) = -\dfrac{1}{4}(x-4)^2 + 6$، ومنحناها $(\mathcal{C}_f)$ هو صورة منحنى $x\mapsto -\dfrac{1}{4}x^2$ (على $[-4\,;4]$) بانسحاب شعاعه $\vec{u}\begin{pmatrix}4\\6\end{pmatrix}$.
+
+    \item \textbf{اتجاه التغيّر واختبار الحاجزين:}
+    \begin{itemize}
+        \item على $[0\,;4]$: $x-4\le 0$، الدالة مربّع متناقصة تماماً على $]-\infty\,;0]$، والضرب في $-\dfrac{1}{4}<0$ يعكس الترتيب، إذن $f$ \textbf{متزايدة تماماً} على $[0\,;4]$.
+        \item على $[4\,;8]$: $x-4\ge 0$، الدالة مربّع متزايدة تماماً، وبالضرب في $-\dfrac{1}{4}<0$ تكون $f$ \textbf{متناقصة تماماً} على $[4\,;8]$.
+    \end{itemize}
+    \begin{center}
+    \begin{LTR}
+    \begin{tikzpicture}[x=1cm, y=1cm]
+        % جدول التغيّرات يساراً والمسار الدقيق يميناً
+        \begin{scope}[shift={(0, 0.7)}]
+            \draw[thick, black] (0,0) rectangle (5.6, 2.0);
+            \draw[thick, black] (0,1.35) -- (5.6,1.35);
+            \draw[thick, black] (1.1,0) -- (1.1,2.0);
+            \node[font=\footnotesize\bfseries] at (0.55, 1.67) {$x$};
+            \node[font=\footnotesize\bfseries, blue] at (0.55, 0.67) {$f(x)$};
+            \node[font=\footnotesize] at (1.55, 1.67) {$0$};
+            \node[font=\footnotesize\bfseries, blue] at (3.35, 1.67) {$4$};
+            \node[font=\footnotesize] at (5.15, 1.67) {$8$};
+            \node[font=\footnotesize] (p0) at (1.55, 0.28) {$2$};
+            \node[font=\footnotesize\bfseries, blue] (p4) at (3.35, 1.05) {$6$};
+            \node[font=\footnotesize] (p8) at (5.15, 0.28) {$2$};
+            \draw[->, very thick, blue] (p0) -- (p4);
+            \draw[->, very thick, blue] (p4) -- (p8);
+        \end{scope}
+        \begin{scope}[shift={(6.2, 0)}]
+            \begin{axis}[
+                width=7.4cm, height=3.8cm,
+                axis lines=left, axis line style={->, thick, black},
+                xmin=0, xmax=8.4, ymin=0, ymax=7.0,
+                xtick={0,2,4,6,8}, ytick={0,2,5,6},
+                grid=both, grid style={gray!20, thin},
+                tick label style={font=\tiny}
+            ]
+                \fill[gray!50] (axis cs:3.85,0) rectangle (axis cs:4.15,5.5);
+                \fill[orange!45] (axis cs:5.85,5.2) rectangle (axis cs:6.15,7.0);
+                \draw[dashed, teal] (axis cs:0,5) -- (axis cs:8,5);
+                \addplot[blue, very thick, domain=0:8, samples=60] {-0.25*(x-4)^2 + 6};
+                \draw[ultra thick, teal] (axis cs:2,0) -- (axis cs:6,0);
+                \filldraw[blue] (axis cs:4,6) circle (1.8pt);
+                \filldraw[red] (axis cs:6,5) circle (1.8pt);
+            \end{axis}
+        \end{scope}
+    \end{tikzpicture}
+    \end{LTR}
+    \end{center}
+    \textbf{التحقّق من العبور:} عند $x=4$ يكون $f(4)=6\text{ m} > 5{,}5\text{ m}$ (تتجاوز البرج بـ $0{,}5\text{ m}$)، وعند $x=6$ يكون $f(6)=-\dfrac{1}{4}(6-4)^2+6 = 5\text{ m} < 5{,}2\text{ m}$ (تمرّ تحت الجسر بـ $0{,}2\text{ m}$). إذن \textbf{نعم، تنجح القذيفة في العبورين معاً}.
+
+    \item \textbf{المنطقة فوق الدرون:} نحلّ $f(x) > 5$ في $[0\,;8]$:
+    $$-\frac{1}{4}(x-4)^2 + 6 > 5 \iff -\frac{1}{4}(x-4)^2 > -1 \iff (x-4)^2 < 4 \iff -2 < x - 4 < 2 \iff 2 < x < 6.$$
+    المجال هو $]2\,;6[$، وطول هذه المنطقة الأفقية هو $6 - 2 = 4\text{ m}$.
+
+    \item \textbf{المرحلة الثانية (معايرة الجاذبية):}
+    \begin{enumerate}
+        \item بما أن $g_a(0)=2$، نجد $-a(0-4)^2+\beta = 2 \implies -16a + \beta = 2 \implies \beta = 2 + 16a$.
+        \item أقصى ارتفاع للقذيفة هو $g_a(4) = \beta = 2 + 16a$. ويشترط للعبور الآمن:
+        $$8 < 2 + 16a < 10 \iff 6 < 16a < 8 \iff \frac{3}{8} < a < \frac{1}{2} \qquad (\text{أي } a\in ]0{,}375\,;0{,}5[).$$
+        وعند $a=\dfrac{7}{16}$ يكون أقصى ارتفاع $\beta = 2 + 16\times\dfrac{7}{16} = 9\text{ m}$، وهو يتوسّط تماماً الفجوة بين البرج ($8\text{ m}$) والسقف ($10\text{ m}$).
+    \end{enumerate}
+\end{enumerate}
+%%ENDSOL
+\LabSolEnd
+\fi
+
+\end{document}

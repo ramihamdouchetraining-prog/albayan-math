@@ -1,0 +1,88 @@
+% مكتبة البيان للمواضيع — سلسلة تمارين — صرّف بـ XeLaTeX
+\documentclass[serie,colonnes]{bayan-exam}
+
+\etablissement{متوسطة ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{السنة الرابعة متوسط}
+\axe{فيثاغورس، طاليس وحساب المثلثات}
+\titre{سلسلة التمارين رقم 5}
+
+\begin{document}
+\entete
+
+\begin{exercice}[][عكس فيثاغورس]
+$ABC$ مثلث حيث $AB=5$ ، $AC=12$ ، $BC=13$.
+\begin{questions}
+  \item هل هو قائم؟ في أي رأس؟
+\end{questions}
+\begin{solution}
+$AB^2+AC^2=25+144=169=BC^2$: قائم في $A$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][السلّم]
+\begin{center}\begin{LTR}\begin{tikzpicture}[scale=0.55]
+  \fill[gray!25] (-0.4,0) rectangle (0,5.3); \draw[thick] (0,0)--(0,5.3); \draw[thick] (-0.4,0)--(3,0);
+  \draw[very thick,bxmain] (1.4,0)--(0,4.8); \draw (0,0.3)--(0.3,0.3)--(0.3,0);
+  \node[below,font=\scriptsize] at (0.7,0){$1{,}4$}; \node[right,font=\scriptsize] at (0.8,2.6){$5$};
+\end{tikzpicture}\end{LTR}\end{center}
+سلّم طوله $5\,\mathrm m$ مسنود إلى جدار عمودي، وأسفله على بعد $1{,}4\,\mathrm m$ من الجدار.
+\begin{questions}
+  \item ما الارتفاع الذي يصل إليه؟
+\end{questions}
+\begin{solution}
+$h=\sqrt{25-1{,}96}=\sqrt{23{,}04}=4{,}8\,\mathrm m$ \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][خاصية طاليس]
+$M\in[AB]$ ، $N\in[AC]$ و $(MN)\parallel(BC)$. \ $AM=4$ ، $AB=10$ ، $BC=7{,}5$ ، $AN=3{,}2$.
+\begin{questions}
+  \item احسب $MN$ و $AC$.
+\end{questions}
+\begin{solution}
+$\dfrac{AM}{AB}=0{,}4$: \ $MN=0{,}4\times7{,}5=3$ ؛ \ $AC=\dfrac{3{,}2}{0{,}4}=8$ \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الخاصية العكسية]
+$AM=3$ ، $AB=5$ ، $AN=4{,}5$ ، $AC=7{,}5$ والنقط في نفس الترتيب.
+\begin{questions}
+  \item هل $(MN)\parallel(BC)$؟
+\end{questions}
+\begin{solution}
+$\frac35=0{,}6$ و $\frac{4{,}5}{7{,}5}=0{,}6$: نعم حسب الخاصية العكسية لطاليس. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][حساب المثلثات]
+مثلث قائم طول وتره $10\,\mathrm{cm}$ وإحدى زاويتيه الحادتين $30^\circ$.
+\begin{questions}
+  \item احسب طولي الضلعين القائمين.
+\end{questions}
+\begin{solution}
+المقابل $=10\sin30^\circ=5$ ؛ المجاور $=10\cos30^\circ=5\sqrt3\approx8{,}66$ \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][ارتفاع شجرة]
+\begin{center}\begin{LTR}\begin{tikzpicture}[scale=0.42]
+  \draw[thick] (0,0)--(12,0);
+  \draw[very thick,brown!70!black] (12,0)--(12,9); \fill[green!50!black] (12,9.6) circle (1.4);
+  \draw[very thick] (2,0)--(2,1.5);
+  \draw[dashed,orange!80!black] (0,0)--(12,9);
+  \node[below,font=\scriptsize] at (1,0){$2$}; \node[below,font=\scriptsize] at (6,0){$12$};
+  \node[left,font=\scriptsize] at (2,0.8){$1{,}5$}; \node[right,font=\scriptsize] at (12,4.5){$h$};
+\end{tikzpicture}\end{LTR}\end{center}
+عصا طولها $1{,}5\,\mathrm m$ ظلّها $2\,\mathrm m$، وفي نفس اللحظة ظل شجرة $12\,\mathrm m$.
+\begin{questions}
+  \item ما ارتفاع الشجرة؟
+\end{questions}
+\begin{solution}
+$\dfrac{h}{1{,}5}=\dfrac{12}{2}$ ومنه $h=9\,\mathrm m$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

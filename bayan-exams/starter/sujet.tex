@@ -1,0 +1,47 @@
+% =====================================================================
+%  قالب فارغ — مكتبة البيان للمواضيع
+%  المحرّك: XeLaTeX   |   لإظهار الحلول: صرّف corrige.tex
+%  للنسخة الفرنسية: \documentclass[fr]{bayan-exam}
+% =====================================================================
+\documentclass{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\anneescolaire{2026/2025}
+\niveau{.......}
+\duree{ساعة واحدة}
+\titre{الفرض الأول للفصل الأول في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{exercice}[6]
+نص التمرين هنا. يمكنك كتابة الرياضيات مباشرة: $f(x)=x^2-1$.
+\begin{questions}
+  \item السؤال الأول.
+  \begin{solution}
+    الحل يظهر فقط في corrige.pdf \pts{1}
+  \end{solution}
+  \item السؤال الثاني:
+  \begin{questions}
+    \item جزء أول.
+    \item جزء ثانٍ.
+  \end{questions}
+  \begin{solution}
+    $x=1$ أو $x=-1$ \pts{0.5}
+  \end{solution}
+\end{questions}
+\end{exercice}
+
+\begin{exercice}[14]
+جدول تغيّرات أو شكل: ضعه دائماً داخل figltr (يُرسم من اليسار إلى اليمين).
+\begin{figltr}
+\begin{tikzpicture}
+  \tkzTabInit[lgt=1.5,espcl=2.5]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.4}{$-\infty$,$0$,$+\infty$}
+  \tkzTabLine{,-,z,+,}
+  \tkzTabVar{+/$+\infty$,-/$-1$,+/$+\infty$}
+\end{tikzpicture}
+\end{figltr}
+\end{exercice}
+
+\finsujet
+\end{document}

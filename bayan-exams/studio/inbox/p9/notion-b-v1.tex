@@ -1,0 +1,370 @@
+%%EXO points=04 title="صحيح أم خاطئ" idea="فحص أربع عبارات بالتعليل"
+لكل عبارة من العبارات الآتية، اكتب «صحيحة» أو «خاطئة»،
+مع تبرير الإجابة.
+
+\begin{enumerate}
+  \item
+  \[
+    \lim_{x\to-\infty}
+    \mathrm e^{\frac{1}{1+\mathrm e^x}}
+    =\mathrm e.
+  \]
+
+  \item المنحنى الممثل للدالة \(u\) المعرفة على
+  \(\mathbb{R}\setminus\{1\}\) بـ
+  \(u(x)=\dfrac{x^2+1}{x-1}\) يقبل النقطة \(I(1;0)\)
+  مركزاً للتناظر.
+
+  \item الدالة \(y\) المعرفة على \(\mathbb{R}\) بـ
+  \(y(x)=2(\mathrm e^{2x}-1)\) هي الحل الوحيد للمعادلة
+  التفاضلية \(y'=2y+4\) الذي يحقق \(y(0)=0\).
+
+  \item المعادلة \(\mathrm e^x=x\) تقبل حلاً وحيداً في
+  \(\mathbb{R}\).
+\end{enumerate}
+%%ENDEXO
+%%SOL
+\begin{enumerate}
+  \item \bacq{1} العبارة صحيحة. \bacmark{0,25}\par
+  عندما \(x\to-\infty\)، فإن \(\mathrm e^x\to0\)، ومنه
+  \(\dfrac1{1+\mathrm e^x}\to1\). باستمرارية الدالة الأسية
+  وتركيب النهايات نحصل على النهاية المطلوبة. \bacmark{0,75}
+
+  \item \bacq{1} العبارة خاطئة. \bacmark{0,25}\par
+  لدينا \(u(0)=-1\) و\(u(2)=5\). إذا كانت \(I(1;0)\)
+  مركز تناظر لوجب أن يكون مجموع هاتين القيمتين صفراً،
+  لكنه يساوي \(4\). \bacmark{0,75}
+
+  \item \bacq{1} العبارة صحيحة. \bacmark{0,25}\par
+  حلول المعادلة هي \(y(x)=C\mathrm e^{2x}-2\)، حيث
+  \(C\in\mathbb{R}\). الشرط \(y(0)=0\) يعطي \(C=2\)،
+  ومنه الحل المذكور وحده. \bacmark{0,75}
+
+  \item \bacq{1} العبارة خاطئة. \bacmark{0,25}\par
+  بدراسة الدالة \(v(x)=\mathrm e^x-x-1\) نجد أنها تقبل
+  قيمة صغرى \(0\) عند \(0\). إذن
+  \(\mathrm e^x\geq x+1>x\) لكل \(x\in\mathbb{R}\)،
+  ولا تقبل المعادلة أي حل. \bacmark{0,75}
+\end{enumerate}
+%%ENDSOL
+
+%%EXO points=04 title="الجذر النوني" idea="قوى ناطقة ومعادلة ودالة جذرية"
+\begin{enumerate}
+  \item بسّط العددين الآتيين:
+  \begin{enumerate}
+    \item \(A=\sqrt[3]{-54}\,\sqrt[3]{4}\).
+    \item \(B=\dfrac{16^{3/4}}{8^{2/3}}\).
+  \end{enumerate}
+
+  \item
+  \begin{enumerate}
+    \item حل في \(\mathbb{R}\) المعادلة
+    \(\sqrt[3]{x+6}=x\).
+    \item حل في \(\mathbb{R}\) المتراجحة
+    \(\sqrt[3]{x+6}\geq x\).
+  \end{enumerate}
+
+  \item لتكن الدالة العددية \(\varphi\) المعرفة على
+  \(\mathbb{R}\) بـ
+  \(\varphi(x)=\sqrt[3]{x^2+1}\).
+  \begin{enumerate}
+    \item ادرس اتجاه تغير \(\varphi\) على \(\mathbb{R}\).
+    \item قارن دون استعمال الحاسبة بين
+    \(\varphi(\sqrt2-1)\) و\(\varphi(2-\sqrt2)\).
+  \end{enumerate}
+
+  \item حل في \(\mathbb{R}\) المعادلة \(\varphi(x)=2\).
+\end{enumerate}
+%%ENDEXO
+%%SOL
+\begin{enumerate}
+  \item \bacq{1}
+  \(A=\sqrt[3]{-216}=-6\). \bacmark{0,5}\par
+  \(B=\dfrac{8}{4}=2\). \bacmark{0,5}
+
+  \item \bacq{1,25}
+  التكعيب متزايد تماماً على \(\mathbb{R}\)، لذا تكافئ
+  المعادلة \(x^3-x-6=0\). وبالتفكيك
+  \(x^3-x-6=(x-2)(x^2+2x+3)\). \bacmark{0,5}\par
+  بما أن \(x^2+2x+3=(x+1)^2+2>0\)، فمجموعة حلول
+  المعادلة هي \(\{2\}\). \bacmark{0,25}\par
+  تكافئ المتراجحة
+  \((x-2)(x^2+2x+3)\leq0\)، ومنه مجموعة حلولها
+  \(]-\infty\,;2]\). \bacmark{0,5}
+
+  \item \bacq{1,25}
+  لكل \(x\in\mathbb{R}\)،
+  \(\varphi'(x)=\dfrac{2x}{3(x^2+1)^{2/3}}\).
+  إذن \(\varphi\) متناقصة تماماً على \(]-\infty\,;0]\)
+  ومتزايدة تماماً على \([0\,;+\infty[\). \bacmark{0,75}\par
+  لدينا \(0<\sqrt2-1<2-\sqrt2\)، لأن \(2\sqrt2<3\).
+  بالتزايد على \([0\,;+\infty[\):
+  \(\varphi(\sqrt2-1)<\varphi(2-\sqrt2)\). \bacmark{0,5}
+
+  \item \bacq{0,5}
+  \(\varphi(x)=2\) تكافئ \(x^2+1=8\)، ومنه
+  مجموعة الحلول هي \(\{-\sqrt7;\sqrt7\}\). \bacmark{0,5}
+\end{enumerate}
+%%ENDSOL
+
+%%EXO points=05 title="قراءة منحنى المشتقة" idea="استخراج خواص دالة ثم تعيين عبارتها من منحنى مشتقتها"
+الدالة العددية \(f\) قابلة للاشتقاق مرتين على
+\(\mathbb{R}\)، و\((C_{f'})\) التمثيل البياني لدالتها
+المشتقة \(f'\) في المستوي المنسوب إلى المعلم المتعامد
+والمتجانس \((O\,;\vec{i},\vec{j})\).
+
+\begin{minipage}[c]{0.56\linewidth}
+يمثل الشكل جزءاً من \((C_{f'})\). ويمتد فرعاه خارج
+النافذة محافظين على اتجاهي التغير المبينين.
+
+النقطة الدنيا المعلَّمة ونقطة تقاطع المنحنى مع محور
+الفواصل تنتميان إلى عقد الشبكة. كما أن \(f(0)=2\).
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.41\linewidth}
+\begin{LTR}
+\begin{tikzpicture}[x=0.9cm,y=0.9cm]
+  \draw[gray!45,dotted,step=1] (-4,-1) grid (0,2);
+  \draw[->,black] (-4.45,0) -- (0.55,0) node[right] {\(x\)};
+  \draw[->,black] (0,-1.42) -- (0,2.55) node[above] {\(y\)};
+
+  \foreach \x in {-4,-3,-2,-1}{
+    \draw (\x,-0.05) -- (\x,0.05);
+    \node[below] at (\x,-0.08) {\(\x\)};
+  }
+  \foreach \y in {-1,1,2}{
+    \draw (-0.05,\y) -- (0.05,\y);
+    \node[right] at (0.06,\y) {\(\y\)};
+  }
+  \node[below right] at (0,0) {\(O\)};
+
+  \draw[black,line width=1.1pt,domain=-4.3:-0.5,samples=160]
+    plot (\x,{(\x+1)*exp(\x+2)});
+  \draw[->,black,line width=1.1pt]
+    (-4.0,{-3*exp(-2)}) -- (-4.3,{-3.3*exp(-2.3)});
+  \draw[->,black,line width=1.1pt]
+    (-0.65,{0.35*exp(1.35)}) -- (-0.5,{0.5*exp(1.5)});
+
+  \fill[black] (-2,-1) circle (1.6pt);
+  \fill[black] (-1,0) circle (1.6pt);
+  \node at (-3.45,-1.15) {\((C_{f'})\)};
+\end{tikzpicture}
+\end{LTR}
+\end{minipage}
+
+\begin{enumerate}
+  \item باستعمال الرسم:
+  \begin{enumerate}
+    \item حدّد إشارة \(f'(x)\)، ثم استنتج اتجاه تغير \(f\).
+    \item حدّد اتجاه تغير \(f'\)، واستنتج فواصل نقاط انعطاف
+    المنحنى \((C_f)\).
+  \end{enumerate}
+
+  \item يُعلم أن \(f\) من الشكل
+  \(f(x)=(ax+b)\mathrm e^x+c\)، حيث \(a\) و\(b\) و\(c\)
+  أعداد حقيقية. باستعمال المعطيات المقروءة من الرسم
+  و\(f(0)=2\)، عيّن \(a\) و\(b\) و\(c\).
+
+  \item
+  \begin{enumerate}
+    \item عيّن معادلة المماس لـ\((C_f)\) عند النقطة ذات
+    الفاصلة \(-2\).
+    \item عيّن معادلة المماس الأفقي لـ\((C_f)\).
+  \end{enumerate}
+
+  \item ادرس الوضع النسبي لـ\((C_f)\) والمماس عند الفاصلة
+  \(-2\)، باستعمال المعطيات المتعلقة بـ\(f'\).
+\end{enumerate}
+%%ENDEXO
+%%SOL
+\begin{enumerate}
+  \item \bacq{1,5}
+  من الرسم، \(f'(x)<0\) إذا \(x<-1\)، و\(f'(-1)=0\)،
+  و\(f'(x)>0\) إذا \(x>-1\). \bacmark{0,25}\par
+  إذن \(f\) متناقصة تماماً على \(]-\infty\,;-1]\)،
+  ومتزايدة تماماً على \([-1\,;+\infty[\). \bacmark{0,5}\par
+  \(f'\) متناقصة تماماً إلى غاية \(-2\)، ثم متزايدة تماماً
+  بعده؛ ومنه يتغير اتجاه تقعر \((C_f)\) عند هذه الفاصلة.
+  \bacmark{0,5}\par
+  للمنحنى نقطة انعطاف وحيدة فاصلتها \(-2\). \bacmark{0,25}
+
+  \item \bacq{1,5}
+  لدينا \(f'(x)=(ax+a+b)\mathrm e^x\). \bacmark{0,25}\par
+  من الرسم \(f'(-1)=0\)، ومنه \(b=0\). \bacmark{0,25}\par
+  ومن الرسم \(f'(-2)=-1\)، فينتج
+  \(-a\mathrm e^{-2}=-1\)، أي \(a=\mathrm e^2\).
+  \bacmark{0,5}\par
+  الشرط \(f(0)=2\) يعطي \(c=2\)، ومنه
+  \(f(x)=x\mathrm e^{x+2}+2\). \bacmark{0,5}
+
+  \item \bacq{1}
+  \(f(-2)=0\) و\(f'(-2)=-1\)، لذا معادلة المماس المطلوب
+  هي \(y=-x-2\). \bacmark{0,5}\par
+  ينعدم \(f'\) فقط عند \(-1\)، و\(f(-1)=2-\mathrm e\).
+  إذن معادلة المماس الأفقي هي \(y=2-\mathrm e\).
+  \bacmark{0,5}
+
+  \item \bacq{1}
+  إذا وضعنا \(w(x)=f(x)+x+2\)، فإن
+  \(w'(x)=f'(x)+1\geq0\)، لأن القيمة الصغرى لـ\(f'\)
+  هي \(-1\). كما أن \(w(-2)=0\). \bacmark{0,5}\par
+  إذن \((C_f)\) تحت المماس عندما \(x<-2\)، وفوقه عندما
+  \(x>-2\)، ويلتقيان عند \(x=-2\). \bacmark{0,5}
+\end{enumerate}
+%%ENDSOL
+
+%%EXO points=07 title="دالة أسية وتحويلات" idea="دراسة دالة ومناقشة عدد الحلول بعد تحويل منحناها"
+\textbf{I)}
+
+لتكن الدالة العددية \(f\) المعرفة على \(\mathbb{R}\) بـ:
+\[
+  f(x)=(x-1)\mathrm e^x.
+\]
+و\((C_f)\) تمثيلها البياني في المستوي المنسوب إلى المعلم
+المتعامد والمتجانس \((O\,;\vec{i},\vec{j})\).
+
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item احسب نهايتي \(f\) عند \(-\infty\) وعند \(+\infty\).
+    فسّر هندسياً النتيجة عند \(-\infty\).
+    \item احسب \(f'(x)\)، ثم شكّل جدول تغيرات \(f\).
+    \item ادرس إشارة \(f(x)\) على \(\mathbb{R}\).
+  \end{enumerate}
+\end{enumerate}
+
+\textbf{II)}
+
+نعرّف على \(\mathbb{R}\) الدوال
+\(g(x)=f(-x)\)، و\(h(x)=f(|x|)\)، و\(k(x)=|f(x)|\).
+
+\begin{enumerate}
+  \setcounter{enumi}{1}
+  \item
+  \begin{enumerate}
+    \item بيّن كيف يُستنتج منحنى \(g\) من \((C_f)\)،
+    وادرس زوجية أو فردية \(g\).
+    \item ادرس زوجية \(h\)، وبيّن كيف يُستنتج منحناها من
+    الجزء المناسب من \((C_f)\).
+  \end{enumerate}
+
+  \item
+  \begin{enumerate}
+    \item ادرس قابلية اشتقاق \(h\) عند \(0\).
+    \item ادرس قابلية اشتقاق \(k\) عند \(1\)، وفسّر النتيجة
+    هندسياً.
+  \end{enumerate}
+
+  \item ارسم \((C_f)\)، ثم أنشئ انطلاقاً منه منحنيات
+  الدوال \(g\) و\(h\) و\(k\).
+\end{enumerate}
+
+\textbf{III)}
+
+\begin{enumerate}
+  \setcounter{enumi}{4}
+  \item ناقش بيانياً، حسب قيم الوسيط الحقيقي \(m\)، عدد
+  حلول المعادلة \(|f(x)|=m\) في \(\mathbb{R}\).
+\end{enumerate}
+%%ENDEXO
+%%SOL
+\begin{enumerate}
+  \item \bacq{1,5}
+  باستعمال التزايد المقارن،
+  \(\displaystyle\lim_{x\to-\infty}f(x)=0\)، ومنحنى
+  \(f\) يقع تحت المستقيم \(y=0\) قرب \(-\infty\).
+  إذن \(y=0\) مقارب أفقي عند \(-\infty\). \bacmark{0,25}\par
+  \(\displaystyle\lim_{x\to+\infty}f(x)=+\infty\).
+  \bacmark{0,25}\par
+  لكل \(x\in\mathbb{R}\)، \(f'(x)=x\mathrm e^x\).
+  \bacmark{0,25}\par
+  \(f\) متناقصة تماماً على \(]-\infty\,;0]\)، ومتزايدة
+  تماماً على \([0\,;+\infty[\)، وقيمتها الصغرى \(f(0)=-1\).
+  \bacmark{0,5}\par
+  بما أن \(\mathrm e^x>0\)، فإن \(f(x)<0\) إذا \(x<1\)،
+  و\(f(1)=0\)، و\(f(x)>0\) إذا \(x>1\). \bacmark{0,25}
+
+  \item \bacq{1}
+  منحنى \(g\) هو صورة \((C_f)\) بالتناظر بالنسبة إلى محور
+  التراتيب. \bacmark{0,25}\par
+  \(g\) ليست زوجية لأن \(g(1)=-2/\mathrm e\) و\(g(-1)=0\)،
+  وليست فردية لأن \(g(0)=-1\). \bacmark{0,25}\par
+  \(h\) زوجية، لأن \(h(-x)=h(x)\) لكل \(x\). \bacmark{0,25}\par
+  منحنى \(h\) هو جزء \((C_f)\) الواقع في \(x\geq0\)،
+  مضافاً إليه صورة ذلك الجزء بالتناظر حول محور التراتيب.
+  \bacmark{0,25}
+
+  \item \bacq{1,25}
+  المشتق على يمين \(0\) للدالة \(h\) هو \(f'(0)=0\)،
+  وعلى يساره هو \(-f'(0)=0\). إذن \(h\) قابلة للاشتقاق
+  عند \(0\) و\(h'(0)=0\). \bacmark{0,5}\par
+  لأن \(f<0\) يسار \(1\)، فإن المشتق على يسار \(1\)
+  للدالة \(k\) يساوي \(-f'(1)=-\mathrm e\). \bacmark{0,25}\par
+  ولأن \(f>0\) يمين \(1\)، فإن المشتق على يمين \(1\)
+  يساوي \(f'(1)=\mathrm e\). \bacmark{0,25}\par
+  المشتقان مختلفان، فـ\(k\) غير قابلة للاشتقاق عند \(1\)؛
+  لمنحناها عند \((1;0)\) نصفا مماس مختلفان. \bacmark{0,25}
+
+  \item \bacq{1,25}
+  يُرسم \((C_f)\) باستعمال تغيراته والنقطتين
+  \((0;-1)\) و\((1;0)\) والمقارب عند \(-\infty\).
+  \bacmark{0,5}\par
+  يُنشأ منحنى \(g\) بعكس \((C_f)\) حول محور التراتيب.
+  \bacmark{0,25}\par
+  يُنشأ منحنى \(h\) بنسخ نصف \((C_f)\) الأيمن وعكسه حول
+  محور التراتيب. \bacmark{0,25}\par
+  يُنشأ منحنى \(k\) بإبقاء الجزء الواقع فوق محور الفواصل
+  وعكس الجزء الواقع تحته حول هذا المحور. \bacmark{0,25}
+
+  في الرسوم الآتية، الخط المتقطع يمثل \((C_f)\)، والخط
+  المتصل يمثل المنحنى المطلوب.
+
+  \begin{center}
+  \begin{LTR}
+  \begin{tikzpicture}[x=0.72cm,y=0.72cm]
+    \draw[gray!40,dotted,step=1] (-1.5,-1) grid (1.5,3);
+    \draw[->] (-1.7,0) -- (1.7,0);
+    \draw[->] (0,-1.25) -- (0,3.2);
+    \draw[gray,dashed,domain=-1.6:1.6,samples=100]
+      plot (\x,{(\x-1)*exp(\x)});
+    \draw[black,line width=0.9pt,domain=-1.6:1.6,samples=100]
+      plot (\x,{(-\x-1)*exp(-\x)});
+    \node at (0,-1.65) {\((C_g)\)};
+  \end{tikzpicture}
+  \hspace{0.45cm}
+  \begin{tikzpicture}[x=0.72cm,y=0.72cm]
+    \draw[gray!40,dotted,step=1] (-1.5,-1) grid (1.5,3);
+    \draw[->] (-1.7,0) -- (1.7,0);
+    \draw[->] (0,-1.25) -- (0,3.2);
+    \draw[gray,dashed,domain=-1.6:1.6,samples=100]
+      plot (\x,{(\x-1)*exp(\x)});
+    \draw[black,line width=0.9pt,domain=-1.6:1.6,samples=120]
+      plot (\x,{(abs(\x)-1)*exp(abs(\x))});
+    \node at (0,-1.65) {\((C_h)\)};
+  \end{tikzpicture}
+  \hspace{0.45cm}
+  \begin{tikzpicture}[x=0.72cm,y=0.72cm]
+    \draw[gray!40,dotted,step=1] (-1.5,-1) grid (1.5,3);
+    \draw[->] (-1.7,0) -- (1.7,0);
+    \draw[->] (0,-1.25) -- (0,3.2);
+    \draw[gray,dashed,domain=-1.6:1.6,samples=100]
+      plot (\x,{(\x-1)*exp(\x)});
+    \draw[black,line width=0.9pt,domain=-1.6:1.6,samples=120]
+      plot (\x,{abs((\x-1)*exp(\x))});
+    \node at (0,-1.65) {\((C_k)\)};
+  \end{tikzpicture}
+  \end{LTR}
+  \end{center}
+
+  \item \bacq{2}
+  إذا \(m<0\)، فلا يوجد حل لأن \(|f(x)|\geq0\).
+  \bacmark{0,25}\par
+  إذا \(m=0\)، يوجد حل وحيد هو \(x=1\). \bacmark{0,25}\par
+  إذا \(0<m<1\)، توجد ثلاثة حلول: واحد في
+  \(]-\infty\,;0[\)، وآخر في \(]0\,;1[\)، وثالث في
+  \(]1\,;+\infty[\). \bacmark{0,5}\par
+  إذا \(m=1\)، يوجد حلان: \(x=0\) وحل واحد أكبر من \(1\).
+  \bacmark{0,5}\par
+  إذا \(m>1\)، يوجد حل وحيد أكبر من \(1\). \bacmark{0,5}
+\end{enumerate}
+%%ENDSOL

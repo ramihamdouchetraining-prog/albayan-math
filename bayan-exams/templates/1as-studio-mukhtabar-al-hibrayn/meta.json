@@ -1,0 +1,22 @@
+{
+  "lang": "ar",
+  "difficulty": 2,
+  "design": "classique",
+  "duration": "ساعة",
+  "id": "1as-studio-mukhtabar-al-hibrayn",
+  "title": "سلسلة «مختبر الحبرين» — سجلّ وإلغاء وميزان ورسائل",
+  "level": "1AS",
+  "stream": "جذع مشترك علوم وتكنولوجيا",
+  "term": 2,
+  "type": "سلسلة تمارين",
+  "chapters": [
+    "الحساب الشعاعي والهندسة التحليلية",
+    "المعادلات والمتراجحات"
+  ],
+  "summary": "أربعة تحقيقات: قراءة خاطئة يكشفها برهان الوحدانية، إلغاء أخفى حلولاً، صندوق ووصل محترق، وثلاث رسائل إحداها مزوّرة.",
+  "open": true,
+  "main": "sujet.tex",
+  "engine": "xelatex",
+  "reviewed": true,
+  "corrigeToggle": "\\def\\BayanSol{1}"
+}

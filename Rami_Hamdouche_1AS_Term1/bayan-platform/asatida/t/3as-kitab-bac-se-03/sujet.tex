@@ -1,0 +1,141 @@
+%% =====================================================================
+%%  مكتبة البيان للمواضيع — بكالوريا تجريبية — شعبة علوم تجريبية
+%%  المصدر: كتاب «البيان في رياضيات البكالوريا»، المواضيع التجريبية SE 03
+%%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+%%  غيّر اسم المؤسسة واسمك أدناه؛ والتصميم من خيارات \documentclass:
+%%    classique | couleur | cadre | colonnes | bac   (و \theme{HEX} للون)
+%% =====================================================================
+%% سلّم التنقيط مفصّل لكل سؤال (\nuqta) ويظهر في corrige.pdf.
+\documentclass[bac]{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{علوم تجريبية}
+\duree{03 سا و30 د}
+\session{جوان 2026}
+\sujetunique
+\titre{اختبار في مادة: الرياضيات}
+
+\begin{document}
+\entete
+
+% ---------------- التمرين الأول: المتتاليات العددية والمجاميع (04.5 نقاط) ----------------
+\begin{exercice}[4.5][المتتاليات العددية والمجاميع]
+نعتبر المتتالية العددية $(u_n)$ المعرفة بـ $u_0 = 1$ ومن أجل كل عدد طبيعي $n$:
+\[
+u_{n+1} = \frac{2u_n}{2 + 3u_n}
+\]
+\begin{enumerate}
+  \item برهن بالتراجع أن $u_n > 0$ لجميع $n \in \mathbb{N}$. \nuqta{1.0}
+  \item نضع $v_n = \frac{1}{u_n}$. أثبت أن $(v_n)$ متتالية حسابية يطلب تعيين أساسها وحدها الأول. \nuqta{1.5}
+  \item اكتب عبارة $v_n$ ثم $u_n$ بدلالة $n$، واحسب $\lim_{n\to +\infty} u_n$. \nuqta{1.0}
+  \item احسب المجموع $S_n = \sum_{k=0}^n v_k$. \nuqta{1.0}
+\end{enumerate}
+\end{exercice}
+
+% ---------------- التمرين الثاني: الهندسة الفضائية في المكعب (04.0 نقاط) ----------------
+\begin{exercice}[4][الهندسة الفضائية في المكعب]
+نعتبر مكعباً $ABCDEFGH$ طول ضلعه 1، منسوباً إلى المعلم المتعامد والمتجانس $(A; \vec{AB}, \vec{AD}, \vec{AE})$.
+\begin{enumerate}
+  \item عين إحداثيات رؤوس المكعب الثمانية. \nuqta{1.0}
+  \item أثبت أن الشعاع $\vec{n}(1, 1, 1)$ ناظمي للمستوي $(BDE)$، واستنتج معادلته الديكارتية: $x + y + z - 1 = 0$. \nuqta{1.5}
+  \item اكتب تمثيلاً وسيطياً للمستقيم القطر $(AG)$، وتحقق أنه يقطع المستوي $(BDE)$ عمودياً في $K\left(\frac{1}{3}, \frac{1}{3}, \frac{1}{3}\right)$. \nuqta{1.5}
+\end{enumerate}
+\end{exercice}
+
+% ---------------- التمرين الثالث: الأعداد المركبة وكثيرات الحدود (04.5 نقاط) ----------------
+\begin{exercice}[4.5][الأعداد المركبة وكثيرات الحدود]
+نعتبر في مجموعة الأعداد المركبة $\mathbb{C}$ كثير الحدود: $P(z) = z^3 - (4+2\ii)z^2 + (7+6\ii)z - 6 - 4\ii$.
+\begin{enumerate}
+  \item بين أن المعادلة $P(z) = 0$ تقبل حلاً حقيقياً $z_0 = 2$. \nuqta{1.0}
+  \item حل في $\mathbb{C}$ المعادلة $P(z) = 0$. \nuqta{1.5}
+  \item في المستوي المركب، نعتبر النقط $A$، $B$، $C$ لواحقها حلول المعادلة. حدد طبيعة المثلث $ABC$. \nuqta{1.0}
+  \item عين زاوية ونسبة التحويل النقطي الذي يحول $A$ إلى $B$. \nuqta{1.0}
+\end{enumerate}
+\end{exercice}
+
+% ---------------- التمرين الرابع: مسألة التحليل (07.0 نقاط) ----------------
+\begin{exercice}[7][دراسة دالة أسية ناطقة متناظرة، مناقشة دورانية، حساب المساحات ومتتالية تراجعية]
+\textbf{الجزء الأول (الخواص التناظرية والتحليلية):}  
+نعتبر الدالة العددية $f$ المعرفة على $\mathbb{R}$ بـ: $f(x) = x + 1 - \frac{2\e^x}{\e^x + 1}$.  
+وليكن $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد والمتجانس $(O; \vec{\imath}, \vec{\jmath})$.
+\begin{enumerate}
+  \item أثبت أن الدالة $f$ فردية، واستنتج أن مبدأ المعلم $O(0, 0)$ هو مركز تناظر للمنحنى $(C_f)$. \nuqta{0.5}
+  \item احسب نهاية $f$ عند $+\infty$ وعند $-\infty$. \nuqta{0.5}
+  \item أ) أثبت أن المستقيم $(\Delta_1)$ ذا المعادلة $y = x - 1$ مستقيم مقارب مائل للمنحنى $(C_f)$ عند $+\infty$. \nuqta{0.25}  
+  \item[] ب) استنتج بواسطة التناظر المركزي معادلة المستقيم المقارب المائل $(\Delta_2)$ عند $-\infty$. \nuqta{0.25}  
+  \item[] جـ) ادرس الوضع النسبي للمنحنى $(C_f)$ بالنسبة للمقاربين $(\Delta_1)$ و $(\Delta_2)$. \nuqta{0.25}
+  \item أ) بين أنه من أجل كل $x \in \mathbb{R}$:
+  \[
+  f'(x) = \frac{\e^{2x} + 1}{(\e^x + 1)^2}
+  \]
+  \nuqta{0.25}  
+  \item[] ب) استنتج اتجاه تغير الدالة $f$ على $\mathbb{R}$ وشكل جدول تغيراتها بدقة. \nuqta{0.25}
+  \item أ) احسب المشتقة الثانية $f''(x)$ وأثبت أن $O(0, 0)$ هي نقطة انعطاف للمنحنى $(C_f)$. \nuqta{0.25}  
+  \item[] ب) اكتب معادلة المماس $(T)$ للمنحنى عند المبدأ $O$، وتحقق أن ميله يساوي $\frac{1}{2}$. \nuqta{0.25}
+  \item الشكل المقابل يوضح تمثيل المنحنى $(C_f)$، المقاربين المائلين $(\Delta_1)$ و $(\Delta_2)$، والمماس $(T)$: \nuqta{0.5}
+  \begin{center}
+  \begin{LTR}
+  \begin{tikzpicture}
+  \begin{axis}[
+      width=10.0cm, height=6.8cm,
+      axis lines=middle,
+      xmin=-4.5, xmax=4.5,
+      ymin=-4.5, ymax=4.5,
+      grid=both,
+      grid style={line width=0.2pt, gray!25, dashed},
+      tick label style={font=\tiny},
+      xlabel={$x$}, ylabel={$y$},
+      xlabel style={at={(ticklabel* cs:1)}, anchor=north west},
+      ylabel style={at={(ticklabel* cs:1)}, anchor=south west},
+      xtick={-4,-3,-2,-1,0,1,2,3,4},
+      ytick={-4,-3,-2,-1,0,1,2,3,4},
+      samples=100,
+      domain=-4.5:4.5,
+      restrict y to domain=-5:5
+  ]
+  \addplot[dashed, line width=1pt, color=ramiTeal, domain=-3.5:4.5] {x - 1};
+  \node[color=ramiTeal, font=\scriptsize] at (axis cs:3.8,2.3) {$(\Delta_1)$};
+  \addplot[dashed, line width=1pt, color=ramiTeal, domain=-4.5:3.5] {x + 1};
+  \node[color=ramiTeal, font=\scriptsize] at (axis cs:-3.8,-2.3) {$(\Delta_2)$};
+  \addplot[line width=0.8pt, color=ramiOrange, domain=-4.0:4.0] {0.5*x};
+  \node[color=ramiOrange, font=\scriptsize] at (axis cs:3.2,1.2) {$(T)$};
+  \addplot[line width=1.3pt, color=ramiNavy, domain=-4.5:4.5] {x + 1 - 2*exp(x)/(exp(x) + 1)};
+  \node[color=ramiNavy, font=\scriptsize] at (axis cs:2.5,1.9) {$(C_f)$};
+  \addplot[only marks, mark=*, mark size=1.8pt, color=ramiRed] coordinates {(0,0)};
+  \node[above left, font=\tiny, color=black] at (axis cs:0,0) {$O(0,0)$};
+  \end{axis}
+  \end{tikzpicture}
+  \end{LTR}
+  \end{center}
+\end{enumerate}
+
+\textbf{الجزء الثاني (المناقشة البيانية الدورانية):}  
+ناقش بيانياً، حسب قيم الوسيط الحقيقي $m$، عدد وإشارة حلول المعادلة:
+\[
+f(x) = mx
+\]
+(المستقيمات الدوارة المارة من مبدأ المعلم $O(0, 0)$)، وأثبت باستعمال مبرهنة القيم المتوسطة وجود حل وحيد عندما $m \le \frac{1}{2}$ أو $m \ge 1$، وثلاثة حلول متمايزة $-\alpha, 0, \alpha$ عندما $\frac{1}{2} < m < 1$. \nuqta{1.0}
+
+\textbf{الجزء الثالث (الحساب التكاملي وحساب المساحات):}  
+\begin{enumerate}
+  \item بين أنه من أجل كل $x \in \mathbb{R}$: $f(x) - (x - 1) = \frac{2\e^{-x}}{1 + \e^{-x}}$. \nuqta{0.25}
+  \item احسب بدلالة $\lambda$ ($\lambda > 0$) مساحة الحيز المستوي $\mathcal{A}(\lambda)$ المحدد بالمنحنى $(C_f)$، المستقيم المقارب $(\Delta_1)$، والمستقيمين ذوي المعادلتين $x = 0$ و $x = \lambda$. \nuqta{0.5}
+  \item احسب $\lim_{\lambda \to +\infty} \mathcal{A}(\lambda)$ وتحقق أنها تساوي $2\ln 2$ وحدة مساحة، ثم فسر النتيجة هندسياً. \nuqta{0.5}
+\end{enumerate}
+
+\textbf{الجزء الرابع (المتتالية المرتبطة بالدالة):}  
+نعتبر المتتالية العددية $(u_n)$ المعرفة بـ $u_0 = 1$ ومن أجل كل عدد طبيعي $n$:
+\[
+u_{n+1} = f(u_n)
+\]
+\begin{enumerate}
+  \item برهن بالتراجع أنه من أجل كل عدد طبيعي $n$: $0 < u_n \le 1$. \nuqta{0.5}
+  \item بين بالاعتماد على الوضع النسبي للمنحنى $(C_f)$ مع المنصف الأول ذي المعادلة $y = x$ أن المتتالية $(u_n)$ متناقصة تماماً. \nuqta{0.5}
+  \item استنتج أن المتتالية $(u_n)$ متقاربة، ثم احسب نهايتها $\lim_{n \to +\infty} u_n$. \nuqta{0.5}
+\end{enumerate}
+\end{exercice}
+
+\finsujet
+\end{document}

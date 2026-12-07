@@ -1,0 +1,43 @@
+% =====================================================================
+%  ربط الكتاب بالمنصة الرقمية «منصة البيان» — رموز QR وشارة الغلاف
+%  المصدر: bayan-platform/book-integration/platform.tex
+% =====================================================================
+\usepackage{qrcode}
+
+\newcommand{\BayanPlatformURL}{https://albayan-math.vercel.app}
+\newcommand{\BayanPlatformHost}{albayan-math.vercel.app}
+
+% \bayanQR{معرّف الاختبار: u1 | u2 | u3 | speed}{عنوان يظهر للتلميذ}
+\newcommand{\bayanQR}[2]{%
+  \par\medskip\noindent
+  \begin{tcolorbox}[enhanced,unbreakable,colback=ramiNavy,colframe=ramiGold,colupper=white,boxrule=1pt,arc=6pt,
+    left=8pt,right=8pt,top=6pt,bottom=6pt]
+  \begin{minipage}[c]{0.74\linewidth}\color{white}
+    \textcolor{ramiGold}{\bfseries\large اختبر نفسك رقمياً: #2}\par\smallskip
+    \small امسح الرمز بهاتفك: أسئلة تشخيصية جديدة، علامة فورية من 20،
+    و\textbf{خطة مراجعة} تدلّك على الصفحة التي تسدّ ثغرتك في هذا الكتاب —
+    ثم ادخل قائمة الأوائل ودوري الولايات.\par\smallskip
+    {\footnotesize\textcolor{ramiGold!80!white}{\LR{\BayanPlatformHost}}}\par
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.22\linewidth}\centering
+    \begin{LTR}\colorbox{white}{\hypersetup{urlcolor=black}\color{black}\qrcode[height=2.3cm]{\BayanPlatformURL/\#q=#1}}\end{LTR}
+  \end{minipage}
+  \end{tcolorbox}\par\medskip}
+
+% شارة الغلاف (داخل tikzpicture): \bayanCoverBadge{x}{y}
+\newcommand{\bayanCoverBadge}[2]{%
+  \node[fill=ramiGold,text=ramiNavy,rounded corners=8pt,inner xsep=14pt,inner ysep=5pt,
+    font=\bfseries\small,drop shadow={opacity=0.3}] at (#1,#2)
+    {\RL{مزوّد بالمنصة الرقمية للتشخيص الذاتي وخطة المراجعة — مع قائمة الأوائل ودوري الولايات}};}
+
+% بطاقة ظهر الغلاف (داخل tikzpicture): \bayanBackQR{x}{y}
+\newcommand{\bayanBackQR}[2]{%
+  \node[fill=white,rounded corners=8pt,inner sep=7pt,drop shadow={opacity=0.25}] at (#1,#2) {%
+    \begin{minipage}{12.6cm}
+    \begin{LTR}\colorbox{white}{\hypersetup{urlcolor=black}\color{black}\qrcode[height=2.2cm]{\BayanPlatformURL}}\hfill
+    \begin{minipage}[c]{9.8cm}\setRTL\raggedleft
+    {\fontsize{12}{15}\selectfont\bfseries\color{ramiNavy}المنصة الرقمية المرافقة: منصة البيان}\par\vspace{2pt}
+    {\fontsize{9.2}{13}\selectfont\color{black!80}اختبارات تشخيصية لكل وحدة • سباق الـ 10 دقائق • خطة مراجعة مربوطة بصفحات الكتاب • قائمة الأوائل ودوري الولايات الـ 69}\par\vspace{2pt}
+    {\fontsize{9}{12}\selectfont\color{ramiTeal}\LR{\BayanPlatformHost}}\par
+    \end{minipage}\end{LTR}
+    \end{minipage}};}

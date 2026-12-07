@@ -1,0 +1,235 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[cadre]{bayan-exam}
+
+\etablissement{الديوان الوطني للامتحانات والمسابقات}
+\enseignant{شهادة التعليم المتوسط — موضوع رسمي}
+\anneescolaire{2013/2012}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعتان}
+\titre{شهادة التعليم المتوسط — دورة جوان 2013 — مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{center}\bfseries\large الجزء الأول (12 نقطة)\end{center}
+
+\begin{exercice}[3][الحساب على الجذور التربيعية]
+ليكن العدد الحقيقي $A$ حيث: $A = \sqrt{3}(\sqrt{3} - 1) + \sqrt{27} + 1$.
+\begin{questions}
+  \item بيّن أنّ: $A = 4 + 2\sqrt{3}$.
+  \item ليكن العدد الحقيقي $B$ حيث: $B = 4 - 2\sqrt{3}$. بيّن أنّ $A \times B$ عدد طبيعي.
+\end{questions}
+\begin{solution}
+  \khatwa{1. تبيان أنّ $A = 4 + 2\sqrt{3}$:}
+  $A = (\sqrt{3})^2 - \sqrt{3} + \sqrt{9 \times 3} + 1 = 3 - \sqrt{3} + 3\sqrt{3} + 1 = 4 + 2\sqrt{3}$. \pts{1.75}\\
+  \khatwa{2. تبيان أنّ $A \times B$ عدد طبيعي:}
+  $A \times B = (4 + 2\sqrt{3})(4 - 2\sqrt{3}) = 4^2 - (2\sqrt{3})^2 = 16 - (4 \times 3) = 16 - 12 = 4 \in \N$. \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3.5][الحساب الحرفي والمتراجحة والمعادلة]
+\begin{questions}
+  \item لتكن العبارة: $A = 3x - 5$ حيث $x$ عدد حقيقي.
+        \begin{harfs}
+          \item احسب القيمة المقرّبة إلى $10^{-2}$ بالنقصان للعدد $A$ من أجل $x = \sqrt{2}$.
+          \item حلّ المتراجحة: $A \ge 0$ ثمّ مثّل مجموعة حلولها بيانياً.
+        \end{harfs}
+  \item لتكن العبارة الجبرية $B$ حيث: $B = (3x - 5)^2 + 9x^2 - 25$.
+        \begin{harfs}
+          \item انشر ثمّ بسّط العبارة $B$.
+          \item استنتج أنّ: $B = 6x(3x - 5)$.
+          \item حلّ المعادلة: $B = 0$.
+        \end{harfs}
+\end{questions}
+\begin{solution}
+  \khatwa{1. أ) القيمة المقرّبة إلى $10^{-2}$ بالنقصان:}
+  من أجل $x = \sqrt{2} \approx 1{,}4142$: $A = 3\sqrt{2} - 5 \approx 4{,}2426 - 5 = -0{,}7573\dots$\\
+  إذن القيمة المقرّبة إلى $10^{-2}$ بالنقصان للعدد $A$ هي $-0{,}76$. \pts{0.75}\\
+  \khatwa{1. ب) حلّ المتراجحة $A \ge 0$ والتمثيل البياني:}
+  $3x - 5 \ge 0 \implies 3x \ge 5 \implies x \ge \dfrac{5}{3}$.
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.72,line cap=round]
+    \draw[bxmain!75,line width=1.1pt] (-1.6,0)--(1.667,0);
+    \draw[->,bxpts,line width=1.8pt] (1.667,0)--(4.6,0);
+    \foreach \x in {-1,0,1,2,3,4} {\draw[gray] (\x,0.1)--(\x,-0.1) node[below,font=\scriptsize] {$\x$};}
+    \draw[bxpts,line width=1.6pt] (1.817,0.22)--(1.667,0.22)--(1.667,-0.22)--(1.817,-0.22);
+    \draw[bxpts,densely dashed,thin] (1.667,-0.22)--(1.667,-0.55);
+    \node[below,font=\scriptsize\bfseries,bxpts] at (1.667,-0.52) {$\frac{5}{3}$};
+    \node[above,font=\scriptsize\bfseries,bxpts] at (3.2,0.22) {\RL{الحلول}};
+  \end{tikzpicture}
+  \end{figltr}
+  حل المتراجحة والتمثيل البياني على المستقيم المدرّج. \pts{1.25}\\
+  \khatwa{2. أ) نشر وتبسيط $B$:}
+  $B = (9x^2 - 30x + 25) + 9x^2 - 25 = 18x^2 - 30x$. \pts{0.5}\\
+  \khatwa{2. ب) استنتاج تحليل $B$:}
+  باستخراج العامل المشترك $6x$: $B = 6x(3x - 5)$. \pts{0.25}\\
+  \khatwa{2. ج) حلّ المعادلة $B = 0$:}
+  $6x(3x - 5) = 0 \implies 6x = 0$ أو $3x - 5 = 0$، ومنه $x = 0$ أو $x = \dfrac{5}{3}$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[2][خاصية طالس والنسب المثلثية]
+$ABC$ مثلث قائم في $B$ حيث: $AB = 4\,\mathrm{cm}$ و $CB = 8\,\mathrm{cm}$.\\
+لتكن $M$ نقطة من $[BC]$ حيث $BM = \dfrac{BC}{4}$، المستقيم $(\Delta)$ العمودي على $(BC)$ في النقطة $M$ يقطع $[AC]$ في النقطة $H$.
+\begin{questions}
+  \item احسب الطول $MH$.
+  \item احسب $\tan\widehat{AMB}$ واستنتج قيس الزاوية $\widehat{AMB}$ بالتدوير إلى الدرجة.
+\end{questions}
+\begin{solution}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.62,line cap=round]
+    \coordinate (B) at (0,0);
+    \coordinate (C) at (5.6,0);
+    \coordinate (A) at (0,2.8);
+    \coordinate (M) at (1.4,0);
+    \coordinate (H) at (1.4,2.1);
+    \draw[bxmain,thick] (B)--(C)--(A)--cycle;
+    \draw[bxsol,thick] (M)--(H);
+    \draw[bxpts,dashed] (A)--(M);
+    \rRight{A}{B}{C} \rRight{H}{M}{C}
+    \node[below left,font=\footnotesize\bfseries] at (B) {$B$};
+    \node[below right,font=\footnotesize\bfseries] at (C) {$C$};
+    \node[above left,font=\footnotesize\bfseries] at (A) {$A$};
+    \node[below,font=\footnotesize\bfseries] at (M) {$M$};
+    \node[above right,font=\footnotesize\bfseries] at (H) {$H$};
+  \end{tikzpicture}
+  \end{figltr}
+  رسم الشكل الهندسي الصحيح. \pts{0.25}\\
+  \khatwa{1. حساب الطول $MH$:}
+  لدينا $BM = \dfrac{8}{4} = 2\,\mathrm{cm}$، ومنه $CM = 8 - 2 = 6\,\mathrm{cm}$.\\
+  بما أنّ $(MH) \perp (BC)$ و $(AB) \perp (BC)$، فإنّ $(MH) \parallel (AB)$.\\
+  بتطبيق خاصية طالس في المثلث $CBA$: $\dfrac{CM}{CB} = \dfrac{MH}{AB} \implies \dfrac{6}{8} = \dfrac{MH}{4} \implies MH = \dfrac{6 \times 4}{8} = 3\,\mathrm{cm}$. \pts{1.0}\\
+  \khatwa{2. حساب $\tan\widehat{AMB}$ واستنتاج قيس $\widehat{AMB}$:}
+  في المثلث القائم $ABM$: $\tan\widehat{AMB} = \dfrac{AB}{BM} = \dfrac{4}{2} = 2$. \pts{0.5}\\
+  باستعمال الحاسبة: $\widehat{AMB} \approx 63{,}43^\circ \approx 63^\circ$. \pts{0.25}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3.5][الأشعة في المعلم وتقاطع مستقيمين]
+المستوي منسوب إلى معلم متعامد ومتجانس $(O\,;\,\vec{i},\vec{j})$.
+\begin{questions}
+  \item علّم النقط: $A(2\,;\,0)$، $B(-4\,;\,3)$، $C(5\,;\,3)$.
+  \item احسب مركبتَي الشعاع $\vect{AB}$ ثمّ الطول $AB$.
+  \item عيّن النقطة $D$ صورة النقطة $C$ بالانسحاب الذي شعاعه $\vect{AB}$ ثمّ احسب إحداثيّتَي النقطة $D$.
+  \item أوجد إحداثيّتَي $M$ نقطة تقاطع المستقيمين $(AD)$ و $(BC)$.
+\end{questions}
+\begin{solution}
+  \khatwa{1. تعليم النقط في المعلم:}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.38,line cap=round]
+    \rAxes{-4.6}{5.6}{-0.8}{6.6}
+    \draw[bxmain,thick] (2,0)--(-4,3)--(-1,6)--(5,3)--cycle;
+    \draw[bxsol,dashed] (2,0)--(-1,6) (-4,3)--(5,3);
+    \rPt[bxmain]{2,0}{below}{A}
+    \rPt[bxmain]{-4,3}{left}{B}
+    \rPt[bxmain]{5,3}{right}{C}
+    \rPt[bxpts]{-1,6}{above}{D}
+    \rPt[bxsol]{0.5,3}{above right}{M}
+  \end{tikzpicture}
+  \end{figltr}
+  تعليم النقط $A(2\,;\,0)$، $B(-4\,;\,3)$، $C(5\,;\,3)$. \pts{1.0}\\
+  \khatwa{2. مركبتا $\vect{AB}$ والطول $AB$:}
+  $\vect{AB}\binom{-4 - 2}{3 - 0} = \binom{-6}{3}$، ومنه $AB = \sqrt{(-6)^2 + 3^2} = \sqrt{45} = 3\sqrt{5}$. \pts{1.0}\\
+  \khatwa{3. إحداثيّتا النقطة $D$:}
+  $D$ صورة $C$ بالانسحاب $\vect{AB} \iff \vect{CD} = \vect{AB} \implies \binom{x_D - 5}{y_D - 3} = \binom{-6}{3}$.\\
+  ومنه $x_D = 5 - 6 = -1$ و $y_D = 3 + 3 = 6$، إذن $D(-1\,;\,6)$. \pts{1.0}\\
+  \khatwa{4. نقطة تقاطع $(AD)$ و $(BC)$:}
+  بما أنّ $\vect{CD} = \vect{AB}$ فإنّ $ABDC$ متوازي أضلاع، وقطراه $[AD]$ و $[BC]$ يتقاطعان في منتصفهما $M$:\\
+  $x_M = \dfrac{2 + (-1)}{2} = 0{,}5$ \quad و \quad $y_M = \dfrac{0 + 6}{2} = 3$، إذن $M(0{,}5\,;\,3)$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{center}\bfseries\large الجزء الثاني: الوضعية الإدماجية (08 نقاط)\end{center}
+
+\begin{exercice}[8][الدوال الخطية والتآلفية: عروض كراء سيارة]
+لإقامة حفل زفاف قرّرت عائلة كراء سيارة فاخرة فاتّصل الأب محمّد بثلاث وكالات فقدّموا له عروضاً حسب المعطيات الآتية:
+\begin{itemize}[nosep]
+  \item \textbf{عرض الوكالة الأولى:} دفع مبلغ $4000\,\mathrm{DA}$ لليوم الواحد.
+  \item \textbf{عرض الوكالة الثانية:} دفع مبلغ $3000\,\mathrm{DA}$ لليوم الواحد يضاف إليه ضمان غير مسترجع قدره $1000\,\mathrm{DA}$.
+  \item \textbf{عرض الوكالة الثالثة:} دفع مبلغ $16000\,\mathrm{DA}$ لمدّة لا تتعدّى أسبوعاً واحداً.
+\end{itemize}
+فاستنجد الأب محمّد بابنه سمير الذي يدرس في السنة الرابعة متوسط لمساعدته في اختيار العرض الأنسب والأقلّ تكلفة. لو كنت في مكان سمير ساعد الأب محمّد في:
+\begin{questions}
+  \item اختيار العرض الأنسب والأقلّ تكلفة لكراء سيارة لمدّة $7$ أيّام.
+  \item $x$ عدد الأيّام التي يستغلّ فيها الأب محمّد السيارة.
+        \begin{harfs}
+          \item عبّر، بدلالة $x$، عن العرض الأوّل بالدالة $f(x)$ وعن العرض الثاني بالدالة $g(x)$ وعن العرض الثالث بالدالة $h(x)$.
+          \item مثّل بيانياً في معلم متعامد ومتجانس $(O\,;\,\vec{i},\vec{j})$ الدوال $f$، $g$ و $h$ (حيث كلّ $2\,\mathrm{cm}$ من محور الفواصل يمثّل يوماً واحداً وكلّ $1\,\mathrm{cm}$ من محور التراتيب يمثّل $2000\,\mathrm{DA}$).
+        \end{harfs}
+  \item اعتماداً على البيان املأ الجدول الآتي:
+        \begin{center}
+        \small
+        \begin{tabular}{|c|c|c|c|}
+        \hline
+        الأيّام / العروض & اليوم الأوّل & اليوم الرابع & اليوم الخامس \\
+        \hline
+        العرض 1 & & & \\
+        \hline
+        العرض 2 & & & \\
+        \hline
+        العرض 3 & & & \\
+        \hline
+        \end{tabular}
+        \end{center}
+  \item \begin{harfs}
+          \item حلّ المعادلات الآتية لإيجاد $x$ عدد الأيّام المستغلّة من طرف الأب محمّد: $f(x)=g(x)$ ؛ $f(x)=h(x)$ ؛ $g(x)=h(x)$.
+          \item ماذا يمثّل حلّ كلّ معادلة؟
+        \end{harfs}
+\end{questions}
+\begin{solution}
+  \khatwa{1. العرض الأنسب لـ $7$ أيّام:}
+  العرض 1: $4000 \times 7 = 28000\,\mathrm{DA}$ ؛ \ العرض 2: $3000 \times 7 + 1000 = 22000\,\mathrm{DA}$ ؛ \ العرض 3: $16000\,\mathrm{DA}$.\\
+  إذن العرض الثالث هو الأنسب والأقلّ تكلفة. \pts{2.0}\\
+  \khatwa{2. الدوال والتمثيل البياني:}
+  أ) $f(x) = 4000x$ \ ؛ \ $g(x) = 3000x + 1000$ \ ؛ \ $h(x) = 16000$ (حيث $0 \le x \le 7$). \pts{1.0}
+  \begin{figltr}
+  \begin{tikzpicture}
+  \begin{axis}[
+    width=7.0cm,height=4.5cm,
+    axis lines=middle,xlabel={$x$},ylabel={$y\;(\mathrm{DA})$},
+    xmin=0,xmax=7.5,ymin=0,ymax=29000,
+    xtick={0,1,2,3,4,5,6,7},ytick={0,4000,8000,12000,16000,20000,24000,28000},
+    scaled y ticks=false,tick label style={font=\tiny},
+    grid=both,grid style={bxgrid,very thin}
+  ]
+    \addplot[bxmain,line width=1.1pt,domain=0:7]{4000*x};
+    \addplot[bxsol,line width=1.1pt,domain=0:7]{3000*x+1000};
+    \addplot[bxpts,line width=1.1pt,domain=0:7]{16000};
+    \fill[bxmain](axis cs:1,4000)circle(1.8pt)(axis cs:4,16000)circle(1.8pt)(axis cs:5,16000)circle(1.8pt);
+    \node[bxmain,font=\tiny\bfseries]at(axis cs:6.3,27000){$f$};
+    \node[bxsol,font=\tiny\bfseries]at(axis cs:6.5,19500){$g$};
+    \node[bxpts,font=\tiny\bfseries]at(axis cs:1.8,17500){$h$};
+  \end{axis}
+  \end{tikzpicture}
+  \end{figltr}
+  ب) التمثيل البياني للدوال الثلاث وفق السلم المعطى. \pts{0.75}\\
+  \khatwa{3. ملء الجدول اعتماداً على البيان:}
+  \begin{center}
+  \small
+  \begin{tabular}{|c|c|c|c|}
+  \hline
+  \rowcolor{bxmain} \hd{الأيّام / العروض} & \hd{اليوم الأوّل} & \hd{اليوم الرابع} & \hd{اليوم الخامس} \\
+  \hline
+  العرض 1 ($f$) & $4000$ & $16000$ & $20000$ \\
+  \hline
+  العرض 2 ($g$) & $4000$ & $13000$ & $16000$ \\
+  \hline
+  العرض 3 ($h$) & $16000$ & $16000$ & $16000$ \\
+  \hline
+  \end{tabular}
+  \end{center}
+  ملء خانات الجدول بالنتائج الصحيحة. \pts{1.0}\\
+  \khatwa{4. حلّ المعادلات وتفسيرها:}
+  أ) $f(x)=g(x) \implies 4000x = 3000x + 1000 \implies x = 1$ ؛\\
+  $f(x)=h(x) \implies 4000x = 16000 \implies x = 4$ ؛\\
+  $g(x)=h(x) \implies 3000x + 1000 = 16000 \implies x = 5$. \pts{1.25}\\
+  ب) $x=1$: تساوي تكلفة العرضين الأوّل والثاني في اليوم الأوّل ($4000\,\mathrm{DA}$).\\
+  $x=4$: تساوي تكلفة العرضين الأوّل والثالث في اليوم الرابع ($16000\,\mathrm{DA}$).\\
+  $x=5$: تساوي تكلفة العرضين الثاني والثالث في اليوم الخامس ($16000\,\mathrm{DA}$). \pts{1.0}\\
+  تنظيم وتقديم الورقة. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

@@ -1,0 +1,210 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[cadre]{bayan-exam}
+
+\etablissement{الديوان الوطني للامتحانات والمسابقات}
+\enseignant{شهادة التعليم المتوسط — موضوع رسمي}
+\anneescolaire{2014/2013}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعتان}
+\titre{شهادة التعليم المتوسط — دورة جوان 2014 — مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{center}\bfseries\large الجزء الأول (12 نقطة)\end{center}
+
+\begin{exercice}[3][الكسور والكتابة العلمية والجذور التربيعية]
+إليك الأعداد $A$، $B$، $C$ حيث:
+\[
+A = \frac{3}{5} + \frac{2}{5} \times \frac{7}{4} \quad\text{؛}\quad
+B = \frac{1{,}2 \times 10^{-2} \times 7}{12{,}5 \times 10^3} \quad\text{؛}\quad
+C = \sqrt{175} - \sqrt{112} + 6\sqrt{7}
+\]
+\begin{questions}
+  \item احسب $A$ ثمّ اكتبه على الشكل العشري.
+  \item أعطِ الكتابة العلمية للعدد $B$.
+  \item اكتب $C$ على أبسط شكل ممكن.
+\end{questions}
+\begin{solution}
+  \khatwa{1. حساب $A$ وكتابته عشرياً:}
+  $A = \dfrac{3}{5} + \dfrac{14}{20} = \dfrac{3}{5} + \dfrac{7}{10} = \dfrac{6}{10} + \dfrac{7}{10} = \dfrac{13}{10} = 1{,}3$. \pts{1.0}\\
+  \khatwa{2. الكتابة العلمية للعدد $B$:}
+  $B = \dfrac{1{,}2 \times 7}{12{,}5} \times \dfrac{10^{-2}}{10^3} = \dfrac{8{,}4}{12{,}5} \times 10^{-5} = 0{,}672 \times 10^{-5} = 6{,}72 \times 10^{-6}$. \pts{1.0}\\
+  \khatwa{3. تبسيط العدد $C$:}
+  $C = \sqrt{25 \times 7} - \sqrt{16 \times 7} + 6\sqrt{7} = 5\sqrt{7} - 4\sqrt{7} + 6\sqrt{7} = 7\sqrt{7}$. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][النشر والتحليل وحل معادلة الجداء المعدوم]
+لتكن العبارة $E$ حيث: $E = (2x + 5)^2 - 36$.
+\begin{questions}
+  \item تحقّق بالنّشر أنّ: $E = 4x^2 + 20x - 11$.
+  \item حلّل العبارة $E$ إلى جداء عاملين.
+  \item حلّ المعادلة: $(2x + 11)(2x - 1) = 0$.
+\end{questions}
+\begin{solution}
+  \khatwa{1. التحقّق بالنّشر:}
+  $E = (2x)^2 + 2(2x)(5) + 5^2 - 36 = 4x^2 + 20x + 25 - 36 = 4x^2 + 20x - 11$. \pts{1.0}\\
+  \khatwa{2. تحليل $E$ إلى جداء عاملين:}
+  $E = (2x + 5)^2 - 6^2 = \big[(2x + 5) + 6\big]\big[(2x + 5) - 6\big] = (2x + 11)(2x - 1)$. \pts{0.75}\\
+  \khatwa{3. حلّ المعادلة $(2x + 11)(2x - 1) = 0$:}
+  إمّا $2x + 11 = 0 \implies x = -\dfrac{11}{2}$، أو $2x - 1 = 0 \implies x = \dfrac{1}{2}$. للمعادلة حلّان هما $-\dfrac{11}{2}$ و $\dfrac{1}{2}$. \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][شبه منحرف قائم والحساب المثلثي]
+\cotecote{0.58}{%
+الشكل $ABCD$ شبه منحرف قائم في $B$، فيه $\widehat{ACB} = 25^\circ$.
+\begin{questions}
+  \item احسب الطول $AB$ بالتدوير إلى الوحدة (استعن بـ: $\tan\widehat{ACB}$).
+  \item احسب مساحة كلّ من شبه المنحرف $ABCD$ والمثلث $ABC$، ثمّ استنتج مساحة الجزء المظلّل.\\
+        تُعطى: $\text{مساحة شبه المنحرف} = \dfrac{(\text{القاعدة الكبرى} + \text{القاعدة الصغرى}) \times \text{الارتفاع}}{2}$.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.68,line cap=round]
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (5.5,0);
+  \coordinate (A) at (0,2.56);
+  \coordinate (D) at (3.0,2.56);
+  \fill[gray!30] (A)--(D)--(C)--cycle;
+  \draw[bxmain,thick] (B)--(C)--(D)--(A)--cycle;
+  \draw[bxmain,thick] (A)--(C);
+  \rRight{A}{B}{C} \rRight{B}{A}{D}
+  \draw[bxpts,thick] (C) ++(180:0.85) arc (180:155:0.85);
+  \node[font=\scriptsize\bfseries,bxpts] at (4.15,0.28) {$25^\circ$};
+  \node[above left,font=\footnotesize\bfseries] at (A) {$A$};
+  \node[below left,font=\footnotesize\bfseries] at (B) {$B$};
+  \node[below right,font=\footnotesize\bfseries] at (C) {$C$};
+  \node[above right,font=\footnotesize\bfseries] at (D) {$D$};
+  \node[above,font=\scriptsize\bfseries,bxpts] at (1.5,2.6) {$12\,\mathrm{m}$};
+  \node[below,font=\scriptsize\bfseries,bxpts] at (2.75,-0.05) {$22\,\mathrm{m}$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  \khatwa{1. حساب الطول $AB$ بالتدوير إلى الوحدة:}
+  في المثلث $ABC$ القائم في $B$: $\tan\widehat{ACB} = \dfrac{AB}{BC} \implies \tan 25^\circ = \dfrac{AB}{22}$.\\
+  ومنه $AB = 22 \times \tan 25^\circ \approx 22 \times 0{,}4663 \approx 10{,}26\,\mathrm{m} \approx 10\,\mathrm{m}$. \pts{1.0}\\
+  \khatwa{2. حساب المساحات واستنتاج مساحة الجزء المظلّل:}
+  مساحة شبه المنحرف $ABCD$: $\mathcal{A}_{ABCD} = \dfrac{(22 + 12) \times 10}{2} = 170\,\mathrm{m}^2$. \pts{0.75}\\
+  مساحة المثلث القائم $ABC$: $\mathcal{A}_{ABC} = \dfrac{22 \times 10}{2} = 110\,\mathrm{m}^2$. \pts{0.75}\\
+  مساحة الجزء المظلّل ($ADC$): $\mathcal{A}_{ADC} = 170 - 110 = 60\,\mathrm{m}^2$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][الأشعة والمعالم والمسافة والمستطيل]
+المستوي مزوّد بمعلم متعامد ومتجانس $(O\,;\,\vec{i},\vec{j})$.
+\begin{questions}
+  \item علّم النقط: $A(-2\,;\,-3)$، $B(4\,;\,1)$، $C(2\,;\,4)$.
+  \item \begin{harfs}
+          \item أعطِ القيمة المضبوطة للطول $AB$.
+          \item علماً أنّ $AC = \sqrt{65}$ و $BC = \sqrt{13}$، بيّن أنّ المثلث $ABC$ قائم.
+        \end{harfs}
+  \item أنشئ النقطة $E$ صورة النقطة $A$ بالانسحاب الذي شعاعه $\vect{BC}$. أثبت أنّ $ABCE$ مستطيل.
+\end{questions}
+\begin{solution}
+  \khatwa{1. التعليم في المعلم:}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.38,line cap=round]
+    \rAxes{-4.6}{4.6}{-3.6}{4.6}
+    \coordinate (A) at (-2,-3);
+    \coordinate (B) at (4,1);
+    \coordinate (C) at (2,4);
+    \draw[bxmain,thick] (-2,-3)--(4,1)--(2,4)--(-4,0)--cycle;
+    \draw[bxsol,dashed] (-2,-3)--(2,4);
+    \rRight{A}{B}{C}
+    \rPt[bxmain]{-2,-3}{below}{A}
+    \rPt[bxmain]{4,1}{right}{B}
+    \rPt[bxmain]{2,4}{above}{C}
+    \rPt[bxpts]{-4,0}{above left}{E}
+  \end{tikzpicture}
+  \end{figltr}
+  تعليم النقط $A$، $B$، $C$ وإنشاء $E(-4\,;\,0)$. \pts{1.0}\\
+  \khatwa{2. أ) القيمة المضبوطة للطول $AB$:}
+  $AB = \sqrt{(4 - (-2))^2 + (1 - (-3))^2} = \sqrt{6^2 + 4^2} = \sqrt{52} = 2\sqrt{13}$. \pts{0.75}\\
+  \khatwa{2. ب) إثبات أنّ المثلث $ABC$ قائم:}
+  لدينا $AC^2 = 65$ و $AB^2 + BC^2 = 52 + 13 = 65$.\\
+  بما أنّ $AC^2 = AB^2 + BC^2$، فحسب الخاصية العكسية لفيثاغورس المثلث $ABC$ قائم في $B$. \pts{0.75}\\
+  \khatwa{3. إثبات أنّ $ABCE$ مستطيل:}
+  $E$ صورة $A$ بالانسحاب $\vect{BC}$ معناه $\vect{AE} = \vect{BC}$، إذن $ABCE$ متوازي أضلاع.\\
+  وبما أنّ زاويته $\widehat{ABC} = 90^\circ$، فإنّ $ABCE$ مستطيل. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{center}\bfseries\large الجزء الثاني: الوضعية الإدماجية (08 نقاط)\end{center}
+
+\begin{exercice}[8][الدالة الخطية والتآلفية: عرضا الرسائل القصيرة]
+بمناسبة عيد الأضحى قدّمت مؤسّسة للهاتف النقّال عرضين لمدّة أسبوع للتواصل وتبادل التهاني بواسطة الرسائل القصيرة (\LR{SMS}):
+\begin{itemize}[nosep]
+  \item \textbf{العرض الأوّل:} $3\,\mathrm{DA}$ للرسالة الواحدة.
+  \item \textbf{العرض الثاني:} $1{,}5\,\mathrm{DA}$ للرسالة الواحدة مع اقتطاع مبلغ جزافي قدره $30\,\mathrm{DA}$ من الرصيد.
+\end{itemize}
+\begin{questions}
+  \item انقل وأكمل الجدول:
+        \begin{center}
+        \small
+        \begin{tabular}{|c|c|c|c|}
+        \hline
+        عدد الرسائل (\LR{SMS}) & $10$ & & \\
+        \hline
+        المبلغ حسب العرض الأوّل بـ $\mathrm{DA}$ & & $45$ & \\
+        \hline
+        المبلغ حسب العرض الثاني بـ $\mathrm{DA}$ & & & $90$ \\
+        \hline
+        \end{tabular}
+        \end{center}
+  \item $x$ يعبّر عن عدد الرسائل المرسلة. $y_1$ هو المبلغ حسب العرض الأوّل و $y_2$ هو المبلغ حسب العرض الثاني.\\
+        عبّر عن $y_1$ و $y_2$ بدلالة $x$.
+  \item $f$ و $g$ دالتان حيث: $f(x) = 3x$ و $g(x) = 1{,}5x + 30$.\\
+        مثّل بيانياً الدالتين $f$ و $g$ في نفس المعلم المتعامد والمتجانس حيث: ($1\,\mathrm{cm}$ على محور الفواصل يمثّل $5$ رسائل \LR{SMS} و $1\,\mathrm{cm}$ على محور التراتيب يمثّل $10\,\mathrm{DA}$).
+  \item يريد الأخوان زينب وكريم استغلال هذين العرضين لهذه المناسبة، في رصيد كريم $120\,\mathrm{DA}$ ويريد تهنئة أكبر عدد من الأشخاص، أمّا زينب فتريد تهنئة زميلاتها في الدراسة وعددهنّ $15$.\\
+        بقراءة بيانية، ما هو العرض المناسب لكلّ منهما؟ (مع الشرح).
+\end{questions}
+\begin{solution}
+  \khatwa{1. إتمام الجدول:}
+  \begin{center}
+  \small
+  \begin{tabular}{|c|c|c|c|}
+  \hline
+  \rowcolor{bxmain} \hd{عدد الرسائل (\LR{SMS})} & \hd{$10$} & \hd{$15$} & \hd{$40$} \\
+  \hline
+  العرض الأوّل ($\mathrm{DA}$) & $30$ & $45$ & $120$ \\
+  \hline
+  العرض الثاني ($\mathrm{DA}$) & $45$ & $52{,}5$ & $90$ \\
+  \hline
+  \end{tabular}
+  \end{center}
+  ملء خانات الجدول بالنتائج الصحيحة. \pts{1.5}\\
+  \khatwa{2. التعبير بدلالة $x$:}
+  $y_1 = 3x$ \quad و \quad $y_2 = 1{,}5x + 30$. \pts{1.0}\\
+  \khatwa{3. التمثيل البياني للدالتين $f$ و $g$:}
+  \begin{figltr}
+  \begin{tikzpicture}
+  \begin{axis}[
+    width=7.0cm,height=4.5cm,
+    axis lines=middle,xlabel={$x$},ylabel={$y\;(\mathrm{DA})$},
+    xmin=0,xmax=64,ymin=0,ymax=135,
+    xtick={0,10,15,20,30,40,50,60},ytick={0,30,60,90,120},
+    tick label style={font=\tiny},grid=both,grid style={bxgrid,very thin}
+  ]
+    \addplot[bxmain,line width=1.2pt,domain=0:44]{3*x};
+    \addplot[bxpts,line width=1.2pt,domain=0:62]{1.5*x+30};
+    \draw[bxsol,dashed,thin](axis cs:20,0)|-(axis cs:0,60);
+    \draw[gray,dashed,thin](axis cs:0,120)--(axis cs:60,120)--(axis cs:60,0);
+    \fill[bxsol](axis cs:20,60)circle(2pt);
+    \fill[bxpts](axis cs:60,120)circle(2pt);
+    \node[bxmain,font=\tiny\bfseries]at(axis cs:36,125){$f$};
+    \node[bxpts,font=\tiny\bfseries]at(axis cs:53,98){$g$};
+  \end{axis}
+  \end{tikzpicture}
+  \end{figltr}
+  رسم المعلم وتمثيل الدالتين $f$ و $g$ باحترام السلم. \pts{2.0}\\
+  \khatwa{4. القراءة البيانية وتحديد العرض المناسب:}
+  \textbf{كريم ($120\,\mathrm{DA}$):} بالاسقاط الأفقي عند $y = 120$ نجد أنّه في العرض الأوّل يرسل $40$ رسالة بينما في العرض الثاني يرسل $60$ رسالة؛ إذن \textbf{العرض الثاني} أنسب لكريم. \pts{1.0}\\
+  \textbf{زينب ($15$ رسالة):} بالاسقاط العمودي عند $x = 15$ نجد $f(15) = 45\,\mathrm{DA} < g(15) = 52{,}5\,\mathrm{DA}$؛ إذن \textbf{العرض الأوّل} أنسب لزينب. \pts{1.0}\\
+  انسجام الإجابة ($0{,}75$) وتنظيم وتقديم الورقة ($0{,}75$). \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

@@ -1,0 +1,557 @@
+% =====================================================================
+% مكتبة البيان للمواضيع — أرشيف الشهادات
+% بكالوريا 2017، شعبة تسيير واقتصاد: نص الموضوع الرسمي (الديوان الوطني للامتحانات والمسابقات)
+% مرقوناً بـ LaTeX، مع حل مفصّل وسلّم تنقيط من إعداد البيان (ليس التصحيح الرسمي).
+% صرّف بـ XeLaTeX. الحل: صرّف corrige.tex
+% =====================================================================
+\documentclass[bac]{bayan-exam}
+
+\session{2017}
+\niveau{تسيير واقتصاد}
+\duree{03 سا و30 د}
+\titre{اختبار في مادة: الرياضيات}
+
+% ترويسة الموضوع الرسمي (بدل ترويسة «البكالوريا التجريبية» في الصنف)
+\makeatletter
+\def\bx@entete@bac{%
+  {\centering\large\bfseries\bx@republique\par\bx@ministere\par الديوان الوطني للامتحانات والمسابقات\par}\vspace{3pt}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries امتحان بكالوريا التعليم الثانوي}{\bfseries الدورة: \bx@session}
+  \bx@bacline{\bfseries الشعبة: \bx@niveau}{}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries\bx@titre}{\bfseries\bx@lblduree: \bx@duree}
+  \hrule height 1.2pt\vspace{3pt}
+  {\centering\small نص الموضوع الرسمي مرقوناً%
+    \ifbx@sol\ — \textbf{الحل وسلّم التنقيط من إعداد منصة البيان، وليسا التصحيح الرسمي}\fi\par}
+  \vspace{4pt}
+  {\centering\bfseries على المترشح أن يختار أحد الموضوعين الآتيين:\par}\vspace{4pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\bx@titre\ / الشعبة: \bx@niveau\ / بكالوريا \bx@session\fi}
+\makeatother
+
+\begin{document}
+\entete
+
+%% =================================================================== الموضوع الأول
+\sujetbac{الأول}
+
+\begin{exercice}[4]
+الجدول التالي يمثل تطور ميزانية الإشهار بالمليون دينار لمؤسسة اقتصادية من سنة $2009$ إلى سنة $2016$ .
+\begin{center}\small
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}\hline
+السنة & $2009$ & $2010$ & $2011$ & $2012$ & $2013$ & $2014$ & $2015$ & $2016$\\\hline
+ترتيب السنوات $x_i$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$\\\hline
+الميزانية $y_i$ بالمليون دينار & $0{,}4$ & $0{,}45$ & $0{,}5$ & $0{,}56$ & $0{,}63$ & $0{,}68$ & $0{,}75$ & $0{,}83$\\\hline
+\end{tabular}
+\end{center}
+\begin{questions}
+  \item مثّل سحابة النقط $M_i\left(x_i;y_i\right)$ في معلم متعامد .
+        (نأخذ $1\,\mathrm{cm}$ لكل سنة على محور الفواصل و $1\,\mathrm{cm}$ لكل $100000\,\mathrm{DA}$ على محور التراتيب)
+  \item جد إحداثيات $G$ النقطة المتوسطة لسحابة النقط ثم علّمها.
+  \item بيّن أنّ معادلة مستقيم الانحدار $(\Delta)$ بالمربعات الدّنيا هي: $y=0{,}06x+0{,}33$ ، (النتائج تدور إلى $10^{-2}$)
+        ثم ارسم المستقيم $(\Delta)$ في المعلم السابق.
+  \item أ) باستعمال التعديل الخطي السابق قدّر الميزانية المتوقعة سنة $2020$ .\par
+        ب) ابتداء من أي سنة تتجاوز هذه الميزانية $1200000\,\mathrm{DA}$ .
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item \textbf{تمثيل سحابة النقط $M_i(x_i;y_i)$ والمستقيم $(\Delta)$}:
+          نحوّل السلم على محور التراتيب: $100\,000\,\mathrm{DA} = 0{,}1$ مليون دينار، أي كل $1\,\mathrm{cm}$ على محور التراتيب يمثل $0{,}1$ مليون دينار.
+          \begin{figltr}
+          \begin{tikzpicture}[xscale=0.75,yscale=0.6]
+            \draw[gray!25,very thin] (0,0) grid (9,9.5);
+            \draw[bx axes] (0,0)--(9.5,0) node[right,font=\scriptsize]{$x$};
+            \draw[bx axes] (0,0)--(0,9.8) node[above,font=\scriptsize]{$y\;(\times 10^6\,\mathrm{DA})$};
+            \foreach \k in {1,...,9} \node[below,font=\tiny] at (\k,0){$\k$};
+            \foreach \k/\v in {1/0{,}1,2/0{,}2,3/0{,}3,4/0{,}4,5/0{,}5,6/0{,}6,7/0{,}7,8/0{,}8,9/0{,}9}
+              \node[left,font=\tiny] at (0,\k){$\v$};
+            \node[below left,font=\tiny] at (0,0){$O$};
+            \foreach \x/\y in {1/4.0,2/4.5,3/5.0,4/5.6,5/6.3,6/6.8,7/7.5,8/8.3}
+              \fill[bxmain] (\x,\y) circle (2.2pt);
+            \fill[ramiRed] (4.5,6.0) circle (2.8pt) node[above left,font=\scriptsize]{$G$};
+            \draw[thick,bxaccent,domain=0:9] plot (\x,{0.6*\x+3.3}) node[right,font=\scriptsize]{$(\Delta)$};
+          \end{tikzpicture}
+          \end{figltr}
+          \pts{0.75}
+
+    \item \textbf{إحداثيا النقطة المتوسطة $G(\bar{x};\bar{y})$}:
+          $\bar{x}=\dfrac{1+2+3+4+5+6+7+8}{8}=\dfrac{36}{8}=4{,}5$.\par
+          $\bar{y}=\dfrac{0{,}4+0{,}45+0{,}5+0{,}56+0{,}63+0{,}68+0{,}75+0{,}83}{8}=\dfrac{4{,}80}{8}=0{,}6$.\par
+          إذن النقطة المتوسطة هي $G(4{,}5\,;\,0{,}6)$. \pts{0.75}
+
+    \item \textbf{معادلة مستقيم الانحدار بالمربعات الدنيا $(\Delta): y=ax+b$}:
+          نحسب التباين $V(X)$ والتغاير $\operatorname{Cov}(X,Y)$:
+          $\sum\limits_{i=1}^8 x_i^2 = 1^2+2^2+\dots+8^2 = 204$، ومنه $V(X)=\dfrac{204}{8}-4{,}5^2 = 25{,}5 - 20{,}25 = 5{,}25$.\par
+          $\sum\limits_{i=1}^8 x_i y_i = 1(0{,}4)+2(0{,}45)+3(0{,}5)+4(0{,}56)+5(0{,}63)+6(0{,}68)+7(0{,}75)+8(0{,}83)=24{,}16$.\par
+          إذن $\operatorname{Cov}(X,Y)=\dfrac{24{,}16}{8}-4{,}5\times 0{,}6 = 3{,}02 - 2{,}70 = 0{,}32$.\par
+          ومنه: $a = \dfrac{\operatorname{Cov}(X,Y)}{V(X)} = \dfrac{0{,}32}{5{,}25} \approx 0{,}06095 \approx 0{,}06$.\par
+          و $b = \bar{y} - a\bar{x} = 0{,}6 - 0{,}06095\times 4{,}5 \approx 0{,}3257 \approx 0{,}33$ (وكذلك باستعمال $a=0{,}06$ نجد $0{,}6-0{,}06\times 4{,}5=0{,}33$).\par
+          وعليه معادلة مستقيم الانحدار $(\Delta)$ هي: $y=0{,}06x+0{,}33$ (يمر من $G(4{,}5\,;\,0{,}6)$ ومن $(0\,;\,0{,}33)$، ومثّل في المعلم أعلاه). \pts{1.25}
+
+    \item أ) \textbf{تقدير الميزانية المتوقعة سنة $2020$}:
+          رتبة سنة $2020$ هي $x = 2020 - 2008 = 12$.\par
+          بالتعويض في معادلة $(\Delta)$: $y = 0{,}06\times 12 + 0{,}33 = 0{,}72 + 0{,}33 = 1{,}05$ مليون دينار (أي $1\,050\,000\,\mathrm{DA}$). \pts{0.5}
+
+          ب) \textbf{السنة التي تتجاوز فيها الميزانية $1\,200\,000\,\mathrm{DA}$}:
+          لدينا $1\,200\,000\,\mathrm{DA} = 1{,}2$ مليون دينار. نحل المتراجحة:
+          $0{,}06x + 0{,}33 > 1{,}2 \iff 0{,}06x > 0{,}87 \iff x > \dfrac{0{,}87}{0{,}06} = 14{,}5$.\par
+          أول عدد طبيعي يحقق ذلك هو $x=15$، والذي يوافق السنة $2008 + 15 = 2023$.
+          إذن ابتداءً من سنة $2023$ تتجاوز الميزانية $1\,200\,000\,\mathrm{DA}$. \pts{0.75}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+$(u_n)$ المتتالية العددية المعرّفة بحدها الأول $u_0=-1$ ومن أجل كل عدد طبيعي $n$ ، $u_{n+1}=\dfrac{1}{3}u_n+2$ .
+\begin{questions}
+  \item أ) برهن بالتراجع أنّ: من أجل كل عدد طبيعي $n$ ، $u_n < 3$ .\par
+        ب) بيّن أنّ المتتالية $(u_n)$ متزايدة تماما ثم استنتج أنها متقاربة .
+  \item $(v_n)$ المتتالية المعرّفة بـ : من أجل كل عدد طبيعي $n$ ، $v_n=3-u_n$ .\par
+        أ) بيّن أنّ المتتالية $(v_n)$ هندسية أساسها $\dfrac{1}{3}$ ثم عيّن حدها الأول .\par
+        ب) نضع من أجل كل عدد طبيعي $n$ ، $S_n=u_0+u_1+\dots+u_n$ .\par
+        بيّن أنّ: من أجل كل عدد طبيعي $n$ ، $S_n=3(n-1)+2\left(\dfrac{1}{3}\right)^n$ .
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item أ) \textbf{البرهان بالتراجع أنّ $u_n < 3$ لكل $n\in\N$}:
+          - \textbf{التحقق الابتدائي ($n=0$)}: لدينا $u_0 = -1 < 3$، إذن الخاصية محققة من أجل $n=0$.\par
+          - \textbf{الفرضية والبرهان}: نفرض أنّ $u_n < 3$ من أجل عدد طبيعي كيفي $n$، ونبرهن أنّ $u_{n+1} < 3$:\par
+          لدينا $u_n < 3 \implies \dfrac{1}{3}u_n < 1 \implies \dfrac{1}{3}u_n + 2 < 3$، أي $u_{n+1} < 3$.\par
+          إذن حسب مبدأ البرهان بالتراجع، من أجل كل عدد طبيعي $n$: $u_n < 3$. \pts{0.75}
+
+          ب) \textbf{اتجاه التغير والتقارب}:
+          من أجل كل $n\in\N$:
+          $u_{n+1}-u_n = \dfrac{1}{3}u_n + 2 - u_n = -\dfrac{2}{3}u_n + 2 = \dfrac{2}{3}(3-u_n)$.\par
+          بما أنّ $u_n < 3$ فإنّ $3 - u_n > 0$، ومنه $u_{n+1}-u_n > 0$. فالمتتالية $(u_n)$ متزايدة تماماً.\par
+          وبما أنّها متزايدة تماماً ومحدودة من الأعلى بالعدد $3$، فهي متقاربة. \pts{0.75}
+
+    \item أ) \textbf{إثبات أنّ $(v_n)$ هندسية وتعيين حدها الأول}:
+          من أجل كل $n\in\N$:
+          $v_{n+1} = 3 - u_{n+1} = 3 - \left(\dfrac{1}{3}u_n + 2\right) = 1 - \dfrac{1}{3}u_n = \dfrac{1}{3}(3-u_n) = \dfrac{1}{3}v_n$.\par
+          إذن $(v_n)$ متتالية هندسية أساسها $q = \dfrac{1}{3}$ وحدها الأول $v_0 = 3 - u_0 = 3 - (-1) = 4$. \pts{1}
+
+          ب) \textbf{إثبات عبارة المجموع $S_n$}:
+          من طبيعة $(v_n)$ لدينا من أجل كل $n\in\N$: $v_n = v_0 q^n = 4\left(\dfrac{1}{3}\right)^n$.\par
+          وبما أنّ $v_n = 3 - u_n$ فإنّ $u_n = 3 - v_n$.\par
+          وعليه:
+          $S_n = \sum\limits_{k=0}^n u_k = \sum\limits_{k=0}^n (3 - v_k) = \underbrace{3+3+\dots+3}_{n+1\text{ مرة}} - (v_0+v_1+\dots+v_n)$.\par
+          نحسب مجموع حدود المتتالية الهندسية $(v_n)$:
+          $v_0+v_1+\dots+v_n = v_0 \cdot \dfrac{1 - q^{n+1}}{1 - q} = 4 \cdot \dfrac{1 - \left(\frac{1}{3}\right)^{n+1}}{1 - \frac{1}{3}} = 4 \cdot \dfrac{3}{2}\left[1 - \dfrac{1}{3}\left(\dfrac{1}{3}\right)^n\right] = 6 - 2\left(\dfrac{1}{3}\right)^n$.\par
+          وبالتالي:
+          $S_n = 3(n+1) - \left[6 - 2\left(\dfrac{1}{3}\right)^n\right] = 3n + 3 - 6 + 2\left(\dfrac{1}{3}\right)^n = 3(n-1) + 2\left(\dfrac{1}{3}\right)^n$. \pts{1.5}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+يستقبل مركز إجراء امتحان شهادة البكالوريا مترشحين موزّعين على ثلاث شعب هي:
+\begin{center}
+شعبة الآداب والفلسفة $(L)$ ، شعبة العلوم التجريبية $(S)$ ، شعبة التسيير والاقتصاد $(G)$
+\end{center}
+$47\%$ من المترشحين ذكور $(M)$ والباقي إناث $(F)$ .\par
+من بين الذكور يوجد $35\%$ في شعبة العلوم التجريبية و $49\%$ في شعبة الآداب والفلسفة.\par
+من بين الإناث يوجد $10\%$ في شعبة التسيير والاقتصاد و $37\%$ في العلوم التجريبية .\par
+نختار عشوائيا مترشحا من هذا المركز.
+\begin{questions}
+  \item انجز شجرة الإحتمالات التي تنمذج هذه الوضعية.
+  \item احسب احتمال كل حادثة مما يلي:\par
+        $A$ " المترشح المختار انثى ومن شعبة التسيير والاقتصاد" .\par
+        $B$ " المترشح المختار من شعبة التسيير والاقتصاد " .\par
+        $C$ " المترشح المختار انثى علما انه من شعبة التسيير والاقتصاد" .
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item \textbf{إنجاز شجرة الاحتمالات}:
+          لدينا من المعطيات: $P(M) = 0{,}47$، ومنه $P(F) = 1 - 0{,}47 = 0{,}53$.\par
+          عند الذكور: $P_M(S) = 0{,}35$ و $P_M(L) = 0{,}49$، إذن $P_M(G) = 1 - (0{,}35 + 0{,}49) = 0{,}16$.\par
+          عند الإناث: $P_F(G) = 0{,}10$ و $P_F(S) = 0{,}37$، إذن $P_F(L) = 1 - (0{,}10 + 0{,}37) = 0{,}53$.
+          \begin{figltr}
+          \begin{tikzpicture}[grow=right, sloped, level 1/.style={sibling distance=3.0cm,level distance=2.6cm},
+            level 2/.style={sibling distance=1.05cm,level distance=3.4cm}]
+            \node{}
+              child { node {$F$}
+                child { node {$G$} edge from parent node[below,font=\scriptsize,fill=white,inner sep=1pt]{$0{,}10$} }
+                child { node {$S$} edge from parent node[above,font=\scriptsize,fill=white,inner sep=1pt]{$0{,}37$} }
+                child { node {$L$} edge from parent node[above,font=\scriptsize,fill=white,inner sep=1pt]{$0{,}53$} }
+                edge from parent node[below,font=\scriptsize]{$0{,}53$}
+              }
+              child { node {$M$}
+                child { node {$G$} edge from parent node[below,font=\scriptsize,fill=white,inner sep=1pt]{$0{,}16$} }
+                child { node {$S$} edge from parent node[above,font=\scriptsize,fill=white,inner sep=1pt]{$0{,}35$} }
+                child { node {$L$} edge from parent node[above,font=\scriptsize,fill=white,inner sep=1pt]{$0{,}49$} }
+                edge from parent node[above,font=\scriptsize]{$0{,}47$}
+              };
+          \end{tikzpicture}
+          \end{figltr}
+          \pts{1}
+
+    \item \textbf{حساب الاحتمالات}:
+          - \textbf{حساب $P(A)$}: الحادثة $A$ هي $F \cap G$، ومنه:
+          $P(A) = P(F \cap G) = P(F)\times P_F(G) = 0{,}53 \times 0{,}10 = 0{,}053$. \pts{1}
+
+          - \textbf{حساب $P(B)$}: الحادثة $B$ هي $G = (M \cap G) \cup (F \cap G)$، وبما أنّ $M \cap G$ و $F \cap G$ حادثتان متنافيتان، فإنّ (دستور الاحتمالات الكلية):
+          $P(B) = P(M)\times P_M(G) + P(F)\times P_F(G) = 0{,}47 \times 0{,}16 + 0{,}053 = 0{,}0752 + 0{,}053 = 0{,}1282$. \pts{1}
+
+          - \textbf{حساب $P(C)$}: الحادثة $C$ هي الاحتمال الشرطي $P_G(F)$:
+          $P(C) = P_G(F) = \dfrac{P(F \cap G)}{P(G)} = \dfrac{0{,}053}{0{,}1282} = \dfrac{265}{641} \approx 0{,}4134$. \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[8]
+\textbf{I)} نعتبر الدالة $g$ المعرفة على المجال $]0;+\infty[$ كما يلي : $g(x)=x^2+3\ln x-3$
+\begin{questions}
+  \item ادرس اتجاه تغيّر الدالة $g$ .
+  \item بيّن أنّ: المعادلة $g(x)=0$ تقبل حلا وحيدا $\alpha$ حيث $1{,}40 < \alpha < 1{,}41$ ثم استنتج إشارة $g(x)$ حسب قيم $x$ .
+\end{questions}
+
+\textbf{II)} نعتبر الدالة $f$ المعرفة على المجال $]0;+\infty[$ بـ: $f(x)=x+1-\dfrac{3\ln x}{x}$ .\par
+ليكن $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد والمتجانس $(O;\vec{i},\vec{j})$ .
+\begin{questions}
+  \item أ) احسب $\lim\limits_{\substack{x\to 0 \\ >}} f(x)$ ، ثم فسّر النتيجة بيانيا.\par
+        ب) احسب $\lim\limits_{x\to+\infty} f(x)$ .
+  \item بيّن أنّ: من أجل كل عدد حقيقي $x$ موجب تماما ، $f'(x)=\dfrac{g(x)}{x^2}$ .
+  \item استنتج اتجاه تغير الدالة $f$ ثم شكّل جدول تغيراتها .
+  \item أ) بيّن أنّ المستقيم $(\Delta)$ ذا المعادلة $y=x+1$ مقارب مائل للمنحنى $(C_f)$ .\par
+        ب) ادرس وضعية $(C_f)$ بالنسبة إلى $(\Delta)$ .
+  \item أنشئ المستقيم $(\Delta)$ والمنحني $(C_f)$ . \quad (يعطى $f(\alpha)\simeq 1{,}68$)
+  \item أ) بيّن أنّ الدالة $h$ حيث $h(x)=\dfrac{1}{2}(\ln x)^2$ أصلية للدالة $x\mapsto\dfrac{\ln x}{x}$ على المجال $]0;+\infty[$ .\par
+        ب) احسب $S$ مساحة الحيز المستوي المحدد بالمنحنى $(C_f)$ والمستقيمات التي معادلاتها: $x=1$ ، $x=e$ و $y=x+1$ .
+\end{questions}
+\begin{solution}
+  \textbf{الجزء الأول:}
+  \begin{questions}
+    \item \textbf{اتجاه تغير الدالة $g$}:
+          الدالة $g$ قابلة للاشتقاق على $]0;+\infty[$، ومن أجل كل $x>0$:
+          $g'(x) = 2x + \dfrac{3}{x}$.\par
+          بما أنّ $x > 0$ فإنّ $2x > 0$ و $\dfrac{3}{x} > 0$، ومنه $g'(x) > 0$ على $]0;+\infty[$.\par
+          إذن الدالة $g$ متزايدة تماماً على المجال $]0;+\infty[$. (علماً أنّ $\lim\limits_{x\to 0^>} g(x) = -\infty$ و $\lim\limits_{x\to+\infty} g(x) = +\infty$). \pts{0.75}
+
+    \item \textbf{وجود ووحدانية الحل $\alpha$ وإشارة $g(x)$}:
+          الدالة $g$ مستمرة ومتزايدة تماماً على $]0;+\infty[$ وتأخذ قيمها في $\R$ (إذ $\lim\limits_{x\to 0^>} g(x)=-\infty$ و $\lim\limits_{x\to+\infty} g(x)=+\infty$).\par
+          وبما أنّ $0 \in \R$، فإنّ المعادلة $g(x)=0$ تقبل حلاً وحيداً $\alpha$ على $]0;+\infty[$.\par
+          نحسب: $g(1{,}40) = 1{,}40^2 + 3\ln(1{,}40) - 3 \approx 1{,}96 + 1{,}0094 - 3 \approx -0{,}0306 < 0$\par
+          و $g(1{,}41) = 1{,}41^2 + 3\ln(1{,}41) - 3 \approx 1{,}9881 + 1{,}0308 - 3 \approx 0{,}0189 > 0$.\par
+          بما أنّ $g(1{,}40)\times g(1{,}41) < 0$، فإنّ حسب مبرهنة القيم المتوسطة: $1{,}40 < \alpha < 1{,}41$.\par
+          \textbf{إشارة $g(x)$}: من الرتابة التزايدية لـ $g$:
+          $g(x) < 0$ من أجل $x\in]0;\alpha[$ ، $g(\alpha)=0$ ، و $g(x) > 0$ من أجل $x\in]\alpha;+\infty[$. \pts{1}
+  \end{questions}
+
+  \textbf{الجزء الثاني:}
+  \begin{questions}
+    \item أ) \textbf{النهاية عند $0^>$ والتفسير البياني}:
+          لدينا $\lim\limits_{\substack{x\to 0 \\ >}} (x+1) = 1$، و $\lim\limits_{\substack{x\to 0 \\ >}} \ln x = -\infty$ و $\lim\limits_{\substack{x\to 0 \\ >}} \dfrac{1}{x} = +\infty$، ومنه $\lim\limits_{\substack{x\to 0 \\ >}} \left(-\dfrac{3\ln x}{x}\right) = +\infty$.\par
+          إذن: $\lim\limits_{\substack{x\to 0 \\ >}} f(x) = +\infty$.\par
+          \textbf{التفسير البياني}: المستقيم ذو المعادلة $x=0$ (حامل محور التراتيب) مقارب عمودي للمنحنى $(C_f)$. \pts{0.75}
+
+          ب) \textbf{النهاية عند $+\infty$}:
+          بما أنّ $\lim\limits_{x\to+\infty} \dfrac{\ln x}{x} = 0$ و $\lim\limits_{x\to+\infty}(x+1)=+\infty$، فإنّ $\lim\limits_{x\to+\infty} f(x) = +\infty$. \pts{0.5}
+
+    \item \textbf{حساب المشتقة $f'(x)$}:
+          الدالة $f$ قابلة للاشتقاق على $]0;+\infty[$، ومن أجل كل $x>0$:
+          $f'(x) = 1 - 3\cdot\dfrac{\frac{1}{x}\cdot x - 1\cdot\ln x}{x^2} = 1 - \dfrac{3 - 3\ln x}{x^2} = \dfrac{x^2 + 3\ln x - 3}{x^2} = \dfrac{g(x)}{x^2}$. \pts{0.75}
+
+    \item \textbf{اتجاه تغير الدالة $f$ وجدول التغيرات}:
+          بما أنّ $x^2 > 0$ على $]0;+\infty[$ فإنّ إشارة $f'(x)$ من إشارة $g(x)$:\par
+          $f'(x) < 0$ على $]0;\alpha[$ ، $f'(\alpha)=0$ ، و $f'(x) > 0$ على $]\alpha;+\infty[$.\par
+          إذن $f$ متناقصة تماماً على $]0;\alpha]$ ومتزايدة تماماً على $[\alpha;+\infty[$.
+          \begin{figltr}
+          \begin{tikzpicture}
+            \tkzTabInit[lgt=1.6,espcl=2.2]{$x$/0.7, $f'(x)$/0.7, $f(x)$/1.3}{$0$, $\alpha$, $+\infty$}
+            \tkzTabLine{d,-,0,+,}
+            \tkzTabVar{D+/ $+\infty$, -/ $f(\alpha)$, +/ $+\infty$}
+          \end{tikzpicture}
+          \end{figltr}
+          \pts{0.75}
+
+    \item أ) \textbf{المقارب المائل $(\Delta)$}:
+          $\lim\limits_{x\to+\infty} \bigl[f(x) - (x+1)\bigr] = \lim\limits_{x\to+\infty} \left(-\dfrac{3\ln x}{x}\right) = 0$.\par
+          إذن المستقيم $(\Delta)$ ذو المعادلة $y=x+1$ مقارب مائل للمنحنى $(C_f)$ بجوار $+\infty$. \pts{0.5}
+
+          ب) \textbf{الوضعية النسبية لـ $(C_f)$ بالنسبة إلى $(\Delta)$}:
+          ندرس إشارة الفرق $f(x) - (x+1) = -\dfrac{3\ln x}{x}$ على $]0;+\infty[$ (حيث $x > 0$):\par
+          - على $]0;1[$: $\ln x < 0 \implies -\dfrac{3\ln x}{x} > 0$، فـ $(C_f)$ يقع فوق $(\Delta)$.\par
+          - عند $x=1$: $f(1) - 2 = 0$، يتقاطع $(C_f)$ و $(\Delta)$ في النقطة $(1\,;\,2)$.\par
+          - على $]1;+\infty[$: $\ln x > 0 \implies -\dfrac{3\ln x}{x} < 0$، فـ $(C_f)$ يقع تحت $(\Delta)$. \pts{0.5}
+
+    \item \textbf{إنشاء $(\Delta)$ و $(C_f)$}:
+          \begin{figltr}
+          \begin{tikzpicture}[scale=0.85]
+            \bxrepere{0}{6}{0}{7}
+            \draw[thick,dashed,bxaccent,domain=0:6] plot (\x,{\x+1}) node[right,font=\scriptsize]{$(\Delta)$};
+            \draw[bx curve,domain=0.45:6,samples=120] plot (\x,{\x+1-3*ln(\x)/\x}) node[below right,font=\scriptsize]{$(C_f)$};
+            \fill[ramiRed] (1.406,1.68) circle (1.8pt) node[below right,font=\tiny]{$(\alpha;f(\alpha))$};
+            \fill[bxmain] (1,2) circle (1.8pt) node[above left,font=\tiny]{$(1;2)$};
+          \end{tikzpicture}
+          \end{figltr}
+          \pts{1}
+
+    \item أ) \textbf{إثبات أنّ $h$ أصلية للدالة $x\mapsto\dfrac{\ln x}{x}$}:
+          الدالة $h$ قابلة للاشتقاق على $]0;+\infty[$، ومن أجل كل $x>0$:
+          $h'(x) = \dfrac{1}{2}\cdot 2(\ln x)\cdot (\ln x)' = \ln x \cdot \dfrac{1}{x} = \dfrac{\ln x}{x}$.\par
+          إذن $h$ دالة أصلية للدالة $x\mapsto\dfrac{\ln x}{x}$ على المجال $]0;+\infty[$. \pts{0.75}
+
+          ب) \textbf{حساب المساحة $S$}:
+          على المجال $[1;e]$، يقع المنحنى $(C_f)$ تحت المستقيم $(\Delta)$ (أي $(x+1)-f(x) \ge 0$)، ومنه:
+          $S = \displaystyle\int_1^e \bigl[(x+1)-f(x)\bigr]\dx = \int_1^e \dfrac{3\ln x}{x}\dx = 3\Bigl[h(x)\Bigr]_1^e = 3\left[\dfrac{1}{2}(\ln x)^2\right]_1^e$.\par
+          وبما أنّ $\ln e = 1$ و $\ln 1 = 0$، نجد:
+          $S = 3\left(\dfrac{1}{2}(1)^2 - \dfrac{1}{2}(0)^2\right) = \dfrac{3}{2}$ وحدة مساحة. \pts{0.75}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujetbac{الأول}
+
+%% =================================================================== الموضوع الثاني
+\sujetbac{الثاني}
+
+\begin{exercice}[4]
+يمثل الجدول التالي نسب النجاح في امتحان شهادة البكالوريا لشعبة التسيير والاقتصاد بثانوية في الفترة من سنة $2010$ إلى سنة $2014$ .
+\begin{center}\small
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+السنة & $2010$ & $2011$ & $2012$ & $2013$ & $2014$\\\hline
+رتبة السنة $x_i$ & $1$ & $2$ & $3$ & $4$ & $5$\\\hline
+النسبة المئوية $y_i$ & $33{,}1$ & $36{,}8$ & $41{,}0$ & $41{,}1$ & $44{,}1$\\\hline
+$z_i = \ln y_i$ & & & & & \\\hline
+\end{tabular}
+\end{center}
+\begin{questions}
+  \item عيّن إحداثيات $G$ النقطة المتوسطة لسحابة النقط $M_i\left(x_i;y_i\right)$ .
+  \item لتكن $y=ax+b$ معادلة مستقيم الانحدار بالمربعات الدنيا للسلسلة $(x_i;y_i)$ .\par
+        بيّن أنّ $a=2{,}63$ ثم أحسب قيمة $b$ .
+  \item أ) أكمل السطر الأخير من الجدول أعلاه . \quad (تدور النتائج إلى $10^{-2}$)\par
+        ب) بيّن أنّ معادلة مستقيم الانحدار بالمربعات الدنيا للسلسلة $(x_i;z_i)$ هي: $z=0{,}07x+3{,}46$ .
+  \item من بين التعديلين السابقين، ما هو التعديل الذي يعطي أكبر نسبة نجاح في سنة $2017$ ؟
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item \textbf{إحداثيا النقطة المتوسطة $G(\bar{x};\bar{y})$}:
+          $\bar{x}=\dfrac{1+2+3+4+5}{5}=3$.\par
+          $\bar{y}=\dfrac{33{,}1+36{,}8+41{,}0+41{,}1+44{,}1}{5}=\dfrac{196{,}1}{5}=39{,}22$.\par
+          إذن النقطة المتوسطة هي $G(3\,;\,39{,}22)$. \pts{0.75}
+
+    \item \textbf{معادلة مستقيم الانحدار $y=ax+b$}:
+          لدينا $V(X)=\dfrac{1^2+2^2+3^2+4^2+5^2}{5}-3^2=\dfrac{55}{5}-9=2$.\par
+          $\sum\limits_{i=1}^5 x_i y_i = 1(33{,}1)+2(36{,}8)+3(41{,}0)+4(41{,}1)+5(44{,}1)=33{,}1+73{,}6+123{,}0+164{,}4+220{,}5=614{,}6$.\par
+          $\operatorname{Cov}(X,Y)=\dfrac{614{,}6}{5}-3\times 39{,}22 = 122{,}92 - 117{,}66 = 5{,}26$.\par
+          إذن $a=\dfrac{5{,}26}{2}=2{,}63$.\par
+          و $b = \bar{y} - a\bar{x} = 39{,}22 - 2{,}63\times 3 = 39{,}22 - 7{,}89 = 31{,}33$. \pts{1}
+
+    \item أ) \textbf{إكمال السطر الأخير ($z_i=\ln y_i$) بتدوير النتائج إلى $10^{-2}$}:
+          \begin{center}\small
+          \begin{tabular}{|c|c|c|c|c|c|}\hline
+          $x_i$ & $1$ & $2$ & $3$ & $4$ & $5$\\\hline
+          $z_i = \ln y_i$ & $3{,}50$ & $3{,}61$ & $3{,}71$ & $3{,}72$ & $3{,}79$\\\hline
+          \end{tabular}
+          \end{center}
+          \pts{0.5}
+
+          ب) \textbf{معادلة مستقيم الانحدار للسلسلة $(x_i;z_i)$}:
+          $\bar{z} = \dfrac{3{,}50+3{,}61+3{,}71+3{,}72+3{,}79}{5} = \dfrac{18{,}33}{5} = 3{,}666$.\par
+          $\sum\limits_{i=1}^5 x_i z_i = 1(3{,}50)+2(3{,}61)+3(3{,}71)+4(3{,}72)+5(3{,}79)=55{,}68$.\par
+          $\operatorname{Cov}(X,Z) = \dfrac{55{,}68}{5} - 3\times 3{,}666 = 11{,}136 - 10{,}998 = 0{,}138$.\par
+          إذن $a' = \dfrac{\operatorname{Cov}(X,Z)}{V(X)} = \dfrac{0{,}138}{2} = 0{,}069 \approx 0{,}07$ (وبالقيم غير المدورة كذلك $a'\approx 0{,}0684\approx 0{,}07$).\par
+          و $b' = \bar{z} - a'\bar{x} = 3{,}666 - 0{,}069\times 3 = 3{,}459 \approx 3{,}46$.\par
+          وعليه معادلة مستقيم الانحدار هي: $z = 0{,}07x + 3{,}46$. \pts{1}
+
+    \item \textbf{المقارنة بين التعديلين في سنة $2017$}:
+          سنة $2017$ توافق الرتبة $x = 2017 - 2009 = 8$.\par
+          - بالتعديل الخطي: $y = 2{,}63\times 8 + 31{,}33 = 21{,}04 + 31{,}33 = 52{,}37\%$.\par
+          - بالتعديل الأسي: $z = 0{,}07\times 8 + 3{,}46 = 0{,}56 + 3{,}46 = 4{,}02$، ومنه $y = e^{4{,}02} \approx 55{,}70\%$.\par
+          بما أنّ $55{,}70\% > 52{,}37\%$، فإنّ التعديل الثاني (الأسي) يعطي أكبر نسبة نجاح في سنة $2017$. \pts{0.75}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+لتكن $(u_n)$ المتتالية العددية المعرّفة بحدها الاول $u_0=2$ ومن أجل كل $n$ طبيعي ، $u_{n+1}=3u_n-2$
+\begin{questions}
+  \item احسب $u_1$ ، $u_2$ ، $u_3$ ثم خمن اتجاه تغير المتتالية $(u_n)$ .
+  \item نعتبر المتتالية العددية $(v_n)$ المعرّفة بـ : من أجل كل $n$ طبيعي ، $v_n=u_{n+1}-u_n$ .\par
+        أ) بيّن أنّ المتتالية $(v_n)$ هندسية أساسها $3$ يطلب تعيين حدها الأول.\par
+        ب) عين $v_n$ بدلالة $n$ ثم استنتج أن المتتالية $(u_n)$ متزايدة .
+  \item نضع من أجل كل عدد طبيعي $n$ غير معدوم ، $S_n=v_0+v_1+\dots+v_{n-1}$ .\par
+        أ) احسب $S_n$ بدلالة $n$ .\par
+        ب) بيّن أنّ: من أجل كل عدد طبيعي $n$ ، $u_n=S_n+u_0$ واستنتج عبارة $u_n$ بدلالة $n$ .
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item \textbf{حساب الحدود والتخمين}:
+          $u_1 = 3(2)-2 = 4$ ، \quad $u_2 = 3(4)-2 = 10$ ، \quad $u_3 = 3(10)-2 = 28$.\par
+          نلاحظ أنّ $u_0 < u_1 < u_2 < u_3$، نخمّن أنّ المتتالية $(u_n)$ متزايدة تماماً. \pts{0.75}
+
+    \item أ) \textbf{إثبات أنّ $(v_n)$ هندسية}:
+          من أجل كل $n\in\N$:
+          $v_{n+1} = u_{n+2} - u_{n+1} = (3u_{n+1}-2) - (3u_n-2) = 3(u_{n+1}-u_n) = 3v_n$.\par
+          إذن $(v_n)$ متتالية هندسية أساسها $q=3$ وحدها الأول $v_0 = u_1 - u_0 = 4 - 2 = 2$. \pts{1}
+
+          ب) \textbf{عبارة $v_n$ واتجاه تغير $(u_n)$}:
+          من أجل كل $n\in\N$: $v_n = v_0 q^n = 2\times 3^n$.\par
+          بما أنّ $u_{n+1} - u_n = v_n = 2\times 3^n > 0$ لكل $n\in\N$، فإنّ المتتالية $(u_n)$ متزايدة تماماً. \pts{0.75}
+
+    \item أ) \textbf{حساب المجموع $S_n$}:
+          المجموع $S_n = v_0+v_1+\dots+v_{n-1}$ يتكوّن من $n$ حداً متتابعاً من متتالية هندسية:
+          $S_n = v_0 \cdot \dfrac{q^n - 1}{q - 1} = 2 \cdot \dfrac{3^n - 1}{3 - 1} = 3^n - 1$. \pts{0.75}
+
+          ب) \textbf{إثبات $u_n=S_n+u_0$ واستنتاج عبارة $u_n$}:
+          من أجل $n \ge 1$، بالجمع الطرفي للمساويات $v_k = u_{k+1} - u_k$ من $k=0$ إلى $k=n-1$:
+          $S_n = (u_1 - u_0) + (u_2 - u_1) + \dots + (u_n - u_{n-1}) = u_n - u_0$ (بالاختزال المتتالي).\par
+          ومنه $u_n = S_n + u_0$ (وهي محققة أيضاً عند $n=0$ باعتبار $S_0=0$).\par
+          إذن من أجل كل $n\in\N$: $u_n = (3^n - 1) + 2 = 3^n + 1$. \pts{0.75}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+أجريت دراسة إحصائية حول العلاقة بين استعمال الانترنت وامتلاك جهاز حاسوب في مدينة ما، فكانت النتائج كما يلي:
+\begin{itemize}
+  \item $80\%$ من سكان هذه المدينة يملكون جهاز حاسوب.
+  \item $90\%$ من سكان هذه المدينة الذين يملكون جهاز حاسوب يستعملون الانترنت.
+  \item $60\%$ من سكان هذه المدينة الذين لا يملكون جهاز حاسوب يستعملون الانترنت.
+\end{itemize}
+نختار عشوائيا شخصا من هذه المدينة .\par
+يرمز $A$ إلى الحادثة : "الشخص المختار يملك جهاز حاسوب" .\par
+يرمز $B$ إلى الحادثة : "الشخص المختار يستعمل الانترنت" .
+\begin{questions}
+  \item انجز شجرة الاحتمالات التي تنمذج هذه الوضعية .
+  \item أ) بيّن أنّ احتمال أن يكون الشخص المختار لا يملك جهاز حاسوب يساوي $0{,}20$ .\par
+        ب) ما احتمال أن يكون الشخص المختار يملك جهاز حاسوب ويستعمل الانترنت؟\par
+        ج) ما احتمال أن يكون الشخص المختار لا يملك جهاز حاسوب ويستعمل الانترنت؟
+  \item احسب احتمال أن يكون الشخص المختار يستعمل الانترنت.
+  \item احسب احتمال أن يكون الشخص المختار يملك جهاز حاسوب علما انه يستعمل الانترنت .
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item \textbf{شجرة الاحتمالات}:
+          لدينا $P(A) = 0{,}80$ ومنه $P(\overline{A}) = 0{,}20$؛ ولدينا $P_A(B) = 0{,}90$ (ومنه $P_A(\overline{B})=0{,}10$) و $P_{\overline{A}}(B) = 0{,}60$ (ومنه $P_{\overline{A}}(\overline{B})=0{,}40$).
+          \begin{figltr}
+          \begin{tikzpicture}[grow=right, sloped, level 1/.style={sibling distance=2.2cm,level distance=2.6cm},
+            level 2/.style={sibling distance=1.0cm,level distance=2.6cm}]
+            \node{}
+              child { node {$\overline{A}$}
+                child { node {$\overline{B}$} edge from parent node[below,font=\scriptsize]{$0{,}40$} }
+                child { node {$B$} edge from parent node[above,font=\scriptsize]{$0{,}60$} }
+                edge from parent node[below,font=\scriptsize]{$0{,}20$}
+              }
+              child { node {$A$}
+                child { node {$\overline{B}$} edge from parent node[below,font=\scriptsize]{$0{,}10$} }
+                child { node {$B$} edge from parent node[above,font=\scriptsize]{$0{,}90$} }
+                edge from parent node[above,font=\scriptsize]{$0{,}80$}
+              };
+          \end{tikzpicture}
+          \end{figltr}
+          \pts{1}
+
+    \item أ) $P(\overline{A}) = 1 - P(A) = 1 - 0{,}80 = 0{,}20$. \pts{0.5}
+
+          ب) $P(A \cap B) = P(A)\times P_A(B) = 0{,}80 \times 0{,}90 = 0{,}72$. \pts{0.5}
+
+          ج) $P(\overline{A} \cap B) = P(\overline{A})\times P_{\overline{A}}(B) = 0{,}20 \times 0{,}60 = 0{,}12$. \pts{0.5}
+
+    \item \textbf{احتمال أن يكون الشخص يستعمل الإنترنت $P(B)$}:
+          حسب دستور الاحتمالات الكلية:
+          $P(B) = P(A \cap B) + P(\overline{A} \cap B) = 0{,}72 + 0{,}12 = 0{,}84$. \pts{0.75}
+
+    \item \textbf{الاحتمال الشرطي $P_B(A)$}:
+          $P_B(A) = \dfrac{P(A \cap B)}{P(B)} = \dfrac{0{,}72}{0{,}84} = \dfrac{6}{7} \approx 0{,}857$. \pts{0.75}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[8]
+نعتبر الدالة $f$ المعرفة على $D_f$ حيث $D_f = ]-\infty;0[\cup]0;+\infty[$ كما يلي : $f(x)=\dfrac{1}{2}e^x - \dfrac{1}{e^x-1}$\par
+$(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد والمتجانس $(O;\vec{i},\vec{j})$ .
+\begin{questions}
+  \item أ) احسب النهايات : $\lim\limits_{x\to -\infty} f(x)$ ، $\lim\limits_{\substack{x\to 0 \\ <}} f(x)$ و $\lim\limits_{\substack{x\to 0 \\ >}} f(x)$ وفسر بيانيا النتائج المحصل عليها .\par
+        ب) احسب النهاية $\lim\limits_{x\to +\infty} f(x)$ .
+  \item أ) بيّن أنّه من أجل كل $x$ من $D_f$ ، $f'(x)=\dfrac{1}{2}e^x+\dfrac{e^x}{(e^x-1)^2}$ .\par
+        ب) استنتج اتجاه تغير الدالة $f$ ثم شكل جدول تغيراتها.
+  \item ادرس الوضعية النسبية للمنحني $(C_f)$ مع المستقيم $(\Delta)$ ذا المعادلة $y=1$ .
+  \item عيّن معادلة لـ $(T)$ المماس للمنحني $(C_f)$ عند النقطة ذات الفاصلة $\ln 3$ .
+  \item \cotecote{0.60}{%
+        نعتبر الدالة $g$ المعرفة على $]0;+\infty[$ كما يلي: $g(x)=f(x)-\dfrac{9}{4}(x-\ln 3)-1$.\par
+        الجدول المقابل يمثل جدول تغيرات الدالة $g$ .
+        \begin{harfs}
+          \item احسب $g(\ln 3)$ واستنتج إشارة $g(x)$ حسب قيم $x$ .
+          \item ادرس على المجال $]0;+\infty[$ وضعية المنحني $(C_f)$ بالنسبة إلى المماس $(T)$ ، ثم فسّر ذلك بيانيا .
+        \end{harfs}}{%
+        \begin{LTR}
+        \begin{tikzpicture}
+          \tkzTabInit[lgt=1.3,espcl=2.2]{$x$/0.65, $g'(x)$/0.65, $g(x)$/1.2}{$0$, $+\infty$}
+          \tkzTabLine{d,+,}
+          \tkzTabVar{D-/ $-\infty$, +/ $+\infty$}
+        \end{tikzpicture}
+        \end{LTR}}
+  \item احسب $f(\ln 2)$ ثم أرسم المماس $(T)$ و $(C_f)$ على المجال $]-\infty;0[\cup]0;3]$ .
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item أ) \textbf{النهايات والتفسير البياني}:
+          - $\lim\limits_{x\to -\infty} e^x = 0$، ومنه $\lim\limits_{x\to -\infty} f(x) = \dfrac{1}{2}(0) - \dfrac{1}{0-1} = 1$.\par
+          - عند $0^<$: لدينا $e^x - 1 \to 0^-$، ومنه $-\dfrac{1}{e^x-1} \to +\infty$، إذن $\lim\limits_{\substack{x\to 0 \\ <}} f(x) = +\infty$.\par
+          - عند $0^>$: لدينا $e^x - 1 \to 0^+$، ومنه $-\dfrac{1}{e^x-1} \to -\infty$، إذن $\lim\limits_{\substack{x\to 0 \\ >}} f(x) = -\infty$.\par
+          \textbf{التفسير البياني}: المستقيم $(\Delta)$ ذو المعادلة $y=1$ مقارب أفقي للمنحنى $(C_f)$ بجوار $-\infty$، والمستقيم ذو المعادلة $x=0$ (حامل محور التراتيب) مقارب عمودي للمنحنى $(C_f)$. \pts{1}
+
+          ب) \textbf{النهاية عند $+\infty$}:
+          $\lim\limits_{x\to +\infty} e^x = +\infty$ و $\lim\limits_{x\to +\infty} \dfrac{1}{e^x-1} = 0$، إذن $\lim\limits_{x\to +\infty} f(x) = +\infty$. \pts{0.5}
+
+    \item أ) \textbf{حساب المشتقة $f'(x)$}:
+          الدالة $f$ قابلة للاشتقاق على كل من $]-\infty;0[$ و $]0;+\infty[$، ومن أجل كل $x\in D_f$:
+          $f'(x) = \dfrac{1}{2}e^x - \left(-\dfrac{e^x}{(e^x-1)^2}\right) = \dfrac{1}{2}e^x + \dfrac{e^x}{(e^x-1)^2}$. \pts{0.75}
+
+          ب) \textbf{اتجاه التغير وجدول التغيرات}:
+          بما أنّ $e^x > 0$ و $(e^x-1)^2 > 0$ فإنّ $f'(x) > 0$ على كل من $]-\infty;0[$ و $]0;+\infty[$.\par
+          إذن الدالة $f$ متزايدة تماماً على كل من $]-\infty;0[$ و $]0;+\infty[$.
+          \begin{figltr}
+          \begin{tikzpicture}
+            \tkzTabInit[lgt=1.6,espcl=2.2]{$x$/0.7, $f'(x)$/0.7, $f(x)$/1.3}{$-\infty$, $0$, $+\infty$}
+            \tkzTabLine{,+,d,+,}
+            \tkzTabVar{-/ $1$, +D-/ $+\infty$ / $-\infty$, +/ $+\infty$}
+          \end{tikzpicture}
+          \end{figltr}
+          \pts{1}
+
+    \item \textbf{الوضعية النسبية لـ $(C_f)$ والمستقيم $(\Delta): y=1$}:
+          ندرس إشارة الفرق $f(x)-1$:
+          \[ f(x)-1 = \dfrac{1}{2}e^x - \dfrac{1}{e^x-1} - 1 = \dfrac{e^x(e^x-1) - 2 - 2(e^x-1)}{2(e^x-1)} = \dfrac{e^{2x}-3e^x}{2(e^x-1)} = \dfrac{e^x(e^x-3)}{2(e^x-1)} \]
+          بما أنّ $e^x > 0$، تنحصر دراسة الإشارة في $(e^x-3)$ و $(e^x-1)$ (ينعدمان عند $\ln 3$ و $0$ على الترتيب):\par
+          - على $]-\infty;0[$: $e^x-3 < 0$ و $e^x-1 < 0$، فـ $f(x)-1 > 0$؛ إذن $(C_f)$ فوق $(\Delta)$.\par
+          - على $]0;\ln 3[$: $e^x-3 < 0$ و $e^x-1 > 0$، فـ $f(x)-1 < 0$؛ إذن $(C_f)$ تحت $(\Delta)$.\par
+          - عند $x=\ln 3$: $f(\ln 3)-1=0$؛ إذن $(C_f)$ يقطع $(\Delta)$ في النقطة $(\ln 3\,;\,1)$.\par
+          - على $]\ln 3;+\infty[$: $e^x-3 > 0$ و $e^x-1 > 0$، فـ $f(x)-1 > 0$؛ إذن $(C_f)$ فوق $(\Delta)$. \pts{1}
+
+    \item \textbf{معادلة المماس $(T)$ عند $x=\ln 3$}:
+          $f(\ln 3) = \dfrac{1}{2}(3) - \dfrac{1}{3-1} = \dfrac{3}{2} - \dfrac{1}{2} = 1$.\par
+          $f'(\ln 3) = \dfrac{1}{2}(3) + \dfrac{3}{(3-1)^2} = \dfrac{3}{2} + \dfrac{3}{4} = \dfrac{9}{4}$.\par
+          إذن معادلة $(T)$ هي: $y = f'(\ln 3)(x - \ln 3) + f(\ln 3) = \dfrac{9}{4}(x - \ln 3) + 1$. \pts{1}
+
+    \item أ) \textbf{حساب $g(\ln 3)$ وإشارة $g(x)$}:
+          $g(\ln 3) = f(\ln 3) - \dfrac{9}{4}(\ln 3 - \ln 3) - 1 = 1 - 0 - 1 = 0$.\par
+          من جدول تغيرات الدالة $g$، نرى أنّها متزايدة تماماً على $]0;+\infty[$ وتنعدم عند $\ln 3$، ومنه:\par
+          $g(x) < 0$ على $]0;\ln 3[$ ، \quad $g(\ln 3)=0$ ، \quad $g(x) > 0$ على $]\ln 3;+\infty[$. \pts{0.75}
+
+          ب) \textbf{وضعية $(C_f)$ بالنسبة إلى $(T)$ والتفسير البياني}:
+          نلاحظ أنّ $g(x) = f(x) - y_T$، ومنه:\par
+          - على $]0;\ln 3[$: $g(x) < 0$، إذن $(C_f)$ يقع تحت المماس $(T)$.\par
+          - على $]\ln 3;+\infty[$: $g(x) > 0$، إذن $(C_f)$ يقع فوق المماس $(T)$.\par
+          \textbf{التفسير البياني}: المنحنى $(C_f)$ يخترق مماسه $(T)$ عند النقطة $A(\ln 3\,;\,1)$، وبالتالي فإنّ النقطة $A(\ln 3\,;\,1)$ هي نقطة انعطاف للمنحنى $(C_f)$. \pts{1}
+
+    \item \textbf{حساب $f(\ln 2)$ ورسم $(T)$ و $(C_f)$ على $]-\infty;0[\cup]0;3]$}:\par
+          $f(\ln 2) = \dfrac{1}{2}e^{\ln 2} - \dfrac{1}{e^{\ln 2}-1} = \dfrac{1}{2}(2) - \dfrac{1}{2-1} = 1 - 1 = 0$.
+          \begin{figltr}
+          \begin{tikzpicture}[scale=0.65]
+            \bxrepere{-4}{3}{-4}{10}
+            \draw[thick,dashed,bxaccent,domain=-4:3] plot (\x,{1}) node[right,font=\scriptsize]{$(\Delta)$};
+            \draw[thick,dotted,domain=-0.8:3] plot (\x,{2.25*(\x-ln(3))+1}) node[right,font=\scriptsize]{$(T)$};
+            \draw[bx curve,domain=-4:-0.21,samples=100] plot (\x,{0.5*exp(\x)-1/(exp(\x)-1)});
+            \draw[bx curve,domain=0.22:3,samples=100] plot (\x,{0.5*exp(\x)-1/(exp(\x)-1)}) node[right,font=\scriptsize]{$(C_f)$};
+            \fill[ramiRed] ({ln(3)},1) circle (2pt) node[below right,font=\tiny,fill=white,inner sep=1pt]{$A(\ln 3;1)$};
+            \fill[bxmain] ({ln(2)},0) circle (2pt) node[below right,yshift=-5pt,font=\tiny,fill=white,inner sep=1pt]{$(\ln 2;0)$};
+          \end{tikzpicture}
+          \end{figltr}
+          \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujetbac[]{الثاني}
+\end{document}

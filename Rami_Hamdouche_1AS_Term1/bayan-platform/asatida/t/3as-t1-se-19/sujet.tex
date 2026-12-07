@@ -1,0 +1,243 @@
+\documentclass[colonnes]{bayan-exam}
+\theme[9333EA]{1E3A8A}
+\etablissement{ثانوية .........................}
+\enseignant{الأستاذ(ة) .........................}
+\anneescolaire{2026/2025}
+\niveau{3 علوم تجريبية}
+\duree{ساعتان}
+\titre{اختبار الفصل الأول في الرياضيات — النموذج 19}
+
+\begin{document}
+\newgeometry{top=1.2cm,bottom=1.5cm,left=1.25cm,right=1.25cm,footskip=0.75cm,headheight=14pt,headsep=7pt}
+\makeatletter
+\setlength\columnsep{6.5mm}\setlength\columnseprule{0.5pt}
+\def\columnseprulecolor{\color{bxmain!55}}
+\AddToHook{shipout/background}{\put(0,0){\begin{tikzpicture}[remember picture,overlay]
+  \draw[bxaccent,line width=0.8pt] ([xshift=0.85cm,yshift=-0.95cm]current page.north west) -- ([xshift=0.85cm,yshift=0.9cm]current page.south west);
+  \draw[bxaccent,line width=0.8pt] ([xshift=-0.85cm,yshift=-0.95cm]current page.north east) -- ([xshift=-0.85cm,yshift=0.9cm]current page.south east);
+\end{tikzpicture}}}
+\def\bx@entete@classique{%
+  \begin{tcolorbox}[enhanced,colback=bxmain,colframe=bxmain,coltext=white,arc=1.5mm,boxrule=0pt,left=2.5mm,right=2.5mm,top=1mm,bottom=1mm]
+    {\footnotesize\bx@republique\hfill\bx@ministere}\par\vspace{1.5pt}
+    {\centering\large\bfseries\bx@fulltitle\par}
+  \end{tcolorbox}\vspace{-1mm}
+  \renewcommand\arraystretch{1.15}\footnotesize
+  \begin{tabularx}{\linewidth}{|>{\hsize=1.25\hsize}X|X|>{\hsize=.75\hsize}X|}\hline\bx@inforows{\hline}\end{tabularx}\vspace{2pt}}
+\def\bx@exotitle#1#2{%
+  \leavevmode{\color{bxmain}\bfseries\bx@lblexo\ \bx@ordinal{\value{bxexo}}}%
+  \IfValueT{#1}{\IfStrEq{#1}{}{}{\ \tikz[baseline=(p.base)]\node[fill=bxaccent,text=white,rounded corners=2pt,
+    inner xsep=3.5pt,inner ysep=1.2pt,font=\footnotesize\bfseries](p){\bx@RL{\bx@pts{#1}}};}}%
+  \IfValueT{#2}{\ {\color{bxmain!85}\small\bfseries #2}}%
+  \par\nopagebreak\vspace{1pt}{\color{bxmain}\hrule height 1.1pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\color{bxmain}\bx@titre\ — \bx@niveau\fi}
+\renewcommand\headrule{\ifnum\value{page}>1 {\color{bxaccent}\hrule height 0.5pt}\fi}
+\makeatother
+\entete
+
+\begin{exercice}[4][متتالية تراجعية وتحويل هندسي]
+نضع $u_0=1$، ونعرّف من أجل كلّ عدد طبيعي $n$ المتتالية $(u_n)$ بالعلاقة: \ $u_{n+1}=5-\dfrac{6}{u_n+2}$.
+\begin{questions}
+  \item أوجد قيمتي $u_1$ و $u_2$ في شكل كسر غير قابل للاختزال.
+  \item تحقّق بواسطة البرهان بالتراجع أنّ $1 \leqslant u_n < 4$ أيّاً كان $n\in\N$.
+  \item ادرس رتابة المتتالية $(u_n)$، ثمّ استنتج أنّها متقاربة دون حساب نهايتها.
+  \item لتكن $(v_n)$ المتتالية المرفقة المعرّفة لكلّ $n\in\N$ بالدستور: \ $v_n=\dfrac{u_n-4}{u_n+1}$.
+    \begin{harfs}
+      \item أثبت أنّ $(v_n)$ متتالية هندسية أساسها $q=\dfrac{1}{6}$، واكتب حدّها العام $v_n$ بدلالة $n$.
+      \item اكتب عبارة $u_n$ بدلالة $n$، ثمّ جد قيمة $\lim\limits_{n\to +\infty} u_n$.
+    \end{harfs}
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $u_1=5-\dfrac{6}{1+2}=3$، و $u_2=5-\dfrac{6}{3+2}=\dfrac{19}{5}$. \pts{0.5}
+    \item من أجل $n=0$: $1 \leqslant u_0=1 < 4$ محقّقة. نفرض أنّ $1 \leqslant u_n < 4$؛ إذن $3 \leqslant u_n+2 < 6$، ومنه $1 < \dfrac{6}{u_n+2} \leqslant 2$، أي $3 \leqslant 5-\dfrac{6}{u_n+2} < 4$، وعليه $1 \leqslant u_{n+1} < 4$. \pts{0.75}
+    \item من أجل كلّ $n\in\N$:
+    \[
+      \begin{aligned}
+        u_{n+1}-u_n &= \dfrac{5u_n+4}{u_n+2}-u_n \\
+        &= \dfrac{-u_n^2+3u_n+4}{u_n+2} \\
+        &= \dfrac{(4-u_n)(u_n+1)}{u_n+2} > 0
+      \end{aligned}
+    \]
+    لأنّ $1 \leqslant u_n < 4$. إذن $(u_n)$ متزايدة تماماً على $\N$، وبما أنّها محدودة من الأعلى بـ $4$ فهي متقاربة. \pts{0.75}
+    \item
+      \begin{harfs}
+        \item من أجل كلّ $n\in\N$:
+        \[
+          \begin{aligned}
+            v_{n+1} &= \dfrac{5-\frac{6}{u_n+2}-4}{5-\frac{6}{u_n+2}+1} \\
+            &= \dfrac{\frac{u_n-4}{u_n+2}}{\frac{6u_n+6}{u_n+2}} = \dfrac{1}{6}\cdot\dfrac{u_n-4}{u_n+1} = \dfrac{1}{6}v_n
+          \end{aligned}
+        \]
+        حدّها الأوّل $v_0=\dfrac{1-4}{1+1}=-\dfrac{3}{2}$، ومنه $v_n=-\dfrac{3}{2}\left(\dfrac{1}{6}\right)^n$. \pts{1.25}
+        \item من $v_n(u_n+1)=u_n-4$ نجد:
+        \[
+          u_n = \dfrac{4+v_n}{1-v_n} = \dfrac{4-\frac{3}{2}\left(\frac{1}{6}\right)^n}{1+\frac{3}{2}\left(\frac{1}{6}\right)^n}
+        \]
+        وبما أنّ $\lim\limits_{n\to+\infty}\left(\dfrac{1}{6}\right)^n=0$ فإنّ $\lim\limits_{n\to+\infty}u_n=4$. \pts{0.75}
+      \end{harfs}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4][تعيين ثوابت دالة أسية من التمثيل البياني]
+لتكن $k$ الدالة المعرّفة على $\R$ بـ: \ $k(x)=mx+n+(ax+b)\e^{-x^2}$، حيث $m$ و $n$ و $a$ و $b$ أعداد حقيقية. يمثّل الشكل الآتي منحناها $(C_k)$، والمستقيم المقارب $(\Delta)$ المارّ بالنقطتين $\Omega(0\,;\,1)$ و $A(2\,;\,3)$، والمماس $(T)$ لـ $(C_k)$ عند $\Omega(0\,;\,1)$ الأفقيّ معادلته $y=1$.
+\begin{figltr}
+\begin{tikzpicture}
+  \begin{axis}[
+    width=7.4cm, height=4.1cm,
+    axis lines=middle,
+    axis line style={->, thick},
+    xlabel={$x$}, ylabel={$y$},
+    xmin=-2.4, xmax=2.4, ymin=-1.5, ymax=3.6,
+    xtick={-2,-1,0,1,2}, ytick={-1,0,1,2,3},
+    grid=both, grid style={gray!22, thin},
+    tick label style={font=\scriptsize}
+  ]
+    \addplot[bxaccent, thick, dashed, domain=-2.2:2.3, samples=2] {x+1};
+    \node[bxaccent, above left, font=\scriptsize] at (axis cs:1.85,2.9) {$(\Delta)$};
+    \addplot[darkgray, thick, dotted, domain=-2.2:2.2, samples=2] {1};
+    \node[darkgray, below right, font=\scriptsize] at (axis cs:1.4,1.0) {$(T)$};
+    \addplot[bxmain, very thick, domain=-2.2:2.2, samples=90] {x+1-x*exp(-x^2)};
+    \node[bxmain, below right, font=\scriptsize] at (axis cs:1.55,2.2) {$(C_k)$};
+    \filldraw[bxpts] (axis cs:0,1) circle (1.6pt) node[above left, font=\scriptsize] {$\Omega$};
+    \filldraw[bxaccent] (axis cs:2,3) circle (1.5pt) node[below right, font=\scriptsize] {$A$};
+  \end{axis}
+\end{tikzpicture}
+\end{figltr}
+\begin{questions}
+  \item بقراءة بيانية للمستقيم المقارب $(\Delta)$ عند $\pm\infty$، عيّن قيمتي $m$ و $n$.
+  \item باستعمال انتماء $\Omega(0\,;\,1)$ إلى $(C_k)$، استنتج قيمة $b$.
+  \item احسب $k'(x)$ بدلالة $a$، ثمّ عيّن $a$ باستغلال المماس $(T)$.
+  \item تحقّق أنّ $\Omega(0\,;\,1)$ مركز تناظر لـ $(C_k)$، ثمّ ادرس وضعية $(C_k)$ بالنسبة إلى $(\Delta)$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item بما أنّ $\lim\limits_{x\to\pm\infty}(ax+b)\e^{-x^2}=0$ بالتزايد المقارن، فإنّ $y=mx+n$ معادلة المقارب المائل $(\Delta)$ عند $\pm\infty$. يمرّ $(\Delta)$ بـ $\Omega(0\,;\,1)$ و $A(2\,;\,3)$، فمعامل توجيهه $m=\dfrac{3-1}{2-0}=1$ وترتيبه عند المبدأ $n=1$. \pts{1}
+    \item لدينا $k(0)=1$ أي $n+b=1$، وبما أنّ $n=1$ فإنّ $b=0$. \pts{0.75}
+    \item من أجل كلّ $x\in\R$:
+    \[
+      k'(x)=1+a(1-2x^2)\e^{-x^2}
+    \]
+    بما أنّ المماس $(T)$ عند $x=0$ أفقيّ فإنّ $k'(0)=0$، أي $1+a=0$ ومنه $a=-1$. وعليه $k(x)=x+1-x\e^{-x^2}$. \pts{1.25}
+    \item من أجل كلّ $x\in\R$:
+    \[
+      \begin{aligned}
+        k(-x)+k(x) &= (-x+1+x\e^{-x^2}) \\
+        &\quad +(x+1-x\e^{-x^2}) = 2 = 2(1)
+      \end{aligned}
+    \]
+    إذن $\Omega(0\,;\,1)$ مركز تناظر لـ $(C_k)$. والفرق $k(x)-(x+1)=-x\e^{-x^2}$ إشارته عكس إشارة $x$: $(C_k)$ فوق $(\Delta)$ على $]-\infty\,;\,0[$، يقطعه في $\Omega(0\,;\,1)$، وتحته على $]0\,;\,+\infty[$. \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4][صحيح أم خاطئ في الدوال والأسية]
+أجب بـ \textbf{صحيح} أو \textbf{خطأ} مع التعليل في كلّ حالة ممّا يلي:
+\begin{questions}
+  \item $\lim\limits_{x\to 0}\dfrac{\e^{4x}-1}{2x}=2$.
+  \item إذا كانت الدالة $u$ قابلة للاشتقاق على $\R$ فإنّ الدالة $x\mapsto \e^{u(x)}$ لها نفس اتّجاه تغيّر $u$.
+  \item منحنى الدالة $x\mapsto \dfrac{\sqrt{x^2+1}}{x}$ يقبل مستقيماً مقارباً أفقياً وحيداً معادلته $y=1$.
+  \item إذا كانت $h(x)=x^3+4x-3$، فإنّ المعادلة $h(x)=0$ تقبل حلاً وحيداً في المجال $]0{,}6\,;\,0{,}7[$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item \textbf{صحيح:} $\dfrac{\e^{4x}-1}{2x}=2\cdot\dfrac{\e^{4x}-1}{4x}\xrightarrow[x\to 0]{} 2\times 1=2$. \pts{1}
+    \item \textbf{صحيح:} مشتقة $x\mapsto \e^{u(x)}$ هي $u'(x)\e^{u(x)}$، وبما أنّ $\e^{u(x)}>0$ فإنّ إشارة المشتقة من إشارة $u'(x)$. \pts{1}
+    \item \textbf{خطأ:} عند $+\infty$ النهاية $1$ ($y=1$)، وعند $-\infty$ لدينا $\sqrt{x^2}=|x|=-x$ فتكون النهاية $-1$ ($y=-1$ مقارب أفقيّ ثانٍ). \pts{1}
+    \item \textbf{صحيح:} $h$ مستمرة ومتزايدة تماماً ($h'(x)=3x^2+4>0$)، ولدينا $h(0{,}6)=-0{,}384<0$ و $h(0{,}7)=0{,}143>0$، فبمبرهنة القيم المتوسطة يوجد حلّ وحيد في $]0{,}6\,;\,0{,}7[$. \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[8][دراسة دالة أسية ومقارب مائل ونقطة انعطاف]
+\textbf{أوّلاً — دراسة دالة مساعدة:} نضع على $\R$ الدالة $g$ ذات العبارة \ $g(x)=1+(1-2x)\e^{2x}$ (مع $\e^{1{,}2}\approx 3{,}32$ و $\e^{1{,}4}\approx 4{,}06$).
+\begin{questions}
+  \item أوجد نهايتي $g$ عند $-\infty$ وعند $+\infty$.
+  \item احسب المشتقة $g'(x)$ وحدّد اتّجاه تغيّر $g$، ثمّ أنجز جدول تغيّراتها.
+  \item أثبت أنّ للمعادلة $g(x)=0$ حلاً حقيقياً وحيداً $\alpha$ ينتمي إلى المجال $]0{,}6\,;\,0{,}7[$، واستنتج إشارة $g(x)$ على $\R$.
+\end{questions}
+\par\smallskip\noindent\textbf{ثانياً — الدالة الرئيسية:} لتكن الدالة $f$ المعرّفة لكلّ $x\in\R$ بـ: \ $f(x)=x+1+(1-x)\e^{2x}$، ونرمز بـ $(C_f)$ إلى تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد والمتجانس $\repere$.
+\begin{questions}
+  \item حدّد سلوك $f$ عند $-\infty$ وعند $+\infty$.
+  \item
+    \begin{harfs}
+      \item تحقّق أنّه لكلّ عدد حقيقي $x$: \ $f'(x)=g(x)$، وأنشئ جدول تغيّرات $f$.
+      \item برهن المساواة \ $f(\alpha)=\dfrac{2\alpha^2}{2\alpha-1}$ (نأخذ $f(\alpha)\approx 2{,}93$).
+    \end{harfs}
+  \item أثبت أنّ المستقيم $(\Delta)$ ذا المعادلة $y=x+1$ مقارب مائل للمنحنى $(C_f)$ عند $-\infty$، محدّداً الوضع النسبي بينهما.
+  \item أوجد إحداثيي نقطة انعطاف $(C_f)$، وعيّن معادلة المماس $(T)$ الذي يوازي $(\Delta)$.
+  \item مثّل بيانياً كلّاً من $(\Delta)$ و $(T)$ و $(C_f)$ في المعلم $\repere$.
+\end{questions}
+\begin{solution}
+  \textbf{الجزء الأول:}
+  \begin{questions}
+    \item بالتزايد المقارن $\lim\limits_{x\to -\infty}(1-2x)\e^{2x}=0$، ومنه $\lim\limits_{x\to -\infty}g(x)=1$. وعند $+\infty$: $\lim\limits_{x\to +\infty}g(x)=-\infty$. \pts{0.5}
+    \item من أجل كلّ $x\in\R$: \ $g'(x)=-2\e^{2x}+2(1-2x)\e^{2x}=-4x\e^{2x}$. إذن $g'(x)>0$ على $]-\infty\,;\,0[$ و $g'(x)<0$ على $]0\,;\,+\infty[$، مع $g(0)=2$. \pts{1}
+    \begin{figltr}
+    \begin{tikzpicture}[scale=0.72,font=\scriptsize]
+      \tkzTabInit[lgt=1.2,espcl=1.55]{$x$/0.65,$g'(x)$/0.65,$g(x)$/1.35}{$-\infty$,$0$,$+\infty$}
+      \tkzTabLine{,+,z,-,}
+      \tkzTabVar{-/$1$,+/$2$,-/$-\infty$}
+    \end{tikzpicture}
+    \end{figltr}
+    \item على $]-\infty\,;\,0]$ لدينا $g(x)>1>0$ (لا حلول). على $[0\,;\,+\infty[$ الدالة $g$ مستمرة ومتناقصة تماماً من $2$ إلى $-\infty$؛ لدينا $g(0{,}6)=1-0{,}2\e^{1{,}2}\approx 0{,}336>0$ و $g(0{,}7)=1-0{,}4\e^{1{,}4}\approx -0{,}624<0$، فالحلّ $\alpha$ وحيد مع $0{,}6<\alpha<0{,}7$. الإشارة: $g(x)>0$ على $]-\infty\,;\,\alpha[$ و $g(x)<0$ على $]\alpha\,;\,+\infty[$. \pts{1}
+  \end{questions}
+  \par\noindent\textbf{الجزء الثاني:}
+  \begin{questions}
+    \item عند $-\infty$: $\lim\limits_{x\to -\infty}(1-x)\e^{2x}=0$ ومنه $\lim\limits_{x\to -\infty}f(x)=-\infty$. عند $+\infty$:
+    \[
+      f(x)=\e^{2x}\left(\dfrac{x+1}{\e^{2x}}+1-x\right)\xrightarrow[x\to +\infty]{}-\infty
+    \]
+    لأنّ $\lim\limits_{x\to+\infty}\dfrac{x+1}{\e^{2x}}=0$ و $\lim\limits_{x\to+\infty}(1-x)=-\infty$. \pts{0.5}
+    \item
+      \begin{harfs}
+        \item $f'(x)=1-\e^{2x}+2(1-x)\e^{2x}=1+(1-2x)\e^{2x}=g(x)$. ومنه $f$ متزايدة تماماً على $]-\infty\,;\,\alpha]$ ومتناقصة تماماً على $[\alpha\,;\,+\infty[$. \pts{1}
+        \begin{figltr}
+        \begin{tikzpicture}[scale=0.72,font=\scriptsize]
+          \tkzTabInit[lgt=1.2,espcl=1.55]{$x$/0.65,$f'(x)$/0.65,$f(x)$/1.35}{$-\infty$,$\alpha$,$+\infty$}
+          \tkzTabLine{,+,z,-,}
+          \tkzTabVar{-/$-\infty$,+/$f(\alpha)$,-/$-\infty$}
+        \end{tikzpicture}
+        \end{figltr}
+        \item من $g(\alpha)=0$ نجد $\e^{2\alpha}=\dfrac{1}{2\alpha-1}$ (مع $\alpha>\frac{1}{2}$)، وبالتعويض في $f(\alpha)$:
+        \[
+          \begin{aligned}
+            f(\alpha) &= \alpha+1+\dfrac{1-\alpha}{2\alpha-1} \\
+            &= \dfrac{2\alpha^2+\alpha-1+1-\alpha}{2\alpha-1} = \dfrac{2\alpha^2}{2\alpha-1}
+          \end{aligned}
+        \]
+        \pts{0.75}
+      \end{harfs}
+    \item $\lim\limits_{x\to -\infty}[f(x)-(x+1)]=\lim\limits_{x\to -\infty}(1-x)\e^{2x}=0$، فالمستقيم $(\Delta):\ y=x+1$ مقارب مائل بجوار $-\infty$. إشارة الفرق من إشارة $(1-x)$: $(C_f)$ فوق $(\Delta)$ على $]-\infty\,;\,1[$، يقطعه في $A(1\,;\,2)$، وتحته على $]1\,;\,+\infty[$. \pts{1}
+    \item لدينا $f''(x)=g'(x)=-4x\e^{2x}$، تنعدم عند $0$ مغيّرة إشارتها، فنقطة الانعطاف هي $I(0\,;\,2)$. المماس الموازي لـ $(\Delta)$ يحقّق $f'(x)=1 \iff (1-2x)\e^{2x}=0 \iff x=\dfrac{1}{2}$، و $f\left(\frac{1}{2}\right)=\dfrac{3+\e}{2}$، فمعادلته: \ $(T):\ y=x+1+\dfrac{\e}{2}$. \pts{1}
+    \item التمثيل البياني: \pts{1.25}\nopagebreak
+    \begin{figltr}
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=7.4cm, height=4.2cm,
+        axis lines=middle,
+        axis line style={->, thick},
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-2.4, xmax=1.6, ymin=-1.5, ymax=3.8,
+        xtick={-2,-1,0,1}, ytick={-1,0,1,2,3},
+        grid=both, grid style={gray!22, thin},
+        tick label style={font=\scriptsize}
+      ]
+        \addplot[bxaccent, thick, dashed, domain=-2.2:1.5, samples=2] {x+1};
+        \node[bxaccent, below right, font=\scriptsize] at (axis cs:-1.7,-0.7) {$(\Delta)$};
+        \addplot[darkgray, thick, dotted, domain=-2.2:1.5, samples=2] {x+1+exp(1)/2};
+        \node[darkgray, above left, font=\scriptsize] at (axis cs:-0.7,1.65) {$(T)$};
+        \addplot[bxmain, very thick, domain=-2.2:1.18, samples=85] {x+1+(1-x)*exp(2*x)};
+        \node[bxmain, right, font=\scriptsize] at (axis cs:1.08,1.2) {$(C_f)$};
+        \filldraw[bxpts] (axis cs:0.639,2.935) circle (1.6pt);
+        \filldraw[bxmain] (axis cs:0,2) circle (1.5pt);
+        \filldraw[bxaccent] (axis cs:1,2) circle (1.5pt);
+      \end{axis}
+    \end{tikzpicture}
+    \end{figltr}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

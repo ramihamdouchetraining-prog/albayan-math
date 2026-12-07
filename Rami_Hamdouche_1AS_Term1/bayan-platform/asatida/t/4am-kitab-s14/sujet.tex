@@ -1,0 +1,465 @@
+% مكتبة البيان للمواضيع — سلسلة تمارين — صرّف بـ XeLaTeX
+\documentclass[serie,colonnes]{bayan-exam}
+\theme[C8892B]{14365D}
+
+\etablissement{متوسطة ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{السنة الرابعة متوسط}
+\axe{الهندسة في الفضاء: الكرة والجُلّة والمقاطع}
+\titre{السلسلة 14: الهندسة في الفضاء (الكرة والجُلّة والمقاطع)}
+
+\begin{document}
+\entete
+
+\souspartie{أولاً: التمارين}
+
+\begin{exercice}[][تكبير مثلث ومعامل المساحة]
+ليكن المثلث $ABC$ الذي مساحته $12{,}5\,\mathrm{m}^2$.
+\begin{itemize}
+\item ما هي مساحة المثلث المكبّر $MNE$ بالمعامل $4$ للمثلث $ABC$؟
+\end{itemize}
+\begin{solution}
+عند تكبير شكل بمعامل $k=4$، تُضرب المساحة في $k^2 = 4^2 = 16$:
+\[
+\mathcal{A}_{MNE} = 4^2 \times 12{,}5 = 16 \times 12{,}5 = 200\,\mathrm{m}^2
+\]
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تحديد طبيعة التحويل ومعامله]
+مساحة شكل هندسي $18{,}6\,\mathrm{cm}^2$. قمنا بتحويل له، فأصبحت مساحته $142{,}29\,\mathrm{cm}^2$.
+\begin{itemize}
+\item هل هذا التحويل تصغير أم تكبير للشكل؟ ما هو معامله؟
+\end{itemize}
+\begin{solution}
+بما أنّ المساحة الجديدة $142{,}29\,\mathrm{cm}^2$ أكبر من المساحة الأصلية $18{,}6\,\mathrm{cm}^2$، فالتحويل هو \colorbox{bxsol!15}{\textbf{تكبير}} ($k>1$).\\
+نحسب مربّع المعامل:
+\begin{align*}
+k^2 &= \dfrac{142{,}29}{18{,}6} = 7{,}65\\
+\implies k &= \sqrt{7{,}65} = \dfrac{3\sqrt{85}}{10} \approx 2{,}77
+\end{align*}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][خاصية طالس العكسية وتصغير مثلث]
+$ABC$ مثلث مساحته $S = 140\,\mathrm{cm}^2$. $D$ نقطة من $[AB]$ حيث $AD = 0{,}2\times AB$، و $E$ نقطة من $[AC]$ حيث $AE = 0{,}2\times AC$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.65,line cap=round]
+  \coordinate (A) at (0,1.6); \coordinate (B) at (1.5,0); \coordinate (C) at (3.2,1.2);
+  \coordinate (D) at ($(A)!0.32!(B)$); \coordinate (E) at ($(A)!0.32!(C)$);
+  \fill[ramiGreen!35] (A)--(B)--(C)--cycle;
+  \fill[ramiTeal!25] (A)--(D)--(E)--cycle;
+  \draw[ramiNavy,thick] (A)--(B)--(C)--cycle (D)--(E);
+  \node[left,font=\tiny\bfseries] at (A){$A$}; \node[below,font=\tiny\bfseries] at (B){$B$};
+  \node[right,font=\tiny\bfseries] at (C){$C$}; \node[below left,font=\tiny\bfseries] at (D){$D$};
+  \node[above,font=\tiny\bfseries] at (E){$E$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{itemize}
+\item بيّن أنّ المستقيمين $(DE)$ و $(BC)$ متوازيان.
+\item المثلث $ADE$ تصغير للمثلث $ABC$. ما هو سلّم التصغير؟
+\item احسب مساحة المثلث $ADE$.
+\end{itemize}
+\begin{solution}
+\khatwa{1. إثبات التوازي $(DE)\parallel(BC)$}
+النقط $A,D,B$ على استقامية بنفس ترتيب النقط $A,E,C$، ولدينا:
+\[
+\dfrac{AD}{AB} = 0{,}2 \quad\text{و}\quad \dfrac{AE}{AC} = 0{,}2 \implies \dfrac{AD}{AB} = \dfrac{AE}{AC}
+\]
+حسب \textbf{الخاصية العكسية لمبرهنة طالس}، فإنّ $(DE)\parallel(BC)$.
+\khatwa{2 و 3. سلّم التصغير ومساحة المثلث $ADE$}
+سلّم التصغير هو $k = \dfrac{AD}{AB} = 0{,}2$ (أي $\dfrac{1}{5}$). وتُضرب المساحة في $k^2$:
+\[
+\mathcal{A}_{ADE} = (0{,}2)^2 \times 140 = 0{,}04 \times 140 = 5{,}6\,\mathrm{cm}^2
+\]
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][زيادة نصف قطر كرة بنسبة $20\%$]
+يكبر نصف قطر كرة بنسبة $20\%$.
+\begin{questions}
+\item بأيّ نسبة مئوية تكبر مساحتها؟
+\item بأيّ نسبة مئوية يكبر حجم الجلّة المحدّدة بهذه الكرة؟
+\end{questions}
+\begin{solution}
+زيادة نصف القطر بنسبة $20\%$ تعني ضربه في المعامل $k = 1 + \dfrac{20}{100} = 1{,}2$:
+\begin{questions}
+\item تُضرب المساحة في $k^2 = (1{,}2)^2 = 1{,}44 = 1 + \dfrac{44}{100}$؛ إذن تكبر المساحة بنسبة $44\%$.
+\item يُضرب الحجم في $k^3 = (1{,}2)^3 = 1{,}728 = 1 + \dfrac{72{,}8}{100}$؛ إذن يكبر الحجم بنسبة $72{,}8\%$.
+\end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][المستطيل الفضائي ومبرهنة طالس وفيثاغورس]
+قاعة على شكل متوازي مستطيلات، ارتفاعها $3\,\mathrm{m}$ وأرضيّتها المستطيلة $EFGH$ حيث $EF=8\,\mathrm{m}$ و $EH=6\,\mathrm{m}$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.52,line cap=round]
+  \coordinate (E) at (0,0); \coordinate (F) at (3.2,0); \coordinate (G) at (4.5,1.05); \coordinate (H) at (1.3,1.05);
+  \coordinate (A) at (0,1.35); \coordinate (B) at (3.2,1.35); \coordinate (C) at (4.5,2.40); \coordinate (D) at (1.3,2.40);
+  \draw[ramiNavy,thick] (E)--(F)--(B)--(A)--cycle (F)--(G)--(C)--(B) (A)--(D)--(C);
+  \draw[ramiNavy,dashed] (E)--(H)--(G) (H)--(D);
+  \node[below left,font=\tiny] at (E){$E$}; \node[below,font=\tiny] at (F){$F$};
+  \node[right,font=\tiny] at (G){$G$}; \node[above right,font=\tiny] at (H){$H$};
+  \node[left,font=\tiny] at (A){$A$}; \node[above left,font=\tiny] at (B){$B$};
+  \node[above right,font=\tiny] at (C){$C$}; \node[above,font=\tiny] at (D){$D$};
+  \node[below,font=\tiny\bfseries,ramiTeal] at (1.6,0){$8\,\mathrm{m}$};
+  \node[left,font=\tiny\bfseries,ramiTeal] at (0,0.68){$3\,\mathrm{m}$};
+  \node[above left,font=\tiny\bfseries,ramiTeal] at (0.55,1.90){$6\,\mathrm{m}$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{questions}
+\item ما نوع المثلث $ACG$؟
+\item أنشئ المثلث $ACG$ (نأخذ $1\,\mathrm{cm}$ لكلّ $1\,\mathrm{m}$). احسب $AG$.
+\item $M$ نقطة من قطعة المستقيم $[AG]$ بحيث $\dfrac{GM}{GA} = \dfrac{1}{3}$. المستقيم الموازي لـ $(CG)$ والمارّ من $M$ يقطع $(AC)$ في النقطة $N$. احسب $CN$.
+\end{questions}
+\begin{solution}
+\khatwa{1. نوع المثلث $ACG$}
+الحرف $[CG]$ عمودي على الوجه العلوي $(ABCD)$ الذي يحوي $[AC]$، إذن $(CG)\perp(AC)$ والمثلث $ACG$ \colorbox{bxsol!15}{\textbf{قائم في $C$}}.
+\khatwa{2. حساب الطول $AG$}
+في المستطيل $ABCD$، $AB=8\,\mathrm{m}$ و $BC=6\,\mathrm{m}$، فحسب فيثاغورس:
+$AC = \sqrt{8^2+6^2} = \sqrt{100} = 10\,\mathrm{m}$.\\
+وفي المثلث القائم $ACG$ ($CG = 3\,\mathrm{m}$):
+\begin{align*}
+AG &= \sqrt{AC^2 + CG^2} = \sqrt{10^2 + 3^2}\\
+   &= \sqrt{109}\,\mathrm{m} \approx 10{,}44\,\mathrm{m}
+\end{align*}
+(لإنشائه بالمقياس $1\,\mathrm{cm}$ لكلّ $1\,\mathrm{m}$: نرسم زاوية قائمة في $C$ ضلعاها $AC=10\,\mathrm{cm}$ و $CG=3\,\mathrm{cm}$).
+\khatwa{3. حساب $CN$}
+في المثلث $ACG$ لدينا $(MN)\parallel(CG)$، فحسب \textbf{مبرهنة طالس}:
+\begin{align*}
+\dfrac{CN}{CA} &= \dfrac{GM}{GA} = \dfrac{1}{3}\\
+\implies CN &= \dfrac{1}{3}\times 10 = \dfrac{10}{3}\,\mathrm{m} \approx 3{,}33\,\mathrm{m}
+\end{align*}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تصغير مخروط دوران وحساب أبعاده بطريقتين]
+أصبح حجم مخروط دوران $4{,}5\pi\,\mathrm{cm}^3$ بتصغير معامله $k$.
+\begin{questions}
+\item ما معامل التصغير علماً بأنّ حجم المخروط الأصلي $36\pi\,\mathrm{cm}^3$؟
+\item جد ارتفاع المخروط قبل التصغير إذا علمت أنّ مساحة قاعدته تساوي $9\pi\,\mathrm{cm}^2$.
+\item جد ارتفاع المخروط بعد التصغير واحسب مساحة قاعدته بطريقتين.
+\end{questions}
+\begin{solution}
+\khatwa{1. معامل التصغير $k$}
+نسبة الحجمين تساوي $k^3$:
+\[
+k^3 = \dfrac{4{,}5\pi}{36\pi} = \dfrac{4{,}5}{36} = \dfrac{1}{8} = \left(\dfrac{1}{2}\right)^3 \implies k = \dfrac{1}{2} = 0{,}5
+\]
+\khatwa{2. ارتفاع المخروط الأصلي $h$}
+من قانون حجم المخروط $V = \dfrac{1}{3} B \times h$:
+\[
+36\pi = \dfrac{1}{3}\times 9\pi \times h = 3\pi h \implies h = \dfrac{36\pi}{3\pi} = 12\,\mathrm{cm}
+\]
+\khatwa{3. ارتفاع المخروط المصغّر $h'$ ومساحة قاعدته $B'$ بطريقتين}
+\begin{itemize}
+\item الارتفاع المصغّر: $h' = k\times h = 0{,}5\times 12 = 6\,\mathrm{cm}$.
+\item \textbf{الطريقة 1 (بمعامل المساحة $k^2$):} $B' = k^2\times B = (0{,}5)^2\times 9\pi = 2{,}25\pi\,\mathrm{cm}^2$.
+\item \textbf{الطريقة 2 (من قانون الحجم):} $B' = \dfrac{3V'}{h'} = \dfrac{3\times 4{,}5\pi}{6} = 2{,}25\pi\,\mathrm{cm}^2$.
+\end{itemize}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][مقطع هرم منتظم ومعامل التصغير]
+$ABCDE$ هرم قاعدته مربّع رأسه $E$ وارتفاعه $[EO]$ حيث $OE=5\,\mathrm{cm}$. قُطع هذا الهرم بمستوٍ يوازي قاعدته حيث $O'E = 2{,}6\,\mathrm{cm}$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.58,line cap=round]
+  \coordinate (A) at (-1.3,-0.2); \coordinate (D) at (-1.8,-1.0);
+  \coordinate (C) at (1.0,-1.0); \coordinate (B) at (1.5,-0.2);
+  \coordinate (O) at (-0.15,-0.6); \coordinate (E) at (-0.15,2.3);
+  \coordinate (Ap) at ($(E)!0.52!(A)$); \coordinate (Dp) at ($(E)!0.52!(D)$);
+  \coordinate (Cp) at ($(E)!0.52!(C)$); \coordinate (Bp) at ($(E)!0.52!(B)$);
+  \coordinate (Op) at ($(E)!0.52!(O)$);
+  \fill[ramiGray!30] (A)--(B)--(C)--(D)--cycle;
+  \fill[ramiTeal!25,draw=ramiTeal,thick] (Ap)--(Bp)--(Cp)--(Dp)--cycle;
+  \draw[ramiNavy,thick] (E)--(D)--(C)--(B)--(E) (E)--(C);
+  \draw[ramiNavy,dashed] (E)--(A)--(D) (A)--(B) (E)--(O) (A)--(C) (B)--(D);
+  \node[above,font=\tiny\bfseries] at (E){$E$};
+  \node[left,font=\tiny] at (A){$A$}; \node[below left,font=\tiny] at (D){$D$};
+  \node[below right,font=\tiny] at (C){$C$}; \node[right,font=\tiny] at (B){$B$};
+  \node[left,font=\tiny] at (Ap){$A'$}; \node[below,font=\tiny] at (Op){$O'$}; \node[below,font=\tiny] at (O){$O$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{questions}
+\item عيّن معامل تصغير الهرم المصغّر الناتج.
+\item احسب مساحة قاعدة الهرم المصغّر بدلالة مساحة قاعدة الهرم الأصلي، وحجم الهرم المصغّر بدلالة حجم الهرم الأصلي.
+\end{questions}
+\begin{solution}
+\begin{questions}
+\item معامل التصغير هو نسبة الارتفاعين: $k = \dfrac{O'E}{OE} = \dfrac{2{,}6}{5} = 0{,}52$.
+\item ليكن $\mathcal{A}$ مساحة قاعدة الهرم الأصلي و $V$ حجمه؛ للهرم المصغّر:
+  \begin{itemize}
+  \item مساحة القاعدة المصغّرة: $\mathcal{A}' = k^2\,\mathcal{A} = (0{,}52)^2\,\mathcal{A} = 0{,}2704\,\mathcal{A}$.
+  \item الحجم المصغّر: $V' = k^3\,V = (0{,}52)^3\,V = 0{,}140608\,V$.
+  \end{itemize}
+\end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][كرة مغمورة جزئياً بالماء]
+تُغمر كرة جزئياً كما هو موضّح في الشكل. نصف قطر الكرة $R_1 = 5\,\mathrm{cm}$، ونصف قطر الدائرة الظاهرة جرّاء تقاطع سطح الماء بالكرة $R_2 = 4\,\mathrm{cm}$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.58]
+  % حوض مكعب
+  \fill[ramiBlue!12] (-1.5,-1.5) rectangle (1.5,0.65);
+  \fill[ramiOrange!80] (0,0) circle (1.2);
+  \draw[ramiTeal,thick] (0,0.65) ellipse (1.0 and 0.22);
+  \draw[ramiNavy,thick] (-1.5,-1.5) rectangle (1.5,1.5);
+  \draw[ramiNavy,thick] (-1.5,1.5)--(-0.9,2.0)--(2.1,2.0)--(1.5,1.5);
+  \draw[ramiNavy,thick] (1.5,-1.5)--(2.1,-1.0)--(2.1,2.0);
+  \draw[ramiRed,thick] (0,0)--(0,0.65)--(1.0,0.65)--cycle;
+  \fill (0,0) circle (1.4pt) (0,0.65) circle (1.4pt);
+  \node[below left,font=\tiny\bfseries] at (0,0){$O$};
+  \node[above left,font=\tiny\bfseries] at (0,0.65){$H$};
+  \node[above,font=\tiny\bfseries] at (0.5,0.65){$R_2$};
+  \node[below right,font=\tiny\bfseries] at (0.5,0.32){$R_1$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{itemize}
+\item أوجد ارتفاع الجزء المغمور من الكرة.
+\end{itemize}
+\begin{solution}
+في المثلث القائم $OHM$ (حيث $OM=R_1=5\,\mathrm{cm}$ و $HM=R_2=4\,\mathrm{cm}$)، نطبّق \textbf{مبرهنة فيثاغورس}:
+\begin{align*}
+OH &= \sqrt{R_1^2 - R_2^2} = \sqrt{5^2 - 4^2}\\
+   &= \sqrt{25 - 16} = \sqrt{9} = 3\,\mathrm{cm}
+\end{align*}
+ولأنّ مستوى سطح الماء $H$ يقع \textbf{فوق المركز $O$} (غُمِر النصف السفلي بطول $R_1$ إضافةً إلى المسافة $OH$)، فإنّ ارتفاع الجزء المغمور هو:
+\[
+h = R_1 + OH = 5 + 3 = 8\,\mathrm{cm}
+\]
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][مستقيم المنتصفين وتصغير مثلث]
+$ABC$ مثلث. $E$ منتصف $[AC]$ و $F$ منتصف $[AB]$، و $K$ نقطة تقاطع $(EB)$ و $(FC)$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.68,line cap=round]
+  \coordinate (A) at (0,0); \coordinate (B) at (4.2,0); \coordinate (C) at (1.8,2.2);
+  \coordinate (F) at (2.1,0); \coordinate (E) at (0.9,1.1);
+  \coordinate (K) at (2.0,0.733);
+  \fill[ramiGold!35] (C)--(B)--(K)--cycle;
+  \fill[ramiOrange!40] (E)--(F)--(K)--cycle;
+  \draw[ramiNavy,thick] (A)--(B)--(C)--cycle (E)--(B) (F)--(C) (E)--(F);
+  \draw[ramiRed,dashed,thick] (K)--(2.52,1.52) node[midway,right,font=\tiny\bfseries]{$1{,}6\,\mathrm{cm}$};
+  \node[above right,font=\tiny\bfseries] at (2.9,1.25){$7\,\mathrm{cm}$};
+  \node[left,font=\tiny] at (A){$A$}; \node[right,font=\tiny] at (B){$B$};
+  \node[above,font=\tiny] at (C){$C$}; \node[above left,font=\tiny] at (E){$E$};
+  \node[below,font=\tiny] at (F){$F$}; \node[below left,font=\tiny] at (K){$K$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{questions}
+\item بيّن أنّ المثلث $EFK$ هو تصغير للمثلث $BCK$، وحدّد نسبة التصغير.
+\item احسب مساحة المثلث $EFK$ (علماً من الشكل أنّ $BC = 7\,\mathrm{cm}$ والارتفاع الموافق لـ $[BC]$ من $K$ هو $1{,}6\,\mathrm{cm}$).
+\end{questions}
+\begin{solution}
+\khatwa{1. إثبات التصغير وتعيين نسبته}
+في المثلث $ABC$، النقطتان $E$ و $F$ منتصفا الضلعين $[AC]$ و $[AB]$، إذن حسب \textbf{خاصية مستقيم المنتصفين}:
+\[
+(EF)\parallel(BC) \quad\text{و}\quad EF = \dfrac{1}{2}\,BC
+\]
+وبتطبيق \textbf{مبرهنة طالس} في المثلثين المتقابلين بالرأس $K$:
+$\dfrac{KE}{KB} = \dfrac{KF}{KC} = \dfrac{EF}{BC} = \dfrac{1}{2}$ (والزوايا المتناظرة متقايسة). إذن $EFK$ تصغير لـ $BCK$ بنسبته $k = \dfrac{1}{2} = 0{,}5$.
+\khatwa{2. حساب مساحة المثلث $EFK$}
+أوّلاً نحسب مساحة $BCK$: $\mathcal{A}_{BCK} = \dfrac{7 \times 1{,}6}{2} = 5{,}6\,\mathrm{cm}^2$. ومنه مساحة $EFK$:
+\begin{align*}
+\mathcal{A}_{EFK} &= k^2 \times \mathcal{A}_{BCK} = \left(\dfrac{1}{2}\right)^2 \times 5{,}6\\
+                  &= \dfrac{5{,}6}{4} = 1{,}4\,\mathrm{cm}^2
+\end{align*}
+\end{solution}
+\end{exercice}
+
+\souspartie{ثانياً: الوضعيات الإدماجية}
+
+\begin{exercice}[][مساحة القارّات على الكرة الأرضية]
+تغطّي البحار والمحيطات حوالي $70\%$ من مساحة سطح الكرة الأرضية. إذا اعتبرنا أنّ الأرض كروية الشكل نصف قطرها $6730\,\mathrm{km}$:
+\begin{itemize}
+\item احسب المساحة التي تغطّيها القارّات بالكيلومتر المربّع (مدوّرة إلى الوحدة).
+\end{itemize}
+\begin{solution}
+المساحة الكلية للكرة الأرضية هي $A = 4\pi R^2 = 4\pi \times 6730^2 = 181\,171\,600\,\pi\,\mathrm{km}^2$.\\
+بما أنّ البحار تغطّي $70\%$، فإنّ القارّات تغطّي $100\% - 70\% = 30\%$ من المساحة الكلية:
+\[
+A_{\text{القارّات}} = 0{,}30 \times 181\,171\,600\,\pi \approx 170\,750\,210\,\mathrm{km}^2
+\]
+(وإذا أُخذت القيمة المقرّبة $\pi \approx 3{,}14$ نجد $170\,663\,647\,\mathrm{km}^2$).
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الإناء نصف الكروي والوعاء الأسطواني]
+إناء نصف كروي الشكل مملوء بالماء؛ عندما نسكب هذا الماء في وعاء أسطواني الشكل له نفس القطر $d$، يرتفع الماء بـ $2{,}5\,\mathrm{cm}$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.58]
+  \fill[ramiGold!60] (-1.0,0) arc (180:360:1.0) -- cycle;
+  \fill[ramiBlue!25] (0,0) ellipse (1.0 and 0.25);
+  \draw[ramiNavy,thick] (-1.0,0) arc (180:360:1.0);
+  \draw[ramiNavy,thick] (0,0) ellipse (1.0 and 0.25);
+  \draw[<->,ramiRed] (-1.0,0.45)--(1.0,0.45) node[midway,above,font=\tiny]{$d$};
+  \draw[->,ramiTeal,thick] (1.2,-0.2)--(1.9,-0.2);
+  \begin{scope}[shift={(3.2,-0.8)}]
+    \fill[ramiBlue!28] (-1.0,0) rectangle (1.0,0.65);
+    \draw[ramiNavy,thick] (-1.0,0)--(-1.0,1.7) (1.0,0)--(1.0,1.7);
+    \draw[ramiNavy,thick] (0,1.7) ellipse (1.0 and 0.24);
+    \draw[ramiNavy,thick] (-1.0,0) arc (180:360:1.0 and 0.24);
+    \draw[ramiBlue,thick] (0,0.65) ellipse (1.0 and 0.22);
+    \draw[<->,ramiRed] (-1.2,0)--(-1.2,0.65) node[midway,left,font=\tiny]{$2{,}5\,\mathrm{cm}$};
+    \node[below,font=\tiny] at (0,-0.28){$d$};
+  \end{scope}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{questions}
+\item احسب قطر الوعاء $d$.
+\item احسب بالسنتيلتر كمّية الماء المحتوى في الإناء.
+\end{questions}
+\begin{solution}
+\khatwa{1. حساب قطر الوعاء $d$}
+ليكن $r$ نصف القطر المشترك ($d = 2r$). حجم الماء نفسه في الإناءين:
+\[
+\dfrac{2}{3}\pi r^3 = \pi r^2 h \implies \dfrac{2}{3} r = h = 2{,}5
+\]
+ومنه $r = \dfrac{3}{2}\times 2{,}5 = 3{,}75\,\mathrm{cm}$، إذن القطر $d = 2r = 7{,}5\,\mathrm{cm}$.
+\khatwa{2. كمّية الماء بالسنتيلتر ($\mathrm{cL}$)}
+\[
+V = \pi r^2 h = \pi \times (3{,}75)^2 \times 2{,}5 \approx 110{,}45\,\mathrm{cm}^3
+\]
+وبما أنّ $1\,\mathrm{cL} = 10\,\mathrm{cm}^3$، فإنّ $V \approx \dfrac{110{,}45}{10} \approx 11{,}04\,\mathrm{cL}$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][مساحة وحجم كرة القدم بدلالة $\pi$]
+قطر كرة القدم $24\,\mathrm{cm}$.
+\begin{itemize}
+\item احسب مساحة وحجم الكرة بدلالة $\pi$.
+\end{itemize}
+\begin{solution}
+نصف القطر $R = \dfrac{24}{2} = 12\,\mathrm{cm}$:
+\begin{itemize}
+\item \textbf{المساحة:} $A = 4\pi R^2 = 4\pi (12)^2 = 576\pi\,\mathrm{cm}^2$.
+\item \textbf{الحجم:} $V = \dfrac{4}{3}\pi R^3 = \dfrac{4}{3}\pi (12)^3 = 2304\pi\,\mathrm{cm}^3$.
+\end{itemize}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][حجم هرم خفرع]
+هرم خفرع بمصر هو هرم منتظم قاعدته على شكل مربّع طول ضلعه $215\,\mathrm{m}$ وارتفاعه $143\,\mathrm{m}$.
+\begin{itemize}
+\item احسب حجم الهرم (أعطِ الناتج بالتقريب إلى $0{,}1$).
+\end{itemize}
+\begin{solution}
+مساحة القاعدة المربّعة $B = 215^2 = 46\,225\,\mathrm{m}^2$، ومنه الحجم:
+\begin{align*}
+V &= \dfrac{1}{3}\,B\times h = \dfrac{46\,225 \times 143}{3}\\
+  &= \dfrac{6\,610\,175}{3} \approx 2\,203\,391{,}7\,\mathrm{m}^3
+\end{align*}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][غمر كرية حديدية في حوض أسطواني]
+نضع كرية من حديد نصف قطرها $6\,\mathrm{cm}$ في حوض مائي أسطواني الشكل نصف قطر قاعدته $R = 8\,\mathrm{cm}$ (كما في الشكل).
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.52]
+  \fill[ramiBlue!22] (-1.1,-1.0) rectangle (1.1,0.5);
+  \fill[ramiGold!85!orange,draw=ramiNavy] (0,-0.45) circle (0.55);
+  \draw[ramiNavy,thick] (-1.1,-1.0)--(-1.1,1.3) (1.1,-1.0)--(1.1,1.3);
+  \draw[ramiNavy,thick] (0,1.3) ellipse (1.1 and 0.24);
+  \draw[ramiNavy,thick] (-1.1,-1.0) arc (180:360:1.1 and 0.24);
+  \draw[ramiBlue,thick] (0,0.5) ellipse (1.1 and 0.22);
+  \draw[ramiRed,thick] (0,-1.0)--(1.1,-1.0);
+  \node[above,font=\tiny\bfseries] at (0.55,-1.0){$8\,\mathrm{cm}$};
+  \draw[<->,ramiRed] (1.3,-0.1)--(1.3,0.5) node[midway,right,font=\tiny\bfseries]{$h$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{itemize}
+\item أوجد ارتفاع الماء المزاح $h$ إذا علمت أنّ الكرية غُمرت كلياً.
+\end{itemize}
+\begin{solution}
+حجم الماء المزاح (حجم أسطوانة نصف قطرها $R=8\,\mathrm{cm}$ وارتفاعها $h$) يساوي حجم الكرية الحديدية ($r=6\,\mathrm{cm}$):
+\begin{align*}
+V_{\text{كرية}} &= \dfrac{4}{3}\pi (6)^3 = 288\pi\,\mathrm{cm}^3\\
+\pi R^2 h &= 64\pi h = 288\pi \implies h = \dfrac{288}{64} = 4{,}5\,\mathrm{cm}
+\end{align*}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][كتلة جلّة مكبّرة من نفس المادّة]
+جلّة قطرها $10\,\mathrm{cm}$، كتلتها $150\,\mathrm{g}$.
+\begin{itemize}
+\item ما هي كتلة جلّة مصنوعة من نفس المادّة والتي نصف قطرها $15\,\mathrm{cm}$؟
+\end{itemize}
+\begin{solution}
+نصف قطر الجلّة الأولى هو $R_1 = \dfrac{10}{2} = 5\,\mathrm{cm}$، ونصف قطر الثانية $R_2 = 15\,\mathrm{cm}$. معامل التكبير هو $k = \dfrac{15}{5} = 3$.\\
+لأنّ الجلّتين من نفس المادّة، فالكتلة تتناسب طرداً مع الحجم فتُضرب في $k^3 = 3^3 = 27$:
+\[
+m_2 = 27 \times 150 = 4050\,\mathrm{g} = 4{,}05\,\mathrm{kg}
+\]
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][خزّان الماء والمسبح (الحجوم والدوال)]
+تمّ بناء خزّان للماء على شكل أسطوانة دورانية نصف قطر قاعدتها $5\,\mathrm{m}$ وارتفاعها $4\,\mathrm{m}$ لتزويد مسبح على شكل متوازي مستطيلات بُعدا قاعدته $20\,\mathrm{m}$ و $6\,\mathrm{m}$ وارتفاعه $2\,\mathrm{m}$.
+\begin{questions}
+\item احسب سعة كلّ من الخزّان والمسبح (نأخذ $\pi = 3{,}14$).
+\item إذا علمت أنّ الخزّان مملوء تماماً والمسبح فارغ تماماً وتدفّق الماء في المسبح هو $12\,\mathrm{m}^3$ في الساعة ($12\,\mathrm{m}^3/\mathrm{h}$)، احسب كمّية الماء المتدفّقة في المسبح وكمّية الماء المتبقية في الخزّان بعد مرور ثلاث ساعات.
+\item نفرض أنّ الخزّان مملوء (سعته $314\,\mathrm{m}^3$) والمسبح فارغ. نسمّي $f(x)$ كمّية الماء المتبقية في الخزّان و $g(x)$ كمّية الماء المتدفّقة في المسبح بالمتر المكعّب بعد مرور $x$ ساعة. أوجد العبارة $g(x)$ ثمّ استنتج العبارة $f(x)$ بدلالة $x$.
+\item نعتبر الدالتين $f$ و $g$ حيث $f(x) = 314 - 12x$ و $g(x) = 12x$:
+  \begin{harfs}
+  \item ارسم التمثيل البياني لكلّ من $f$ و $g$ في معلم متعامد ومتجانس $(O\,;\,\vec{i},\vec{j})$ (يؤخذ $1\,\mathrm{cm}$ يمثّل $4\,\mathrm{h}$ على محور الفواصل و $1\,\mathrm{cm}$ يمثّل $50\,\mathrm{m}^3$ على محور التراتيب).
+  \item أوجد الوقت المستغرق لملء المسبح.
+  \item حلّ المعادلة $f(x) = g(x)$، وماذا يمثّل حلّ هذه المعادلة؟
+  \end{harfs}
+\end{questions}
+\begin{solution}
+\khatwa{1. سعة الخزّان والمسبح}
+\begin{itemize}
+\item الخزّان (أسطوانة): $V_1 = \pi r^2 h = 3{,}14 \times 5^2 \times 4 = 314\,\mathrm{m}^3$.
+\item المسبح (متوازي مستطيلات): $V_2 = 20 \times 6 \times 2 = 240\,\mathrm{m}^3$.
+\end{itemize}
+\khatwa{2. بعد مرور $3$ ساعات}
+كمّية الماء المتدفّقة في المسبح: $12\times 3 = 36\,\mathrm{m}^3$؛ والمتبقية في الخزّان: $314 - 36 = 278\,\mathrm{m}^3$.
+\khatwa{3. العبارتان $g(x)$ و $f(x)$}
+$g(x) = 12x$ و $f(x) = 314 - 12x$.
+\khatwa{4. التمثيل البياني، زمن الملء وتساوي الكمّيتين}
+أ) التمثيل البياني (للمستقيمين على المجال $0\le x\le 20$):
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.4cm,height=3.6cm,
+  axis lines=middle,xlabel={\tiny $x\,(\mathrm{h})$},ylabel={\tiny $V\,(\mathrm{m}^3)$},
+  ylabel style={at={(axis description cs:0.0,1.02)},anchor=south},
+  xmin=0,xmax=24,ymin=0,ymax=340,
+  xtick={0,4,8,12,16,20},ytick={0,50,100,150,200,250,300},
+  tick label style={font=\tiny},grid=both,grid style={gray!25,very thin}
+]
+  \addplot[ramiBlue,line width=1.2pt,domain=0:20] {314-12*x};
+  \addplot[ramiOrange,line width=1.2pt,domain=0:20] {12*x};
+  \draw[ramiTeal,dashed] (axis cs:13.08,0)|-(axis cs:0,157);
+  \fill[ramiRed] (axis cs:13.08,157) circle (1.8pt);
+  \node[ramiBlue,font=\tiny\bfseries] at (axis cs:7.5,255){$f(x)$};
+  \node[ramiOrange,font=\tiny\bfseries] at (axis cs:17.5,235){$g(x)$};
+\end{axis}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+ب) يمتلئ المسبح عندما $g(x) = 240$؛ أي $12x = 240$، ومنه $x = 20\,\mathrm{h}$.\\
+ج) نحلّ المعادلة $314 - 12x = 12x$، أي $24x = 314$، ومنه $x = \dfrac{157}{12} \approx 13{,}08\,\mathrm{h}$ أي $13\,\mathrm{h}\;05\,\mathrm{min}$. يمثّل هذا الحلّ اللحظة التي \textbf{تتساوى فيها كمّية الماء المتبقية في الخزّان مع كمّية الماء في المسبح} ($157\,\mathrm{m}^3$ في كلّ منهما).
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

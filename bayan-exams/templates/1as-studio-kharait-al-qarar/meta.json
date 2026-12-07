@@ -1,0 +1,21 @@
+{
+  "lang": "ar",
+  "difficulty": 2,
+  "design": "classique",
+  "duration": "ساعة",
+  "id": "1as-studio-kharait-al-qarar",
+  "title": "سلسلة «خرائط القرار» — لعبة وشيفرة وحديقة وثقب",
+  "level": "1AS",
+  "stream": "جذع مشترك علوم وتكنولوجيا",
+  "term": 2,
+  "type": "سلسلة تمارين",
+  "chapters": [
+    "الدوال المرجعية"
+  ],
+  "summary": "أربع محطات استدلال: لعبة آلتين لا يخسر فيها أحد اللاعبين، شيفرة وسطر خاطئ، حديقة بشرطين، وآلة مركّبة في منحناها ثقب.",
+  "open": true,
+  "main": "sujet.tex",
+  "engine": "xelatex",
+  "reviewed": true,
+  "corrigeToggle": "\\def\\BayanSol{1}"
+}

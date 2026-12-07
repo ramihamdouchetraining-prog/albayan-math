@@ -1,0 +1,73 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[classique]{bayan-exam}
+\theme[2E7D32]{1B3A5C}
+
+\etablissement{..............................}
+\enseignant{أستاذ المادة}
+\anneescolaire{2027/2026}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعة واحدة}
+\titre{الفرض الأول للفصل الأول في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{exercice}[8][القاسم المشترك الأكبر وتبليط قاعة]
+\begin{questions}
+  \item هل العددان $1071$ و $462$ أوليان فيما بينهما؟ علّل بحساب $\PGCD(1071\,;\,462)$.
+  \item اكتب الكسر $\dfrac{462}{1071}$ على شكل كسر غير قابل للاختزال.
+  \item أرضية قاعة مستطيلة بُعداها $10{,}71\,\mathrm{m}$ و $4{,}62\,\mathrm{m}$، نريد تبليطها ببلاطات مربعة متماثلة دون قص، بأكبر ضلع ممكن.
+  \begin{harfs}
+    \item ما هو طول ضلع البلاطة بالسنتيمتر؟
+    \item كم بلاطة نحتاج؟
+  \end{harfs}
+\end{questions}
+\begin{solution}
+  \khatwa{خوارزمية إقليدس:}
+  $1071=2\times462+147$ \pts{0.5} ، $462=3\times147+21$ \pts{0.5} ، $147=7\times21+0$ \pts{0.5}\\
+  $\PGCD(1071\,;\,462)=21\neq 1$، إذن العددان ليسا أوليين فيما بينهما. \pts{1}
+  \khatwa{الاختزال:}
+  $\dfrac{462}{1071}=\dfrac{462\div21}{1071\div21}=\dfrac{22}{51}$ \pts{1.5}
+  \khatwa{التبليط (نحوّل إلى السنتيمتر: $1071\,\mathrm{cm}$ و $462\,\mathrm{cm}$):}
+  أ) ضلع البلاطة يقسم البعدين معاً وهو أكبر ما يمكن: $\PGCD=21\,\mathrm{cm}$. \pts{2}\\
+  ب) $1071\div21=51$ بلاطة طولاً و $462\div21=22$ عرضاً \pts{1}، أي $51\times22=1122$ بلاطة. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[8][الجذور التربيعية والمرافق]
+نعتبر: \quad $C=2\sqrt{45}-\sqrt{20}+\sqrt{80}$ ، \quad $D=\left(\sqrt5+2\right)\left(\sqrt5-2\right)$ ، \quad $F=\left(\sqrt5+1\right)^2$.
+\begin{questions}
+  \item اكتب $C$ على الشكل $a\sqrt5$ حيث $a$ عدد طبيعي.
+  \item احسب $D$. ماذا تستنتج عن مقلوب العدد $\sqrt5+2$؟
+  \item انشر $F$ واكتبه على الشكل $m+n\sqrt5$.
+  \item بيّن أن $\dfrac{C}{2\sqrt5}$ عدد طبيعي.
+\end{questions}
+\begin{solution}
+  \khatwa{تبسيط $C$:}
+  $C=2\times3\sqrt5-2\sqrt5+4\sqrt5$ \pts{1} $=8\sqrt5$ \pts{1}
+  \khatwa{حساب $D$:}
+  $D=\left(\sqrt5\right)^2-2^2=5-4=1$ \pts{1}\\
+  بما أن $\left(\sqrt5+2\right)\left(\sqrt5-2\right)=1$ فإن مقلوب $\sqrt5+2$ هو $\sqrt5-2$. \pts{1}
+  \khatwa{نشر $F$:}
+  $F=5+2\sqrt5+1=6+2\sqrt5$ \pts{2}
+  \khatwa{النسبة:}
+  $\dfrac{C}{2\sqrt5}=\dfrac{8\sqrt5}{2\sqrt5}=4$، وهو عدد طبيعي. \pts{2}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4][القوى والكتابة العلمية]
+\begin{questions}
+  \item احسب $G=\dfrac{3\times10^{5}\times4\times10^{-2}}{6\times10^{2}}$ وأعط النتيجة على الشكل العشري.
+  \item اكتب $H=\left(2^{3}\right)^{2}\times2^{-4}$ على شكل قوة للعدد $2$ ثم احسبه.
+\end{questions}
+\begin{solution}
+  \khatwa{حساب $G$:}
+  $G=\dfrac{12\times10^{3}}{6\times10^{2}}=2\times10^{1}$ \pts{1} $=20$ \pts{1}
+  \khatwa{حساب $H$:}
+  $H=2^{6}\times2^{-4}=2^{2}$ \pts{1} $=4$ \pts{1}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

@@ -1,0 +1,123 @@
+% مكتبة البيان للمواضيع — كتيّب — صرّف بـ XeLaTeX
+\documentclass[livret]{bayan-exam}
+\theme[FFB300]{1565C0}
+
+\etablissement{متوسطة ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{السنة الرابعة متوسط}
+\axe{كل ما تحتاجه لشهادة التعليم المتوسط: ملخصات وأمثلة محلولة}
+\titre{دليل المراجعة للـ BEM}
+
+\begin{document}
+\couverture[{\begin{scope}[scale=0.62]
+  \coordinate (A) at (-4,-2); \coordinate (B) at (4,-2); \coordinate (C) at (1.4,3.6);
+  \fill[bxmain!10] (A)--(B)--(C)--cycle; \draw[very thick,bxmain] (A)--(B)--(C)--cycle;
+  \draw[very thick,bxaccent] ($(A)!0.5!(C)$)--($(B)!0.5!(C)$);
+  \draw[thick] (6,-2) rectangle (9,1) (6,1)--(7,2)--(10,2)--(9,1) (10,2)--(10,-1)--(9,-2);
+  \draw[thick,bxmain] (-9,-2) circle (2.2); \draw (-11.2,-2)--(-6.8,-2);
+\end{scope}}]
+
+\sommaire
+
+\partie{الأعداد والحساب}
+\begin{propriete}[القاسم المشترك الأكبر]
+خوارزمية إقليدس: $\operatorname{PGCD}(a;b)=\operatorname{PGCD}(b;r)$ حيث $r$ باقي قسمة $a$ على $b$؛ آخر باقٍ غير معدوم هو $\operatorname{PGCD}$.
+يكون الكسر غير قابل للاختزال إذا كان $\operatorname{PGCD}$ البسط والمقام يساوي $1$.
+\end{propriete}
+\begin{propriete}[الجذور والقوى]
+$\sqrt{ab}=\sqrt a\sqrt b$ ، $\sqrt{\dfrac ab}=\dfrac{\sqrt a}{\sqrt b}$ ؛ \ $a^m\times a^n=a^{m+n}$ ، $\dfrac{a^m}{a^n}=a^{m-n}$ ، $\left(a^m\right)^n=a^{mn}$.
+\end{propriete}
+\begin{exemple}
+$\sqrt{72}-3\sqrt8+\sqrt{50}=6\sqrt2-6\sqrt2+5\sqrt2=5\sqrt2$ ؛ \ $\dfrac{3}{\sqrt3}=\sqrt3$.
+\end{exemple}
+
+\partie{الحساب الحرفي}
+\begin{propriete}[المتطابقات الشهيرة]
+$(a+b)^2=a^2+2ab+b^2$ ، \ $(a-b)^2=a^2-2ab+b^2$ ، \ $(a-b)(a+b)=a^2-b^2$.
+\end{propriete}
+\begin{methode}[التحليل]
+نبحث عن عامل مشترك، أو نتعرّف على متطابقة شهيرة (خاصة الفرق بين مربعين).
+\end{methode}
+\begin{exemple}
+$(x+2)^2-9=(x+2-3)(x+2+3)=(x-1)(x+5)$ ؛ \ $(2x+1)(x-3)-(2x+1)(4-x)=(2x+1)(2x-7)$.
+\end{exemple}
+
+\partie{المعادلات والمتراجحات والجمل}
+\begin{propriete}[معادلة جداء معدوم]
+$A\times B=0$ معناه $A=0$ أو $B=0$.
+\end{propriete}
+\begin{remarque}
+عند ضرب أو قسمة طرفي متراجحة على عدد \textbf{سالب} نغيّر اتجاهها.
+\end{remarque}
+\begin{methode}[جملة معادلتين]
+بالتعويض (نعبّر عن مجهول بدلالة الآخر) أو بالجمع (نضرب لتتعاكس معاملات أحد المجهولين). نتحقق دائماً من الحل.
+\end{methode}
+
+\partie{الدوال الخطية والتآلفية}
+\cotecote{0.6}{%
+\begin{definition}
+الدالة الخطية: $f(x)=ax$ (تمثيلها مستقيم يشمل المبدأ). \ الدالة التآلفية: $g(x)=ax+b$.
+\end{definition}
+\begin{propriete}[المعامل]
+$a=\dfrac{g(x_2)-g(x_1)}{x_2-x_1}$ ، و $b=g(0)$ (الترتيب عند المبدأ).
+\end{propriete}
+\begin{remarque}
+زيادة بنسبة $t\%$ تقابل الدالة الخطية $x\mapsto\left(1+\frac t{100}\right)x$.
+\end{remarque}}{%
+\begin{LTR}\begin{tikzpicture}[scale=0.5]
+  \bxrepere{-2}{4}{-2}{5}
+  \draw[very thick,bxmain] (-1,-2)--(2.5,5) node[left,font=\tiny]{$f(x)=2x$};
+  \draw[very thick,bxaccent] (-2,2)--(4,-1) node[above,font=\tiny]{$g(x)=-\frac x2+1$};
+\end{tikzpicture}\end{LTR}}
+
+\partie{الإحصاء}
+\begin{propriete}[المؤشرات]
+المتوسط $\overline{x}=\dfrac{\sum n_ix_i}{N}$ ؛ الوسيط: القيمة التي تقسم السلسلة المرتبة إلى جزأين متساويين ؛ المدى: أكبر قيمة ناقص أصغرها.
+\end{propriete}
+
+\partie{الهندسة المستوية}
+\cotecote{0.58}{%
+\begin{theoreme}[فيثاغورس وعكسها]
+$ABC$ قائم في $A$ \ $\iff$ \ $BC^2=AB^2+AC^2$.
+\end{theoreme}
+\begin{theoreme}[طاليس]
+إذا كان $(MN)\parallel(BC)$ فإن $\dfrac{AM}{AB}=\dfrac{AN}{AC}=\dfrac{MN}{BC}$.\par
+\textbf{العكسية:} إذا تساوت النسبتان والنقط في نفس الترتيب فالمستقيمان متوازيان.
+\end{theoreme}}{%
+\begin{LTR}\begin{tikzpicture}[scale=0.6]
+  \coordinate (A) at (0,4); \coordinate (B) at (-2.5,0); \coordinate (C) at (3,0);
+  \coordinate (M) at ($(A)!0.45!(B)$); \coordinate (N) at ($(A)!0.45!(C)$);
+  \fill[bxmain!8] (A)--(B)--(C)--cycle; \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[very thick,bxaccent] (M)--(N);
+  \foreach \p/\q in {A/above,B/left,C/right,M/left,N/right}\node[\q,font=\small] at (\p){$\p$};
+\end{tikzpicture}\end{LTR}}
+\begin{propriete}[حساب المثلثات]
+$\cos=\dfrac{\text{المجاور}}{\text{الوتر}}$ ، $\sin=\dfrac{\text{المقابل}}{\text{الوتر}}$ ، $\tan=\dfrac{\text{المقابل}}{\text{المجاور}}$ ، \ $\cos^2x+\sin^2x=1$.
+\end{propriete}
+\begin{propriete}[الأشعة والانسحاب]
+صورة $M$ بالانسحاب الذي شعاعه $\vect{AB}$ هي $M'$ حيث $\vect{MM'}=\vect{AB}$. \ $\vect{AB}+\vect{BC}=\vect{AC}$ (علاقة شال).
+\end{propriete}
+
+\partie{الهندسة في الفضاء}
+\begin{center}\renewcommand\arraystretch{1.5}
+\begin{tabular}{|l|c|}\hline
+\rowcolor{bxmain!12}المجسم & الحجم\\\hline
+موشور قائم، أسطوانة & مساحة القاعدة $\times$ الارتفاع\\\hline
+هرم، مخروط & $\dfrac13\times$ مساحة القاعدة $\times$ الارتفاع\\\hline
+كرة نصف قطرها $r$ & $\dfrac43\pi r^3$ ، والمساحة $4\pi r^2$\\\hline
+\end{tabular}
+\end{center}
+\begin{remarque}
+تكبير أبعاد مجسم بنسبة $k$ يضرب المساحات في $k^2$ والحجوم في $k^3$.
+\end{remarque}
+
+\partie{نصائح ليوم الامتحان}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item اقرأ الموضوع كاملاً وابدأ بالتمرين الذي تتقنه أكثر.
+  \item في الوضعية الإدماجية: استخرج المعطيات، رتّب الخطوات، واكتب جملة جواب لكل سؤال.
+  \item تحقق من الوحدات ومن معقولية النتائج، وراجع الحسابات في آخر ربع ساعة.
+\end{itemize}
+
+\finsujet
+\end{document}

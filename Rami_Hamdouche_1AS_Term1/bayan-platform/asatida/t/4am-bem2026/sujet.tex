@@ -1,0 +1,188 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[cadre]{bayan-exam}
+
+\etablissement{الديوان الوطني للامتحانات والمسابقات}
+\enseignant{شهادة التعليم المتوسط — موضوع رسمي}
+\anneescolaire{2026/2025}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعتان}
+\titre{شهادة التعليم المتوسط — دورة ماي 2026 — مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{center}\bfseries\large الجزء الأول (12 نقطة)\end{center}
+
+\begin{exercice}[3][القاسم المشترك والجذور وتنطيق المقام]
+$A$، $B$ و $C$ أعداد حيث:
+\[
+A = \PGCD(77\,;\,65)\text{،}\quad C = \frac{\sqrt{5} + 4}{\sqrt{5}} \quad\text{و}\quad B = \sqrt{48} - \sqrt{75} + \sqrt{147}
+\]
+\begin{questions}
+  \item احسب العدد $A$، ماذا تستنتج بالنسبة للعددين $77$ و $65$؟
+  \item اكتب $B$ على الشكل $a\sqrt{3}$ حيث $a$ عدد طبيعي.
+  \item اكتب $C$ على شكل نسبة مقامها عدد ناطق.
+\end{questions}
+\begin{solution}
+  \khatwa{1. حساب $A = \PGCD(77\,;\,65)$ والاستنتاج:}
+  $77 = 65 \times 1 + 12$؛ $65 = 12 \times 5 + 5$؛ $12 = 5 \times 2 + 2$؛ $5 = 2 \times 2 + 1$؛ $2 = 1 \times 2 + 0 \implies A = 1$. \pts{1.0}\\
+  نستنتج أنّ العددين $77$ و $65$ أوليّان فيما بينهما. \pts{0.25}\\
+  \khatwa{2. كتابة $B$ على الشكل $a\sqrt{3}$:}
+  $B = \sqrt{16 \times 3} - \sqrt{25 \times 3} + \sqrt{49 \times 3} = 4\sqrt{3} - 5\sqrt{3} + 7\sqrt{3} = 6\sqrt{3}$ (حيث $a = 6$). \pts{1.0}\\
+  \khatwa{3. تنطيق مقام العدد $C$:}
+  $C = \dfrac{(\sqrt{5} + 4)\sqrt{5}}{\sqrt{5} \times \sqrt{5}} = \dfrac{5 + 4\sqrt{5}}{5}$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][النشر والتحليل وحلّ معادلة جداء معدوم]
+$E$ عبارة جبرية حيث: $E = (2x + 3)^2 - 4x(2x + 3)$.
+\begin{questions}
+  \item تحقّق بالنشر والتبسيط أنّ: $E = 9 - 4x^2$.
+  \item حلّل العبارة $E$ إلى جداء عاملين من الدرجة الأولى.
+  \item حلّ المعادلة: $(3 + 2x)(3 - 2x) = 0$.
+\end{questions}
+\begin{solution}
+  \khatwa{1. التحقّق بالنشر والتبسيط من $E = 9 - 4x^2$:}
+  $E = (4x^2 + 12x + 9) - (8x^2 + 12x) = 4x^2 + 12x + 9 - 8x^2 - 12x = 9 - 4x^2$. \pts{1.0}\\
+  \khatwa{2. تحليل العبارة $E$:}
+  $E = (2x + 3)\big[(2x + 3) - 4x\big] = (2x + 3)(3 - 2x)$. \pts{1.0}\\
+  \khatwa{3. حلّ المعادلة $(3 + 2x)(3 - 2x) = 0$:}
+  إمّا $3 + 2x = 0 \implies x = -\dfrac{3}{2}$، أو $3 - 2x = 0 \implies x = \dfrac{3}{2}$.\\
+  للمعادلة حلّان هما: $-\dfrac{3}{2}$ و $\dfrac{3}{2}$. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[2][النسب المثلثية وخاصية طالس]
+\cotecote{0.62}{%
+(الشكل مرسوم بأطوال غير حقيقية لا يُطلب إعادة رسمه على ورقة الإجابة).\\
+$EFG$ مثلث قائم في $E$ حيث: $GF = 12\,\mathrm{cm}$ و $\sin\widehat{EGF} = \dfrac{3}{4}$.\\
+$M$ و $N$ نقطتان من القطعتين $[GF]$ و $[EF]$ على الترتيب حيث: $(MN)$ عمودي على $(EF)$.
+\begin{questions}
+  \item بيّن أنّ: $EF = 9\,\mathrm{cm}$.
+  \item بيّن أنّ: $3FM = 4FN$.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.72,line cap=round,line join=round]
+  \coordinate (E) at (0,0);
+  \coordinate (F) at (3.6,0);
+  \coordinate (G) at (0,2.7);
+  \coordinate (N) at (1.5,0);
+  \coordinate (M) at (1.5,1.575);
+  \fill[bxmain!7] (E)--(F)--(G)--cycle;
+  \draw[bxmain,thick] (E)--(F)--(G)--cycle;
+  \draw[bxsol,thick] (M)--(N);
+  \rRight{G}{E}{F} \rRight{M}{N}{F}
+  \node[below left,font=\scriptsize\bfseries,bxmain] at (E) {$E$};
+  \node[below right,font=\scriptsize\bfseries,bxmain] at (F) {$F$};
+  \node[above left,font=\scriptsize\bfseries,bxmain] at (G) {$G$};
+  \node[above right,font=\scriptsize\bfseries,bxsol] at (M) {$M$};
+  \node[below,font=\scriptsize\bfseries,bxsol] at (N) {$N$};
+  \draw[<->,bxgrid!60!black,thin] (0.30,2.98)--(3.90,0.28) node[midway,above right=1pt,font=\scriptsize\bfseries,bxmain]{$12\,\mathrm{cm}$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  \khatwa{1. تبيان أنّ $EF = 9\,\mathrm{cm}$:}
+  في المثلث $EFG$ القائم في $E$: $\sin\widehat{EGF} = \dfrac{EF}{GF} \implies \dfrac{3}{4} = \dfrac{EF}{12} \implies EF = \dfrac{3 \times 12}{4} = 9\,\mathrm{cm}$. \pts{1.0}\\
+  \khatwa{2. تبيان أنّ $3FM = 4FN$:}
+  لدينا $(MN) \perp (EF)$ و $(GE) \perp (EF)$، إذن $(MN) \parallel (GE)$. \pts{0.25}\\
+  بتطبيق خاصية طالس في المثلث $EFG$: $\dfrac{FN}{FE} = \dfrac{FM}{FG} \implies \dfrac{FN}{9} = \dfrac{FM}{12} \implies 12FN = 9FM \implies 4FN = 3FM$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4][المعالم والأشعة وإثبات المستطيل]
+المستوي منسوب إلى معلم متعامد ومتجانس $(O\,;\,\vec{i},\vec{j})$.
+\begin{questions}
+  \item علّم النقط $A(4\,;\,1)$، $B(2\,;\,4)$، $C(-4\,;\,0)$ و $D(-2\,;\,-3)$.
+  \item احسب مركّبتَي كلّ من الشعاعين $\vect{AB}$ و $\vect{DC}$. ماذا تلاحظ؟
+  \item احسب الطولين $AC$ و $BD$.
+  \item ما نوع الرباعي $ABCD$؟ برّر إجابتك.
+\end{questions}
+\begin{solution}
+  \khatwa{1. تعليم النقط في المعلم:}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.35,line cap=round]
+    \rAxes{-5}{5}{-4}{5}
+    \coordinate (A) at (4,1);
+    \coordinate (B) at (2,4);
+    \coordinate (C) at (-4,0);
+    \coordinate (D) at (-2,-3);
+    \draw[bxmain,thick] (A)--(B)--(C)--(D)--cycle;
+    \draw[bxgrid,dashed] (A)--(C) (B)--(D);
+    \rRight{A}{B}{C}
+    \rPt[bxmain]{A}{right}{A}
+    \rPt[bxmain]{B}{above}{B}
+    \rPt[bxmain]{C}{left}{C}
+    \rPt[bxmain]{D}{below}{D}
+  \end{tikzpicture}
+  \end{figltr}
+  تعليم النقط الأربع بدقّة. \pts{1.0}\\
+  \khatwa{2. مركّبتا $\vect{AB}$ و $\vect{DC}$:}
+  $\vect{AB}\begin{pmatrix} 2 - 4 \\ 4 - 1 \end{pmatrix} = \begin{pmatrix} -2 \\ 3 \end{pmatrix}$ و $\vect{DC}\begin{pmatrix} -4 - (-2) \\ 0 - (-3) \end{pmatrix} = \begin{pmatrix} -2 \\ 3 \end{pmatrix}$؛ نلاحظ أنّ $\vect{AB} = \vect{DC}$. \pts{1.0}\\
+  \khatwa{3. حساب الطولين $AC$ و $BD$:}
+  $AC = \sqrt{(-4 - 4)^2 + (0 - 1)^2} = \sqrt{64 + 1} = \sqrt{65}$ و $BD = \sqrt{(-2 - 2)^2 + (-3 - 4)^2} = \sqrt{16 + 49} = \sqrt{65}$. \pts{0.75}\\
+  \khatwa{4. نوع الرباعي $ABCD$:}
+  بما أنّ $\vect{AB} = \vect{DC}$ فالرباعي $ABCD$ متوازي أضلاع، وقطراه متقايسان ($AC = BD = \sqrt{65}$)، كما أنّ ضلعيه المتتاليين غير متقايسين ($AB = \sqrt{13} \neq AD = \sqrt{52}$)؛ إذن الرباعي $ABCD$ مستطيل. \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\begin{center}\bfseries\large الجزء الثاني: الوضعية الإدماجية (08 نقاط)\end{center}
+
+\begin{exercice}[8][المساحات والمتراجحات وجملة معادلتين]
+\cotecote{0.62}{%
+\textbf{الجزء الأوّل:}\\
+الشكل المقابل مستطيل بُعْداه $60\,\mathrm{m}$ و $40\,\mathrm{m}$، يمثّل تصميماً لأرضيّة مؤسّسة حِرَفيّة.\\
+الجزء $ABCM$ خاصّ بالإنتاج والتخزين والجزء $ADM$ خاصّ بإدارة المؤسّسة، حيث: $M \in [DC]$، $DM = x$ و $0 \le x \le 60$.\\
+نرمز بـ $S_1$ لمساحة الجزء $ADM$، و $S_2$ لمساحة الجزء $ABCM$.
+\begin{questions}
+  \item بيّن أنّ: $S_1 = 20x$ و $S_2 = 2400 - 20x$.
+  \item حلّ المتراجحة: $20x \le 480 - 4x$.
+  \item أوجد أكبر قيمة لـ $x$ حتّى تكون مساحة الجزء الخاصّ بالإدارة لا تتجاوز $20\%$ من مساحة الجزء الخاصّ بالإنتاج والتخزين.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.68,line cap=round,line join=round]
+  \coordinate (D) at (0,0);
+  \coordinate (C) at (4.2,0);
+  \coordinate (B) at (4.2,2.8);
+  \coordinate (A) at (0,2.8);
+  \coordinate (M) at (1.4,0);
+  \fill[bxaccent!12] (A)--(D)--(M)--cycle;
+  \fill[bxsol!10] (A)--(B)--(C)--(M)--cycle;
+  \draw[bxmain,thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[bxmain,thick,dashed] (A)--(M);
+  \rRight{A}{B}{C} \rRight{B}{C}{D} \rRight{A}{D}{C}
+  \node[above left,font=\scriptsize\bfseries,bxmain] at (A) {$A$};
+  \node[above right,font=\scriptsize\bfseries,bxmain] at (B) {$B$};
+  \node[below right,font=\scriptsize\bfseries,bxmain] at (C) {$C$};
+  \node[below left,font=\scriptsize\bfseries,bxmain] at (D) {$D$};
+  \node[below,font=\scriptsize\bfseries,bxpts] at (M) {$M$};
+  \draw[<->,bxgrid!60!black,thin,dashed] (0,3.12)--(4.2,3.12) node[midway,above,font=\scriptsize\bfseries,bxmain]{$60\,\mathrm{m}$};
+  \draw[<->,bxgrid!60!black,thin,dashed] (-0.32,0)--(-0.32,2.8) node[midway,left,font=\scriptsize\bfseries,bxmain]{$40\,\mathrm{m}$};
+  \draw[<->,bxpts,thin,dashed] (0,-0.32)--(1.4,-0.32) node[midway,below,font=\scriptsize\bfseries,bxpts]{$x$};
+\end{tikzpicture}
+\end{LTR}}
+\textbf{الجزء الثاني:}
+\begin{questions}
+  \item حلّ الجملة:
+        \[
+        \begin{cases}
+        a + b = 40 \\
+        3a - 2b = 0
+        \end{cases}
+        \]
+  \item يعمل في هذه المؤسّسة $40$ عاملاً من الرجال والنساء، حيث عدد الرجال يساوي $\dfrac{2}{3}$ عدد النساء. ما هو عدد كلّ من الرجال والنساء العاملين في هذه المؤسّسة؟
+\end{questions}
+\begin{solution}
+  \khatwa{الجزء الأوّل:}
+  1. $ADM$ مثلث قائم في $D$، إذن $S_1 = \dfrac{AD \times DM}{2} = \dfrac{40x}{2} = 20x$، ومساحة المستطيل $ABCD$ هي $60 \times 40 = 2400\,\mathrm{m}^2$، ومنه $S_2 = 2400 - 20x$. \pts{1.5}\\
+  2. حلّ المتراجحة: $20x + 4x \le 480 \implies 24x \le 480 \implies x \le 20$. \pts{1.0}\\
+  3. $20\%$ من $S_2$ هو $0{,}2(2400 - 20x) = 480 - 4x$. شرط عدم التجاوز هو $20x \le 480 - 4x \implies x \le 20$ (مع $0 \le x \le 60$)؛ إذن أكبر قيمة لـ $x$ هي $20\,\mathrm{m}$. \pts{1.0}\\
+  \khatwa{الجزء الثاني:}
+  1. من $(1)$: $a = 40 - b$. بالتعويض في $(2)$: $3(40 - b) - 2b = 0 \implies 120 = 5b \implies b = 24$، ومنه $a = 16$. حلّ الجملة هو $(16\,;\,24)$. \pts{1.5}\\
+  2. ليكن $a$ عدد الرجال و $b$ عدد النساء: $a + b = 40$ و $a = \dfrac{2}{3}b \implies 3a - 2b = 0$. حسب الجملة السابقة: عدد الرجال $16$ رجلاً وعدد النساء $24$ امرأة. \pts{1.0}\\
+  انسجام الإجابة ($1{,}0$) وتنظيم وتقديم الورقة ($1{,}0$). \pts{2.0}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

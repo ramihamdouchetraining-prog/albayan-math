@@ -1,0 +1,14 @@
+{
+  "id": "2as-devoir-derivation-fr",
+  "title": "Devoir — Dérivation (version française)",
+  "level": "2AS",
+  "stream": "علوم تجريبية",
+  "term": 2,
+  "type": "فرض",
+  "design": "cadre",
+  "duration": "ساعة واحدة",
+  "chapters": ["الاشتقاق", "جدول التغيرات", "المماس", "التحليل"],
+  "lang": "fr",
+  "difficulty": 1,
+  "summary": "Dérivées (quotient, produit avec racine, puissance), étude d'un polynôme de degré 3 : tableau de variations, tangente, factorisation et signe."
+}

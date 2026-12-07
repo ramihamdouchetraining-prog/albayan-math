@@ -1,0 +1,467 @@
+%% =====================================================================
+%%  مكتبة البيان للمواضيع — اختبار تجريبي للسنة الأولى ثانوي (الفصل الأول)
+%%  المصدر: كتاب «البيان» للسنة الأولى ثانوي — الفصل الأول، الموضوع التجريبي 8
+%%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+%%  غيّر اسم المؤسسة واسمك أدناه؛ والتصميم من خيارات \documentclass:
+%%    classique | couleur | cadre | colonnes | bac   (و \theme{HEX} للون)
+%% =====================================================================
+%% الحل المفصّل (بيئة hall) يظهر في التصحيح فقط، وكذلك علامات \nuqta.
+\documentclass[couleur]{bayan-exam}
+\theme[E9A93B]{00695C}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{جذع مشترك علوم وتكنولوجيا}
+\duree{ساعتان}
+\titre{الاختبار التجريبي الثامن — الفصل الأول}
+
+\begin{document}
+\entete
+
+\begin{exercice}[6][الأعداد والحساب: تصنيف الأعداد والنسبة الذهبية]
+\begin{enumerate}
+\item أتمم تصنيف الأعداد الآتية بتحديد أصغر مجموعة عددية ($\N$ أو $\Z$ أو $\D$ أو $\Q$ أو $\R$) ينتمي إليها كل عدد مع التبرير الرياضي المبسط: \nuqta{2.0}
+\[
+A = \sqrt{121}, \quad B = -\dfrac{42}{7}, \quad C = \dfrac{7}{16}, \quad D = \dfrac{22}{7}, \quad E = \dfrac{3\pi}{2\pi}, \quad F = \sqrt{18} - 3\sqrt{2}, \quad G = \sqrt{5} + 1
+\]
+\item نعتبر العدد الحقيقي $\Phi$ المسمى «النسبة الذهبية» \LR{(Le Nombre d'Or)} والمعرّف بـ: $\Phi = \dfrac{1 + \sqrt{5}}{2}$.
+\begin{enumerate}
+\item احسب القيمة الدقيقة لـ $\Phi^2$، ثم أثبت صحة المساواة: $\Phi^2 = \Phi + 1$. \nuqta{1.0}
+\item استنتج أنّ مقلوب النسبة الذهبية يُحقق: $\dfrac{1}{\Phi} = \Phi - 1$، ثم اكتب $\Phi^3$ بدلالة $\Phi$. \nuqta{1.0}
+\item بيّن بواسطة البرهان بالخلف أنّ $\Phi$ عدد غير ناطق ($\Phi \notin \Q$)، علمًا أنّ $\sqrt{5}$ عدد أصم ($\sqrt{5} \notin \Q$). \nuqta{1.0}
+\item باستعمال مبرهنة فيثاغورس على مثلث قائم طولا ضلعيه القائمين $1$ و $2$، بيّن كيف يُمكن إنشاء قطعة مستقيمة طولها $\sqrt{5}$ هندسيًا بالمسطرة والمدور، ثم استنتج طريقة إنشاء العدد $\Phi$. \nuqta{1.0}
+\end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[6][الترتيب والمجالات: القياسات الحرارية وانتشار الأخطاء]
+يقوم حساس حراري رقمي بقياس درجة حرارة سائل داخل مفاعل كيميائي. تُعطى درجة الحرارة المقاسة $T$ (بوحدة الدرجة المئوية $^\circ\text{C}$) بالشرط: $|T - 25| \le 0.5$.
+\begin{enumerate}
+\item 
+\begin{enumerate}
+\item عبّر عن الشرط $|T - 25| \le 0.5$ باستعمال المسافة على مستقيم الأعداد الحقيقية، ثم عيّن المركز $c$ ونصف القطر $r$ لمجال هذا القياس. \nuqta{0.75}
+\item ترجم هذا الشرط إلى حصر لدرجة الحرارة $T$ من الشكل: $a \le T \le b$، ومثّل ذلك على شكل مجال من الأعداد الحقيقية. \nuqta{0.75}
+\end{enumerate}
+\item لمراقبة انتقال الحرارة بين نقطتين داخل المفاعل، ثُبّت حساسان يسجلان درجتي الحرارة $T_1$ و $T_2$ بحيث:
+\[
+|T_1 - 25| \le 0.5 \quad \text{و} \quad |T_2 - 15| \le 0.3
+\]
+\begin{enumerate}
+\item اعط حصرًا لكل من درجتي الحرارة $T_1$ و $T_2$. \nuqta{1.0}
+\item استنتج حصرًا دقيقًا لفارق درجتي الحرارة $\Delta T = T_1 - T_2$. \nuqta{1.0}
+\end{enumerate}
+\item يُعطى معدل تدفق الحرارة $Q$ (بالواط $\text{W}$) بين النقطتين بالعلاقة: $Q = k(T_1 - T_2)$، حيث معامل التوصيل الحراري $k$ خاضع للشرط القياسي: $|k - 2| \le 0.1$.
+\begin{enumerate}
+\item اعط حصرًا للمعامل $k$، ثم استنتج حصرًا لمعدل تدفق الحرارة $Q$. \nuqta{1.25}
+\item احسب كلاً من مركز وسعة مجال الحصر الناتج للمقدار $Q$، ثم استنتج الارتياب النسبي الأقصى للقياس $\dfrac{r}{c}$ معبرًا عنه بنسبة مئوية. \nuqta{1.25}
+\end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[8][عموميات على الدوال: نموذج التبريد الحراري والدالة مقلوب]
+تُسخّن صفيحة معدنية وتُوضع في غرفة ذات درجة حرارة ثابتة تساوي $20^\circ\text{C}$. تُنمذج درجة حرارة الصفيحة المقدرة بالدرجة المئوية ($^\circ\text{C}$) بدلالة الزمن $t$ (المقدّر بالدقائق حيث $t \ge 0$) بواسطة الدالة العديدة $T$ المعرّفة على المجال $[0, +\infty[$ بـ:
+\[
+T(t) = \dfrac{60}{t + 1} + 20
+\]
+يُرمز للمنحنى الممثل للدالة $T$ في معلم متعامد بـ $(C_T)$.
+\begin{enumerate}
+\item 
+\begin{enumerate}
+\item عيّن مجموعة تعريف الدالة $T$، ثم احسب درجة الحرارة الابتدائية للصفيحة عند اللحظة $t = 0$. \nuqta{0.5}
+\item احسب صور القيم التالية بالدالة $T$: $t = 1$، $t = 3$، $t = 5$، و $t = 9$. \nuqta{0.5}
+\end{enumerate}
+\item دراسة اتجاه التغير:
+\begin{enumerate}
+\item ليكن $t_1$ و $t_2$ عددين حقيقيين من المجال $[0, +\infty[$ بحيث $t_1 < t_2$. بيّن بالخطوات المنطقية المنهجية أنّ: $T(t_1) > T(t_2)$. \nuqta{1.5}
+\item استنتج اتجاه تغير الدالة $T$ على المجال $[0, +\infty[$، ثم أنشئ جدول تغيراتها المفصل. \nuqta{1.0}
+\end{enumerate}
+\item السلوك المقارب والارتباط بالدوال المرجعية:
+\begin{enumerate}
+\item عندما يأخذ الزمن $t$ قيمًا كبيرة جدًا ($t \to +\infty$)، إلى ماذا تؤول العبارة $\dfrac{60}{t + 1}$؟ ما هي القيمة الحدية لدرجة حرارة الصفيحة؟ فسر النتيجة فيزيائيًا. \nuqta{1.25}
+\item بيّن كيف يُمكن إنشاء المنحنى $(C_T)$ انطلاقًا من منحنى الدالة المرجعية «مقلوب» $h(t) = \dfrac{1}{t}$ باستعمال التمدد والانسحاب، مع تحديد شعاع الانسحاب $\vec{v}$. \nuqta{1.25}
+\end{enumerate}
+\item التطبيق العملي والرسم البياني:
+\begin{enumerate}
+\item بعد كم دقيقة من بداية التبريد تبلغ درجة حرارة الصفيحة تمامًا $35^\circ\text{C}$؟ حل المعادلة المقترنة جبريًا. \nuqta{1.0}
+\item ارسم المنحنى البياني $(C_T)$ على المجال $[0, 9]$ في معلم متعامد ومتجانس مع إبراز مستقيم المقارب الأفقي. \nuqta{1.0}
+\end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\finsujet
+
+\begin{hall}[الحل المفصل للموضوع التجريبي الثامن]
+\khatwa{حل التمرين الأول (06 نقاط):}
+\begin{enumerate}
+\item تصنيف الأعداد وتعيين أصغر مجموعة ينتمي إليها كل عدد:
+\begin{itemize}
+\item $A = \sqrt{121} = 11$، وبما أن 11 عدد صحيح موجب، فإن أصغر مجموعة ينتمي إليها هي مجموعة الأعداد الطبيعية: $A \in \N$.
+\item $B = -\dfrac{42}{7} = -6$، وهو عدد صحيح سالب، إذن أصغر مجموعة ينتمي إليها هي مجموعة الأعداد الصحيحة النسبية: $B \in \Z$.
+\item $C = \dfrac{7}{16} = \dfrac{7}{2^4} = 0.4375$، بما أن مقام الكسر بعد الاختزال يُكتب على الشكل $2^4 \times 5^0$، فإن كتابته العشرية منتهية، وبالتالي: $C \in \D$.
+\item $D = \dfrac{22}{7}$، الكسر غير قابل للاختزال ومقامه 7 يحتوي على عامل أولي غير 2 وغير 5، إذن كتابته العشرية دورية غير منتهية ($D \approx 3.142857\dots$)، وبالتالي: $D \in \Q$.
+\item $E = \dfrac{3\pi}{2\pi} = \dfrac{3}{2} = 1.5 = \dfrac{15}{10}$، إذن: $E \in \D$.
+\item $F = \sqrt{18} - 3\sqrt{2} = \sqrt{9 \times 2} - 3\sqrt{2} = 3\sqrt{2} - 3\sqrt{2} = 0$، ومنه: $F \in \N$.
+\item $G = \sqrt{5} + 1$، بما أن $\sqrt{5}$ عدد أصم (غير ناطق)، فإن جمعه مع 1 يُعطي عددًا أصم، إذن: $G \in \R$.
+\end{itemize}
+\tadhkir{تذكير بتسلسل المجموعات العددية: $\N \subset \Z \subset \D \subset \Q \subset \R$. تصنيف العدد في مجموعة يعني ذكر أصغر مجموعة تحويه بدقة.}
+\radarnuqta{2.00}
+
+\item دراسة النسبة الذهبية $\Phi = \dfrac{1 + \sqrt{5}}{2}$:
+\begin{enumerate}
+\item حساب $\Phi^2$ والتحقق من المساواة:
+\begin{masyada}[مربع مجموع يحوي جذراً أصم (الحد المضاعف)]
+عند نشر مربع مجموع مثل $\left(\frac{1 + \sqrt{5}}{2}\right)^2$، الخطأ القاتل الذي يقع فيه كثير من التلاميذ هو نسيان الحد المضاعف $2ab$ وكتابة البسط:
+\[
+1^2 + (\sqrt{5})^2 = 1 + 5 = 6 \quad (\text{\RL{خطأ فادح!}})
+\]
+الصواب هو تطبيق المتطابقة الشهيرة الأولى بدقة متناهية:
+\[
+(1 + \sqrt{5})^2 = 1^2 + 2(1)(\sqrt{5}) + (\sqrt{5})^2 = 1 + 2\sqrt{5} + 5 = 6 + 2\sqrt{5}
+\]
+ثم اختزال الكسر بالقسمة على 2 في البسط والمقام للحصول على $\frac{3 + \sqrt{5}}{2}$.
+\end{masyada}
+\[
+\Phi^2 = \left(\dfrac{1 + \sqrt{5}}{2}\right)^2 = \dfrac{1^2 + 2(1)(\sqrt{5}) + (\sqrt{5})^2}{4} = \dfrac{1 + 2\sqrt{5} + 5}{4} = \dfrac{6 + 2\sqrt{5}}{4} = \dfrac{3 + \sqrt{5}}{2}
+\]
+ومن جهة أخرى:
+\[
+\Phi + 1 = \dfrac{1 + \sqrt{5}}{2} + 1 = \dfrac{1 + \sqrt{5} + 2}{2} = \dfrac{3 + \sqrt{5}}{2}
+\]
+نلاحظ أنّ الطرفين متطابقان، ومنه: $\Phi^2 = \Phi + 1$. \radarnuqta{1.00}
+
+\item استنتاج مقلوب النسبة الذهبية والتعبير عن $\Phi^3$:
+بما أن $\Phi \ne 0$، بقسمة طرفي المساواة $\Phi^2 = \Phi + 1$ على $\Phi$ نجد:
+\[
+\dfrac{\Phi^2}{\Phi} = \dfrac{\Phi + 1}{\Phi} \implies \Phi = 1 + \dfrac{1}{\Phi} \implies \dfrac{1}{\Phi} = \Phi - 1
+\]
+لحساب $\Phi^3$ بدلالة $\Phi$:
+\[
+\Phi^3 = \Phi \times \Phi^2 = \Phi(\Phi + 1) = \Phi^2 + \Phi = (\Phi + 1) + \Phi = 2\Phi + 1
+\]
+\limadha{هذه الخاصية تجعل النسبة الذهبية العدد الموجب الوحيد الذي يُساوي مقلوبه نفس العدد منقوصًا منه واحد: $\dfrac{1}{\Phi} = \Phi - 1 \approx 0.618$.}
+\radarnuqta{1.00}
+
+\item البرهان بالخلف على أنّ $\Phi \notin \Q$:
+نفرض جدلاً (بالخلف) أنّ $\Phi$ عدد ناطق، أي $\Phi \in \Q$.
+إذن يُوجد عددان صحيحان $p \in \Z$ و $q \in \N^*$ بحيث: $\Phi = \dfrac{p}{q}$.
+بالتعويض في عبارة $\Phi$:
+\[
+\dfrac{1 + \sqrt{5}}{2} = \dfrac{p}{q} \implies 1 + \sqrt{5} = \dfrac{2p}{q} \implies \sqrt{5} = \dfrac{2p}{q} - 1 = \dfrac{2p - q}{q}
+\]
+بما أن $2p - q \in \Z$ و $q \in \N^*$، فإن الكسر $\dfrac{2p - q}{q}$ يُمثل عددًا ناطقًا، مما يعني أنّ $\sqrt{5} \in \Q$.
+وهذا تناقض صريح مع المعطيات التي تؤكد أنّ $\sqrt{5}$ عدد غير ناطق ($\sqrt{5} \notin \Q$).
+إذن الفرضية خاطئة، ونستنتج حتمًا أنّ النسبة الذهبية عدد غير ناطق: $\Phi \notin \Q$. \radarnuqta{1.00}
+
+\item الإنشاء الهندسي للعددين $\sqrt{5}$ و $\Phi$:
+\begin{itemize}
+\item ننشئ مثلثًا $OAB$ قائمًا في $A$ بحيث: $OA = 2$ و $AB = 1$.
+بحسب مبرهنة فيثاغورس:
+\[
+OB^2 = OA^2 + AB^2 = 2^2 + 1^2 = 4 + 1 = 5 \implies OB = \sqrt{5}
+\]
+إذن الوتر $[OB]$ طوله الهندسي المضبوط هو $\sqrt{5}$.
+\item لإنشاء $\Phi = \dfrac{1 + \sqrt{5}}{2}$:
+نمدد القطعة مستقيمًا بمقدار وحدة واحدة للحصول على طول مقداره $1 + \sqrt{5}$، ثم ننشئ محور القطعة المستقيمة بالمدور لتنصيفها، فيكون نصف الطول مساويًا تمامًا لـ $\Phi$.
+\end{itemize}
+
+\begin{center}
+\begin{shakl}
+\begin{LTR}
+\begin{tikzpicture}[scale=1.2, >=stealth]
+  % 1. المستقيم العددي المدرج
+  \draw[->, line width=1.1pt, ramiNavy] (-0.5, 0) -- (4.2, 0) node[below=2pt, font=\footnotesize] {$x$};
+  \foreach \x in {0, 1, 2, 3, 4} {
+    \draw[line width=0.8pt, ramiNavy] (\x, 0.08) -- (\x, -0.08);
+  }
+  \node[below=3pt, font=\footnotesize\bfseries, ramiNavy] at (0,0) {$O(0)$};
+  \node[below=3pt, font=\footnotesize, ramiGray] at (1,0) {$1$};
+  \node[below=3pt, font=\footnotesize\bfseries, ramiNavy] at (2,0) {$A(2)$};
+  \node[below=3pt, font=\footnotesize, ramiGray] at (3,0) {$3$};
+
+  % 2. إنشاء جذر 5 بواسطة المثلث القائم OAB (ضلعان: 2 و 1)
+  \coordinate (O) at (0, 0);
+  \coordinate (A) at (2, 0);
+  \coordinate (B) at (2, 1);
+  
+  \draw[line width=1.1pt, ramiTeal] (A) -- (B) node[midway, left=2pt, font=\scriptsize\bfseries] {$1$};
+  \draw[line width=1.3pt, ramiNavy] (O) -- (B) node[midway, above left=-1pt, font=\small\bfseries] {$OB = \sqrt{5}$};
+  % زاوية قائمة عند A
+  \draw[line width=0.6pt, ramiNavy] (1.85, 0) -- (1.85, 0.15) -- (2, 0.15);
+  \fill[ramiNavy] (B) circle (1.8pt) node[above right, font=\footnotesize] {$B$};
+
+  % 3. قوس الفرجار لنقل جذر 5 إلى المحور الأفقي
+  \draw[dashed, line width=0.9pt, ramiTeal] (B) arc ({atan(0.5)}:0:{sqrt(5)});
+  \coordinate (M) at ({sqrt(5)}, 0);
+  \fill[ramiTeal] (M) circle (2pt);
+  \node[above right=1pt, font=\scriptsize\bfseries, ramiTeal] at (M) {$\sqrt{5}$};
+
+  % 4. تمديد القطعة بإضافة 1 وحدة للحصول على (1 + جذر 5)
+  \coordinate (K) at ({1 + sqrt(5)}, 0);
+  \draw[line width=1.5pt, ramiGold!90!black] (M) -- (K);
+  \fill[ramiGold!90!black] (K) circle (2pt);
+  \node[above=3pt, font=\scriptsize\bfseries, ramiGold!90!black] at (K) {$1+\sqrt{5}$};
+
+  % 5. تنصيف القطعة [0, 1+جذر 5] بالمدور للحصول على النسبة الذهبية
+  \coordinate (Phi) at ({(1 + sqrt(5))/2}, 0);
+  % أقواس محور القطعة (الإنشاء الهندسي بالفرجار)
+  \draw[dotted, line width=0.7pt, ramiRed] (Phi |- 0, -0.6) -- (Phi |- 0, 1.2);
+  \fill[ramiRed] (Phi) circle (2.5pt);
+  \node[above left=1pt, font=\footnotesize\bfseries, ramiRed] at (Phi) {$\Phi$};
+
+  % أبعاد إرشادية بفاصلين رأسيين يمنعان أي تداخل
+  \draw[<->, line width=0.6pt, ramiTeal] (0, -0.65) -- node[fill=white, inner sep=1.5pt, font=\tiny\bfseries] {$OB = \sqrt{5} \approx 2.236$} ({sqrt(5)}, -0.65);
+  \draw[<->, line width=0.7pt, ramiRed] (0, -1.25) -- node[fill=white, inner sep=1.2pt, font=\scriptsize\bfseries] {$\Phi \approx 1.618$} (Phi |- 0, -1.25);
+
+  % بطاقة برهان فيثاغورس في المساحة الشاغرة يسار الرسم دون أي حجب للخطوط
+  \node[draw=ramiNavy!40, fill=white, rounded corners=3pt, font=\scriptsize, text=ramiNavy, align=center] at (-1.8, 1.0) 
+    {\RL{\textbf{مبرهنة فيثاغورس:}}\\[1pt]
+     $OB = \sqrt{2^2 + 1^2} = \sqrt{5}$};
+\end{tikzpicture}
+\end{LTR}
+\end{shakl}
+\end{center}
+
+\tahaqquq{عدديًا: $\sqrt{5} \approx 2.236$ ومنه $\Phi = \dfrac{1 + 2.236}{2} \approx 1.618$.}
+\radarnuqta{1.00}
+\end{enumerate}
+\end{enumerate}
+
+\khatwa{حل التمرين الثاني (06 نقاط):}
+\begin{enumerate}
+\item 
+\begin{enumerate}
+\item التعبير بالمسافة وتعيين المركز ونصف القطر:
+الشرط $|T - 25| \le 0.5$ يُكافئ في لغة المسافات: $d(T, 25) \le 0.5$.
+إذن مركز المجال هو $c = 25$، ونصف قطره هو $r = 0.5$. \radarnuqta{0.75}
+\item الترجمة إلى حصر ومجال:
+لدينا $|T - 25| \le 0.5$:
+\[
+-0.5 \le T - 25 \le 0.5 \iff 25 - 0.5 \le T \le 25 + 0.5 \iff 24.5 \le T \le 25.5
+\]
+وعلى شكل مجال: $T \in [24.5, 25.5]$. \radarnuqta{0.75}
+
+\begin{center}
+\begin{shakl}
+\begin{LTR}
+\begin{tikzpicture}[scale=1.1, >=stealth]
+  \draw[->, line width=1.1pt, ramiNavy] (23.5, 0) -- (26.5, 0) node[below=2pt, font=\footnotesize] {$T\ (^\circ\text{C})$};
+  \foreach \x in {24, 25, 26} {
+    \draw[line width=0.8pt, ramiNavy] (\x, 0.1) -- (\x, -0.1);
+    \node[below=3pt, font=\scriptsize, ramiGray] at (\x, 0) {$\x$};
+  }
+  % المجال المظلل [24.5, 25.5]
+  \draw[line width=4pt, ramiTeal!80, opacity=0.8] (24.5, 0) -- (25.5, 0);
+  \fill[ramiNavy] (24.5, 0) circle (2.5pt) node[below=4pt, font=\footnotesize\bfseries] {$24.5$};
+  \fill[ramiNavy] (25.5, 0) circle (2.5pt) node[below=4pt, font=\footnotesize\bfseries] {$25.5$};
+  % المركز c = 25
+  \fill[ramiRed] (25, 0) circle (3pt) node[below=4pt, font=\footnotesize\bfseries, color=ramiRed] {$c = 25$};
+  % أنصاف الأقطار r = 0.5
+  \draw[<->, line width=0.9pt, ramiTeal] (24.5, 0.45) -- node[above, font=\scriptsize\bfseries] {$r = 0.5$} (25, 0.45);
+  \draw[<->, line width=0.9pt, ramiTeal] (25, 0.45) -- node[above, font=\scriptsize\bfseries] {$r = 0.5$} (25.5, 0.45);
+  % سعة الحصر
+  \draw[<->, line width=0.9pt, ramiOrange] (24.5, -0.8) -- node[below, font=\scriptsize\bfseries] {\RL{سعة المجال: $l = 2r = 1.0$}} (25.5, -0.8);
+\end{tikzpicture}
+\end{LTR}
+\end{shakl}
+\end{center}
+\end{enumerate}
+
+\item 
+\begin{enumerate}
+\item حصر درجتي الحرارة $T_1$ و $T_2$:
+\begin{itemize}
+\item بالنسبة لـ $T_1$: $|T_1 - 25| \le 0.5 \implies 24.5 \le T_1 \le 25.5$.
+\item بالنسبة لـ $T_2$: $|T_2 - 15| \le 0.3 \implies 15 - 0.3 \le T_2 \le 15 + 0.3 \implies 14.7 \le T_2 \le 15.3$.
+\end{itemize}
+\radarnuqta{1.00}
+
+\item حصر فارق درجات الحرارة $\Delta T = T_1 - T_2$:
+\begin{masyada}[جمع الارتيابات في الفارق والمجموع]
+\begin{enumerate}
+\item \textbf{قاعدة الحصر:} لحصر فارق مقدارين $T_1 - T_2$، يُمنع منعاً باتاً طرح المتباينتين طرفاً لطرف؛ لأن الطرح لا يحافظ على الترتيب! الصواب حصر المعاكس $-T_2$ أولاً ثم جمعه مع $T_1$.
+\item \textbf{قاعدة انتشار الأخطاء في الفيزياء:} في حساب الارتيابات المطلقة، تتراكم الأخطاء دائماً وتُجمع ولا تُطرح أبداً:
+\[
+\Delta(T_1 - T_2) = \Delta T_1 + \Delta T_2 = 0.5 + 0.3 = 0.8
+\]
+طرح الارتيابات $0.5 - 0.3 = 0.2$ خطأ علمي فادح يعطي ارتياباً وهمياً أصغر من الواقع.
+\end{enumerate}
+\end{masyada}
+لدينا: $14.7 \le T_2 \le 15.3 \implies -15.3 \le -T_2 \le -14.7$.
+بجمع حصري $T_1$ و $-T_2$ طرفًا لطرف:
+\[
+24.5 + (-15.3) \le T_1 + (-T_2) \le 25.5 + (-14.7) \implies 9.2 \le T_1 - T_2 \le 10.8
+\]
+أي أنّ: $9.2 \le \Delta T \le 10.8$، والمجال هو $\Delta T \in [9.2, 10.8]$. \radarnuqta{1.00}
+\end{enumerate}
+
+\item 
+\begin{enumerate}
+\item حصر المعامل $k$ وتدفق الحرارة $Q$:
+لدينا: $|k - 2| \le 0.1 \iff 2 - 0.1 \le k \le 2 + 0.1$ ومنه $1.9 \le k \le 2.1$.
+لحصر الجداء $Q = k(T_1 - T_2)$، وبما أن جميع الأطراف موجبة تمامًا ($k > 0$ و $\Delta T > 0$):
+\[
+1.9 \times 9.2 \le k(T_1 - T_2) \le 2.1 \times 10.8
+\]
+بحساب الجداءات:
+$1.9 \times 9.2 = 17.48$ \quad و \quad $2.1 \times 10.8 = 22.68$.
+إذن حصر تدفق الحرارة هو:
+\[
+17.48 \le Q \le 22.68 \quad \text{أي} \quad Q \in [17.48, 22.68]
+\]
+\radarnuqta{1.25}
+
+\item حساب مركز وسعة المجال والارتياب النسبي:
+\begin{itemize}
+\item مركز المجال: $c = \dfrac{17.48 + 22.68}{2} = \dfrac{40.16}{2} = 20.08\text{ W}$.
+\item نصف القطر: $r = \dfrac{22.68 - 17.48}{2} = \dfrac{5.20}{2} = 2.60\text{ W}$.
+\item سعة الحصر (طول المجال): $l = 2r = 5.20\text{ W}$.
+\item الارتياب النسبي الأقصى (الخطأ النسبي):
+\[
+\dfrac{r}{c} = \dfrac{2.60}{20.08} \approx 0.12948 \approx 12.95 \text{ بالمئة}
+\]
+\end{itemize}
+\tahaqquq{الارتياب النسبي لمقدار ناتج عن جداء يُقارب مجموع الارتيابين النسبيين: $0.05$ و $0.08$، وبجمعهما نجد تقريبًا $0.13$ أي ما يُعادل $13$ بالمئة.}
+\radarnuqta{1.25}
+\end{enumerate}
+\end{enumerate}
+
+\khatwa{حل التمرين الثالث (08 نقاط):}
+\begin{enumerate}
+\item 
+\begin{enumerate}
+\item مجموعة التعريف ودرجة الحرارة الابتدائية:
+العبارة معرفة عندما يكون المقام غير معدوم: $t + 1 \ne 0 \iff t \ne -1$.
+بما أن التجربة تبدأ من اللحظة $t = 0$، فإن مجموعة التعريف هي المجال الفيزيائي المعتمد: $D_T = [0, +\infty[$.
+درجة الحرارة الابتدائية عند $t = 0$:
+\[
+T(0) = \dfrac{60}{0 + 1} + 20 = 60 + 20 = 80^\circ\text{C}
+\]
+\radarnuqta{0.50}
+
+\item حساب الصور بالدالة $T$:
+\begin{itemize}
+\item $T(1) = \dfrac{60}{1 + 1} + 20 = \dfrac{60}{2} + 20 = 30 + 20 = 50^\circ\text{C}$.
+\item $T(3) = \dfrac{60}{3 + 1} + 20 = \dfrac{60}{4} + 20 = 15 + 20 = 35^\circ\text{C}$.
+\item $T(5) = \dfrac{60}{5 + 1} + 20 = \dfrac{60}{6} + 20 = 10 + 20 = 30^\circ\text{C}$.
+\item $T(9) = \dfrac{60}{9 + 1} + 20 = \dfrac{60}{10} + 20 = 6 + 20 = 26^\circ\text{C}$.
+\end{itemize}
+\radarnuqta{0.50}
+\end{enumerate}
+
+\item دراسة اتجاه التغير:
+\begin{enumerate}
+\item البرهان المنهجي على أنّ $T(t_1) > T(t_2)$:
+ليكن $t_1, t_2 \in [0, +\infty[$ بحيث $t_1 < t_2$.
+بإضافة 1 للطرفين:
+\[
+t_1 + 1 < t_2 + 1
+\]
+بما أن $t_1 \ge 0$ فإن $t_1 + 1 \ge 1 > 0$، وبما أن دالة المقلوب متناقصة تمامًا على $]0, +\infty[$:
+\[
+\dfrac{1}{t_1 + 1} > \dfrac{1}{t_2 + 1}
+\]
+بالضرب في العدد الموجب تمامًا 60 (لا يتغير اتجاه الترتيب):
+\[
+\dfrac{60}{t_1 + 1} > \dfrac{60}{t_2 + 1}
+\]
+بإضافة 20 للطرفين:
+\[
+\dfrac{60}{t_1 + 1} + 20 > \dfrac{60}{t_2 + 1} + 20 \implies T(t_1) > T(t_2)
+\]
+\radarnuqta{1.50}
+
+\item الاستنتاج وجدول التغيرات:
+انطلقنا من $t_1 < t_2$ وتوصلنا إلى $T(t_1) > T(t_2)$، إذن الدالة $T$ متناقصة تمامًا على المجال $[0, +\infty[$.
+جدول التغيرات:
+\begin{LTR}
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2.5,espcl=4]{$t$ / 1, $T(t)$ / 2}{$0$, $+\infty$}
+\tkzTabVar{+/ $80$, -/ $20$}
+\end{tikzpicture}
+\end{center}
+\end{LTR}
+\radarnuqta{1.00}
+\end{enumerate}
+
+\item السلوك المقارب والدوال المرجعية:
+\begin{enumerate}
+\item دراسة السلوك المقارب والتفسير الفيزيائي:
+\begin{masyada}[المقارب الأفقي وسلوك الدالة في اللانهاية]
+عند دراسة ظاهرة التبريد الحراري فيزيائياً، يتسرع بعض التلاميذ بالقول إن درجة حرارة الجسم تؤول إلى الصفر ($0^\circ\text{C}$).
+الصواب العلمي والرياضي:
+\[
+\lim_{t \to +\infty} \dfrac{60}{t + 1} = 0 \implies \lim_{t \to +\infty} T(t) = 0 + 20 = 20^\circ\text{C}
+\]
+درجة الحرارة تستقر عند درجة حرارة الغرفة (التوازن الحراري)، والمستقيم $y = 20$ هو مقارب أفقي للمنحنى $(C_T)$، ولا ينزل المنحنى تحته أبداً في هذه الشروط الفيزيائية.
+\end{masyada}
+عندما يأخذ $t$ قيمًا كبيرة جدًا ($t \to +\infty$)، يكبر المقام $t+1$ جدًا، فتؤول القيمة $\dfrac{60}{t + 1}$ إلى الصفر ($0$).
+وبالتالي: $\lim\limits_{t\to +\infty} T(t) = 0 + 20 = 20$.
+القيمة الحدية التي تستقر عندها درجة الحرارة هي $20^\circ\text{C}$.
+\textbf{التفسير الفيزيائي:} هذا يُعبر عن حالة التوازن الحراري \LR{(Équilibre thermique)}، حيث تتبادل الصفيحة الحرارة مع الوسط المحيط حتى تتساوى درجة حرارتها تمامًا مع درجة حرارة الغرفة ($20^\circ\text{C}$)، والمستقيم ذو المعادلة $y = 20$ مستقيم مقارب أفقي للمنحنى $(C_T)$. \radarnuqta{1.25}
+
+\item الربط بالدالة مقلوب $h(t) = \dfrac{1}{t}$:
+نكتب $T(t) = 60 \times h(t + 1) + 20$.
+المنحنى $(C_T)$ ينتج عن منحنى الدالة $g(t) = \dfrac{60}{t}$ (وهي تمدد رأسي للدالة مقلوب بمعامل 60) بالانسحاب الذي شعاعه:
+\[
+\vec{v} = -1\,\vec{i} + 20\,\vec{j} \quad \text{أي} \quad \vec{v}(-1, 20)
+\]
+\radarnuqta{1.25}
+\end{enumerate}
+
+\item التطبيق العملي والرسم البياني:
+\begin{enumerate}
+\item إيجاد زمن بلوغ $35^\circ\text{C}$:
+نحل في $[0, +\infty[$ المعادلة $T(t) = 35$:
+\[
+\dfrac{60}{t + 1} + 20 = 35 \iff \dfrac{60}{t + 1} = 15 \iff 15(t + 1) = 60 \iff t + 1 = \dfrac{60}{15} = 4 \iff t = 3
+\]
+إذن تبلغ الصفيحة درجة حرارة $35^\circ\text{C}$ بعد مرور 3 دقائق تمامًا من بداية عملية التبريد. \radarnuqta{1.00}
+
+\item رسم المنحنى البياني $(C_T)$:
+\begin{center}
+\begin{shakl}
+\begin{LTR}
+\begin{tikzpicture}[scale=0.85, >=stealth]
+  \draw[step=1cm, gray!25, very thin] (-2.2,-0.5) grid (10.5,9.0);
+  \draw[->, line width=1.0pt, ramiNavy] (-2.2,0) -- (10.8,0) node[below=2pt, font=\footnotesize] {$t\ (\text{min})$};
+  \draw[->, line width=1.0pt, ramiNavy] (0,-0.5) -- (0,9.2) node[left=2pt, font=\footnotesize] {$T\ (^\circ\text{C})$};
+  \node[below left=2pt] at (0,0) {$0$};
+  \foreach \x in {-1,1,2,3,4,5,6,7,8,9,10}
+    \draw (\x,0.08) -- (\x,-0.08) node[below, font=\tiny] {\x};
+  \foreach \y [evaluate=\y as \val using int(\y*10)] in {2,3,4,5,6,7,8}
+    \draw (0.08,\y) -- (-0.08,\y) node[left, font=\tiny] {\val};
+
+  % المقارب الشاقولي t = -1
+  \draw[dashed, line width=0.8pt, ramiGray] (-1.0, -0.5) -- (-1.0, 8.8) node[above, font=\tiny\bfseries] {$t = -1$};
+
+  % المستقيم المقارب الأفقي y = 20 (y = 2 في الرسم)
+  \draw[dashed, line width=1.1pt, ramiRed] (-2.2, 2.0) -- (10.5, 2.0) node[right, font=\footnotesize] {\RL{المقارب: $y = 20$}};
+
+  % شعاع الانسحاب v = -i + 20j
+  \draw[->, line width=1.6pt, ramiGold!90!black] (0,0) -- node[midway, below left, font=\scriptsize\bfseries] {$\vec{v} = -\vec{i} + 20\vec{j}$} (-1.0, 2.0);
+
+  % رسم المنحنى T(t)/10 = 6/(t+1) + 2
+  \draw[domain=0:9.5, smooth, samples=100, line width=1.5pt, ramiNavy] plot (\x, {6.0/(\x+1.0) + 2.0});
+  \node[ramiNavy, above right, font=\bfseries] at (7, 3.2) {$(\mathcal{C}_T)$};
+
+  % نقاط مميزة
+  \fill[ramiNavy] (0,8) circle (2.2pt) node[above right, font=\footnotesize\bfseries] {$A(0, 80)$};
+  \fill[ramiTeal] (1,5) circle (2.2pt) node[above right, font=\footnotesize] {$(1, 50)$};
+  
+  % حل T(t) = 35 <=> t = 3
+  \draw[dotted, line width=0.8pt, ramiRed] (3,0) -- (3,3.5) -- (0,3.5);
+  \fill[ramiRed] (3,3.5) circle (2.5pt) node[above right, font=\footnotesize\bfseries] {$(3, 35)$};
+  
+  \fill[ramiTeal] (5,3) circle (2.2pt) node[above right, font=\footnotesize] {$(5, 30)$};
+  \fill[ramiTeal] (9,2.6) circle (2.2pt) node[above right, font=\footnotesize] {$(9, 26)$};
+\end{tikzpicture}
+\end{LTR}
+\end{shakl}
+\end{center}
+\radarnuqta{1.00}
+\end{enumerate}
+\end{enumerate}
+\end{hall}
+\end{document}

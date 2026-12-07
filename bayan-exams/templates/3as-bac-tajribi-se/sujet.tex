@@ -1,0 +1,277 @@
+% =====================================================================
+% مكتبة البيان للمواضيع — بكالوريا تجريبية، شعبة علوم تجريبية (دورة 2026)
+% على نمط ورقة البكالوريا الجزائرية: إطار، ترويسة، موضوعان للاختيار،
+% أربعة تمارين لكل موضوع (04 + 04 + 05 + 07 نقاط)، ترويسة جارية من الصفحة 2.
+% صرّف بـ XeLaTeX. الإجابة النموذجية وسلّم التنقيط: صرّف corrige.tex
+% غيّر اسم المؤسسة واسم الأستاذ أدناه. كل \pts{…} علامة تظهر في التصحيح فقط.
+% =====================================================================
+\documentclass[bac]{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\session{ماي 2026}
+\niveau{علوم تجريبية}
+\duree{03 سا و30 د}
+\titre{اختبار في مادة: الرياضيات}
+
+\begin{document}
+\entete
+
+%% =================================================================== الموضوع الأول
+\sujetbac{الأول}
+
+%% ---------------------------------------------------------- التمرين 1: الاحتمالات
+\begin{exercice}[4]
+\textbf{I)} يحتوي كيس على $7$ كريات لا نفرّق بينها باللمس: $3$ كريات حمراء تحمل الأرقام $1$ ، $1$ ، $2$
+و $4$ كريات خضراء تحمل الأرقام $1$ ، $2$ ، $2$ ، $3$. نسحب عشوائياً وفي آن واحد $3$ كريات، ونعتبر الحوادث:\par
+$A$: «الكريات الثلاث من نفس اللون» ، \ $B$: «مجموع الأرقام المسجّلة يساوي $5$» ، \ $C$: «سحب كرية حمراء على الأقل».
+\begin{questions}
+  \item أ) احسب احتمال كل من الحوادث $A$ ، $B$ و $C$.\par
+        ب) احسب $P(A\cap B)$ ثم استنتج $P_A(B)$. هل الحادثتان $A$ و $B$ مستقلتان؟ علّل.
+  \item $X$ المتغير العشوائي الذي يرفق بكل سحب عدد الكريات الحمراء المسحوبة.\par
+        عيّن قانون احتمال $X$ ، ثم احسب أمله الرياضياتي $E(X)$.
+\end{questions}
+\textbf{II)} نضيف إلى الكيس $n$ كرية خضراء ($n\in\N$) ثم نسحب منه كريتين على التوالي دون إرجاع.
+\begin{questions}[resume]
+  \item بيّن أن احتمال سحب كريتين من لونين مختلفين هو $p_n=\dfrac{6(n+4)}{(n+7)(n+6)}$ ، ثم عيّن $n$ حتى يكون $p_n=\dfrac12$.
+\end{questions}
+\begin{solution}
+  عدد الحالات الممكنة: $\binom73=35$.\\
+  $P(A)=\dfrac{\binom33+\binom43}{35}=\dfrac5{35}=\dfrac17$ \pts{0.5}
+  الأرقام: «$1$» ثلاث مرات، «$2$» ثلاث مرات، «$3$» مرة واحدة. المجموع $5$: $\{1;1;3\}$ ($3$ حالات) أو $\{1;2;2\}$ ($3\times3=9$ حالات):
+  $P(B)=\dfrac{12}{35}$ \pts{0.5}
+  $P(C)=1-\dfrac{\binom43}{35}=\dfrac{31}{35}$ \pts{0.5}
+  $A\cap B$: الخضراء $\{1;2;2\}$ فقط: $P(A\cap B)=\dfrac1{35}$ و $P_A(B)=\dfrac{1/35}{5/35}=\dfrac15$ ؛
+  $P(A)P(B)=\dfrac{12}{245}\neq\dfrac1{35}$: غير مستقلتين. \pts{0.75}
+  $P(X=0)=\dfrac4{35}$ ، $P(X=1)=\dfrac{3\times6}{35}=\dfrac{18}{35}$ ، $P(X=2)=\dfrac{3\times4}{35}=\dfrac{12}{35}$ ، $P(X=3)=\dfrac1{35}$ \pts{0.75}
+  $E(X)=\dfrac{18+24+3}{35}=\dfrac97$ \pts{0.25}
+  $p_n=\dfrac{3(n+4)+(n+4)\times3}{(n+7)(n+6)}=\dfrac{6(n+4)}{(n+7)(n+6)}$ ؛
+  $p_n=\dfrac12\iff n^2+n-6=0\iff(n-2)(n+3)=0$ ومنه $n=2$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- التمرين 2: الأعداد المركبة
+\begin{exercice}[4]
+\textbf{I)} حلّ في مجموعة الأعداد المركبة $\C$ المعادلة: \ $(z+2\im)\left(z^2-2\sqrt3\,z+4\right)=0$.\par
+\textbf{II)} المستوي المركب منسوب إلى المعلم المتعامد والمتجانس $\repereortho$. نعتبر النقط $A$ ، $B$ ، $C$ و $D$ التي لواحقها على الترتيب:
+$z_A=\sqrt3+\im$ ، \ $z_B=\sqrt3-\im$ ، \ $z_C=-2\im$ \ و \ $z_D=-\sqrt3+\im$.
+\begin{questions}
+  \item اكتب كلاً من $z_A$ ، $z_C$ و $z_D$ على الشكل الأسي، ثم استنتج أن النقط $A$ ، $C$ و $D$ تنتمي إلى دائرة $(\Gamma)$ يُطلب تعيين مركزها ونصف قطرها.
+  \item أ) تحقّق أن: \ $z_D=z_A\,\e^{\im\frac{2\pi}3}$ \ و \ $z_C=z_D\,\e^{\im\frac{2\pi}3}$.\par
+        ب) استنتج طبيعة المثلث $ACD$.
+  \item بيّن أن الرباعي $OABC$ معيّن.
+  \item أ) عيّن قيم العدد الطبيعي $n$ التي يكون من أجلها $\left(\dfrac{z_A}2\right)^n$ عدداً حقيقياً.\par
+        ب) اكتب العدد $z_A^{\,2026}$ على الشكل الجبري.
+\end{questions}
+\begin{solution}
+  $z=-2\im$ أو $z^2-2\sqrt3z+4=0$: $\Delta=-4=(2\im)^2$ ، $z=\sqrt3\pm\im$. \ $S=\{-2\im;\ \sqrt3+\im;\ \sqrt3-\im\}$ \pts{1}
+  $z_A=2\e^{\im\frac\pi6}$ ، $z_C=2\e^{-\im\frac\pi2}$ ، $z_D=2\e^{\im\frac{5\pi}6}$ ؛ $OA=OC=OD=2$: $(\Gamma)$ دائرة مركزها $O$ ونصف قطرها $2$. \pts{1}
+  $2\e^{\im(\frac\pi6+\frac{2\pi}3)}=2\e^{\im\frac{5\pi}6}=z_D$ و $2\e^{\im(\frac{5\pi}6+\frac{2\pi}3)}=2\e^{\im\frac{3\pi}2}=-2\im=z_C$ \pts{0.5}
+  الدوران الذي مركزه $O$ وزاويته $\frac{2\pi}3$ يحوّل $A$ إلى $D$ و $D$ إلى $C$ (ويحوّل $C$ إلى $A$): $AD=DC=CA$، المثلث $ACD$ متقايس الأضلاع. \pts{0.5}
+  $z_A-z_O=\sqrt3+\im=z_B-z_C$: $OABC$ متوازي أضلاع، و $OA=|z_A|=2=|z_C|=OC$: معيّن. \pts{0.5}
+  $\left(\frac{z_A}2\right)^n=\e^{\im\frac{n\pi}6}$ حقيقي $\iff\frac{n\pi}6=k\pi\iff n=6k$ ، $k\in\N$. \pts{0.25}
+  $2026=12\times168+10$: \ $z_A^{2026}=2^{2026}\e^{\im\frac{10\pi}6}=2^{2026}\left(\frac12-\frac{\sqrt3}2\im\right)=2^{2025}\left(1-\sqrt3\,\im\right)$ \pts{0.25}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- التمرين 3: المتتاليات
+\begin{exercice}[5]
+$(u_n)$ المتتالية العددية المعرّفة على $\N$ بـ: \ $u_0=2$ \ و \ $u_{n+1}=\dfrac{5u_n}{2u_n+3}$.\par
+\cotecote{0.56}{%
+\begin{questions}
+  \item احسب $u_1$ و $u_2$.
+  \item الشكل المقابل يمثّل المنحنى $(C)$ للدالة $x\mapsto\dfrac{5x}{2x+3}$ والمستقيم $y=x$.
+        مثّل الحدود $u_0$ ، $u_1$ و $u_2$ على محور الفواصل دون حسابها، ثم ضع تخميناً حول اتجاه تغيّر $(u_n)$ وتقاربها.
+\end{questions}}{%
+\begin{tikzpicture}[scale=1.3,baseline=0]
+  \draw[bx grid,step=0.5] (0,0) grid (2.4,1.9);
+  \draw[bx axes] (0,0)--(2.55,0) node[below left,font=\scriptsize]{$x$};
+  \draw[bx axes] (0,0)--(0,2.05) node[below left,font=\scriptsize]{$y$};
+  \foreach \k in {1,2}{\node[below,font=\tiny] at (\k,0){$\k$};\node[left,font=\tiny] at (0,\k){$\k$};}
+  \node[below left,font=\tiny] at (0,0){$O$};
+  \draw[thick,bxaccent] (0,0)--(1.95,1.95) node[above,font=\scriptsize]{$y=x$};
+  \draw[bx curve,domain=0:2.4,samples=60] plot (\x,{5*\x/(2*\x+3)}) node[right,font=\scriptsize]{$(C)$};
+\end{tikzpicture}}
+\begin{questions}[start=3]
+  \item برهن بالتراجع أنه من أجل كل عدد طبيعي $n$: \ $u_n>1$.
+  \item بيّن أنه من أجل كل $n\in\N$: \ $u_{n+1}-u_n=\dfrac{2u_n(1-u_n)}{2u_n+3}$ ، ثم استنتج اتجاه تغيّر $(u_n)$. هل هي متقاربة؟ علّل.
+  \item نضع من أجل كل $n\in\N$: \ $v_n=\dfrac{u_n-1}{u_n}$.\par
+        أ) بيّن أن $(v_n)$ متتالية هندسية يُطلب تعيين أساسها وحدّها الأول.\par
+        ب) اكتب $v_n$ ثم $u_n$ بدلالة $n$ ، واحسب $\lim\limits_{n\to+\infty}u_n$.
+  \item احسب بدلالة $n$ المجموع: \ $S_n=\dfrac1{u_0}+\dfrac1{u_1}+\dots+\dfrac1{u_n}$.
+\end{questions}
+\begin{solution}
+  $u_1=\dfrac{10}7$ ، \ $u_2=\dfrac{50/7}{20/7+3}=\dfrac{50}{41}$ \pts{0.5}
+  التمثيل بخطوط «السلّم» بين $(C)$ و $y=x$: الحدود تتناقص وتقترب من فاصلة نقطة التقاطع $1$. \pts{0.5}
+  $u_0=2>1$ ؛ إذا كان $u_n>1$ فإن $u_{n+1}-1=\dfrac{3(u_n-1)}{2u_n+3}>0$. \pts{0.75}
+  $u_{n+1}-u_n=\dfrac{5u_n-2u_n^2-3u_n}{2u_n+3}=\dfrac{2u_n(1-u_n)}{2u_n+3}<0$: $(u_n)$ متناقصة تماماً، ومحدودة من الأسفل بـ $1$ فهي متقاربة. \pts{1}
+  $v_{n+1}=\dfrac{u_{n+1}-1}{u_{n+1}}=\dfrac{3(u_n-1)}{5u_n}=\dfrac35v_n$: هندسية أساسها $\dfrac35$ وحدّها الأول $v_0=\dfrac12$. \pts{1}
+  $v_n=\dfrac12\left(\dfrac35\right)^n$ ؛ $v_n=1-\dfrac1{u_n}$ ومنه $u_n=\dfrac1{1-\frac12\left(\frac35\right)^n}$ ، \ $\lim u_n=1$. \pts{0.75}
+  $\dfrac1{u_k}=1-v_k$: \ $S_n=(n+1)-\dfrac12\cdot\dfrac{1-\left(\frac35\right)^{n+1}}{1-\frac35}=(n+1)-\dfrac54\left(1-\left(\dfrac35\right)^{n+1}\right)$ \pts{0.5}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- التمرين 4: الدالة الأسية
+\begin{exercice}[7]
+\textbf{I)} $g$ الدالة المعرّفة على $\R$ بـ: \ $g(x)=\e^{x}-x+2$.
+\begin{questions}
+  \item ادرس اتجاه تغيّر الدالة $g$ ، ثم استنتج أنه من أجل كل عدد حقيقي $x$: \ $g(x)>0$.
+\end{questions}
+\textbf{II)} $f$ الدالة المعرّفة على $\R$ بـ: \ $f(x)=x+1+(x-1)\e^{-x}$ ، و $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى معلم متعامد ومتجانس $\repere$ (وحدة الطول $1\,\mathrm{cm}$).
+\begin{questions}
+  \item احسب $\lim\limits_{x\to-\infty}f(x)$ و $\lim\limits_{x\to+\infty}f(x)$ ، ثم احسب $\lim\limits_{x\to-\infty}\dfrac{f(x)}x$ وفسّر النتيجة بيانياً.
+  \item بيّن أنه من أجل كل عدد حقيقي $x$: \ $f'(x)=\e^{-x}g(x)$ ، ثم شكّل جدول تغيّرات الدالة $f$.
+  \item أ) بيّن أن المستقيم $(\Delta)$ ذا المعادلة $y=x+1$ مقارب مائل لـ $(C_f)$ بجوار $+\infty$.\par
+        ب) ادرس الوضع النسبي لـ $(C_f)$ و $(\Delta)$.
+  \item اكتب معادلة للمماس $(T)$ لـ $(C_f)$ في النقطة $O$ (تحقّق أن $f(0)=0$).
+  \item أ) بيّن أن $(C_f)$ يقبل مماساً $(T')$ يوازي $(\Delta)$ في نقطة يُطلب تعيين إحداثييها.\par
+        ب) بيّن أن $f''(x)=(x-3)\e^{-x}$ ، واستنتج أن $(C_f)$ يقبل نقطة انعطاف $I$.
+  \item أنشئ $(\Delta)$ ، $(T)$ و $(C_f)$. \ (نأخذ $f(-1)\approx-5{,}4$ و $f(4)\approx5{,}05$).
+  \item ناقش بيانياً، حسب قيم الوسيط الحقيقي $m$ ، عدد حلول المعادلة: \ $(x-1)\e^{-x}=m-1$.
+  \item أ) تحقّق أن الدالة $H:\ x\mapsto-x\e^{-x}$ دالة أصلية للدالة $x\mapsto(x-1)\e^{-x}$ على $\R$.\par
+        ب) $\lambda$ عدد حقيقي أكبر من $1$. احسب بدلالة $\lambda$ المساحة $\mathcal A(\lambda)$ للحيّز المحدد بـ $(C_f)$ و $(\Delta)$ والمستقيمين $x=1$ و $x=\lambda$ ، ثم احسب $\lim\limits_{\lambda\to+\infty}\mathcal A(\lambda)$.
+\end{questions}
+\begin{questions}[resume]
+  \item \textbf{(III)} $k(x)=|x|+1+\left(|x|-1\right)\e^{-|x|}$ على $\R$. بيّن أن $k$ زوجية، واشرح كيف يُرسم $(C_k)$ انطلاقاً من $(C_f)$ ثم ارسمه.
+\end{questions}
+\begin{solution}
+  $g'(x)=\e^x-1$: $g$ متناقصة على $]-\infty;0]$ ومتزايدة على $[0;+\infty[$ ، قيمتها الحدية الصغرى $g(0)=3>0$. \pts{0.5}
+  $\lim\limits_{-\infty}f=-\infty$ (لأن $(x-1)\e^{-x}\to-\infty$) ؛ $\lim\limits_{+\infty}f=+\infty$ ؛
+  $\dfrac{f(x)}x=1+\dfrac1x+\left(1-\dfrac1x\right)\e^{-x}\xrightarrow[x\to-\infty]{}+\infty$: فرع مكافئ باتجاه محور التراتيب. \pts{0.75}
+  $f'(x)=1+\e^{-x}-(x-1)\e^{-x}=\e^{-x}\left(\e^x+2-x\right)=\e^{-x}g(x)>0$: $f$ متزايدة تماماً على $\R$. \pts{0.75}
+  $f(x)-(x+1)=(x-1)\e^{-x}=\dfrac{x}{\e^{x}}-\e^{-x}\xrightarrow[x\to+\infty]{}0$ \pts{0.5}
+  إشارة الفرق إشارة $x-1$: $(C_f)$ تحت $(\Delta)$ على $]-\infty;1[$ ، فوقه على $]1;+\infty[$ ، ويقطعه في $(1;2)$. \pts{0.5}
+  $f(0)=1-1=0$ ، $f'(0)=g(0)=3$: \ $(T):\ y=3x$ \pts{0.5}
+  $f'(x)=1\iff(2-x)\e^{-x}=0\iff x=2$ ؛ النقطة $\left(2;\,3+\e^{-2}\right)$ و $(T'):\ y=x+1+\e^{-2}$. \pts{0.5}
+  $f''(x)=-\e^{-x}-(2-x)\e^{-x}=(x-3)\e^{-x}$ تنعدم عند $3$ مغيّرة إشارتها: $I\left(3;\,4+2\e^{-3}\right)$. \pts{0.5}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.55]
+    \bxrepere{-2}{6}{-4}{7}
+    \draw[thick,bxaccent,domain=-2:6] plot (\x,\x+1) node[right,font=\scriptsize]{$(\Delta)$};
+    \draw[thick,dashed,domain=-1.3:2.2] plot (\x,3*\x) node[right,font=\scriptsize]{$(T)$};
+    \draw[bx curve,domain=-1.15:6,samples=120] plot (\x,{\x+1+(\x-1)*exp(-\x)});
+    \draw[bx curve,densely dashed,thin,domain=-6:0,samples=60] plot ({\x},{-\x+1+(-\x-1)*exp(\x)});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{0.75}
+  المعادلة تكافئ $f(x)=x+m$: تقاطع $(C_f)$ مع المستقيم $y=x+m$ الموازي لـ $(\Delta)$.
+  $m<1$ أو $m=1$: حل وحيد ؛ $1<m<1+\e^{-2}$: حلان ؛ $m=1+\e^{-2}$: حل مضاعف $x=2$ ؛ $m>1+\e^{-2}$: لا حلول. \pts{0.75}
+  $H'(x)=-\e^{-x}+x\e^{-x}=(x-1)\e^{-x}$ \pts{0.25}
+  على $[1;\lambda]$ ، $(C_f)$ فوق $(\Delta)$: $\mathcal A(\lambda)=\left[-x\e^{-x}\right]_1^{\lambda}=\e^{-1}-\lambda\e^{-\lambda}\ \mathrm{cm}^2$ ، و $\lim\limits_{\lambda\to+\infty}\mathcal A(\lambda)=\dfrac1\e$ \pts{0.5}
+  $k(-x)=k(x)$ ؛ من أجل $x\geqslant0$: $k(x)=f(x)$. $(C_k)$ هو جزء $(C_f)$ على $[0;+\infty[$ مع نظيره بالنسبة إلى محور التراتيب (المتقطّع في الشكل). \pts{0.25}
+\end{solution}
+\end{exercice}
+
+\finsujetbac{الأول}
+
+%% =================================================================== الموضوع الثاني
+\sujetbac{الثاني}
+
+%% ---------------------------------------------------------- التمرين 1: صحيح أم خطأ
+\begin{exercice}[4]
+أجب بـ«صحيح» أو «خطأ» مع التعليل في كل حالة من الحالات الآتية:
+\begin{questions}
+  \item المعادلة $\ln(x-1)+\ln(x+1)=\ln3$ تقبل حلّين في المجال $]1;+\infty[$.
+  \item $(u_n)$ متتالية هندسية حدّها الأول $u_0=3$ وأساسها $\frac13$ ، إذن: \ $\lim\limits_{n\to+\infty}\left(u_0+u_1+\dots+u_n\right)=\dfrac92$.
+  \item نرمي نرداً متوازناً ذا ستة أوجه ثلاث مرات متتالية. احتمال ظهور الرقم $6$ مرة واحدة على الأقل هو $\dfrac{91}{216}$.
+  \item $\displaystyle\int_0^{\ln2}\e^{2x}\dx=2$.
+\end{questions}
+\begin{solution}
+  \textbf{خطأ}: $(x-1)(x+1)=3\iff x^2=4$ ، والحل الوحيد في $]1;+\infty[$ هو $x=2$. \pts{1}
+  \textbf{صحيح}: $u_0+\dots+u_n=3\cdot\dfrac{1-\left(\frac13\right)^{n+1}}{1-\frac13}=\dfrac92\left(1-\left(\dfrac13\right)^{n+1}\right)\to\dfrac92$ \pts{1}
+  \textbf{صحيح}: $1-\left(\dfrac56\right)^3=1-\dfrac{125}{216}=\dfrac{91}{216}$ \pts{1}
+  \textbf{خطأ}: $\left[\dfrac12\e^{2x}\right]_0^{\ln2}=\dfrac{4-1}2=\dfrac32$ \pts{1}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- التمرين 2: الأعداد المركبة والدوران
+\begin{exercice}[4]
+$P$ كثير الحدود للمتغير المركب $z$ حيث: \ $P(z)=z^3-4z^2+8z-8$.
+\begin{questions}
+  \item أ) تحقّق أن $P(2)=0$ ، ثم عيّن العددين الحقيقيين $a$ و $b$ بحيث: $P(z)=(z-2)\left(z^2+az+b\right)$.\par
+        ب) حلّ في $\C$ المعادلة $P(z)=0$.
+  \item في المستوي المركب المنسوب إلى معلم متعامد ومتجانس $\repereortho$ نعتبر النقط $A$ ، $B$ و $C$ ذات اللواحق: $z_A=1+\im\sqrt3$ ، $z_B=\overline{z_A}$ و $z_C=2$.\par
+        أ) اكتب $z_A$ و $z_B$ على الشكل الأسي.\par
+        ب) احسب $\dfrac{z_A}{z_C}$ ، ثم استنتج طبيعة المثلث $OCA$.
+  \item $r$ الدوران الذي مركزه $O$ وزاويته $\dfrac\pi3$. اكتب العبارة المركبة لـ $r$ ، ثم عيّن لاحقة النقطة $D$ صورة $A$ بالدوران $r$.
+  \item عيّن مجموعة النقط $M$ ذات اللاحقة $z$ حيث: \ $|z-2|=\left|z-1-\im\sqrt3\right|$ ، وتحقّق أن $O$ تنتمي إليها.
+  \item عيّن الأعداد الطبيعية $n$ التي يكون من أجلها $z_A^{\,n}$ عدداً حقيقياً سالباً.
+\end{questions}
+\begin{solution}
+  $P(2)=8-16+16-8=0$ ؛ بالمطابقة: $a=-2$ ، $b=4$. \pts{0.5}
+  $z^2-2z+4=0$: $\Delta=-12$ ، $z=1\pm\im\sqrt3$: \ $S=\{2;\,1+\im\sqrt3;\,1-\im\sqrt3\}$ \pts{0.75}
+  $z_A=2\e^{\im\frac\pi3}$ ، $z_B=2\e^{-\im\frac\pi3}$ \pts{0.5}
+  $\dfrac{z_A}{z_C}=\e^{\im\frac\pi3}$: $OA=OC$ و $\left(\vect{OC};\vect{OA}\right)=\frac\pi3$: المثلث $OCA$ متقايس الأضلاع. \pts{0.75}
+  $z'=\e^{\im\frac\pi3}z$ ؛ $z_D=2\e^{\im\frac{2\pi}3}=-1+\im\sqrt3$ \pts{0.5}
+  $MC=MA$: المجموعة محور القطعة $[CA]$ ؛ و $OC=OA=2$ إذن $O$ تنتمي إليه. \pts{0.5}
+  $z_A^n=2^n\e^{\im\frac{n\pi}3}$ حقيقي سالب $\iff\frac{n\pi}3=\pi+2k\pi\iff n=6k+3$ ، $k\in\N$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- التمرين 3: متتالية ولوغاريتم
+\begin{exercice}[5]
+$(u_n)$ المتتالية المعرّفة على $\N$ بـ: \ $u_0=\e^3$ \ و \ $u_{n+1}=\sqrt{\e\,u_n}$.
+\begin{questions}
+  \item برهن بالتراجع أنه من أجل كل عدد طبيعي $n$: \ $u_n>\e$.
+  \item بيّن أن $\dfrac{u_{n+1}}{u_n}=\sqrt{\dfrac{\e}{u_n}}$ ، ثم استنتج اتجاه تغيّر $(u_n)$. هل هي متقاربة؟
+  \item نضع من أجل كل $n\in\N$: \ $v_n=\ln u_n-1$.\par
+        أ) بيّن أن $(v_n)$ متتالية هندسية يُطلب أساسها وحدّها الأول.\par
+        ب) اكتب $v_n$ ثم $u_n$ بدلالة $n$ ، واحسب $\lim\limits_{n\to+\infty}u_n$.
+  \item احسب بدلالة $n$ كلاً من: \ $S_n=v_0+v_1+\dots+v_n$ \ و \ $P_n=u_0\times u_1\times\dots\times u_n$.
+  \item احسب $\lim\limits_{n\to+\infty}\dfrac{\ln P_n}{n+1}$.
+\end{questions}
+\begin{solution}
+  $u_0=\e^3>\e$ ؛ إذا كان $u_n>\e$ فإن $\e\,u_n>\e^2$ ومنه $u_{n+1}>\e$. \pts{0.75}
+  $\dfrac{u_{n+1}}{u_n}=\dfrac{\sqrt{\e u_n}}{\sqrt{u_n^2}}=\sqrt{\dfrac\e{u_n}}<1$ و $u_n>0$: $(u_n)$ متناقصة تماماً، محدودة من الأسفل بـ $\e$ فهي متقاربة. \pts{1}
+  $v_{n+1}=\frac12\left(1+\ln u_n\right)-1=\frac12\left(\ln u_n-1\right)=\frac12v_n$ ؛ $v_0=2$. \pts{1}
+  $v_n=2\left(\frac12\right)^n$ ؛ $u_n=\e^{1+v_n}=\e^{1+2\left(\frac12\right)^n}$ ؛ $\lim u_n=\e$. \pts{0.75}
+  $S_n=2\cdot\dfrac{1-\left(\frac12\right)^{n+1}}{1-\frac12}=4\left(1-\left(\dfrac12\right)^{n+1}\right)$ ؛
+  $\ln P_n=\sum(1+v_k)=(n+1)+S_n$ ومنه $P_n=\e^{\,n+1+4\left(1-\left(\frac12\right)^{n+1}\right)}$ \pts{1}
+  $\dfrac{\ln P_n}{n+1}=1+\dfrac{S_n}{n+1}\to1$ (لأن $S_n\to4$). \pts{0.5}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- التمرين 4: الدالة اللوغاريتمية
+\begin{exercice}[7]
+\textbf{I)} $g$ الدالة المعرّفة على $]0;+\infty[$ بـ: \ $g(x)=x^2-1+\ln x$.
+\begin{questions}
+  \item ادرس اتجاه تغيّر $g$ ، واحسب $g(1)$ ، ثم استنتج إشارة $g(x)$ على $]0;+\infty[$.
+\end{questions}
+\textbf{II)} $f$ الدالة المعرّفة على $]0;+\infty[$ بـ: \ $f(x)=x-1-\dfrac{\ln x}{x}$ ، و $(C_f)$ تمثيلها البياني في معلم متعامد ومتجانس $\repere$.
+\begin{questions}[resume]
+  \item احسب $\lim\limits_{x\to0^+}f(x)$ وفسّر النتيجة بيانياً، ثم احسب $\lim\limits_{x\to+\infty}f(x)$.
+  \item بيّن أنه من أجل كل $x>0$: \ $f'(x)=\dfrac{g(x)}{x^2}$ ، ثم شكّل جدول تغيّرات الدالة $f$.
+  \item أ) بيّن أن المستقيم $(\Delta):\ y=x-1$ مقارب مائل لـ $(C_f)$ ، وادرس وضعيتهما النسبية.\par
+        ب) عيّن فاصلة النقطة من $(C_f)$ التي يكون فيها المماس موازياً لـ $(\Delta)$.
+  \item بيّن أن المعادلة $f(x)=1$ تقبل حلّين $\beta$ و $\alpha$ حيث: \ $0{,}48<\beta<0{,}49$ \ و \ $2{,}3<\alpha<2{,}4$.
+  \item أنشئ $(\Delta)$ و $(C_f)$.
+  \item ناقش بيانياً، حسب قيم الوسيط الحقيقي $m$ ، عدد حلول المعادلة $f(x)=m$.
+  \item احسب بالسنتيمتر المربع مساحة الحيّز المستوي المحدد بـ $(C_f)$ و $(\Delta)$ والمستقيمين $x=1$ و $x=\e$ (وحدة الطول $2\,\mathrm{cm}$).
+\end{questions}
+\textbf{III)} $h$ الدالة المعرّفة على $]0;+\infty[$ بـ: \ $h(x)=f\!\left(\dfrac1x\right)$.
+\begin{questions}[resume]
+  \item بيّن أن $h(x)=\dfrac1x-1+x\ln x$ ، ثم استنتج اتجاه تغيّر $h$ دون حساب مشتقها.
+\end{questions}
+\begin{solution}
+  $g'(x)=2x+\frac1x>0$: $g$ متزايدة تماماً، $g(1)=0$: $g(x)<0$ على $]0;1[$ و $g(x)>0$ على $]1;+\infty[$. \pts{0.75}
+  $\lim\limits_{0^+}\left(-\dfrac{\ln x}x\right)=+\infty$: $\lim\limits_{0^+}f=+\infty$ ، مقارب عمودي $x=0$ ؛ $\lim\limits_{+\infty}f=+\infty$. \pts{0.75}
+  $f'(x)=1-\dfrac{1-\ln x}{x^2}=\dfrac{x^2-1+\ln x}{x^2}=\dfrac{g(x)}{x^2}$: $f$ متناقصة على $]0;1]$ ، متزايدة على $[1;+\infty[$ ، $f(1)=0$. \pts{1}
+  $f(x)-(x-1)=-\dfrac{\ln x}x\to0$ ؛ $(C_f)$ فوق $(\Delta)$ على $]0;1[$ ، تحته على $]1;+\infty[$ ، يتقاطعان في $(1;0)$. \pts{0.75}
+  $f'(x)=1\iff\ln x=1\iff x=\e$. \pts{0.5}
+  $f$ مستمرة ورتيبة تماماً على كل من $[0{,}48;0{,}49]$ و $[2{,}3;2{,}4]$ ، و $f(0{,}48)\approx1{,}009$ ، $f(0{,}49)\approx0{,}946$ ، $f(2{,}3)\approx0{,}938$ ، $f(2{,}4)\approx1{,}035$. \pts{0.75}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.8]
+    \bxrepere{-1}{5}{-2}{5}
+    \draw[thick,bxaccent,domain=-0.5:5] plot (\x,\x-1) node[right,font=\scriptsize]{$(\Delta)$};
+    \draw[bx curve,domain=0.2:5,samples=120] plot (\x,{\x-1-ln(\x)/\x});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1}
+  $m<0$: لا حلول ؛ $m=0$: حل وحيد $x=1$ ؛ $m>0$: حلان. \pts{0.5}
+  $\mathcal A=\displaystyle\int_1^\e\dfrac{\ln x}x\dx\times4=\left[\dfrac{(\ln x)^2}2\right]_1^\e\times4=2\ \mathrm{cm}^2$ \pts{0.5}
+  $h(x)=\dfrac1x-1-x\ln\dfrac1x=\dfrac1x-1+x\ln x$ ؛ $x\mapsto\frac1x$ متناقصة وتحوّل $]0;1]$ إلى $[1;+\infty[$ حيث $f$ متزايدة: $h$ متناقصة على $]0;1]$ ومتزايدة على $[1;+\infty[$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\finsujetbac[]{الثاني}
+\end{document}

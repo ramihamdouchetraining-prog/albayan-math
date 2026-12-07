@@ -1,0 +1,707 @@
+% !TeX program = xelatex
+\documentclass[10pt, a4paper]{article}
+
+% لتفعيل التصحيح النموذجي المفصّل وسلّم التنقيط، أزل علامة التعليق من السطر التالي أو مرّر \def\BayanSol{} عند التجميع:
+%\def\BayanSol{}
+
+% ======================================================================
+% 1. الحزم الأساسية (تُحمَّل جميعها قبل polyglossia)
+% ======================================================================
+\usepackage[left=1.05cm, right=1.05cm, top=0.95cm, bottom=1.10cm, headheight=13pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta, decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\usepackage{eso-pic}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+
+% ======================================================================
+% 2. اللغة العربية والخط (وفق العقد التقني لـ XeLaTeX / TeX Live 2026)
+% ======================================================================
+\providecommand\UseMathForPositioningText{}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\setmainfont[Script=Arabic]{Amiri}
+\newfontfamily\arabicfont[Script=Arabic, Scale=1.04]{Amiri}
+\newfontfamily\arabicfontsf[Script=Arabic, Scale=1.00]{Amiri}
+\newfontfamily\arabicfonttt[Script=Arabic, Scale=0.95]{Amiri}
+
+% ======================================================================
+% 3. الهوية البصرية: «لوحةُ دائرةٍ إلكترونيّة» (Printed Circuit Board — PCB)
+%    — مسارات نحاسية بزاوية 45 درجة، رقاقات (IC)، ثقوب توصيل (Vias)، وتدفق إشارة —
+%    — تباين طباعي عالٍ مقروء تماماً بالأبيض والأسود —
+%    (جميع الألوان والأوامر المخصّصة تُستعمل حصراً خارج علامتي الاستخراج)
+% ======================================================================
+\definecolor{pcbdark}{RGB}{18, 38, 34}       % أخضر-فحمي داكن للرقاقات والترويسة
+\definecolor{pcbcopper}{RGB}{154, 82, 24}    % نحاسي محروق للمسارات والشارات
+\definecolor{pcbsilk}{RGB}{32, 48, 58}       % حبر الطباعة الحريرية للنصوص
+\definecolor{pcbbg}{RGB}{248, 250, 248}      % خلفية فاتحة جدّاً (تطبع بيضاء نقية)
+\definecolor{pcbsol}{RGB}{20, 98, 66}        % أخضر راسم الإشارة لسجل التصحيح
+\definecolor{pcbtrace}{RGB}{142, 152, 148}   % خطوط مساعدة رقيقة
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.8pt}
+\setlength{\columnsep}{0.66cm}
+\setlength{\columnseprule}{0.55pt}
+\def\columnseprulecolor{\color{pcbdark!42}}
+
+\setlist[enumerate]{leftmargin=*, itemsep=1.6pt, topsep=1.6pt, parsep=0pt}
+\setlist[itemize]{leftmargin=*, itemsep=1.0pt, topsep=1.2pt, parsep=0pt}
+
+\AtBeginDocument{%
+    \setlength{\abovedisplayskip}{2.8pt}%
+    \setlength{\belowdisplayskip}{2.8pt}%
+    \setlength{\abovedisplayshortskip}{1.6pt}%
+    \setlength{\belowdisplayshortskip}{1.6pt}%
+}
+
+% ======================================================================
+% 4. خلفية اللوحة الإلكترونية (في الهوامش الخارجية فقط — لا تلمس النص أبداً)
+% ======================================================================
+\AddToShipoutPictureBG{%
+    \LRE{%
+    \begin{tikzpicture}[remember picture, overlay]
+        % إطار لوحة الدائرة مشطوف الزوايا (Chamfered PCB Outline)
+        \draw[pcbdark!85, line width=0.95pt]
+            ([xshift=0.82cm, yshift=-0.48cm]current page.north west) --
+            ([xshift=-0.82cm, yshift=-0.48cm]current page.north east) --
+            ([xshift=-0.48cm, yshift=-0.82cm]current page.north east) --
+            ([xshift=-0.48cm, yshift=0.82cm]current page.south east) --
+            ([xshift=-0.82cm, yshift=0.48cm]current page.south east) --
+            ([xshift=0.82cm, yshift=0.48cm]current page.south west) --
+            ([xshift=0.48cm, yshift=0.82cm]current page.south west) --
+            ([xshift=0.48cm, yshift=-0.82cm]current page.north west) -- cycle;
+
+        % أربعة ثقوب تثبيت نحاسية في الزوايا (Mounting Holes)
+        \foreach \c/\dx/\dy in {
+            north west/0.72/-0.72,
+            north east/-0.72/-0.72,
+            south west/0.72/0.72,
+            south east/-0.72/0.72
+        } {
+            \draw[pcbcopper, line width=0.95pt, fill=white]
+                ([xshift=\dx cm, yshift=\dy cm]current page.\c) circle (0.14cm);
+            \draw[pcbdark!75, line width=0.45pt]
+                ([xshift=\dx cm, yshift=\dy cm]current page.\c) circle (0.075cm);
+        }
+
+        % مسارات نحاسية بزاوية 45 درجة مع ثقوب توصيل (Vias) على الجانبين
+        \foreach \yy in {5.2, 11.4, 17.6, 23.8} {
+            % الجانب الأيسر
+            \draw[pcbcopper!70, line width=0.55pt]
+                ([xshift=0.48cm, yshift=-\yy cm]current page.north west) --
+                ([xshift=0.66cm, yshift=-\yy cm]current page.north west) --
+                ([xshift=0.78cm, yshift={-\yy cm - 0.12cm}]current page.north west);
+            \draw[pcbcopper, line width=0.55pt, fill=white]
+                ([xshift=0.78cm, yshift={-\yy cm - 0.12cm}]current page.north west) circle (0.045cm);
+            % الجانب الأيمن
+            \draw[pcbcopper!70, line width=0.55pt]
+                ([xshift=-0.48cm, yshift=-\yy cm]current page.north east) --
+                ([xshift=-0.66cm, yshift=-\yy cm]current page.north east) --
+                ([xshift=-0.78cm, yshift={-\yy cm - 0.12cm}]current page.north east);
+            \draw[pcbcopper, line width=0.55pt, fill=white]
+                ([xshift=-0.78cm, yshift={-\yy cm - 0.12cm}]current page.north east) circle (0.045cm);
+        }
+    \end{tikzpicture}%
+    }%
+}
+
+% التذييل التقني
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{%
+    \footnotesize\textcolor{pcbdark}{\textbf{منصّةُ البيان — اختبارُ الفصل الأوّل (3 ثانوي شعبة الرّياضيّات) — لوحة المشتقّ النّونيّ}}%
+    \quad\textcolor{pcbcopper}{\textbf{|}}\quad%
+    \footnotesize\textcolor{pcbdark}{\textbf{الصّفحة \thepage}}%
+}
+
+% ======================================================================
+% 5. مكوّنات الدائرة الوظيفيّة (رقاقات IC ومرابط الإشارة — خارج علامتي الاستخراج)
+% ======================================================================
+% أيقونة رقاقة إلكترونية بـ TikZ مع أرجل توصيل
+\newcommand{\ChipIcon}[1]{%
+    \LRE{%
+    \begin{tikzpicture}[x=1cm, y=1cm]
+        % أرجل التوصيل العلوية والسفلية
+        \foreach \xx in {-0.18, 0, 0.18} {
+            \draw[pcbcopper, line width=0.9pt] (\xx, 0.28) -- (\xx, 0.40);
+            \draw[pcbcopper, line width=0.9pt] (\xx, -0.28) -- (\xx, -0.40);
+        }
+        % أرجل التوصيل الجانبية
+        \foreach \yy in {-0.12, 0.12} {
+            \draw[pcbcopper, line width=0.9pt] (-0.34, \yy) -- (-0.45, \yy);
+            \draw[pcbcopper, line width=0.9pt] (0.34, \yy) -- (0.45, \yy);
+        }
+        % جسم الرقاقة
+        \draw[pcbdark, very thick, fill=pcbdark, rounded corners=1.2pt] (-0.34,-0.28) rectangle (0.34,0.28);
+        \fill[pcbcopper!55!white] (-0.23,0.17) circle (0.04);
+        \node[white, font=\scriptsize\bfseries] at (0.03, -0.02) {#1};
+    \end{tikzpicture}%
+    }%
+}
+
+% ترويسة رقاقة لكلّ تمرين/مسألة (تُظهر المدخل والمخرج والربط بالمرحلة التالية)
+% #1=رمز الرقاقة (U1/U2/U3)، #2=العنوان، #3=النقاط، #4=مستوى الصعوبة، #5=مسار الإشارة (المدخل -> المخرج)
+\newcommand{\ChipBanner}[5]{%
+    \par\vspace{0.05cm}\noindent%
+    \begin{tcolorbox}[enhanced, colback=pcbbg, colframe=pcbdark, boxrule=0.85pt, arc=2pt,
+                      left=4.5pt, right=4.5pt, top=2.8pt, bottom=2.8pt,
+                      before=\par\noindent, after=\par\vspace{0.04cm}]
+        \begin{minipage}[c]{0.13\linewidth}
+            \centering\ChipIcon{#1}
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.70\linewidth}
+            \colorbox{pcbdark}{\textbf{\scriptsize\textcolor{white}{\;الرقاقة #1\;}}}%
+            \;\;{\scriptsize\textcolor{pcbcopper}{\textbf{#4}}}\\[1.5pt]
+            {\normalsize\bfseries\textcolor{pcbsilk}{#2}}
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.15\linewidth}
+            \raggedleft
+            \colorbox{pcbcopper}{\textbf{\scriptsize\textcolor{white}{\;#3 ن\;}}}
+        \end{minipage}
+        \par\vspace{1.8pt}{\color{pcbtrace!65}\rule{\linewidth}{0.4pt}}\par\vspace{1.2pt}
+        {\scriptsize\textcolor{pcbsol}{\textbf{\faIcon{microchip}\;\; مسارُ الإشارة:}} \textcolor{pcbsilk}{#5}}
+    \end{tcolorbox}%
+}
+
+% ترويسة ونهاية التصحيح لكلّ رقاقة (تظهر فقط عند تفعيل \BayanSol)
+\newcommand{\ChipSolStart}[3]{%
+    \par\vspace{0.10cm}\noindent%
+    \begin{tcolorbox}[enhanced, colback=pcbsol!8, colframe=pcbsol, boxrule=0.85pt, arc=2pt,
+                      left=5pt, right=5pt, top=2.8pt, bottom=2.8pt,
+                      before=\par\noindent, after=\par\vspace{0.05cm}]
+        \colorbox{pcbsol}{\textbf{\scriptsize\textcolor{white}{\;\faIcon{check-double}\; فحصُ مخرج الرقاقة #1\;}}}%
+        \;\;\textbf{\footnotesize\textcolor{pcbsol}{#2}}%
+        \hfill%
+        {\scriptsize\textbf{\textcolor{pcbsilk}{(#3 ن)}}}%
+    \end{tcolorbox}%
+}
+\newcommand{\ChipSolEnd}{%
+    \par\vspace{0.06cm}\noindent{\color{pcbsol!65}\rule{\linewidth}{0.7pt}}\par\vspace{0.10cm}%
+}
+
+% ======================================================================
+% بداية الوثيقة
+% ======================================================================
+\begin{document}
+
+% ----------------------------------------------------------------------
+% الترويسة الإلكترونيّة الرّئيسيّة (مباشرة ومرئيّة تماماً دون أي overlay يغطّيها)
+% ----------------------------------------------------------------------
+\begin{tcolorbox}[enhanced, colback=white, colframe=pcbdark, boxrule=1.1pt, arc=3pt,
+                  left=0pt, right=0pt, top=0pt, bottom=0pt, before=\noindent, after=\par\vspace{0.07cm}]
+    % الشريط العلوي الداكن (نص أبيض صريح + شعار رقاقة بـ TikZ)
+    \begin{tcolorbox}[colback=pcbdark, colframe=pcbdark, boxrule=0pt, sharp corners,
+                      left=8pt, right=8pt, top=4.8pt, bottom=4.8pt, before=\noindent, after=\par]
+        \begin{minipage}[c]{0.15\linewidth}
+            \centering
+            \LRE{%
+            \begin{tikzpicture}[x=0.85cm, y=0.85cm]
+                % رقاقة المعالج المركزي مع مسارات نحاسية بزاوية 45 درجة
+                \foreach \xx in {-0.32, -0.11, 0.11, 0.32} {
+                    \draw[pcbcopper!70!white, line width=0.9pt] (\xx, 0.42) -- (\xx, 0.62);
+                    \draw[pcbcopper!70!white, line width=0.9pt] (\xx, -0.42) -- (\xx, -0.62);
+                }
+                \foreach \yy in {-0.22, 0, 0.22} {
+                    \draw[pcbcopper!70!white, line width=0.9pt] (-0.52, \yy) -- (-0.72, \yy);
+                    \draw[pcbcopper!70!white, line width=0.9pt] (0.52, \yy) -- (0.72, \yy);
+                }
+                \draw[white, very thick, fill=pcbdark, rounded corners=2pt] (-0.52,-0.42) rectangle (0.52,0.42);
+                \draw[pcbcopper!55!white, thin] (-0.42,-0.32) rectangle (0.42,0.32);
+                \fill[white] (-0.34, 0.24) circle (0.045);
+                \node[white, font=\scriptsize\bfseries] at (0, 0.08) {$f^{(n)}$};
+                \node[pcbcopper!45!white, font=\tiny\bfseries] at (0, -0.17) {3AS-M};
+            \end{tikzpicture}%
+            }
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.62\linewidth}
+            {\scriptsize\textcolor{pcbcopper!45!white}{\textbf{منصّةُ البيانِ التّعليميّة \;\textbullet\; لوحةُ المشتقّ النّونيّ والتّراجع \;\textbullet\; الفصل الأوّل}}}\\[1.5pt]
+            {\LARGE\bfseries\textcolor{white}{اختبارُ الفصلِ الأوّلِ في مادّةِ الرّياضيّات}}\\[2pt]
+            {\footnotesize\textcolor{white}{\faIcon{graduation-cap}\; \textbf{المستوى:} السّنة الثّالثة ثانوي \;\textcolor{pcbcopper!55!white}{|}\; \textbf{الشّعبة:} الرّياضيّات \;\textcolor{pcbcopper!55!white}{|}\; \textbf{المدّة:} ساعتان}}
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.21\linewidth}
+            \raggedleft
+            \begin{tcolorbox}[colback=white, colframe=pcbcopper, boxrule=0.8pt, arc=2pt,
+                              left=3.5pt, right=3.5pt, top=2.2pt, bottom=2.2pt, before=\noindent, after=\par]
+                \centering\scriptsize\textcolor{pcbdark}{%
+                    \textbf{التّنقيط: $20$ / $20$}\\
+                    الرقاقة U1: $05$ ن\\
+                    الرقاقة U2: $05$ ن\\
+                    الرقاقة U3: $10$ ن%
+                }
+            \end{tcolorbox}
+        \end{minipage}
+    \end{tcolorbox}
+
+    % شريط بيانات المترشّح ومخطّط تدفّق الإشارة بين الرقاقات الثلاث (مع التغذية الراجعة)
+    \begin{tcolorbox}[colback=pcbbg, colframe=pcbdark, boxrule=0pt, sharp corners,
+                      left=7pt, right=7pt, top=3.8pt, bottom=3.8pt, before=\noindent, after=\par]
+        \footnotesize
+        \textbf{\textcolor{pcbdark}{الاسم واللّقب:}} \makebox[6.0cm]{\dotfill}
+        \quad\textbf{\textcolor{pcbdark}{القسم:}} \makebox[2.2cm]{\dotfill}
+        \hfill
+        \colorbox{white}{\textbf{\textcolor{pcbdark}{\;العلامة:\;\; \makebox[1.4cm]{\dotfill} / 20\;}}}\\[3pt]
+
+        \begin{LTR}
+        \begin{tikzpicture}[x=1cm, y=1cm]
+            % الرقاقات الثلاث على مسار واحد من اليمين إلى اليسار (اتجاه القراءة العربي)
+            \node[draw=pcbdark, thick, fill=white, rounded corners=2pt, minimum width=5.0cm, minimum height=0.48cm, font=\scriptsize\bfseries, text=pcbdark] (u1) at (15.65, 0.25)
+                {\RL{U1 • توليد $f_0$ والتّماس الخادع ($05$ ن)}};
+            \node[draw=pcbdark, thick, fill=white, rounded corners=2pt, minimum width=5.0cm, minimum height=0.48cm, font=\scriptsize\bfseries, text=pcbdark] (u2) at (9.35, 0.25)
+                {\RL{U2 • التّفاضليّة وكثيرات $P_n$ ($05$ ن)}};
+            \node[draw=pcbcopper, very thick, fill=pcbcopper!8, rounded corners=2pt, minimum width=5.4cm, minimum height=0.48cm, font=\scriptsize\bfseries, text=pcbcopper] (u3) at (2.85, 0.25)
+                {\RL{U3 • سلسلة $(\mathcal{C}_n)$ والانعطاف ($10$ ن)}};
+
+            % مسارات نحاسية موصّلة بين المخارج والمداخل
+            \draw[-{Latex[length=2mm]}, very thick, pcbcopper] (u1.west) -- (u2.east);
+            \draw[-{Latex[length=2mm]}, very thick, pcbcopper] (u2.west) -- (u3.east);
+            \filldraw[fill=white, draw=pcbdark, thick] (12.50, 0.25) circle (0.055);
+            \filldraw[fill=white, draw=pcbdark, thick] (6.20, 0.25) circle (0.055);
+
+            % مسار التغذية الراجعة (Feedback Trace) يغلق الدائرة من U3 (س8) إلى U1 (س1)
+            \draw[-{Latex[length=2mm]}, thick, dashed, pcbsol]
+                (u3.south) -- (2.85, -0.22) -- (15.65, -0.22) -- (u1.south);
+            \node[fill=pcbbg, inner sep=1.5pt, font=\tiny\bfseries, pcbsol] at (9.35, -0.22)
+                {\RL{مسارُ التّغذية الرّاجعة (سؤال 8 من U3 يعود إلى سؤال 1 من U1 ويُثبت وحدانيّة $f_0$)}};
+        \end{tikzpicture}
+        \end{LTR}
+    \end{tcolorbox}
+\end{tcolorbox}
+
+% ======================================================================
+% الصفحة الأولى: الرقاقة U1 (التمرين الأوّل) + الرقاقة U2 (التمرين الثاني)
+% ======================================================================
+\begin{multicols}{2}
+
+% ----------------------------------------------------------------------
+% الرقاقة U1 — التمرين الأوّل (05 نقاط — 6 أسئلة)
+% ----------------------------------------------------------------------
+\ChipBanner{U1}{وحدةُ التّوليد: إعادةُ بناء $f_0$ وكشفُ التّماس الخادع}{05}{أساسيّ $\longrightarrow$ تحليليّ}{المدخل: قراءات راسم الإشارة $\longleftarrow$ المخرج: $f_0$ و$f_1$ تغذّيان الرقاقة U2}
+
+%%EXO points=05 title="إعادة بناء الدالة المولدة وكشف التماس الخادع" idea="إعادة بناء دالة أسية من راسم إشارة وكشف خطأ في برهان نقطة انعطاف ثم تفنيد وهم بصري لتماس من الرتبة الرابعة"
+نعتبر دالّة عددية $f_0$ معرّفة على $\mathbb{R}$ بالعبارة $f_0(x) = (ax^2 + bx + c)e^{-x}$ حيث $a$ و$b$ و$c$ أعداد حقيقية.
+
+يمثّل المنحنى $(\mathcal{C}_0)$ أسفله التمثيل البياني للدالّة $f_0$ في معلم متعامد، حيث يشمل النقطة $A(0\,;2)$ ويقبل عندها مماساً $(T_0)$ يمرّ بالنقطة $B(1\,;0)$، كما يُظهر الرسم المماس $(T_2)$ عند النقطة $J$ ذات الفاصلة $2$.
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=7.8cm, height=3.55cm,
+    axis lines=middle,
+    axis line style={->, thick, black},
+    xlabel={$x$}, ylabel={$y$},
+    xmin=-0.45, xmax=4.35, ymin=-0.38, ymax=2.72,
+    xtick={1,2,3,4},
+    ytick={1,2},
+    grid=both,
+    grid style={gray!30, thin},
+    tick label style={font=\scriptsize}
+]
+    % المنحنى (C0): f0(x) = (x^2 + 2) * exp(-x)
+    \addplot[blue, very thick, domain=-0.26:4.25, samples=90] {(x^2 + 2)*exp(-x)};
+    % المماس (T0) عند A(0;2): y = -2x + 2
+    \addplot[teal, thick, dashed, domain=-0.25:1.15, samples=2] {-2*x + 2};
+    % المماس (T2) عند J(2 ; 6e^{-2}): y = (10 - 2x)*e^{-2}
+    \addplot[red, thick, dashed, domain=0.65:4.25, samples=2] {(10 - 2*x)*exp(-2)};
+    % إسقاط عمودي لـ J عند x=2
+    \draw[dotted, gray, thick] (axis cs:2,0) -- (axis cs:2,0.812);
+    % النقاط المميزة
+    \filldraw[blue] (axis cs:0,2) circle (2pt);
+    \filldraw[teal] (axis cs:1,0) circle (2pt);
+    \filldraw[red] (axis cs:2,0.812) circle (2pt);
+    % تسميات مدروسة بلا أي تراكب مع المحاور أو المنحنيات
+    \node[blue, font=\scriptsize\bfseries] at (axis cs:0.35, 2.28) {$A$};
+    \node[teal, font=\scriptsize\bfseries] at (axis cs:1.12, -0.24) {$B$};
+    \node[red, font=\scriptsize\bfseries] at (axis cs:2.18, 1.12) {$J$};
+    \node[teal, font=\scriptsize\bfseries] at (axis cs:0.36, 0.52) {$(T_0)$};
+    \node[red, font=\scriptsize\bfseries] at (axis cs:3.55, 0.16) {$(T_2)$};
+    \node[blue, font=\scriptsize\bfseries] at (axis cs:3.55, 0.85) {$(\mathcal{C}_0)$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\textit{(تُعطى القيم المقرّبة عند الحاجة: $e \approx 2{,}72$ و$e^2 \approx 7{,}39$.)}
+
+\begin{enumerate}
+    \item \textbf{($0{,}75$ ن)} اقرأ من شاشة الرسم القيمتين $f_0(0)$ و$f_0'(0)$، ثم باستغلال المعطى $f_0(1) = \dfrac{3}{e}$ عيّن الأعداد الحقيقية $a$ و$b$ و$c$.
+    \item \textbf{($0{,}75$ ن)} نضع فيما يلي $f_0(x) = (x^2 + 2)e^{-x}$. احسب $\lim\limits_{x\to -\infty} f_0(x)$ و$\lim\limits_{x\to +\infty} f_0(x)$ (فسّر هندسياً)، ثم أثبت أنّ $f_0'(x) = -\big((x-1)^2 + 1\big)e^{-x}$ وشكّل جدول تغيّرات $f_0$.
+    \item \textbf{($0{,}75$ ن)} أثبت أنّ المعادلة $f_0(x) = 1$ تقبل حلاً وحيداً $\alpha$ في $\mathbb{R}$، وتحقّق أنّ $1 < \alpha < 2$.
+    \item \textbf{($1{,}00$ ن)} احسب $f_0''(x)$ على $\mathbb{R}$. زعم تلميذ في برهانه:
+    \textit{«بما أنّ $f_0''(2) = 0$، فإنّ النقطة $J(2\,;f_0(2))$ نقطة انعطاف للمنحنى $(\mathcal{C}_0)$، وبالتالي يقطع $(\mathcal{C}_0)$ مماسه $(T_2)$ عند $J$.»}\\
+    اكشف الخلل في هذا البرهان، ثم حدّد هل يقبل $(\mathcal{C}_0)$ نقطة انعطاف على $\mathbb{R}$.
+    \item \textbf{($1{,}00$ ن)} يوحي الرسم أعلاه بأنّ $(\mathcal{C}_0)$ ينطبق تماماً على مماسه $(T_2)$ على المجال $[1{,}5\,;2{,}5]$.\\
+    نضع على $\mathbb{R}$: $d(x) = f_0(x) - \big(f_0'(2)(x-2) + f_0(2)\big)$.\\
+    ادرس اتجاه تغيّر $d'$ ثم اتجاه تغيّر $d$ على $\mathbb{R}$، وأثبت أنّ $(\mathcal{C}_0)$ يقع \textbf{تماماً فوق} $(T_2)$ من أجل كلّ $x \neq 2$ (حاسماً بذلك الوهم البصريّ).
+    \item \textbf{($0{,}75$ ن)} نضع $f_1 = f_0'$. دون إعادة الحساب من البداية، بيّن أنّ $f_1$ لا تقبل أيّ قيمة حدّية على $\mathbb{R}$، وحدّد إحداثيي النقطة الوحيدة $K_1$ التي يقبل عندها $(\mathcal{C}_1)$ مماساً أفقياً.
+\end{enumerate}
+%%ENDEXO
+
+\ifdefined\BayanSol
+\ChipSolStart{U1}{وحدةُ التّوليد: إعادة بناء $f_0$ وكشف التّماس الخادع}{05}
+%%SOL
+\begin{enumerate}
+    \item \textbf{إعادة بناء $f_0$ ($0{,}75$ ن):}
+    من الرسم: $A(0\,;2)\in(\mathcal{C}_0) \implies f_0(0) = 2$؛ والمماس $(T_0)$ يشمل $A(0\,;2)$ و$B(1\,;0)$ إذن $f_0'(0) = \dfrac{0-2}{1-0} = -2$ \textbf{($0{,}25$ ن)}.\\
+    لدينا $f_0(0) = c = 2$، و$f_0'(x) = \big(-ax^2 + (2a-b)x + (b-c)\big)e^{-x}$، إذن $f_0'(0) = b - c = -2 \implies b = 0$.\\
+    من $f_0(1) = (a + 2)e^{-1} = \dfrac{3}{e}$ نجد $a = 1$. إذن $f_0(x) = (x^2 + 2)e^{-x}$ \textbf{($0{,}50$ ن)}.
+
+    \item \textbf{النّهايات والتّغيّرات ($0{,}75$ ن):}
+    عند $-\infty$: $x^2+2\to +\infty$ و$e^{-x}\to +\infty \implies \lim\limits_{x\to -\infty} f_0(x) = +\infty$. عند $+\infty$: بوضع $X=-x\to -\infty$ نجد $f_0(x) = X^2e^X + 2e^X \to 0$ (محور الفواصل $y=0$ مقارب أفقي عند $+\infty$) \textbf{($0{,}25$ ن)}.\\
+    المشتقة: $f_0'(x) = (2x - x^2 - 2)e^{-x} = -(x^2 - 2x + 2)e^{-x} = -\big((x-1)^2 + 1\big)e^{-x} < 0$ دوماً؛ فـ $f_0$ \textbf{متناقصة تماماً} على $\mathbb{R}$ من $+\infty$ إلى $0$ \textbf{($0{,}50$ ن)}.
+
+    \item \textbf{مبرهنة القيم المتوسّطة ($0{,}75$ ن):}
+    $f_0$ مستمرّة ومتناقصة تماماً على $\mathbb{R}$ وصورة $\mathbb{R}$ هي $]0\,;+\infty[$ الذي يشمل $1$؛ فبم.ق.م يوجد حلّ وحيد $\alpha\in\mathbb{R}$ \textbf{($0{,}50$ ن)}.\\
+    لدينا $f_0(1) = \dfrac{3}{e} \approx 1{,}10 > 1$ و$f_0(2) = \dfrac{6}{e^2} \approx 0{,}81 < 1$، إذن $1 < \alpha < 2$ \textbf{($0{,}25$ ن)}.
+
+    \item \textbf{كشف خلل البرهان ($1{,}00$ ن):}
+    لكلّ $x\in\mathbb{R}$:
+    $$f_0''(x) = \big(-(2x-2) + (x^2-2x+2)\big)e^{-x} = (x^2-4x+4)e^{-x} = (x-2)^2 e^{-x}. \quad \textbf{($0{,}50$ ن)}$$
+    \textbf{الخلل:} انعدام $f_0''$ عند $2$ غير كافٍ لإثبات نقطة انعطاف؛ يُشترط أن \textbf{تغيّر إشارتها} عند $2$. هنا $(x-2)^2e^{-x} \ge 0$ لكلّ $x\in\mathbb{R}$ فلا تغيّر إشارتها أبداً؛ إذن لا يقبل $(\mathcal{C}_0)$ \textbf{أيّ نقطة انعطاف} على $\mathbb{R}$ \textbf{($0{,}50$ ن)}.
+
+    \item \textbf{حسم الوهم البصريّ ($1{,}00$ ن):}
+    لدينا $d'(x) = f_0'(x) - f_0'(2)$ و$d''(x) = f_0''(x) = (x-2)^2 e^{-x} \ge 0$ ولا تنعدم إلّا عند $x=2$؛ إذن $d'$ \textbf{متزايدة تماماً} على $\mathbb{R}$ \textbf{($0{,}50$ ن)}.\\
+    بما أنّ $d'(2) = 0$، فإنّ $d'(x) < 0$ على $]-\infty\,;2[$ و$d'(x) > 0$ على $]2\,;+\infty[$؛ منه $d$ متناقصة تماماً على $]-\infty\,;2]$ ومتزايدة تماماً على $[2\,;+\infty[$. قيمتها الصغرى الوحيدة هي $d(2) = 0$، أي $d(x) > 0$ لكلّ $x \neq 2$: يقع $(\mathcal{C}_0)$ تماماً فوق $(T_2)$ ولا ينطبق عليه أبداً \textbf{($0{,}50$ ن)}.
+
+    \item \textbf{الدالّة $f_1 = f_0'$ ($0{,}75$ ن):}
+    لدينا $f_1'(x) = f_0''(x) = (x-2)^2 e^{-x} \ge 0$ ولا تغيّر إشارتها أبداً، إذن $f_1$ متزايدة تماماً على $\mathbb{R}$ ولا تقبل أيّ قيمة حدّية \textbf{($0{,}35$ ن)}.\\
+    تنعدم $f_1'$ وحيداً عند $x=2$، وترتيبها $f_1(2) = f_0'(2) = -2e^{-2}$، فالنقطة الوحيدة ذات المماس الأفقي هي $K_1(2\,;-2e^{-2})$ \textbf{($0{,}40$ ن)}.
+\end{enumerate}
+\textbf{الفخّ المقصود:} الاكتفاء بانعدام $f_0''(2)=0$ للاستنتاج بوجود انعطاف، أو الوثوق بالرسم حول $x=2$ حيث يقلّ الفرق $d(x)$ عن $0{,}001$ على $[1{,}5\,;2{,}5]$.\\
+\textbf{طريقٌ ثانٍ (للسؤال 1):} يمكن حساب $f_0'(x)+f_0(x)=(2ax+b)e^{-x}$ ثم تعويض $x=0$ مباشرةً لإيجاد $b = f_0'(0)+f_0(0) = -2+2=0$ في سطر واحد.
+%%ENDSOL
+\ChipSolEnd
+\fi
+
+% ----------------------------------------------------------------------
+% الرقاقة U2 — التمرين الثاني (05 نقاط — 5 أسئلة)
+% ----------------------------------------------------------------------
+\ChipBanner{U2}{وحدةُ التّعديلِ التّفاضليّ: المعادلة $(E)$ وكثيراتُ الحدود $P_n$}{05}{متوسّط $\longrightarrow$ استدلاليّ}{المدخل: $P_0(x)=x^2+2$ $\longleftarrow$ المخرج: دستور $P_n$ وإشارته وحلول $(E_0)$ للرقاقة U3}
+
+%%EXO points=05 title="المعادلة التفاضلية والمثال المستحيل وكثيرات الحدود" idea="حل معادلة تفاضلية مع الجذر النوني ومسألة مفتوحة لنفي وجود نقطة انعطاف لحلولها ثم استنباط وبرهان بالتراجع لصيغة كثيرات الحدود Pn"
+\textbf{الجزء الأوّل:} نعتبر على $\mathbb{R}$ المعادلة التفاضلية $(E): y' + y = 2$.
+\begin{enumerate}
+    \item \textbf{($0{,}75$ ن)} حلّ المعادلة $(E)$ على $\mathbb{R}$، وعيّن الحلّ الوحيد $h$ الذي يحقّق $h(0) = 4$، ثم حلّ في $\mathbb{R}$ (من أجل عدد طبيعي غير معدوم $n$) المتراجحة:
+    $$h(x) \le 2 + \frac{2}{\sqrt[n]{e}}.$$
+
+    \item \textbf{($1{,}25$ ن)} \textbf{(ابنِ مثالاً أو برهن استحالته):}
+    \begin{enumerate}
+        \item \textit{($0{,}50$ ن)} ابنِ مثالاً لدالّة \textbf{غير ثابتة} $u$ حلّ للمعادلة $(E)$ على $\mathbb{R}$ يقبل منحناها المستقيم $y = 2$ مقارباً أفقياً عند $+\infty$، أو برهن استحالة ذلك.
+        \item \textit{($0{,}75$ ن)} ابنِ مثالاً لدالّة $v$ حلّ للمعادلة $(E)$ على $\mathbb{R}$ يقبل منحناها \textbf{نقطة انعطاف} على $\mathbb{R}$، أو برهن استحالة ذلك (افحص الحالة الثابتة أيضاً).
+    \end{enumerate}
+\end{enumerate}
+
+\textbf{الجزء الثاني:} لكلّ كثير حدود $P$ نربط الدالّة $g_P$ المعرّفة على $\mathbb{R}$ بـ $g_P(x) = P(x)e^{-x}$.
+\begin{enumerate}
+    \setcounter{enumi}{2}
+    \item \textbf{($0{,}75$ ن)} عبّر عن $(g_P)'(x)$ بدلالة $P(x)$ و$P'(x)$، وتحقّق أنّه من أجل كلّ $x\in\mathbb{R}$:
+    $$(g_P)'(x) + g_P(x) = P'(x)e^{-x}.$$
+
+    \item \textbf{($1{,}00$ ن)} نعرّف متتالية كثيرات الحدود $(P_n)_{n\in\mathbb{N}}$ بـ $P_0(x) = x^2 + 2$ ومن أجل كلّ $n\in\mathbb{N}$:
+    $$P_{n+1}(x) = P_n(x) - P_n'(x).$$
+    احسب $P_1(x)$ و$P_2(x)$ و$P_3(x)$ واكتب كلاً منها على الشكل النموذجي $(x - \beta)^2 + \gamma$، ثم خمّن العبارة العامّة لـ $P_n(x)$ بدلالة $n$ و$x$، وبرهن صحّة تخمينك بالتراجع من أجل كلّ $n\in\mathbb{N}$.
+
+    \item \textbf{($1{,}25$ ن)} ناقش حسب قيم العدد الطبيعي $n\in\mathbb{N}$ حلول المعادلة $P_n(x) = 0$ في $\mathbb{R}$، ثم حدّد بدقّة مجموعة قيم $n\in\mathbb{N}$ التي \textbf{يغيّر فيها $P_n(x)$ إشارته} على $\mathbb{R}$.
+\end{enumerate}
+%%ENDEXO
+
+\ifdefined\BayanSol
+\ChipSolStart{U2}{وحدةُ التّعديلِ التّفاضليّ وكثيراتُ الحدود $P_n$}{05}
+%%SOL
+\begin{enumerate}
+    \item \textbf{حلّ $(E)$ ومتراجحة الجذر النّونيّ ($0{,}75$ ن):}
+    $(E)$ تكافئ $y' = -y + 2$ ($a=-1$، $-\dfrac{b}{a}=2$)، فحلولها على $\mathbb{R}$ هي $y(x) = Ce^{-x} + 2$ ($C\in\mathbb{R}$) \textbf{($0{,}25$ ن)}.\\
+    الشرط $h(0)=4$ يعطي $C=2$، أي $h(x) = 2e^{-x} + 2$ \textbf{($0{,}25$ ن)}.\\
+    المتراجحة: $2e^{-x} + 2 \le 2 + 2e^{-\frac{1}{n}} \iff e^{-x} \le e^{-\frac{1}{n}} \iff -x \le -\dfrac{1}{n} \iff x \ge \dfrac{1}{n}$، أي $S = \left[\dfrac{1}{n}\,;+\infty\right[$ \textbf{($0{,}25$ ن)}.
+
+    \item \textbf{بناء مثال أو برهان استحالة ($1{,}25$ ن):}
+    \begin{enumerate}
+        \item \textbf{مثال موجود ($0{,}50$ ن):} الدالّة $u(x) = 2e^{-x} + 2$ (أي $h$ نفسها) غير ثابتة، تحقّق $(E)$، و$\lim\limits_{x\to +\infty} u(x) = 2$ (مقارب أفقي $y=2$).
+        \item \textbf{الاستحالة ($0{,}75$ ن):} كلّ حلّ لـ $(E)$ يُكتب $v(x) = Ce^{-x} + 2$، فمشتقتاه $v'(x) = -Ce^{-x}$ و$v''(x) = Ce^{-x}$.
+        \begin{itemize}
+            \item إذا كان $C \neq 0$: فإنّ $v''(x) = Ce^{-x}$ لا تنعدم أبداً على $\mathbb{R}$، فلا توجد نقطة انعطاف.
+            \item إذا كان $C = 0$: فإنّ $v(x) = 2$ (مستقيم أفقي)، و$v''(x) = 0$ باستمرار دون تغيير إشارة، فلا يقطع المنحنى مماسه ولا توجد نقطة انعطاف.
+        \end{itemize}
+        إذن يستحيل وجود حلّ لـ $(E)$ يقبل نقطة انعطاف على $\mathbb{R}$.
+    \end{enumerate}
+
+    \item \textbf{مشتقة $g_P$ والعلاقة التّفاضليّة ($0{,}75$ ن):}
+    لكلّ $x\in\mathbb{R}$: $(g_P)'(x) = P'(x)e^{-x} - P(x)e^{-x} = \big(P'(x) - P(x)\big)e^{-x}$ \textbf{($0{,}50$ ن)}.\\
+    بإضافة $g_P(x) = P(x)e^{-x}$ نحصل مباشرةً على $(g_P)'(x) + g_P(x) = P'(x)e^{-x}$ \textbf{($0{,}25$ ن)}.
+
+    \item \textbf{التخمين والبرهان بالتراجع لـ $P_n$ ($1{,}00$ ن):}
+    \begin{itemize}
+        \item $P_1(x) = (x^2+2) - 2x = (x-1)^2 + 1$؛
+        \item $P_2(x) = (x^2-2x+2) - (2x-2) = x^2 - 4x + 4 = (x-2)^2$؛
+        \item $P_3(x) = (x-2)^2 - 2(x-2) = (x-3)^2 - 1$. \hfill \textbf{($0{,}40$ ن)}
+    \end{itemize}
+    \textbf{التخمين:} لكلّ $n\in\mathbb{N}$، $P_n(x) = (x - n)^2 + 2 - n$.\\
+    \textbf{البرهان بالتراجع:}
+    \begin{itemize}
+        \item \textit{التحقّق ($n=0$):} $(x-0)^2 + 2 - 0 = x^2 + 2 = P_0(x)$ (محقّقة).
+        \item \textit{الوراثة:} نفرض $P_n(x) = (x-n)^2 + 2 - n$؛ إذن $P_n'(x) = 2(x-n)$، ومنه:
+        \begin{align*}
+            P_{n+1}(x) &= (x-n)^2 - 2(x-n) + 2 - n \\
+                       &= \big((x-n) - 1\big)^2 - 1 + 2 - n = \big(x - (n+1)\big)^2 + 2 - (n+1).
+        \end{align*}
+    \end{itemize}
+    بمبدأ التراجع، الخاصّية صحيحة من أجل كلّ $n\in\mathbb{N}$ \textbf{($0{,}60$ ن)}.
+
+    \item \textbf{مناقشة جذور وإشارة $P_n(x)$ ($1{,}25$ ن):}
+    المعادلة $P_n(x) = 0$ تكافئ $(x - n)^2 = n - 2$:
+    \begin{itemize}
+        \item $n \in \{0\,;1\}$: $n - 2 < 0$، لا جذور و$P_n(x) > 0$ دوماً (لا يغيّر إشارته) \textbf{($0{,}30$ ن)}.
+        \item $n = 2$: $(x-2)^2 = 0$، جذر مضاعف وحيد $x=2$ و$P_2(x)\ge 0$ (لا يغيّر إشارته!) \textbf{($0{,}30$ ن)}.
+        \item $n \ge 3$: $n - 2 > 0$، جذران متمايزان هما $n - \sqrt{n-2}$ و$n + \sqrt{n-2}$، ويغيّر $P_n(x)$ إشارته عند كلّ منهما (سالب بينهما وموجب خارجهما) \textbf{($0{,}40$ ن)}.
+    \end{itemize}
+    إذن يغيّر $P_n(x)$ إشارته على $\mathbb{R}$ إذا وفقط إذا كان $n \ge 3$ \textbf{($0{,}25$ ن)}.
+\end{enumerate}
+\textbf{الفخّ المقصود:} إهمال الحالة الثابتة $C=0$ في السؤال $2$(ب)، أو إدراج $n=2$ ضمن القيم التي يغيّر فيها $P_n$ إشارته لمجرّد انعدامه.\\
+\textbf{طريقٌ ثانٍ (للسؤال 2-ب دون حلّ $(E)$):} باشتقاق $(E)$ نجد $v'' = -v' = v - 2$. إن انعدمت $v''$ عند $x_0$ فإنّ $v(x_0)=2$ و$v'(x_0)=0$؛ وبوحدانية حلّ $(E)$ المارّ بـ $(x_0\,;2)$ تكون $v$ هي الدالّة الثابتة $2$ التي لا تقبل نقطة انعطاف.
+%%ENDSOL
+\ChipSolEnd
+\fi
+
+\end{multicols}
+
+% فاصل صفحة مضبوط ليظلّ الموضوع (دون \BayanSol) صفحتين A4 بالضبط
+\ifdefined\BayanSol
+\else
+\newpage
+\fi
+
+% ======================================================================
+% الصفحة الثانية: الرقاقة U3 — المسألة الشاملة (10 نقاط — 8 أسئلة رئيسية)
+% ======================================================================
+\ChipBanner{U3}{وحدةُ التّفاضل المتتابع: سلسلة المنحنيات $(\mathcal{C}_n)$، انتقال الانعطاف وإغلاق الدّائرة}{10}{تراكميّ $\longrightarrow$ إبداعيّ}{المدخل: $f_0$ من U1 و$P_n$ من U2 $\longleftarrow$ المخرج: قانون انتقال الانعطاف وتغذية راجعة تثبت وحدانيّة $f_0$}
+
+\begin{multicols}{2}
+
+%%EXO points=10 title="سلسلة المشتقات المتتابعة وقانون انتقال نقط الانعطاف" idea="دراسة سلسلة المشتقات النونية لكثير حدود في أسية واكتشاف وبرهان قانون انتقال نقط الانعطاف وانقلاب موقعها ثم التماس مع حلول y'+y=0 وإغلاق الدائرة على التمرين الأول"
+نضع $f_0(x) = (x^2 + 2)e^{-x}$ على $\mathbb{R}$، ونعرّف من أجل كلّ عدد طبيعي $n\in\mathbb{N}$ المشتقّ النّونيّ $f_n = f_0^{(n)}$ (حيث $f_0^{(0)} = f_0$ و$f_{n+1} = f_n'$). نسمّي $(\mathcal{C}_n)$ التمثيل البياني للدالّة $f_n$ في معلم متعامد $(O\,;\vec{i},\vec{j})$.
+
+\textit{(تذكير لضمان الاستقلالية: كثيرات الحدود $P_n(x) = (x - n)^2 + 2 - n$ تحقّق $P_{n+1}(x) = P_n(x) - P_n'(x)$ من أجل كلّ $n\in\mathbb{N}$.)}
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=1cm, y=1cm]
+    % سلسلة توليد المنحنيات المتتابعة (مخطط وظيفي مختصر)
+    \foreach \k/\lbl/\xx in {0/$(\mathcal{C}_0)$/0, 1/$(\mathcal{C}_1)$/2.05, 2/$(\mathcal{C}_2)$/4.10, 3/$(\mathcal{C}_n)$/6.35} {
+        \node[draw=black, thick, fill=gray!8, rounded corners=2pt, minimum width=1.18cm, minimum height=0.52cm, font=\scriptsize\bfseries] (c\k) at (\xx, 0) {\lbl};
+    }
+    \draw[->, thick, blue] (c0.east) -- (c1.west) node[midway, above=0pt, font=\tiny\bfseries, blue] {$\frac{d}{dx}$};
+    \draw[->, thick, blue] (c1.east) -- (c2.west) node[midway, above=0pt, font=\tiny\bfseries, blue] {$\frac{d}{dx}$};
+    \draw[->, thick, dashed, teal] (c2.east) -- (c3.west) node[midway, above=0pt, font=\tiny\bfseries, teal] {$\cdots$};
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{enumerate}
+    \item \textbf{($1{,}00$ ن)} أثبت بالتراجع أنّه من أجل كلّ $n\in\mathbb{N}$ وكلّ $x\in\mathbb{R}$:
+    $$f_n(x) = (-1)^n P_n(x) e^{-x} = (-1)^n \big((x - n)^2 + 2 - n\big) e^{-x}.$$
+
+    \item \textbf{($1{,}00$ ن)} احسب $\lim\limits_{x\to +\infty} f_n(x)$ (فسّر هندسياً)، ثم احسب $\lim\limits_{x\to -\infty} f_n(x)$ بالمناقشة حسب \textbf{زوجيّة} العدد الطبيعي $n$.
+
+    \item \textbf{($1{,}25$ ن)} باستثمار العلاقة $f_n' = f_{n+1}$، حدّد قيم $n\in\mathbb{N}$ التي تقبل من أجلها الدالّة $f_n$ قيماً حدّية محلية على $\mathbb{R}$.\\
+    من أجل هذه القيم لـ $n$، عيّن فاصلتي القيمتين الحدّيتين $a_n$ و$b_n$ ($a_n < b_n$)، وأثبت أنّه عند كلّ منهما ($x \in \{a_n\,;b_n\}$):
+    $$f_n(x) = (-1)^n \cdot 2(x - n) e^{-x}.$$
+
+    \item \textbf{($1{,}50$ ن)} \textbf{(قانون انتقال نقط الانعطاف):}
+    \begin{enumerate}
+        \item \textit{($0{,}75$ ن)} باستغلال $f_n'' = f_{n+2}$، بيّن أنّ $(\mathcal{C}_0)$ لا يقبل أيّ نقطة انعطاف، بينما يقبل $(\mathcal{C}_n)$ من أجل كلّ $n \ge 1$ \textbf{بالضبط نقطتي انعطاف} $I_n^-$ و$I_n^+$ فاصلتاهما $x_n^- < x_n^+$ يُطلب تعيينهما بدلالة $n$.
+        \item \textit{($0{,}75$ ن)} احسب منتصف الفاصلتين $\mu_n = \dfrac{x_n^- + x_n^+}{2}$ والبعد الأفقي $L_n = x_n^+ - x_n^-$. كيف ينتقل المركز $\mu_n$ عند المرور من $(\mathcal{C}_n)$ إلى $(\mathcal{C}_{n+1})$؟ أثبت أنّ المتتالية $(x_n^-)_{n\ge 1}$ متزايدة تماماً.
+    \end{enumerate}
+
+    \item \textbf{($1{,}25$ ن)} ليكن $n \ge 1$.
+    \begin{enumerate}
+        \item \textit{($0{,}75$ ن)} بوضع $t = x - (n+2)$ عند $x \in \{x_n^-\,; x_n^+\}$، عبّر عن الترتيبين $f_n(x_n^-)$ و$f_n(x_n^+)$ بدلالة $\sqrt{n}$ و$e^{-x_n^-}$ و$e^{-x_n^+}$.
+        \item \textit{($0{,}50$ ن)} حدّد حسب قيم العدد الطبيعي $n \ge 1$ متى تقع النقطتان $I_n^-$ و$I_n^+$ في \textbf{نفس الجهة} بالنسبة إلى محور الفواصل $(Ox)$ ومتى تقعان في \textbf{جهتين متعاكستين}، وهل يمكن لنقطة انعطاف لـ $(\mathcal{C}_n)$ أن تنتمي إلى $(Ox)$؟ علّل.
+    \end{enumerate}
+
+    \item \textbf{($1{,}25$ ن)} ادرس تغيّرات الدالّة $f_2(x) = (x - 2)^2 e^{-x}$ على $\mathbb{R}$، وشكّل جدول تغيّراتها، ثم أنشئ $(\mathcal{C}_2)$ على المجال $[1{,}5\,;7]$ بإظهار ذروتيه ونقطتي انعطافه في معلم متعامد حيث يمثّل $1\text{ cm}$ أفقياً وحدة واحدة ($1$) وعمودياً القيمة $0{,}02$.\\
+    \textit{(تُعطى: $f_2(1{,}5)\approx 0{,}056$، $4e^{-4}\approx 0{,}073$، $\sqrt{2}\approx 1{,}41$، $f_2(4-\sqrt{2})\approx 0{,}026$، $f_2(4+\sqrt{2})\approx 0{,}052$، $f_2(7)\approx 0{,}023$.)}
+
+    \item \textbf{($1{,}25$ ن)} من أجل كلّ $n\in\mathbb{N}$، نعتبر الدالّة $y_n(x) = (-1)^n (2 - n)e^{-x}$ (حلّ للمعادلة $y'+y=0$).\\
+    احسب الفرق $f_n(x) - y_n(x)$، واستنتج الوضع النسبي لـ $(\mathcal{C}_n)$ بالنسبة إلى منحنى $y_n$ حسب زوجيّة $n$، ثم أثبت أنّ $x = n$ هي \textbf{الفاصلة الوحيدة} التي يكون عندها $(\mathcal{C}_n)$ مماسّاً لحلّ من حلول المعادلة التفاضلية $y' + y = 0$.
+
+    \item \textbf{($1{,}50$ ن)} \textbf{(إغلاقُ الدّائرة على التّمرين الأوّل):} نعتبر جميع الدّوالّ من الشكل $F(x) = (ax^2 + bx + c)e^{-x}$ ($a,b,c\in\mathbb{R}$) التي يشمل منحناها النقطة $A(0\,;2)$ ويقبل عندها المماس $(T_0): y = -2x + 2$ (\textbf{دون} فرض المعطى $F(1) = \dfrac{3}{e}$).\\
+    عبّر عن $F''(x)$ بدلالة $a$ و$x$، ثم أثبت أنّه توجد دالّة \textbf{وحيدة} $F$ من هذا الشكل تنعدم مشتقتها الثانية $F''$ على $\mathbb{R}$ \textbf{دون أن تغيّر إشارتها}، وعيّن هذه الدالّة (تأكّد من مناقشة كلّ القيم الحقيقية لـ $a$ بما فيها $a = 0$).
+\end{enumerate}
+%%ENDEXO
+
+\ifdefined\BayanSol
+\ChipSolStart{U3}{سلسلة المنحنيات $(\mathcal{C}_n)$، انتقال الانعطاف وإغلاق الدّائرة}{10}
+%%SOL
+\begin{enumerate}
+    \item \textbf{البرهان بالتراجع لـ $f_n$ ($1{,}00$ ن):}
+    \begin{itemize}
+        \item \textit{التحقّق ($n=0$):} $(-1)^0 P_0(x)e^{-x} = (x^2+2)e^{-x} = f_0(x)$ (محقّقة) \textbf{($0{,}25$ ن)}.
+        \item \textit{الوراثة:} نفرض $f_n(x) = (-1)^n P_n(x)e^{-x}$. باستعمال نتيجة التمرين $2$ (السؤال $3$ و$4$):
+        \begin{align*}
+            f_{n+1}(x) &= f_n'(x) = (-1)^n \big(P_n'(x) - P_n(x)\big)e^{-x} \\
+                       &= (-1)^{n+1} \big(P_n(x) - P_n'(x)\big)e^{-x} = (-1)^{n+1} P_{n+1}(x)e^{-x}.
+        \end{align*}
+        إذن الخاصّية صحيحة لكلّ $n\in\mathbb{N}$ \textbf{($0{,}75$ ن)}.
+    \end{itemize}
+
+    \item \textbf{النّهايتان والمقارب الأفقي ($1{,}00$ ن):}
+    \begin{itemize}
+        \item عند $+\infty$: ننشر $P_n(x) = x^2 - 2nx + (n^2 - n + 2)$ ونضع $X = -x \to -\infty$:
+        $$f_n(x) = (-1)^n \big(X^2 e^X + 2n X e^X + (n^2-n+2)e^X\big) \xrightarrow[X\to -\infty]{} 0.$$
+        هندسياً: محور الفواصل ($y=0$) مقارب أفقي لـ $(\mathcal{C}_n)$ بجوار $+\infty$ لكلّ $n\in\mathbb{N}$ \textbf{($0{,}50$ ن)}.
+        \item عند $-\infty$: $\lim\limits_{x\to -\infty} P_n(x) = +\infty$ و$\lim\limits_{x\to -\infty} e^{-x} = +\infty$، إذن $\lim\limits_{x\to -\infty} f_n(x) = +\infty$ إذا كان $n$ \textbf{زوجياً}، و$-\infty$ إذا كان $n$ \textbf{فردياً} \textbf{($0{,}50$ ن)}.
+    \end{itemize}
+
+    \item \textbf{القيم الحدّية لـ $f_n$ ($1{,}25$ ن):}
+    $f_n'(x) = f_{n+1}(x) = (-1)^{n+1} P_{n+1}(x)e^{-x}$. من التمرين $2$، يغيّر $P_{n+1}$ إشارته على $\mathbb{R}$ إذا وفقط إذا كان $n + 1 \ge 3$، أي $\mathbf{n \ge 2}$ (لـ $n=0$ و$n=1$ لا توجد أيّ قيمة حدّية) \textbf{($0{,}50$ ن)}.\\
+    من أجل $n \ge 2$، جذرا $P_{n+1}(x) = \big(x-(n+1)\big)^2 - (n-1)$ هما:
+    $$a_n = n + 1 - \sqrt{n-1} \qquad \text{و} \qquad b_n = n + 1 + \sqrt{n-1}. \quad \textbf{($0{,}25$ ن)}$$
+    وعند $x \in \{a_n\,;b_n\}$ لدينا $P_{n+1}(x) = 0 \implies P_n(x) - P_n'(x) = 0 \implies P_n(x) = P_n'(x) = 2(x - n)$، ومنه $f_n(x) = (-1)^n \cdot 2(x - n)e^{-x}$ \textbf{($0{,}50$ ن)}.
+
+    \item \textbf{قانون انتقال نقط الانعطاف ($1{,}50$ ن):}
+    \begin{enumerate}
+        \item لدينا $f_n''(x) = f_{n+2}(x) = (-1)^{n+2} P_{n+2}(x)e^{-x}$.
+        من أجل $n=0$: $P_2(x)=(x-2)^2\ge 0$ لا تغيّر إشارتها $\implies$ لا انعطاف لـ $(\mathcal{C}_0)$.
+        من أجل $n \ge 1$: $n+2 \ge 3$، فـ $P_{n+2}(x) = \big(x-(n+2)\big)^2 - n$ تنعدم وتغيّر إشارتها بالضبط عند:
+        $$x_n^- = n + 2 - \sqrt{n} \qquad \text{و} \qquad x_n^+ = n + 2 + \sqrt{n}. \quad \textbf{($0{,}75$ ن)}$$
+        \item المنتصف $\mu_n = n + 2$، والبعد الأفقي $L_n = 2\sqrt{n}$. عند المرور من $(\mathcal{C}_n)$ إلى $(\mathcal{C}_{n+1})$، \textbf{ينزاح المركز $\mu_n$ نحو اليمين بوحدة واحدة} ($\mu_{n+1} = \mu_n + 1$) \textbf{($0{,}35$ ن)}.\\
+        ولكلّ $n \ge 1$:
+        $$x_{n+1}^- - x_n^- = 1 - (\sqrt{n+1} - \sqrt{n}) = 1 - \frac{1}{\sqrt{n+1} + \sqrt{n}}.$$
+        بما أنّ $\sqrt{n+1}+\sqrt{n} \ge \sqrt{2}+1 > 2 > 1$، فإنّ $\dfrac{1}{\sqrt{n+1}+\sqrt{n}} < 1$، ومنه $x_{n+1}^- - x_n^- > 0$: المتتالية $(x_n^-)_{n\ge 1}$ متزايدة تماماً \textbf{($0{,}40$ ن)}.
+    \end{enumerate}
+
+    \item \textbf{ترتيبا الانعطاف وموقعهما من $(Ox)$ ($1{,}25$ ن):}
+    \begin{enumerate}
+        \item عند $x \in \{x_n^-\,;x_n^+\}$ نضع $t = x - (n+2) = \pm\sqrt{n}$ (إذن $t^2 = n$ و$x - n = t + 2$):
+        $$P_n(x) = (t + 2)^2 + 2 - n = t^2 + 4t + 6 - n = 4t + 6.$$
+        ومنه $f_n(x_n^-) = (-1)^n (6 - 4\sqrt{n})e^{-x_n^-}$ و$f_n(x_n^+) = (-1)^n (6 + 4\sqrt{n})e^{-x_n^+}$ \textbf{($0{,}75$ ن)}.
+        \item جداء الترتيبين هو $f_n(x_n^-)f_n(x_n^+) = (36 - 16n)e^{-2(n+2)} = 4(9 - 4n)e^{-2(n+2)}$، إشارته من إشارة $(9 - 4n)$:
+        \begin{itemize}
+            \item لـ $n \in \{1\,;2\}$: $9 - 4n > 0 \implies$ النقطتان في \textbf{نفس الجهة} بالنسبة إلى $(Ox)$؛
+            \item لـ $n \ge 3$: $9 - 4n < 0 \implies$ النقطتان في \textbf{جهتين متعاكستين} بالنسبة إلى $(Ox)$.
+        \end{itemize}
+        بما أنّ $6+4\sqrt{n} > 0$ دوماً، و$6-4\sqrt{n}=0 \iff n = \dfrac{9}{4} \notin \mathbb{N}$، فإنّ نقطة انعطاف $(\mathcal{C}_n)$ \textbf{لا تنتمي أبداً} إلى $(Ox)$ \textbf{($0{,}50$ ن)}.
+    \end{enumerate}
+
+    \item \textbf{دراسة وإنشاء $(\mathcal{C}_2)$ ($1{,}25$ ن):}
+    $f_2(x) = (x-2)^2 e^{-x}$، $f_2'(x) = -(x-2)(x-4)e^{-x}$: متناقصة على $]-\infty\,;2]$، متزايدة على $[2\,;4]$، متناقصة على $[4\,;+\infty[$؛ صغرى $f_2(2)=0$ وعظمى $f_2(4)=4e^{-4}\approx 0{,}073$؛ نقطتا الانعطاف عند $4-\sqrt{2}\approx 2{,}59$ و$4+\sqrt{2}\approx 5{,}41$ \textbf{($0{,}50$ ن)}.
+    \begin{center}
+    \begin{LTR}
+    \begin{tikzpicture}[x=1cm, y=1cm]
+        \draw[thick, black] (0,0) rectangle (7.4, 1.95);
+        \draw[thick, black] (0,1.45) -- (7.4,1.45);
+        \draw[gray] (0,0.95) -- (7.4,0.95);
+        \draw[thick, black] (1.15,0) -- (1.15,1.95);
+        \node[font=\scriptsize\bfseries] at (0.57, 1.70) {$x$};
+        \node[font=\scriptsize\bfseries] at (0.57, 1.20) {$f_2'(x)$};
+        \node[font=\scriptsize\bfseries, blue] at (0.57, 0.47) {$f_2(x)$};
+        \node[font=\tiny] at (1.55, 1.70) {$-\infty$};
+        \node[font=\tiny\bfseries] at (3.20, 1.70) {$2$};
+        \node[font=\tiny\bfseries] at (5.15, 1.70) {$4$};
+        \node[font=\tiny] at (6.95, 1.70) {$+\infty$};
+        \node[font=\tiny\bfseries, red] at (2.38, 1.20) {$-$};
+        \node[font=\tiny\bfseries] at (3.20, 1.20) {$0$};
+        \node[font=\tiny\bfseries, teal] at (4.18, 1.20) {$+$};
+        \node[font=\tiny\bfseries] at (5.15, 1.20) {$0$};
+        \node[font=\tiny\bfseries, red] at (6.05, 1.20) {$-$};
+        \node[font=\tiny] (r1) at (1.55, 0.80) {$+\infty$};
+        \node[font=\tiny\bfseries, blue] (r2) at (3.20, 0.20) {$0$};
+        \node[font=\tiny\bfseries, blue] (r3) at (5.15, 0.80) {$4e^{-4}$};
+        \node[font=\tiny] (r4) at (6.95, 0.20) {$0$};
+        \draw[->, thick, blue] (r1) -- (r2);
+        \draw[->, thick, blue] (r2) -- (r3);
+        \draw[->, thick, blue] (r3) -- (r4);
+    \end{tikzpicture}
+    \end{LTR}
+    \end{center}
+    \begin{center}
+    \begin{LTR}
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=7.75cm, height=3.85cm,
+        axis lines=left,
+        axis line style={->, thick, black},
+        xlabel={$x$}, ylabel={$y$},
+        xmin=1.35, xmax=7.25, ymin=0, ymax=0.092,
+        xtick={2,3,4,5,6,7},
+        ytick={0,0.02,0.04,0.06,0.08},
+        yticklabels={$0$,$0{,}02$,$0{,}04$,$0{,}06$,$0{,}08$},
+        grid=both, grid style={gray!28, thin},
+        tick label style={font=\scriptsize}
+    ]
+        \addplot[blue, very thick, domain=1.42:7.1, samples=90] {(x-2)^2*exp(-x)};
+        % مماس أفقي عند الذروة (4 ; 4e^{-4})
+        \draw[teal, very thick] (axis cs:3.4,0.0733) -- (axis cs:4.6,0.0733);
+        % النقاط المميزة
+        \filldraw[teal] (axis cs:2,0) circle (2pt);
+        \filldraw[teal] (axis cs:4,0.0733) circle (2pt);
+        \filldraw[red] (axis cs:2.586,0.0259) circle (2pt);
+        \filldraw[red] (axis cs:5.414,0.0519) circle (2pt);
+        % التسميات دون أي تداخل
+        \node[red, font=\tiny\bfseries] at (axis cs:3.08, 0.017) {$I_2^-$};
+        \node[red, font=\tiny\bfseries] at (axis cs:5.88, 0.059) {$I_2^+$};
+        \node[teal, font=\tiny\bfseries] at (axis cs:4.0, 0.084) {$S_2$};
+        \node[blue, font=\scriptsize\bfseries] at (axis cs:6.55, 0.042) {$(\mathcal{C}_2)$};
+    \end{axis}
+    \end{tikzpicture}
+    \end{LTR}
+    \end{center}
+    \hfill \textbf{($0{,}75$ ن للرسم)}
+
+    \item \textbf{التّماسّ الوحيد مع حلول $y'+y=0$ ($1{,}25$ ن):}
+    لكلّ $n\in\mathbb{N}$ وكلّ $x\in\mathbb{R}$:
+    $$f_n(x) - y_n(x) = (-1)^n \big((x-n)^2 + 2 - n - (2 - n)\big)e^{-x} = (-1)^n (x - n)^2 e^{-x}. \quad \textbf{($0{,}45$ ن)}$$
+    إذن يقع $(\mathcal{C}_n)$ \textbf{فوق} منحنى $y_n$ إذا كان $n$ زوجياً و\textbf{تحته} إذا كان $n$ فردياً، ويشتركان فقط عند $x=n$ \textbf{($0{,}30$ ن)}.\\
+    ليكن $y(x)=Ce^{-x}$ حلاً عشوائياً لـ $y'+y=0$. يكون $(\mathcal{C}_n)$ مماسّاً له عند $x_0$ إذا وفقط إذا كان $f_n(x_0)=Ce^{-x_0}$ و$f_n'(x_0)=-Ce^{-x_0}$. بالجمع:
+    $$f_n'(x_0) + f_n(x_0) = 0 \iff (-1)^n P_n'(x_0)e^{-x_0} = 0 \iff 2(x_0 - n) = 0 \iff x_0 = n$$
+    (وعندها يتعيّن $C = (-1)^n(2-n)$ وحيداً، وهو $y_n$ نفسه) \textbf{($0{,}50$ ن)}.
+
+    \item \textbf{إغلاقُ الدّائرة على التّمرين الأوّل ($1{,}50$ ن):}
+    من $F(0)=2$ نجد $c=2$؛ ومن $F'(0) = b - c = -2$ نجد $b=0$، فتُكتب $F(x) = (ax^2 + 2)e^{-x}$ \textbf{($0{,}35$ ن)}.\\
+    بالاشتقاق مرّتين:
+    \begin{align*}
+        F'(x)  &= (-ax^2 + 2ax - 2)e^{-x} \\
+        F''(x) &= (ax^2 - 4ax + 2a + 2)e^{-x} = \big(a(x - 2)^2 + 2(1 - a)\big)e^{-x}. \quad \textbf{($0{,}45$ ن)}
+    \end{align*}
+    نناقش حسب كلّ القيم الحقيقية للعدد $a$:
+    \begin{itemize}
+        \item $a = 0$: $F''(x) = 2e^{-x} > 0$ لا تنعدم أبداً (مرفوضة)؛
+        \item $0 < a < 1$: $a > 0$ و$2(1-a) > 0 \implies F''(x) > 0$ لا تنعدم أبداً (مرفوضة)؛
+        \item $a > 1$ أو $a < 0$: العدد $\dfrac{2(a-1)}{a} > 0$ دوماً، فتقبل $F''(x) = 0$ جذرين متمايزين $2\pm\sqrt{\frac{2(a-1)}{a}}$ وتغيّر إشارتها (مرفوضة)؛
+        \item $a = 1$: $F''(x) = (x-2)^2 e^{-x} \ge 0$ تنعدم عند $2$ \textbf{دون أن تغيّر إشارتها} (مقبولة).
+    \end{itemize}
+    إذن توجد دالّة \textbf{وحيدة} تحقّق الشروط، وهي $F(x) = (x^2 + 2)e^{-x} = f_0(x)$ (ومنه $F(1) = \dfrac{3}{e}$ تلقائياً!) \textbf{($0{,}70$ ن)}.
+\end{enumerate}
+\textbf{الفخّ المقصود:} في السؤال $3$ تعميم وجود القيم الحدّية على $n=1$ (حيث $P_2(x)=(x-2)^2$ لا يغيّر إشارته)، وفي السؤال $8$ إغفال مناقشة الحالة $a=0$ أو الحالة $a<0$.\\
+\textbf{طريقٌ ثانٍ (للسؤال 5-أ):} بما أنّ $P_n(x) - P_{n+1}(x) = P_n'(x)$ و$P_{n+1}(x) - P_{n+2}(x) = P_{n+1}'(x)$، بالجمع نجد $P_n(x) - P_{n+2}(x) = P_n'(x) + P_{n+1}'(x) = 4x - 4n - 2$. وعند $P_{n+2}(x) = 0$ نستنتج فوراً $P_n(x) = 4(x - n - 2) + 6 = 6 \pm 4\sqrt{n}$.
+%%ENDSOL
+\ChipSolEnd
+\fi
+
+\end{multicols}
+
+% شريط اكتمال الدائرة الإلكترونية في أسفل الصفحة الثانية (يظهر في نسخة الموضوع دون حلول)
+\ifdefined\BayanSol
+\else
+\vspace{0.06cm}
+\begin{tcolorbox}[enhanced, colback=pcbbg, colframe=pcbdark, boxrule=0.85pt, arc=2.5pt,
+                  left=6pt, right=6pt, top=3pt, bottom=3pt, before=\noindent, after=\par]
+    \footnotesize\textbf{\textcolor{pcbdark}{\faIcon{microchip}\;\; اكتمالُ الدّائرةِ الإلكترونيّةِ}}
+    \;\textcolor{pcbtrace}{|}\;
+    \textcolor{pcbsilk}{تُحرَّر خطواتُ البرهان بالتّراجع، شروطُ المبرهنات، ومناقشةُ الحالات الطّرفيّة بدقّة.}
+    \hfill
+    \colorbox{pcbdark}{\textbf{\scriptsize\textcolor{white}{\;انتهى الموضوع — $20$ / $20$\;}}}
+\end{tcolorbox}
+\fi
+
+\end{document}

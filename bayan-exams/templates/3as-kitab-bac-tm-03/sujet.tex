@@ -1,0 +1,132 @@
+%% =====================================================================
+%%  مكتبة البيان للمواضيع — بكالوريا تجريبية — شعبة تقني رياضي
+%%  المصدر: كتاب «البيان في رياضيات البكالوريا»، المواضيع التجريبية TM 03
+%%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+%%  غيّر اسم المؤسسة واسمك أدناه؛ والتصميم من خيارات \documentclass:
+%%    classique | couleur | cadre | colonnes | bac   (و \theme{HEX} للون)
+%% =====================================================================
+%% سلّم التنقيط مفصّل لكل سؤال (\nuqta) ويظهر في corrige.pdf.
+\documentclass[bac]{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{تقني رياضي}
+\duree{04 سا و30 د}
+\session{جوان 2026}
+\sujetunique
+\titre{اختبار في مادة: الرياضيات}
+
+\begin{document}
+\entete
+
+% ---------------- التمرين الأول: الحساب والتعداد (04.5 نقاط) ----------------
+\begin{exercice}[4.5][الحساب والقسمة في $\mathbb{Z}$ ونظم التعداد]
+\begin{enumerate}
+  \item ادرس حسب قيم العدد الطبيعي $n$ بواقي قسمة $3^n$ على $11$. \nuqta{1.0}
+  \item حل في $\mathbb{Z}$ المعادلة: $13x \equiv 5 \pmod{11}$. \nuqta{1.5}
+  \item يكتب عدد طبيعي $N$ بالشكل $\overline{a0b}_7$ في الأساس 7 وبالشكل $\overline{b0a}_9$ في الأساس 9.
+  عين قيمتي $a$ و $b$، ثم اكتب $N$ في النظام العشري. \nuqta{2.0}
+\end{enumerate}
+\end{exercice}
+
+% ---------------- التمرين الثاني: الأعداد المركبة (04.5 نقاط) ----------------
+\begin{exercice}[4.5][الأعداد المركبة ومعادلات الدرجة الرابعة]
+نعتبر كثير الحدود في $\mathbb{C}$: $P(z) = z^4 - 4z^3 + 14z^2 - 4z + 13$.
+\begin{enumerate}
+  \item بين أن المعادلة $P(z) = 0$ تقبل حلين تخيليين صرفين مترافقين. \nuqta{1.5}
+  \item حل في مجموعة الأعداد المركبة $\mathbb{C}$ المعادلة $P(z) = 0$. \nuqta{1.5}
+  \item نعتبر النقط $A, B, C, D$ لواحقها حلول المعادلة. أثبت أن هذه النقط تنتمي إلى دائرة واحدة يطلب تعيين مركزها ونصف قطرها. \nuqta{1.5}
+\end{enumerate}
+\end{exercice}
+
+% ---------------- التمرين الثالث: الاحتمالات (04.0 نقاط) ----------------
+\begin{exercice}[4][الاحتمالات والسحب دون إرجاع]
+يحتوي كيس على 4 كرات بيضاء و 6 كرات حمراء لا نفرق بينها باللمس.
+نسحب عشوائياً كرات من الكيس على التوالي دون إرجاع حتى نحصل على أول كرة حمراء ثم نتوقف.
+ليكن $Y$ المتغير العشوائي الذي يمثل عدد السحبات المنجزة.
+\begin{enumerate}
+  \item حدد القيم الممكنة للمتغير العشوائي $Y$. \nuqta{1.0}
+  \item عين قانون احتمال $Y$ ولخصه في جدول. \nuqta{1.5}
+  \item احسب الأمل الرياضياتي $E(Y)$ والتباين $V(Y)$. \nuqta{1.5}
+\end{enumerate}
+\end{exercice}
+
+% ---------------- التمرين الرابع: مسألة دالة ناطقة أسية ممتدة بالاستمرار (07.0 نقاط) ----------------
+\begin{exercice}[7][دالة ناطقة أسية ممتدة بالاستمرار، مقارب مائل وحصر تكاملي]
+\textbf{الجزء الأول (الاستمرارية والاشتقاقية عند المبدأ):} \\
+نعتبر الدالة العددية $f$ المعرفة على $\mathbb{R}$ بـ:
+\[
+\begin{cases}
+f(x) = \frac{x}{1 + \e^{1/x}} & (x \neq 0) \\
+f(0) = 0
+\end{cases}
+\]
+وليكن $(C_f)$ تمثيلها البياني في معلم متعامد ومتجانس $(O; \vec{\imath}, \vec{\jmath})$.
+\begin{enumerate}
+  \item أثبت أن الدالة $f$ مستمرة عند $x = 0$ ($\lim_{x \to 0^+} f(x) = \lim_{x \to 0^-} f(x) = f(0)$). \nuqta{0.50}
+  \item ادرس قابلية اشتقاق الدالة $f$ على يمين $0$ وعلى يسار $0$، وفسر هندسياً النتائج المحصل عليها بالنسبة لنصفي المماسين عند النقطة $O(0, 0)$ (نقطة زاوية). \nuqta{0.75}
+\end{enumerate}
+
+\textbf{الجزء الثاني (الدراسة التحليلية والمقاربات):} \\
+\begin{enumerate}
+  \item احسب نهايتي الدالة $f$ عند $+\infty$ وعند $-\infty$. \nuqta{0.25}
+  \item بالاستعانة بوضع $t = \frac{1}{x}$، بين أن المستقيم $(\Delta)$ ذا المعادلة $y = \frac{1}{2}x - \frac{1}{4}$ مقارب مائل للمنحنى $(C_f)$ عند كل من $+\infty$ و $-\infty$. \nuqta{0.50}
+  \item نعتبر الدالة المساعدة $g$ المعرفة على $\mathbb{R}$ بـ: $g(t) = 1 + (1+t)\e^t$. \\
+  ادرس اتجاه تغير الدالة $g$ وبين أن قيمتها الحدية الصغرى المطلقة موجبة تماماً ($g(-2) = 1 - \e^{-2} > 0$)، ثم استنتج أن $g(t) > 0$ لجميع $t \in \mathbb{R}$. \nuqta{0.50}
+  \item بين أنه من أجل كل $x \in \mathbb{R}^*$: $f'(x) = \frac{g(1/x)}{(1+\e^{1/x})^2}$، واستنتج اتجاه تغير الدالة $f$ وشكل جدول تغيراتها على $\mathbb{R}$. \nuqta{0.50}
+  \item باستعمال مبرهنة القيم المتوسطة، أثبت أن المعادلة $f(x) = 1$ تقبل حلاً وحيداً $\alpha$ في المجال $]1, +\infty[$، وتحقق أن $1.5 < \alpha < 2$. \nuqta{0.25}
+\end{enumerate}
+
+\textbf{الجزء الثالث (المناقشة البيانية المائلة):} \\
+ناقش بيانيًا، حسب قيم الوسيط الحقيقي $m$، عدد حلول المعادلة:
+\[
+f(x) = \frac{1}{2}x + m
+\]
+\nuqta{0.75}
+
+\textbf{الجزء الرابع (الحصر التكاملي والمتتالية العددية):} \\
+\begin{enumerate}
+  \item أثبت أنه من أجل كل $x > 0$: $\frac{1}{2}x - \frac{1}{4} < f(x) < \frac{1}{2}x$. \nuqta{0.50}
+  \item استنتج حصراً دقيقاً للتكامل $I_n = \int_1^n f(x)\,\mathrm{d}x$ بدلالة $n$ (حيث $n \ge 2$)، وتحقق أن:
+  \[
+  \frac{n(n-1)}{4} < I_n < \frac{n^2 - 1}{4}
+  \]
+  \nuqta{0.50}
+  \item نعتبر المتتالية العددية $(u_n)$ المعرفة بـ $u_0 = 1$ ومن أجل كل $n \in \mathbb{N}$: $u_{n+1} = f(u_n)$.
+  \begin{enumerate}
+    \item برهن بالتراجع أنه من أجل كل $n \in \mathbb{N}$: $0 < u_n \le \frac{1}{2^n}$. \nuqta{0.50}
+    \item استنتج أن المتتالية $(u_n)$ متناقصة تماماً ومتقاربة، واحسب نهايتها $\lim_{n \to +\infty} u_n$. \nuqta{0.25}
+  \end{enumerate}
+\end{enumerate}
+
+\textbf{الجزء الخامس (التمثيل البياني):} \\
+الشكل المقابل يمثل المنحنى $(C_f)$، المقارب المائل $(\Delta)$، ونصفي المماسين عند المبدأ $O$:
+\begin{center}
+\begin{tikzpicture}[scale=0.9, >=Latex]
+  % Grid and axes
+  \draw[very thin, gray!25, step=1] (-3.5,-2) grid (4,3);
+  \draw[->, thick, ramiNavy] (-3.7,0) -- (4.2,0) node[below left] {\footnotesize $x$};
+  \draw[->, thick, ramiNavy] (0,-2.2) -- (0,3.2) node[below left] {\footnotesize $y$};
+  \node[below right, font=\footnotesize] at (0,0) {$O$};
+  \draw[thick] (1,0.08) -- (1,-0.08) node[below, font=\scriptsize] {$1$};
+  \draw[thick] (0.08,1) -- (-0.08,1) node[left, font=\scriptsize] {$1$};
+
+  % Slant asymptote and bound line
+  \draw[dashed, ramiTeal, thick] (-3.5, -2) -- (4, 1.75) node[above right, font=\scriptsize] {$(\Delta): y=\frac{1}{2}x-\frac{1}{4}$};
+  \draw[dotted, gray!70, thick] (-3.5, -1.75) -- (4, 2) node[below right, font=\scriptsize] {$y=\frac{1}{2}x$};
+
+  % Half-tangents at origin
+  \draw[->, ramiOrange, very thick] (0,0) -- (1.2,0) node[below, font=\scriptsize] {\RL{نصف مماس أفقي}};
+  \draw[->, ramiOrange, very thick] (0,0) -- (-1.2,-1.2) node[above left, font=\scriptsize] {$y=x$};
+
+  % Curve C_f
+  \draw[ramiNavy, line width=1.2pt, smooth] plot[domain=-3.5:-0.05, samples=40] (\x, {\x / (1 + exp(1/\x))});
+  \draw[ramiNavy, line width=1.2pt, smooth] plot[domain=0.11:3.8, samples=40] (\x, {\x / (1 + exp(1/\x))});
+  \node[ramiNavy, font=\small] at (3.5, 1.2) {$(C_f)$};
+\end{tikzpicture}
+\end{center}
+\end{exercice}
+
+\finsujet
+\end{document}

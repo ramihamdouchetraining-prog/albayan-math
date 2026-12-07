@@ -1,0 +1,194 @@
+% مكتبة البيان للمواضيع — سلسلة تمارين — صرّف بـ XeLaTeX
+% لإظهار عناصر الحل والتنبيهات: صرّف الملف corrige.tex
+\documentclass[serie,couleur]{bayan-exam}
+\theme[E9A93B]{5E548E}
+
+\etablissement{ثانوية ....................................}
+\enseignant{الأستاذ: رامي حمدوش}
+\anneescolaire{2026/2025}
+\niveau{2 علوم تجريبية / رياضيات / تقني رياضي}
+\axe{الجداء السلمي وتطبيقاته المترية}
+\titre{سلسلة التمارين رقم 3: الجداء السلمي وتطبيقاته}
+
+\begin{document}
+\entete
+
+\begin{encadre}
+\textbf{سلّم التدرج البيداغوجي للمهارات الرياضية:} \\
+$\bigstar$ \textbf{المستوى 1:} صيغ حساب الجداء السلمي والتعامد وحساب الزوايا \quad
+$\bigstar\bigstar$ \textbf{المستوى 2:} مبرهنة الكاشي ومبرهنة المتوسط وحساب الأطوال \\
+$\bigstar\bigstar\bigstar$ \textbf{المستوى 3:} معادلات المستقيمات والدوائر في معلم متعامد \quad
+$\bigstar\bigstar\bigstar\bigstar$ \textbf{المستوى 4:} المسافة والمماسات ومجموعات النقط المترية
+\end{encadre}
+
+%% =================================================================== المستوى 1
+\begin{exercice}[][$\bigstar$ المستوى 1: صيغ حساب الجداء السلمي والتطبيق المباشر]
+\begin{questions}
+  \item احسب $\vec{u} \cdot \vec{v}$ في كل حالة من الحالات الآتية:
+  \begin{questions}
+    \item $\|\vec{u}\| = 5$ ، $\|\vec{v}\| = 4$ و $(\widehat{\vec{u}, \vec{v}}) = \dfrac{\pi}{3}$.
+    \item $\vec{u}(3; -2)$ و $\vec{v}(4; 6)$ في معلم متعامد ومتجانس. ماذا تستنتج بالنسبة إلى وضعيتهما؟
+    \item $\|\vec{u}\| = 3$ ، $\|\vec{v}\| = 2$ و $\|\vec{u} + \vec{v}\| = 4$.
+  \end{questions}
+  \item $ABCD$ مربع طول ضلعه $4\,\text{cm}$ ومركزه $O$. احسب الجداءات السلمية التالية:
+        $\vect{AB} \cdot \vect{AC}$ ، $\vect{AB} \cdot \vect{AD}$ ، $\vect{OA} \cdot \vect{OB}$ ، $\vect{DA} \cdot \vect{DC}$.
+\end{questions}
+\begin{solution}
+  \tadhkir{للجداء السلمي أربع صيغ مكافئة: صيغة جيب التمام، الصيغة التحليلية $xx'+yy'$، صيغة المسقط العمودي، وصيغة متطابقة الأطوال.}
+  \khatwa{1) حساب الجداء السلمي بالصيغ المختلفة:}
+  \begin{itemize}
+    \item \textbf{أ)} بصيغة الزاوية وجيب التمام:
+    $\vec{u} \cdot \vec{v} = \|\vec{u}\| \times \|\vec{v}\| \times \cos\left(\frac{\pi}{3}\right) = 5 \times 4 \times \frac{1}{2} = 10$. \pts{0.5}
+    \item \textbf{ب)} بالصيغة التحليلية للمركبات:
+    $\vec{u} \cdot \vec{v} = x x' + y y' = 3(4) + (-2)(6) = 12 - 12 = 0$. \pts{0.5} \\
+    الاستنتاج: بما أن الجداء السلمي معدوم والشعاعين غير معدومين، فإن الشعاعين متعامدان ($\vec{u} \perp \vec{v}$).
+    \item \textbf{ج)} بدستور متطابقة الأطوال المترية:
+    $\vec{u} \cdot \vec{v} = \frac{1}{2}\left(\|\vec{u}+\vec{v}\|^2 - \|\vec{u}\|^2 - \|\vec{v}\|^2\right) = \frac{1}{2}(4^2 - 3^2 - 2^2) = \frac{1}{2}(16 - 9 - 4) = \frac{3}{2}$. \pts{0.5}
+  \end{itemize}
+
+  \khatwa{2) حساب الجداءات السلمية في المربع $ABCD$:}
+  \begin{itemize}
+    \item باستعمال المسقط العمودي: مسقط الرأس $C$ على المستقيم $(AB)$ هو النقطة $B$. إذن:
+    $\vect{AB} \cdot \vect{AC} = \vect{AB} \cdot \vect{AB} = AB^2 = 4^2 = 16$. \pts{0.5}
+    \item بما أن الضلعين متجاوران في مربع، فإن المستقيمين متعامدان: $(AB) \perp (AD) \implies \vect{AB} \cdot \vect{AD} = 0$. \pts{0.5}
+    \item قطرا المربع متعامدان في المركز $O$: $(OA) \perp (OB) \implies \vect{OA} \cdot \vect{OB} = 0$. \pts{0.5}
+    \item الضلعان متعامدان: $(DA) \perp (DC) \implies \vect{DA} \cdot \vect{DC} = 0$.
+  \end{itemize}
+\end{solution}
+\end{exercice}
+
+%% =================================================================== المستوى 2
+\begin{exercice}[][$\bigstar\bigstar$ المستوى 2: مبرهنة الكاشي ومبرهنة المتوسط]
+$ABC$ مثلث أطوال أضلاعه: $AB = 5\,\text{cm}$ ، $AC = 7\,\text{cm}$ ، $BC = 8\,\text{cm}$.
+\begin{questions}
+  \item باستعمال مبرهنة الكاشي (قانون جيوب التمام)، احسب القيمة الدقيقة لـ $\cos(\widehat{BAC})$، ثم استنتج قيس الزاوية $\widehat{BAC}$ بالتدوير إلى الدرجة.
+  \item احسب مساحة المثلث $ABC$ باستعمال صيغة الجيب: $\mathcal{A} = \frac{1}{2} AB \times AC \times \sin(\widehat{BAC})$.
+  \item لتكن $I$ منتصف القطعة $[BC]$. باستعمال مبرهنة المتوسط، احسب الطول المضبوط للمتوسط $AI$.
+  \item احسب الجداء السلمي $\vect{AB} \cdot \vect{AC}$.
+\end{questions}
+\begin{solution}
+  \tadhkir{مبرهنة الكاشي في أي مثلث: $a^2 = b^2 + c^2 - 2bc\cos\widehat{A}$. مبرهنة المتوسط: $AB^2 + AC^2 = 2AI^2 + \frac{BC^2}{2}$.}
+  \khatwa{1) حساب زاوية الرأس $A$ بمبرهنة الكاشي:}
+  لدينا: $BC^2 = AB^2 + AC^2 - 2 AB \cdot AC \cos(\widehat{BAC})$.
+  $8^2 = 5^2 + 7^2 - 2(5)(7)\cos(\widehat{BAC}) \iff 64 = 74 - 70\cos(\widehat{BAC})$.
+  $70\cos(\widehat{BAC}) = 10 \iff \cos(\widehat{BAC}) = \frac{10}{70} = \frac{1}{7}$. \pts{1.0} \\
+  باستعمال الآلة الحاسبة: $\widehat{BAC} = \arccos\left(\frac{1}{7}\right) \approx 81.79^\circ \approx 82^\circ$.
+
+  \khatwa{2) حساب مساحة المثلث $ABC$:}
+  نعلم أن: $\sin^2(\widehat{BAC}) = 1 - \cos^2(\widehat{BAC}) = 1 - \frac{1}{49} = \frac{48}{49} \implies \sin(\widehat{BAC}) = \frac{\sqrt{48}}{7} = \frac{4\sqrt{3}}{7}$. \pts{0.5} \\
+  المساحة: $\mathcal{A} = \frac{1}{2} \times 5 \times 7 \times \frac{4\sqrt{3}}{7} = 10\sqrt{3}\,\text{cm}^2$. \pts{0.5}
+
+  \khatwa{3) حساب طول المتوسط $AI$ بمبرهنة المتوسط:}
+  بما أن $I$ منتصف $[BC]$:
+  $AB^2 + AC^2 = 2AI^2 + \frac{BC^2}{2} \iff 5^2 + 7^2 = 2AI^2 + \frac{8^2}{2} \iff 74 = 2AI^2 + 32$.
+  $2AI^2 = 42 \implies AI^2 = 21 \implies AI = \sqrt{21}\,\text{cm} \approx 4.58\,\text{cm}$. \pts{1.0}
+
+  \khatwa{4) حساب الجداء السلمي $\vect{AB} \cdot \vect{AC}$:}
+  $\vect{AB} \cdot \vect{AC} = AB \times AC \times \cos(\widehat{BAC}) = 5 \times 7 \times \frac{1}{7} = 5$. \pts{0.5} \\
+  \tahaqquq{يمكن التحقق بصيغة المتطابقة: $\vect{AB}\cdot\vect{AC} = \frac{1}{2}(AB^2+AC^2-BC^2) = \frac{1}{2}(25+49-64) = 5$.}
+\end{solution}
+\end{exercice}
+
+%% =================================================================== المستوى 3
+\begin{exercice}[][$\bigstar\bigstar\bigstar$ المستوى 3: معادلات المستقيمات والدوائر في معلم متعامد]
+في المستوي المنسوب إلى معلم متعامد ومتجانس $(O; \vec{i}, \vec{j})$، نعتبر النقط: $A(-2; 1)$ ، $B(2; 5)$ ، $C(4; -1)$.
+\begin{questions}
+  \item بيّن أن $\vect{BC}(2; -6)$ شعاع ناظمي للمستقيم $(\Delta)$ المار من النقطة $A$ والعمودي على المستقيم $(BC)$، ثم اكتب معادلته الديكارتية المبسطة.
+  \item اكتب المعادلة الديكارتية للدائرة $(\mathcal{C}_1)$ التي مركزها النقطة $A$ ونصف قطرها $R = 5$.
+  \item اكتب المعادلة الديكارتية للدائرة $(\mathcal{C}_2)$ ذات القطر $[BC]$، ثم بيّن هل النقطة $A$ تنتمي إلى الدائرة $(\mathcal{C}_2)$ مع التبرير.
+  \item عيّن إحداثيي نقطتي تقاطع الدائرة $(\mathcal{C}_2)$ مع محور الفواصل.
+\end{questions}
+\begin{solution}
+  \khatwa{1) معادلة المستقيم العمودي $(\Delta)$ المار من $A$:}
+  $\vect{BC}(x_C - x_B; y_C - y_B) = \vect{BC}(4 - 2; -1 - 5) = \vect{BC}(2; -6)$.
+  بما أن $(\Delta) \perp (BC)$، فإن $\vect{BC}$ شعاع ناظمي لـ $(\Delta)$. \pts{0.5} \\
+  $M(x; y) \in (\Delta) \iff \vect{AM} \cdot \vect{BC} = 0 \iff 2(x + 2) - 6(y - 1) = 0$.
+  $2x - 6y + 10 = 0 \iff x - 3y + 5 = 0$. \pts{0.5}
+
+  \khatwa{2) معادلة الدائرة $(\mathcal{C}_1)$:}
+  مركزها $A(-2; 1)$ ونصف قطرها $R = 5$:
+  $(x - x_A)^2 + (y - y_A)^2 = R^2 \iff (x + 2)^2 + (y - 1)^2 = 25$.
+  بالنشر والتبسيط: $x^2 + y^2 + 4x - 2y - 20 = 0$. \pts{0.5}
+
+  \khatwa{3) معادلة الدائرة $(\mathcal{C}_2)$ ذات القطر $[BC]$:}
+  $M(x; y) \in (\mathcal{C}_2) \iff \vect{MB} \cdot \vect{MC} = 0 \iff (x - 2)(x - 4) + (y - 5)(y + 1) = 0$.
+  $x^2 - 6x + 8 + y^2 - 4y - 5 = 0 \iff x^2 + y^2 - 6x - 4y + 3 = 0$. \pts{1.0} \\
+  فحص انتماء النقطة $A(-2; 1)$:
+  $(-2)^2 + 1^2 - 6(-2) - 4(1) + 3 = 4 + 1 + 12 - 4 + 3 = 16 \neq 0$.
+  إذن النقطة $A$ لا تنتمي إلى الدائرة $(\mathcal{C}_2)$ (وهي تقع خارجها لأن $16 > 0$). \pts{0.5}
+
+  \khatwa{4) تقاطع الدائرة $(\mathcal{C}_2)$ مع محور الفواصل ($y = 0$):}
+  بتعويض $y = 0$ في معادلة الدائرة: $x^2 - 6x + 3 = 0$.
+  المميز: $\Delta = 36 - 12 = 24 > 0$. الجذران: $x_1 = 3 - \sqrt{6}$ و $x_2 = 3 + \sqrt{6}$.
+  إذن نقطتا التقاطع هما: $E(3 - \sqrt{6}; 0)$ و $F(3 + \sqrt{6}; 0)$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+%% =================================================================== المستوى 4
+\begin{exercice}[][$\bigstar\bigstar\bigstar\bigstar$ المستوى 4: المسافة والمماسات والوضع النسبي للدائرة]
+نعتبر الدائرة $(\mathcal{C})$ ذات المعادلة: $x^2 + y^2 - 2x - 4y - 4 = 0$، والمستقيم $(D_m): 3x - 4y + m = 0$ حيث $m \in \R$ وسيط حقيقي.
+\begin{questions}
+  \item عيّن إحداثيات مركز الدائرة $\Omega$ ونصف قطرها $R$.
+  \item احسب مسافة المركز $\Omega$ عن المستقيم $(D_m)$ بدلالة الوسيط الحقيقي $m$.
+  \item ناقش حسب قيم الوسيط $m$ الوضع النسبي للدائرة $(\mathcal{C})$ والمستقيم $(D_m)$ (منفصلان، متماسان، أو متقاطعان).
+  \item استنتج معادلتي مماسي الدائرة $(\mathcal{C})$ الموازيين للمستقيم $(D_0): 3x - 4y = 0$.
+\end{questions}
+\begin{solution}
+  \khatwa{1) تعيين مركز ونصف قطر الدائرة $(\mathcal{C})$:}
+  الشكل النموذجي: $(x - 1)^2 - 1 + (y - 2)^2 - 4 - 4 = 0 \iff (x - 1)^2 + (y - 2)^2 = 9 = 3^2$.
+  إذن مركز الدائرة هو $\Omega(1; 2)$ ونصف قطرها $R = 3$. \pts{0.5}
+
+  \khatwa{2) حساب المسافة من المركز $\Omega$ إلى المستقيم $(D_m)$:}
+  $d(\Omega, D_m) = \dfrac{|3(1) - 4(2) + m|}{\sqrt{3^2 + (-4)^2}} = \dfrac{|m - 5|}{\sqrt{25}} = \dfrac{|m - 5|}{5}$. \pts{0.5}
+
+  \limadha{لماذا نقارن المسافة بنصف القطر؟ لأن المستقيم يتقاطع مع الدائرة في نقطتين إذا كان $d < R$، ويمسّها في نقطة واحدة إذا كان $d = R$، ويكون خارجها إذا كان $d > R$.}
+
+  \khatwa{3) مناقشة الوضع النسبي حسب قيم $m$:}
+  يكون المستقيم مماساً للدائرة $\iff d(\Omega, D_m) = R = 3 \iff \frac{|m - 5|}{5} = 3 \iff |m - 5| = 15$.
+  إما: $m - 5 = 15 \implies m = 20$ أو $m - 5 = -15 \implies m = -10$.
+  \begin{itemize}
+    \item \textbf{المستقيم يقطع الدائرة في نقطتين متمايزتين} $\iff d < 3 \iff |m - 5| < 15 \iff m \in ]-10; 20[$. \pts{0.5}
+    \item \textbf{المستقيم مماس للدائرة في نقطة وحيدة} $\iff d = 3 \iff m \in \{-10; 20\}$. \pts{0.5}
+    \item \textbf{المستقيم والدائرة منفصلان تماماً} $\iff d > 3 \iff m \in ]-\infty; -10[ \cup ]20; +\infty[$. \pts{0.5}
+  \end{itemize}
+
+  \khatwa{4) معادلتا المماسين الموازيين لـ $(D_0)$:}
+  المستقيم الموازي لـ $(D_0)$ يكتب على الشكل $3x - 4y + m = 0$.
+  ليكون مماساً يجب أن يكون $m \in \{-10; 20\}$.
+  إذن معادلتا المماسين هما:
+  $(T_1): 3x - 4y + 20 = 0$ \quad و \quad $(T_2): 3x - 4y - 10 = 0$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+%% =================================================================== المستوى 4 (مجموعات النقط)
+\begin{exercice}[][$\bigstar\bigstar\bigstar\bigstar$ المستوى 4: مجموعات النقط المترية للجداء السلمي]
+$A$ و $B$ نقطتان متمايزتان من المستوي حيث $AB = 6\,\text{cm}$، ولتكن $I$ منتصف القطعة $[AB]$.
+عيّن طبيعة مجموعة النقط $M$ وأنشئها في كل حالة من الحالات التالية:
+\begin{questions}
+  \item $(E_1)$ مجموعة النقط $M$ من المستوي بحيث: $\vect{MA} \cdot \vect{MB} = 0$.
+  \item $(E_2)$ مجموعة النقط $M$ من المستوي بحيث: $\vect{MA} \cdot \vect{MB} = 7$.
+  \item $(E_3)$ مجموعة النقط $M$ من المستوي بحيث: $MA^2 - MB^2 = 12$.
+\end{questions}
+\begin{solution}
+  \tadhkir{مبرهنة المتوسط في مجموعات النقط: $\vect{MA} \cdot \vect{MB} = MI^2 - \frac{AB^2}{4}$ حيث $I$ منتصف $[AB]$.}
+  \khatwa{1) طبيعة المجموعة $(E_1)$:}
+  $\vect{MA} \cdot \vect{MB} = 0 \iff \vect{MA} \perp \vect{MB}$.
+  المجموعة $(E_1)$ هي الدائرة التي قطرها $[AB]$ (أي الدائرة التي مركزها $I$ ونصف قطرها $R = \frac{AB}{2} = 3\,\text{cm}$). \pts{0.5}
+
+  \khatwa{2) طبيعة المجموعة $(E_2)$:}
+  باستعمال مبرهنة المتوسط:
+  $\vect{MA} \cdot \vect{MB} = 7 \iff MI^2 - \frac{AB^2}{4} = 7 \iff MI^2 - 9 = 7 \iff MI^2 = 16 \iff MI = 4\,\text{cm}$. \pts{0.5} \\
+  المجموعة $(E_2)$ هي الدائرة التي مركزها $I$ ونصف قطرها $R = 4\,\text{cm}$. \pts{0.5}
+
+  \khatwa{3) طبيعة المجموعة $(E_3)$:}
+  $MA^2 - MB^2 = (\vect{MA} - \vect{MB}) \cdot (\vect{MA} + \vect{MB}) = \vect{BA} \cdot (2\vect{MI}) = 12 \iff \vect{AB} \cdot \vect{IM} = 6$. \pts{0.5} \\
+  \fakh{انتبه لترتيب واتجاه الأشعة: $\vect{BA} \cdot \vect{MI} = (-\vect{AB}) \cdot (-\vect{IM}) = \vect{AB} \cdot \vect{IM}$.}
+  لتكن $H$ المسقط العمودي للنقطة $M$ على المستقيم $(AB)$.
+  فإن: $\vect{AB} \cdot \vect{IH} = 6 \iff 6 \times IH = 6 \iff IH = 1\,\text{cm}$. \\
+  النقطة $H$ تقع على نصف المستقيم $[IB)$ وتبعد عن $I$ بمسافة $1\,\text{cm}$.
+  إذن المجموعة $(E_3)$ هي المستقيم العمودي على القطعة $[AB]$ والمار من النقطة الثابتة $H$. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

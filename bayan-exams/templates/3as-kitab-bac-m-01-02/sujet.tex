@@ -1,0 +1,235 @@
+%% =====================================================================
+%%  مكتبة البيان للمواضيع — بكالوريا تجريبية — شعبة رياضيات
+%%  المصدر: كتاب «البيان في رياضيات البكالوريا»، المواضيع التجريبية M 01 و M 02
+%%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+%%  غيّر اسم المؤسسة واسمك أدناه؛ والتصميم من خيارات \documentclass:
+%%    classique | couleur | cadre | colonnes | bac   (و \theme{HEX} للون)
+%% =====================================================================
+%% سلّم التنقيط مفصّل لكل سؤال (\nuqta) ويظهر في corrige.pdf.
+\documentclass[bac]{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{رياضيات}
+\duree{04 سا و30 د}
+\session{جوان 2026}
+\titre{اختبار في مادة: الرياضيات}
+
+\begin{document}
+\entete
+
+\sujetbac{الأول}
+
+% ---------------- التمرين الأول: الحساب المتقدم ونظرية الأعداد (04.5 نقاط) ----------------
+\begin{exercice}[4.5][الحساب المتقدم ونظرية الأعداد]
+\begin{enumerate}
+  \item بين أنه إذا كان $a$ أولياً مع 13 فإن $a^{12} \equiv 1 \pmod{13}$. \nuqta{1.0}
+  \item حل في $\mathbb{Z}^2$ المعادلة الديوفانتية: $13x - 7y = 5$. \nuqta{1.5}
+  \item عين جميع الأعداد الطبيعية $N$ التي تحقق الجملة:
+  \[
+  \begin{cases} N \equiv 2 \pmod{13} \\ N \equiv 3 \pmod 7 \end{cases}
+  \] \nuqta{1.0}
+  \item اكتب أصغر عدد طبيعي موجب $N$ يحقق الجملة في نظام التعداد ذي الأساس 5. \nuqta{1.0}
+\end{enumerate}
+\end{exercice}
+
+% ---------------- التمرين الثاني: المتتاليات التكاملية (04.5 نقاط) ----------------
+\begin{exercice}[4.5][المتتاليات التكاملية والمعمقة]
+نعتبر المتتالية $(I_n)_{n\in\mathbb{N}}$ المعرفة بـ: $I_n = \int_0^1 \frac{x^n}{1+x}\mathrm{d}x$.
+\begin{enumerate}
+  \item احسب $I_0$. \nuqta{0.75}
+  \item أثبت أن المتتالية $(I_n)$ متناقصة وموجبة، ثم استنتج أنها متقاربة. \nuqta{1.0}
+  \item أثبت أنه من أجل كل $n \in \mathbb{N}$: $\frac{1}{2(n+1)} \le I_n \le \frac{1}{n+1}$، ثم استنتج نهاية $I_n$ ونهاية $n I_n$. \nuqta{1.5}
+  \item نضع $S_n = \sum_{k=1}^n \frac{(-1)^{k-1}}{k}$. بين أن $S_n = \ln 2 + (-1)^{n-1} I_n$، ثم استنتج $\lim_{n\to +\infty} S_n$. \nuqta{1.25}
+\end{enumerate}
+\end{exercice}
+
+% ---------------- التمرين الثالث: الأعداد المركبة والتشابهات (04.0 نقاط) ----------------
+\begin{exercice}[4][الأعداد المركبة والتشابهات المستوية]
+في المستوي المركب، نعتبر النقطة $\Omega(1+\ii)$. ليكن $S$ التشابه المباشر الذي مركزه $\Omega$، نسبته $\sqrt{2}$ وزاويته $\frac{\pi}{4}$.
+\begin{enumerate}
+  \item عين العبارة المركبة للتشابه $S$. \nuqta{1.0}
+  \item نعتبر النقطة $M_0$ ذات اللاحقة $z_0 = 2$، والمتتالية النقطية $(M_n)$ حيث $M_{n+1} = S(M_n)$.
+  بين أن المثلث $\Omega M_n M_{n+1}$ قائم ومتساوي الساقين. \nuqta{1.5}
+  \item احسب طول الخط المنكسر $L_n = \sum_{k=0}^n M_k M_{k+1}$ بدلالة $n$. \nuqta{1.5}
+\end{enumerate}
+\end{exercice}
+
+% ---------------- التمرين الرابع: مسألة التحليل الكبرى (07.0 نقاط) ----------------
+\begin{exercice}[7][مسألة تحليل شاملة: المعادلات التفاضلية والدوال الأسية والمناقشة الدورانية]
+\textbf{الجزء الأول (المعادلة التفاضلية وتعيين الحل):}
+\begin{enumerate}
+  \item حل في $\mathbb{R}$ المعادلة التفاضلية: $(E): y'' - 3y' + 2y = 0$. \nuqta{0.5}
+  \item عين الحل الخاص $f$ للمعادلة $(E)$ الذي يحقق الشرطين الابتدائيين $f(0) = 0$ و $f'(0) = -1$؛\\
+  تحقق أن: $f(x) = \e^x - \e^{2x} = \e^x(1 - \e^x)$. \nuqta{0.5}
+\end{enumerate}
+
+\textbf{الجزء الثاني (الدراسة التحليلية الشاملة ونقطة الانعطاف):}
+\begin{enumerate}
+  \item احسب نهايتي الدالة $f$ عند $-\infty$ وعند $+\infty$، وفسر هندسياً وجود مستقيم مقارب أفقي $(\Delta): y = 0$ بجوار $-\infty$. \nuqta{0.5}
+  \item ادرس إشارة $f(x)$ على $\mathbb{R}$، واستنتج نقط تقاطع المنحنى $(C_f)$ مع محور الفواصل. \nuqta{0.25}
+  \item بين أنه من أجل كل $x \in \mathbb{R}$: $f'(x) = \e^x(1 - 2\e^x)$، ثم ادرس اتجاه تغير الدالة $f$ وشكل جدول تغيراتها (تحقق أن القيمة الحدية العظمى هي $f(-\ln 2) = \frac{1}{4}$). \nuqta{0.5}
+  \item أ) احسب المشتقة الثانية $f''(x)$ وتحقق أن $f''(x) = \e^x(1 - 4\e^x)$. \nuqta{0.25}
+  \item[] ب) استنتج أن المنحنى $(C_f)$ يقبل نقطة انعطاف وحيدة $I\left(-2\ln 2, \frac{3}{16}\right)$، واكتب معادلة المماس $(T_I)$ عندها. \nuqta{0.5}
+  \item اكتب معادلة المماس $(T_0)$ للمنحنى $(C_f)$ عند مبدأ المعلم $O(0, 0)$، وتحقق أنها $y = -x$. \nuqta{0.25}
+  \item يُمثّل الشكل أدناه كلاًّ من المقارب الأفقي $(\Delta)$، المماسين $(T_0)$ و $(T_I)$، والمنحنى $(C_f)$ في المعلم المتعامد والمتجانس $(O; \vec{\imath}, \vec{\jmath})$: \nuqta{0.25}
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1, >=stealth]
+  \draw[step=1cm, gray!25, thin] (-3.5,-2.5) grid (1.5,1.5);
+  \draw[->, line width=1pt, ramiNavy] (-3.5,0) -- (1.5,0) node[below left, font=\scriptsize] {$x$};
+  \draw[->, line width=1pt, ramiNavy] (0,-2.5) -- (0,1.5) node[below left, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+  \draw (1,0.05) -- (1,-0.05) node[below, font=\scriptsize] {$1$};
+  \draw (-1,0.05) -- (-1,-0.05) node[below, font=\scriptsize] {$-1$};
+  \draw (0.05,1) -- (-0.05,1) node[left, font=\scriptsize] {$1$};
+  \draw (0.05,-1) -- (-0.05,-1) node[left, font=\scriptsize] {$-1$};
+  \draw[ramiTeal, dashed, line width=0.8pt] (-3.5,0) -- (0,0);
+  \draw[ramiOrange, dashed, line width=0.8pt] (-1,1) -- (1,-1) node[right, font=\scriptsize] {$(T_0)$};
+  \draw[ramiTeal!80!black, line width=0.7pt] (-1.2,0.25) -- (-0.2,0.25);
+  \draw[domain=-3.5:0.65, samples=120, smooth, line width=1.2pt, ramiNavy] 
+    plot (\x, {exp(\x) - exp(2*\x)});
+  \node[ramiNavy, font=\small, above right] at (-1.5,0.2) {$(C_f)$};
+  \fill[ramiRed] (-0.693, 0.25) circle (1.5pt) node[above, font=\scriptsize] {$M(-\ln 2, \frac{1}{4})$};
+  \fill[ramiGreen!70!black] (-1.386, 0.1875) circle (1.5pt) node[above left, font=\scriptsize] {$I(-2\ln 2, \frac{3}{16})$};
+  \fill[ramiNavy] (0,0) circle (1.5pt);
+\end{tikzpicture}
+\end{center}
+
+\textbf{الجزء الثالث (المناقشة البيانية الدورانية):}
+\begin{enumerate}
+  \item ناقش بيانيًا وحسابياً، حسب قيم الوسيط الحقيقي $m$، عدد وإشارة حلول المعادلة:
+  \[
+  f(x) = mx
+  \]
+  (المستقيمات الدوارة المارة بالمبدأ $O(0, 0)$؛ بالاعتماد على مبرهنة القيم المتوسطة، بين أنه إذا كان $m \in ]-1, 0[$ فإن المعادلة تقبل حلاً وحيداً غير معدوم $\alpha_m$). \nuqta{1.0}
+\end{enumerate}
+
+\textbf{الجزء الرابع (الحساب التكاملي وعائلة التكاملات):}
+\begin{enumerate}
+  \item احسب مساحة الحيز المستوي $\mathcal{A}$ المحدد بالمنحنى $(C_f)$ ومحور الفواصل على المجال $[-\ln 2, 0]$؛ بين أن $\mathcal{A} = \frac{1}{8}$ وحدة مساحة. \nuqta{0.5}
+  \item من أجل كل عدد طبيعي $n \ge 1$، نضع: $I_n = \int_{-\ln 2}^0 \e^{nx} f(x)\,\mathrm{d}x$.
+  \begin{enumerate}
+    \item احسب $I_n$ بدلالة $n$. \nuqta{0.5}
+    \item احسب نهاية المتتالية $(I_n)$ عند $+\infty$. \nuqta{0.25}
+  \end{enumerate}
+\end{enumerate}
+
+\textbf{الجزء الخامس (المتتالية العددية التراجعية):}
+نعتبر المتتالية العددية $(u_n)$ المعرفة بـ $u_0 = \frac{1}{2}$ ومن أجل كل $n \in \mathbb{N}$: $u_{n+1} = u_n(1 - u_n)$.
+\begin{enumerate}
+  \item برهن بالتراجع أنه من أجل كل $n \in \mathbb{N}$: $0 < u_n \le \frac{1}{2}$. \nuqta{0.5}
+  \item بين أن المتتالية $(u_n)$ متناقصة تماماً ومتقاربة، واحسب نهايتها. \nuqta{0.5}
+  \item مثل بيانياً على المنصف الأول السلوك التقاربي لحدود المتتالية. \nuqta{0.25}
+\end{enumerate}
+\end{exercice}
+
+\finsujetbac{الأول}
+
+\sujetbac{الثاني}
+
+% ---------------- التمرين الأول: الحساب المتقدم (04.5 نقاط) ----------------
+\begin{exercice}[4.5][الحساب المتقدم ونظرية الأعداد]
+\begin{enumerate}
+  \item بين أنه من أجل كل عددين طبيعيين غير معدومين $n$ و $m$:
+  \[
+  \operatorname{PGCD}(2^n-1, 2^m-1) = 2^{\operatorname{PGCD}(n, m)} - 1
+  \] \nuqta{2.0}
+  \item نعتبر المعادلة في $\mathbb{Z}^2$: $x^2 - 3y^2 = 1$.
+  بين أنه إذا كانت الثنائية $(x_0, y_0)$ حلاً فإن الثنائية $(2x_0+3y_0, x_0+2y_0)$ حلٌّ أيضاً. \nuqta{1.5}
+  \item استنتج وجود ما لا نهاية من الحلول الموجبة للمعادلة. \nuqta{1.0}
+\end{enumerate}
+\end{exercice}
+
+% ---------------- التمرين الثاني: الهندسة الفضائية المتقدمة (04.0 نقاط) ----------------
+\begin{exercice}[4][الهندسة الفضائية والمستقيمات المتخالفة]
+الفضاء منسوب إلى معلم متعامد ومتجانس $(O; \vec{\imath}, \vec{\jmath}, \vec{k})$.
+نعتبر المستقيمين $(D_1)$ و $(D_2)$ المعرفين بتمثيليهما الوسيطيين.
+\begin{enumerate}
+  \item أثبت أن المستقيمين $(D_1)$ و $(D_2)$ غير متقاطعين وليسا من نفس المستوي (متخالفان). \nuqta{1.5}
+  \item عين معادلة المستوي المحوري والعمودي المشترك للمستقيمين. \nuqta{1.5}
+  \item احسب المسافة الدنيا بين المستقيمين $(D_1)$ و $(D_2)$. \nuqta{1.0}
+\end{enumerate}
+\end{exercice}
+
+% ---------------- التمرين الثالث: الأعداد المركبة (04.5 نقاط) ----------------
+\begin{exercice}[4.5][الأعداد المركبة والجذور النونية للوحدة]
+\begin{enumerate}
+  \item حل في $\mathbb{C}$ المعادلة: $z^5 = 1$. \nuqta{1.5}
+  \item بين أنه من أجل كل $z \in \mathbb{C}$: $1 + z + z^2 + z^3 + z^4 = 0$ إذا كان $z \ne 1$ و $z^5 = 1$. \nuqta{1.0}
+  \item استنتج القيمة المضبوطة لـ $\cos\left(\frac{2\pi}{5}\right) = \frac{\sqrt{5}-1}{4}$. \nuqta{2.0}
+\end{enumerate}
+\end{exercice}
+
+% ---------------- التمرين الرابع: مسألة التحليل الكبرى (07.0 نقاط) ----------------
+\begin{exercice}[7][مسألة تحليل كبرى: الدالة اللوغاريتمية الجيبية وحصر تايلور ومجموع ريمان]
+\textbf{الجزء الأول (الاستمرارية والاشتقاقية والتحدب):}
+نعتبر الدالة $f$ المعرفة على $[0, +\infty[$ بـ: $f(x) = \frac{\ln(1+x)}{x}$ إذا كان $x > 0$ و $f(0) = 1$.
+\begin{enumerate}
+  \item أثبت أن الدالة $f$ مستمرة على يمين $0$. \nuqta{0.25}
+  \item باستعمال حصر تايلور أو مبرهنة التزايدات المنتهية، بين أن الدالة $f$ قابلة للاشتقاق على يمين $0$ وأن $f'(0) = -\frac{1}{2}$. \nuqta{0.5}
+  \item احسب $\lim_{x \to +\infty} f(x)$، واستنتج وجود مستقيم مقارب أفقي $(\Delta): y = 0$ بجوار $+\infty$. \nuqta{0.25}
+  \item أ) نعتبر الدالة المساعدة $g$ المعرفة على $[0, +\infty[$ بـ: $g(x) = \frac{x}{1+x} - \ln(1+x)$. ادرس اتجاه تغير الدالة $g$ على $[0, +\infty[$، ثم استنتج إشارتها (تحقق أن $g(x) < 0$ لجميع $x > 0$). \nuqta{0.5}
+  \item[] ب) بين أنه من أجل كل $x > 0$: $f'(x) = \frac{g(x)}{x^2}$، ثم استنتج اتجاه تغير الدالة $f$ وشكل جدول تغيراتها بدقة. \nuqta{0.5}
+  \item أثبت أن الدالة $f$ محدبة تماماً على المجال $[0, +\infty[$. \nuqta{0.25}
+  \item يُمثّل الشكل أدناه المنحنى $(C_f)$، نصف المماس عند النقطة $(0, 1)$، ومنحنيي حصر تايلور والمقارب الأفقي: \nuqta{0.25}
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2, >=stealth]
+  \draw[step=1cm, gray!25, thin] (-0.5,-0.5) grid (5.5,2);
+  \draw[->, line width=1pt, ramiNavy] (-0.5,0) -- (5.5,0) node[below left, font=\scriptsize] {$x$};
+  \draw[->, line width=1pt, ramiNavy] (0,-0.5) -- (0,2) node[below left, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+  \foreach \x in {1,2,3,4,5} \draw (\x,0.05) -- (\x,-0.05) node[below, font=\scriptsize] {$\x$};
+  \foreach \y in {1} \draw (0.05,\y) -- (-0.05,\y) node[left, font=\scriptsize] {$\y$};
+  \draw[ramiOrange, dashed, line width=0.8pt] (0,1) -- (2,0) node[above right, font=\scriptsize] {$(T_0)$};
+  \draw[gray!60, line width=0.6pt, domain=0:1, samples=40] plot (\x, {1 - 0.5*\x});
+  \draw[gray!60, line width=0.6pt, domain=0:1, samples=40] plot (\x, {1 - 0.5*\x + (\x^2)/3});
+  \fill[ramiTeal, opacity=0.15, domain=0.01:1, samples=50] (0,0) -- plot (\x, {ln(1 + \x)/\x}) -- (1,0) -- cycle;
+  \node[ramiTeal, font=\scriptsize] at (0.45,0.35) {$I$};
+  \draw[domain=0.01:5.2, samples=100, smooth, line width=1.2pt, ramiNavy] 
+    plot (\x, {ln(1 + \x)/\x});
+  \node[ramiNavy, font=\small, above right] at (3.5,0.45) {$(C_f)$};
+  \fill[ramiNavy] (0,1) circle (1.5pt) node[above right, font=\scriptsize] {$A(0,1)$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{الجزء الثاني (المناقشة البيانية):}
+\begin{enumerate}
+  \item ناقش بيانيًا، حسب قيم الوسيط الحقيقي $m$، عدد حلول المعادلة:
+  \[
+  f(x) = m
+  \] \nuqta{0.5}
+  \item بالاعتماد على مبرهنة القيم المتوسطة، استنتج قيم $m$ التي من أجلها تقبل المعادلة $\ln(1+x) = m x^2 + x$ حلاً وحيداً موجباً تماماً. \nuqta{0.5}
+\end{enumerate}
+
+\textbf{الجزء الثالث (الحساب التكاملي وحصر المساحة بمتراجحات تايلور):}
+\begin{enumerate}
+  \item أثبت أنه من أجل كل $t \ge 0$:
+  \[
+  t - \frac{t^2}{2} \le \ln(1+t) \le t - \frac{t^2}{2} + \frac{t^3}{3}
+  \] \nuqta{0.5}
+  \item استنتج أنه من أجل كل $x > 0$: $1 - \frac{x}{2} \le f(x) \le 1 - \frac{x}{2} + \frac{x^2}{3}$. \nuqta{0.5}
+  \item نضع $I = \int_0^1 f(x)\,\mathrm{d}x$. برهن الحصر الدقيق:
+  \[
+  \frac{3}{4} \le I \le \frac{31}{36}
+  \] \nuqta{0.5}
+  \item فسر هندسياً هذا الحصر كمساحة محصورة لحيز مستوي تحت المنحنى $(C_f)$. \nuqta{0.5}
+\end{enumerate}
+
+\textbf{الجزء الرابع (مجموع ريمان والمتتالية العددية التراجعية):}
+\begin{enumerate}
+  \item نعتبر المجموع $S_n = \frac{1}{n} \sum_{k=1}^n f\left(\frac{k}{n}\right)$ من أجل كل $n \ge 1$. بين أن $\lim_{n \to +\infty} S_n = I$. \nuqta{0.5}
+  \item نعتبر المتتالية العددية $(u_n)$ المعرفة بـ $u_0 = \frac{1}{2}$ ومن أجل كل $n \in \mathbb{N}$: $u_{n+1} = f(u_n)$.
+  \begin{enumerate}
+    \item أثبت أن المعادلة $f(x) = x$ تقبل حلاً وحيداً $\ell$ في المجال $[0.5, 1]$. \nuqta{0.5}
+    \item برهن أن المتتالية $(u_n)$ متقاربة نحو $\ell$. \nuqta{0.5}
+  \end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\finsujetbac[]{الثاني}
+\end{document}

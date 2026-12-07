@@ -1,0 +1,240 @@
+% =====================================================================
+% مكتبة البيان للمواضيع — بكالوريا تجريبية، شعبة تقني رياضي (دورة 2026)
+% نمط ورقة البكالوريا: موضوعان للاختيار، أربعة تمارين لكل موضوع (04 + 04 + 05 + 07).
+% الموضوع الأول: الهندسة في الفضاء، المركبات والدوران، متتالية «نصف هندسية»، دالة أسية فردية.
+% الموضوع الثاني: متغير عشوائي، سطح كرة ومستويات، حلزون نقط في المستوي المركب، دالة لوغاريتمية.
+% صرّف بـ XeLaTeX؛ الإجابة النموذجية: corrige.tex. غيّر المؤسسة واسم الأستاذ أدناه.
+% =====================================================================
+\documentclass[bac]{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\session{ماي 2026}
+\niveau{تقني رياضي}
+\duree{04 سا و30 د}
+\titre{اختبار في مادة: الرياضيات}
+% معلم الفضاء
+\newcommand\reperespace{\left(O;\vec\imath,\vec\jmath,\vec k\right)}
+
+\begin{document}
+\entete
+
+%% =================================================================== الموضوع الأول
+\sujetbac{الأول}
+
+%% ---------------------------------------------------------- التمرين 1: الفضاء
+\begin{exercice}[4]
+الفضاء منسوب إلى المعلم المتعامد والمتجانس $\reperespace$. نعتبر النقط $A(1;2;0)$ ، $B(3;0;1)$ ، $C(2;3;0)$ و $D(3;2;-4)$.
+\begin{questions}
+  \item بيّن أن المثلث $ABC$ قائم في $A$ ، ثم احسب مساحته.
+  \item أ) بيّن أن الشعاع $\vec n(1;-1;-4)$ ناظمي للمستوي $(ABC)$ ، واكتب معادلة ديكارتية له.\par
+        ب) بيّن أن $C$ هي المسقط العمودي للنقطة $D$ على $(ABC)$ ، واحسب حجم رباعي الوجوه $DABC$.
+  \item عيّن معادلة للمستوي المحوري $(\Pi)$ للقطعة $[AB]$.
+  \item اكتب تمثيلاً وسيطياً للمستقيم $(AB)$ ، ثم عيّن إحداثيات نقطة تقاطعه مع المستوي $(xOy)$.
+\end{questions}
+\begin{solution}
+  $\vect{AB}(2;-2;1)$ ، $\vect{AC}(1;1;0)$ ، $\vect{AB}\cdot\vect{AC}=0$ ؛ $AB=3$ ، $AC=\sqrt2$: \ $\mathcal S=\dfrac{3\sqrt2}2$ \pts{1}
+  $\vec n\cdot\vect{AB}=2+2-4=0$ ، $\vec n\cdot\vect{AC}=0$ ؛ $(ABC):\ x-y-4z+1=0$ \pts{1}
+  $\vect{CD}(1;-1;-4)=\vec n$ و $C\in(ABC)$ ؛ $CD=3\sqrt2$: \ $V=\dfrac13\cdot\dfrac{3\sqrt2}2\cdot3\sqrt2=3$ \pts{1}
+  منتصف $[AB]$: $\left(2;1;\frac12\right)$ ، الناظم $\vect{AB}$: \ $(\Pi):\ 4x-4y+2z-5=0$ \pts{0.5}
+  $(AB):\ x=1+2t,\ y=2-2t,\ z=t$ ؛ $z=0\Rightarrow t=0$: النقطة $A$ نفسها. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- التمرين 2: المركبات والدوران
+\begin{exercice}[4]
+\begin{questions}
+  \item حلّ في $\C$ المعادلة: \ $z^2-4z+16=0$.
+  \item في المستوي المركب المنسوب إلى معلم متعامد ومتجانس $\repereortho$ نعتبر النقط $A$ ، $B$ و $C$ ذات اللواحق:
+        $z_A=2+2\im\sqrt3$ ، $z_B=\overline{z_A}$ و $z_C=4$.\par
+        أ) اكتب $z_A$ و $z_B$ على الشكل الأسي.\par
+        ب) بيّن أن النقط $O$ ، $A$ و $B$ تنتمي إلى الدائرة $(\gamma)$ التي مركزها $C$ ونصف قطرها $4$.
+  \item $r$ الدوران الذي مركزه $O$ وزاويته $\frac\pi3$.\par
+        أ) بيّن أن $r(C)=A$ ، واستنتج طبيعة المثلث $OCA$.\par
+        ب) عيّن لاحقة النقطة $D=r(A)$ ، ثم بيّن أن الرباعي $OCAD$ معيّن.
+  \item عيّن الأعداد الطبيعية $n$ التي يكون من أجلها $z_A^{\,n}$ عدداً حقيقياً موجباً.
+\end{questions}
+\begin{solution}
+  $\Delta=-48=\left(4\im\sqrt3\right)^2$: \ $z=2\pm2\im\sqrt3$ \pts{0.75}
+  $z_A=4\e^{\im\frac\pi3}$ ، $z_B=4\e^{-\im\frac\pi3}$ \pts{0.5}
+  $|0-4|=4$ ، $|z_A-4|=\left|-2+2\im\sqrt3\right|=4$ ، $|z_B-4|=4$ \pts{0.75}
+  $\e^{\im\frac\pi3}\times4=z_A$ ؛ $OC=OA$ و $\widehat{COA}=\frac\pi3$: متقايس الأضلاع. \pts{0.75}
+  $z_D=4\e^{\im\frac{2\pi}3}=-2+2\im\sqrt3$ ؛ $OC=CA=AD=DO=4$: معيّن. \pts{0.75}
+  $z_A^n=4^n\e^{\im\frac{n\pi}3}$ حقيقي موجب $\iff n=6k$ ، $k\in\N$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- التمرين 3: المتتاليات
+\begin{exercice}[5]
+$(u_n)$ المتتالية المعرّفة على $\N$ بـ: \ $u_0=1$ \ و \ $u_{n+1}=\dfrac12u_n+n-1$.
+\begin{questions}
+  \item احسب $u_1$ ، $u_2$ و $u_3$. هل المتتالية $(u_n)$ حسابية؟ هل هي هندسية؟
+  \item نضع من أجل كل $n\in\N$: \ $v_n=u_n-2n+6$.\par
+        أ) بيّن أن $(v_n)$ متتالية هندسية يُطلب تعيين أساسها وحدّها الأول.\par
+        ب) اكتب $v_n$ ثم $u_n$ بدلالة $n$.
+  \item أ) بيّن أنه من أجل كل $n\in\N$: \ $u_n\geqslant2n-6$ ، ثم استنتج $\lim\limits_{n\to+\infty}u_n$.\par
+        ب) بيّن أن $(u_n)$ متزايدة تماماً ابتداءً من الرتبة $1$.
+  \item احسب بدلالة $n$ المجموع: \ $S_n=u_0+u_1+\dots+u_n$.
+\end{questions}
+\begin{solution}
+  $u_1=-\frac12$ ، $u_2=-\frac14$ ، $u_3=\frac78$ ؛ $u_1-u_0\neq u_2-u_1$: ليست حسابية ؛ $\frac{u_1}{u_0}\neq\frac{u_2}{u_1}$: ليست هندسية. \pts{0.75}
+  $v_{n+1}=\frac12u_n+n-1-2n-2+6=\frac12\left(u_n-2n+6\right)=\frac12v_n$ ؛ $v_0=7$ \pts{1.25}
+  $v_n=7\left(\frac12\right)^n$ ؛ $u_n=7\left(\frac12\right)^n+2n-6$ \pts{0.75}
+  $u_n-(2n-6)=v_n>0$ ؛ $\lim(2n-6)=+\infty$ ومنه $\lim u_n=+\infty$. \pts{0.75}
+  $u_{n+1}-u_n=2-\frac72\left(\frac12\right)^n\geqslant2-\frac74>0$ لما $n\geqslant1$. \pts{0.75}
+  $S_n=7\cdot\dfrac{1-\left(\frac12\right)^{n+1}}{1-\frac12}+2\cdot\dfrac{n(n+1)}2-6(n+1)=14\left(1-\left(\dfrac12\right)^{n+1}\right)+(n+1)(n-6)$ \pts{0.75}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- التمرين 4: دالة أسية
+\begin{exercice}[7]
+$f$ الدالة المعرّفة على $\R$ بـ: \ $f(x)=x+2-\dfrac{4\e^x}{\e^x+1}$ ، و $(C_f)$ تمثيلها البياني في معلم متعامد ومتجانس $\repere$ (الوحدة $1\,\mathrm{cm}$).
+\begin{questions}
+  \item احسب $\lim\limits_{x\to-\infty}f(x)$ و $\lim\limits_{x\to+\infty}f(x)$.
+  \item أ) بيّن أنه من أجل كل $x\in\R$: \ $f'(x)=\left(\dfrac{\e^x-1}{\e^x+1}\right)^2$ ، ثم شكّل جدول تغيّرات $f$.\par
+        ب) بيّن أن $f$ دالة فردية. ماذا تستنتج بالنسبة إلى $(C_f)$؟
+  \item أ) بيّن أن المستقيمين $(\Delta_1):\ y=x+2$ و $(\Delta_2):\ y=x-2$ مقاربان لـ $(C_f)$ بجوار $-\infty$ و $+\infty$ على الترتيب.\par
+        ب) ادرس وضعية $(C_f)$ بالنسبة إلى كل من $(\Delta_1)$ و $(\Delta_2)$.
+  \item اكتب معادلة المماس $(T)$ لـ $(C_f)$ عند المبدأ $O$. ماذا تمثّل النقطة $O$ بالنسبة إلى $(C_f)$؟
+  \item أنشئ $(\Delta_1)$ ، $(\Delta_2)$ و $(C_f)$.
+  \item ناقش بيانياً، حسب قيم الوسيط الحقيقي $m$ ، عدد حلول المعادلة: \ $f(x)=x+m$.
+  \item أ) تحقّق أنه من أجل كل $x\in\R$: \ $f(x)-(x-2)=\dfrac{4}{\e^x+1}=4-\dfrac{4\e^x}{\e^x+1}$.\par
+        ب) $\lambda>0$. احسب $\mathcal A(\lambda)$ مساحة الحيّز المحدد بـ $(C_f)$ و $(\Delta_2)$ والمستقيمين $x=0$ و $x=\lambda$ ، ثم $\lim\limits_{\lambda\to+\infty}\mathcal A(\lambda)$.
+\end{questions}
+\begin{solution}
+  $\lim\limits_{-\infty}\frac{4\e^x}{\e^x+1}=0$: $\lim\limits_{-\infty}f=-\infty$ ؛ $\frac{4\e^x}{\e^x+1}=\frac4{1+\e^{-x}}\to4$: $\lim\limits_{+\infty}f=+\infty$ \pts{0.75}
+  $f'(x)=1-\dfrac{4\e^x}{(\e^x+1)^2}=\dfrac{(\e^x+1)^2-4\e^x}{(\e^x+1)^2}=\dfrac{(\e^x-1)^2}{(\e^x+1)^2}\geqslant0$ ، تنعدم عند $0$ فقط: $f$ متزايدة تماماً. \pts{1}
+  $f(-x)=-x+2-\dfrac4{1+\e^x}$ و $f(x)+f(-x)=4-4\cdot\dfrac{\e^x+1}{\e^x+1}=0$: $O$ مركز تناظر لـ $(C_f)$. \pts{0.75}
+  $f(x)-(x+2)=-\dfrac{4\e^x}{\e^x+1}\xrightarrow[-\infty]{}0$ ؛ $f(x)-(x-2)=\dfrac4{\e^x+1}\xrightarrow[+\infty]{}0$ \pts{0.75}
+  $(C_f)$ تحت $(\Delta_1)$ وفوق $(\Delta_2)$ على $\R$. \pts{0.5}
+  $f(0)=0$ ، $f'(0)=0$: \ $(T):\ y=0$ ؛ $f'$ لا تغيّر إشارتها و $O$ مركز تناظر: $O$ نقطة انعطاف بمماس أفقي. \pts{0.75}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.5]
+    \bxrepere{-6}{6}{-5}{5}
+    \draw[thick,bxaccent,domain=-6:3] plot (\x,\x+2) node[right,font=\scriptsize]{$(\Delta_1)$};
+    \draw[thick,bxaccent,dashed,domain=-3:6] plot (\x,\x-2) node[right,font=\scriptsize]{$(\Delta_2)$};
+    \draw[bx curve,domain=-6:6,samples=120] plot (\x,{\x+2-4*exp(\x)/(exp(\x)+1)});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1}
+  $f(x)=x+m\iff\dfrac{2-2\e^x}{\e^x+1}=m$ ؛ الدالة $x\mapsto\frac{2-2\e^x}{\e^x+1}$ متناقصة تماماً من $2$ إلى $-2$:
+  حل وحيد إذا كان $-2<m<2$ ، ولا حلول خلاف ذلك. \pts{0.75}
+  $\mathcal A(\lambda)=\displaystyle\int_0^\lambda\left(4-\frac{4\e^x}{\e^x+1}\right)\dx=4\lambda-4\ln\left(\e^\lambda+1\right)+4\ln2=4\ln2-4\ln\left(1+\e^{-\lambda}\right)$ ؛
+  $\lim\limits_{\lambda\to+\infty}\mathcal A(\lambda)=4\ln2\ \mathrm{cm}^2$ \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\finsujetbac{الأول}
+
+%% =================================================================== الموضوع الثاني
+\sujetbac{الثاني}
+
+%% ---------------------------------------------------------- التمرين 1: متغير عشوائي
+\begin{exercice}[4]
+يحتوي كيس على $10$ قريصات متماثلة: $4$ تحمل الرقم $1$ ، $3$ تحمل الرقم $2$ ، $2$ تحمل الرقم $3$ وواحدة تحمل الرقم $4$.
+نسحب عشوائياً وفي آن واحد قريصتين.
+\begin{questions}
+  \item احسب احتمال الحادثتين: $A$ «القريصتان تحملان نفس الرقم» و $B$ «مجموع الرقمين أكبر من أو يساوي $5$».
+  \item احسب $P(A\cap B)$ ، ثم $P_B(A)$.
+  \item $X$ المتغير العشوائي الذي يرفق بكل سحب مجموع الرقمين المسجّلين.\par
+        أ) عيّن القيم الممكنة لـ $X$ ، ثم عرّف قانون احتماله.\par
+        ب) احسب أمله الرياضياتي $E(X)$.
+\end{questions}
+\begin{solution}
+  $\binom{10}2=45$ ؛ $P(A)=\dfrac{6+3+1}{45}=\dfrac29$ \pts{0.75}
+  $X\geqslant5$: $(1;4)$: $4$ ، $(2;3)$: $6$ ، $(2;4)$: $3$ ، $(3;3)$: $1$ ، $(3;4)$: $2$: \ $P(B)=\dfrac{16}{45}$ \pts{0.75}
+  $A\cap B=\{(3;3)\}$: $P(A\cap B)=\dfrac1{45}$ ، $P_B(A)=\dfrac1{16}$ \pts{0.75}
+  $X\in\{2;3;4;5;6;7\}$ بالاحتمالات: $\frac6{45}$ ، $\frac{12}{45}$ ، $\frac{11}{45}$ ، $\frac{10}{45}$ ، $\frac4{45}$ ، $\frac2{45}$ \pts{1.25}
+  $E(X)=\dfrac{12+36+44+50+24+14}{45}=\dfrac{180}{45}=4$ \pts{0.5}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- التمرين 2: سطح الكرة
+\begin{exercice}[4]
+في الفضاء المنسوب إلى معلم متعامد ومتجانس $\reperespace$ نعتبر سطح الكرة $(S)$ والمستويين $(P)$ و $(Q)$ ذات المعادلات:
+\[(S):\ x^2+y^2+z^2-2x+4y-6z+5=0\ ,\qquad(P):\ 2x-y+2z-1=0\ ,\qquad(Q):\ x+y-z+5=0.\]
+\begin{questions}
+  \item عيّن مركز $(S)$ ونصف قطرها.
+  \item بيّن أن $(P)$ مماس لـ $(S)$ ، وعيّن نقطة التماس $H$.
+  \item بيّن أن $(Q)$ يقطع $(S)$ وفق دائرة يُطلب تعيين مركزها ونصف قطرها.
+  \item $(d)$ المستقيم المار بمركز $(S)$ وشعاع توجيهه $\vec u(2;1;2)$. عيّن نقطتي تقاطع $(d)$ و $(S)$.
+\end{questions}
+\begin{solution}
+  $(x-1)^2+(y+2)^2+(z-3)^2=9$: المركز $\Omega(1;-2;3)$ ونصف القطر $3$. \pts{1}
+  $d(\Omega;(P))=\dfrac{|2+2+6-1|}3=3$: مماس ؛ $H=\Omega-\vec n=(-1;-1;1)$ ($\vec n(2;-1;2)$). \pts{1}
+  $d(\Omega;(Q))=\dfrac{|1-2-3+5|}{\sqrt3}=\dfrac1{\sqrt3}<3$ ؛ المركز $\left(\frac23;-\frac73;\frac{10}3\right)$ ، نصف القطر $\sqrt{9-\frac13}=\sqrt{\dfrac{26}3}$ \pts{1}
+  $(d):\ (1+2t;-2+t;3+2t)$ ؛ $9t^2=9\iff t=\pm1$: النقطتان $(3;-1;5)$ و $(-1;-3;1)$. \pts{1}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- التمرين 3: حلزون
+\begin{exercice}[5]
+المستوي المركب منسوب إلى معلم متعامد ومتجانس $\repereortho$. نعتبر المتتالية $(z_n)$ للأعداد المركبة المعرّفة بـ:
+$z_0=4$ ومن أجل كل $n\in\N$: $z_{n+1}=\frac{1+\im}2\,z_n$.\par
+نرمز بـ $M_n$ إلى النقطة ذات اللاحقة $z_n$.
+\cotecote{0.6}{%
+\begin{questions}
+  \item اكتب $\dfrac{1+\im}2$ على الشكل الأسي، ثم عيّن طبيعة التحويل $M_n\mapsto M_{n+1}$ وعناصره المميزة.
+  \item بيّن أن $z_n=4\left(\dfrac{\sqrt2}2\right)^n\e^{\im\frac{n\pi}4}$.
+  \item عيّن قيم $n$ التي تنتمي من أجلها $M_n$ إلى محور الفواصل.
+\end{questions}}{%
+\begin{tikzpicture}[scale=0.75,baseline=0]
+  \draw[bx axes] (-1.4,0)--(4.5,0); \draw[bx axes] (0,-0.4)--(0,2.5);
+  \foreach \k in {0,...,8}{\coordinate (P\k) at ({\k*45}:{4*0.70710678^\k});}
+  \draw[bx curve] (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--(P6)--(P7)--(P8);
+  \foreach \k in {0,1,2,3}{\fill[bxmain] (P\k) circle (1.5pt) node[above right,font=\tiny]{$M_\k$};}
+  \node[below left,font=\tiny] at (0,0){$O$};
+\end{tikzpicture}}
+\begin{questions}[start=4]
+  \item بيّن أن المثلث $OM_nM_{n+1}$ قائم ومتساوي الساقين في $M_{n+1}$.
+  \item نضع $\ell_n=M_nM_{n+1}$. بيّن أن $(\ell_n)$ هندسية، ثم احسب $L_n=\ell_0+\ell_1+\dots+\ell_n$ ونهايته.
+  \item عيّن أصغر عدد طبيعي $n$ يحقق: $OM_n<0{,}01$.
+\end{questions}
+\begin{solution}
+  $\dfrac{1+\im}2=\dfrac{\sqrt2}2\e^{\im\frac\pi4}$: تشابه مباشر مركزه $O$ ، نسبته $\frac{\sqrt2}2$ وزاويته $\frac\pi4$. \pts{0.75}
+  بالتراجع: $z_n=\left(\frac{\sqrt2}2\e^{\im\frac\pi4}\right)^nz_0$. \pts{0.75}
+  $\frac{n\pi}4=k\pi\iff n=4k$ ، $k\in\N$. \pts{0.5}
+  $\dfrac{z_n-z_{n+1}}{0-z_{n+1}}=\dfrac{1-q}{-q}=-\dfrac{1-\im}{1+\im}=\im$ (حيث $q=\frac{1+\im}2$): الزاوية قائمة والضلعان متقايسان. \pts{1}
+  $\ell_n=|z_n|\,|1-q|=4\left(\frac{\sqrt2}2\right)^{n+1}$: هندسية أساسها $\frac{\sqrt2}2$ ؛
+  $L_n=2\sqrt2\cdot\dfrac{1-\left(\frac{\sqrt2}2\right)^{n+1}}{1-\frac{\sqrt2}2}\xrightarrow[n\to+\infty]{}\dfrac{2\sqrt2}{1-\frac{\sqrt2}2}=4+4\sqrt2$ \pts{1.25}
+  $4\left(\frac{\sqrt2}2\right)^n<0{,}01\iff n>\dfrac{\ln0{,}0025}{\ln\frac{\sqrt2}2}\approx17{,}29$: \ $n=18$ \pts{0.75}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- التمرين 4: دالة لوغاريتمية
+\begin{exercice}[7]
+\textbf{I)} $g$ الدالة المعرّفة على $]0;+\infty[$ بـ: $g(x)=x^2+2-2\ln x$. ادرس تغيّرات $g$ ثم استنتج أن $g(x)>0$.\par
+\textbf{II)} $f$ الدالة المعرّفة على $]0;+\infty[$ بـ: \ $f(x)=x-2+\dfrac{2\ln x}{x}$ ، و $(C_f)$ تمثيلها البياني في معلم متعامد ومتجانس.
+\begin{questions}
+  \item احسب $\lim\limits_{x\to0^+}f(x)$ و $\lim\limits_{x\to+\infty}f(x)$ ، وفسّر النتيجة الأولى بيانياً.
+  \item بيّن أن $f'(x)=\dfrac{g(x)}{x^2}$ ، ثم شكّل جدول تغيّرات $f$.
+  \item أ) بيّن أن $(\Delta):\ y=x-2$ مقارب مائل لـ $(C_f)$ ، وادرس الوضع النسبي.\par
+        ب) بيّن أن $(C_f)$ يقبل مماساً يوازي $(\Delta)$ في نقطة يُطلب تعيين إحداثييها.
+  \item بيّن أن المعادلة $f(x)=0$ تقبل حلاً وحيداً $\alpha$ حيث $1{,}4<\alpha<1{,}5$.
+  \item أنشئ $(\Delta)$ و $(C_f)$.
+  \item ناقش بيانياً، حسب قيم الوسيط الحقيقي $m$ ، عدد حلول المعادلة: \ $2\ln x=(m+2)x$.
+  \item احسب مساحة الحيّز المحدد بـ $(C_f)$ و $(\Delta)$ والمستقيمين $x=1$ و $x=\e$.
+\end{questions}
+\begin{solution}
+  $g'(x)=\dfrac{2(x^2-1)}x$: أصغر قيمة $g(1)=3>0$. \pts{0.5}
+  $\lim\limits_{0^+}\dfrac{2\ln x}x=-\infty$: $\lim\limits_{0^+}f=-\infty$ (مقارب $x=0$) ؛ $\lim\limits_{+\infty}f=+\infty$ \pts{0.75}
+  $f'(x)=1+\dfrac{2-2\ln x}{x^2}=\dfrac{g(x)}{x^2}>0$: $f$ متزايدة تماماً. \pts{1}
+  $f(x)-(x-2)=\dfrac{2\ln x}x\to0$ ؛ تحت $(\Delta)$ على $]0;1[$ ، فوقه على $]1;+\infty[$ ، يتقاطعان في $(1;-1)$. \pts{0.75}
+  $f'(x)=1\iff\ln x=1\iff x=\e$: النقطة $\left(\e;\ \e-2+\frac2\e\right)$. \pts{0.5}
+  $f(1{,}4)\approx-0{,}119$ ، $f(1{,}5)\approx0{,}041$ ، و $f$ مستمرة ومتزايدة تماماً. \pts{0.75}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.75]
+    \bxrepere{-1}{6}{-3}{4}
+    \draw[thick,bxaccent,domain=-0.5:6] plot (\x,\x-2) node[right,font=\scriptsize]{$(\Delta)$};
+    \draw[bx curve,domain=0.42:6,samples=120] plot (\x,{\x-2+2*ln(\x)/\x});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1}
+  المعادلة تكافئ $f(x)=x+m$ ، أي $\dfrac{2\ln x}x=m+2$ ؛ الدالة $x\mapsto\frac{2\ln x}x$ أعظمية عند $\e$ وقيمتها $\frac2\e$:
+  $m\leqslant-2$: حل وحيد ؛ $-2<m<\frac2\e-2$: حلان ؛ $m=\frac2\e-2$: حل وحيد ؛ $m>\frac2\e-2$: لا حلول. \pts{1}
+  $\mathcal A=\displaystyle\int_1^\e\dfrac{2\ln x}x\dx=\left[(\ln x)^2\right]_1^\e=1$ وحدة مساحات. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\finsujetbac[]{الثاني}
+\end{document}

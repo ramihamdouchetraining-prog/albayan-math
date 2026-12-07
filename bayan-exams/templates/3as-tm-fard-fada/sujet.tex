@@ -1,0 +1,70 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{3 تقني رياضي}
+\duree{ساعتان}
+\titre{الفرض الأول للفصل الثالث في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{exercice}[12][الهندسة في الفضاء]
+\cotecote{0.55}{%
+في معلم متعامد ومتجانس $\left(O;\vec\imath,\vec\jmath,\vec k\right)$ نعتبر النقط:
+$A(2;0;0)$ ، $B(0;2;0)$ ، $C(0;0;2)$ و $D(2;2;2)$.
+\begin{questions}
+  \item بيّن أن $x+y+z-2=0$ معادلة للمستوي $(ABC)$.
+  \item بيّن أن المثلث $ABC$ متقايس الأضلاع، واحسب مساحته.
+  \item احسب المسافة بين $D$ والمستوي $(ABC)$.
+  \item اكتب تمثيلاً وسيطياً للمستقيم $(\Delta)$ الذي يشمل $D$ ويعامد $(ABC)$، وعيّن نقطة تقاطعهما $H$. ماذا تمثّل $H$ للمثلث $ABC$؟
+  \item احسب حجم رباعي الوجوه $OABC$ بطريقتين.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[x={(-0.55cm,-0.45cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.25]
+  \draw[bx axes] (0,0,0)--(3,0,0) node[below left,font=\scriptsize]{$x$};
+  \draw[bx axes] (0,0,0)--(0,3,0) node[right,font=\scriptsize]{$y$};
+  \draw[bx axes] (0,0,0)--(0,0,3) node[above,font=\scriptsize]{$z$};
+  \fill[bxmain!20,opacity=.8] (2,0,0)--(0,2,0)--(0,0,2)--cycle;
+  \draw[thick,bxmain] (2,0,0)--(0,2,0)--(0,0,2)--cycle;
+  \draw[dashed,gray] (2,0,0)--(2,2,0)--(0,2,0) (2,2,0)--(2,2,2) (2,0,0)--(2,0,2)--(2,2,2)--(0,2,2)--(0,0,2)--(2,0,2) (0,2,0)--(0,2,2);
+  \draw[very thick,bxaccent] (2,2,2)--(0.667,0.667,0.667);
+  \fill (2,2,2) circle (1.5pt) node[above right,font=\scriptsize]{$D$};
+  \fill (0.667,0.667,0.667) circle (1.5pt) node[below,font=\scriptsize]{$H$};
+  \node[below,font=\scriptsize] at (2,0,0){$A$}; \node[below,font=\scriptsize] at (0,2,0){$B$};
+  \node[left,font=\scriptsize] at (0,0,2){$C$}; \node[below left,font=\scriptsize] at (0,0,0){$O$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  $A$: $2+0+0-2=0$، وكذلك $B$ و $C$، والنقط ليست على استقامة واحدة. \pts{2}\\
+  $AB=BC=CA=2\sqrt2$ ؛ $\mathcal S=\dfrac{\sqrt3}4\left(2\sqrt2\right)^2=2\sqrt3$ \pts{2.5}\\
+  $d=\dfrac{|2+2+2-2|}{\sqrt3}=\dfrac4{\sqrt3}$ \pts{2}\\
+  $(\Delta):\ x=2+t,\ y=2+t,\ z=2+t$ ؛ $6+3t=2$ ومنه $t=-\frac43$: $H\left(\frac23;\frac23;\frac23\right)$، مركز ثقل $ABC$. \pts{3}\\
+  $V=\dfrac16\times2\times2\times2=\dfrac43$ ؛ وأيضاً $V=\dfrac13\times2\sqrt3\times d(O,(ABC))=\dfrac13\times2\sqrt3\times\dfrac2{\sqrt3}=\dfrac43$ \pts{2.5}
+\end{solution}
+\end{exercice}
+
+%% ------------------------------------------------------------------ التمرين 2 (أُضيف لإثراء الفرض)
+\begin{exercice}[8][مستقيمان في الفضاء]
+في نفس المعلم نعتبر المستقيمين:
+\quad $(D_1):\ \begin{cases}x=1+t\\y=-t\\z=2t\end{cases}\ (t\in\R)$ \quad و \quad
+$(D_2):\ \begin{cases}x=2s\\y=1+s\\z=1-s\end{cases}\ (s\in\R)$.
+\begin{questions}
+  \item بيّن أن $(D_1)$ و $(D_2)$ غير متوازيين.
+  \item بيّن أنهما غير متقاطعين. ماذا تستنتج؟
+  \item عيّن معادلة للمستوي $(P)$ الذي يشمل $(D_1)$ ويوازي $(D_2)$.
+  \item احسب المسافة بين النقطة $E(0;1;1)$ من $(D_2)$ والمستوي $(P)$. ماذا تمثّل هذه المسافة؟
+\end{questions}
+\begin{solution}
+  $\vec u(1;-1;2)$ و $\vec v(2;1;-1)$ غير مرتبطين خطياً: المستقيمان غير متوازيين. \pts{1.5}\\
+  من المعادلتين الأوليين: $t=-1-s$ و $s=0$، أي $t=-1$؛ والثالثة: $-2\neq1$: لا تقاطع، فهما ليسا من نفس المستوي. \pts{2}\\
+  $\vec n=\vec u\wedge\vec v$ أو حلّ $\vec n\cdot\vec u=\vec n\cdot\vec v=0$: $\vec n(-1;5;3)$ ؛ $(P):\ -x+5y+3z+1=0$ \pts{2.5}\\
+  $d=\dfrac{|0+5+3+1|}{\sqrt{35}}=\dfrac{9}{\sqrt{35}}$: وهي المسافة بين المستقيمين $(D_1)$ و $(D_2)$. \pts{2}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

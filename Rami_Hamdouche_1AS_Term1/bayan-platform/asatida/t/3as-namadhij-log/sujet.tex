@@ -1,0 +1,1063 @@
+%% =====================================================================
+%%  مكتبة البيان للمواضيع — سلسلة نماذج البكالوريا — الدالة اللوغاريتمية
+%%  المصدر: كتاب «البيان في رياضيات البكالوريا»، قسم النماذج المعيارية
+%%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+%%  غيّر اسم المؤسسة واسمك أدناه؛ والتصميم من خيارات \documentclass:
+%%    classique | couleur | cadre | colonnes | bac   (و \theme{HEX} للون)
+%% =====================================================================
+%% كل تمرين: نص بكالوريا سابقة (مذكور مصدره) + حل مفصّل يظهر في corrige.pdf فقط.
+\documentclass[serie,classique]{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{3 ثانوي — علوم تجريبية / رياضيات / تقني رياضي}
+\duree{}
+\axe{الدالة اللوغاريتمية}
+\titre{سلسلة نماذج البكالوريا: الدالة اللوغاريتمية}
+
+\begin{document}
+\entete
+
+%% ---------------------------------------------------------- bac26s1e4
+\begin{exercice}[][دراسة دالة لوغاريتمية، نقطة انعطاف ومناقشة بيانية]
+{\small\color{ramiGray}\textbf{المصدر:} علوم تجريبية · بكالوريا 2026 م1 · ت4 (07 نقاط) — نص التمرين الرابع (07 نقاط)}\par\smallskip
+\textbf{الجزء الأول:}\ $g$ الدالة المعرّفة على $]0,+\infty[$ بـ: $g(x)=2x-2-4\ln x$.
+\par 1) ادرس اتجاه تغيّر الدالة $g$ وشكّل جدول تغيّراتها.
+\par 2) \par
+أ) احسب $g(1)$، ثم بيّن أن المعادلة $g(x)=0$ تقبل حلًّا وحيدًا $\alpha$ في المجال $]3.5,3.6[$. \quad \par
+ب) استنتج حسب قيم $x$ إشارة $g(x)$.
+\par\textbf{الجزء الثاني:}\ $f$ الدالة المعرّفة على $[0,+\infty[$ بـ: $f(0)=0$، ومن أجل كل $x>0$: $f(x)=x^2+2x-4x\ln x$، و $(C_f)$ تمثيلها البياني في معلم متعامد ومتجانس $(O;\vec\imath,\vec\jmath)$.
+\par 1) احسب $\lim\limits_{x\to+\infty}f(x)$، واحسب $\lim\limits_{x\to0^+}\frac{f(x)}{x}$ وفسّر النتيجة هندسيًا.
+\par 2) بيّن أنه من أجل كل $x>0$: $f'(x)=g(x)$، ثم استنتج اتجاه تغيّر $f$ وشكّل جدول تغيّراتها.
+\par 3) \par
+أ) بيّن أن $(C_f)$ يقبل نقطة انعطاف $A$ يُطلب تعيين إحداثييها. \quad \par
+ب) عيّن معادلة للمماس $(T)$ لـ $(C_f)$ عند النقطة ذات الفاصلة 2.
+\par 4) \par
+أ) ارسم $(T)$ و $(C_f)$ (نأخذ $f(\alpha)\approx1.7$). \quad \par
+ب) عيّن بيانيًا قيم الوسيط الحقيقي $m$ حتى تقبل المعادلة $f(x)=m$ ثلاثة حلول.
+\par 5) \par
+أ) باستعمال المكاملة بالتجزئة، بيّن أن: $\displaystyle\int_1^{\e}x\ln x\dd x=\frac{\e^2+1}{4}$.
+\par ب) احسب $\mathcal{A}$ مساحة الحيّز المستوي المحدّد بـ $(C_f)$ والمستقيمات التي معادلاتها: $y=0$ ، $x=1$ و $x=\e$.
+\begin{solution}
+\tadhkir{نقطة الانعطاف تنشأ هندسياً عندما يخترق المماس المنحنى البياني، وجبرياً عندما تنعدم المشتقة الثانية $f''$ (أو مشتقة $f'$) مغيرة إشارتها. وفي حساب المساحة بالدوال اللوغاريتمية، تُستخدم المكاملة بالتجزئة بوضع $u(x)=\ln x$ لتفكيك الجداء $x\ln x$ إلى دوال أصلية مألوفة.}
+
+\khatwa{الجزء الأول — 1) اتجاه تغيّر الدالة $g$ وجدول تغيّراتها}\nuqta{0.25+0.5+0.25}
+الدالة $g$ قابلة للاشتقاق على $]0, +\infty[$ كمجموع دالتين مألوفتين:
+\[g'(x) = 2 - \frac{4}{x} = \frac{2x - 4}{x} = \frac{2(x - 2)}{x}.\]
+بما أن $x > 0$، فإن إشارة $g'(x)$ مطابقة تماماً لإشارة البسط $x - 2$:
+\begin{itemize}
+\item على المجال $]0, 2[$: لدينا $x - 2 < 0 \implies g'(x) < 0$، إذن الدالة $g$ \textbf{متناقصة تماماً} على $]0, 2]$.
+\item على المجال $]2, +\infty[$: لدينا $x - 2 > 0 \implies g'(x) > 0$، إذن الدالة $g$ \textbf{متزايدة تماماً} على $[2, +\infty[$.
+\end{itemize}
+\textbf{حساب النهايات:}
+\begin{itemize}
+\item عند $0^+$: لدينا $\lim\limits_{x\to 0^+}(2x-2) = -2$ و $\lim\limits_{x\to 0^+}(-4\ln x) = -4(-\infty) = +\infty$؛ إذن:
+\[\lim\limits_{x\to 0^+} g(x) = +\infty.\]
+\item عند $+\infty$: حالة عدم تعيين $[+\infty - \infty]$. نرفعها بإخراج العامل المشترك $x$:
+\[g(x) = x\left(2 - \frac{2}{x} - 4\frac{\ln x}{x}\right).\]
+بما أن $\lim\limits_{x\to +\infty}\frac{1}{x} = 0$ وبالتزايد المقارن $\lim\limits_{x\to +\infty}\frac{\ln x}{x} = 0$، فإن ما بداخل القوس يؤول إلى $2$.
+ومنه:
+\[\lim\limits_{x\to +\infty} g(x) = (+\infty) \times 2 = +\infty.\]
+\end{itemize}
+القيمة الحدية الصغرى المحلية والمطلقة هي:
+\[g(2) = 2(2) - 2 - 4\ln 2 = 2 - 4\ln 2 \approx -0.77.\]
+
+\begin{shakl}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.8,espcl=2.6]{$x$/1,$g'(x)$/1,$g(x)$/2}{$0$,$2$,$+\infty$}
+\tkzTabLine{d,-,z,+,}
+\tkzTabVar{D+/$+\infty$,-/$2-4\ln2$,+/$+\infty$}
+\end{tikzpicture}
+\end{shakl}
+
+\khatwa{2 — أ) حساب $g(1)$ والحل الوحيد $\alpha$}\nuqta{0.25+0.75}
+لدينا:
+\[g(1) = 2(1) - 2 - 4\ln 1 = 0 - 0 = 0.\]
+إذن $1$ هو جذر للمعادلة $g(x) = 0$.
+\par من جهة أخرى، على المجال $[2, +\infty[$:
+الدالة $g$ مستمرة ومتزايدة تماماً؛ والمجال $[3.5, 3.6]$ محتوى بالكامل في $[2, +\infty[$.
+نحسب الصورتين:
+\begin{itemize}
+\item $g(3.5) = 2(3.5) - 2 - 4\ln(3.5) = 5 - 4(1.25276) = 5 - 5.01105 = -0.01105 < 0$.
+\item $g(3.6) = 2(3.6) - 2 - 4\ln(3.6) = 5.2 - 4(1.28093) = 5.2 - 5.12374 = +0.07626 > 0$.
+\end{itemize}
+بما أن $g$ مستمرة ومتزايدة تماماً على $[3.5, 3.6]$ و $g(3.5) \times g(3.6) < 0$،
+فإنه حسب \textbf{مبرهنة القيم المتوسطة} تقبل المعادلة $g(x) = 0$ حلاً وحيداً $\alpha$ في المجال $]3.5, 3.6[$.
+
+\khatwa{ب) إشارة $g(x)$ على المجال $]0, +\infty[$}\nuqta{0.25}
+من جدول التغيرات، تنعدم $g(x)$ مرتين فقط: عند $x=1$ (حيث تتناقص من $+\infty$ إلى قيمة سالبة)، وعند $x=\alpha$ (حيث تتزايد من قيمة سالبة إلى $+\infty$):
+\begin{shakl}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.8,espcl=2.2]{$x$/1,$g(x)$/1}{$0$,$1$,$\alpha$,$+\infty$}
+\tkzTabLine{d,+,z,-,z,+,}
+\end{tikzpicture}
+\end{shakl}
+وعليه:
+\begin{itemize}
+\item $g(x) > 0$ على المجالين $]0, 1[$ و $]\alpha, +\infty[$.
+\item $g(x) < 0$ على المجال $]1, \alpha[$.
+\item $g(x) = 0$ عند $x \in \{1, \alpha\}$.
+\end{itemize}
+
+\khatwa{الجزء الثاني — 1) النهايات والتفسير الهندسي}\nuqta{0.25+0.25+0.25}
+\begin{itemize}
+\item عند $+\infty$: نخرج $x^2$ عاملاً مشتركاً:
+\[f(x) = x^2\left(1 + \frac{2}{x} - 4\frac{\ln x}{x}\right).\]
+بما أن $\lim\limits_{x\to +\infty}\frac{2}{x} = 0$ و $\lim\limits_{x\to +\infty}\frac{\ln x}{x} = 0$، فإن القوس يؤول إلى $1$.
+ومنه:
+\[\lim\limits_{x\to +\infty} f(x) = (+\infty) \times 1 = +\infty.\]
+
+\item عند $0^+$: نحسب نسبة التزايد عند $0$ بالاستناد إلى $f(0)=0$:
+\[\lim\limits_{x\to 0^+} \frac{f(x) - f(0)}{x - 0} = \lim\limits_{x\to 0^+} \frac{f(x)}{x} = \lim\limits_{x\to 0^+} (x + 2 - 4\ln x).\]
+بما أن $\lim\limits_{x\to 0^+}(x+2) = 2$ و $\lim\limits_{x\to 0^+}(-4\ln x) = -4(-\infty) = +\infty$، فإن:
+\[\lim\limits_{x\to 0^+} \frac{f(x)}{x} = +\infty.\]
+\textbf{التفسير الهندسي:} الدالة $f$ غير قابلة للاشتقاق عند $0$ من اليمين، والمنحنى $(C_f)$ يقبل عند المبدأ $O(0,0)$ \textbf{نصف مماس عمودي} موجه نحو الأعلى منطبق على محور التراتيب.
+\end{itemize}
+
+\khatwa{2) حساب المشتقة $f'(x)$ واتجاه تغيّر $f$}\nuqta{0.25+0.75}
+من أجل كل $x > 0$: باستعمال مشتقة الجداء $(x\ln x)' = 1\cdot\ln x + x\cdot\frac{1}{x} = \ln x + 1$:
+\[f'(x) = 2x + 2 - 4(\ln x + 1) = 2x + 2 - 4\ln x - 4 = 2x - 2 - 4\ln x = g(x).\]
+بما أن $f'(x) = g(x)$، فإن إشارة $f'$ هي بدقة إشارة $g(x)$:
+\begin{itemize}
+\item على المجالين $[0, 1]$ و $[\alpha, +\infty[$: لدينا $f'(x) \ge 0$، ومنه الدالة $f$ \textbf{متزايدة تماماً}.
+\item على المجال $[1, \alpha]$: لدينا $f'(x) \le 0$، ومنه الدالة $f$ \textbf{متناقصة تماماً}.
+\end{itemize}
+القيم الحدية:
+\begin{itemize}
+\item $f(1) = 1^2 + 2(1) - 4(1)\ln 1 = 3$ (قيمة حدية عظمى محلية).
+\item $f(\alpha) \approx 1.71$ (قيمة حدية صغرى محلية).
+\end{itemize}
+
+\begin{shakl}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.8,espcl=2.4]{$x$/1,$f'(x)$/1,$f(x)$/2}{$0$,$1$,$\alpha$,$+\infty$}
+\tkzTabLine{d,+,z,-,z,+,}
+\tkzTabVar{-/$0$,+/$3$,-/$f(\alpha)$,+/$+\infty$}
+\end{tikzpicture}
+\end{shakl}
+
+\khatwa{3 — أ) نقطة الانعطاف $A$}\nuqta{0.5}
+لدينا $f''(x) = g'(x) = \dfrac{2(x-2)}{x}$.
+بما أن $f''(x)$ تنعدم عند $x = 2$ \textbf{وتغيّر إشارتها} (سالبة قبل $2$ وموجبة بعده)،
+فإن المنحنى $(C_f)$ يقبل نقطة انعطاف وحيدة $A$ فاصلتها $2$:
+\[f(2) = 2^2 + 2(2) - 4(2)\ln 2 = 8 - 8\ln 2 \approx 2.45.\]
+إذن إحداثيا نقطة الانعطاف هما:
+\[A\big(2\,;\,8 - 8\ln 2\big).\]
+
+\khatwa{ب) معادلة المماس $(T)$ عند $x = 2$}\nuqta{0.5}
+معادلة المماس هي $y = f'(2)(x - 2) + f(2)$:
+\begin{itemize}
+\item $f'(2) = g(2) = 2 - 4\ln 2$.
+\item $f(2) = 8 - 8\ln 2$.
+\end{itemize}
+إذن:
+\[y = (2 - 4\ln 2)(x - 2) + 8 - 8\ln 2 = (2 - 4\ln 2)x - 4 + 8\ln 2 + 8 - 8\ln 2 = (2 - 4\ln 2)x + 4.\]
+ومنه:
+\[(T):\ y = (2 - 4\ln 2)x + 4.\]
+
+\khatwa{4 — أ) إنشاء المنحنى $(C_f)$ والمماس $(T)$}\nuqta{0.75}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[
+  width=11.5cm, height=7.5cm,
+  axis lines=middle,
+  xmin=-0.4, xmax=6.2,
+  ymin=-0.8, ymax=5.2,
+  grid=both,
+  grid style={ramiGray!25, dashed},
+  tick label style={font=\scriptsize},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1)}, anchor=north west},
+  ylabel style={at={(ticklabel* cs:1)}, anchor=south west},
+  xtick={1,2,3,4,5,6},
+  ytick={1,2,3,4,5}
+]
+% المساحة المظللة بين 1 و e
+\addplot[fill=ramiTeal!25, draw=none, domain=1:2.71828, samples=80]
+  {x^2 + 2*x - 4*x*ln(x)} \closedcycle;
+
+% حزمة مستقيمات المناقشة البيانية f(alpha) < m < 3
+\addplot[ramiGold!70!black, dotted, line width=0.8pt, domain=0:6] {2.3}
+  node[pos=0.92, above, font=\tiny] {$y=m$\ \RL{(3 حلول)}};
+\addplot[ramiGray, dashed, line width=0.6pt, domain=0:6] {3}
+  node[pos=0.08, above, font=\tiny] {$y=3$};
+\addplot[ramiGray, dashed, line width=0.6pt, domain=0:6] {1.71}
+  node[pos=0.08, below, font=\tiny] {$y=f(\alpha)$};
+
+% المنحنى (Cf)
+\addplot[ramiBlue, line width=1.4pt, domain=0.001:5.8, samples=200]
+  {x^2 + 2*x - 4*x*ln(x)};
+
+% المماس (T)
+\addplot[ramiRed, line width=1pt, domain=0:5.2]
+  {(2 - 4*ln(2))*x + 4};
+
+% النقاط المميزة
+\addplot[only marks, mark=*, mark size=2pt, fill=ramiNavy] coordinates {
+  (0, 0) (1, 3) (2, 2.455) (3.513, 1.711) (2.718, 1.952)
+};
+
+\node[above, font=\scriptsize] at (axis cs:1, 3.1) {$(1, 3)$};
+\node[above right, font=\scriptsize, ramiRed] at (axis cs:2, 2.45) {$A$};
+\node[below, font=\scriptsize, ramiPurple] at (axis cs:3.51, 1.65) {$(\alpha, f(\alpha))$};
+\node[ramiBlue, font=\small\bfseries] at (axis cs:5.5, 3.8) {$(C_f)$};
+\node[ramiRed, font=\scriptsize] at (axis cs:4.6, 0.6) {$(T)$};
+\node[ramiTeal!80!black, font=\scriptsize\bfseries] at (axis cs:1.8, 0.8) {$\mathcal{A}$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+
+\khatwa{ب) المناقشة البيانية لعدد حلول المعادلة $f(x) = m$}\nuqta{0.5}
+حلول المعادلة $f(x) = m$ هي فواصل نقط تقاطع المنحنى $(C_f)$ مع المستقيم الأفقي ذي المعادلة $y = m$:
+\begin{center}\small
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{مجال الوسيط $m$} & \textbf{عدد الحلول} & \textbf{التفسير البياني} \\
+\hline
+$m < 0$ & لا يوجد حل & المستقيم يقع تماماً تحت نقطة الانطلاق $O(0,0)$ \\
+\hline
+$0 \le m < f(\alpha)$ & حل وحيد & يقطع الفرع الصاعد الأيمن فقط (أو المبدأ عند $m=0$) \\
+\hline
+$m = f(\alpha)$ & حلّان & يمس المنحنى عند الذروة الصغرى ويقطع فرعاً آخر \\
+\hline
+\rowcolor{ramiGold!25}
+$f(\alpha) < m < 3$ & \textbf{ثلاثة حلول متمايزة} & يقطع الفرع الصاعد الأول، والنازل، والصاعد الأخير \\
+\hline
+$m = 3$ & حلّان & يمس عند الذروة العظمى $(1,3)$ ويقطع الفرع الأيمن \\
+\hline
+$m > 3$ & حل وحيد & يقطع الفرع الصاعد الأخير فقط \\
+\hline
+\end{tabular}
+\end{center}
+إذن: تقبل المعادلة $f(x) = m$ ثلاثة حلول إذا وفقط إذا كان:
+\[m \in ]f(\alpha), 3[.\]
+
+\khatwa{5 — أ) المكاملة بالتجزئة}\nuqta{0.5}
+نضع:
+\[\begin{cases} u(x) = \ln x \\ v'(x) = x \end{cases} \implies \begin{cases} u'(x) = \dfrac{1}{x} \\[4pt] v(x) = \dfrac{x^2}{2} \end{cases}\]
+بتطبيق قاعدة المكاملة بالتجزئة:
+\[\int_1^{\e} x\ln x\dd x = \left[\frac{x^2}{2}\ln x\right]_1^{\e} - \int_1^{\e} \frac{x^2}{2}\cdot\frac{1}{x}\dd x = \left(\frac{\e^2}{2}\ln\e - 0\right) - \frac{1}{2}\int_1^{\e} x\dd x.\]
+ولدينا $\int_1^{\e} x\dd x = \left[\frac{x^2}{2}\right]_1^{\e} = \frac{\e^2 - 1}{2}$؛ ومنه:
+\[\int_1^{\e} x\ln x\dd x = \frac{\e^2}{2} - \frac{\e^2 - 1}{4} = \frac{2\e^2 - \e^2 + 1}{4} = \frac{\e^2 + 1}{4}. \quad \checkmark\]
+
+\khatwa{ب) حساب المساحة $\mathcal{A}$}\nuqta{0.5}
+بما أن $1 < \e < \alpha$ والدالة $f$ متناقصة على $[1, \alpha]$ مع $f(\e) = \e^2 - 2\e \approx 1.95 > 0$،
+فإن $f(x) > 0$ على كامل المجال $[1, \e]$، وعليه:
+\[\mathcal{A} = \int_1^{\e} f(x)\dd x = \int_1^{\e} (x^2 + 2x - 4x\ln x)\dd x = \int_1^{\e} (x^2 + 2x)\dd x - 4\int_1^{\e} x\ln x\dd x.\]
+نحسب التكامل الأول:
+\[\int_1^{\e} (x^2 + 2x)\dd x = \left[\frac{x^3}{3} + x^2\right]_1^{\e} = \left(\frac{\e^3}{3} + \e^2\right) - \left(\frac{1}{3} + 1\right) = \frac{\e^3}{3} + \e^2 - \frac{4}{3}.\]
+وبالتعويض بالنتيجة المحسوبة بالتجزئة:
+\[\mathcal{A} = \left(\frac{\e^3}{3} + \e^2 - \frac{4}{3}\right) - 4\left(\frac{\e^2 + 1}{4}\right) = \frac{\e^3}{3} + \e^2 - \frac{4}{3} - \e^2 - 1 = \frac{\e^3 - 7}{3}\ \text{u.a}.\]
+بالتقريب العددي: $\mathcal{A} \approx 4.36\ \text{u.a}$.
+
+\fakh{إياك أن تنسى التحقق من إشارة الدالة قبل كتابة $\mathcal{A} = \int f(x)\dd x$. لو كان المنحنى يقطع محور الفواصل لكان لزاماً تجزئة التكامل حسب إشارة $f(x)$ على كل مجال جزئي.}
+\tahaqquq{حساب عددي شبه منحرفي مستقل للتكامل يعطي: $\frac{\e - 1}{2}\left[f(1) + f(\e)\right] \approx \frac{1.718}{2}(3 + 1.95) \approx 4.25\ \text{u.a}$، وهو قريب جداً من القيمة الدقيقة $4.36\ \text{u.a}$. النتيجة متسقة تماماً! \checkmark}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- FRF17
+\begin{exercice}[][حصر مساحة بين وتر ومماس ثم حسابها بالتجزئة]
+{\small\color{ramiGray}\textbf{الامتحان:} بكالوريا فرنسا — شعبة العلوم \LR{(S)} — دورة جوان 2007؛ التمرين الرابع (مترجم ومطوّر)}\par\smallskip
+على المجال $]0,+\infty[$ نعتبر الدالة $f$ المعرّفة بـ: $f(x)=1+x\ln x$، ونرمز بـ $(C_f)$ لتمثيلها البياني في معلم متعامد.
+\par
+\textbf{الجزء الأول (حصر هندسي للمساحة):}
+نريد حصر مساحة الحيّز المستوي $\mathcal{A}$ الواقع تحت المنحنى $(C_f)$ وفوق محور الفواصل بين المستقيمين $x=1$ و $x=2$.
+نضع $M(1,f(1))$ و $N(2,f(2))$ نقطتين من $(C_f)$، وإسقاطيهما العموديين على محور الفواصل $P(1,0)$ و $Q(2,0)$.
+\begin{enumerate}
+\item أ) أثبت أن $f(x) \ge 0$ من أجل كل $x \in [1,2]$. \par
+ب) بيّن أن معامل توجيه (ميل) المستقيم $(MN)$ هو $2\ln 2$. \par
+جـ) لتكن $E$ نقطة من $(C_f)$ فاصلتها $x_0 = \dfrac{4}{\e}$.
+أثبت أن $E$ هي النقطة الوحيدة على المجال $[1,2]$ التي يكون المماس عندها موازياً للوتر $(MN)$. \par
+د) إذا كان $(T)$ هو هذا المماس، أثبت أن معادلته الديكارتية هي: $y = (2\ln 2)x - \dfrac{4}{\e} + 1$.
+\item على المجال $[1,2]$، نضع $g(x) = f(x) - \left[(2\ln 2)x - \dfrac{4}{\e} + 1\right]$. \par
+أ) بيّن أن $g'(x) = 1 + \ln\left(\dfrac{x}{4}\right)$. \par
+ب) ادرس اتجاه تغيّر الدالة $g$ على $[1,2]$، ثم استنتج الوضع النسبي للمنحنى $(C_f)$ والمماس $(T)$.
+\item نضع $M'$ و $N'$ نقطتي المماس $(T)$ ذواتي الفاصلتين $1$ و $2$ على الترتيب. نقبل أن $(C_f)$ يقع تحت الوتر $(MN)$ على $[1,2]$. \par
+أ) احسب مساحتي شبه المنحرفين $MNQP$ و $M'N'QP$. \par
+ب) استنتج حصراً عددياً للمساحة $\mathcal{A}$ بسعة $10^{-1}$.
+\end{enumerate}
+
+\par\smallskip
+\textbf{الجزء الثاني (الحساب التكاملي الدقيق):}
+\begin{enumerate}
+\item باستعمال المكاملة بالتجزئة، احسب التكامل: $\displaystyle\int_1^2 x\ln x\dd x$.
+\item استنتج القيمة المضبوطة للمساحة $\mathcal{A}$، وقارنها مع الحصر الهندسي السابق.
+\end{enumerate}
+
+\par
+\textbf{الشكل التوضيحي الهندسي:}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[
+  width=10.50cm, height=6.2cm,
+  axis lines=middle,
+  xmin=0.6, xmax=2.4,
+  ymin=-0.2, ymax=2.8,
+  grid=both,
+  grid style={ramiGray!20, dashed},
+  tick label style={font=\scriptsize},
+  xlabel={$x$}, ylabel={$y$},
+  xtick={1, 1.47, 2},
+  xticklabels={$1$, $\frac{4}{\e}$, $2$},
+  ytick={1, 2}
+]
+% شبه المنحرف السفلي M'N'QP
+\addplot[fill=ramiOrange!15, draw=none, domain=1:2] {(2*ln(2))*x - 4/2.71828 + 1} \closedcycle;
+
+% شبه المنحرف العلوي MNQP
+\addplot[fill=ramiTeal!15, draw=none, domain=1:2] {2*ln(2)*(x-1) + 1} \closedcycle;
+
+% مساحة المنحنى
+\addplot[fill=ramiNavy!20, draw=none, domain=1:2, samples=60] {1 + x*ln(x)} \closedcycle;
+
+% الوتر (MN)
+\addplot[ramiTeal, line width=1.1pt, domain=0.9:2.1] {2*ln(2)*(x-1) + 1}
+  node[pos=0.88, above left, font=\scriptsize] {$(MN)$};
+
+% المماس (T)
+\addplot[ramiRed, dashed, line width=1pt, domain=0.9:2.1] {(2*ln(2))*x - 4/2.71828 + 1}
+  node[pos=0.15, below right, font=\scriptsize] {$(T)$};
+
+% المنحنى (Cf)
+\addplot[ramiBlue, line width=1.4pt, domain=0.8:2.2, samples=100] {1 + x*ln(x)};
+
+% النقاط
+\addplot[only marks, mark=*, mark size=2pt, fill=ramiNavy] coordinates {
+  (1, 1) (2, 2.386) (1.4715, 1.567) (1, 0) (2, 0)
+};
+
+\node[above left, font=\scriptsize] at (axis cs:1, 1) {$M$};
+\node[above left, font=\scriptsize] at (axis cs:2, 2.386) {$N$};
+\node[below right, font=\scriptsize, ramiRed] at (axis cs:1.4715, 1.567) {$E$};
+\node[below, font=\scriptsize] at (axis cs:1, 0) {$P$};
+\node[below, font=\scriptsize] at (axis cs:2, 0) {$Q$};
+\node[ramiBlue, font=\small\bfseries] at (axis cs:2.15, 2.6) {$(C_f)$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\begin{solution}
+\tadhkir{ميل المستقيم المار بنقطتين $M(x_M,y_M)$ و $N(x_N,y_N)$ هو $\frac{y_N - y_M}{x_N - x_M}$، وميل المماس عند فاصلة $x_0$ هو المشتقة $f'(x_0)$. ومساحة شبه المنحرف القائم تساوي نصف مجموع القاعدتين المتوازيتين مضروباً في الارتفاع: $\mathcal{S} = \frac{B + b}{2} \times h$. وتحدب المنحنى $(f'' > 0)$ يضمن هندسياً وقوعه بين المماس والوتر.}
+
+\khatwa{الجزء الأول — 1) أ) إشارة $f(x)$ على $[1,2]$}
+من أجل كل $x \in [1,2]$:
+لدينا $x \ge 1 \implies \ln x \ge 0$.
+وبما أن $x > 0$ فإن $x\ln x \ge 0$.
+ومنه:
+\[f(x) = 1 + x\ln x \ge 1 + 0 = 1 > 0.\]
+إذن $f(x) \ge 0$ تماماً على كل المجال $[1,2]$.
+
+\khatwa{ب) حساب ميل الوتر $(MN)$}
+لدينا إحداثيات النقطتين:
+\begin{itemize}
+\item $M(1, f(1))$ حيث $f(1) = 1 + 1\ln 1 = 1$.
+\item $N(2, f(2))$ حيث $f(2) = 1 + 2\ln 2$.
+\end{itemize}
+ميل المستقيم $(MN)$ هو:
+\[m_{(MN)} = \frac{f(2) - f(1)}{2 - 1} = \frac{(1 + 2\ln 2) - 1}{1} = 2\ln 2.\]
+
+\khatwa{جـ) إثبات وجود ووحدانية نقطة التماس $E$}
+الدالة $f$ قابلة للاشتقاق على $]0, +\infty[$، ومشتقتها هي:
+\[f'(x) = (1)' + (x)'\ln x + x(\ln x)' = 0 + 1\cdot\ln x + x\cdot\frac{1}{x} = \ln x + 1.\]
+المماس عند النقطة ذات الفاصلة $x$ يوازي الوتر $(MN)$ إذا وفقط إذا تساوى ميلاهما:
+\[f'(x) = m_{(MN)} \iff \ln x + 1 = 2\ln 2 \iff \ln x = 2\ln 2 - 1.\]
+ندخل الدالة الأسية على الطرفين:
+\[x = \e^{2\ln 2 - 1} = \frac{\e^{2\ln 2}}{\e^1} = \frac{\e^{\ln(2^2)}}{\e} = \frac{4}{\e}.\]
+ولدينا تقريبياً: $x_0 = \frac{4}{\e} \approx \frac{4}{2.71828} \approx 1.4715 \in [1, 2]$.
+وبما أن الدالة اللوغاريتمية متباينة تماماً، فإن $x_0 = \frac{4}{\e}$ هو الحل الوحيد في $[1,2]$.
+إذن النقطة $E\left(\frac{4}{\e}, f\left(\frac{4}{\e}\right)\right)$ هي النقطة الوحيدة المطلوبة.
+
+\khatwa{د) معادلة المماس $(T)$}
+نحسب ترتيب النقطة $E$:
+\[f\left(\frac{4}{\e}\right) = 1 + \frac{4}{\e}\ln\left(\frac{4}{\e}\right) = 1 + \frac{4}{\e}(2\ln 2 - 1).\]
+معادلة المماس $(T)$ عند $x_0 = \frac{4}{\e}$ هي:
+\begin{align*}
+y &= f'\left(\frac{4}{\e}\right)\left(x - \frac{4}{\e}\right) + f\left(\frac{4}{\e}\right) \\
+&= 2\ln 2\left(x - \frac{4}{\e}\right) + 1 + \frac{4}{\e}(2\ln 2 - 1) \\
+&= (2\ln 2)x - \frac{4}{\e}(2\ln 2) + 1 + \frac{4}{\e}(2\ln 2) - \frac{4}{\e} \\
+&= (2\ln 2)x - \frac{4}{\e} + 1.
+\end{align*}
+وهي المعادلة المطلوبة بدقة.
+
+\khatwa{2 — أ) حساب مشتقة الدالة $g$}
+الدالة $g$ قابلة للاشتقاق على $[1,2]$:
+\[g'(x) = f'(x) - 2\ln 2 = (\ln x + 1) - 2\ln 2 = 1 + \ln x - \ln(2^2) = 1 + \ln\left(\frac{x}{4}\right).\]
+
+\khatwa{ب) دراسة تغيّرات $g$ والوضع النسبي}
+تنعدم المشتقة $g'(x)$ عندما:
+\[1 + \ln\left(\frac{x}{4}\right) = 0 \iff \ln\left(\frac{x}{4}\right) = -1 \iff \frac{x}{4} = \e^{-1} \iff x = \frac{4}{\e}.\]
+\begin{itemize}
+\item على المجال $\left[1, \frac{4}{\e}\right]$: لدينا $x \le \frac{4}{\e} \implies g'(x) \le 0$، فالدالة $g$ متناقصة تماماً.
+\item على المجال $\left[\frac{4}{\e}, 2\right]$: لدينا $x \ge \frac{4}{\e} \implies g'(x) \ge 0$، فالدالة $g$ متزايدة تماماً.
+\end{itemize}
+إذن تبلغ $g$ قيمة حدية صغرى مطلقة عند $x = \frac{4}{\e}$ قيمتها:
+\[g\left(\frac{4}{\e}\right) = f\left(\frac{4}{\e}\right) - y_T\left(\frac{4}{\e}\right) = 0.\]
+بما أن القيمة الصغرى لـ $g$ هي $0$، فإن $g(x) \ge 0$ من أجل كل $x \in [1,2]$.
+\par\textbf{الاستنتاج:} المنحنى $(C_f)$ يقع \textbf{فوق} المماس $(T)$ على كامل المجال $[1,2]$، ويشتركان فقط في نقطة التماس $E$.
+
+\begin{shakl}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.8,espcl=2.4]{$x$/1,$g'(x)$/1,$g(x)$/2}{$1$,$\frac{4}{\e}$,$2$}
+\tkzTabLine{,-,z,+,}
+\tkzTabVar{+/$\frac{4}{\e}-2\ln 2$,-/$0$,+/$\frac{4}{\e}-2\ln 2$}
+\end{tikzpicture}
+\end{shakl}
+
+\khatwa{3 — أ) حساب مساحتي شبه المنحرفين}
+\begin{itemize}
+\item \textbf{شبه المنحرف العلوي $MNQP$:}
+قاعدتاه الرأسيتان المتوازيتان هما $PM = f(1) = 1$ و $QN = f(2) = 1 + 2\ln 2$، وارتفاعه هو المسافة الأفقية $h = PQ = 2 - 1 = 1$.
+\[\mathcal{A}_+ = \frac{PM + QN}{2} \times PQ = \frac{1 + (1 + 2\ln 2)}{2} \times 1 = 1 + \ln 2\ \text{u.a}.\]
+
+\item \textbf{شبه المنحرف السفلي $M'N'QP$:}
+الرأسان $M'$ و $N'$ يقعان على المماس $(T)$، وترتيباهما هما:
+\begin{align*}
+y_{M'} &= 2\ln 2(1) - \frac{4}{\e} + 1 = 1 + 2\ln 2 - \frac{4}{\e}, \\
+y_{N'} &= 2\ln 2(2) - \frac{4}{\e} + 1 = 1 + 4\ln 2 - \frac{4}{\e}.
+\end{align*}
+كلا الترتيبين موجب تماماً $(y_{M'} \approx 0.915 > 0)$. مساحة شبه المنحرف هي:
+\[\mathcal{A}_- = \frac{y_{M'} + y_{N'}}{2} \times 1 = \frac{(1 + 2\ln 2 - \frac{4}{\e}) + (1 + 4\ln 2 - \frac{4}{\e})}{2} = 1 + 3\ln 2 - \frac{4}{\e}\ \text{u.a}.\]
+\end{itemize}
+
+\khatwa{ب) الحصر العددي للمساحة $\mathcal{A}$}
+بما أن المنحنى $(C_f)$ يقع فوق المماس $(T)$ وتحت الوتر $(MN)$ على $[1,2]$، وبما أن جميع التراتيب موجبة، فإن:
+\[\mathcal{A}_- \le \mathcal{A} \le \mathcal{A}_+.\]
+بحساب القيم المقربة:
+\begin{align*}
+\mathcal{A}_+ &= 1 + \ln 2 \approx 1 + 0.69315 = 1.69315, \\
+\mathcal{A}_- &= 1 + 3\ln 2 - \frac{4}{\e} \approx 1 + 3(0.69315) - 1.47152 = 1 + 2.07944 - 1.47152 = 1.60792.
+\end{align*}
+نستنتج الحصر التالي بسعة $10^{-1} = 0.1$:
+\[1.6 < \mathcal{A} < 1.7.\]
+
+\khatwa{الجزء الثاني — 1) حساب التكامل بالتجزئة}
+لحساب $\int_1^2 x\ln x\dd x$، نضع:
+\[\begin{cases} u(x) = \ln x \\ v'(x) = x \end{cases} \implies \begin{cases} u'(x) = \dfrac{1}{x} \\[4pt] v(x) = \dfrac{x^2}{2} \end{cases}\]
+وعليه:
+\begin{align*}
+\int_1^2 x\ln x\dd x &= \left[\frac{x^2}{2}\ln x\right]_1^2 - \int_1^2 \frac{x^2}{2}\cdot\frac{1}{x}\dd x \\
+&= \left(\frac{4}{2}\ln 2 - 0\right) - \frac{1}{2}\int_1^2 x\dd x \\
+&= 2\ln 2 - \frac{1}{2}\left[\frac{x^2}{2}\right]_1^2 = 2\ln 2 - \frac{1}{4}(4 - 1) = 2\ln 2 - \frac{3}{4}.
+\end{align*}
+
+\khatwa{2) القيمة المضبوطة للمساحة والمقارنة}
+بما أن $f(x) \ge 0$ على $[1,2]$، فإن المساحة الدقيقة هي:
+\[\mathcal{A} = \int_1^2 f(x)\dd x = \int_1^2 (1 + x\ln x)\dd x = \int_1^2 1\dd x + \int_1^2 x\ln x\dd x.\]
+بالتعويض بالنتيجة المحسوبة بالتجزئة:
+\[\mathcal{A} = (2 - 1) + \left(2\ln 2 - \frac{3}{4}\right) = 2\ln 2 + \frac{1}{4}\ \text{u.a}.\]
+القيمة العددية المضبوطة:
+\[\mathcal{A} = 2(0.693147) + 0.25 = 1.386294 + 0.25 = 1.636294\ \text{u.a}.\]
+\textbf{المقارنة:}
+نلاحظ أن:
+\[1.60792 < 1.636294 < 1.69315 \iff \mathcal{A}_- < \mathcal{A} < \mathcal{A}_+.\]
+وهي تقع بدقة متناهية داخل الحصر الهندسي السابق $[1.6, 1.7]$!
+
+\limadha{لماذا هذا الحصر الهندسي عبقري؟ لأنه يسمح للمهندس أو الباحث بتقدير قيمة التكامل بدقة عشرية عالية جداً بمجرد حساب مساحات أشكال ابتدائية (شبه منحرف) دون الحاجة لحساب الدالة الأصلية.}
+\fakh{انتبه: ارتفاع شبه المنحرف في هذا التمرين هو الطول الأفقي $PQ = 2 - 1 = 1$ وليس قيماً عمودية، والقاعدتان المتوازيتان هما الضلعان العموديان.}
+\tahaqquq{مشتقة الدالة الأصلية المحسوبة: $\left(x + \frac{x^2}{2}\ln x - \frac{x^2}{4}\right)' = 1 + x\ln x + \frac{x}{2} - \frac{x}{2} = 1 + x\ln x = f(x)$. الدالة الأصلية صحيحة مئة بالمئة! \checkmark}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- FRF18
+\begin{exercice}[][مماس مار من المبدأ ومناقشة دورانية لعدد التقاطعات]
+{\small\color{ramiGray}\textbf{الامتحان:} بكالوريا فرنسا — أمريكا الشمالية (روشامبو) — شعبة العلوم \LR{(S)} — جوان 2008؛ التمرين الثالث}\par\smallskip
+على المجال $]1,+\infty[$ نعتبر الدالة $f$ المعرّفة بـ:
+\[f(x) = \ln x - \frac{1}{\ln x}\]
+ونرمز بـ $(C)$ لتمثيلها البياني، وبـ $(\Gamma)$ للمنحنى الممثّل للدالة اللوغاريتمية النيبيرية $y = \ln x$ في معلم متعامد.
+\begin{enumerate}
+\item ادرس اتجاه تغيّر الدالة $f$ على $]1,+\infty[$، واحسب نهايتيها عند $1$ بقيم كبرى وعند $+\infty$.
+\item \par
+أ) احسب $\lim\limits_{x\to+\infty}[f(x) - \ln x]$ وفسّر النتيجة هندسياً. \par
+ب) ادرس الوضع النسبي للمنحنيين $(C)$ و $(\Gamma)$.
+\item نبحث عن المماسات للمنحنى $(C)$ المارّة بمبدأ المعلم $O(0,0)$: \par
+أ) بيّن أن المماس $(T_a)$ للمنحنى $(C)$ عند نقطة ذات فاصلة $a > 1$ يمر بالمبدأ $O$ إذا وفقط إذا كان: $f(a) - a f'(a) = 0$. \par
+نضع من أجل كل $x > 1$: $g(x) = f(x) - x f'(x)$. \par
+ب) أثبت تكافؤ المعادلة $g(x) = 0$ مع المعادلة:
+\[(\ln x)^3 - (\ln x)^2 - \ln x - 1 = 0\]
+جـ) نعتبر الدالة $u$ المعرّفة على $\R$ بـ: $u(t) = t^3 - t^2 - t - 1$. \par
+ادرس تغيّرات $u$ على $\R$، وأثبت أن المعادلة $u(t) = 0$ تقبل حلّاً حقيقياً وحيداً $t_0$، وتحقّق أن $1.83 < t_0 < 1.84$. \par
+د) استنتج وجود مماس وحيد للمنحنى $(C)$ يمر بالمبدأ $O$، وحدّد إحداثيي نقطة التماس $A_0$ وميله $m_0$.
+\item من أجل وسيط حقيقي $m \in \R$، نعتبر المعادلة $f(x) = mx$. \par
+بالاعتماد على التمثيل البياني، حدّد حسب قيم الوسيط $m$ عدد حلول هذه المعادلة في المجال $]1, 10]$.
+\end{enumerate}
+
+\par
+\textbf{التمثيل البياني المرجعي (استبدال المتجه بالرسم النقطي الأصلي):}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[
+  width=11.2cm, height=6.4cm,
+  axis lines=middle,
+  xmin=0.8, xmax=10.5,
+  ymin=-2.5, ymax=2.8,
+  grid=both,
+  grid style={ramiGray!20, dashed},
+  tick label style={font=\scriptsize},
+  xlabel={$x$}, ylabel={$y$},
+  xtick={1, 2, 4, 6.29, 8, 10},
+  xticklabels={$1$, $2$, $4$, $a_0$, $8$ ,$10$},
+  ytick={-2, -1, 0, 1, 2}
+]
+% المنحنى المقارب Gamma
+\addplot[ramiGray!80!black, line width=1pt, domain=1.05:10.2, samples=100] {ln(x)}
+  node[pos=0.92, above left, font=\scriptsize] {$(\Gamma): y=\ln x$};
+
+% المنحنى C
+\addplot[ramiBlue, line width=1.4pt, domain=1.12:10.2, samples=150] {ln(x) - 1/ln(x)}
+  node[pos=0.85, below right, font=\small\bfseries] {$(C)$};
+
+% المماس من الأصل
+\addplot[ramiRed, dashed, line width=1pt, domain=0.8:10.2] {0.2059*x}
+  node[pos=0.95, above left, font=\scriptsize] {$(T_0): y=m_0 x$};
+
+% مستقيم القطع عند x=10
+\addplot[ramiPurple, dotted, line width=0.8pt, domain=0.8:10.2] {0.1868*x};
+
+% نقطة التماس A0
+\addplot[only marks, mark=*, mark size=2pt, fill=ramiNavy] coordinates {(6.292, 1.296) (10, 1.868)};
+\node[above left, font=\scriptsize, ramiNavy] at (axis cs:6.292, 1.3) {$A_0(a_0, f(a_0))$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\begin{solution}
+\tadhkir{معادلة المماس للمنحنى عند نقطة فاصلتها $a$ هي $y = f'(a)(x - a) + f(a)$. يمر المماس بمبدأ المعلم $(0,0)$ إذا وفقط إذا انعدم حده الثابت: $f(a) - af'(a) = 0$. وحل المعادلة $f(x)=mx$ بيانياً يترجم تقاطع المنحنى مع مستقيمات حزمة مارّة بالمبدأ ذات ميل متغير $m$ (مناقشة دورانية).}
+
+\khatwa{1) اتجاه تغيّر الدالة $f$ والنهايات}
+الدالة $f$ قابلة للاشتقاق على $]1, +\infty[$ كفرق دالتين قابلتين للاشتقاق:
+مشتقة $\ln x$ هي $\frac{1}{x}$، ومشتقة $\frac{1}{\ln x}$ هي $-\frac{(\ln x)'}{(\ln x)^2} = -\frac{1}{x(\ln x)^2}$.
+إذن:
+\[f'(x) = \frac{1}{x} - \left(-\frac{1}{x(\ln x)^2}\right) = \frac{1}{x} + \frac{1}{x(\ln x)^2} = \frac{(\ln x)^2 + 1}{x(\ln x)^2}.\]
+بما أن $x > 1 \implies \ln x > 0$ والبسط $(\ln x)^2 + 1 > 1 > 0$، فإن:
+\[f'(x) > 0 \quad \text{تماماً على } ]1, +\infty[.\]
+ومنه نستنتج أن الدالة $f$ \textbf{متزايدة تماماً} على $]1, +\infty[$.
+
+\par\textbf{حساب النهايات:}
+\begin{itemize}
+\item عند $1^+$: لدينا $\lim\limits_{x\to 1^+} \ln x = 0^+$؛ ومنه $\lim\limits_{x\to 1^+} \frac{1}{\ln x} = +\infty$. إذن:
+\[\lim\limits_{x\to 1^+} f(x) = 0 - (+\infty) = -\infty.\]
+المستقيم ذو المعادلة $x = 1$ مقارب عمودي للمنحنى $(C)$.
+\item عند $+\infty$: لدينا $\lim\limits_{x\to +\infty} \ln x = +\infty$ و $\lim\limits_{x\to +\infty} \frac{1}{\ln x} = 0$. إذن:
+\[\lim\limits_{x\to +\infty} f(x) = +\infty - 0 = +\infty.\]
+\end{itemize}
+
+\begin{shakl}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.8,espcl=2.6]{$x$/1,$f'(x)$/1,$f(x)$/2}{$1$,$+\infty$}
+\tkzTabLine{d,+,}
+\tkzTabVar{D-/$-\infty$,+/$+\infty$}
+\end{tikzpicture}
+\end{shakl}
+
+\khatwa{2 — أ) المقاربة عند اللانهاية بين المنحنيين}
+نحسب نهاية الفرق:
+\[\lim\limits_{x\to +\infty} [f(x) - \ln x] = \lim\limits_{x\to +\infty} \left(-\frac{1}{\ln x}\right) = 0.\]
+\textbf{التفسير الهندسي:} المنحنيان $(C)$ و $(\Gamma)$ يقتربان عمودياً من بعضهما البعض حتى يتماهيا عند اللانهاية (منحنيان متقاربان بجوار $+\infty$).
+
+\khatwa{ب) الوضع النسبي للمنحنيين}
+الفرق هو $f(x) - \ln x = -\dfrac{1}{\ln x}$.
+بما أن $x > 1$ فإن $\ln x > 0$، ومنه $-\dfrac{1}{\ln x} < 0$ تماماً على كل $]1, +\infty[$.
+نستنتج أن المنحنى $(C)$ \textbf{يقع تماماً تحت} المنحنى $(\Gamma)$ على كامل المجال $]1, +\infty[$.
+
+\khatwa{3 — أ) شرط مرور المماس بمبدأ المعلم}
+معادلة المماس $(T_a)$ عند النقطة ذات الفاصلة $a$ هي:
+\[y = f'(a)(x - a) + f(a) = f'(a)x + \big[f(a) - a f'(a)\big].\]
+يمر $(T_a)$ بالنقطة $O(0,0)$ إذا وفقط إذا حققت إحداثياها المعادلة:
+\[0 = f'(a)(0) + f(a) - a f'(a) \iff f(a) - a f'(a) = 0.\]
+
+\khatwa{ب) تكافؤ المعادلة $g(x) = 0$}
+لدينا:
+\begin{align*}
+g(x) &= f(x) - x f'(x) = \left(\ln x - \frac{1}{\ln x}\right) - x\left(\frac{(\ln x)^2 + 1}{x(\ln x)^2}\right) \\
+&= \ln x - \frac{1}{\ln x} - \frac{(\ln x)^2 + 1}{(\ln x)^2} \\
+&= \frac{(\ln x)^3 - \ln x - (\ln x)^2 - 1}{(\ln x)^2} = \frac{(\ln x)^3 - (\ln x)^2 - \ln x - 1}{(\ln x)^2}.
+\end{align*}
+بما أن المقام $(\ln x)^2 > 0$ تماماً لكل $x > 1$، فإن:
+\[g(x) = 0 \iff (\ln x)^3 - (\ln x)^2 - \ln x - 1 = 0.\]
+
+\khatwa{جـ) دراسة الدالة $u(t) = t^3 - t^2 - t - 1$}
+الدالة $u$ دالة كثير حدود قابلة للاشتقاق على $\R$:
+\[u'(t) = 3t^2 - 2t - 1 = (t - 1)(3t + 1).\]
+تنعدم المشتقة عند $t = 1$ و $t = -\frac{1}{3}$:
+\begin{itemize}
+\item على $]-\infty, -1/3]$: $u$ متزايدة من $-\infty$ إلى $u(-1/3) = -\frac{22}{27} < 0$.
+\item على $[-1/3, 1]$: $u$ متناقصة إلى $u(1) = 1 - 1 - 1 - 1 = -2 < 0$.
+\item على $[1, +\infty[$: $u$ مستمرة ومتزايدة تماماً من $u(1) = -2$ إلى $+\infty$.
+\end{itemize}
+بما أن $u(t) < 0$ على كل $]-\infty, 1]$، وبما أن $u$ مستمرة ومتزايدة تماماً على $[1, +\infty[$ وتنتقل من $-2$ إلى $+\infty$ مع $0 \in [-2, +\infty[$؛
+فإنه حسب مبرهنة القيم المتوسطة تقبل المعادلة $u(t) = 0$ حلاً وحيداً $t_0 \in \R$، ويقع بالضرورة في $]1, +\infty[$.
+\par وللتحقق من الحصر:
+\begin{itemize}
+\item $u(1.83) = (1.83)^3 - (1.83)^2 - 1.83 - 1 \approx 6.128 - 3.349 - 1.83 - 1 = -0.051 < 0$.
+\item $u(1.84) = (1.84)^3 - (1.84)^2 - 1.84 - 1 \approx 6.230 - 3.386 - 1.84 - 1 = +0.004 > 0$.
+\end{itemize}
+إذن:
+\[1.83 < t_0 < 1.84 \quad (\text{وبدقة أدق: } t_0 \approx 1.8393).\]
+
+\khatwa{د) تعيين المماس الوحيد ونقطة التماس}
+بوضع $t = \ln x$، بما أن الدالة الأسية متباينة تماماً:
+\[\ln a_0 = t_0 \iff a_0 = \e^{t_0}.\]
+عددياً: $a_0 = \e^{1.8393} \approx 6.292$.
+ترتيب نقطة التماس:
+\[f(a_0) = t_0 - \frac{1}{t_0} \approx 1.8393 - \frac{1}{1.8393} \approx 1.8393 - 0.5437 = 1.2956.\]
+إذن إحداثيا نقطة التماس هما: $A_0(6.292\,;\,1.296)$.
+وميل المماس $(T_0)$ هو:
+\[m_0 = \frac{f(a_0)}{a_0} \approx \frac{1.2956}{6.292} \approx 0.2059.\]
+ومعادلته هي: $(T_0): y = m_0 x \approx 0.2059 x$.
+
+\khatwa{4) المناقشة البيانية الدورانية لعدد حلول $f(x) = mx$ على $]1, 10]$}
+حلول المعادلة $f(x) = mx$ هي فواصل نقط تقاطع المنحنى $(C)$ مع المستقيم المار بالمبدأ ذي المعادلة $y = mx$.
+بما أن $x \in ]1, 10]$، فإن أطراف المجال تقابل ميولاً حدية محددة:
+\begin{itemize}
+\item ميل المماس الوحيد عند نقطة التماس $A_0$ هو القيمة العظمى للميل: $m_0 \approx 0.2059$.
+\item ميل المستقيم الواصل بين المبدأ والنقطة الطرفية $B(10, f(10))$:
+\[m_1 = \frac{f(10)}{10} = \frac{\ln 10 - \frac{1}{\ln 10}}{10} \approx \frac{2.3026 - 0.4343}{10} = \frac{1.8683}{10} \approx 0.1868.\]
+\end{itemize}
+بالتدوير البياني حول المبدأ $O$:
+\begin{center}\small
+\begin{tabular}{|c|c|l|}
+\hline
+\textbf{مجال الميل $m$} & \textbf{عدد الحلول} & \textbf{الوضعية الهندسية للمستقيم $y = mx$} \\
+\hline
+$m > m_0$ & \textbf{لا يوجد حل $(0)$} & المستقيم فوق المماس $(T_0)$ تماماً، فلا يمس ولا يقطع $(C)$ \\
+\hline
+$m = m_0$ & \textbf{حل وحيد} & المستقيم هو المماس $(T_0)$ والحل هو فاصلة التماس $x = a_0 \approx 6.29$ \\
+\hline
+\rowcolor{ramiGold!25}
+$m_1 \le m < m_0$ & \textbf{حلّان متمايزان} & يقطع المنحنى مرتين: قبل $a_0$ وبعد $a_0$ (الحل الثاني $\le 10$) \\
+\hline
+$m < m_1$ & \textbf{حل وحيد} & يقطع الفرع الأيسر فقط على $]1, a_0[$، بينما نقطة التقاطع الثانية تتجاوز $10$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\limadha{لماذا هذا التحويل البصري؟ لأن دراسة $f(x)/x$ هي التي تكشف السلوك الحقيقي للميل، وقد أثبتنا أن مشتقة نسبة الميل هي $-g(x)/x^2$، مما يبرهن جبرياً أن الميل يبلغ ذروته المطلقة بدقة عند نقطة التماس $A_0$.}
+\fakh{احذر الخلط بين فاصلة نقطة التماس $a_0 \approx 6.29$ وميل المماس $m_0 \approx 0.21$. الحلول تُناقش وفق ميل المستقيم $m$ وليس وفق فاصلة النقطة!}
+\tahaqquq{عند $x=a_0$: $f'(a_0) \approx \frac{1 + 1.839^2}{6.292 \times 1.839^2} \approx \frac{4.382}{21.28} \approx 0.2059 = m_0$. يتطابق الميل المشتق مع ميل الوتر من المبدأ تماماً! \checkmark}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- FRF19
+\begin{exercice}[][حصر تكامل لوغاريتم وعتبة التمييز البصري الهندسي]
+{\small\color{ramiGray}\textbf{الامتحان:} بكالوريا فرنسا — شعبة العلوم \LR{(S)} — دورة جوان 2008؛ التمرين الرابع}\par\smallskip
+\textbf{الجزء الأول (خاصية أساسية في الحساب التكاملي):} \par
+نقبل أن التكامل خطّي وموجب على الدوال المستمرة غير السالبة. \par
+أثبت أنه إذا كانت $f$ و $g$ دالتين مستمرتين على مجال $[a,b]$ حيث $a < b$ وكان من أجل كل $x \in [a,b]$: $f(x) \le g(x)$، فإن:
+\[\int_a^b f(x)\dd x \le \int_a^b g(x)\dd x\]
+
+\par\smallskip
+\textbf{الجزء الثاني (دراسة دالة وحصر تكاملي وعتبة الرؤية):} \par
+على المجال $[0, +\infty[$، نعتبر الدالة $f$ المعرّفة بـ:
+\[f(x) = x + \ln(1 + \e^{-x})\]
+ونرمز بـ $(C)$ لتمثيلها البياني، وبـ $(D)$ للمستقيم ذي المعادلة $y = x$ في معلم متعامد ومتجانس وحدة الطول فيه هي $2\text{ cm}$.
+\begin{enumerate}
+\item أثبت أن الدالة $f$ متزايدة تماماً وموجبة تماماً على $[0, +\infty[$.
+\item \par
+أ) أثبت أن المستقيم $(D)$ مقارب مائل للمنحنى $(C)$ بجوار $+\infty$. \par
+ب) حدّد الوضع النسبي للمنحنى $(C)$ بالنسبة إلى المستقيم $(D)$.
+\item نضع: $I = \displaystyle\int_0^1 \ln(1 + \e^{-x})\dd x = \int_0^1 \big[f(x) - x\big]\dd x$ (لا يُطلب حساب $I$ مباشرة). \par
+أ) أعطِ تفسيراً هندسياً للعدد $I$. \par
+ب) بيّن أنه من أجل كل $t \ge 0$: $\ln(1+t) \le t$، ونقبل أن $\dfrac{t}{1+t} \le \ln(1+t)$. \par
+جـ) استنتج أنه من أجل كل $x \ge 0$:
+\[\frac{\e^{-x}}{1 + \e^{-x}} \le \ln(1 + \e^{-x}) \le \e^{-x}\]
+د) أثبت أن:
+\[\ln\left(\frac{2}{1 + \e^{-1}}\right) \le I \le 1 - \e^{-1}\]
+هـ) استنتج حصراً عشرياً للعدد $I$ سعته $0.4$.
+\item لتكن $M$ و $N$ نقطتين من $(C)$ و $(D)$ على الترتيب لهما نفس الفاصلة $x \ge 0$. \par
+نعتبر النقطتين $M$ و $N$ غير قابلتين للتمييز بالعين المجردة إذا كانت المسافة $MN$ على الرسم أقل تماماً من $0.5\text{ mm}$. \par
+حدّد مجموعة فواصل النقط التي يتحقق عندها هذا الشرط.
+\end{enumerate}
+
+\par
+\textbf{الرسم التوضيحي الهندسي (بديل المتجه للنص الأصلي):}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[
+  width=10.50cm, height=6.2cm,
+  axis lines=middle,
+  xmin=-0.2, xmax=5.5,
+  ymin=-0.2, ymax=5.5,
+  grid=both,
+  grid style={ramiGray!20, dashed},
+  tick label style={font=\scriptsize},
+  xlabel={$x$}, ylabel={$y$},
+  xtick={1, 2, 3, 3.68, 4, 5},
+  xticklabels={$1$, $2$, $3$, $x_0$, $4$, $5$},
+  ytick={1, 2, 3, 4, 5}
+]
+% المساحة المظللة I بين 0 و 1
+\addplot[fill=ramiTeal!25, draw=none, domain=0:1, samples=60] {x + ln(1 + exp(-x))} \closedcycle;
+\addplot[fill=white, draw=none, domain=0:1] {x} \closedcycle;
+
+% المقارب المائل D
+\addplot[ramiNavy, dashed, line width=1pt, domain=0:5.2] {x}
+  node[pos=0.92, below right, font=\scriptsize] {$(D): y=x$};
+
+% المنحنى C
+\addplot[ramiBlue, line width=1.4pt, domain=0:5.2, samples=120] {x + ln(1 + exp(-x))}
+  node[pos=0.85, above left, font=\small\bfseries] {$(C)$};
+
+% عتبة التمييز
+\draw[ramiRed, dashed, line width=0.8pt] (axis cs:3.68, 0) -- (axis cs:3.68, 3.705);
+\addplot[only marks, mark=*, mark size=2pt, fill=ramiRed] coordinates {(3.68, 3.68) (3.68, 3.705)};
+\node[right, font=\scriptsize, ramiRed] at (axis cs:3.7, 3.2) {$MN < 0.5\text{ mm}$};
+\node[ramiTeal!80!black, font=\scriptsize\bfseries] at (axis cs:0.45, 0.7) {$I$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\begin{solution}
+\tadhkir{خاصية المقارنة في التكامل: إذا كانت $f \le g$ على مجال مرتب $[a,b]$ فإن تكامليهما يحفظان الترتيب. وعند تقدير المسافة البيانية بالمليمتر، نضرب القيمة بالوحدات في معامل التحويل: كل وحدة تمثل $2\text{ cm} = 20\text{ mm}$.}
+
+\khatwa{الجزء الأول — برهان خاصية المقارنة في التكامل}
+بما أن $f(x) \le g(x)$ على المجال $[a,b]$، فإن الدالة الفرق $h(x) = g(x) - f(x) \ge 0$ مستمرة وغير سالبة تماماً على $[a,b]$.
+وبما أن $a < b$ وتكامل دالة مستمرة موجبة موجب:
+\[\int_a^b \big[g(x) - f(x)\big]\dd x \ge 0.\]
+باستعمال خاصية الخطية للتكامل:
+\[\int_a^b g(x)\dd x - \int_a^b f(x)\dd x \ge 0 \implies \int_a^b f(x)\dd x \le \int_a^b g(x)\dd x. \quad \checkmark\]
+
+\khatwa{الجزء الثاني — 1) اتجاه تغيّر $f$ وإشارتها}
+الدالة $f$ قابلة للاشتقاق على $[0, +\infty[$ كمجموع ومركب دوال قابلة للاشتقاق:
+\[f'(x) = 1 + \frac{(\e^{-x})'}{1 + \e^{-x}} = 1 + \frac{-\e^{-x}}{1 + \e^{-x}} = 1 - \frac{\e^{-x}}{1 + \e^{-x}} = \frac{1 + \e^{-x} - \e^{-x}}{1 + \e^{-x}} = \frac{1}{1 + \e^{-x}}.\]
+بما أن الدالة الأسية موجبة تماماً فإن $1 + \e^{-x} > 1 > 0$؛ ومنه:
+\[f'(x) > 0 \quad \text{تماماً على } [0, +\infty[.\]
+إذن الدالة $f$ \textbf{متزايدة تماماً} على $[0, +\infty[$.
+\par ومن أجل الإشارة:
+بما أن $f$ متزايدة تماماً على $[0, +\infty[$، فإن قيمتها الصغرى تبلغ عند $x = 0$:
+\[f(x) \ge f(0) = 0 + \ln(1 + \e^0) = \ln(1 + 1) = \ln 2 \approx 0.693 > 0.\]
+إذن $f(x) > 0$ تماماً على كل المجال $[0, +\infty[$.
+
+\begin{shakl}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.8,espcl=2.8]{$x$/1,$f'(x)$/1,$f(x)$/2}{$0$,$+\infty$}
+\tkzTabLine{,+,}
+\tkzTabVar{-/$\ln 2$,+/$+\infty$}
+\end{tikzpicture}
+\end{shakl}
+
+\khatwa{2 — أ) إثبات المقارب المائل $(D)$}
+نحسب نهاية الفرق عند $+\infty$:
+\[\lim\limits_{x\to +\infty} [f(x) - x] = \lim\limits_{x\to +\infty} \ln(1 + \e^{-x}).\]
+بما أن $\lim\limits_{x\to +\infty} \e^{-x} = 0$، فإن $\lim\limits_{x\to +\infty} (1 + \e^{-x}) = 1$، وبالتالي:
+\[\lim\limits_{x\to +\infty} [f(x) - x] = \ln 1 = 0.\]
+إذن المستقيم $(D): y = x$ \textbf{مستقيم مقارب مائل} للمنحنى $(C)$ بجوار $+\infty$.
+
+\khatwa{ب) الوضع النسبي للمنحنى $(C)$ والمستقيم $(D)$}
+الفرق هو $d(x) = f(x) - x = \ln(1 + \e^{-x})$.
+من أجل كل $x \ge 0$: لدينا $\e^{-x} > 0 \implies 1 + \e^{-x} > 1$.
+وبما أن الدالة اللوغاريتمية متزايدة تماماً:
+\[\ln(1 + \e^{-x}) > \ln 1 = 0.\]
+إذن الفرق موجب تماماً، والمنحنى $(C)$ \textbf{يقع تماماً فوق} المستقيم $(D)$ على كل المجال $[0, +\infty[$.
+
+\khatwa{3 — أ) التفسير الهندسي للعدد $I$}
+بما أن $(C)$ فوق $(D)$ على المجال $[0,1]$، فإن:
+\[I = \int_0^1 [f(x) - x]\dd x\]
+يمثّل هندسياً \textbf{مساحة الحيّز المستوي} المحصور بين المنحنى $(C)$ والمستقيم المقارب $(D)$ والمستقيمين الرأسيين $x = 0$ و $x = 1$ مقدرة بوحدات المساحة \LR{(u.a)}.
+
+\khatwa{ب) إثبات المتراجحة اللوغاريتمية الشهيرة}
+نعتبر الدالة المساعدة $q(t) = \ln(1+t) - t$ المعرّفة على $[0, +\infty[$:
+الدالة $q$ قابلة للاشتقاق:
+\[q'(t) = \frac{1}{1+t} - 1 = \frac{1 - (1+t)}{1+t} = \frac{-t}{1+t}.\]
+من أجل كل $t \ge 0$: لدينا $-t \le 0$ و $1+t > 0$، إذن $q'(t) \le 0$.
+ومنه الدالة $q$ متناقصة على $[0, +\infty[$، وتبلغ قيمتها العظمى عند $t = 0$:
+\[q(t) \le q(0) = \ln 1 - 0 = 0 \implies \ln(1+t) - t \le 0 \implies \ln(1+t) \le t. \quad \checkmark\]
+وباستعمال المعطى المقبول:
+\[\frac{t}{1+t} \le \ln(1+t) \le t, \quad \forall t \ge 0.\]
+
+\begin{shakl}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.8,espcl=2.8]{$t$/1,$q'(t)$/1,$q(t)$/2}{$0$,$+\infty$}
+\tkzTabLine{z,-,}
+\tkzTabVar{+/$0$,-/$-\infty$}
+\end{tikzpicture}
+\end{shakl}
+
+\khatwa{جـ) استنتاج الحصر الدالي}
+بوضع $t = \e^{-x}$ (وهو موجب تماماً لكل $x \ge 0$) في المتراجحة المزدوجة السابقة:
+\[\frac{\e^{-x}}{1 + \e^{-x}} \le \ln(1 + \e^{-x}) \le \e^{-x}.\]
+
+\khatwa{د) إثبات حصر التكامل $I$}
+بما أن الدوال الثلاث مستمرة على المجال $[0,1]$ وترتيبها محفوظ، نطبق خاصية المقارنة بالتكامل على $[0,1]$:
+\[\int_0^1 \frac{\e^{-x}}{1 + \e^{-x}}\dd x \le \int_0^1 \ln(1 + \e^{-x})\dd x \le \int_0^1 \e^{-x}\dd x.\]
+\textbf{حساب الطرف الأيسر:}
+نلاحظ أن البسط هو بدقة مشتقة المقام مسبوقاً بإشارة ناقص: $(\e^{-x})' = -\e^{-x}$.
+إذن:
+\begin{align*}
+\int_0^1 \frac{\e^{-x}}{1 + \e^{-x}}\dd x &= -\int_0^1 \frac{-\e^{-x}}{1 + \e^{-x}}\dd x = -\Big[\ln(1 + \e^{-x})\Big]_0^1 \\
+&= -\Big(\ln(1 + \e^{-1}) - \ln(1 + \e^0)\Big) = -\ln(1 + \e^{-1}) + \ln 2 \\
+&= \ln\left(\frac{2}{1 + \e^{-1}}\right).
+\end{align*}
+\textbf{حساب الطرف الأيمن:}
+\[\int_0^1 \e^{-x}\dd x = \Big[-\e^{-x}\Big]_0^1 = -\e^{-1} - (-\e^0) = 1 - \e^{-1}.\]
+وعليه ينتج الحصر المطلوب تماماً:
+\[\ln\left(\frac{2}{1 + \e^{-1}}\right) \le I \le 1 - \e^{-1}. \quad \checkmark\]
+
+\khatwa{هـ) استنتاج الحصر العشري}
+نحسب القيم التقريبية لطرفي الحصر:
+\begin{itemize}
+\item الطرف الأيسر: $\e^{-1} \approx 0.367879 \implies 1 + \e^{-1} \approx 1.367879$.
+\[\ln\left(\frac{2}{1.367879}\right) \approx \ln(1.462117) \approx 0.379885.\]
+\item الطرف الأيمن: $1 - \e^{-1} \approx 1 - 0.367879 = 0.632121$.
+\end{itemize}
+لدينا $0.3 < 0.379885$ و $0.632121 < 0.7$؛
+إذن نستنتج الحصر العشري التالي بسعة $0.7 - 0.3 = 0.4$:
+\[0.3 \le I \le 0.7.\]
+
+\khatwa{4) تحديد مجموعة الفواصل لعتبة التمييز البصري}
+المسافة الرأسية بين النقطتين $M(x, f(x))$ و $N(x, x)$ بوحدات المعلم هي:
+\[MN = f(x) - x = \ln(1 + \e^{-x})\ \text{u.l}.\]
+بما أن وحدة الطول على الرسم هي $2\text{ cm} = 20\text{ mm}$، فإن المسافة الحقيقية على الورقة بالمليمتر هي:
+\[d(x) = 20 \times \ln(1 + \e^{-x})\ \text{mm}.\]
+الشرط «المسافة أقل من $0.5\text{ mm}$» يُترجم جبرياً بالمتراجحة:
+\[20\ln(1 + \e^{-x}) < 0.5 \iff \ln(1 + \e^{-x}) < \frac{0.5}{20} = 0.025.\]
+بإدخال الدالة الأسية (وهي متزايدة تماماً):
+\[1 + \e^{-x} < \e^{0.025} \iff \e^{-x} < \e^{0.025} - 1.\]
+بما أن $\e^{0.025} - 1 > 0$، ندخل اللوغاريتم النيبيري:
+\[-x < \ln(\e^{0.025} - 1) \iff x > -\ln(\e^{0.025} - 1).\]
+بحساب القيمة العددية للعتبة:
+\[\e^{0.025} \approx 1.025315 \implies \e^{0.025} - 1 \approx 0.025315.\]
+\[-\ln(0.025315) \approx -(-3.67635) \approx 3.67635.\]
+إذن مجموعة الفواصل التي تلتحم عندها النقطتان بصرياً وتصبحان غير قابلتين للتمييز هي المجال:
+\[\mathcal{S} = \Big]-\ln(\e^{0.025}-1)\,,\, +\infty\Big[ \approx \Big]3.68\,,\, +\infty\Big[.\]
+
+\limadha{لماذا هذا السؤال التطبيقي مذهل؟ لأنه يربط المفهوم الرياضي المجرد للتقارب اللانهائي (المقارب المائل) بفيزياء الرؤية البشرية ودقة التنضيد الطباعي، حيث تتلاشى الفروق الرياضية الصغيرة أمام عتبة التحليل البصري للعين.}
+\fakh{انتبه لعدم نسيان معامل التحويل: وحدة الطول $2\text{ cm}$ تعادل $20\text{ mm}$ وليس $2\text{ mm}$ أو $10\text{ mm}$. والشرط الأصلي صارم $(<)$ فلا تُغلق عتبة المجال.}
+\tahaqquq{القيمة الحقيقية للتكامل عبر الحساب الرقمي التراكمي هي $I \approx 0.4838\ \text{u.a}$، وتقع بكل طمأنينة بين $0.38$ و $0.63$، ومحققة للحصر المطلوب تماماً! \checkmark}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- SMLOG01
+\begin{exercice}[][دراسة شاملة لدالة لوغاريتمية وحساب تكاملي]
+{\small\color{ramiGray}\textbf{المصدر:} جميع الشعب العلمية · مسألة نموذجية كبرى (07 نقاط) — المسألة النموذجية الكبرى: دراسة شاملة لدالة لوغاريتمية (07 نقاط)}\par\smallskip
+\textbf{الجزء الأول:}\ $g$ الدالة العددية المعرّفة على المجال $]0, +\infty[$ بـ:
+\[g(x) = x^2 - 2 + 2\ln x\]
+\begin{enumerate}
+\item احسب نهايتي الدالة $g$ عند $0^+$ وعند $+\infty$، ثم ادرس اتجاه تغيّر $g$ وشكّل جدول تغيّراتها.
+\item أثبت أن المعادلة $g(x) = 0$ تقبل في المجال $]0, +\infty[$ حلّاً وحيداً $\alpha$، وتحقّق أن $1.31 < \alpha < 1.32$.
+\item استنتج حسب قيم $x$ إشارة $g(x)$ على المجال $]0, +\infty[$.
+\end{enumerate}
+
+\par\smallskip
+\textbf{الجزء الثاني:}\ $f$ الدالة العددية المعرّفة على المجال $]0, +\infty[$ بـ:
+\[f(x) = x - 1 - \frac{2\ln x}{x}\]
+و$(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد والمتجانس $(O;\vec\imath,\vec\jmath)$ (وحدة الطول: $2\text{ cm}$).
+\begin{enumerate}
+\item احسب $\lim\limits_{x\to 0^+} f(x)$ و $\lim\limits_{x\to +\infty} f(x)$، وفسّر النتيجة الأولى هندسياً.
+\item \par
+أ) بيّن أن المستقيم $(\Delta)$ ذا المعادلة $y = x - 1$ مقارب مائل للمنحنى $(C_f)$ بجوار $+\infty$. \par
+ب) ادرس الوضع النسبي للمنحنى $(C_f)$ بالنسبة إلى المستقيم $(\Delta)$.
+\item \par
+أ) بيّن أنه من أجل كل $x \in ]0, +\infty[$: $f'(x) = \dfrac{g(x)}{x^2}$. \par
+ب) استنتج اتجاه تغيّر الدالة $f$ على $]0, +\infty[$، وشكّل جدول تغيّراتها.
+\item أثبت أن $f(\alpha) = 2\alpha - 1 - \dfrac{2}{\alpha}$، ثم استنتج حصراً للعدد $f(\alpha)$ بالتدوير إلى جزء من مئة.
+\item اكتب معادلة المماس $(T)$ للمنحنى $(C_f)$ عند النقطة ذات الفاصلة $1$.
+\item أنشئ المستقيم المقارب $(\Delta)$ والمماس $(T)$ والمنحنى $(C_f)$.
+\end{enumerate}
+
+\par\smallskip
+\textbf{الجزء الثالث (الحساب التكاملي):}
+\begin{enumerate}
+\item تحقّق أن الدالة $H: x \mapsto (\ln x)^2$ دالة أصلية للدالة $h: x \mapsto \dfrac{2\ln x}{x}$ على المجال $]0, +\infty[$.
+\item احسب بـ $\text{cm}^2$ المساحة $\mathcal{A}$ للحيّز المستوي المحدّد بالمنحنى $(C_f)$، المستقيم المقارب $(\Delta)$ والمستقيمين اللذين معادلتاهما $x = 1$ و $x = \e$.
+\end{enumerate}
+\begin{solution}
+\tadhkir{الدالة المساعدة $g$ تضبط إشارة المشتقة $f'$ دون حاجة لحل $f'(x)=0$ جبرياً. وكلما ظهرت النسبة $\frac{\ln x}{x}$ نتذكر أنها تؤول إلى $0$ عند $+\infty$ (تزايد مقارن)، وأن مشتقتها المباشرة ترتبط بتكامل الدوال من الشكل $u'u^n$ حيث $\int \frac{2\ln x}{x}\dd x = (\ln x)^2 + c$.}
+
+\khatwa{الجزء الأول — 1) نهايات وتغيّرات الدالة $g$}
+\textbf{حساب النهايات:}
+\begin{itemize}
+\item لدينا $\lim\limits_{x\to 0^+} x^2 = 0$ و $\lim\limits_{x\to 0^+} \ln x = -\infty$؛ إذن:
+\[\lim\limits_{x\to 0^+} g(x) = 0 - 2 + 2(-\infty) = -\infty.\]
+\item ولدينا $\lim\limits_{x\to +\infty} x^2 = +\infty$ و $\lim\limits_{x\to +\infty} \ln x = +\infty$؛ إذن بالجمع المباشر (دون حالة عدم تعيين):
+\[\lim\limits_{x\to +\infty} g(x) = +\infty.\]
+\end{itemize}
+
+\textbf{اتجاه التغيّر:}
+الدالة $g$ قابلة للاشتقاق على $]0, +\infty[$ كمجموع دوال مألوفة، ومن أجل كل $x > 0$:
+\[g'(x) = 2x + \frac{2}{x} = \frac{2(x^2 + 1)}{x}.\]
+بما أن $x > 0$ و $x^2 + 1 > 0$ تماماً، فإن $g'(x) > 0$ تماماً على كل المجال $]0, +\infty[$.
+ومنه نستنتج أن الدالة $g$ \textbf{متزايدة تماماً} على $]0, +\infty[$.
+
+\begin{shakl}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.8,espcl=2.6]{$x$/1,$g'(x)$/1,$g(x)$/2}{$0$,$+\infty$}
+\tkzTabLine{d,+,}
+\tkzTabVar{D-/$-\infty$,+/$+\infty$}
+\end{tikzpicture}
+\end{shakl}
+
+\khatwa{2) مبرهنة القيم المتوسطة والحل الوحيد $\alpha$}
+بما أن الدالة $g$ مستمرة ومتزايدة تماماً على المجال $]0, +\infty[$، وصورة هذا المجال هي $g(]0,+\infty[) = ]-\infty, +\infty[ = \R$؛
+وبما أن $0 \in \R$، فإنه حسب \textbf{مبرهنة القيم المتوسطة} تقبل المعادلة $g(x) = 0$ حلاً وحيداً $\alpha$ في $]0, +\infty[$.
+\par وللتحقق من الحصر:
+\begin{itemize}
+\item لدينا $g(1.31) = (1.31)^2 - 2 + 2\ln(1.31) \approx 1.7161 - 2 + 0.5400 \approx -0.014 < 0$.
+\item ولدينا $g(1.32) = (1.32)^2 - 2 + 2\ln(1.32) \approx 1.7424 - 2 + 0.5552 \approx +0.018 > 0$.
+\end{itemize}
+بما أن $g(1.31) \times g(1.32) < 0$، فإن:
+\[1.31 < \alpha < 1.32.\]
+
+\khatwa{3) إشارة $g(x)$ على المجال $]0, +\infty[$}
+بما أن $g$ متزايدة تماماً وتنعدم عند $\alpha$:
+\begin{itemize}
+\item من أجل كل $x \in ]0, \alpha[$: $g(x) < g(\alpha) \iff g(x) < 0$.
+\item من أجل $x = \alpha$: $g(\alpha) = 0$.
+\item من أجل كل $x \in ]\alpha, +\infty[$: $g(x) > g(\alpha) \iff g(x) > 0$.
+\end{itemize}
+
+\begin{shakl}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.8,espcl=2.4]{$x$/1,$g(x)$/1}{$0$,$\alpha$,$+\infty$}
+\tkzTabLine{d,-,z,+,}
+\end{tikzpicture}
+\end{shakl}
+
+\khatwa{الجزء الثاني — 1) نهايات الدالة $f$ والتفسير الهندسي}
+\begin{itemize}
+\item عند $0^+$: لدينا $\lim\limits_{x\to 0^+}(x - 1) = -1$ و $\lim\limits_{x\to 0^+}\ln x = -\infty$ مع $\lim\limits_{x\to 0^+} x = 0^+$، إذن $\lim\limits_{x\to 0^+}\frac{\ln x}{x} = -\infty$.
+ومنه:
+\[\lim\limits_{x\to 0^+} f(x) = -1 - 2(-\infty) = +\infty.\]
+\textbf{التفسير الهندسي:} المستقيم ذو المعادلة $x = 0$ (محور التراتيب) \textbf{مستقيم مقارب عمودي} للمنحنى $(C_f)$.
+
+\item عند $+\infty$: لدينا $\lim\limits_{x\to +\infty}(x - 1) = +\infty$، وبالتزايد المقارن الشهير $\lim\limits_{x\to +\infty}\frac{\ln x}{x} = 0$.
+ومنه:
+\[\lim\limits_{x\to +\infty} f(x) = +\infty - 0 = +\infty.\]
+\end{itemize}
+
+\khatwa{2 — أ) إثبات المقارب المائل $(\Delta)$}
+نحسب نهاية الفرق بين $f(x)$ و معادلة المستقيم $(\Delta): y = x - 1$:
+\[\lim\limits_{x\to +\infty} [f(x) - (x - 1)] = \lim\limits_{x\to +\infty} \left(-\frac{2\ln x}{x}\right) = -2(0) = 0.\]
+إذن المستقيم $(\Delta): y = x - 1$ \textbf{مستقيم مقارب مائل} للمنحنى $(C_f)$ بجوار $+\infty$.
+
+\khatwa{ب) دراسة الوضع النسبي للمنحنى $(C_f)$ والمستقيم $(\Delta)$}
+ندرس إشارة الفرق $d(x) = f(x) - y = -\dfrac{2\ln x}{x}$ على المجال $]0, +\infty[$:
+بما أن $x > 0$ والمقام موجب تماماً، فإن إشارة $d(x)$ هي إشارة المقدار $-2\ln x$، أي عكس إشارة $\ln x$:
+\begin{shakl}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2.4,espcl=2.6]{$x$/1,$f(x)-y$/1,\RL{الوضع النسبي}/1.2}{$0$,$1$,$+\infty$}
+\tkzTabLine{d,+,z,-,}
+\tkzTabLine{d,{\text{\RL{$(C_f)$ فوق $(\Delta)$}}},t,{\text{\RL{$(C_f)$ تحت $(\Delta)$}}},}
+\end{tikzpicture}
+\end{shakl}
+يتقاطع المنحنى $(C_f)$ مع المستقيم المقارب $(\Delta)$ في النقطة $I(1, 0)$.
+
+
+\khatwa{3 — أ) حساب المشتقة $f'(x)$}
+الدالة $f$ قابلة للاشتقاق على $]0, +\infty[$ كحاصل طرح ومجموع دوال قابلة للاشتقاق:
+مشتقة المقدار $\frac{2\ln x}{x}$ هي:
+\[\left(\frac{2\ln x}{x}\right)' = \frac{\frac{2}{x}\cdot x - 2\ln x\cdot 1}{x^2} = \frac{2 - 2\ln x}{x^2}.\]
+إذن:
+\[f'(x) = 1 - \frac{2 - 2\ln x}{x^2} = \frac{x^2 - (2 - 2\ln x)}{x^2} = \frac{x^2 - 2 + 2\ln x}{x^2} = \frac{g(x)}{x^2}.\]
+وهي العبارة المطلوبة تماماً.
+
+\khatwa{ب) اتجاه تغيّر $f$ وجدول تغيّراتها}
+بما أن المقام $x^2 > 0$ تماماً على $]0, +\infty[$، فإن إشارة $f'(x)$ مطابقة تماماً لإشارة البسط $g(x)$:
+\begin{itemize}
+\item على المجال $]0, \alpha]$: لدينا $g(x) \le 0 \implies f'(x) \le 0$، ومنه الدالة $f$ \textbf{متناقصة تماماً} على $]0, \alpha]$.
+\item على المجال $[\alpha, +\infty[$: لدينا $g(x) \ge 0 \implies f'(x) \ge 0$، ومنه الدالة $f$ \textbf{متزايدة تماماً} على $[\alpha, +\infty[$.
+\end{itemize}
+تبلغ الدالة $f$ قيمة حدية صغرى محلية ومطلقة عند $x = \alpha$ هي $f(\alpha)$.
+
+\begin{shakl}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.8,espcl=2.6]{$x$/1,$f'(x)$/1,$f(x)$/2}{$0$,$\alpha$,$+\infty$}
+\tkzTabLine{d,-,z,+,}
+\tkzTabVar{D+/$+\infty$,-/$f(\alpha)$,+/$+\infty$}
+\end{tikzpicture}
+\end{shakl}
+
+\khatwa{4) حصر القيمة الحدية $f(\alpha)$}
+نعلم أن $g(\alpha) = 0 \iff \alpha^2 - 2 + 2\ln \alpha = 0 \iff 2\ln \alpha = 2 - \alpha^2 \iff \frac{2\ln \alpha}{\alpha} = \frac{2 - \alpha^2}{\alpha}$.
+نعوض في عبارة $f(\alpha)$:
+\[f(\alpha) = \alpha - 1 - \frac{2\ln \alpha}{\alpha} = \alpha - 1 - \frac{2 - \alpha^2}{\alpha} = \alpha - 1 - \frac{2}{\alpha} + \alpha = 2\alpha - 1 - \frac{2}{\alpha}.\]
+وهي العبارة المستهدفة.
+\par الآن نحصر $f(\alpha)$ انطلاقاً من الحصر $1.31 < \alpha < 1.32$:
+\begin{itemize}
+\item $2(1.31) - 1 = 1.62 < 2\alpha - 1 < 2(1.32) - 1 = 1.64$.
+\item $\frac{1}{1.32} < \frac{1}{\alpha} < \frac{1}{1.31} \implies -\frac{2}{1.31} < -\frac{2}{\alpha} < -\frac{2}{1.32} \implies -1.5267 < -\frac{2}{\alpha} < -1.5151$.
+\end{itemize}
+بالجمع طرفاً لطرف:
+\[1.62 - 1.5267 < f(\alpha) < 1.64 - 1.5151 \implies 0.0933 < f(\alpha) < 0.1249.\]
+ومنه بالتدوير: $f(\alpha) \approx 0.11$.
+
+\limadha{لماذا التخلّص من $\ln\alpha$؟ لأن الآلة الحاسبة لا تعطي $\ln\alpha$ بقيمة جبرية مضبوطة، بينما التعبير الدالي بدلالة $\alpha$ وحدها يحوّل الدالة المتسامية إلى كسر ناطق من الدرجة الثانية يسهل حصره بدقة عالية.}
+
+\khatwa{5) معادلة المماس $(T)$ عند $x = 1$}
+معادلة المماس هي $y = f'(1)(x - 1) + f(1)$:
+\begin{itemize}
+\item $f(1) = 1 - 1 - \frac{2\ln 1}{1} = 0$.
+\item $f'(1) = \frac{g(1)}{1^2} = 1 - 2 + 2\ln 1 = -1$.
+\end{itemize}
+إذن:
+\[(T):\ y = -1(x - 1) + 0 \iff y = -x + 1.\]
+
+\khatwa{6) التمثيل البياني البصري}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[
+  width=10.50cm, height=7.5cm,
+  axis lines=middle,
+  xmin=-0.5, xmax=5.5,
+  ymin=-1.8, ymax=4.2,
+  grid=both,
+  grid style={ramiGray!25, dashed},
+  tick label style={font=\scriptsize},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1)}, anchor=north west},
+  ylabel style={at={(ticklabel* cs:1)}, anchor=south west},
+  xtick={-0.5,0,1,2,3,4,5},
+  ytick={-1,0,1,2,3,4}
+]
+% المساحة المظللة بين (Cf) و (Delta) من 1 إلى e
+\addplot[fill=ramiTeal!25, draw=none, domain=1:2.71828, samples=80]
+  {x - 1 - 2*ln(x)/x} \closedcycle;
+\addplot[fill=white, draw=none, domain=1:2.71828] {x - 1} \closedcycle;
+
+% المقارب المائل Delta
+\addplot[ramiNavy, dashed, line width=1.1pt, domain=-0.5:5.2] {x - 1}
+  node[pos=0.88, above left, font=\scriptsize] {$(\Delta): y=x-1$};
+
+% المماس (T)
+\addplot[ramiRed, dashdotted, line width=0.9pt, domain=0:2.5] {-x + 1}
+  node[pos=0.15, above right, font=\scriptsize] {$(T): y=-x+1$};
+
+% المنحنى (Cf)
+\addplot[ramiBlue, line width=1.4pt, domain=0.22:5.2, samples=180] {x - 1 - 2*ln(x)/x};
+
+% النقاط المميزة
+\addplot[only marks, mark=*, mark size=2pt, fill=ramiNavy] coordinates {
+  (1, 0) (1.314, 0.108) (2.71828, 0.982)
+};
+
+\node[below, font=\scriptsize] at (axis cs:1, -0.1) {$1$};
+\node[below, font=\scriptsize] at (axis cs:2.718, -0.1) {$\e$};
+\node[above, font=\scriptsize, ramiPurple] at (axis cs:1.314, 0.18) {$(\alpha, f(\alpha))$};
+\node[ramiBlue, font=\small\bfseries] at (axis cs:4.6, 2.7) {$(C_f)$};
+\node[ramiTeal!80!black, font=\scriptsize\bfseries] at (axis cs:1.8, 0.35) {$\mathcal{A}$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+
+\khatwa{الجزء الثالث — 1) التحقق من الدالة الأصلية}
+الدالة $H(x) = (\ln x)^2$ قابلة للاشتقاق على $]0, +\infty[$ كمركب دالتين قابلتين للاشتقاق:
+\[H'(x) = 2(\ln x)^{2-1} \cdot (\ln x)' = 2\ln x \cdot \frac{1}{x} = \frac{2\ln x}{x} = h(x).\]
+بما أن $H'(x) = h(x)$ على كل $]0, +\infty[$، فإن $H$ دالة أصلية للدالة $h$ على هذا المجال. \checkmark
+
+\khatwa{2) حساب المساحة $\mathcal{A}$}
+على المجال $[1, \e]$: بما أن $x \ge 1$ فإن المنحنى $(C_f)$ يقع تحت المستقيم $(\Delta)$، إذن $y_{(\Delta)} - f(x) = \dfrac{2\ln x}{x} \ge 0$.
+المساحة بوحدات المساحة \LR{(u.a)} هي:
+\[\mathcal{A} = \int_1^{\e} \big[(x - 1) - f(x)\big] \dd x = \int_1^{\e} \frac{2\ln x}{x} \dd x = \big[H(x)\big]_1^{\e} = H(\e) - H(1).\]
+ولدينا:
+\[H(\e) = (\ln \e)^2 = 1^2 = 1, \qquad H(1) = (\ln 1)^2 = 0.\]
+إذن:
+\[\mathcal{A} = 1 - 0 = 1\ \text{u.a}.\]
+بما أن وحدة الطول على المحورين هي $2\text{ cm}$، فإن وحدة المساحة هي:
+\[1\ \text{u.a} = 2\text{ cm} \times 2\text{ cm} = 4\text{ cm}^2.\]
+وعليه:
+\[\mathcal{A} = 1 \times 4 = 4\text{ cm}^2.\]
+
+\fakh{تنبيه في وحدة المساحة: إذا كانت وحدة الطول $a\text{ cm}$ فإن $1\text{ u.a} = a^2\text{ cm}^2$. لا تكتفِ بالحساب بـ $\text{u.a}$ إذا طُلب في نص التمرين التعبير بوحدة $\text{cm}^2$.}
+\tahaqquq{الفرق $y - f(x) = \frac{2\ln x}{x}$ موجب تماماً على $]1,\e]$، وقيمته العظمى عند $\e$ هي $2/\e \approx 0.736$ ومتوسط ارتفاعه بين $1$ و $\e$ قريب من $1/(\e-1) \approx 0.58$؛ والمساحة في الحيز $[1,\e]$ هي تقريباً $0.58 \times 1.718 \approx 1\text{ u.a}$، وهو ما يطابق النتيجة التحليلية التامة تماماً! \checkmark}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

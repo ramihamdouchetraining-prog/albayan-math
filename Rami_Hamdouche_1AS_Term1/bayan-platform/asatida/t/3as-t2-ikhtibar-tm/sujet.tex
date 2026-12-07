@@ -1,0 +1,99 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[cadre]{bayan-exam}
+\theme[E65100]{102A43}
+
+\etablissement{..............................}
+\enseignant{أستاذ المادة}
+\anneescolaire{2027/2026}
+\niveau{السنة الثالثة ثانوي — تقني رياضي}
+\duree{4 ساعات}
+\titre{اختبار الفصل الثاني في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{exercice}[4][معادلة من الدرجة الثانية في $\mathbb{C}$]
+\begin{questions}
+  \item حل في $\mathbb{C}$ المعادلة: $z^2-2\sqrt3\,z+4=0$.
+  \item اكتب الحلين $z_1$ (جزؤه التخيلي موجب) و $z_2$ على الشكل الأسي.
+  \item بيّن أن $z_1^{\,6}$ عدد حقيقي.
+  \item $A$ و $B$ صورتا $z_1$ و $z_2$ في المستوي المركب. ما طبيعة المثلث $OAB$؟
+\end{questions}
+\begin{solution}
+  $\Delta=12-16=-4=(2i)^2$، ومنه $z_1=\sqrt3+i$ و $z_2=\sqrt3-i$. \pts{1}\\
+  $|z_1|=2$، و $z_1=2e^{i\frac{\pi}{6}}$ و $z_2=2e^{-i\frac{\pi}{6}}$. \pts{1}\\
+  $z_1^{\,6}=2^6e^{i\pi}=-64\in\mathbb{R}$ \pts{1}\\
+  $OA=OB=2$ و $AB=|z_1-z_2|=|2i|=2$: المثلث $OAB$ متقايس الأضلاع. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5][التشابه المباشر]
+$S$ التحويل النقطي الذي يرفق بكل نقطة $M(z)$ النقطة $M'(z')$ حيث: $z'=(1+i)z-i$.
+\begin{questions}
+  \item عيّن لاحقة النقطة الصامدة $\Omega$ بالتحويل $S$.
+  \item عيّن طبيعة $S$ وعناصره المميزة.
+  \item عيّن لاحقة النقطة $A'$ صورة النقطة $A$ ذات اللاحقة $i$.
+  \item بيّن أن المثلث $\Omega AA'$ قائم ومتساوي الساقين.
+  \item عيّن صورة الدائرة $(\gamma)$ التي مركزها $O$ ونصف قطرها $1$ بالتحويل $S$.
+\end{questions}
+\begin{solution}
+  $z=(1+i)z-i$ يعني $iz=i$ أي $z_\Omega=1$. \pts{1}\\
+  $|1+i|=\sqrt2$ و $\arg(1+i)=\dfrac{\pi}{4}$: $S$ تشابه مباشر مركزه $\Omega(1)$ ونسبته $\sqrt2$ وزاويته $\dfrac{\pi}{4}$. \pts{1}\\
+  $z_{A'}=(1+i)i-i=-1$ \pts{1}\\
+  $\Omega A=|i-1|=\sqrt2$ ، $AA'=|-1-i|=\sqrt2$ ، $\Omega A'=2$، و $\Omega A^2+AA'^2=4=\Omega A'^2$: قائم في $A$ ومتساوي الساقين. \pts{1}\\
+  صورة $O$ هي النقطة ذات اللاحقة $-i$، والصورة دائرة مركزها $-i$ ونصف قطرها $\sqrt2$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4][متتالية هندسية ولوغاريتم]
+$(v_n)$ المتتالية الهندسية حيث $v_0=3$ وأساسها $\dfrac23$. نضع $w_n=\ln v_n$.
+\begin{questions}
+  \item اكتب $v_n$ بدلالة $n$، واحسب $\lim\limits_{n\to+\infty}v_n$.
+  \item عيّن أصغر عدد طبيعي $n$ يحقق $v_n<0{,}01$.
+  \item بيّن أن $(w_n)$ متتالية حسابية يُطلب تعيين أساسها وحدّها الأول.
+  \item احسب بدلالة $n$ المجموع $W_n=w_0+w_1+\dots+w_n$.
+\end{questions}
+\begin{solution}
+  $v_n=3\left(\dfrac23\right)^n$، و $0<\dfrac23<1$ فإن $\lim v_n=0$. \pts{1}\\
+  $\left(\dfrac23\right)^n<\dfrac{1}{300}$ يعني $n>\dfrac{\ln300}{\ln\frac32}\approx14{,}07$، إذن $n=15$. \pts{1}\\
+  $w_n=\ln3+n\ln\dfrac23$: حسابية أساسها $\ln\dfrac23$ وحدّها الأول $\ln3$. \pts{1}\\
+  $W_n=\dfrac{(n+1)\left(w_0+w_n\right)}{2}=(n+1)\ln3+\dfrac{n(n+1)}{2}\ln\dfrac23$ \pts{1}
+\end{solution}
+\end{exercice}
+
+\newpage
+\begin{exercice}[7][دراسة دالة لوغاريتمية ومستقيم مقارب مائل]
+\textbf{I.} $g$ الدالة المعرّفة على $]0\,;\,+\infty[$ بـ: $g(x)=x^2-1+\ln x$.
+\begin{questions}
+  \item ادرس اتجاه تغير $g$، واحسب $g(1)$، ثم استنتج إشارة $g(x)$.
+\end{questions}
+\textbf{II.} $f$ الدالة المعرّفة على $]0\,;\,+\infty[$ بـ: $f(x)=x-\dfrac{\ln x}{x}$، و $(C_f)$ منحناها، و $(\Delta)$ المستقيم ذو المعادلة $y=x$.
+\begin{questions}[start=2]
+  \item احسب نهايتي $f$ عند $0$ و $+\infty$.
+  \item بيّن أن $f'(x)=\dfrac{g(x)}{x^2}$، ثم شكّل جدول تغيرات $f$.
+  \item بيّن أن $(\Delta)$ مقارب مائل للمنحنى $(C_f)$ عند $+\infty$.
+  \item ادرس الوضع النسبي للمنحنى $(C_f)$ والمستقيم $(\Delta)$.
+  \item عيّن فاصلة النقطة من $(C_f)$ التي يكون فيها المماس موازياً لـ $(\Delta)$.
+  \item احسب مساحة الحيز المحدد بـ $(C_f)$ و $(\Delta)$ والمستقيمين $x=1$ و $x=e$.
+\end{questions}
+\begin{solution}
+  \khatwa{الدالة $g$:}
+  $g'(x)=2x+\dfrac1x>0$: $g$ متزايدة تماماً، و $g(1)=0$؛ إذن $g(x)<0$ على $]0;1[$ و $g(x)>0$ على $]1;+\infty[$. \pts{1}
+  \khatwa{النهايات:}
+  $\lim\limits_{x\to0^+}\dfrac{\ln x}{x}=-\infty$ فـ $\lim\limits_{x\to0^+}f(x)=+\infty$؛ و $\lim\limits_{x\to+\infty}\dfrac{\ln x}{x}=0$ فـ $\lim\limits_{x\to+\infty}f(x)=+\infty$. \pts{1}
+  \khatwa{التغيرات:}
+  $f'(x)=1-\dfrac{1-\ln x}{x^2}=\dfrac{x^2-1+\ln x}{x^2}=\dfrac{g(x)}{x^2}$؛ $f$ متناقصة على $]0;1]$ ومتزايدة على $[1;+\infty[$، و $f(1)=1$. \pts{1}
+  \khatwa{المقارب المائل:}
+  $f(x)-x=-\dfrac{\ln x}{x}\xrightarrow[x\to+\infty]{}0$ \pts{1}
+  \khatwa{الوضع النسبي:}
+  إشارة $-\dfrac{\ln x}{x}$: $(C_f)$ فوق $(\Delta)$ على $]0;1[$، وتحته على $]1;+\infty[$، ويتقاطعان في $(1;1)$. \pts{1}
+  \khatwa{المماس الموازي:}
+  $f'(x)=1$ يعني $g(x)=x^2$ أي $\ln x=1$، ومنه $x=e$. \pts{1}
+  \khatwa{المساحة:}
+  $\mathcal{A}=\displaystyle\int_1^e\dfrac{\ln x}{x}\,dx=\left[\dfrac{(\ln x)^2}{2}\right]_1^e=\dfrac12\ \mathrm{u.a}$ \pts{1}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

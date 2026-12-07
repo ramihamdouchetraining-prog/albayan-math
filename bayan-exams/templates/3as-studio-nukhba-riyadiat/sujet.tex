@@ -1,0 +1,703 @@
+% !TeX program = xelatex
+\documentclass[10.5pt, a4paper]{article}
+
+% لتفعيل التصحيح النموذجي المفصّل وسلّم التنقيط، أزل علامة التعليق من السطر التالي أو مرّر \def\BayanSol{} عند التجميع:
+%\def\BayanSol{}
+
+% ======================================================================
+% 1. الحزم الأساسية (تُحمَّل جميعها قبل polyglossia)
+% ======================================================================
+\usepackage[left=1.30cm, right=1.30cm, top=1.08cm, bottom=1.22cm, headheight=14pt, footskip=16pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta, decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\usepackage{eso-pic}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+
+% ======================================================================
+% 2. اللغة العربية والخط (وفق العقد التقني لـ XeLaTeX / TeX Live 2026)
+% ======================================================================
+\providecommand\UseMathForPositioningText{}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\setmainfont[Script=Arabic]{Amiri}
+\newfontfamily\arabicfont[Script=Arabic, Scale=1.08]{Amiri}
+\newfontfamily\arabicfontsf[Script=Arabic, Scale=1.02]{Amiri}
+\newfontfamily\arabicfonttt[Script=Arabic, Scale=0.98]{Amiri}
+
+% ======================================================================
+% 3. الهوية البصرية: «صفيحةُ الأكاديميّةِ الكلاسيكيّة» (Engraved Academy Monograph)
+%    — عمود واحد خالص، تباين طباعي كلاسيكي مقروء تماماً بالأبيض والأسود —
+%    — بلا multicols ولا minipage متجاورة ولا جدول للتخطيط —
+%    (جميع الألوان والأوامر المخصّصة تُستعمل حصراً خارج علامتي الاستخراج)
+% ======================================================================
+\definecolor{acadslate}{RGB}{24, 36, 52}     % أردوازي داكن رفيع
+\definecolor{acadbronze}{RGB}{138, 92, 34}   % برونزي محفور للشارات والزخارف
+\definecolor{acadwine}{RGB}{126, 30, 44}     % عنّابي كلاسيكي للتنقيط والحدود
+\definecolor{acadsol}{RGB}{22, 92, 64}       % زمردي هادئ للتصحيح النموذجي
+\definecolor{acadivory}{RGB}{251, 249, 244}  % عاجي طباعي فائق الخفّة
+\definecolor{acadrule}{RGB}{164, 170, 178}   % خطوط هندسية مساعدة
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.6pt}\linespread{0.965}
+\setlist[enumerate]{leftmargin=*, itemsep=1.2pt, topsep=1.4pt, parsep=0pt}
+\setlist[itemize]{leftmargin=*, itemsep=1.4pt, topsep=1.5pt, parsep=0pt}
+
+\AtBeginDocument{%
+    \setlength{\abovedisplayskip}{3.8pt}%
+    \setlength{\belowdisplayskip}{3.8pt}%
+    \setlength{\abovedisplayshortskip}{2pt}%
+    \setlength{\belowdisplayshortskip}{2pt}%
+}
+
+% ======================================================================
+% 4. خلفية الصّفيحة الأكاديميّة (في الهوامش الخارجية فقط — لا تلمس النص أبداً)
+% ======================================================================
+\AddToShipoutPictureBG{%
+    \LRE{%
+    \begin{tikzpicture}[remember picture, overlay]
+        % إطار معماري مزدوج مشطوف الحواف الداخلية
+        \draw[acadslate!90, line width=1.05pt]
+            ([xshift=0.65cm, yshift=0.65cm]current page.south west)
+            rectangle
+            ([xshift=-0.65cm, yshift=-0.65cm]current page.north east);
+        \draw[acadrule!85, line width=0.45pt]
+            ([xshift=0.80cm, yshift=0.80cm]current page.south west)
+            rectangle
+            ([xshift=-0.80cm, yshift=-0.80cm]current page.north east);
+
+        % زخارف معيّنية محفورة في الزوايا الأربع
+        \foreach \c/\sx/\sy in {north west/1/-1, north east/-1/-1, south west/1/1, south east/-1/1} {
+            \begin{scope}[shift={([xshift=\sx*0.725cm, yshift=\sy*0.725cm]current page.\c)}]
+                \fill[white] (0,0) circle (0.19cm);
+                \draw[acadslate, line width=0.65pt, fill=acadivory]
+                    (0,0.14cm) -- (0.14cm,0) -- (0,-0.14cm) -- (-0.14cm,0) -- cycle;
+                \fill[acadbronze] (0,0) circle (0.04cm);
+            \end{scope}
+        }
+
+        % مؤشرات محاور هامشية رقيقة في منتصف الأضلاع الجانبية
+        \draw[acadbronze, line width=0.7pt]
+            ([xshift=0.65cm]current page.west) -- ([xshift=0.92cm]current page.west);
+        \draw[acadbronze, line width=0.7pt]
+            ([xshift=-0.65cm]current page.east) -- ([xshift=-0.92cm]current page.east);
+    \end{tikzpicture}%
+    }%
+}
+
+% التذييل
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{%
+    \footnotesize\textcolor{acadslate}{\textbf{اختبارُ الفصلِ الأوّل — السّنة الثّالثة ثانوي (شعبة الرّياضيّات) — إعداد الأستاذ حمدوش رامي}}%
+    \quad\textcolor{acadbronze}{\textbf{\textbullet}}\quad%
+    \footnotesize\textcolor{acadslate}{\textbf{الصّفحة \thepage}}%
+}
+
+% ======================================================================
+% 5. شارات التمارين وفواصلها وأطر التّصحيح (بعمود واحد صرف، خارج العلامات)
+% ======================================================================
+% شارة بداية تمرين مع ختم معيّني مرسوم بـ TikZ وسطر عنوان واضح
+\newcommand{\AcadExoHeader}[4]{%
+    \needspace{8\baselineskip}%
+    \par\vspace{0.20cm}\noindent%
+    \begin{tcolorbox}[enhanced, colback=acadivory, colframe=acadslate, boxrule=0.85pt, arc=2pt,
+                      left=7pt, right=7pt, top=3.8pt, bottom=3.8pt,
+                      before=\par\noindent, after=\par\vspace{0.08cm}]
+        \raisebox{-1.5pt}{%
+            \LRE{%
+            \begin{tikzpicture}[x=1cm, y=1cm]
+                \draw[acadbronze, thick, fill=acadslate]
+                    (0,0.16) -- (0.16,0) -- (0,-0.16) -- (-0.16,0) -- cycle;
+                \fill[white] (0,0) circle (0.04);
+            \end{tikzpicture}%
+            }%
+        }\;\;%
+        \colorbox{acadslate}{\textbf{\footnotesize\textcolor{white}{\;التّمرين #1\;}}}%
+        \;\;\textbf{\textcolor{acadslate}{#2}}%
+        \hfill%
+        \colorbox{acadwine}{\textbf{\footnotesize\textcolor{white}{\; #3 نقاط \;}}}\\[2pt]
+        {\scriptsize\textcolor{acadbronze}{\faIcon{compass}\;\; #4}}
+    \end{tcolorbox}%
+}
+
+% فاصل محفور بين التمارين
+\newcommand{\AcadDivider}{\par\vspace{1pt}}
+
+% ترويسة ونهاية التصحيح النموذجي لكل تمرين (تظهر فقط عند تفعيل \BayanSol)
+\newcommand{\AcadSolStart}[3]{%
+    \par\vspace{0.14cm}\noindent%
+    \begin{tcolorbox}[enhanced, colback=acadsol!7, colframe=acadsol, boxrule=0.85pt, arc=2pt,
+                      left=7pt, right=7pt, top=3.5pt, bottom=3.5pt,
+                      before=\par\noindent, after=\par\vspace{0.08cm}]
+        \colorbox{acadsol}{\textbf{\footnotesize\textcolor{white}{\;\faIcon{check-double}\; التّصحيح المفصّل — التّمرين #1\;}}}%
+        \;\;\textbf{\small\textcolor{acadsol}{#2}}%
+        \hfill%
+        {\footnotesize\textbf{\textcolor{acadslate}{المجموع: #3 نقاط}}}%
+    \end{tcolorbox}%
+}
+\newcommand{\AcadSolEnd}{%
+    \par\vspace{0.08cm}\noindent{\color{acadsol!65}\rule{\textwidth}{0.75pt}}\par\vspace{0.16cm}%
+}
+
+% ======================================================================
+% بداية الوثيقة — عمود واحد خالص
+% ======================================================================
+\begin{document}
+
+% ----------------------------------------------------------------------
+% الترويسة الأكاديميّة الكاملة (عمود واحد، بلا minipage، وبلا overlay يحجب النص)
+% ----------------------------------------------------------------------
+\begin{tcolorbox}[enhanced, colback=white, colframe=acadslate, boxrule=1.15pt, arc=3pt,
+                  left=0pt, right=0pt, top=0pt, bottom=0pt, before=\noindent, after=\par\vspace{0.12cm}]
+    % الشريط العلوي الداكن (كل النصوص بيضاء صريحة + شعار هندسي محفور بـ TikZ)
+    \begin{tcolorbox}[colback=acadslate, colframe=acadslate, boxrule=0pt, sharp corners,
+                      left=10pt, right=10pt, top=6pt, bottom=6pt, before=\noindent, after=\par]
+        \centering
+        {\scriptsize\textcolor{acadbronze!40!white}{\textbf{من إعداد الأستاذ حمدوش رامي \;\textbullet\; اختبارُ الفصلِ الأوّلِ في مادّةِ الرّياضيّات}}}\\[2pt]
+        {\LARGE\bfseries\textcolor{white}{موضوعُ النّخبةِ — التّحليلُ الحقيقيّ والدّوالّ الأسّيّةُ}}\\[3pt]
+        {\footnotesize\textcolor{white}{\faIcon{graduation-cap}\; \textbf{المستوى:} السّنة الثّالثة ثانوي \;\textcolor{acadbronze!50!white}{|}\; \textbf{الشّعبة:} الرّياضيّات \;\textcolor{acadbronze!50!white}{|}\; \textbf{المدّة:} 4 ساعات \;\textcolor{acadbronze!50!white}{|}\; \textbf{المجموع:} 20 نقطة}}
+    \end{tcolorbox}
+
+    % شريط بيانات التلميذ وسلّم التنقيط الهندسي (في عمود واحد متكامل)
+    \begin{tcolorbox}[colback=acadivory, colframe=acadslate, boxrule=0pt, sharp corners,
+                      left=9pt, right=9pt, top=5pt, bottom=5pt, before=\noindent, after=\par]
+        \footnotesize
+        \textbf{\textcolor{acadslate}{الاسم واللّقب:}} \makebox[6.8cm]{\dotfill}
+        \quad\textbf{\textcolor{acadslate}{القسم:}} \makebox[2.4cm]{\dotfill}
+        \hfill
+        \colorbox{white}{\textbf{\textcolor{acadslate}{\;العلامة:\;\; \makebox[1.4cm]{\dotfill} / 20\;}}}
+
+        \vspace{4.5pt}
+        \begin{center}
+        \begin{LTR}
+        \begin{tikzpicture}[x=0.975cm, y=1cm]
+            % شريط خريطة التمارين الأربعة وسلّم التنقيط (20 نقطة)
+            \draw[acadslate, thick] (0, 0.28) -- (17.2, 0.28);
+            \foreach \xx/\lbl/\pts in {
+                15.05/\RL{ت1: إعادة بناء ووهم بصريّ}/04,
+                10.75/\RL{ت2: خلل برهان واستحالة}/04,
+                6.45/\RL{ت3: الجذر التّكعيبيّ والوسيط}/05,
+                2.15/\RL{ت4: المسألة والتّحليل الهندسيّ}/07
+            } {
+                \draw[acadslate, thick, fill=white] (\xx, 0.28) circle (0.11);
+                \fill[acadbronze] (\xx, 0.28) circle (0.045);
+                \node[font=\scriptsize\bfseries, acadslate] at (\xx, -0.08) {\lbl\;\textcolor{acadwine}{\RL{(\pts\ ن)}}};
+            }
+        \end{tikzpicture}
+        \end{LTR}
+        \end{center}
+    \end{tcolorbox}
+\end{tcolorbox}
+
+% ======================================================================
+% التمرين الأوّل (04 نقاط)
+% ======================================================================
+\AcadExoHeader{الأوّل}{إعادةُ بناءِ دالّةٍ أسّيّةٍ من قرائن وكشفُ وهمٍ بصريّ}{04}{المحور: إعادة بناء دالّة زوجيّة، نقطة الانعطاف دون لوغاريتم، وحسم تقارب خادع بين منحنيين}
+%%EXO points=04 title="إعادة بناء دالة أسية وكشف وهم بصري" idea="إعادة بناء ثلاثة ثوابت من قرينتين بيانيتين فقط ثم إثبات وجود نقطة انعطاف بحساب ترتيبها المضبوط وحسم وهم تطابق منحنيين"
+نعتبر الدالّة العددية $f$ المعرّفة على $\mathbb{R}$ بالعبارة:
+$$f(x) = \frac{a e^x + b}{e^{2x} + c}$$
+حيث $a$ و$b$ و$c$ أعداد حقيقية مع $c > 0$، ونعتبر الدالّة $g$ المعرّفة على $\mathbb{R}$ بـ $g(x) = e^{-\frac{x^2}{2}}$.
+
+في الشكل الموالي المنسوب إلى معلم متعامد ومتجانس، يمثّل المنحنى $(C_f)$ (بالخطّ المتّصل) الدالّة $f$ حيث يقبل محور التراتيب $(Oy)$ كمحور تناظر ويشمل النقطة $A(0\,;1)$، ويمثّل المنحنى $(C_g)$ (بالخطّ المتقطّع) الدالّة $g$.
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=11.0cm, height=4.0cm,
+    axis lines=middle,
+    axis line style={->, thick, black},
+    xlabel={$x$}, ylabel={$y$},
+    xmin=-2.65, xmax=2.65, ymin=-0.12, ymax=1.22,
+    xtick={-2,-1,1,2},
+    ytick={0.5,1},
+    yticklabels={$0{,}5$,$1$},
+    grid=both,
+    grid style={gray!30, thin},
+    tick label style={font=\scriptsize}
+]
+    % المنحنى (Cf): f(x) = 2*exp(x) / (exp(2x) + 1)
+    \addplot[blue, very thick, domain=-2.55:2.55, samples=120] {2*exp(x)/(exp(2*x) + 1)};
+    % المنحنى (Cg): g(x) = exp(-0.5 * x^2)
+    \addplot[red, very thick, dashed, domain=-2.55:2.55, samples=120] {exp(-0.5*x*x)};
+    % النقطة A(0;1)
+    \filldraw[black] (axis cs:0,1) circle (2pt);
+    % تسميات نظيفة تماماً بعيدة عن المحاور والمنحنيات
+    \node[black, font=\scriptsize\bfseries] at (axis cs:-0.22, 1.11) {$A$};
+    \node[blue, font=\scriptsize\bfseries] at (axis cs:1.88, 0.45) {$(C_f)$};
+    \node[red, font=\scriptsize\bfseries] at (axis cs:1.58, 0.14) {$(C_g)$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{enumerate}
+    \item \textbf{($1{,}00$ ن)} احسب بدلالة $b$ و$c$ النهايتين $\lim\limits_{x\to +\infty} f(x)$ و$\lim\limits_{x\to -\infty} f(x)$، ثم استغلّ كون محور التراتيب محور تناظر لـ $(C_f)$ وانتماء $A(0\,;1)$ إليه لإثبات أنّ $b = 0$ و$c = 1$ و$a = 2$ (تحقّق عكسياً من صحّة التناظر).
+    \item \textbf{($0{,}75$ ن)} نضع فيما يلي $f(x) = \dfrac{2e^x}{e^{2x} + 1}$. ادرس اتجاه تغيّر الدالّة $f$ على $\mathbb{R}$ وشكّل جدول تغيّراتها الكامل.
+    \item \textbf{($0{,}75$ ن)} بيّن أنّه من أجل كلّ $x \in \mathbb{R}$:
+    $$f''(x) = \frac{2e^x(e^{4x} - 6e^{2x} + 1)}{(e^{2x} + 1)^3}.$$
+    أثبت أنّ $(C_f)$ يقبل على المجال $[0\,;+\infty[$ نقطة انعطاف وحيدة $I_1$ فاصلتها $\alpha \in ]0\,;1[$ تحقّق $e^\alpha = 1 + \sqrt{2}$، ثم احسب القيمة المضبوطة للترتيب $f(\alpha)$ (يُعطى $\sqrt{2} \approx 1{,}41$ و$e \approx 2{,}72$).
+    \item \textbf{($1{,}50$ ن)} يوحي الرسم البياني أعلاه بأنّ المنحنيين $(C_f)$ و$(C_g)$ ينطبقان تماماً على المجال $[-0{,}5\,;0{,}5]$. نعتبر على $\mathbb{R}$ الدالّة $q$ المعرّفة بـ:
+    $$q(x) = \frac{g(x)}{f(x)} = \frac{1}{2}\left(e^{x - \frac{x^2}{2}} + e^{-x - \frac{x^2}{2}}\right).$$
+    \begin{enumerate}
+        \item تحقّق من عبارة $q(x)$، ثم بيّن أنّه من أجل كلّ $x \in \mathbb{R}$: $q'(x) = \dfrac{1}{2}e^{-\frac{x^2}{2}}\psi(x)$ حيث $\psi(x) = (1 - x)e^x - (1 + x)e^{-x}$.
+        \item احسب $\psi'(x)$ على $\mathbb{R}$ واستنتج إشارة $\psi(x)$ على المجال $]0\,;+\infty[$.
+        \item استنتج اتجاه تغيّر $q$ على $[0\,;+\infty[$، ثم أثبت أنّه من أجل كلّ $x \in \mathbb{R}^*$: $g(x) < f(x)$، واحسم صحّة الإيحاء البصريّ للرسم.
+    \end{enumerate}
+\end{enumerate}
+%%ENDEXO
+\AcadDivider
+
+\ifdefined\BayanSol
+\AcadSolStart{الأوّل}{إعادةُ بناءِ دالّةٍ أسّيّةٍ من قرائن وكشفُ وهمٍ بصريّ}{04}
+%%SOL
+\begin{enumerate}
+    \item \textbf{إعادة بناء الثوابت $a$ و$b$ و$c$ ($1{,}00$ ن):}
+    \begin{itemize}
+        \item عند $+\infty$ نقسم البسط والمقام على $e^{2x}$: $f(x) = \dfrac{a e^{-x} + b e^{-2x}}{1 + c e^{-2x}} \xrightarrow[x\to +\infty]{} 0$. وعند $-\infty$: $e^x \to 0$ و$e^{2x} \to 0$ ومنه $\lim\limits_{x\to -\infty} f(x) = \dfrac{b}{c}$ ($c > 0$) \textbf{($0{,}25$ ن)}.
+        \item بما أنّ $(Oy)$ محور تناظر لـ $(C_f)$، فالدالّة $f$ زوجية، ومنه $\lim\limits_{x\to -\infty} f(x) = \lim\limits_{x\to +\infty} f(x) = 0$؛ إذن $\dfrac{b}{c} = 0$ أي $b = 0$ \textbf{($0{,}25$ ن)}.
+        \item من $f(0) = 1$ نجد $\dfrac{a}{1 + c} = 1 \implies a = 1 + c > 0$. ومن زوجية $f$ عند $x = 1$:
+        $$f(-1) = f(1) \iff \frac{a e^{-1}}{e^{-2} + c} = \frac{a e}{e^2 + c} \iff \frac{a e}{1 + c e^2} = \frac{a e}{e^2 + c}.$$
+        بما أنّ $a e > 0$، نحصل على $1 + c e^2 = e^2 + c \iff (c - 1)(e^2 - 1) = 0$؛ ولأنّ $e^2 \neq 1$ نجد $c = 1$ ثم $a = 2$ \textbf{($0{,}35$ ن)}.
+        \item \textbf{التحقّق العكسي:} لكلّ $x \in \mathbb{R}$، $f(-x) = \dfrac{2e^{-x}}{e^{-2x} + 1} = \dfrac{2e^x}{1 + e^{2x}} = f(x)$ و$f(0) = 1$ \textbf{($0{,}15$ ن)}.
+    \end{itemize}
+
+    \item \textbf{اتجاه التغيّر وجدول التغيّرات ($0{,}75$ ن):}
+    $f$ قابلة للاشتقاق على $\mathbb{R}$ ($e^{2x} + 1 > 0$)، ولكلّ $x \in \mathbb{R}$:
+    $$f'(x) = \frac{2e^x(e^{2x} + 1) - 2e^x(2e^{2x})}{(e^{2x} + 1)^2} = \frac{2e^x(1 - e^{2x})}{(e^{2x} + 1)^2}. \qquad \textbf{($0{,}35$ ن)}$$
+    إشارة $f'(x)$ من إشارة $(1 - e^{2x})$: موجبة على $]-\infty\,;0[$ وسالبة على $]0\,;+\infty[$؛ فـ $f$ متزايدة تماماً على $]-\infty\,;0]$ ومتناقصة تماماً على $[0\,;+\infty[$ بقيمة عظمى $f(0) = 1$ (مع المقارب $y=0$ عند $\pm\infty$) \textbf{($0{,}40$ ن)}.
+
+    \item \textbf{نقطة الانعطاف $I_1$ وحساب $f(\alpha)$ ($0{,}75$ ن):}
+    باشتقاق $f'(x) = \dfrac{2(e^x - e^{3x})}{(e^{2x} + 1)^2}$:
+    \begin{align*}
+        f''(x) &= \frac{2(e^x - 3e^{3x})(e^{2x} + 1)^2 - 2(e^x - e^{3x})\cdot 4e^{2x}(e^{2x} + 1)}{(e^{2x} + 1)^4} \\
+               &= \frac{2e^x\big[(1 - 3e^{2x})(e^{2x} + 1) - 4e^{2x}(1 - e^{2x})\big]}{(e^{2x} + 1)^3} = \frac{2e^x(e^{4x} - 6e^{2x} + 1)}{(e^{2x} + 1)^3}. \quad \textbf{($0{,}25$ ن)}
+    \end{align*}
+    بوضع $X = e^{2x}$، نكتب $X^2 - 6X + 1 = (X - 3)^2 - 8 = \big(X - (3 - 2\sqrt{2})\big)\big(X - (3 + 2\sqrt{2})\big)$. على $[0\,;+\infty[$ لدينا $e^{2x} \ge 1 > 3 - 2\sqrt{2}$، والعامل الثاني يكتب $(e^x + 1 + \sqrt{2})(e^x - (1 + \sqrt{2}))$.
+    الدالّة $x \mapsto e^x$ مستمرّة ومتزايدة تماماً على $[0\,;1]$ و$e^0 = 1 < 1 + \sqrt{2} \approx 2{,}41 < 2{,}72 \approx e^1$، فبمبرهنة القيم المتوسّطة يوجد عدد وحيد $\alpha \in ]0\,;1[$ يحقّق $e^\alpha = 1 + \sqrt{2}$، عنده تنعدم $f''$ وتغيّر إشارتها (من $-$ إلى $+$)؛ إذن $I_1(\alpha\,;f(\alpha))$ نقطة الانعطاف الوحيدة على $[0\,;+\infty[$ \textbf{($0{,}25$ ن)}.\\
+    حساب $f(\alpha)$: بما أنّ $e^{-\alpha} = \dfrac{1}{1 + \sqrt{2}} = \sqrt{2} - 1$، نجد:
+    $$f(\alpha) = \frac{2}{e^\alpha + e^{-\alpha}} = \frac{2}{(1 + \sqrt{2}) + (\sqrt{2} - 1)} = \frac{2}{2\sqrt{2}} = \frac{\sqrt{2}}{2}. \qquad \textbf{($0{,}25$ ن)}$$
+
+    \item \textbf{حسم الوهم البصريّ ($1{,}50$ ن):}
+    \begin{enumerate}
+        \item لدينا $\dfrac{1}{f(x)} = \dfrac{e^{2x} + 1}{2e^x} = \dfrac{1}{2}(e^x + e^{-x})$، بالضرب في $g(x) = e^{-\frac{x^2}{2}}$ نحصل على $q(x) = \dfrac{1}{2}\left(e^{x - \frac{x^2}{2}} + e^{-x - \frac{x^2}{2}}\right)$. بالاشتقاق:
+        $$q'(x) = \frac{1}{2}\Big((1 - x)e^{x - \frac{x^2}{2}} + (-1 - x)e^{-x - \frac{x^2}{2}}\Big) = \frac{1}{2}e^{-\frac{x^2}{2}}\big((1 - x)e^x - (1 + x)e^{-x}\big) = \frac{1}{2}e^{-\frac{x^2}{2}}\psi(x). \quad \textbf{($0{,}50$ ن)}$$
+        \item لكلّ $x \in \mathbb{R}$: $\psi'(x) = -e^x + (1 - x)e^x - e^{-x} + (1 + x)e^{-x} = -x(e^x - e^{-x})$. من أجل كلّ $x > 0$ لدينا $e^x > 1 > e^{-x}$ ومنه $\psi'(x) < 0$؛ فـ $\psi$ متناقصة تماماً على $[0\,;+\infty[$، وبما أنّ $\psi(0) = 0$ نستنتج أنّ $\psi(x) < 0$ لكلّ $x > 0$ \textbf{($0{,}50$ ن)}.
+        \item إذن $q'(x) < 0$ على $]0\,;+\infty[$، فـ $q$ متناقصة تماماً على $[0\,;+\infty[$؛ ومنه لكلّ $x > 0$: $q(x) < q(0) = 1$. لأنّ $q$ زوجية ($q(-x) = q(x)$)، فإنّ $q(x) < 1$ لكلّ $x \in \mathbb{R}^*$. وبما أنّ $f(x) > 0$، نستنتج أنّ $g(x) < f(x)$ لكلّ $x \in \mathbb{R}^*$. إذن الإيحاء البصري \textbf{خاطئ}: يشترك $(C_f)$ و$(C_g)$ في $A(0\,;1)$ فقط ويقع $(C_f)$ تماماً فوق $(C_g)$ خارجه \textbf{($0{,}50$ ن)}.
+    \end{enumerate}
+\end{enumerate}
+\textbf{مفتاح الفكرة:} توظيف الزوجية في النهايتين عند $\pm\infty$ يكسر المجهول $b$ فوراً، ثم استبدال دراسة الفرق $f - g$ بدراسة النسبة $q = g/f$ يختزل المشتقة إلى $\psi'(x) = -x(e^x - e^{-x})$ واضحة الإشارة.\\
+\textbf{الفخّ المقصود:} نسيان التّحقّق العكسيّ في السؤال 1، أو افتراض انطباق $(C_f)$ و$(C_g)$ على $[-0{,}5\,;0{,}5]$ حيث لا يتعدّى الفرق بينهما $0{,}0044$ على هذا المجال (يبلغ أقصاه عند طرفيه).\\
+\textbf{طريقٌ ثانٍ (للسؤال 1):} من زوجية $f$ يلزم $f'(0) = 0$. بحساب $f'(0) = \dfrac{a(1+c) - 2(a+b)}{(1+c)^2} = 0$ مع $f(0) = \dfrac{a+b}{1+c} = 1$ نجد $a - 2 = 0 \implies a = 2$؛ ثم من $b = 0$ (بالنهايتين) نجد فوراً $c = 1$.
+%%ENDSOL
+\AcadSolEnd
+\fi
+
+% ======================================================================
+% التمرين الثاني (04 نقاط)
+% ======================================================================
+\AcadExoHeader{الثاني}{نقدُ برهانٍ متقنٍ في م.ق.م ومسألةُ «ابنِ مثالاً أو برهن الاستحالة»}{04}{المحور: الاستمراريّة وحدود مبرهنة القيم المتوسّطة، المعادلة التفاضلية بوسيط $y' - my = 2$ والحالات الطرفية}
+%%EXO points=04 title="نقد برهان في م.ق.م وبناء مثال أو برهان استحالة" idea="كشف خلل منطقي مزدوج في برهان مبرهنة القيم المتوسطة لدالة غير معرّفة عند الصفر ثم التمييز الدقيق للحالة الطرفية m=0 في معادلة تفاضلية"
+\textbf{الجزء الأوّل:} نعتبر الدالّة العددية $u$ المعرّفة على $\mathbb{R}^* = \mathbb{R}\setminus\{0\}$ بالعبارة:
+$$u(x) = \frac{e^x - 1}{x} - 1.$$
+\begin{enumerate}
+    \item \textbf{($0{,}75$ ن)} احسب النهايات $\lim\limits_{x\to 0} u(x)$ و$\lim\limits_{x\to -\infty} u(x)$ و$\lim\limits_{x\to +\infty} u(x)$.
+    \item \textbf{($0{,}75$ ن)} بيّن أنّه من أجل كلّ $x \in \mathbb{R}^*$: $u'(x) = \dfrac{\phi(x)}{x^2}$ حيث $\phi(x) = (x - 1)e^x + 1$.\\
+    بدراسة تغيّرات $\phi$ على $\mathbb{R}$، أثبت أنّ $u'(x) > 0$ لكلّ $x \in \mathbb{R}^*$، وشكّل جدول تغيّرات الدالّة $u$ على $\mathbb{R}^*$.
+    \item \textbf{($1{,}00$ ن)} \textbf{(كشف خلل في برهان وإصلاحه):} سُئل تلميذ عن عدد حلول المعادلة $u(x) = 0$ في $\mathbb{R}^*$، فكتب:
+    \begin{quote}
+    \textit{«لدينا $u(-1) = -e^{-1} < 0$ و$u(1) = e - 2 > 0$. وبما أنّ $u'(x) > 0$ من أجل كلّ $x \in \mathbb{R}^*$، فإنّ الدالّة $u$ متزايدة تماماً على المجال $[-1\,;1]$. ومنه، حسب مبرهنة القيم المتوسّطة، تقبل المعادلة $u(x) = 0$ حلاً وحيداً في المجال $]-1\,;1[$.»}
+    \end{quote}
+    حدّد بدقّة الخللين المنطقيين في هذا البرهان، ثم أعطِ الجواب الصحيح لعدد حلول المعادلة $u(x) = k$ في $\mathbb{R}^*$ حسب جميع قيم الوسيط الحقيقي $k$ (انتبه إلى القيمتين الحدّيتين $k = -1$ و$k = 0$).
+\end{enumerate}
+
+\textbf{الجزء الثاني:} من أجل كلّ عدد حقيقي $m \in \mathbb{R}$، نعتبر على $\mathbb{R}$ المعادلة التفاضلية:
+$$(E_m):\; y' - m y = 2.$$
+\begin{enumerate}
+    \setcounter{enumi}{3}
+    \item \textbf{($0{,}50$ ن)} حلّ المعادلة التفاضلية $(E_m)$ على $\mathbb{R}$ مميّزاً بدقّة بين الحالتين $m = 0$ و$m \neq 0$.
+    \item \textbf{($1{,}00$ ن)} \textbf{(ابنِ مثالاً أو برهن الاستحالة):} لكلّ حالة من الحالتين التاليتين، إمّا أن تبني مثالاً صريحاً (بتعيين $m$ وعبارة الدالّة $f$)، وإمّا أن تبرهن استحالة وجوده:
+    \begin{enumerate}
+        \item توجد قيمة $m \in \mathbb{R}$ وحلّ $f$ للمعادلة $(E_m)$ على $\mathbb{R}$ يحقّق في آنٍ واحد: $\lim\limits_{x\to -\infty} f(x) = -\infty$ و$\lim\limits_{x\to +\infty} f(x) = +\infty$.
+        \item توجد قيمة $m \in \mathbb{R}$ وحلّ \textbf{غير ثابت} $f$ للمعادلة $(E_m)$ على $\mathbb{R}$ يقبل قيمة حدّية محلية على $\mathbb{R}$.
+    \end{enumerate}
+\end{enumerate}
+%%ENDEXO
+\AcadDivider
+
+\ifdefined\BayanSol
+\AcadSolStart{الثاني}{نقدُ برهانٍ متقنٍ في م.ق.م ومسألةُ «ابنِ مثالاً أو برهن الاستحالة»}{04}
+%%SOL
+\begin{enumerate}
+    \item \textbf{حساب النهايات الثلاث ($0{,}75$ ن):}
+    \begin{itemize}
+        \item عند $0$: بالنهاية الشهيرة $\lim\limits_{x\to 0}\dfrac{e^x - 1}{x} = 1$، نجد $\lim\limits_{x\to 0} u(x) = 1 - 1 = 0$ \textbf{($0{,}25$ ن)}.
+        \item عند $-\infty$: $\lim\limits_{x\to -\infty}\dfrac{e^x}{x} = 0$ و$\lim\limits_{x\to -\infty}\dfrac{1}{x} = 0$، ومنه $\lim\limits_{x\to -\infty} u(x) = -1$ \textbf{($0{,}25$ ن)}.
+        \item عند $+\infty$: بالتزايد المقارن $\lim\limits_{x\to +\infty}\dfrac{e^x}{x} = +\infty$ و$\lim\limits_{x\to +\infty}\dfrac{1}{x} = 0$، ومنه $\lim\limits_{x\to +\infty} u(x) = +\infty$ \textbf{($0{,}25$ ن)}.
+    \end{itemize}
+
+    \item \textbf{المشتقة وجدول التغيّرات ($0{,}75$ ن):}
+    لكلّ $x \in \mathbb{R}^*$: $u'(x) = \dfrac{x e^x - (e^x - 1)}{x^2} = \dfrac{(x - 1)e^x + 1}{x^2} = \dfrac{\phi(x)}{x^2}$ \textbf{($0{,}25$ ن)}.\\
+    لدينا $\phi'(x) = e^x + (x - 1)e^x = x e^x$؛ إذن $\phi$ متناقصة تماماً على $]-\infty\,;0]$ ومتزايدة تماماً على $[0\,;+\infty[$، وقيمتها الصغرى الوحيدة هي $\phi(0) = 0$. ومنه لكلّ $x \neq 0$: $\phi(x) > 0$، وبالتالي $u'(x) > 0$ لكلّ $x \in \mathbb{R}^*$ \textbf{($0{,}25$ ن)}.\\
+    \begin{center}
+    \begin{LTR}
+    \begin{tikzpicture}[x=1cm, y=1cm]
+        \draw[thick, black] (0,0) rectangle (9.6, 2.15);
+        \draw[thick, black] (0,1.62) -- (9.6,1.62);
+        \draw[gray] (0,1.08) -- (9.6,1.08);
+        \draw[thick, black] (1.45,0) -- (1.45,2.15);
+        \draw[thick, red] (5.48,0) -- (5.48,1.62);
+        \draw[thick, red] (5.58,0) -- (5.58,1.62);
+        \node[font=\footnotesize\bfseries] at (0.72, 1.88) {$x$};
+        \node[font=\footnotesize\bfseries] at (0.72, 1.35) {$u'(x)$};
+        \node[font=\footnotesize\bfseries, blue] at (0.72, 0.54) {$u(x)$};
+        \node[font=\footnotesize] at (2.05, 1.88) {$-\infty$};
+        \node[font=\footnotesize\bfseries, red] at (5.53, 1.88) {$0$};
+        \node[font=\footnotesize] at (9.05, 1.88) {$+\infty$};
+        \node[font=\footnotesize\bfseries, teal] at (3.65, 1.35) {$+$};
+        \node[font=\footnotesize\bfseries, teal] at (7.35, 1.35) {$+$};
+        \node[font=\footnotesize] (u1) at (2.05, 0.24) {$-1$};
+        \node[font=\footnotesize] (u2) at (5.12, 0.86) {$0$};
+        \node[font=\footnotesize] (u3) at (5.94, 0.24) {$0$};
+        \node[font=\footnotesize] (u4) at (9.00, 0.86) {$+\infty$};
+        \draw[->, thick, blue] (u1) -- (u2);
+        \draw[->, thick, blue] (u3) -- (u4);
+    \end{tikzpicture}
+    \end{LTR}
+    \end{center}
+    جدول التغيّرات الصحيح مع الخطّ المزدوج عند $0$ \textbf{($0{,}25$ ن)}.
+
+    \item \textbf{كشف الخللين وإصلاح المناقشة ($1{,}00$ ن):}
+    \begin{itemize}
+        \item \textbf{الخلل الأوّل:} الدالّة $u$ غير معرّفة (وبالتالي غير مستمرّة) عند $0 \in [-1\,;1]$، فشرط الاستمرارية لمبرهنة القيم المتوسّطة على $[-1\,;1]$ غير محقّق \textbf{($0{,}25$ ن)}.
+        \item \textbf{الخلل الثاني:} العبارة «متزايدة على $[-1\,;1]$» خاطئة لأنّ $[-1\,;1] \not\subset \mathcal{D}_u$ (هي متزايدة على $]-\infty\,;0[$ وعلى $]0\,;+\infty[$ منفصلين) \textbf{($0{,}25$ ن)}.
+        \item \textbf{العدد الصحيح لحلول $u(x) = k$ في $\mathbb{R}^*$:} صورة $]-\infty\,;0[$ هي $]-1\,;0[$ وصورة $]0\,;+\infty[$ هي $]0\,;+\infty[$؛ إذن:
+        \begin{itemize}
+            \item إذا $k \in ]-\infty\,;-1]$ أو $k = 0$: \textbf{لا يوجد أيّ حلّ} في $\mathbb{R}^*$ (فـ $u(x) = 0$ مستحيلة في $\mathbb{R}^*$!).
+            \item إذا $k \in ]-1\,;0[ \cup ]0\,;+\infty[$: يوجد \textbf{حلّ وحيد} في $\mathbb{R}^*$. \hfill \textbf{($0{,}50$ ن)}
+        \end{itemize}
+    \end{itemize}
+
+    \item \textbf{حلّ المعادلة التفاضلية $(E_m)$ ($0{,}50$ ن):}
+    \begin{itemize}
+        \item إذا كان $m = 0$: تصبح المعادلة $y' = 2$، وحلولها على $\mathbb{R}$ هي $y(x) = 2x + C$ ($C \in \mathbb{R}$) \textbf{($0{,}25$ ن)}.
+        \item إذا كان $m \neq 0$: تصبح المعادلة $y' = m y + 2$، وحلولها على $\mathbb{R}$ هي $y(x) = C e^{mx} - \dfrac{2}{m}$ ($C \in \mathbb{R}$) \textbf{($0{,}25$ ن)}.
+    \end{itemize}
+
+    \item \textbf{ابنِ مثالاً أو برهن الاستحالة ($1{,}00$ ن):}
+    \begin{enumerate}
+        \item \textbf{مثال موجود ($0{,}50$ ن):} نأخذ الحالة الطرفية $m = 0$ والدالّة $f(x) = 2x$. هي تحقّق $f'(x) - 0\cdot f(x) = 2$، ولدينا $\lim\limits_{x\to -\infty} f(x) = -\infty$ و$\lim\limits_{x\to +\infty} f(x) = +\infty$. (بينما لكلّ $m \neq 0$ تقبل كلّ الحلول نهاية منتهية $-\frac{2}{m}$ عند إحدى اللانهايتين.)
+        \item \textbf{مستحيل ($0{,}50$ ن):} إذا كان $m = 0$ فإنّ $f'(x) = 2 \neq 0$ لكلّ $x \in \mathbb{R}$ فلا توجد قيمة حدّية. وإذا كان $m \neq 0$، فلأنّ $f$ غير ثابتة يكون $C \neq 0$ في $f(x) = C e^{mx} - \dfrac{2}{m}$، ومنه $f'(x) = m C e^{mx} \neq 0$ لكلّ $x \in \mathbb{R}$؛ إذن يستحيل وجود قيمة حدّية محلية لـ $f$.
+    \end{enumerate}
+\end{enumerate}
+\textbf{مفتاح الفكرة:} القفز فوق القيمة الممنوعة $0$ يخفي أنّ $0$ ليست في صورة $u(\mathbb{R}^*)$؛ وفي $(E_m)$ فإنّ إقصاء $m = 0$ يُضيع المثال الوحيد الصالح في 5-أ.\\
+\textbf{الفخّ المقصود:} الاعتقاد بأنّ $u'(x) > 0$ مع تغيّر الإشارة بين $-1$ و$1$ يكفي للحلّ، والاعتقاد بأنّ كلّ حلول $(E_m)$ أسّيّة بنهاية منتهية عند أحد الطرفين.\\
+\textbf{طريقٌ ثانٍ (للجزء الأوّل 3 وللسؤال 5-ب):} لـ $u(x) = 0$: المعادلة تكافئ $e^x = x + 1$ على $\mathbb{R}^*$، وبما أنّ $e^x > x + 1$ لكلّ $x \neq 0$ فلا حلّ في $\mathbb{R}^*$. ولـ 5-ب دون حلّ $(E_m)$: إن قبلت $f$ حدّية عند $x_0$ فإنّ $f'(x_0) = 0$، ومن $(E_m)$ يلزم $m \neq 0$ و$f(x_0) = -\dfrac{2}{m}$، وبوحدانية حلّ الشرط الابتدائي تنطبق $f$ على الحلّ الثابت $-\dfrac{2}{m}$، تناقض!
+%%ENDSOL
+\AcadSolEnd
+\fi
+
+% ======================================================================
+% التمرين الثالث (05 نقاط)
+% ======================================================================
+\AcadExoHeader{الثالث}{عائلةٌ بالجذرِ التّكعيبيّ: المرافقُ التّكعيبيّ، المشتقّةُ الثّانيةُ وتمييزُ الحالات}{05}{المحور: الجذر النّوني، الاشتقاقيّة عند الطرف، المرافق التكعيبي، وحصر نقطة حرجة دون آلة حاسبة}
+%%EXO points=05 title="عائلة دوال بالجذر التكعيبي وتمييز حالات الوسيط" idea="دراسة عائلة دوال بالجذر التكعيبي مع نصف مماس عمودي ومقارب بالمرافق التكعيبي ودراسة رتابة المشتقة لتمييز حالات الوسيط دون حاسبة"
+من أجل كلّ عدد حقيقي $m \in \mathbb{R}$، نعتبر الدالّة العددية $f_m$ المعرّفة على المجال $[0\,;+\infty[$ بالعبارة:
+$$f_m(x) = \sqrt[3]{x^3 + 3x^2} - m x$$
+ونسمّي $(C_{f_m})$ تمثيلها البياني في معلم متعامد ومتجانس $(O\,;\vec{i},\vec{j})$.
+
+\begin{enumerate}
+    \item \textbf{($0{,}75$ ن)} ادرس قابلية اشتقاق الدالّة $f_m$ عند العدد $0$ على اليمين، ثم فسّر النتيجة هندسياً.
+    \item \textbf{($1{,}25$ ن)}
+    \begin{enumerate}
+        \item احسب $\lim\limits_{x\to +\infty} f_m(x)$ مميّزاً بدقّة بين الحالات الثلاث: $m < 1$، $m = 1$ (باستعمال المرافق التكعيبي)، و$m > 1$.
+        \item استنتج أنّه من أجل كلّ $m \in \mathbb{R}$، يقبل المنحنى $(C_{f_m})$ مستقيماً مقارباً $(\Delta_m)$ بجوار $+\infty$ معادلته $y = (1 - m)x + 1$، ثم أثبت أنّ $(C_{f_m})$ يقع \textbf{تماماً تحت} $(\Delta_m)$ على كامل $[0\,;+\infty[$.
+    \end{enumerate}
+    \item \textbf{($1{,}50$ ن)} نضع $g(x) = \sqrt[3]{x^3 + 3x^2}$ على $[0\,;+\infty[$.
+    \begin{enumerate}
+        \item بيّن أنّ $g$ قابلة للاشتقاق على $]0\,;+\infty[$ وأنّه من أجل كلّ $x > 0$:
+        $$g'(x) = \frac{x + 2}{\sqrt[3]{x(x + 3)^2}}$$
+        ثم تحقّق أنّ $g'(x) > 1$ لكلّ $x > 0$ (بمقارنة المكعّبين).
+        \item نضع على $]0\,;+\infty[$: $h(x) = \big(g'(x)\big)^3 = \dfrac{(x + 2)^3}{x(x + 3)^2}$. أثبت أنّه من أجل كلّ $x > 0$:
+        $$h'(x) = \frac{-6(x + 2)^2}{x^2(x + 3)^3}$$
+        ثم استنتج اتجاه تغيّر الدالّة $g'$ ونهايتيها عند $0^+$ وعند $+\infty$.
+    \end{enumerate}
+    \item \textbf{($1{,}50$ ن)}
+    \begin{enumerate}
+        \item استنتج، حسب قيم الوسيط الحقيقي $m$، اتجاه تغيّر الدالّة $f_m$ على $[0\,;+\infty[$، مبيّناً أنّه من أجل كلّ $m > 1$ تقبل $f_m$ قيمة حدّية عظمى وحيدة تُبلغ عند عدد وحيد $x_m \in ]0\,;+\infty[$.
+        \item من أجل $m = \dfrac{5}{4}$، أثبت \textbf{دون استعمال الآلة الحاسبة} أنّ $\dfrac{1}{2} < x_{5/4} < 1$.
+        \item حلّ في المجال $[0\,;+\infty[$ المعادلة $f_m(x) = 0$ مميّزاً جميع قيم الوسيط الحقيقي $m \in \mathbb{R}$.
+    \end{enumerate}
+\end{enumerate}
+%%ENDEXO
+\AcadDivider
+
+\ifdefined\BayanSol
+\AcadSolStart{الثالث}{عائلةٌ بالجذرِ التّكعيبيّ: المرافقُ التّكعيبيّ وتمييزُ الحالات}{05}
+%%SOL
+\begin{enumerate}
+    \item \textbf{الاشتقاقية عند $0^+$ والتفسير الهندسي ($0{,}75$ ن):}
+    لدينا $f_m(0) = 0$. من أجل كلّ $x > 0$:
+    $$\frac{f_m(x) - f_m(0)}{x - 0} = \frac{\sqrt[3]{x^2(x + 3)}}{x} - m = \sqrt[3]{\frac{x + 3}{x}} - m \xrightarrow[x\to 0^+]{} +\infty. \qquad \textbf{($0{,}50$ ن)}$$
+    إذن $f_m$ غير قابلة للاشتقاق على يمين $0$ لكلّ $m \in \mathbb{R}$، ويقبل $(C_{f_m})$ عند $O(0\,;0)$ \textbf{نصف مماس عمودي موجّه نحو الأعلى} ($x = 0$ و$y \ge 0$) \textbf{($0{,}25$ ن)}.
+
+    \item \textbf{النهاية عند $+\infty$، المقارب والوضع النسبي ($1{,}25$ ن):}
+    \begin{enumerate}
+        \item من أجل $x > 0$ نكتب $f_m(x) = x\left(\sqrt[3]{1 + \dfrac{3}{x}} - m\right)$.
+        \begin{itemize}
+            \item إذا $m < 1$: $1 - m > 0 \implies \lim\limits_{x\to +\infty} f_m(x) = +\infty$؛ وإذا $m > 1$: $1 - m < 0 \implies \lim\limits_{x\to +\infty} f_m(x) = -\infty$ \textbf{($0{,}35$ ن)}.
+            \item إذا $m = 1$: بوضع $A = \sqrt[3]{x^3 + 3x^2}$ و$B = x$ والضرب في المرافق التكعيبي $A^2 + AB + B^2$:
+            $$f_1(x) = \frac{(x^3 + 3x^2) - x^3}{\sqrt[3]{(x^3 + 3x^2)^2} + x\sqrt[3]{x^3 + 3x^2} + x^2} = \frac{3}{\sqrt[3]{\left(1 + \frac{3}{x}\right)^2} + \sqrt[3]{1 + \frac{3}{x}} + 1} \xrightarrow[x\to +\infty]{} \frac{3}{3} = 1. \quad \textbf{($0{,}40$ ن)}$$
+        \end{itemize}
+        \item لكلّ $m \in \mathbb{R}$ لدينا $f_m(x) - \big((1 - m)x + 1\big) = f_1(x) - 1 \xrightarrow[x\to +\infty]{} 0$؛ إذن $(\Delta_m): y = (1 - m)x + 1$ مقارب لـ $(C_{f_m})$ عند $+\infty$ (أفقي عند $m = 1$ ومائل عند $m \neq 1$) \textbf{($0{,}25$ ن)}.\\
+        ولكلّ $x \ge 0$: $(x^3 + 3x^2) - (x + 1)^3 = -(3x + 1) < 0$، وبما أنّ $t \mapsto t^3$ متزايدة تماماً فإنّ $\sqrt[3]{x^3 + 3x^2} < x + 1$، ومنه $f_m(x) - \big((1 - m)x + 1\big) < 0$: يقع $(C_{f_m})$ \textbf{تماماً تحت} $(\Delta_m)$ على $[0\,;+\infty[$ \textbf{($0{,}25$ ن)}.
+    \end{enumerate}
+
+    \item \textbf{دراسة المشتقة $g'$ على $]0\,;+\infty[$ ($1{,}50$ ن):}
+    \begin{enumerate}
+        \item على $]0\,;+\infty[$ لدينا $x^3 + 3x^2 > 0$ فـ $g$ قابلة للاشتقاق ومشتقتها:
+        $$g'(x) = \frac{3x^2 + 6x}{3\sqrt[3]{(x^3 + 3x^2)^2}} = \frac{x(x + 2)}{x\sqrt[3]{x(x + 3)^2}} = \frac{x + 2}{\sqrt[3]{x(x + 3)^2}}. \qquad \textbf{($0{,}45$ ن)}$$
+        لدينا $(x + 2)^3 - x(x + 3)^2 = (x^3 + 6x^2 + 12x + 8) - (x^3 + 6x^2 + 9x) = 3x + 8 > 0$ لكلّ $x > 0$، ومنه $(x + 2)^3 > x(x + 3)^2 > 0$ أي $g'(x) > 1$ \textbf{($0{,}30$ ن)}.
+        \item باشتقاق $h(x) = \dfrac{(x + 2)^3}{x(x + 3)^2}$ على $]0\,;+\infty[$:
+        \begin{align*}
+            h'(x) &= \frac{3(x + 2)^2 x(x + 3)^2 - (x + 2)^3\big((x + 3)^2 + 2x(x + 3)\big)}{x^2(x + 3)^4} \\
+                  &= \frac{(x + 2)^2(x + 3)\big[3x(x + 3) - (x + 2)(3x + 3)\big]}{x^2(x + 3)^4} = \frac{-6(x + 2)^2}{x^2(x + 3)^3} < 0. \quad \textbf{($0{,}45$ ن)}
+        \end{align*}
+        إذن $h$ متناقصة تماماً على $]0\,;+\infty[$؛ وبتركيبها مع $t \mapsto \sqrt[3]{t}$ المتزايدة تماماً، تكون $g' = \sqrt[3]{h}$ \textbf{متناقصة تماماً} على $]0\,;+\infty[$، مع $\lim\limits_{x\to 0^+} g'(x) = +\infty$ و$\lim\limits_{x\to +\infty} g'(x) = \sqrt[3]{1} = 1$ \textbf{($0{,}30$ ن)}.
+    \end{enumerate}
+
+    \item \textbf{تغيّرات $f_m$، حصر $x_{5/4}$ وحلّ $f_m(x) = 0$ ($1{,}50$ ن):}
+    \begin{enumerate}
+        \item لكلّ $x > 0$: $f_m'(x) = g'(x) - m$.
+        \begin{itemize}
+            \item إذا $m \le 1$: بما أنّ $g'(x) > 1 \ge m$ فإنّ $f_m'(x) > 0$ لكلّ $x > 0$، فـ $f_m$ \textbf{متزايدة تماماً} على $[0\,;+\infty[$ (من $0$ إلى $+\infty$ إذا $m < 1$، ومن $0$ إلى $1$ إذا $m = 1$) \textbf{($0{,}25$ ن)}.
+            \item إذا $m > 1$: الدالّة $g'$ مستمرّة ومتناقصة تماماً على $]0\,;+\infty[$ وصورة $]0\,;+\infty[$ هي $]1\,;+\infty[$ الذي يشمل $m$؛ فبم.ق.م يوجد عدد وحيد $x_m > 0$ يحقّق $g'(x_m) = m$. على $]0\,;x_m[$: $f_m'(x) > 0$، وعلى $]x_m\,;+\infty[$: $f_m'(x) < 0$؛ إذن تقبل $f_m$ \textbf{قيمة عظمى وحيدة} عند $x_m$ \textbf{($0{,}35$ ن)}.
+        \end{itemize}
+        \item من أجل $m = \dfrac{5}{4}$: لدينا $m^3 = \dfrac{125}{64}$. نحسب دون آلة حاسبة:
+        $$h\!\left(\frac{1}{2}\right) = \frac{(5/2)^3}{(1/2)(7/2)^2} = \frac{125}{49} > \frac{125}{64} \qquad \text{و} \qquad h(1) = \frac{27}{16} = \frac{108}{64} < \frac{125}{64}.$$
+        بما أنّ $h$ متناقصة تماماً و$h(1) < m^3 < h\!\left(\frac{1}{2}\right)$، نستنتج أنّ $\dfrac{1}{2} < x_{5/4} < 1$ \textbf{($0{,}40$ ن)}.
+        \item حلّ $f_m(x) = 0$ على $[0\,;+\infty[$: العدد $x = 0$ حلّ دوماً. من أجل $x > 0$: $\sqrt[3]{x^3 + 3x^2} = m x$.
+        \begin{itemize}
+            \item إذا $m \le 0$: الطرف الأيسر موجب تماماً والأيمن سالب أو معدوم (لا حلّ موجب).
+            \item إذا $m > 0$: الطرفان موجبان تماماً، فبالتكعيب والقسمة على $x^2 > 0$ نجد $(m^3 - 1)x = 3$.
+            إذا $0 < m \le 1$: $m^3 - 1 \le 0$ (لا حلّ موجب)؛ وإذا $m > 1$: الحلّ الموجب الوحيد هو $x = \dfrac{3}{m^3 - 1}$.
+        \end{itemize}
+        إذن إذا كان $m \le 1$ فـ $S = \{0\}$؛ وإذا كان $m > 1$ فـ $S = \left\{0\,;\dfrac{3}{m^3 - 1}\right\}$ \textbf{($0{,}50$ ن)}.
+    \end{enumerate}
+\end{enumerate}
+\textbf{مفتاح الفكرة:} الانتقال من $g'$ إلى مكعّبها $h = (g')^3$ يحوّل اشتقاق الجذر التكعيبي المعقّد إلى مشتقة دالّة ناطقة بسيطة بسطها $-6(x+2)^2$، ويتيح حصر $x_{5/4}$ بمقارنة كسرين فقط.\\
+\textbf{الفخّ المقصود:} نسيان أنّ $x = 0$ حلّ دوماً قبل القسمة على $x^2$، ثمّ القسمة على $m^3 - 1$ دون فصل الحالة $m = 1$، أو قبول $x = \dfrac{3}{m^3-1}$ السالب لمّا $m < 1$.\\
+\textbf{طريقٌ ثانٍ (للسؤال 3-ب):} كتابة $h(x) = 1 + \dfrac{3x + 8}{x(x+3)^2}$ تجعل اشتقاق الحدّ الكسريّ أسرع وتكشف فوراً $h(x) > 1$ و$\lim_{x\to+\infty} h(x) = 1$.
+%%ENDSOL
+\AcadSolEnd
+\fi
+
+% ======================================================================
+% التمرين الرابع — المسألة الشاملة (07 نقاط)
+% ======================================================================
+\AcadExoHeader{الرابع (المسألة)}{الدّالّةُ الفرديّةُ الأسّيّةُ، الشّريطُ المقاربُ والمناقشةُ الدّورانيّةُ}{07}{المحور: التناظر، شريط مقاربين مائلين، حصر القيمة الحدية، الانعطاف، مناقشة $f(x)=mx$، وعائلة $f_k$}
+%%EXO points=07 title="المسألة: الدالة الفردية الأسية والمناقشة الدورانية وعائلة دوال" idea="دراسة دالة أسية فردية محصورة بين مقاربين متوازيين بحساب دقيق لقيمتها الحدية ثم مناقشة دورانية صارمة عبر التحدب وتحديد العتبة الحرجة للرتابة في عائلة fk"
+\textbf{الجزء الأوّل:} نعتبر الدالّة العددية $f$ المعرّفة على $\mathbb{R}$ بالعبارة:
+$$f(x) = x - 3 + \frac{6}{e^x + 1}$$
+ونسمّي $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد والمتجانس $(O\,;\vec{i},\vec{j})$ حيث $\|\vec{i}\| = \|\vec{j}\| = 1\text{ cm}$.
+
+\textit{(تُعطى القيم المقرّبة عند الحاجة: $\sqrt{3} \approx 1{,}73$، $e^{1{,}3} \approx 3{,}67$، $e^{1{,}4} \approx 4{,}06$، و$e^2 \approx 7{,}39$.)}
+
+\begin{enumerate}
+    \item \textbf{($0{,}75$ ن)} تحقّق أنّه من أجل كلّ $x \in \mathbb{R}$: $f(x) = x + 3 - \dfrac{6e^x}{e^x + 1}$، ثم أثبت أنّ الدالّة $f$ \textbf{فرديّة} على $\mathbb{R}$.
+    \item \textbf{($0{,}75$ ن)} احسب $\lim\limits_{x\to +\infty} f(x)$ و$\lim\limits_{x\to -\infty} f(x)$، واستنتج أنّ المنحنى $(C_f)$ يقبل مستقيمين مقاربين مائلين متوازيين: $(\Delta_1): y = x - 3$ بجوار $+\infty$ و$(\Delta_2): y = x + 3$ بجوار $-\infty$، ثم برهن أنّ $(C_f)$ يقع تماماً داخل الشريط المحدّد بـ $(\Delta_1)$ و$(\Delta_2)$.
+    \item \textbf{($1{,}50$ ن)}
+    \begin{enumerate}
+        \item بيّن أنّه من أجل كلّ $x \in \mathbb{R}$: $f'(x) = \dfrac{e^{2x} - 4e^x + 1}{(e^x + 1)^2}$.
+        \item أثبت أنّ المعادلة $f'(x) = 0$ تقبل في $]0\,;+\infty[$ حلاً وحيداً $\alpha$ يحقّق $e^\alpha = 2 + \sqrt{3}$، وتحقّق أنّ $1{,}3 < \alpha < 1{,}4$، ثم شكّل جدول تغيّرات الدالّة $f$ على كامل $\mathbb{R}$.
+        \item برهن أنّ $f(\alpha) = \alpha - \sqrt{3}$، واستنتج حصراً للعدد $f(\alpha)$ بحدّين مقرّبين إلى $10^{-2}$ (مع مراعاة أنّ $1{,}73 < \sqrt{3} < 1{,}74$).
+    \end{enumerate}
+    \item \textbf{($0{,}50$ ن)} أثبت أنّ المعادلة $f(x) = 0$ تقبل في $]0\,;+\infty[$ حلاً وحيداً $\beta$، وتحقّق أنّ $2 < \beta < 3$.
+\end{enumerate}
+
+\textbf{الجزء الثاني:}
+\begin{enumerate}
+    \setcounter{enumi}{4}
+    \item \textbf{($0{,}75$ ن)} بيّن أنّه من أجل كلّ $x \in \mathbb{R}$: $f''(x) = \dfrac{6e^x(e^x - 1)}{(e^x + 1)^3}$، واستنتج أنّ المبدأ $O(0\,;0)$ هو \textbf{نقطة الانعطاف الوحيدة} للمنحنى $(C_f)$، ثم اكتب معادلة المماس $(T_0)$ عند $O$.
+    \item \textbf{($0{,}75$ ن)} أنشئ بعناية في المعلم $(O\,;\vec{i},\vec{j})$ كلاً من $(\Delta_1)$ و$(\Delta_2)$ و$(T_0)$ والمنحنى $(C_f)$ (بإظهار الذروتين والمماسين الأفقيين عند $-\alpha$ و$\alpha$).
+    \item \textbf{($1{,}25$ ن)} \textbf{(مناقشة دورانية مضبوطة للمعادلة $f(x) = m x$):}
+    \begin{enumerate}
+        \item نعتبر على $[0\,;+\infty[$ الدالّة $N(x) = x f'(x) - f(x)$. ادرس تغيّرات $N$ واستنتج أنّ الدالّة $s(x) = \dfrac{f(x)}{x}$ متزايدة تماماً على $]0\,;+\infty[$، ثم احسب $\lim\limits_{x\to 0^+} s(x)$ و$\lim\limits_{x\to +\infty} s(x)$.
+        \item استنتج بدقّة، حسب قيم الوسيط الحقيقي $m \in \mathbb{R}$، العدد الدقيق لحلول المعادلة $f(x) = m x$ في $\mathbb{R}$.
+    \end{enumerate}
+\end{enumerate}
+
+\textbf{الجزء الثالث:}
+\begin{enumerate}
+    \setcounter{enumi}{7}
+    \item \textbf{($0{,}75$ ن)} من أجل كلّ عدد حقيقي موجب تماماً $k \in ]0\,;+\infty[$، نعرّف الدالّة $f_k$ على $\mathbb{R}$ بـ:
+    $$f_k(x) = x - \frac{k}{2} + \frac{k}{e^x + 1}.$$
+    احسب $f_k'(x)$، ثم عيّن بدقّة مجموعة جميع قيم الوسيط $k > 0$ التي تكون من أجلها الدالّة $f_k$ \textbf{متزايدة تماماً على $\mathbb{R}$} (تحقّق بعناية من القيمة الحدّية $k = 4$).
+\end{enumerate}
+%%ENDEXO
+
+% شريط نهاية الموضوع (يظهر أسفل الصفحة الثالثة في نسخة الموضوع دون حلول)
+\ifdefined\BayanSol
+\else
+\vspace{0.12cm}
+\begin{tcolorbox}[enhanced, colback=acadivory, colframe=acadslate, boxrule=0.85pt, arc=2.5pt,
+                  left=8pt, right=8pt, top=4pt, bottom=4pt, before=\noindent, after=\par]
+    \footnotesize\textbf{\textcolor{acadslate}{\faIcon{feather-alt}\;\; انتهى موضوعُ الاختبار}}
+    \;\textcolor{acadrule}{|}\;
+    \textcolor{acadslate}{تُحرَّر خطواتُ البرهان، شروطُ المبرهنات، ومناقشةُ الحالات الطّرفيّة بوضوحٍ ودقّة.}
+    \hfill
+    \colorbox{acadslate}{\textbf{\scriptsize\textcolor{white}{\;المجموع: 20 / 20\;}}}
+\end{tcolorbox}
+\fi
+
+\ifdefined\BayanSol
+\AcadSolStart{الرابع (المسألة)}{الدّالّةُ الفرديّةُ الأسّيّةُ، الشّريطُ المقاربُ والمناقشةُ الدّورانيّةُ}{07}
+%%SOL
+\textbf{الجزء الأوّل:}
+\begin{enumerate}
+    \item \textbf{الشكل الثاني وفرديّة $f$ ($0{,}75$ ن):}
+    لكلّ $x \in \mathbb{R}$: $x + 3 - \dfrac{6e^x}{e^x + 1} = x + 3 - \dfrac{6(e^x + 1) - 6}{e^x + 1} = x - 3 + \dfrac{6}{e^x + 1} = f(x)$ \textbf{($0{,}35$ ن)}.\\
+    المجموعة $\mathbb{R}$ متناظرة بالنسبة إلى $0$، ولكلّ $x \in \mathbb{R}$:
+    $$f(-x) = -x - 3 + \frac{6}{e^{-x} + 1} = -x - 3 + \frac{6e^x}{e^x + 1} = -\left(x + 3 - \frac{6e^x}{e^x + 1}\right) = -f(x).$$
+    إذن الدالّة $f$ فرديّة على $\mathbb{R}$ (والمبدأ $O(0\,;0)$ مركز تناظر لـ $(C_f)$) \textbf{($0{,}40$ ن)}.
+
+    \item \textbf{النّهايتان والمقاربان المائلان والشريط ($0{,}75$ ن):}
+    \begin{itemize}
+        \item $\lim\limits_{x\to +\infty}\dfrac{6}{e^x + 1} = 0 \implies \lim\limits_{x\to +\infty} f(x) = +\infty$ و$(\Delta_1): y = x - 3$ مقارب مائل عند $+\infty$ \textbf{($0{,}25$ ن)}.
+        \item $\lim\limits_{x\to -\infty}\dfrac{6e^x}{e^x + 1} = 0 \implies \lim\limits_{x\to -\infty} f(x) = -\infty$ و$(\Delta_2): y = x + 3$ مقارب مائل عند $-\infty$ \textbf{($0{,}25$ ن)}.
+        \item لكلّ $x \in \mathbb{R}$: $f(x) - (x - 3) = \dfrac{6}{e^x + 1} > 0$ و$f(x) - (x + 3) = -\dfrac{6e^x}{e^x + 1} < 0$؛ إذن $x - 3 < f(x) < x + 3$: يقع $(C_f)$ تماماً داخل الشريط بين $(\Delta_1)$ و$(\Delta_2)$ \textbf{($0{,}25$ ن)}.
+    \end{itemize}
+
+    \item \textbf{المشتقة، $\alpha$، جدول التغيّرات وحصر $f(\alpha)$ ($1{,}50$ ن):}
+    \begin{enumerate}
+        \item لكلّ $x \in \mathbb{R}$: $f'(x) = 1 - \dfrac{6e^x}{(e^x + 1)^2} = \dfrac{e^{2x} + 2e^x + 1 - 6e^x}{(e^x + 1)^2} = \dfrac{e^{2x} - 4e^x + 1}{(e^x + 1)^2}$ \textbf{($0{,}35$ ن)}.
+        \item نكتب $e^{2x} - 4e^x + 1 = (e^x - 2)^2 - 3 = \big(e^x - (2 - \sqrt{3})\big)\big(e^x - (2 + \sqrt{3})\big)$. على $]0\,;+\infty[$ لدينا $e^x > 1 > 2 - \sqrt{3}$، إذن $f'(x) = 0 \iff e^x = 2 + \sqrt{3}$. لأنّ $x \mapsto e^x$ مستمرّة ومتزايدة تماماً على $[1{,}3\,;1{,}4]$ ومع $e^{1{,}3} \approx 3{,}67 < 3{,}73 \approx 2 + \sqrt{3} < 4{,}06 \approx e^{1{,}4}$، يوجد بم.ق.م حلّ وحيد $\alpha \in ]1{,}3\,;1{,}4[$ \textbf{($0{,}40$ ن)}.\\
+        بالفردية، الجذر الآخر لـ $f'$ هو $-\alpha$ (لأنّ $e^{-\alpha} = \frac{1}{2+\sqrt{3}} = 2 - \sqrt{3}$)، ومنه جدول التغيّرات:
+        \begin{center}
+        \begin{LTR}
+        \begin{tikzpicture}[x=1cm, y=1cm]
+            \draw[thick, black] (0,0) rectangle (10.2, 2.25);
+            \draw[thick, black] (0,1.70) -- (10.2,1.70);
+            \draw[gray] (0,1.15) -- (10.2,1.15);
+            \draw[thick, black] (1.45,0) -- (1.45,2.25);
+            \node[font=\footnotesize\bfseries] at (0.72, 1.98) {$x$};
+            \node[font=\footnotesize\bfseries] at (0.72, 1.42) {$f'(x)$};
+            \node[font=\footnotesize\bfseries, blue] at (0.72, 0.58) {$f(x)$};
+            \node[font=\footnotesize] at (2.05, 1.98) {$-\infty$};
+            \node[font=\footnotesize\bfseries] at (4.35, 1.98) {$-\alpha$};
+            \node[font=\footnotesize\bfseries] at (7.15, 1.98) {$\alpha$};
+            \node[font=\footnotesize] at (9.65, 1.98) {$+\infty$};
+            \node[font=\footnotesize\bfseries, teal] at (3.20, 1.42) {$+$};
+            \node[font=\footnotesize\bfseries] at (4.35, 1.42) {$0$};
+            \node[font=\footnotesize\bfseries, red] at (5.75, 1.42) {$-$};
+            \node[font=\footnotesize\bfseries] at (7.15, 1.42) {$0$};
+            \node[font=\footnotesize\bfseries, teal] at (8.40, 1.42) {$+$};
+            \node[font=\footnotesize] (p1) at (2.05, 0.24) {$-\infty$};
+            \node[font=\footnotesize\bfseries, blue] (p2) at (4.35, 0.94) {$\sqrt{3}-\alpha$};
+            \node[font=\footnotesize\bfseries, blue] (p3) at (7.15, 0.24) {$\alpha-\sqrt{3}$};
+            \node[font=\footnotesize] (p4) at (9.65, 0.94) {$+\infty$};
+            \draw[->, thick, blue] (p1) -- (p2);
+            \draw[->, thick, blue] (p2) -- (p3);
+            \draw[->, thick, blue] (p3) -- (p4);
+        \end{tikzpicture}
+        \end{LTR}
+        \end{center}
+        تشكيل جدول التغيّرات الصحيح على $\mathbb{R}$ \textbf{($0{,}35$ ن)}.
+        \item بما أنّ $e^\alpha = 2 + \sqrt{3}$، نجد $\dfrac{6}{e^\alpha + 1} = \dfrac{6}{3 + \sqrt{3}} = \dfrac{6(3 - \sqrt{3})}{6} = 3 - \sqrt{3}$، ومنه:
+        $$f(\alpha) = \alpha - 3 + (3 - \sqrt{3}) = \alpha - \sqrt{3}. \qquad \textbf{($0{,}20$ ن)}$$
+        من $1{,}3 < \alpha < 1{,}4$ و$-1{,}74 < -\sqrt{3} < -1{,}73$ نجمع فنجد $-0{,}44 < f(\alpha) < -0{,}33$ (القيمة $\approx -0{,}42$) \textbf{($0{,}20$ ن)}.
+    \end{enumerate}
+
+    \item \textbf{وجود ووحدانية $\beta \in ]2\,;3[$ ($0{,}50$ ن):}
+    على $]0\,;\alpha]$ لدينا $f(x) < f(0) = 0$ (لا حلول). على $[\alpha\,;+\infty[$ الدالّة $f$ مستمرّة ومتزايدة تماماً وصورة $[\alpha\,;+\infty[$ هي $[f(\alpha)\,;+\infty[$ الذي يشمل $0$ (لأنّ $f(\alpha) < 0$)؛ فبم.ق.م يوجد حلّ وحيد $\beta \in ]\alpha\,;+\infty[$ \textbf{($0{,}25$ ن)}.\\
+    لدينا $f(2) = -1 + \dfrac{6}{e^2 + 1} \approx -1 + \dfrac{6}{8{,}39} \approx -0{,}28 < 0$ و$f(3) = \dfrac{6}{e^3 + 1} > 0$، ومنه $2 < \beta < 3$ \textbf{($0{,}25$ ن)}.
+
+    \textbf{الجزء الثاني:}
+    \item \textbf{نقطة الانعطاف والمماس عند $O$ ($0{,}75$ ن):}
+    باشتقاق $f'(x) = 1 - \dfrac{6e^x}{(e^x + 1)^2}$:
+    $$f''(x) = -6\frac{e^x(e^x + 1)^2 - 2e^{2x}(e^x + 1)}{(e^x + 1)^4} = \frac{6e^x(e^x - 1)}{(e^x + 1)^3}. \qquad \textbf{($0{,}35$ ن)}$$
+    تنعدم $f''$ وحيداً عند $x = 0$ وتغيّر إشارتها (سالبة على $]-\infty\,;0[$ وموجبة على $]0\,;+\infty[$)، إذن $O(0\,;0)$ نقطة الانعطاف الوحيدة \textbf{($0{,}20$ ن)}.\\
+    لدينا $f'(0) = 1 - \dfrac{6}{4} = -\dfrac{1}{2}$، فمعادلة المماس عند $O$ هي $(T_0): y = -\dfrac{1}{2}x$ \textbf{($0{,}20$ ن)}.
+
+    \item \textbf{الإنشاء البياني ($0{,}75$ ن):}
+    \begin{center}
+    \begin{LTR}
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=11.0cm, height=6.1cm,
+        axis lines=middle,
+        axis line style={->, thick, black},
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-5.5, xmax=5.5, ymin=-3.6, ymax=3.6,
+        xtick={-5,-4,-3,-2,-1,1,2,3,4,5},
+        ytick={-3,-2,-1,1,2,3},
+        grid=both,
+        grid style={gray!30, thin},
+        tick label style={font=\scriptsize}
+    ]
+        % المقاربان المائلان (Delta1): y=x-3 و (Delta2): y=x+3
+        \addplot[orange, thick, dashed, domain=-0.4:5.3, samples=2] {x - 3};
+        \addplot[orange, thick, dashed, domain=-5.3:0.4, samples=2] {x + 3};
+        % المماس المخترق (T0): y = -0.5x
+        \addplot[teal, thick, dashed, domain=-4.2:4.2, samples=2] {-0.5*x};
+        % المنحنى (Cf)
+        \addplot[blue, very thick, domain=-5.3:5.3, samples=110] {x - 3 + 6/(exp(x) + 1)};
+        % مماسان أفقيان عند الذروتين (-alpha ; 0.415) و (alpha ; -0.415)
+        \draw[red, very thick] (axis cs:-2.15,0.415) -- (axis cs:-0.48,0.415);
+        \draw[red, very thick] (axis cs:0.48,-0.415) -- (axis cs:2.15,-0.415);
+        \filldraw[red] (axis cs:-1.317,0.415) circle (1.8pt);
+        \filldraw[red] (axis cs:1.317,-0.415) circle (1.8pt);
+        \filldraw[black] (axis cs:0,0) circle (1.9pt);
+        % التسميات دون أي تراكب
+        \node[orange, font=\scriptsize\bfseries] at (axis cs:4.55, 0.78) {$(\Delta_1)$};
+        \node[orange, font=\scriptsize\bfseries] at (axis cs:-4.55, -0.78) {$(\Delta_2)$};
+        \node[teal, font=\scriptsize\bfseries] at (axis cs:3.65, -2.35) {$(T_0)$};
+        \node[blue, font=\scriptsize\bfseries] at (axis cs:4.45, 2.25) {$(C_f)$};
+    \end{axis}
+    \end{tikzpicture}
+    \end{LTR}
+    \end{center}
+    إنشاء $(\Delta_1)$ و$(\Delta_2)$ و$(T_0)$ \textbf{($0{,}30$ ن)}، والمنحنى $(C_f)$ مع الذروتين والتناظر المركزي \textbf{($0{,}45$ ن)}.
+
+    \item \textbf{المناقشة الدورانية المضبوطة ($1{,}25$ ن):}
+    \begin{enumerate}
+        \item على $[0\,;+\infty[$: $N'(x) = f'(x) + x f''(x) - f'(x) = x f''(x) > 0$ لكلّ $x > 0$؛ فـ $N$ متزايدة تماماً على $[0\,;+\infty[$ ومع $N(0) = 0$ نجد $N(x) > 0$ لكلّ $x > 0$.\\
+        ومنه $s'(x) = \dfrac{x f'(x) - f(x)}{x^2} = \dfrac{N(x)}{x^2} > 0$ لكلّ $x > 0$: الدالّة $s$ متزايدة تماماً على $]0\,;+\infty[$ \textbf{($0{,}45$ ن)}.\\
+        النّهايتان: $\lim\limits_{x\to 0^+} s(x) = \lim\limits_{x\to 0^+}\dfrac{f(x) - f(0)}{x - 0} = f'(0) = -\dfrac{1}{2}$، و$\lim\limits_{x\to +\infty} s(x) = \lim\limits_{x\to +\infty}\left(1 - \dfrac{3}{x} + \dfrac{6}{x(e^x + 1)}\right) = 1$ \textbf{($0{,}30$ ن)}.
+        \item العدد $x = 0$ حلّ دوماً لـ $f(x) = m x$. ولأنّ $f$ فرديّة، إذا كان $x > 0$ حلاً فـ $(-x)$ حلّ أيضاً. على $]0\,;+\infty[$ المعادلة تكافئ $s(x) = m$؛ ولأنّ $s$ مستمرّة ومتزايدة تماماً وصورة $]0\,;+\infty[$ هي $\left]-\dfrac{1}{2}\,;1\right[$:
+        \begin{itemize}
+            \item إذا $m \in \left]-\dfrac{1}{2}\,;1\right[$: يوجد حلّ موجب وحيد ونظيره السالب مع $0$، أي \textbf{ثلاثة حلول متمايزة} في $\mathbb{R}$.
+            \item إذا $m \in \left]-\infty\,;-\dfrac{1}{2}\right] \cup [1\,;+\infty[$: لا يوجد حلّ غير معدوم، أي \textbf{حلّ وحيد} هو $x = 0$. \hfill \textbf{($0{,}50$ ن)}
+        \end{itemize}
+    \end{enumerate}
+
+    \textbf{الجزء الثالث:}
+    \item \textbf{العتبة الحرجة $k = 4$ في العائلة $f_k$ ($0{,}75$ ن):}
+    لكلّ $x \in \mathbb{R}$:
+    $$f_k'(x) = 1 - \frac{k e^x}{(e^x + 1)^2} = \frac{e^{2x} + (2 - k)e^x + 1}{(e^x + 1)^2} = \frac{(e^x - 1)^2 + (4 - k)e^x}{(e^x + 1)^2}. \qquad \textbf{($0{,}30$ ن)}$$
+    \begin{itemize}
+        \item إذا كان $0 < k < 4$: $4 - k > 0 \implies f_k'(x) > 0$ لكلّ $x \in \mathbb{R} \implies f_k$ متزايدة تماماً على $\mathbb{R}$.
+        \item إذا كان $k = 4$: $f_4'(x) = \dfrac{(e^x - 1)^2}{(e^x + 1)^2} \ge 0$ ولا تنعدم إلّا عند النقطة المعزولة $x = 0$؛ إذن $f_4$ \textbf{متزايدة تماماً على $\mathbb{R}$} أيضاً!
+        \item إذا كان $k > 4$: لدينا $f_k'(0) = \dfrac{4 - k}{4} < 0$، فبالاستمرارية تكون $f_k' < 0$ على مجال مفتوح يشمل $0$، إذن $f_k$ ليست متزايدة على $\mathbb{R}$.
+    \end{itemize}
+    ومنه المجموعة المطلوبة هي $k \in ]0\,;4]$ \textbf{($0{,}45$ ن)}.
+\end{enumerate}
+\textbf{مفتاح الفكرة:} تقاطع إشارة $f''$ الثابتة على $]0\,;+\infty[$ مع الفردية يحوّل المناقشة الدورانية الشائكة إلى رتابة تامّة لـ $s(x) = f(x)/x$؛ وإكمال المربّع $(e^x-1)^2 + (4-k)e^x$ يكشف العتبة $k = 4$ في سطر واحد.\\
+\textbf{الفخّ المقصود:} إقصاء القيمة $k = 4$ في السؤال 8 بكتابة $]0\,;4[$ بدل $]0\,;4]$ رغم أنّ انعدام المشتقة عند نقطة وحيدة معزولة لا يُخلّ بالرتابة التامّة؛ والظنّ أنّ $m = -\frac{1}{2}$ يعطي تقاطعاً غير الصفر.\\
+\textbf{طريقٌ ثانٍ (للعتبة $k \le 4$ في السؤال 8):} نلاحظ أنّ $f_k'(x) \ge 0 \iff k \le \dfrac{(e^x + 1)^2}{e^x} = e^x + e^{-x} + 2$. وبما أنّ $e^x + e^{-x} \ge 2$ لكلّ $x \in \mathbb{R}$ (لأنّ $(e^{x/2}-e^{-x/2})^2 \ge 0$) مع التساوي عند $x = 0$ فقط، فإنّ القيمة الصغرى هي $4$، ومنه $k \in ]0\,;4]$.
+%%ENDSOL
+\AcadSolEnd
+\fi
+
+\end{document}

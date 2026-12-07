@@ -1,0 +1,180 @@
+\documentclass[moderne]{bayan-exam}
+\theme[0EA5E9]{1E293B}
+\etablissement{ثانوية .........................}
+\enseignant{الأستاذ(ة) .........................}
+\anneescolaire{2026/2025}
+\niveau{3 علوم تجريبية}
+\duree{ساعة واحدة}
+\titre{الفرض المحروس الأول للفصل الأول في مادة الرياضيات}
+
+\begin{document}
+\newgeometry{top=1.65cm,bottom=1.5cm,left=1.35cm,right=1.35cm,footskip=0.75cm,headheight=14pt,headsep=8pt}
+\makeatletter
+\AddToHook{shipout/background}{\put(0,0){\begin{tikzpicture}[remember picture,overlay]
+  \draw[bxaccent,line width=1.1pt] ([xshift=0.9cm,yshift=-1.5cm]current page.north west) --
+    ([xshift=0.9cm,yshift=-0.9cm]current page.north west) -- ([xshift=1.5cm,yshift=-0.9cm]current page.north west);
+  \draw[bxaccent,line width=1.1pt] ([xshift=-0.9cm,yshift=1.5cm]current page.south east) --
+    ([xshift=-0.9cm,yshift=0.9cm]current page.south east) -- ([xshift=-1.5cm,yshift=0.9cm]current page.south east);
+  \draw[bxmain!30,line width=0.5pt] ([xshift=0.9cm,yshift=-0.9cm]current page.north east) -- ([xshift=-0.9cm,yshift=-0.9cm]current page.north east);
+\end{tikzpicture}}}
+\def\bx@entete@moderne{%
+  \begin{tcolorbox}[enhanced,colback=bxmain!4,frame hidden,boxrule=0pt,sharp corners,
+      left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,borderline north={2.5pt}{0pt}{bxmain},borderline south={1pt}{0pt}{bxaccent}]
+    \begin{minipage}[c]{\dimexpr\linewidth-1.9cm\relax}
+      {\footnotesize\color{bxmain!80}\bx@republique\ — \bx@ministere}\par\vspace{2pt}
+      {\Large\bfseries\color{bxmain}\bx@fulltitle\par}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{1.6cm}\centering
+      \tikz\node[circle,draw=bxaccent,line width=1.2pt,fill=bxmain,text=white,minimum size=1.15cm,font=\bfseries\small]{\bx@RL{3AS}};
+    \end{minipage}\par\vspace{3pt}
+    \renewcommand\arraystretch{1.18}\small
+    \begin{tabularx}{\linewidth}{>{\hsize=1.25\hsize}XX>{\hsize=.75\hsize}X}\bx@inforows{}\end{tabularx}
+  \end{tcolorbox}\vspace{2pt}}
+\def\bx@modtitle#1#2{%
+  \leavevmode
+  \tikz[baseline=(t.base)]\node[draw=bxaccent,line width=0.9pt,fill=bxmain,text=white,rounded corners=0.6mm,
+    inner xsep=6pt,inner ysep=2.3pt,font=\bfseries](t){\bx@RL{\bx@lblexo\ \bx@ordinal{\value{bxexo}}}};%
+  \IfValueT{#1}{\IfStrEq{#1}{}{}{\ \tikz[baseline=(p.base)]\node[draw=bxaccent,line width=0.9pt,fill=bxaccent!10,
+    text=bxmain,rounded corners=1.2mm,inner xsep=5pt,inner ysep=2pt,font=\small\bfseries](p){\bx@RL{\bx@pts{#1}}};}}%
+  \IfValueT{#2}{\ {\color{bxmain}\bfseries #2}}%
+  \ {\color{bxaccent!55}\leaders\hrule height 0.9pt\hfill\kern0pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\color{bxmain}\bx@titre\ — \bx@niveau\fi}
+\renewcommand\headrule{\ifnum\value{page}>1 {\color{bxmain!40}\hrule height 0.5pt}\fi}
+\makeatother
+\entete
+
+\begin{exercice}[8][دالة جذرية ومقاربان مائلان وتناظر]
+نعتبر الدالة $g$ المعرّفة على $\R$ بـ: \ $g(x)=\sqrt{x^2-4x+7}$، وليكن $(C_g)$ تمثيلها البياني في معلم متعامد ومتجانس $\repere$.
+\begin{questions}
+  \item تحقّق أنّه من أجل كل $x\in\R$: \ $x^2-4x+7=(x-2)^2+3$، ثم احسب $\lim\limits_{x\to -\infty} g(x)$ و $\lim\limits_{x\to +\infty} g(x)$.
+  \item بيّن أن المستقيم $(\Delta_1):\ y=x-2$ مقارب مائل لـ $(C_g)$ بجوار $+\infty$، وأن $(\Delta_2):\ y=-x+2$ مقارب مائل لـ $(C_g)$ بجوار $-\infty$، وحدّد وضعية $(C_g)$ بالنسبة إليهما.
+  \item أثبت أن المستقيم ذا المعادلة $x=2$ محور تناظر للمنحنى $(C_g)$.
+  \item احسب $g'(x)$، ثم شكّل جدول تغيّرات $g$ واستنتج قيمتها الحدية الصغرى.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $(x-2)^2+3=x^2-4x+4+3=x^2-4x+7>0$ دوماً، فالدالة معرّفة على $\R$.\\
+    بما أن $\lim\limits_{x\to\pm\infty}(x^2-4x+7)=+\infty$، فإن $\lim\limits_{x\to -\infty} g(x)=\lim\limits_{x\to +\infty} g(x)=+\infty$. \pts{1.5}
+    \item بجوار $+\infty$ ($x>2$):
+    \[
+      \begin{aligned}
+        &g(x)-(x-2) = \sqrt{(x-2)^2+3}-(x-2) \\
+        &\quad = \frac{3}{\sqrt{(x-2)^2+3}+(x-2)}\xrightarrow[x\to+\infty]{} 0,
+      \end{aligned}
+    \]
+    إذن $(\Delta_1):\ y=x-2$ مقارب مائل لـ $(C_g)$ بجوار $+\infty$.\\
+    بجوار $-\infty$ ($x<2$):
+    \[
+      \begin{aligned}
+        &g(x)-(-x+2) = \sqrt{(x-2)^2+3}+(x-2) \\
+        &\quad = \frac{3}{\sqrt{(x-2)^2+3}-(x-2)}\xrightarrow[x\to-\infty]{} 0,
+      \end{aligned}
+    \]
+    إذن $(\Delta_2):\ y=-x+2$ مقارب مائل لـ $(C_g)$ بجوار $-\infty$.\\
+    من أجل كل $x\in\R$: $g(x)=\sqrt{(x-2)^2+3}>|x-2|$، ومنه $(C_g)$ يقع تماماً فوق المستقيمين $(\Delta_1)$ و $(\Delta_2)$. \pts{2.5}
+    \item المجموعة $\R$ متناظرة بالنسبة إلى $2$، ومن أجل كل $x\in\R$:
+    \[
+      \begin{aligned}
+        g(4-x) &= \sqrt{((4-x)-2)^2+3} \\
+        &= \sqrt{(2-x)^2+3}=\sqrt{(x-2)^2+3}=g(x).
+      \end{aligned}
+    \]
+    ومنه المستقيم $x=2$ محور تناظر للمنحنى $(C_g)$. \pts{1.5}
+    \item $g$ قابلة للاشتقاق على $\R$ لأن $x^2-4x+7>0$ دوماً، ومشتقتها:
+    \[
+      g'(x)=\frac{2x-4}{2\sqrt{x^2-4x+7}}=\frac{x-2}{\sqrt{x^2-4x+7}}.
+    \]
+    إشارة $g'(x)$ من إشارة $x-2$: متناقصة تماماً على $]-\infty;2]$ ومتزايدة تماماً على $[2;+\infty[$، وقيمتها الحدية الصغرى هي $g(2)=\sqrt{3}$.
+    \begin{figltr}
+    \begin{tikzpicture}[scale=0.75]
+      \tkzTabInit[lgt=1.5,espcl=2.2]{$x$/0.7,$g'(x)$/0.7,$g(x)$/1.5}{$-\infty$,$2$,$+\infty$}
+      \tkzTabLine{,-,z,+,}
+      \tkzTabVar{+/$+\infty$,-/$\sqrt{3}$,+/$+\infty$}
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{2.5}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[12][دراسة دالة كسرية بمقام تربيعي]
+لتكن $f$ الدالة المعرّفة على $\R\setminus\{-1\}$ بـ: \ $f(x)=\dfrac{x^2+4x+5}{(x+1)^2}$، وليكن $(C_f)$ تمثيلها البياني في معلم متعامد ومتجانس $\repere$.
+\begin{questions}
+  \item احسب نهايات $f$ عند أطراف مجموعة التعريف، ثم فسّر النتائج هندسياً.
+  \item بيّن أنّه من أجل كل $x\neq -1$: \ $f'(x)=\dfrac{-2(x+3)}{(x+1)^3}$، ثم ادرس إشارة $f'(x)$ وشكّل جدول تغيّرات $f$.
+  \item عيّن نقطة تقاطع $(C_f)$ مع المقارب الأفقي، ثم ادرس الوضعية النسبية لـ $(C_f)$ بالنسبة إلى هذا المقارب.
+  \item اكتب معادلة المماس $(T)$ للمنحنى $(C_f)$ عند النقطة ذات الفاصلة $0$.
+  \item ارسم المستقيمات المقاربة، المماس $(T)$ والمنحنى $(C_f)$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $\lim\limits_{x\to -\infty} f(x)=\lim\limits_{x\to +\infty} f(x)=\lim\limits_{x\to\pm\infty}\dfrac{x^2}{x^2}=1$: المستقيم ذو المعادلة $y=1$ مقارب أفقي لـ $(C_f)$ بجوار $-\infty$ و $+\infty$.\\
+    عند $-1$: البسط يؤول إلى $(-1)^2+4(-1)+5=2>0$ والمقام $(x+1)^2\to 0^+$، ومنه $\lim\limits_{x\to -1} f(x)=+\infty$: المستقيم $x=-1$ مقارب عمودي لـ $(C_f)$. \pts{2}
+    \item من أجل كل $x\neq -1$:
+    \[
+      \begin{aligned}
+        f'(x) &= \frac{(2x+4)(x+1)^2-2(x+1)(x^2+4x+5)}{(x+1)^4} \\
+        &= \frac{(2x+4)(x+1)-2(x^2+4x+5)}{(x+1)^3} \\
+        &= \frac{-2x-6}{(x+1)^3}=\frac{-2(x+3)}{(x+1)^3}.
+      \end{aligned}
+    \]
+    لدينا $f'(x)=0 \iff x=-3$ مع $f(-3)=\dfrac{9-12+5}{(-2)^2}=\dfrac{1}{2}$.\\
+    تتغيّر إشارة $f'(x)$ كالآتي: موجبة على $]-3;-1[$ وسالبة على $]-\infty;-3[\cup]-1;+\infty[$.
+    \begin{figltr}
+    \begin{tikzpicture}[scale=0.72]
+      \tkzTabInit[lgt=1.5,espcl=2.0]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.6}{$-\infty$,$-3$,$-1$,$+\infty$}
+      \tkzTabLine{,-,z,+,d,-,}
+      \tkzTabVar{+/$1$,-/$\frac{1}{2}$,+D+/$+\infty$/$+\infty$,-/$1$}
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{3}
+    \item نحسب الفرق:
+    \[
+      f(x)-1=\frac{x^2+4x+5-(x^2+2x+1)}{(x+1)^2}=\frac{2(x+2)}{(x+1)^2}.
+    \]
+    ينعدم الفرق عند $x=-2$، ومنه $(C_f)$ يقطع المقارب $y=1$ في النقطة $A(-2;1)$.\\
+    إشارة الفرق من إشارة $x+2$: $(C_f)$ تحت $y=1$ على $]-\infty;-2[$ وفوقه على $]-2;-1[\cup]-1;+\infty[$. \pts{2}
+    \item $f(0)=5$ و $f'(0)=\dfrac{-2(3)}{1^3}=-6$، ومنه معادلة المماس عند $x_0=0$:
+    \[
+      (T):\ y=-6x+5.
+    \]
+    \pts{2}
+    \item التمثيل البياني:
+    \begin{figltr}
+    \begin{tikzpicture}
+    \begin{axis}[
+      width=10.0cm, height=6.6cm,
+      axis lines=middle,
+      xmin=-6, xmax=3.5,
+      ymin=-0.5, ymax=6.5,
+      grid=both,
+      grid style={bxgrid!50, dashed},
+      tick label style={font=\scriptsize},
+      xlabel={$x$}, ylabel={$y$},
+      xlabel style={at={(ticklabel* cs:1)}, anchor=north west},
+      ylabel style={at={(ticklabel* cs:1)}, anchor=south west},
+      xtick={-5,-4,-3,-2,-1,0,1,2,3},
+      ytick={0,1,2,3,4,5,6},
+      restrict y to domain=-1:7
+    ]
+      \addplot[dashed, thick, bxaccent, domain=-6:3.5] {1};
+      \node[bxaccent, font=\scriptsize] at (axis cs:2.8,1.3) {$y=1$};
+      \draw[dashed, thick, gray] (axis cs:-1,-0.5) -- (axis cs:-1,6.5);
+      \addplot[thick, bxsol, domain=-0.25:0.9] {-6*x+5};
+      \node[bxsol, font=\scriptsize] at (axis cs:0.65,2.4) {$(T)$};
+      \addplot[very thick, bxmain, domain=-6:-1.58, samples=100] {(x^2+4*x+5)/((x+1)^2)};
+      \addplot[very thick, bxmain, domain=-0.38:3.5, samples=100] {(x^2+4*x+5)/((x+1)^2)};
+      \addplot[only marks, mark=*, mark size=1.8pt, bxpts] coordinates {(-3,0.5) (-2,1) (0,5)};
+      \node[above left, font=\scriptsize] at (axis cs:-3,0.6) {$\left(-3;\frac{1}{2}\right)$};
+      \node[above left, font=\scriptsize] at (axis cs:-2,1) {$A$};
+      \node[bxmain, font=\small\bfseries] at (axis cs:1.8,2.2) {$(C_f)$};
+    \end{axis}
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{3}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

@@ -1,0 +1,301 @@
+% مكتبة البيان للمواضيع — سلسلة تمارين: التمارين الهجينة في الحسابيات — صرّف بـ XeLaTeX
+\documentclass[moderne,serie]{bayan-exam}
+
+\etablissement{ثانوية الخنساء — ولاية تيزي وزو}
+\enseignant{الأستاذة: رويبح رقية}
+\anneescolaire{2026/2025}
+\niveau{3 رياضيات / تقني رياضي}
+\axe{الحساب — التعداد، المتتاليات، الموافقات والتشفير}
+\titre{سلسلة تمارين: التمارين الهجينة في الحسابيات}
+
+\begin{document}
+\entete
+
+\begin{exercice}[][التعداد الثماني وقابلية القسمة على 21]
+ليكن العدد $N = \overline{4x5y}^{(8)}$ المكتوب في الأساس $8$ حيث $x$ و $y$ رقمان في هذا الأساس. عيّن جميع الثنائيات $(x, y)$ التي يكون من أجلها $N$ قابلاً للقسمة على $21$.
+\begin{solution}
+لدينا $x, y \in \{0, 1, \dots, 7\}$، ومنه حصر المجموع: $\mathbf{0 \le x + y \le 14}$. ننشر $N = 4(8^3) + x(8^2) + 5(8) + y$:
+\begin{itemize}
+\item \textbf{بترديد $7$:} لدينا $8 \equiv 1\,[7] \implies N \equiv 4 + x + 5 + y = x + y + 9 \equiv x + y + 2\,[7]$.\\
+إذن: $7 \mid N \iff x + y + 2 \equiv 0\,[7] \iff \mathbf{x + y \equiv 5\,[7]}$.
+\item \textbf{بترديد $3$:} لدينا $8 \equiv -1\,[3] \implies N \equiv 4(-1) + x(1) + 5(-1) + y = x + y - 9 \equiv x + y\,[3]$.\\
+إذن: $3 \mid N \iff \mathbf{x + y \equiv 0\,[3]}$.
+\end{itemize}
+نبحث عن قيم $S = x + y \in [0, 14]$ التي تحقق الشرطين معاً: قيم $S \equiv 5\,[7]$ هي $\{5, 12\}$. القيمة الوحيدة المضاعفة لـ $3$ هي $\mathbf{x + y = 12}$!\\
+الثنائيات من $\{0,\dots,7\}^2$ التي مجموعها $12$ هي: $\mathbf{(5, 7)}$ ($N=2415$)، $\mathbf{(6, 6)}$ ($N=2478$)، و $\mathbf{(7, 5)}$ ($N=2541$).
+
+\tadhkir{\textbf{تفكيك القاسم إلى عاملين أوليين فيما بينهما:} بما أن $21 = 3 \times 7$ و $\mathrm{PGCD}(3, 7) = 1$، فإن $\mathbf{21 \mid N \iff (7 \mid N \;\text{و}\; 3 \mid N)}$. ولاحظ جمال الأساس $8$: $8 \equiv 1\,[7]$ و $8 \equiv -1\,[3]$!}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الأحاديات في التعداد الثلاثي والمتتاليات]
+من أجل كل $n \in \mathbb{N}^*$، نعتبر العدد المكتوب في الأساس $3$ بـ $n$ رقماً كلها تساوي $1$: $\mathbf{A_n = \overline{\underbrace{11\dots 1}_{n \text{ مرة}}}^{(3)}}$.
+\begin{questions}
+\item أثبت باستعمال مجموع حدود متتالية هندسية أن $2 A_n = 3^n - 1$.
+\item ادرس بواقي قسمة $3^n$ على $5$، ثم عيّن قيم $n \in \mathbb{N}^*$ التي يكون من أجلها $A_n$ قابلاً للقسمة على $5$.
+\end{questions}
+\begin{solution}
+\textbf{1. علاقة المتتالية الهندسية:}
+بنشر $A_n$ في الأساس $3$ نجد مجموع $n$ حداً لمتتالية هندسية أساسها $3$ وحدها الأول $1$:
+\[A_n = 1 + 3 + 3^2 + \dots + 3^{n-1} = \frac{3^n - 1}{3 - 1} = \frac{3^n - 1}{2} \implies \mathbf{2 A_n = 3^n - 1}\]
+
+\textbf{2. قابلية قسمة $A_n$ على $5$:}
+بواقي $3^n$ بترديد $5$: $3^0 \equiv 1$، $3^1 \equiv 3$، $3^2 \equiv 4$، $3^3 \equiv 2$، $\mathbf{3^4 \equiv 1\,[5]}$ (دورية بدور $4$).\\
+نلاحظ أن $A_n \equiv 0\,[5] \iff 2 A_n \equiv 0\,[5]$ (لأن الضرب في $3$ يعطي $6A_n \equiv A_n\,[5]$). ومنه:
+\[5 \mid A_n \iff 3^n - 1 \equiv 0\,[5] \iff 3^n \equiv 1\,[5] \iff \mathbf{n = 4k \;\; (k \in \mathbb{N}^*)}\]
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][متتالية تراجعية وقابلية القسمة على 12]
+لتكن المتتالية $(u_n)$ المعرفة على $\mathbb{N}$ بـ: $u_0 = 2$ ومن أجل كل $n \in \mathbb{N}$، $u_{n+1} = 5u_n - 4$.
+\begin{questions}
+\item برهن بالتراجع أنه من أجل كل $n \in \mathbb{N}$: $\mathbf{u_n = 5^n + 1}$.
+\item عيّن حسب شفعية $n$ باقي قسمة $u_n$ على $6$، واستنتج قيم $n$ التي تجعل $6 \mid u_n$.
+\item عيّن باقي القسمة الإقليدية للعدد $u_{2026}$ على $12$.
+\end{questions}
+\begin{solution}
+\textbf{1. البرهان بالتراجع:}
+من أجل $n=0$: $5^0 + 1 = 2 = u_0$ (صحيحة). نفرض أن $u_n = 5^n + 1$، فنجد:
+\[u_{n+1} = 5(5^n + 1) - 4 = 5^{n+1} + 5 - 4 = \mathbf{5^{n+1} + 1} \quad \text{(صحيحة لكل $n \in \mathbb{N}$).}\]
+
+\textbf{2. باقي $u_n$ على $6$:}
+لدينا $5 \equiv -1\,[6] \implies u_n = 5^n + 1 \equiv (-1)^n + 1\,[6]$.
+\begin{itemize}
+\item إذا كان $n$ \textbf{زوجياً}: $u_n \equiv 1 + 1 = 2\,[6]$ (الباقي $2$).
+\item إذا كان $n$ \textbf{فردياً}: $u_n \equiv -1 + 1 = 0\,[6]$ (الباقي $0$، أي $6 \mid u_n$ لكل $n$ فردي!).
+\end{itemize}
+
+\textbf{3. باقي $u_{2026}$ على $12$:}
+لدينا $5^2 = 25 = 2(12) + 1 \equiv 1\,[12]$. ومنه $5^{2026} = (5^2)^{1013} \equiv 1^{1013} = 1\,[12]$. إذن $u_{2026} \equiv 1 + 1 = \mathbf{2}\,[12]$ (الباقي $2$).
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تعيين أرقام عدد مجهول في الأساس 6]
+ليكن العدد الطبيعي $N = \overline{1a0b}^{(6)}$ في الأساس $6$ مع $b \neq 0$. عيّن $N$ في النظام العشري إذا علمت أن:
+\begin{questions}
+  \item $N$ عدد زوجي.
+  \item $(b + 1)$ يقسم $6$.
+  \item باقي قسمة $N$ على $5$ هو $2$.
+\end{questions}
+\begin{solution}
+لدينا $a \in \{0,1,2,3,4,5\}$ و $b \in \{1,2,3,4,5\}$، وبالنشر: $\mathbf{N = 6^3 + 6^2 a + b = 216 + 36a + b}$.
+\begin{questions}
+\item بما أن $216 + 36a$ زوجي دوماً، فإن $N$ زوجي $\iff b$ زوجي $\implies \mathbf{b \in \{2, 4\}}$.
+\item بما أن $(b + 1) \mid 6$: لو كان $b=4$ فإن $5 \nmid 6$ (مرفوض)؛ أما $b=2$ فيعطي $3 \mid 6$ (مقبول!). إذن $\mathbf{b = 2}$ وحيد.
+\item بترديد $5$: لدينا $6 \equiv 1\,[5] \implies N \equiv 1 + a + 0 + b = a + 3\,[5]$. ومن الشرط $N \equiv 2\,[5]$:
+\[a + 3 \equiv 2\,[5] \implies a \equiv -1 \equiv 4\,[5] \implies \mathbf{a = 4} \quad (\text{لأن } 0 \le a \le 5)\]
+\end{questions}
+ومنه العدد الوحيد هو: $N = \overline{1402}^{(6)} = 216 + 144 + 2 = \mathbf{362}$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][استحالة المربع التام لكثير حدود]
+نعتبر من أجل كل $n \in \mathbb{Z}$ العدد $P(n) = n^3 + 3n^2 + 2n + 5$.
+\begin{questions}
+\item حلّل العبارة $n^3 + 3n^2 + 2n$ واستنتج باقي القسمة الإقليدية للعدد $P(n)$ على $6$.
+\item هل يوجد عدد صحيح $n$ بحيث يكون $P(n)$ مربعاً تاماً؟ علّل إجابتك.
+\end{questions}
+\begin{solution}
+\textbf{1. التحليل والباقي على $6$:}
+\[P(n) = n(n^2 + 3n + 2) + 5 = \mathbf{n(n + 1)(n + 2) + 5}\]
+الجداء $n(n+1)(n+2)$ هو جداء $3$ أعداد صحيحة متتالية، فهو يقبل القسمة على $2$ وعلى $3$ معاً، ومنه يقبل القسمة على $6$. إذن $\mathbf{P(n) \equiv 5\,[6]}$، وباقي قسمة $P(n)$ على $6$ هو دوماً $\mathbf{5}$.
+
+\textbf{2. استحالة أن يكون $P(n)$ مربعاً تاماً:}
+نفرض جدلاً وجود $k \in \mathbb{Z}$ بحيث $P(n) = k^2$. من $P(n) \equiv 5\,[6]$ نستنتج أن $k^2 \equiv 5 \equiv 2\,[3]$.\\
+لكن بواقي $k^2$ بترديد $3$ هي فقط: $0^2 \equiv 0$ و $(\pm 1)^2 \equiv 1\,[3]$ (أي لا توافق أبداً $2$ بترديد $3$!). تناقض، ومنه \textbf{لا يوجد أي عدد صحيح $n$} يجعل $P(n)$ مربعاً تاماً.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][متتالية تراجعية ونظام التعداد والقسمة]
+لتكن المتتالية $(u_n)$ المعرفة على $\mathbb{N}$ بـ: $u_0 = 2$ ومن أجل كل $n \in \mathbb{N}$: $u_{n+1} = 7u_n + 6$.
+\begin{questions}
+\item نضع $v_n = u_n + 1$. أثبت أن $(v_n)$ هندسية، ثم استنتج عبارة $u_n$ بدلالة $n$.
+\item اكتب $u_n$ ($n \ge 1$) في نظام التعداد ذي الأساس $7$.
+\item عيّن حسب قيم $n$ رقم الآحاد العشري للعدد $u_n$، واستنتج قيم $n$ التي يكون من أجلها $10 \mid u_n$.
+\item نضع $S_n = \sum_{k=0}^{n-1} u_k$ ($n \ge 1$). أثبت أن $2S_n = 7^n - 2n - 1$، ثم عيّن قيم $n$ بحيث $3 \mid S_n$.
+\end{questions}
+\begin{solution}
+\textbf{1. عبارة الحد العام:}
+\begin{align*}
+v_{n+1} &= u_{n+1} + 1 = 7u_n + 7 \\
+&= 7(u_n + 1) = 7v_n
+\end{align*}
+ومنه $(v_n)$ هندسية أساسها $q = 7$ وحدها الأول $v_0 = 3$. إذن $v_n = 3 \cdot 7^n$، وبالتالي:
+\[\mathbf{u_n = 3 \cdot 7^n - 1}\]
+
+\textbf{2. كتابة $u_n$ في الأساس $7$ ($n \ge 1$):} نفكّك $3 \cdot 7^n - 1$:
+\begin{align*}
+u_n &= 2 \cdot 7^n + (7^n - 1) \\
+&= 2 \cdot 7^n + 6(7^{n-1} + \dots + 7 + 1) \\
+&= \mathbf{\overline{2\underbrace{66\dots 6}_{n \text{ مرة}}}^{(7)}}
+\end{align*}
+
+\textbf{3. رقم الآحاد العشري (الموافقة بترديد $10$):}
+بما أن $7^0 \equiv 1$، $7^1 \equiv 7$، $7^2 = 49 \equiv 9$، $7^3 \equiv 3$، و $\mathbf{7^4 \equiv 1\,[10]}$ (دورية بدور $4$):
+\begin{itemize}
+\item من أجل $n = 4k$: $u_n \equiv 3(1) - 1 = \mathbf{2\,[10]}$.
+\item $n = 4k+1$: $u_n \equiv 3(7) - 1 = 20 \equiv \mathbf{0\,[10]}$.
+\item $n = 4k+2$: $u_n \equiv 3(9) - 1 = 26 \equiv \mathbf{6\,[10]}$.
+\item $n = 4k+3$: $u_n \equiv 3(3) - 1 = 8 \equiv \mathbf{8\,[10]}$.
+\end{itemize}
+إذن $10 \mid u_n \iff \mathbf{n = 4k + 1}$ ($k \in \mathbb{N}$).
+
+\textbf{4. المجموع $S_n$ وقابلية قسمته على $3$:}
+\begin{align*}
+S_n &= \sum_{k=0}^{n-1}(3 \cdot 7^k - 1) \\
+&= 3 \cdot \frac{7^n - 1}{7 - 1} - n = \frac{7^n - 1}{2} - n
+\end{align*}
+بالضرب في $2$ نجد مباشرة: $\mathbf{2S_n = 7^n - 2n - 1}$.
+بترديد $3$: لدينا $7 \equiv 1\,[3] \implies 7^n \equiv 1\,[3]$، ومنه:
+\[2S_n \equiv 1 - 2n - 1 = -2n \pmod{3}\]
+بضرب الطرفين في $2$ (لأن $4 \equiv 1\,[3]$): $S_n \equiv -n\,[3]$.
+إذن: $\mathbf{3 \mid S_n \iff 3 \mid n}$ (أي $n = 3p,\; p \in \mathbb{N}^*$).
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][التشفير التآلفي بترديد 26 والنقاط الصامدة]
+نُرقّم الحروف اللاتينية من $A=0$ إلى $Z=25$، ونُشفّر كل حرف رقمه $x$ إلى حرف رقمه $y \in \{0,\dots,25\}$ وفق الموافقة:
+\[y \equiv 5x + 8 \pmod{26}\]
+\begin{questions}
+\item شفّر الكلمة \LR{BAC} ($B=1,\; A=0,\; C=2$).
+\item برهن أنه لا يمكن لحرفين مختلفين أن يأخذا نفس الشيفرة (التطبيق متباين).
+\item عيّن $a', b' \in \{0,\dots,25\}$ بحيث $x \equiv a'y + b'\,[26]$، ثم فكّ تشفير الكلمة \LR{QIZR} ($Q=16, I=8, Z=25, R=17$).
+\item عيّن جميع الحروف "الصامدة" التي تُشفّر إلى نفسها ($y = x$).
+\end{questions}
+\begin{solution}
+\textbf{1. تشفير \LR{BAC}:}
+\begin{itemize}
+\item $B(1) \to 5(1)+8 = 13 \to \mathbf{N}$.
+\item $A(0) \to 5(0)+8 = 8 \to \mathbf{I}$.
+\item $C(2) \to 5(2)+8 = 18 \to \mathbf{S}$.
+\end{itemize}
+إذن \LR{BAC} تُشفّر إلى \textbf{\LR{NIS}}.
+
+\textbf{2. برهان التباين:} نفرض $5x + 8 \equiv 5x' + 8\,[26] \implies 5(x - x') \equiv 0\,[26]$.
+نلاحظ أن $\mathbf{21 \times 5 = 105 = 4(26) + 1 \equiv 1\,[26]}$. نضرب الطرفين في $21$:
+\[105(x - x') \equiv 0\,[26] \implies x - x' \equiv 0\,[26] \implies x = x'\]
+(لأن $x, x' \in \{0,\dots,25\}$). إذن التشفير قابل للعكس بدقة!
+
+\textbf{3. دالة فك التشفير:} من $5x \equiv y - 8\,[26]$ نضرب في $21$:
+\[x \equiv 21y - 168 \pmod{26}\]
+بما أن $-168 + 7(26) = -168 + 182 = 14$، فإن:
+\[\mathbf{x \equiv 21y + 14 \pmod{26}}\]
+\begin{figltr}
+\begin{tikzpicture}[x=1cm, y=1cm]
+\node[draw=bxmain, very thick, fill=bxmain!8, rounded corners=4pt, inner sep=4.5pt, font=\small\bfseries, text=bxmain] (p) at (0,0) {MATH};
+\node[draw=ramiOrange, very thick, fill=ramiOrange!8, rounded corners=4pt, inner sep=4.5pt, font=\small\bfseries, text=ramiOrange] (c) at (5.6,0) {QIZR};
+\draw[->, very thick, bxaccent] (p.north east) to[out=22, in=158] node[above=1pt, font=\scriptsize\bfseries, bxaccent] {$y \equiv 5x+8\,[26]$} (c.north west);
+\draw[->, very thick, ramiGreen!80!black] (c.south west) to[out=-158, in=-22] node[below=1pt, font=\scriptsize\bfseries, ramiGreen!80!black] {$x \equiv 21y+14\,[26]$} (p.south east);
+\end{tikzpicture}
+\end{figltr}
+لفك تشفير \LR{QIZR}:
+\begin{itemize}
+\item $Q(16) \to 21(16)+14 = 350 = 13(26)+12 \to \mathbf{M}$.
+\item $I(8) \to 21(8)+14 = 182 = 7(26)+0 \to \mathbf{A}$.
+\item $Z(25) \to 21(25)+14 = 539 = 20(26)+19 \to \mathbf{T}$.
+\item $R(17) \to 21(17)+14 = 371 = 14(26)+7 \to \mathbf{H}$.
+\end{itemize}
+الكلمة الأصلية هي \textbf{\LR{MATH}}!
+
+\textbf{4. الحروف الصامدة (انتبه لفخ الاختزال!):}
+\[5x + 8 \equiv x\,[26] \iff 4x \equiv -8 \equiv 18\,[26]\]
+بما أن $\mathrm{PGCD}(4, 26) = 2$ يقسم $18$، نقسم الطرفين \textbf{والترديد} على $2$:
+\[2x \equiv 9\,[13] \iff 2x \equiv 22\,[13] \iff \mathbf{x \equiv 11\,[13]}\]
+في المجال $\{0, \dots, 25\}$ نجد \textbf{حلين} (وليس واحداً!): $x = 11$ (\textbf{\LR{L}}) و $x = 11 + 13 = 24$ (\textbf{\LR{Y}}).
+(تحقق: $5(24)+8 = 128 = 4(26) + 24$).
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][أعداد ميرسين والنظام الثنائي]
+نعرّف من أجل كل $n \in \mathbb{N}^*$ عدد ميرسين: $M_n = 2^n - 1$.
+\begin{questions}
+\item اكتب $M_n$ في الأساس $2$، ثم أثبت أنه إذا كان $d \mid n$ ($d \in \mathbb{N}^*$) فإن $M_d \mid M_n$.
+\item استنتج أنه إذا كان $M_n$ عدداً أولياً، فإن $n$ بالضرورة عدد أولي.
+\item بيّن أن العكس خاطئ بالتحقق من أن $M_{11}$ مركّب (تلميح: اختبر القسمة على $23$).
+\item عيّن قيم $n \in \mathbb{N}^*$ بحيث $7 \mid M_n$، واستنتج باقي قسمة $M_{2026}$ على $7$.
+\end{questions}
+\begin{solution}
+\textbf{1. الكتابة الثنائية وخاصية القسمة:}
+من متطابقة المتتالية الهندسية:
+\[M_n = 2^n - 1 = 1 + 2 + \dots + 2^{n-1} = \mathbf{\overline{\underbrace{11\dots 1}_{n \text{ مرة}}}^{(2)}}\]
+نفرض $d \mid n$، فيوجد $k \in \mathbb{N}^*$ بحيث $n = dk$. نضع $X = 2^d$:
+\begin{align*}
+M_n &= 2^{dk} - 1 = X^k - 1 \\
+&= (X - 1)\underbrace{(X^{k-1} + \dots + X + 1)}_{\in \mathbb{N}^*}
+\end{align*}
+بما أن $X - 1 = 2^d - 1 = M_d$، فإن $\mathbf{M_d \mid M_n}$.
+
+\textbf{2. شرط أولية $n$ (الاستدلال بعكس النقيض):}
+لو كان $n$ غير أولي ($n \ge 4$)، لوُجد قاسم $d$ بحيث $1 < d < n$. عندئذٍ $M_d \mid M_n$ مع $1 < M_d < M_n$ (لأن الدالة $x \mapsto 2^x - 1$ متزايدة تماماً)، مما يجعل $M_n$ غير أولي! إذن: $M_n$ أولي $\implies n$ أولي.
+
+\textbf{3. مثال مضاد للعكس ($p = 11$ أولي):}
+\[M_{11} = 2^{11} - 1 = 2048 - 1 = 2047 = \mathbf{23 \times 89}\]
+(التحقق: $23 \times 89 = 23(90 - 1) = 2070 - 23 = 2047$). إذن العكس خاطئ!
+
+\textbf{4. قابلية القسمة على $7$:}
+بما أن $2^0 \equiv 1$، $2^1 \equiv 2$، $2^2 \equiv 4$، و $\mathbf{2^3 = 8 \equiv 1\,[7]}$:
+\[7 \mid M_n \iff 2^n \equiv 1\,[7] \iff \mathbf{n = 3k \;\; (k \in \mathbb{N}^*)}\]
+من أجل $2026$: لدينا $2026 = 3 \times 675 + 1$، ومنه:
+\[M_{2026} = 2^{3(675)+1} - 1 \equiv 2^1 - 1 = \mathbf{1\,[7]} \quad (\text{الباقي } 1)\]
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][قابلية القسمة للأحاديات في الأساس 4]
+نضع $u_n = \overline{\underbrace{11\dots 1}_{n+1 \text{ مرة}}}^{(4)}$ ($n \in \mathbb{N}$).
+\begin{questions}
+\item أثبت أن $3u_n = 4^{n+1} - 1$، ثم اكتب $3u_n$ في الأساس $2$.
+\item برهن أن $3 \mid u_n \iff 7 \mid u_n \iff 21 \mid u_n \iff n = 3k + 2$ ($k \in \mathbb{N}$).
+\end{questions}
+\begin{solution}
+\textbf{1.} $u_n = 1 + 4 + \dots + 4^n = \frac{4^{n+1}-1}{4-1} \implies 3u_n = 4^{n+1}-1 = 2^{2n+2}-1 = \mathbf{\overline{\underbrace{11\dots 1}_{2n+2}}^{(2)}}$.\\
+\textbf{2.}
+\begin{itemize}
+\item \textbf{بترديد $3$:} $4 \equiv 1\,[3] \implies u_n = \sum_{i=0}^n 4^i \equiv n+1\,[3] \implies \mathbf{3 \mid u_n \iff n = 3k + 2}$.
+\item \textbf{بترديد $7$:} $\mathrm{PGCD}(3,7)=1 \implies 7 \mid u_n \iff 7 \mid 3u_n \iff 4^{n+1} \equiv 1\,[7]$.
+بما أن $4^1 \equiv 4$، $4^2 \equiv 2$، $\mathbf{4^3 = 64 \equiv 1\,[7]}$ (دور $3$)، فإن $\mathbf{7 \mid u_n \iff 3 \mid (n+1) \iff n = 3k + 2}$!
+\end{itemize}
+إذن الشرطان متكافئان تماماً، وبما أن $\mathrm{PGCD}(3,7)=1$ فكلاهما يكافئ $21 \mid u_n$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الأساس 9 وقابلية القسمة على 40 و 120]
+ليكن $N = \overline{1a2b}^{(9)}$ في الأساس $9$ ($a, b \in \{0,\dots,8\}$).
+\begin{questions}
+\item عيّن جميع الثنائيات $(a, b)$ بحيث يقبل $N$ القسمة على $40$.
+\item استنتج العدد الوحيد $N$ من بينها القابل للقسمة على $120$.
+\end{questions}
+\begin{solution}
+\textbf{1.} $40 = 8 \times 5$ وأوليان فيما بينهما، مع $0 \le a+b \le 16$:
+\begin{itemize}
+\item \textbf{بترديد $8$:} $9 \equiv 1\,[8] \implies N \equiv 1+a+2+b = a+b+3 \equiv 0\,[8] \implies a+b \in \{5, 13\}$.
+\item \textbf{بترديد $5$:} $9 \equiv -1\,[5] \implies N \equiv -1+a-2+b = a+b-3 \equiv 0\,[5] \implies a+b \in \{3, 8, 13\}$.
+\end{itemize}
+التقاطع يعطي قيمة وحيدة: $\mathbf{a + b = 13}$! ومنه أربع ثنائيات: $\mathbf{(5,8),\; (6,7),\; (7,6),\; (8,5)}$.\\
+\textbf{2.} $120 = 40 \times 3$. بترديد $3$: $9 \equiv 0\,[3] \implies N \equiv b\,[3]$. إذن $3 \mid N \iff 3 \mid b \implies \mathbf{(a,b) = (7, 6)}$، والعدد الوحيد هو $N = \overline{1726}^{(9)} = \mathbf{1320} = 120 \times 11$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][متتالية فيبوناتشي والموافقات بترديد 12]
+لتكن متتالية فيبوناتشي: $u_0 = 0$، $u_1 = 1$، و $u_{n+2} = u_{n+1} + u_n$.
+\begin{questions}
+\item ادرس دورية بواقي $u_n$ بترديد $4$ ثم بترديد $3$.
+\item استنتج قيم $n \in \mathbb{N}$ بحيث $12 \mid u_n$، ثم احسب باقي قسمة $u_{2026}$ على $12$.
+\end{questions}
+\begin{solution}
+\textbf{1.} نحسب الحدود المتتالية حتى يتكرر الزوج $(0, 1)$:
+\begin{itemize}
+\item \textbf{بترديد $4$:} $0, 1, 1, 2, 3, 1, \mathbf{0, 1}$ $\implies$ دورية بدور $\mathbf{6}$! وينعدم الباقي فقط عند $\mathbf{6 \mid n}$.
+\item \textbf{بترديد $3$:} $0, 1, 1, 2, 0, 2, 2, 1, \mathbf{0, 1}$ $\implies$ دورية بدور $\mathbf{8}$! وينعدم الباقي فقط عند $\mathbf{4 \mid n}$.
+\end{itemize}
+\textbf{2.} بما أن $12 = 4 \times 3$: $12 \mid u_n \iff (6 \mid n \;\text{و}\; 4 \mid n) \iff \mathrm{PPCM}(6,4) = \mathbf{12 \mid n}$ (تحقق: $u_{12} = 144$).
+لحساب $u_{2026}\,[12]$:
+\begin{itemize}
+\item $2026 = 6(337) + 4 \implies u_{2026} \equiv u_4 = 3\,[4]$.
+\item $2026 = 8(253) + 2 \implies u_{2026} \equiv u_2 = 1\,[3]$.
+\end{itemize}
+الباقي الوحيد في $\{0,\dots,11\}$ الذي يوافق $3\,[4]$ و $1\,[3]$ هو $\mathbf{7}$ (إذن $u_{2026} \equiv \mathbf{7\,[12]}$).
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

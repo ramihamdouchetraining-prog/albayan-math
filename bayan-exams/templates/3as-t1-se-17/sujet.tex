@@ -1,0 +1,224 @@
+\documentclass[classique]{bayan-exam}
+\theme[D97706]{7F1D1D}
+\etablissement{ثانوية .........................}
+\enseignant{الأستاذ(ة) .........................}
+\anneescolaire{2026/2025}
+\niveau{3 علوم تجريبية}
+\duree{ساعتان}
+\titre{اختبار الفصل الأول في الرياضيات — النموذج 17}
+
+\begin{document}
+\newgeometry{top=1.25cm,bottom=1.5cm,left=1.4cm,right=1.4cm,footskip=0.52cm,headheight=14pt,headsep=7pt}
+\makeatletter
+\AddToHook{shipout/background}{\put(0,0){\begin{tikzpicture}[remember picture,overlay]
+  \draw[bxmain,line width=1.2pt] ([xshift=1.0cm,yshift=-1.0cm]current page.north west) -- ([xshift=1.0cm,yshift=0.55cm]current page.south west);
+  \draw[bxmain,line width=1.2pt] ([xshift=-1.0cm,yshift=-1.0cm]current page.north east) -- ([xshift=-1.0cm,yshift=0.55cm]current page.south east);
+  \draw[bxaccent,line width=0.6pt] ([xshift=1.0cm,yshift=0.55cm]current page.south west) -- ([xshift=-1.0cm,yshift=0.55cm]current page.south east);
+\end{tikzpicture}}}
+\def\bx@entete@classique{%
+  \begin{tcolorbox}[enhanced,colback=white,frame hidden,sharp corners,borderline west={2.5pt}{0pt}{bxmain},borderline east={2.5pt}{0pt}{bxmain},
+      left=3mm,right=3mm,top=0.8mm,bottom=0.8mm]
+    {\centering{\bfseries\color{bxmain}\bx@republique}\par{\small\bx@ministere}\par\vspace{2pt}}
+    \renewcommand\arraystretch{1.25}\small
+    \begin{tabularx}{\linewidth}{>{\hsize=1.25\hsize}XX>{\hsize=.75\hsize}X}\toprule\bx@inforows{}\bottomrule\end{tabularx}\par\vspace{3pt}
+    {\centering\large\bfseries\color{bxmain}\bx@fulltitle\par}
+  \end{tcolorbox}\vspace{2pt}}
+\RenewDocumentEnvironment{exercice}{oo}{%
+  \stepcounter{bxexo}\def\bx@tt{\bx@exotitle{#1}{#2}}%
+  \bx@exogap{7pt}\needspace{3\baselineskip}\noindent
+  {\color{bxmain}\bfseries\bx@tt}\par\nopagebreak\vspace{1.5pt}%
+  \leavevmode\tikz\draw[bxaccent,line width=0.9pt](0,0)--(\dimexpr\linewidth-0.9pt\relax,0) node[midway,fill=bxaccent,diamond,inner sep=1.2pt]{};%
+  \par\nobreak\vspace{2pt}}{\par}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\color{bxmain}\bx@titre\ — \bx@niveau\fi}
+\renewcommand\headrule{\ifnum\value{page}>1 {\color{bxmain}\hrule height 0.5pt}\fi}
+\makeatother
+\entete
+
+\begin{exercice}[4][متتالية تراجعية ومقلوب متتالية حسابية]
+لتكن المتتالية العددية $(u_n)_{n\in\N}$ المعرّفة بحدّها الأوّل $u_0=3$، وبالعلاقة التراجعية \ $u_{n+1}=\dfrac{5u_n-4}{u_n+1}$ من أجل كلّ $n\in\N$.
+\begin{questions}
+  \item احسب الحدّين $u_1$ و $u_2$ على شكل كسر غير قابل للاختزال.
+  \item أثبت بالتراجع أنّه من أجل كلّ $n\in\N$: \ $u_n > 2$.
+  \item حدّد اتّجاه تغيّر المتتالية $(u_n)$ على $\N$، واستنتج أنّها متقاربة.
+  \item نعرّف المتتالية $(v_n)$ على $\N$ بـ: \ $v_n=\dfrac{1}{u_n-2}$.
+    \begin{harfs}
+      \item برهن أنّ $(v_n)$ متتالية حسابية أساسها $r=\dfrac{1}{3}$، وعيّن حدّها الأوّل $v_0$، ثمّ عبّر عن $v_n$ بدلالة $n$.
+      \item اكتب عبارة الحدّ العام $u_n$ بدلالة $n$، ثمّ احسب $\lim\limits_{n\to +\infty} u_n$.
+    \end{harfs}
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $u_1=\dfrac{15-4}{3+1}=\dfrac{11}{4}$، و $u_2=\dfrac{5\cdot\frac{11}{4}-4}{\frac{11}{4}+1}=\dfrac{39}{15}=\dfrac{13}{5}$. \pts{0.5}
+    \item من أجل $n=0$: $u_0=3 > 2$ محقّقة. نفرض أنّه من أجل $n\in\N$: $u_n > 2$.\\
+    لدينا $u_{n+1}-2=\dfrac{5u_n-4}{u_n+1}-2=\dfrac{3(u_n-2)}{u_n+1} > 0$ لأنّ $u_n-2>0$ و $u_n+1>3>0$. ومنه $u_{n+1} > 2$. \pts{0.75}
+    \item من أجل كلّ $n\in\N$:
+    \[
+      \begin{aligned}
+        u_{n+1}-u_n &= \dfrac{5u_n-4}{u_n+1}-u_n \\
+        &= \dfrac{-u_n^2+4u_n-4}{u_n+1} = \dfrac{-(u_n-2)^2}{u_n+1} < 0
+      \end{aligned}
+    \]
+    لأنّ $u_n > 2$. فالمتتالية $(u_n)$ متناقصة تماماً على $\N$، وبما أنّها محدودة من الأسفل بالعدد $2$ فهي متقاربة. \pts{0.75}
+    \item
+      \begin{harfs}
+        \item من أجل كلّ $n\in\N$:
+        \[
+          \begin{aligned}
+            v_{n+1} &= \dfrac{1}{u_{n+1}-2} = \dfrac{u_n+1}{3(u_n-2)} \\
+            &= \dfrac{(u_n-2)+3}{3(u_n-2)} = \dfrac{1}{3}+\dfrac{1}{u_n-2} = v_n+\dfrac{1}{3}
+          \end{aligned}
+        \]
+        إذن $(v_n)$ متتالية حسابية أساسها $r=\dfrac{1}{3}$ وحدّها الأوّل $v_0=\dfrac{1}{3-2}=1$، ومنه $v_n=1+\dfrac{n}{3}=\dfrac{n+3}{3}$. \pts{1.25}
+        \item من $v_n=\dfrac{1}{u_n-2}$ نجد $u_n=2+\dfrac{1}{v_n}=2+\dfrac{3}{n+3}=\dfrac{2n+9}{n+3}$. وبما أنّ $\lim\limits_{n\to+\infty}\dfrac{3}{n+3}=0$ فإنّ $\lim\limits_{n\to+\infty}u_n=2$. \pts{0.75}
+      \end{harfs}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][حساب نهايات وتعيين مقاربات دوال]
+\begin{questions}
+  \item احسب النهاية \ $\lim\limits_{x\to 1}\dfrac{\sqrt{x^2+8}-3}{x-1}$.
+  \item احسب النهاية \ $\lim\limits_{x\to -\infty}\left(\sqrt{4x^2-3x+1}+2x\right)$، ثمّ أعطِ تفسيراً هندسياً للنتيجة.
+  \item لتكن $r$ الدالة المعرّفة على $\R$ بـ: \ $r(x)=\dfrac{x^3-2x^2+5}{x^2+1}$.\\
+    عيّن الأعداد الحقيقية $a$ و $b$ و $c$ و $d$ بحيث يكون من أجل كلّ $x\in\R$: \ $r(x)=ax+b+\dfrac{cx+d}{x^2+1}$، ثمّ استنتج وجود مستقيم مقارب مائل لمنحنى $r$ عند $\pm\infty$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item بالضرب في المرافق من أجل $x\neq 1$:
+    \[
+      \begin{aligned}
+        \dfrac{\sqrt{x^2+8}-3}{x-1} &= \dfrac{x^2-1}{(x-1)\big(\sqrt{x^2+8}+3\big)} \\
+        &= \dfrac{x+1}{\sqrt{x^2+8}+3} \xrightarrow[x\to 1]{} \dfrac{2}{6} = \dfrac{1}{3}
+      \end{aligned}
+    \]
+    \pts{1}
+    \item من أجل $x<0$، لدينا $\sqrt{x^2}=|x|=-x$، وبالضرب في المرافق:
+    \[
+      \begin{aligned}
+        \sqrt{4x^2-3x+1}+2x &= \dfrac{-3x+1}{\sqrt{4x^2-3x+1}-2x} \\
+        &= \dfrac{-3+\frac{1}{x}}{-\sqrt{4-\frac{3}{x}+\frac{1}{x^2}}-2} \\
+        &\xrightarrow[x\to -\infty]{} \dfrac{-3}{-4} = \dfrac{3}{4}
+      \end{aligned}
+    \]
+    ومنه المستقيم ذو المعادلة $y=\dfrac{3}{4}$ مقارب أفقي بجوار $-\infty$. \pts{1}
+    \item بتوحيد المقامات:
+    \[
+      \begin{aligned}
+        (ax+b)(x^2+1)+cx+d &= ax^3+bx^2 \\
+        &\quad +(a+c)x+(b+d)
+      \end{aligned}
+    \]
+    بالمطابقة مع $x^3-2x^2+5$ نجد $a=1$، $b=-2$، $c=-1$، $d=7$، أي $r(x)=x-2+\dfrac{-x+7}{x^2+1}$. وبما أنّ $\lim\limits_{x\to\pm\infty}\dfrac{-x+7}{x^2+1}=0$ فإنّ $y=x-2$ مستقيم مقارب مائل بجوار $+\infty$ و $-\infty$. \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4][اختيار من متعدد في الدوال الأسية والناطقة]
+اختر الإجابة الصحيحة الوحيدة مع التبرير في كلّ سؤال ممّا يلي:
+\begin{questions}
+  \item الدالة $k$ المعرّفة على $\R$ بـ $k(x)=\dfrac{3\e^x+2}{\e^x+4}$ تحقّق $\lim\limits_{x\to -\infty}k(x)=$:\\
+    أ) $3$ \hfill ب) $\dfrac{1}{2}$ \hfill ج) $0$
+  \item مجموعة حلول المعادلة $\e^{2x}-\e^x-6=0$ في $\R$ هي:\\
+    أ) $\{\ln 3\}$ \hfill ب) $\{\ln 2\,;\,\ln 3\}$ \hfill ج) $\{-2\,;\,3\}$
+  \item نضع $p(x)=x^3+5x-4$ على $\R$. الحلّ الوحيد $\beta$ للمعادلة $p(x)=0$ ينتمي إلى المجال:\\
+    أ) $]0{,}5\,;\,0{,}6[$ \hfill ب) $]0{,}6\,;\,0{,}7[$ \hfill ج) $]0{,}7\,;\,0{,}8[$
+  \item معادلة المماس لمنحنى الدالة $v(x)=\dfrac{2x+3}{x+1}$ ($x\neq -1$) عند النقطة ذات الفاصلة $0$ هي:\\
+    أ) $y=-x+3$ \hfill ب) $y=x+3$ \hfill ج) $y=2x+3$
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item ب): لمّا $x\to -\infty$ فإنّ $\e^x\to 0$، ومنه $\lim\limits_{x\to -\infty}k(x)=\dfrac{2}{4}=\dfrac{1}{2}$. \pts{1}
+    \item أ): بوضع $X=\e^x>0$ تصبح $X^2-X-6=0 \iff (X-3)(X+2)=0$. الحل الموجب الوحيد هو $X=3$ أي $x=\ln 3$. \pts{1}
+    \item ج): الدالة $p$ مستمرة ومتزايدة تماماً ($p'(x)=3x^2+5>0$). لدينا $p(0{,}7)=0{,}343+3{,}5-4=-0{,}157<0$ و $p(0{,}8)=0{,}512+4-4=0{,}512>0$، فالحل في $]0{,}7\,;\,0{,}8[$. \pts{1}
+    \item أ): لدينا $v(0)=3$ و $v'(x)=\dfrac{2(x+1)-(2x+3)}{(x+1)^2}=\dfrac{-1}{(x+1)^2}$، ومنه $v'(0)=-1$. معادلة المماس هي $y=-x+3$. \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[9][دالة أسية ومقارب مائل ونقطة انعطاف ومناقشة]
+لتكن $f$ الدالة المعرّفة على $\R$ بالعبارة: \ $f(x)=2x-3+(x-1)\e^{2x}$، وليكن $(C_f)$ منحناها البياني في معلم متعامد ومتجانس $\repere$. (يُؤخذ $\e\approx 2{,}72$ و $\e^{2{,}2}\approx 9{,}03$).
+\begin{questions}
+  \item احسب $\lim\limits_{x\to -\infty}f(x)$ و $\lim\limits_{x\to +\infty}f(x)$.
+  \item
+    \begin{harfs}
+      \item احسب $f'(x)$ و $f''(x)$ من أجل كلّ $x\in\R$.
+      \item ادرس إشارة $f''(x)$، واستنتج اتّجاه تغيّر $f'$، ثمّ احسب $f'(0)$ واستنتج إشارة $f'(x)$ على $\R$.
+      \item شكّل جدول تغيّرات الدالة $f$، وعيّن إحداثيي نقطة الانعطاف $I$ للمنحنى $(C_f)$.
+    \end{harfs}
+  \item بيّن أنّ المستقيم $(\Delta):\ y=2x-3$ مقارب مائل للمنحنى $(C_f)$ بجوار $-\infty$، وادرس الوضعية النسبية لـ $(C_f)$ بالنسبة إلى $(\Delta)$.
+  \item بيّن أنّ المعادلة $f(x)=0$ تقبل حلاً وحيداً $\alpha$ في $\R$، وتحقق أنّ $1 < \alpha < 1{,}1$.
+  \item اكتب معادلة المماس $(T)$ للمنحنى $(C_f)$ الموازي للمستقيم $(\Delta)$.
+  \item ارسم $(\Delta)$ و $(T)$ و $(C_f)$ في المعلم $\repere$.
+  \item ناقش بيانياً، حسب قيم الوسيط الحقيقي $m$، عدد حلول المعادلة \ $f(x)=2x+m$ \ في $\R$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item عند $-\infty$: $\lim\limits_{x\to -\infty}(x-1)\e^{2x}=0$ بالتزايد المقارن، ومنه $\lim\limits_{x\to -\infty}f(x)=-\infty$. وعند $+\infty$: $\lim\limits_{x\to +\infty}(2x-3)=+\infty$ و $\lim\limits_{x\to +\infty}(x-1)\e^{2x}=+\infty$، إذن $\lim\limits_{x\to +\infty}f(x)=+\infty$. \pts{0.75}
+    \item
+      \begin{harfs}
+        \item من أجل كلّ $x\in\R$:
+        \[
+          \begin{aligned}
+            f'(x) &= 2+\e^{2x}+2(x-1)\e^{2x} = 2+(2x-1)\e^{2x} \\
+            f''(x) &= 2\e^{2x}+2(2x-1)\e^{2x} = 4x\e^{2x}
+          \end{aligned}
+        \]
+        \pts{1}
+        \item إشارة $f''(x)$ من إشارة $x$: سالبة على $]-\infty\,;\,0[$ وموجبة على $]0\,;\,+\infty[$، فـ $f'$ متناقصة تماماً على $]-\infty\,;\,0]$ ومتزايدة تماماً على $[0\,;\,+\infty[$. بما أنّ قيمتها الصغرى $f'(0)=2-1=1>0$ فإنّ $f'(x)\geqslant 1 > 0$ على $\R$. \pts{1.25}
+        \item الدالة $f$ متزايدة تماماً على $\R$. وتنعدم $f''(x)$ مغيّرة إشارتها عند $0$، فنقطة الانعطاف هي $I(0\,;\,-4)$.
+        \begin{figltr}
+        \begin{tikzpicture}[scale=0.72,font=\scriptsize]
+          \tkzTabInit[lgt=1.1,espcl=2.2]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.5}{$-\infty$,$+\infty$}
+          \tkzTabLine{,+,}
+          \tkzTabVar{-/{$-\infty$},+/{$+\infty$}}
+        \end{tikzpicture}
+        \end{figltr}
+        \pts{1}
+      \end{harfs}
+    \item $\lim\limits_{x\to -\infty}[f(x)-(2x-3)]=\lim\limits_{x\to -\infty}(x-1)\e^{2x}=0$، فالمستقيم $(\Delta):\ y=2x-3$ مقارب مائل بجوار $-\infty$. إشارة الفرق من إشارة $(x-1)$: $(C_f)$ تحت $(\Delta)$ على $]-\infty\,;\,1[$، يقطعه في $A(1\,;\,-1)$، وفوقه على $]1\,;\,+\infty[$. \pts{1.25}
+    \item الدالة $f$ مستمرة ومتزايدة تماماً على $\R$ وتمسح $\R$؛ لدينا $f(1)=-1<0$ و $f(1{,}1)=2{,}2-3+0{,}1\e^{2{,}2}\approx 0{,}103>0$، فالحل $\alpha$ وحيد مع $1<\alpha<1{,}1$. \pts{0.75}
+    \item $f'(x)=2 \iff (2x-1)\e^{2x}=0 \iff x=\dfrac{1}{2}$. لدينا $f\left(\frac{1}{2}\right)=-2-\dfrac{\e}{2}$، فمعادلة المماس الموازي لـ $(\Delta)$ هي:
+    \[
+      (T):\ y=2\left(x-\dfrac{1}{2}\right)-2-\dfrac{\e}{2}=2x-3-\dfrac{\e}{2}
+    \]
+    \pts{1}
+    \item التمثيل البياني:
+    \begin{figltr}
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=7.8cm, height=4.4cm,
+        axis lines=middle,
+        axis line style={->, thick},
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-2.0, xmax=2.2, ymin=-6.5, ymax=3.0,
+        xtick={-2,-1,0,1,2}, ytick={-6,-5,-4,-3,-2,-1,0,1,2},
+        grid=both, grid style={gray!22, thin},
+        tick label style={font=\scriptsize}
+      ]
+        \addplot[bxaccent, thick, dashed, domain=-1.8:2.1, samples=2] {2*x-3};
+        \node[bxaccent, below right, font=\scriptsize] at (axis cs:1.25,-0.5) {$(\Delta)$};
+        \addplot[darkgray, thick, dotted, domain=-1.2:2.1, samples=2] {2*x-3-exp(1)/2};
+        \node[darkgray, below right, font=\scriptsize] at (axis cs:1.0,-2.4) {$(T)$};
+        \addplot[bxmain, very thick, domain=-1.9:1.35, samples=85] {2*x-3+(x-1)*exp(2*x)};
+        \node[bxmain, left, font=\scriptsize] at (axis cs:1.15,2.0) {$(C_f)$};
+        \filldraw[bxpts] (axis cs:0,-4) circle (1.6pt);
+        \filldraw[bxaccent] (axis cs:0.5,-3.359) circle (1.5pt);
+        \filldraw[bxmain] (axis cs:1,-1) circle (1.5pt);
+      \end{axis}
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{1}
+    \item حلول المعادلة $f(x)=2x+m$ هي فواصل نقط تقاطع $(C_f)$ مع $(D_m):\ y=2x+m$ الموازي لـ $(\Delta)$ و $(T)$:
+    \begin{harfs}
+      \item إذا كان $m < -3-\dfrac{\e}{2}$: لا يوجد أيّ حلّ.
+      \item إذا كان $m = -3-\dfrac{\e}{2}$: حلّ وحيد مضاعف $x=\dfrac{1}{2}$.
+      \item إذا كان $-3-\dfrac{\e}{2} < m < -3$: حلّان متمايزان في $]-\infty\,;\,1[$.
+      \item إذا كان $m \geqslant -3$: حلّ وحيد في $[1\,;\,+\infty[$.
+    \end{harfs}
+    \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

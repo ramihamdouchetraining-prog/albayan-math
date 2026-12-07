@@ -1,0 +1,407 @@
+% =====================================================================
+% مكتبة البيان للمواضيع — أرشيف الشهادات
+% بكالوريا 2018، شعبة رياضيات: نص الموضوع الرسمي (الديوان الوطني للامتحانات والمسابقات)
+% مرقوناً بـ LaTeX، مع حل مفصّل وسلّم تنقيط من إعداد البيان (ليس التصحيح الرسمي).
+% صرّف بـ XeLaTeX. الحل: صرّف corrige.tex
+% =====================================================================
+\documentclass[bac]{bayan-exam}
+
+\session{2018}
+\niveau{رياضيات}
+\duree{04 سا و30 د}
+\titre{اختبار في مادة: الرياضيات}
+
+% ترويسة الموضوع الرسمي (بدل ترويسة «البكالوريا التجريبية» في الصنف)
+\makeatletter
+\def\bx@entete@bac{%
+  {\centering\large\bfseries\bx@republique\par\bx@ministere\par الديوان الوطني للامتحانات والمسابقات\par}\vspace{3pt}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries امتحان بكالوريا التعليم الثانوي}{\bfseries الدورة: \bx@session}
+  \bx@bacline{\bfseries الشعبة: \bx@niveau}{}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries\bx@titre}{\bfseries\bx@lblduree: \bx@duree}
+  \hrule height 1.2pt\vspace{3pt}
+  {\centering\small نص الموضوع الرسمي مرقوناً%
+    \ifbx@sol\ — \textbf{الحل وسلّم التنقيط من إعداد منصة البيان، وليسا التصحيح الرسمي}\fi\par}
+  \vspace{4pt}
+  {\centering\bfseries على المترشح أن يختار أحد الموضوعين الآتيين:\par}\vspace{4pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\bx@titre\ / الشعبة: \bx@niveau\ / بكالوريا \bx@session\fi}
+\newcommand{\sujetbreak}{\ifbx@sol\else\newpage\fi}
+\makeatother
+
+\begin{document}
+\entete
+
+%% =================================================================== الموضوع الأول
+\sujetbac{الأول}
+
+\begin{exercice}[4]
+\cotecote{0.62}{%
+$f$ الدالة العددية المعرفة على المجال $]-\infty;1[$ بـ:
+\[ f(x)=\frac{x^2+1}{x-1} \]
+$(u_n)$ المتتالية العددية المعرفة على $\N$ بحدها الأول $u_0=-3$ ومن أجل كل عدد طبيعي $n$ ، $u_{n+1}=f(u_n)$.\par
+ليكن $(C_f)$ التمثيل البياني للدالة $f$ في المستوي المنسوب إلى المعلم المتعامد المتجانس $(O;\vec\imath,\vec\jmath)$ و $(\Delta)$ هو المستقيم ذو المعادلة $y=x$ (أنظر الشكل المقابل).}{%
+\begin{figltr}
+\begin{tikzpicture}[scale=0.75]
+  \bxrepere{-4}{2}{-3}{2}
+  \draw[thick,dashed,bxaccent,domain=-3.8:1.5] plot (\x,\x) node[above left,font=\scriptsize]{$(\Delta)$};
+  \draw[bx curve,domain=-4:0.55,samples=80] plot (\x,{(\x*\x+1)/(\x-1)}) node[pos=0.7,right,font=\scriptsize]{$(C_f)$};
+\end{tikzpicture}
+\end{figltr}}
+\begin{questions}
+  \item أعد رسم الشكل على ورقة الاجابة ثم مثّل الحدود $u_0$ ، $u_1$ ، $u_2$ و $u_3$ على محور الفواصل دون حسابها مبرزا خطوط التمثيل، أعط تخمينا حول اتجاه تغير المتتالية $(u_n)$ وتقاربها.
+  \item برهن بالتراجع أنّه من أجل كل عدد طبيعي $n$: $-3\le u_n<-1$.
+  \item أ) بيّن أنّه من أجل كل عدد طبيعي $n$:
+        \[ u_{n+1}+1\ge\frac34(u_n+1) \]
+        ب) استنتج أنّه من أجل كل عدد طبيعي $n$: $u_n+1\ge-2\left(\dfrac34\right)^n$ ثم $\lim\limits_{n\to+\infty}u_n$.
+  \item نضع $S_n=u_0+u_1+\cdots+u_n$.\par
+        — بيّن أنّه من أجل كل عدد طبيعي $n$:
+        \[ 8\left[\left(\frac34\right)^{n+1}-1\right]\le(u_0+1)+(u_1+1)+\cdots+(u_n+1)<0 \]
+        واستنتج $\lim\limits_{n\to+\infty}S_n$.
+\end{questions}
+\begin{solution}
+  تمثيل الحدود: ننطلق من $u_0=-3$ على محور الفواصل شاقوليا إلى المنحنى $(C_f)$ ثم أفقيا إلى $(\Delta)$ ثم شاقوليا نحو محور الفواصل فنجد $u_1=-2{,}5$، ونكرر لتعيين $u_2\approx-2{,}07$ و $u_3\approx-1{,}72$.
+  التخمين: المتتالية $(u_n)$ متزايدة ومتقاربة نحو الفاصلة $-1$ (فاصلة نقطة تقاطع $(C_f)$ مع $(\Delta)$). \pts{1}
+  البرهان بالتراجع: نضع $P(n)$: «$-3\le u_n<-1$». من أجل $n=0$: $u_0=-3$ محققة. نفرض صحة $P(n)$ ونبرهن صحة $P(n+1)$: لدينا $f'(x)=\dfrac{x^2-2x-1}{(x-1)^2}>0$ على $[-3;-1]$، إذن $f$ متزايدة تماما على هذا المجال، ومنه $-3\le u_n<-1\implies f(-3)\le f(u_n)<f(-1)\implies-2{,}5\le u_{n+1}<-1$. وبما أنّ $-3\le-2{,}5$ فإنّ $-3\le u_{n+1}<-1$، فـ $P(n+1)$ صحيحة. إذن لكل $n\in\N$: $-3\le u_n<-1$. \pts{0.75}
+  أ) $u_{n+1}+1=\dfrac{u_n^2+1}{u_n-1}+1=\dfrac{u_n(u_n+1)}{u_n-1}=\dfrac{u_n}{u_n-1}(u_n+1)$. الدالة $x\mapsto\dfrac{x}{x-1}=1+\dfrac1{x-1}$ متناقصة على $[-3;-1]$، فمن أجل $-3\le u_n\le-1$ يكون $\dfrac12\le\dfrac{u_n}{u_n-1}\le\dfrac34$. وبضرب الطرفين في $(u_n+1)<0$ تعكس المتباينة: $\dfrac{u_n}{u_n-1}(u_n+1)\ge\dfrac34(u_n+1)$، أي $u_{n+1}+1\ge\dfrac34(u_n+1)$. \pts{0.75}
+  ب) بالبرهان بالتراجع نجد: $u_n+1\ge\left(\dfrac34\right)^n(u_0+1)=-2\left(\dfrac34\right)^n$. وبما أنّ $u_n<-1$ فإنّ $-2\left(\dfrac34\right)^n\le u_n+1<0$. وبما أنّ $\lim\limits_{n\to+\infty}-2\left(\dfrac34\right)^n=0$ فإنّه بحصر المتتاليات: $\lim\limits_{n\to+\infty}(u_n+1)=0$ أي $\lim\limits_{n\to+\infty}u_n=-1$. \pts{0.75}
+  بجمع المتباينات طرفا لطرف: $\sum_{k=0}^n(u_k+1)\ge-2\sum_{k=0}^n\left(\frac34\right)^k=-2\times\dfrac{1-(3/4)^{n+1}}{1-3/4}=8\left[\left(\frac34\right)^{n+1}-1\right]$. وبما أنّ كل حد $u_k+1<0$ فإنّ المجموع أصغر تماما من $0$.
+  لدينا $\sum_{k=0}^n(u_k+1)=S_n+(n+1)$، إذن $8\left[\left(\frac34\right)^{n+1}-1\right]-(n+1)\le S_n<-(n+1)$. وبما أنّ $\lim\limits_{n\to+\infty}-(n+1)=-\infty$ فإنّ $\lim\limits_{n\to+\infty}S_n=-\infty$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\sujetbreak
+\begin{exercice}[4]
+الفضاء منسوب إلى المعلم المتعامد المتجانس $\left(O;\vec\imath,\vec\jmath,\vec k\right)$ ، نعتبر النقطتين $A(1;1;3)$ و $B(1;0;2)$ .
+\begin{questions}
+  \item أ) بيّن أنّ النقط $O$ ، $A$ و $B$ ليست في استقامية.\par
+        ب) تحقّق أنّ $\vec n(2;1;-1)$ شعاع ناظمي للمستوي $(OAB)$ ثم عيّن معادلة ديكارتية له.
+  \item لتكن $(\Delta)$ مجموعة النقط $M$ من الفضاء التي إحداثياتها $(x;y;z)$ وتحقق المعادلة التالية:
+        \[ (2x+2y+6z-11)^2+(2x+4z-5)^2=0 \]
+        — بيّن أنّ المجموعة $(\Delta)$ هي تقاطع المستويين المحوريين للقطعتين $[OA]$ و $[OB]$، ثم عيّن تمثيلا وسيطيا للمجموعة $(\Delta)$ .
+  \item لتكن $M$ نقطة كيفية من الفضاء.\par
+        — برهن صحة التكافؤ التالي: ($(M\in(\Delta))$ يكافئ $(OM=AM=BM)$) ثم استنتج إحداثيات النقطة $\Omega$ مركز الدائرة المحيطة بالمثلث $OAB$ .
+\end{questions}
+\begin{solution}
+  أ) $\overrightarrow{OA}(1;1;3)$ و $\overrightarrow{OB}(1;0;2)$ غير مرتبطين خطيا (لا يوجد عدد حقيقي $k$ يحقق $\overrightarrow{OA}=k\overrightarrow{OB}$)، فالنقط $O$ ، $A$ و $B$ ليست في استقامية. \pts{0.5}
+  ب) $\vec n\cdot\overrightarrow{OA}=2(1)+1(1)-1(3)=0$ و $\vec n\cdot\overrightarrow{OB}=2(1)+1(0)-1(2)=0$: $\vec n$ عمودي على شعاعين غير مرتبطين خطيا من المستوي $(OAB)$، فهو ناظمي له.
+  معادلة $(OAB)$ من الشكل $2x+y-z+d=0$؛ وبما أنّ $O\in(OAB)$ فإنّ $d=0$، فتكون المعادلة: $2x+y-z=0$. \pts{0.75}
+  مجموع مربعين منعدم يعني انعدام كل حد: $2x+2y+6z-11=0$ و $2x+4z-5=0$.
+  المستوي المحوري لـ $[OA]$ هو مجموعة النقط $M$ حيث $OM^2=AM^2\iff x^2+y^2+z^2=(x-1)^2+(y-1)^2+(z-3)^2\iff2x+2y+6z-11=0$.
+  المستوي المحوري لـ $[OB]$ هو مجموعة النقط $M$ حيث $OM^2=BM^2\iff x^2+y^2+z^2=(x-1)^2+y^2+(z-2)^2\iff2x+4z-5=0$.
+  إذن $(\Delta)$ هي تقاطع المستويين المحوريين لـ $[OA]$ و $[OB]$.
+  تمثيل وسيطي: من المعادلة الثانية $x=\frac52-2z$؛ بالتعويض في الأولى نجد $2(\frac52-2z)+2y+6z-11=0\implies2y+2z-6=0\implies y=3-z$.
+  بوضع $z=t$ ($t\in\R$): $(\Delta):\ \begin{cases}x=\dfrac52-2t\\ y=3-t\\ z=t\end{cases}$ مع $t\in\R$. \pts{1.25}
+  $M\in(\Delta)\iff M$ ينتمي إلى المستويين المحوريين لـ $[OA]$ و $[OB]$ معاً $\iff(OM=AM$ و $OM=BM)\iff OM=AM=BM$.
+  مركز الدائرة المحيطة $\Omega$ بالمثلث $OAB$ هو النقطة من مستوي المثلث $(OAB)$ المتساوية البعد عن رؤوسه $O$ و $A$ و $B$، إذن $\Omega=(\Delta)\cap(OAB)$.
+  نعوض التمثيل الوسيطي لـ $(\Delta)$ في معادلة $(OAB)$: $2\left(\frac52-2t\right)+(3-t)-t=0\implies5-4t+3-2t=0\implies8-6t=0\implies t=\frac43$.
+  وعليه: $x=\frac52-2(\frac43)=-\frac16$ ، $y=3-\frac43=\frac53$ ، $z=\frac43$. أي: $\Omega\left(-\dfrac16;\dfrac53;\dfrac43\right)$. \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5]
+المستوي المركب منسوب إلى المعلم المتعامد المتجانس $(O;\vec u,\vec v)$ ، $\theta$ عدد حقيقي من المجال $]-\pi;\pi]$.
+\begin{questions}
+  \item[\textbf{.I}] حل في مجموعة الأعداد المركبة $\C$ ، المعادلة ذات المجهول $z$ التالية:
+        \[ (z^2-2z+2)(z^2-2(\sin\theta)z+1)=0 \]
+  \item[\textbf{.II}] $A$ ، $B$ ، $C$ و $D$ نقط من المستوي لاحقاتها على الترتيب:
+        $z_A=-\sqrt2\e^{\im\frac{5\pi}4}$ ، $z_B=1-\im$ ، $z_C=\sin\theta+\im\cos\theta$ و $z_D=\overline{z_C}$ (يرمز $\overline{z_C}$ إلى مرافق $z_C$).
+        \begin{questions}
+          \item اكتب الأعداد $z_A$ ، $z_B$ ، $z_C$ و $z_D$ على الشكل الأسي.
+          \item $E$ نقطة من المستوي لاحقتها $z_E$ حيث $z_E=\dfrac{z_A}{z_B}$.\par
+                — بيّن أنّ النقط $C$ ، $D$ و $E$ تنتمي إلى دائرة يطلب تعيين مركزها ونصف قطرها.
+          \item ليكن $S$ التشابه المباشر الذي مركزه النقطة $A$ وزاويته $\dfrac\pi4$ ونسبته $(2\sqrt2-2)$.\par
+                — عيّن قيمة $\theta$ حتى تكون النقطة $B$ صورة النقطة $C$ بالتشابه المباشر $S$.
+          \item نضع $\theta=\dfrac{-3\pi}4$. عيّن قيم العدد الطبيعي $n$ التي من أجلها يكون العدد $(z_D)^n$ تخيليا صرفا.
+        \end{questions}
+\end{questions}
+\begin{solution}
+  .I $z^2-2z+2=0\iff(z-1)^2=-1=\im^2\iff z=1+\im$ أو $z=1-\im$.
+  $z^2-2(\sin\theta)z+1=0$: $\Delta'=(- \sin\theta)^2-1=\sin^2\theta-1=-\cos^2\theta=(\im\cos\theta)^2$؛ الحلان هما: $z=\sin\theta+\im\cos\theta$ أو $z=\sin\theta-\im\cos\theta$.
+  مجموعة الحلول: $S=\{1+\im,\,1-\im,\,\sin\theta+\im\cos\theta,\,\sin\theta-\im\cos\theta\}$. \pts{1}
+  .II 1) $z_A=-\sqrt2\left(-\frac{\sqrt2}2-\im\frac{\sqrt2}2\right)=1+\im=\sqrt2\e^{\im\frac\pi4}$.
+  $z_B=1-\im=\sqrt2\e^{-\im\frac\pi4}$.
+  $z_C=\sin\theta+\im\cos\theta=\cos\left(\frac\pi2-\theta\right)+\im\sin\left(\frac\pi2-\theta\right)=\e^{\im(\frac\pi2-\theta)}$.
+  $z_D=\overline{z_C}=\e^{-\im(\frac\pi2-\theta)}=\e^{\im(\theta-\frac\pi2)}$. \pts{1}
+  2) $z_E=\dfrac{z_A}{z_B}=\dfrac{\sqrt2\e^{\im\pi/4}}{\sqrt2\e^{-\im\pi/4}}=\e^{\im\frac\pi2}=\im$.
+  لدينا $|z_C|=1$ ، $|z_D|=1$ و $|z_E|=|\im|=1$؛ إذن $OC=OD=OE=1$. النقط $C$ ، $D$ و $E$ تنتمي إلى الدائرة التي مركزها مبدأ المعلم $O$ ونصف قطرها $R=1$. \pts{0.75}
+  3) العبارة المركبة للتشابه $S$: $z'-z_A=k\e^{\im\frac\pi4}(z-z_A)$ حيث $k=2\sqrt2-2$.
+  النقطة $B$ صورة $C$ تعني $z_B-z_A=(2\sqrt2-2)\e^{\im\frac\pi4}(z_C-z_A)$.
+  لدينا $z_B-z_A=-2\im$ و $(2\sqrt2-2)\e^{\im\frac\pi4}=(2\sqrt2-2)\left(\frac{\sqrt2}2+\im\frac{\sqrt2}2\right)=(2-\sqrt2)(1+\im)$.
+  ومنه $z_C-z_A=\dfrac{-2\im}{(2-\sqrt2)(1+\im)}=\dfrac{-2\im(1-\im)}{2(2-\sqrt2)}=\dfrac{-1-\im}{2-\sqrt2}$.
+  إذن $z_C=(1+\im)+\dfrac{-1-\im}{2-\sqrt2}=(1+\im)\left(1-\frac1{2-\sqrt2}\right)=(1+\im)\left(-\frac{\sqrt2}2\right)=-\frac{\sqrt2}2-\im\frac{\sqrt2}2$.
+  بالمطابقة مع $z_C=\sin\theta+\im\cos\theta$: $\sin\theta=-\frac{\sqrt2}2$ و $\cos\theta=-\frac{\sqrt2}2$.
+  وبما أنّ $\theta\in]-\pi;\pi]$ فإنّ: $\theta=-\dfrac{3\pi}4$. \pts{1.25}
+  4) من أجل $\theta=-\frac{3\pi}4$: $z_D=\e^{\im(-\frac{3\pi}4-\frac\pi2)}=\e^{-\im\frac{5\pi}4}=\e^{\im\frac{3\pi}4}$.
+  إذن $(z_D)^n=\e^{\im\frac{3n\pi}4}$.
+  يكون $(z_D)^n$ تخيليا صرفا إذا وفقط إذا كان $\frac{3n\pi}4=\frac\pi2+k\pi$ ($k\in\Z$) $\iff3n=2+4k\iff3n\equiv2\,[4]\iff-n\equiv2\,[4]\iff n\equiv2\,[4]$.
+  إذن قيم $n$ هي: $n=4k+2$ مع $k\in\N$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\sujetbreak
+\begin{exercice}[7]
+$f$ الدالة العددية المعرفة على $[0;1[\cup]1;+\infty[$ بـ:
+\[ \begin{cases} f(x)=x+1-\dfrac1{\ln x}\ ;\ x\in\R_+^*-\{1\}\\ f(0)=1\end{cases} \]
+(يرمز بـ $\ln$ إلى اللوغاريتم النيبيري).\par
+$(C_f)$ التمثيل البياني للدالة $f$ في المستوي المنسوب إلى المعلم المتعامد المتجانس $(O;\vec\imath,\vec\jmath)$ .
+\begin{questions}
+  \item أ/ بيّن أنّ $f$ مستمرة عند $0$ بقيم أكبر.\par
+        ب/ احسب $\lim\limits_{h\xrightarrow{>}0}\dfrac{f(h)-f(0)}h$ ثم فسّر النتيجة هندسيا.
+  \item أ/ احسب $\lim\limits_{x\to+\infty}f(x)$ ، $\lim\limits_{x\xrightarrow{<}1}f(x)$ و $\lim\limits_{x\xrightarrow{>}1}f(x)$ .\par
+        ب/ ادرس اتجاه تغيّر الدالة $f$ ثمّ شكّل جدول تغيراتها.
+  \item بيّن أنّ المنحنى $(C_f)$ يقبل مستقيماً مقاربًا مائلاً $(\Delta)$ يطلب تعيين معادلة له ثم ادرس وضعية $(C_f)$ بالنسبة إلى $(\Delta)$ .
+  \item بيّن أنّ المنحني $(C_f)$ يقطع حامل محور الفواصل في نقطة وحيدة $\omega$ فاصلتها $\alpha$ حيث $1{,}49<\alpha<1{,}5$\par
+        ثم بيّن أنّ معادلة المماس للمنحني $(C_f)$ في النقطة $\omega$ تكتب على الشكل $y=\left(\alpha+3+\dfrac1\alpha\right)(x-\alpha)$.
+  \item ارسم المستقيم $(\Delta)$ و المنحنى $(C_f)$ .
+  \item $h$ الدالة العددية المعرفة على المجال $[1;+\infty[$ بـ: $h(x)=1-x+x\ln x$.\par
+        أ/ بيّن أنّ الدالة $h$ متزايدة تماما على المجال $[1;+\infty[$ و استنتج إشارة $h(x)$ على المجال $[1;+\infty[$ .\par
+        ب/ بيّن أنّه من أجل كل $x>1$:
+        \[ f(x)-x+\frac1{x\ln x}=\frac{h(x)}{x\ln x} \]
+        واستنتج أنّه من أجل كل $x>1$: $x-\dfrac1{x\ln x}<f(x)<x+1$.
+  \item $\mathcal A$ مساحة الحيّز من المستوي المحدّد بالمنحني $(C_f)$ وحامل محور الفواصل والمستقيمين اللذين معادلتاهما: $x=\alpha$ و $x=\e$ ($\e$ هو أساس اللوغاريتم النيبيري).\par
+        — بيّن أنّ:
+        \[ \frac12(\e^2-\alpha^2)-\ln(\alpha+1)<\mathcal A<\frac12(\e-\alpha)(\e+\alpha+2) \]
+\end{questions}
+\begin{solution}
+  1) أ/ $\lim\limits_{x\to0^+}\ln x=-\infty\implies\lim\limits_{x\to0^+}\frac1{\ln x}=0$، ومنه $\lim\limits_{x\to0^+}f(x)=0+1-0=1=f(0)$، فالدالة $f$ مستمرة عند $0$ بقيم أكبر. \pts{0.5}
+  ب/ $\dfrac{f(h)-f(0)}h=\dfrac{h-\frac1{\ln h}}h=1-\dfrac1{h\ln h}$. وبما أنّ $\lim\limits_{h\to0^+}h\ln h=0^-$ فإنّ $\lim\limits_{h\to0^+}\dfrac1{h\ln h}=-\infty$، ومنه $\lim\limits_{h\to0^+}\dfrac{f(h)-f(0)}h=+\infty$.
+  التفسير الهندسي: المنحنى $(C_f)$ يقبل عند النقطة $(0;1)$ نصف مماس عمودي موجه نحو الأعلى. \pts{0.75}
+  2) أ/ $\lim\limits_{x\to+\infty}f(x)=+\infty$ لأن $\lim\limits_{x\to+\infty}\frac1{\ln x}=0$؛
+  $\lim\limits_{x\xrightarrow{<}1}\ln x=0^-\implies\lim\limits_{x\xrightarrow{<}1}f(x)=+\infty$؛
+  $\lim\limits_{x\xrightarrow{>}1}\ln x=0^+\implies\lim\limits_{x\xrightarrow{>}1}f(x)=-\infty$. \pts{0.75}
+  ب/ الدالة $f$ قابلة للاشتقاق على $]0;1[\cup]1;+\infty[$: $f'(x)=1-\left(-\dfrac{1/x}{\ln^2x}\right)=1+\dfrac1{x\ln^2x}$.
+  لكل $x\in\R_+^*-\{1\}$: $x>0$ و $\ln^2x>0$، إذن $f'(x)>0$ تماما. الدالة $f$ متزايدة تماما على كل من $[0;1[$ و $]1;+\infty[$.
+  جدول التغيرات: على $[0;1[$ تتزايد من $f(0)=1$ إلى $+\infty$؛ على $]1;+\infty[$ تتزايد من $-\infty$ إلى $+\infty$. \pts{0.75}
+  3) $\lim\limits_{x\to+\infty}[f(x)-(x+1)]=\lim\limits_{x\to+\infty}\left(-\frac1{\ln x}\right)=0$: المستقيم $(\Delta)$ ذو المعادلة $y=x+1$ مقارب مائل لـ $(C_f)$ بجوار $+\infty$.
+  الوضعية: إشارة $f(x)-(x+1)=-\frac1{\ln x}$: على $]0;1[$ لدينا $\ln x<0\implies-\frac1{\ln x}>0$، فـ $(C_f)$ يقع فوق $(\Delta)$؛ وعلى $]1;+\infty[$ لدينا $\ln x>0\implies-\frac1{\ln x}<0$، فـ $(C_f)$ يقع تحت $(\Delta)$. \pts{0.75}
+  4) على $[0;1[$ لدينا $f(x)\ge1>0$ (لا تنعدم). على $]1;+\infty[$ الدالة $f$ مستمرة ومتزايدة تماما من $-\infty$ إلى $+\infty$، إذن المعادلة $f(x)=0$ تقبل حلا وحيدا $\alpha$.
+  لدينا $f(1{,}49)\approx-0{,}018<0$ و $f(1{,}5)\approx0{,}034>0$، إذن حسب مبرهنة القيم المتوسطة: $1{,}49<\alpha<1{,}5$.
+  معادلة المماس عند $\omega(\alpha;0)$: $y=f'(\alpha)(x-\alpha)$. وبما أنّ $f(\alpha)=0\implies\alpha+1-\frac1{\ln\alpha}=0\implies\ln\alpha=\frac1{\alpha+1}$، فإنّ:
+  $f'(\alpha)=1+\dfrac1{\alpha\ln^2\alpha}=1+\dfrac{(\alpha+1)^2}\alpha=\dfrac{\alpha+\alpha^2+2\alpha+1}\alpha=\alpha+3+\dfrac1\alpha$.
+  فتكتب معادلة المماس: $y=\left(\alpha+3+\dfrac1\alpha\right)(x-\alpha)$. \pts{1}
+  5) الرسم البياني:
+  \begin{figltr}
+  \begin{tikzpicture}[scale=1.1]
+    \bxrepere{-1}{5}{-3}{5}
+    \draw[thick,dashed,bxaccent,domain=-0.8:3.8] plot (\x,{\x+1}) node[above left,font=\scriptsize]{$(\Delta)$};
+    \draw[thick,dotted,domain=1:2] plot (\x,{(1.495+3+1/1.495)*(\x-1.495)}) node[right,font=\scriptsize]{$(T)$};
+    \draw[dashed,gray] (1,-3) -- (1,5);
+    \draw[bx curve,domain=0.001:0.85,samples=80] plot (\x,{\x+1-1/ln(\x)});
+    \draw[bx curve,domain=1.18:4.5,samples=80] plot (\x,{\x+1-1/ln(\x)}) node[right,font=\scriptsize]{$(C_f)$};
+    \fill (0,1) circle (1.5pt);
+    \fill (1.495,0) circle (1.5pt) node[below right,font=\scriptsize]{$\omega(\alpha;0)$};
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1}
+  6) أ/ الدالة $h$ قابلة للاشتقاق على $[1;+\infty[$: $h'(x)=-1+\ln x+1=\ln x$. من أجل $x>1$ يكون $\ln x>0$، فالدالة $h$ متزايدة تماما على $[1;+\infty[$.
+  بما أنّ $h(1)=1-1+0=0$ و $h$ متزايدة تماما، فإنّ $h(x)\ge0$ على $[1;+\infty[$ (مع $h(x)>0$ لكل $x>1$). \pts{0.5}
+  ب/ $f(x)-x+\dfrac1{x\ln x}=1-\dfrac1{\ln x}+\dfrac1{x\ln x}=\dfrac{x\ln x-x+1}{x\ln x}=\dfrac{h(x)}{x\ln x}$.
+  لكل $x>1$: $h(x)>0$ و $x\ln x>0$، إذن $f(x)-x+\dfrac1{x\ln x}>0\implies f(x)>x-\dfrac1{x\ln x}$.
+  ومن جهة أخرى: لكل $x>1$ يكون $\ln x>0\implies-\frac1{\ln x}<0\implies f(x)=x+1-\frac1{\ln x}<x+1$.
+  إذن: $x-\dfrac1{x\ln x}<f(x)<x+1$. \pts{0.5}
+  7) بما أنّ $\alpha>1$ فإنّه على المجال $[\alpha;\e]$ تكون المتباينة محققة و $f(x)\ge0$. بمكاملة المتباينة من $\alpha$ إلى $\e$:
+  $\int_\alpha^\e\left(x-\frac1{x\ln x}\right)dx<\mathcal A<\int_\alpha^\e(x+1)dx$.
+  الطرف الأيسر: $\int_\alpha^\e x\,dx-\int_\alpha^\e\frac{dx}{x\ln x}=\left[\frac{x^2}2\right]_\alpha^\e-[\ln(\ln x)]_\alpha^\e=\frac12(\e^2-\alpha^2)-(\ln(\ln\e)-\ln(\ln\alpha))$.
+  وبما أنّ $\ln\e=1\implies\ln(\ln\e)=0$ و $\ln\alpha=\frac1{\alpha+1}\implies-\ln(\ln\alpha)=-\ln\left(\frac1{\alpha+1}\right)=\ln(\alpha+1)$، فإنّ التكامل الأيسر يساوي $\frac12(\e^2-\alpha^2)-\ln(\alpha+1)$.
+  الطرف الأيمن: $\int_\alpha^\e(x+1)dx=\left[\frac{(x+1)^2}2\right]_\alpha^\e=\frac12\left[(\e+1)^2-(\alpha+1)^2\right]=\frac12[(\e+1)-(\alpha+1)][(\e+1)+(\alpha+1)]=\frac12(\e-\alpha)(\e+\alpha+2)$.
+  ومنه: $\frac12(\e^2-\alpha^2)-\ln(\alpha+1)<\mathcal A<\frac12(\e-\alpha)(\e+\alpha+2)$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\finsujetbac{الأول}
+
+%% =================================================================== الموضوع الثاني
+\sujetbac{الثاني}
+
+\begin{exercice}[4]
+\begin{questions}
+  \item $\alpha$ و $\beta$ عددان طبيعيان بحيث: $\begin{cases}\alpha+\beta=4035\\ \alpha-\beta=1\end{cases}$\par
+        — عيّن العددين $\alpha$ و $\beta$ ، ثم بيّن أنّ العددين $\dfrac\alpha2$ و $\beta$ أوليان فيما بينهما.
+  \item عيّن كل الثنائيات الصحيحة $(x,y)$ التي تحقق المعادلة: $1009x-2017y=1$
+  \item عيّن الأعداد الصحيحة $a$ التي تحقق الجملة: $\begin{cases}a\equiv2019\,[2017]\\ a\equiv2019\,[1009]\end{cases}$ .
+  \item أ) $n$ عدد طبيعي، ادرس تبعا لقيم $n$ بواقي القسمة الاقليدية للعدد $7^n$ على $9$.\par
+        ب) $L$ عدد طبيعي يكتب في النظام ذي الأساس $7$ كما يلي: $L=\overline{\underbrace{111\dots1}_{2018\text{ مرة}}}$\par
+        — عيّن باقي القسمة الاقليدية للعدد $42L$ على $9$.
+\end{questions}
+\begin{solution}
+  1) بجمع المعادلتين: $2\alpha=4036\implies\alpha=2018$. وبطرحهما: $2\beta=4034\implies\beta=2017$.
+  لدينا $\frac\alpha2=1009$ و $\beta=2017$. وبما أنّ $2017=2\times1009-1$ فإنّ $2\times1009-2017=1$؛ وحسب مبرهنة بيزو فإنّ $\PGCD(1009;2017)=1$، فالعددان $\frac\alpha2$ و $\beta$ أوليان فيما بينهما. \pts{0.75}
+  2) المعادلة $1009x-2017y=1$: حل خاص هو $(x_0;y_0)=(2;1)$ لأن $1009(2)-2017(1)=2018-2017=1$.
+  بالطرح: $1009(x-2)=2017(y-1)$. وبما أنّ $\PGCD(1009;2017)=1$، فحسب مبرهنة غوص: $2017$ يقسم $x-2$ أي $x=2+2017k$ ($k\in\Z$)، وبالتعويض نجد $y=1+1009k$.
+  مجموعة الحلول هي الثنائيات: $(x;y)=(2+2017k\,;\,1+1009k)$ مع $k\in\Z$. \pts{1}
+  3) $a\equiv2019\,[2017]\iff a-2019$ مضاعف لـ $2017$؛ و $a\equiv2019\,[1009]\iff a-2019$ مضاعف لـ $1009$.
+  وبما أنّ $\PGCD(1009;2017)=1$ فإنّ $a-2019$ مضاعف لـ $1009\times2017=2035153$.
+  إذن: $a=2019+2035153k$ مع $k\in\Z$ (أي $a\equiv2019\,[2035153]$). \pts{0.75}
+  4) أ) بواقي $7^n$ على $9$:
+  $7^0=1\equiv1\,[9]$؛ $7^1=7\equiv7\,[9]$؛ $7^2=49\equiv4\,[9]$؛ $7^3=7\times4=28\equiv1\,[9]$.
+  الدور هو $3$:
+  إذا كان $n=3k$ ($k\in\N$) فإنّ $7^n\equiv1\,[9]$؛
+  إذا كان $n=3k+1$ فإنّ $7^n\equiv7\,[9]$؛
+  إذا كان $n=3k+2$ فإنّ $7^n\equiv4\,[9]$. \pts{0.75}
+  ب) $L=\sum_{k=0}^{2017}7^k=\dfrac{7^{2018}-1}{7-1}=\dfrac{7^{2018}-1}6$.
+  إذن $42L=42\times\dfrac{7^{2018}-1}6=7(7^{2018}-1)=7^{2019}-7$.
+  لدينا $2019=3\times673$ (من الشكل $3k$)، إذن $7^{2019}\equiv1\,[9]$.
+  وعليه: $42L=7^{2019}-7\equiv1-7\equiv-6\equiv3\,[9]$.
+  باقي القسمة الإقليدية للعدد $42L$ على $9$ هو $3$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+كيس يحوي $9$ كريات لا نفرق بينها باللمس موزعة كما يلي:\par
+خمس كريات حمراء مرقمة بـ: $1$، $1$، $2$، $2$، $2$ وثلاث كريات خضراء مرقمة بـ: $-3$، $2$، $3$ وكرية بيضاء مرقمة بـ: $-1$.\par
+نسحب عشوائيا $4$ كريات في آن واحد.
+\begin{questions}
+  \item احسب احتمال الحوادث التالية:
+        \begin{itemize}
+          \item $A$: «الحصول على أربع كريات من نفس اللون».
+          \item $B$: «الحصول على كرية بيضاء على الأكثر».
+          \item $C$: «الحصول على أربع كريات مجموع أرقامها معدوم».
+        \end{itemize}
+  \item ليكن $X$ المتغير العشوائي الذي يرفق بكل نتيجة سحب عدد الكريات الخضراء المتبقية في الكيس.
+        \begin{questions}
+          \item عيّن قيم المتغير العشوائي $X$ ثم عرّف قانون احتماله.
+          \item احسب الأمل الرياضياتي $E(X)$ للمتغير العشوائي $X$.
+          \item احسب احتمال الحادثة: «$X^2-X>0$».
+        \end{questions}
+\end{questions}
+\begin{solution}
+  عدد الحالات الممكنة لسحب $4$ كريات في آن واحد من بين $9$ هو: $\binom94=126$.
+  1) $A$: سحب $4$ حمراء (اللون الوحيد الذي فيه $\ge4$ كريات): $\binom54=5$؛ إذن $P(A)=\dfrac5{126}$. \pts{0.5}
+  $B$: الكيس يحوي كرية بيضاء واحدة، فكل سحبة لـ $4$ كريات تحوي إما $0$ أو $1$ كرية بيضاء، فالحادث $B$ أكيد: $P(B)=1$. \pts{0.5}
+  $C$: المجموع معدوم: الأعداد السالبة المتاحة هي $-1$ (بيضاء) و $-3$ (خضراء).
+  حتى ينعدم المجموع يلزم سحب السالبين معاً (مجموعهما $-4$) مع عددين موجبين مجموعهما $4$ (إما $1+3$ أو $2+2$):
+  — سحب $\{-3,-1,1,3\}$: $1\times1\times\binom21\times1=2$ سحبة.
+  — سحب $\{-3,-1,2,2\}$: هناك أربع كريات تحمل الرقم $2$، فيكون $1\times1\times\binom42=6$ سحبات.
+  عدد الحالات الملائمة هو $2+6=8$؛ إذن $P(C)=\dfrac8{126}=\dfrac4{63}$. \pts{0.75}
+  2) أ) الكيس يحوي أصلا $3$ كريات خضراء. إذا سحبنا $k$ كرية خضراء ($k\in\{0,1,2,3\}$) فإنّ عدد الكريات الخضراء المتبقية في الكيس هو $X=3-k$.
+  إذن قيم $X$ هي: $X(\Omega)=\{0;1;2;3\}$.
+  قانون الاحتمال:
+  $P(X=0)=P(k=3)=\dfrac{\binom33\binom61}{126}=\dfrac6{126}=\dfrac1{21}$.
+  $P(X=1)=P(k=2)=\dfrac{\binom32\binom62}{126}=\dfrac{3\times15}{126}=\dfrac{45}{126}=\dfrac5{14}$.
+  $P(X=2)=P(k=1)=\dfrac{\binom31\binom63}{126}=\dfrac{3\times20}{126}=\dfrac{60}{126}=\dfrac{10}{21}$.
+  $P(X=3)=P(k=0)=\dfrac{\binom30\binom64}{126}=\dfrac{15}{126}=\dfrac5{42}$. \pts{1}
+  ب) الأمل الرياضياتي:
+  $E(X)=0\times\frac6{126}+1\times\frac{45}{126}+2\times\frac{60}{126}+3\times\frac{15}{126}=\dfrac{45+120+45}{126}=\dfrac{210}{126}=\dfrac53$. \pts{0.5}
+  جـ) $X^2-X>0\iff X(X-1)>0\iff X\in\{2;3\}$ (لأن $X$ يأخذ قيمه في $\{0,1,2,3\}$).
+  إذن: $P(X^2-X>0)=P(X=2)+P(X=3)=\dfrac{60+15}{126}=\dfrac{75}{126}=\dfrac{25}{42}$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\sujetbreak
+\begin{exercice}[5]
+\begin{questions}
+  \item $m$ عدد حقيقي، نعتبر في مجموعة الأعداد المركبة $\C$ المعادلة ذات المجهول $z$ التالية:
+        \[ z^2+(m+1)z+(2m-1)=0\ \dots(E) \]
+        — عيّن قيم العدد الحقيقي $m$ التي من أجلها تقبل المعادلة $(E)$ حلين مركبين غير حقيقيين.
+  \item نضع $m=3$ ، حل المعادلة $(E)$.
+  \item نعتبر في المستوي المركب المنسوب إلى المعلم المتعامد المتجانس $(O;\vec u,\vec v)$ النقط $A$ ، $B$ ، $C$ و $E$ التي لاحقاتها $z_A=-2+\im$ ، $z_B=-2-\im$ ، $z_C=\alpha$ و $z_E=\sqrt3$ ، حيث $\alpha$ عدد حقيقي و $\alpha>-2$.\par
+        — بيّن أنّ قيمة $\alpha$ التي يكون من أجلها المثلث $ABC$ متقايس الأضلاع هي $(-2+\sqrt3)$.\par
+        — نضع في كل ما يأتي: $z_C=-2+\sqrt3$ :
+  \item اكتب العدد المركب: $\dfrac{z_C-z_E}{z_A-z_B}$ على الشكل الأسي ثم استنتج أن:\par
+        أ) المستقيمان $(AB)$ و $(EC)$ متعامدان.\par
+        ب) النقط $A$ ، $B$ و $E$ تنتمي إلى نفس الدائرة $(\gamma)$ التي يطلب تعيين مركزها ونصف قطرها.
+  \item ليكن $r$ الدوران الذي يحوّل النقطة $B$ إلى $C$ و يحوّل $C$ إلى $A$ ، عبارته المركبة هي:
+        \[ z'=az+\left(\frac{\sqrt3-6}2\right)+\im\left(\frac{2\sqrt3-1}2\right) \]
+        حيث $a$ عدد مركب.\par
+        أ) احسب العدد المركب $a$ ثم استنتج زاوية الدوران $r$.\par
+        ب) تحقّق أنّ النقطة $G$ مركز ثقل المثلث $ABC$ هي مركز الدوران $r$.
+\end{questions}
+\begin{solution}
+  1) تقبل $(E)$ حلين مركبين غير حقيقيين إذا وفقط إذا كان مميزها $\Delta<0$:
+  $\Delta=(m+1)^2-4(2m-1)=m^2+2m+1-8m+4=m^2-6m+5=(m-1)(m-5)$.
+  إذن $\Delta<0\iff m\in]1;5[$. \pts{0.5}
+  2) من أجل $m=3$: $z^2+4z+5=0$؛ $\Delta=16-20=-4=(2\im)^2$.
+  الحلان هما: $z=\dfrac{-4\pm2\im}2=-2\pm\im$. إذن: $S=\{-2+\im;\,-2-\im\}$. \pts{0.5}
+  3) $AB=|z_B-z_A|=|-2\im|=2$.
+  $AC=BC=|\alpha-(-2+\im)|=\sqrt{(\alpha+2)^2+1}$.
+  المثلث $ABC$ متقايس الأضلاع $\iff AC=AB\iff(\alpha+2)^2+1=4\iff(\alpha+2)^2=3$.
+  وبما أنّ $\alpha>-2\implies\alpha+2>0$ فإنّ $\alpha+2=\sqrt3\implies\alpha=-2+\sqrt3$. \pts{0.75}
+  4) $\dfrac{z_C-z_E}{z_A-z_B}=\dfrac{-2+\sqrt3-\sqrt3}{(-2+\im)-(-2-\im)}=\dfrac{-2}{2\im}=\dfrac{-1}\im=\im=\e^{\im\frac\pi2}$. \pts{0.5}
+  أ) $\arg\left(\dfrac{z_C-z_E}{z_A-z_B}\right)=\dfrac\pi2\,[2\pi]\implies(\overrightarrow{BA};\overrightarrow{EC})=\dfrac\pi2\,[2\pi]$، إذن المستقيمان $(AB)$ و $(EC)$ متعامدان. \pts{0.5}
+  ب) لدينا $|z_A-z_C|=AC=2$ و $|z_B-z_C|=BC=2$.
+  ولدينا $|z_E-z_C|=|\sqrt3-(-2+\sqrt3)|=|2|=2$.
+  إذن $CA=CB=CE=2$: النقط $A$ ، $B$ و $E$ تنتمي إلى نفس الدائرة $(\gamma)$ التي مركزها النقطة $C$ ذات اللاحقة $-2+\sqrt3$ ونصف قطرها $R=2$. \pts{0.75}
+  5) أ) $r(B)=C\implies z_C=az_B+b$ حيث $b=\left(\frac{\sqrt3-6}2\right)+\im\left(\frac{2\sqrt3-1}2\right)$.
+  إذن $a(-2-\im)=(-2+\sqrt3)-\left[\left(\frac{\sqrt3-6}2\right)+\im\left(\frac{2\sqrt3-1}2\right)\right]=\dfrac{\sqrt3+2}2-\im\dfrac{2\sqrt3-1}2$.
+  بالقسمة على $-2-\im$: $a=\dfrac{\frac{\sqrt3+2}2-\im\frac{2\sqrt3-1}2}{-2-\im}=\dfrac{-5+5\im\sqrt3}{10}=-\dfrac12+\im\dfrac{\sqrt3}2=\e^{\im\frac{2\pi}3}$.
+  زاوية الدوران $r$ هي $\arg(a)=\dfrac{2\pi}3$. \pts{0.75}
+  ب) لاحقة مركز ثقل المثلث $ABC$ هي $z_G=\dfrac{z_A+z_B+z_C}3=\dfrac{(-2+\im)+(-2-\im)+(-2+\sqrt3)}3=\dfrac{-6+\sqrt3}3=-2+\dfrac{\sqrt3}3$.
+  التحقق: $a z_G+b=\left(-\frac12+\im\frac{\sqrt3}2\right)\left(-2+\frac{\sqrt3}3\right)+b=\left(1-\frac{\sqrt3}6-\im\sqrt3+\frac\im2\right)+\left(\frac{\sqrt3}2-3+\im\sqrt3-\frac\im2\right)=-2+\frac{\sqrt3}3=z_G$.
+  إذن $z_G$ نقطة صامدة للدوران $r$، فالنقطة $G$ هي مركز الدوران $r$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\sujetbreak
+\begin{exercice}[7]
+\begin{questions}
+  \item[\textbf{.I}] $g$ الدالة العددية المعرفة على المجال $]0;+\infty[$ بـ: $g(x)=(1+x+x^2)\e^{-\frac1x}-1$.
+        \begin{questions}
+          \item بيّن أنّه من أجل كل $x$ من المجال $]0;+\infty[$:
+                \[ g'(x)=\frac{(x+1)(2x^2+1)}{x^2}\e^{-\frac1x} \]
+                واستنتج اتجاه تغير الدالة $g$ على المجال $]0;+\infty[$.
+          \item بيّن أنّ المعادلة $g(x)=0$ تقبل حلا وحيدا $\alpha$ حيث $0{,}9<\alpha<1$ ، واستنتج إشارة $g(x)$ على المجال $]0;+\infty[$.
+        \end{questions}
+  \item[\textbf{.II}] $f$ الدالة العددية المعرفة على المجال $]0;+\infty[$ بـ: $f(x)=\dfrac1x+(1+x)\e^{-\frac1x}$.\par
+        و $(C_f)$ التمثيل البياني للدالة $f$ في المستوي المنسوب إلى المعلم المتعامد والمتجانس $(O;\vec\imath,\vec\jmath)$ .
+        \begin{questions}
+          \item أ) احسب $\lim\limits_{x\to+\infty}f(x)$ و $\lim\limits_{x\xrightarrow{>}0}f(x)$ .\par
+                ب) بيّن أنّه من أجل كل $x$ من المجال $]0;+\infty[$: $f'(x)=\dfrac{g(x)}{x^2}$ واستنتج اتجاه تغير الدالة $f$ ثم شكّل جدول تغيراتها.
+          \item بيّن أنّ $\lim\limits_{x\to+\infty}(x\e^{-\frac1x}-x)=-1$ (يمكن وضع $t=-\frac1x$) ثم استنتج أنّ المستقيم $(\Delta)$ ذو المعادلة $y=x$ مقارب للمنحنى $(C_f)$ بجوار $+\infty$.
+          \item $h$ الدالة العددية المعرفة على المجال $]0;+\infty[$ بـ: $h(x)=\dfrac1x-1+\e^{-\frac1x}$.\par
+                أ) احسب $\lim\limits_{x\to+\infty}h(x)$ وادرس اتجاه تغير الدالة $h$ واستنتج إشارة $h(x)$ على $]0;+\infty[$.\par
+                ب) تحقّق أنّ $f(x)-x=(1+x)h(x)$ ثم استنتج الوضعية النسبية لـ $(C_f)$ بالنسبة إلى المستقيم $(\Delta)$.
+          \item ارسم المستقيم $(\Delta)$ و المنحنى $(C_f)$. (نأخذ $f(\alpha)\simeq1{,}73$).
+          \item $(u_n)$ متتالية عددية معرفة على $\N^*$ بحدها العام $u_n$ حيث:
+                \[ u_n=\frac{n}{n+1}f\left(\frac1n\right)-\frac{n^2}{n+1} \]
+                أ) اكتب $u_n$ بدلالة $n$ ثم بيّن أنّ المتتالية $(u_n)$ هندسية يطلب تعيين أساسها وحدها الأول $u_1$.\par
+                ب) احسب بدلالة $n$ المجموع $S_n$ حيث:
+                \[ S_n=\left(\frac12f(1)-\frac12\right)+\left(\frac23f\left(\frac12\right)-\frac13\right)+\left(\frac34f\left(\frac13\right)-\frac14\right)+\cdots+\left(\frac{n}{n+1}f\left(\frac1n\right)-\frac1{n+1}\right) \]
+        \end{questions}
+\end{questions}
+\begin{solution}
+  .I 1) $g$ قابلة للاشتقاق على $]0;+\infty[$:
+  $g'(x)=(1+2x)\e^{-1/x}+(1+x+x^2)\left(\frac1{x^2}\right)\e^{-1/x}=\dfrac{x^2(1+2x)+(1+x+x^2)}{x^2}\e^{-1/x}=\dfrac{2x^3+2x^2+x+1}{x^2}\e^{-1/x}=\dfrac{2x^2(x+1)+(x+1)}{x^2}\e^{-1/x}=\dfrac{(x+1)(2x^2+1)}{x^2}\e^{-1/x}$.
+  لكل $x>0$: $x+1>0$ ، $2x^2+1>0$ و $\e^{-1/x}>0$، إذن $g'(x)>0$ تماما، فالدالة $g$ متزايدة تماما على $]0;+\infty[$. \pts{0.75}
+  2) $g$ مستمرة ومتزايدة تماما على $]0;+\infty[$ مع $\lim\limits_{x\to0^+}g(x)=-1$ و $\lim\limits_{x\to+\infty}g(x)=+\infty$.
+  لدينا $g(0{,}9)\approx-0{,}108<0$ و $g(1)\approx0{,}104>0$، إذن حسب مبرهنة القيم المتوسطة المعادلة $g(x)=0$ تقبل حلا وحيدا $\alpha$ في $]0;+\infty[$ حيث $0{,}9<\alpha<1$.
+  الإشارة: $g(x)<0$ على $]0;\alpha[$ ، $g(\alpha)=0$ ، و $g(x)>0$ على $]\alpha;+\infty[$. \pts{0.75}
+  .II 1) أ/ $\lim\limits_{x\to+\infty}\frac1x=0$ و $\lim\limits_{x\to+\infty}(1+x)\e^{-1/x}=+\infty\implies\lim\limits_{x\to+\infty}f(x)=+\infty$.
+  عند $0^+$: $\lim\limits_{x\to0^+}\frac1x=+\infty$ و $\lim\limits_{x\to0^+}(1+x)\e^{-1/x}=1\times0=0\implies\lim\limits_{x\to0^+}f(x)=+\infty$. \pts{0.5}
+  ب/ $f'(x)=-\dfrac1{x^2}+\e^{-1/x}+(1+x)\left(\frac1{x^2}\right)\e^{-1/x}=\dfrac{-1+x^2\e^{-1/x}+(1+x)\e^{-1/x}}{x^2}=\dfrac{(1+x+x^2)\e^{-1/x}-1}{x^2}=\dfrac{g(x)}{x^2}$.
+  بما أنّ $x^2>0$ فإنّ إشارة $f'(x)$ هي نفس إشارة $g(x)$: الدالة $f$ متناقصة تماما على $]0;\alpha]$ ومتزايدة تماما على $[\alpha;+\infty[$.
+  جدول التغيرات: تتناقص $f$ من $+\infty$ إلى القيمة الصغرى $f(\alpha)\approx1{,}73$ ثم تتزايد إلى $+\infty$. \pts{0.75}
+  2) بوضع $t=-\frac1x$، عندما $x\to+\infty$ يؤول $t\to0^-$: $\lim\limits_{x\to+\infty}(x\e^{-1/x}-x)=\lim\limits_{t\to0^-}\left(-\frac{\e^t-1}t\right)=-1$.
+  لدينا $f(x)-x=\frac1x+\e^{-1/x}+(x\e^{-1/x}-x)$؛ عند $+\infty$: $\frac1x\to0$ ، $\e^{-1/x}\to1$ و $(x\e^{-1/x}-x)\to-1$، إذن $\lim\limits_{x\to+\infty}[f(x)-x]=0+1-1=0$.
+  وعليه: المستقيم $(\Delta)$ ذو المعادلة $y=x$ مقارب للمنحنى $(C_f)$ بجوار $+\infty$. \pts{0.75}
+  3) أ/ $\lim\limits_{x\to+\infty}h(x)=0-1+1=0$. الدالة $h$ قابلة للاشتقاق على $]0;+\infty[$:
+  $h'(x)=-\dfrac1{x^2}+\dfrac1{x^2}\e^{-1/x}=-\dfrac{1-\e^{-1/x}}{x^2}$.
+  بما أنّ $-\frac1x<0$ فإنّ $\e^{-1/x}<1\implies1-\e^{-1/x}>0$، إذن $h'(x)<0$ تماما، فالدالة $h$ متناقصة تماما على $]0;+\infty[$.
+  وبما أنّ $h$ متناقصة تماما وتؤول إلى $0$ عند $+\infty$ فإنّ $h(x)>0$ تماما لكل $x\in]0;+\infty[$. \pts{0.75}
+  ب/ $(1+x)h(x)=(1+x)\left(\frac1x-1+\e^{-1/x}\right)=\frac1x-1+\e^{-1/x}+1-x+x\e^{-1/x}=\frac1x+(1+x)\e^{-1/x}-x=f(x)-x$.
+  لكل $x>0$: $1+x>0$ و $h(x)>0$، إذن $f(x)-x>0$ على $]0;+\infty[$، فالمنحنى $(C_f)$ يقع تماما فوق المستقيم $(\Delta)$ على المجال $]0;+\infty[$. \pts{0.75}
+  4) الرسم البياني:
+  \begin{figltr}
+  \begin{tikzpicture}[scale=1.1]
+    \bxrepere{0}{6}{0}{6}
+    \draw[thick,dashed,bxaccent,domain=0:5.5] plot (\x,\x) node[above left,font=\scriptsize]{$(\Delta)$};
+    \draw[bx curve,domain=0.25:5.5,samples=100] plot (\x,{1/\x + (1+\x)*exp(-1/\x)}) node[above,font=\scriptsize]{$(C_f)$};
+    \fill (0.95,1.73) circle (1.5pt) node[below right,font=\scriptsize]{$(\alpha;f(\alpha))$};
+    \draw[dotted] (0.95,0) -- (0.95,1.73) -- (0,1.73);
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1}
+  5) أ/ لدينا $f\left(\frac1n\right)=n+\left(1+\frac1n\right)\e^{-n}=n+\dfrac{n+1}n\e^{-n}$، إذن:
+  $\dfrac{n}{n+1}f\left(\frac1n\right)=\dfrac{n^2}{n+1}+\e^{-n}$، ومنه:
+  $u_n=\dfrac{n}{n+1}f\left(\frac1n\right)-\dfrac{n^2}{n+1}=\e^{-n}=\left(\e^{-1}\right)^n$.
+  المتتالية $(u_n)$ هندسية أساسها $q=\e^{-1}$ وحدها الأول $u_1=\e^{-1}$. \pts{0.5}
+  ب/ نلاحظ أنّ: $\dfrac{k}{k+1}f\left(\frac1k\right)-\dfrac1{k+1}=\left[\dfrac{k}{k+1}f\left(\frac1k\right)-\dfrac{k^2}{k+1}\right]+\left[\dfrac{k^2}{k+1}-\dfrac1{k+1}\right]=u_k+\dfrac{k^2-1}{k+1}=u_k+(k-1)$.
+  إذن: $S_n=\sum_{k=1}^n[u_k+(k-1)]=\sum_{k=1}^nu_k+\sum_{k=1}^n(k-1)$.
+  مجموع الحدود الهندسية: $\sum_{k=1}^nu_k=u_1\times\dfrac{1-q^n}{1-q}=\e^{-1}\times\dfrac{1-\e^{-n}}{1-\e^{-1}}=\dfrac{1-\e^{-n}}{\e-1}$.
+  ومجموع الحدود الحسابية: $\sum_{k=1}^n(k-1)=0+1+2+\cdots+(n-1)=\dfrac{(n-1)n}2$.
+  وعليه: $S_n=\dfrac{1-\e^{-n}}{\e-1}+\dfrac{n(n-1)}2$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\finsujetbac[]{الثاني}
+\end{document}

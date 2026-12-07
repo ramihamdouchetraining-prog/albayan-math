@@ -1,0 +1,572 @@
+% !TeX program = xelatex
+\documentclass[10pt, a4paper]{article}
+
+% لتفعيل الحلول النموذجية، أزل علامة التعليق من السطر التالي أو مرّر \def\BayanSol{} عند التجميع:
+%\def\BayanSol{}
+
+% ======================================================================
+% 1. الحزم الأساسية (تُحمَّل جميعها قبل polyglossia)
+% ======================================================================
+\usepackage[left=1.2cm, right=1.2cm, top=1.2cm, bottom=1.35cm, headheight=14pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta, decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{eso-pic}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+
+% ======================================================================
+% 2. اللغة العربية والخط (وفق العقد التقني لـ XeLaTeX / TeX Live 2026)
+% ======================================================================
+\providecommand\UseMathForPositioningText{}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\setmainfont[Script=Arabic]{Amiri}
+\newfontfamily\arabicfont[Script=Arabic, Scale=1.10]{Amiri}
+\newfontfamily\arabicfontsf[Script=Arabic, Scale=1.04]{Amiri}
+\newfontfamily\arabicfonttt[Script=Arabic, Scale=1.0]{Amiri}
+
+% ======================================================================
+% 3. الهوية البصرية الجديدة: «أطلسُ المساراتِ والشّبكات» (Topographic Map Sheet)
+%    — إطار خريطة طوبوغرافية متناوب الشرطات، بوصلة مسّاح، وبداية فورية بالرياضيات —
+%    (جميع الألوان والأوامر المخصّصة تُستعمل حصراً خارج علامتي الاستخراج)
+% ======================================================================
+\definecolor{mapolive}{RGB}{36, 54, 48}     % زيتوني داكن للخرائط الطوبوغرافية
+\definecolor{terracotta}{RGB}{172, 68, 42}  % قرميدي ترابي للشارات والإحداثيات
+\definecolor{seateal}{RGB}{28, 96, 108}     % فيروزي بحري لأطر الحلول
+\definecolor{mapcream}{RGB}{251, 248, 241}  % ورق خرائط دافئ
+\definecolor{mapgold}{RGB}{168, 128, 44}    % نحاسي لبوصلة التوجيه
+\definecolor{maprule}{RGB}{204, 211, 204}   % خطوط مساعدة ناعمة
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlist[enumerate]{leftmargin=*, itemsep=2pt, topsep=2pt, parsep=0pt}
+\setlist[itemize]{leftmargin=*, itemsep=1.5pt, topsep=1.5pt, parsep=0pt}
+
+% خلفية الخريطة الطوبوغرافية (إطار شريطي متناوب كخرائط المسح الميداني)
+\AddToShipoutPictureBG{%
+    \begin{tikzpicture}[remember picture, overlay]
+        % الإطار الخارجي والداخلي للخريطة
+        \draw[mapolive, line width=0.9pt]
+            ([xshift=0.56cm, yshift=0.56cm]current page.south west)
+            rectangle
+            ([xshift=-0.56cm, yshift=-0.56cm]current page.north east);
+        \draw[mapolive!70, line width=0.45pt]
+            ([xshift=0.68cm, yshift=0.68cm]current page.south west)
+            rectangle
+            ([xshift=-0.68cm, yshift=-0.68cm]current page.north east);
+
+        % شرطات الإحداثيات المتناوبة في الشريط العلوي والسفلي (Neatline)
+        \foreach \k in {0,2,4,6,8,10,12,14,16,18} {
+            \fill[mapolive!85]
+                ([xshift={0.68cm+\k cm}, yshift=-0.56cm]current page.north west)
+                rectangle
+                ([xshift={1.68cm+\k cm}, yshift=-0.68cm]current page.north west);
+            \fill[mapolive!85]
+                ([xshift={0.68cm+\k cm}, yshift=0.56cm]current page.south west)
+                rectangle
+                ([xshift={1.68cm+\k cm}, yshift=0.68cm]current page.south west);
+        }
+
+        % علامات إحداثيات رقيقة على الجانبين الأيمن والأيسر
+        \foreach \k in {3,6,9,12,15,18,21,24} {
+            \draw[terracotta!80, line width=0.6pt]
+                ([xshift=0.56cm, yshift=-\k cm]current page.north west) --
+                ([xshift=0.80cm, yshift=-\k cm]current page.north west);
+            \draw[terracotta!80, line width=0.6pt]
+                ([xshift=-0.56cm, yshift=-\k cm]current page.north east) --
+                ([xshift=-0.80cm, yshift=-\k cm]current page.north east);
+        }
+    \end{tikzpicture}
+}
+
+% التذييل الكارتوغرافي
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{%
+    \footnotesize\textcolor{mapolive}{\textbf{أطلسُ المساراتِ والشّبكات — 1 ثانوي ج.م.ع.ت — معادلة مستقيم وجمل معادلتين خطيّتين}}%
+    \quad\textcolor{terracotta}{\textbf{|}}\quad%
+    \footnotesize\textcolor{mapolive}{\textbf{صفيحة \thepage}}%
+}
+
+% إطار التمرين (خارج علامتي الاستخراج حصراً)
+\newtcolorbox{mapexo}[4]{%
+    enhanced, breakable,
+    colback=mapcream,
+    colframe=mapolive,
+    colbacktitle=mapolive,
+    boxrule=0.85pt,
+    arc=2pt,
+    left=7pt, right=7pt, top=4.5pt, bottom=4.5pt,
+    toptitle=3.5pt, bottomtitle=3.5pt,
+    before=\par\vspace{0.20cm}\noindent,
+    after=\par\vspace{0.10cm},
+    title={%
+        \textbf{\textcolor{white}{\faIcon{#4}\;\; التمرين #1 \;\textcolor{mapgold!70!white}{|}\; #2}}%
+        \hfill%
+        \colorbox{terracotta}{\textbf{\scriptsize\textcolor{white}{\; #3 نقاط \;}}}%
+    }
+}
+
+% ترويسة الحل وانسيابه الحر عبر الصفحات
+\newcommand{\MapSolStart}[2]{%
+    \par\vspace{0.10cm}\noindent%
+    \begin{tcolorbox}[enhanced, colback=seateal!8, colframe=seateal, boxrule=0.8pt, arc=2pt,
+                      left=6pt, right=6pt, top=3pt, bottom=3pt, before=\par\noindent, after=\par\vspace{0.06cm}]
+        \textbf{\small\textcolor{seateal}{\faIcon{map-marked-alt}\;\; الحلّ المفصّل — التمرين #1 : #2}}
+    \end{tcolorbox}%
+}
+\newcommand{\MapSolEnd}{%
+    \par\vspace{0.08cm}\noindent{\color{seateal!45}\rule{\textwidth}{0.6pt}}\par\vspace{0.14cm}%
+}
+
+% ======================================================================
+% بداية الوثيقة — الصفحة الأولى تفتتح بالرياضيات مباشرة
+% ======================================================================
+\begin{document}
+
+% خرطوشة الترويسة الميدانية المدمجة مع وردة بوصلة بـ TikZ
+\begin{tcolorbox}[enhanced, colback=mapolive, colframe=mapgold, boxrule=1pt, arc=2.5pt,
+                  left=8pt, right=8pt, top=5pt, bottom=5pt, before=\noindent, after=\par\vspace{0.08cm}]
+    \begin{minipage}[c]{0.76\textwidth}
+        {\scriptsize\textcolor{mapgold!45!white}{\textbf{الدفعة 02 \;\textbullet\; سلسلة تمارين أصلية في الخرائط والمسارات والشبكات والتسعيرات}}}\\[2pt]
+        {\LARGE\bfseries\textcolor{white}{أطلسُ المساراتِ والشّبكات}}
+        \quad{\small\textcolor{mapcream}{\textbf{معادلة مستقيم وجمل معادلتين خطيّتين}}}\\[2pt]
+        {\scriptsize\textcolor{maprule}{\faIcon{compass}\; السنة الأولى ثانوي — جذع مشترك علوم وتكنولوجيا (الجزائر) \;\textcolor{mapgold!60!white}{|}\; 4 تمارين متدرّجة (20 نقطة)}}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.21\textwidth}
+        \begin{center}
+        \begin{LTR}
+        \begin{tikzpicture}[x=0.52cm, y=0.52cm]
+            % وردة بوصلة طوبوغرافية مصغّرة
+            \draw[mapgold!80!white, thick] (0,0) circle (1.35);
+            \draw[mapcream!45!mapolive, thin, dashed] (0,0) circle (1.02);
+            \fill[terracotta] (0,1.28) -- (0.22,0.22) -- (0,0) -- (-0.22,0.22) -- cycle;
+            \fill[mapcream!85] (0,-1.28) -- (0.22,-0.22) -- (0,0) -- (-0.22,-0.22) -- cycle;
+            \fill[mapgold!90] (1.28,0) -- (0.22,0.22) -- (0,0) -- (0.22,-0.22) -- cycle;
+            \fill[mapcream!75] (-1.28,0) -- (-0.22,0.22) -- (0,0) -- (-0.22,-0.22) -- cycle;
+            \filldraw[mapolive] (0,0) circle (0.14);
+            \node[white, font=\tiny\bfseries] at (0, 1.68) {N};
+            \node[mapgold!60!white, font=\tiny\bfseries] at (1.72, 0) {E};
+            \node[mapgold!60!white, font=\tiny\bfseries] at (-1.72, 0) {W};
+        \end{tikzpicture}
+        \end{LTR}
+        \end{center}
+    \end{minipage}
+\end{tcolorbox}
+
+% ======================================================================
+% التمرين الأول (04 نقاط) — 5 أسئلة — يبدأ في الصفحة الأولى مباشرة
+% ======================================================================
+\begin{mapexo}{01}{مخطّطُ السّير الزّمنيّ للقطارات وبوّابةُ الجسر}{04}{train}
+%%EXO points=04 title="مخطط السير الزمني للقطارات وبوابة الجسر" idea="قراءة مخطط سير زمني-مكاني لقطارين متعاكسين مع بوابة زمنية عمودية وقطار مواز وفحص خطر تصادم ثلاثي بالاستقامية"
+يمثّل المخطّط الموالي حركة قطارين على سكة حديدية مستقيمة تربط بين محطتين $A$ (عند الكيلومتر $0$) و$B$ (عند الكيلومتر $300$). يُعبَّر عن الزمن $x$ بالساعات ($x\in[0\,;5]$)، وعن المسافة $y$ التي تفصل القطار عن المحطة $A$ بالكيلومترات.
+
+\begin{itemize}
+    \item المستقيم $(D_1)$ يمثّل رحلة القطار السريع $T_1$ المنطلق من $A$ نحو $B$؛
+    \item المستقيم $(D_2)$ يمثّل رحلة القطار $T_2$ العائد من $B$ نحو $A$؛
+    \item يقع جسر متحرّك عند المسافة $y=150\text{ km}$، ويُغلق للصيانة تماماً عند الساعة $x=3$ (يمثّله المستقيم العمودي $(D_4)$).
+\end{itemize}
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=12.6cm, height=4.9cm,
+    axis lines=left,
+    axis line style={->, thick, black},
+    xlabel={$x\;(\text{h})$}, ylabel={$y\;(\text{km})$},
+    xmin=0, xmax=5.35, ymin=0, ymax=330,
+    xtick={0,1,2,3,4,5},
+    ytick={0,60,120,180,240,300},
+    grid=both,
+    grid style={gray!24, thin},
+    tick label style={font=\scriptsize}
+]
+    % خط الجسر عند y=150
+    \draw[dotted, very thick, teal] (axis cs:0,150) -- (axis cs:5.25,150);
+    \node[teal, font=\scriptsize\bfseries] at (axis cs:4.58, 168) {\RL{جسر } $y=150$};
+
+    % البوابة الزمنية العمودية (D4): x=3
+    \draw[dashed, very thick, red] (axis cs:3,0) -- (axis cs:3,322);
+    \node[red, font=\scriptsize\bfseries] at (axis cs:3.28, 308) {$(D_4)$};
+
+    % مسارا القطارين (D1) و (D2)
+    \addplot[blue, very thick, domain=0:5, samples=2] {60*x};
+    \addplot[orange, very thick, domain=1:4, samples=2] {-100*x + 400};
+
+    % النقط المميزة
+    \filldraw[blue] (axis cs:0,0) circle (2pt);
+    \filldraw[blue] (axis cs:5,300) circle (2pt);
+    \filldraw[orange] (axis cs:1,300) circle (2pt);
+    \filldraw[orange] (axis cs:4,0) circle (2pt);
+    \filldraw[red] (axis cs:2.5,150) circle (2.3pt);
+
+    % تسميات من دون أي تراكب مع الخطوط
+    \node[blue, font=\footnotesize\bfseries] at (axis cs:4.38, 294) {$(D_1)$};
+    \node[orange, font=\footnotesize\bfseries] at (axis cs:1.58, 282) {$(D_2)$};
+    \node[red, font=\footnotesize\bfseries] at (axis cs:2.50, 186) {$I$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{enumerate}
+    \item اقرأ من المخطّط إحداثيات نقطتي الانطلاق والوصول لكلّ من $(D_1)$ و$(D_2)$، ثم عيّن المعادلة المختصرة $y=ax+b$ لكلّ منهما، وفسّر فيزيائياً قيمة وإشارة معامل التوجيه $a$ في كلّ حالة.
+    \item حلّ جملة المعادلتين الموافقة للمستقيمين $(D_1)$ و$(D_2)$ بطريقة التعويض، واستنتج توقيت وموضع تلاقي القطارين $T_1$ و$T_2$ (النقطة $I$).
+    \item ينطلق قطار ثالث $T_3$ من المحطة $A$ عند الساعة $x=1$ بنفس سرعة القطار $T_1$ للمحافظة على مسافة أمان ثابتة خلفه (فبيانه $(D_3)$ يوازي $(D_1)$).\\
+    عيّن معادلة ديكارتية من الشكل $ax+by+c=0$ للمستقيم $(D_3)$، وفسّر بيانياً لماذا لا تقبل الجملة المكوّنة من معادلتي $(D_1)$ و$(D_3)$ أيّ حلّ.
+    \item اكتب معادلة المستقيم $(D_4)$، ثم حدّد حسابياً موضع القطار $T_3$ عند لحظة إغلاق الجسر ($x=3$). هل يلحق القطار $T_3$ بعبور الجسر قبل إغلاقه؟
+    \item ادّعى مراقب السكة أن قطاراً رابعاً مستقيماً مساره يمرّ بالنقطتين $P(1\,;30)$ و$Q(4\,;270)$ سيعبر نقطة التلاقي $I$ نفسها في اللحظة نفسها. تحقّق من صحّة هذا الادّعاء باستعمال شرط استقامية ثلاث نقط.
+\end{enumerate}
+%%ENDEXO
+\end{mapexo}
+
+\ifdefined\BayanSol
+\MapSolStart{01}{مخطّطُ السّير الزّمنيّ للقطارات وبوّابةُ الجسر}
+%%SOL
+\begin{enumerate}
+    \item \textbf{المعادلتان المختصرتان وتفسير معامل التوجيه:}
+    \begin{itemize}
+        \item يمرّ $(D_1)$ بالنقطتين $(0\,;0)$ و$(5\,;300)$، إذن معامل توجيهه $a_1 = \dfrac{300-0}{5-0} = 60$ والترتيب إلى المبدأ $b_1 = 0$، ومنه $(D_1): y = 60x$.\\
+        \textbf{التفسير:} يسير $T_1$ بسرعة ثابتة $60\text{ km/h}$، والإشارة الموجبة تعني أنّه يبتعد عن $A$ نحو $B$.
+        \item يمرّ $(D_2)$ بالنقطتين $(1\,;300)$ و$(4\,;0)$، إذن معامل توجيهه $a_2 = \dfrac{0-300}{4-1} = -100$. بالتعويض بالنقطة $(4\,;0)$: $-100(4)+b_2 = 0 \implies b_2 = 400$، ومنه $(D_2): y = -100x + 400$.\\
+        \textbf{التفسير:} يسير $T_2$ بسرعة $100\text{ km/h}$، والإشارة السالبة تعني أنّه عائد نحو $A$.
+    \end{itemize}
+    \item \textbf{تلاقي القطارين $T_1$ و$T_2$:} نحلّ الجملة $\begin{cases} y = 60x \\ y = -100x + 400 \end{cases}$ بالتعويض:
+    $$60x = -100x + 400 \implies 160x = 400 \implies x = \frac{400}{160} = 2{,}5.$$
+    ومنه $y = 60 \times 2{,}5 = 150$. يتلاقى القطاران عند النقطة $I(2{,}5\,;150)$، أي بعد ساعتين ونصف ($2\text{ h } 30\text{ min}$) في منتصف المسافة تماماً عند الجسر ($150\text{ km}$ عن $A$).
+    \item \textbf{المستقيم الموازي $(D_3)$:} يوازي $(D_3)$ المستقيم $(D_1)$، إذن له نفس معامل التوجيه $a_3 = 60$، ويشمل $(1\,;0)$:
+    $$y = 60(x-1) = 60x - 60 \iff 60x - y - 60 = 0.$$
+    المستقيمان $(D_1)$ و$(D_3)$ متوازيان تماماً (نفس معامل التوجيه وترتيبان إلى المبدأ مختلفان $0\neq -60$)، فلا يتقاطعان أبداً؛ وبيانياً يعني ذلك أن القطار $T_3$ لا يدرك $T_1$ أبداً، فالجملة لا تقبل أي حلّ.
+    \item \textbf{معادلة $(D_4)$ وعبور الجسر:} $(D_4)$ مستقيم يوازي محور التراتيب ويشمل النقطة $(3\,;0)$، فمعادلته هي $x = 3$.\\
+    تقاطع $(D_3)$ مع $(D_4)$ يعطي $y = 60(3) - 60 = 120\text{ km}$. بما أن $120 < 150$، فإن $T_3$ لا يزال على بُعد $30\text{ km}$ قبل الجسر عند ساعة الإغلاق، إذن \textbf{لا يلحق بعبوره} (سيصل إلى $y=150$ عند $x=3{,}5\text{ h}$).
+    \item \textbf{فحص ادّعاء المراقب بالاستقامية:} لدينا $P(1\,;30)$ و$Q(4\,;270)$ و$I(2{,}5\,;150)$. نحسب مركبتي الشعاعين:
+    $$\overrightarrow{PQ}\begin{pmatrix}4-1\\ 270-30\end{pmatrix} = \begin{pmatrix}3\\ 240\end{pmatrix} \qquad \text{و} \qquad \overrightarrow{PI}\begin{pmatrix}2{,}5-1\\ 150-30\end{pmatrix} = \begin{pmatrix}1{,}5\\ 120\end{pmatrix}.$$
+    نختبر شرط الارتباط الخطي: $3\times 120 - 240\times 1{,}5 = 360 - 360 = 0$.\\
+    الشعاعان مرتبطان خطياً، إذن النقط $P$ و$Q$ و$I$ \textbf{على استقامة واحدة}، ومنه \textbf{ادّعاء المراقب صحيح} (هناك خطر تقاطع ثلاثي في $I$).
+\end{enumerate}
+%%ENDSOL
+\MapSolEnd
+\fi
+
+% ======================================================================
+% التمرين الثاني (05 نقاط) — 5 أسئلة
+% ======================================================================
+\begin{mapexo}{02}{خريطةُ الميناءِ والممرّ البحريّ الآمن}{05}{anchor}
+%%EXO points=05 title="خريطة الميناء والممر البحري الآمن" idea="استعمال أشعة التوجيه والارتباط الخطي على خريطة بحرية لكشف صخرة مخادعة وحساب نقطة اعتراض خفر السواحل"
+تُراقِب محطّة ميناء حركة سفينة شحن على خريطة مزوّدة بمعلم متعامد ومتجانس $(O\,;\vec{i},\vec{j})$ (الوحدة $1\text{ km}$). تبحر السفينة في خطّ مستقيم $(d_1)$ يمرّ بالمنارة $A(-3\,;1)$ والعوامة $B(0\,;3)$.
+
+على الخريطة يظهر خطران بحريان يبدوان قريبين جدّاً من استقامة $(AB)$: صخرة مغمورة $R(6\,;7)$ وشعب رمليّ $C(5\,;6)$. في الوقت نفسه، تتحرّك زوارق خفر السواحل وفق المسار المستقيم $(d_2)$ ذي المعادلة الديكارتية $x + 2y - 13 = 0$.
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=0.74cm, y=0.74cm]
+    % شبكة متعامدة ومتجانسة حقيقية
+    \draw[gray!26, thin] (-4,-1) grid (8,8);
+    \draw[->, thick, black] (-4.3,0) -- (8.35,0) node[right, font=\footnotesize\bfseries] {$x$};
+    \draw[->, thick, black] (0,-1.25) -- (0,8.35) node[above, font=\footnotesize\bfseries] {$y$};
+
+    % تدريجات واضحة دون تراكب مع النقطة P(4;0)
+    \foreach \t in {-3,-2,-1,1,2,3,4,5,6,7} {
+        \draw[black!70] (\t, -0.09) -- (\t, 0.09);
+        \node[below=2pt, font=\tiny] at (\t, 0) {$\t$};
+    }
+    \foreach \t in {-1,1,2,3,4,5,6,7} {
+        \draw[black!70] (-0.09, \t) -- (0.09, \t);
+        \node[left=2pt, font=\tiny] at (0, \t) {$\t$};
+    }
+
+    % المساران (d1): 2x-3y+9=0 و (d2): x+2y-13=0
+    \draw[blue, very thick] (-4, 0.3333) -- (7.5, 8);
+    \draw[orange, very thick] (-3, 8) -- (8, 2.5);
+
+    % النقاط والتسميات الموزعة في المساحات الفارغة
+    \filldraw[blue] (-3,1) circle (2.3pt) node[above left=1pt, font=\footnotesize\bfseries, blue] {$A$};
+    \filldraw[blue] (0,3) circle (2.3pt) node[above left=2pt, font=\footnotesize\bfseries, blue] {$B$};
+    \filldraw[red] (3,5) circle (2.5pt) node[above=4pt, font=\footnotesize\bfseries, red] {$K$};
+    \filldraw[red] (6,7) circle (2.3pt) node[above left=1pt, font=\footnotesize\bfseries, red] {$R$};
+    \filldraw[teal] (5,6) circle (2.3pt) node[below right=1pt, font=\footnotesize\bfseries, teal] {$C$};
+    \filldraw[teal] (4,0) circle (2.3pt) node[above=3pt, font=\footnotesize\bfseries, teal] {$P$};
+
+    % تسميات المستقيمين بعيدة عن النقط والمحاور
+    \node[blue, font=\footnotesize\bfseries] at (-1.8, 2.65) {$(d_1)$};
+    \node[orange, font=\footnotesize\bfseries] at (-1.05, 7.65) {$(d_2)$};
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{enumerate}
+    \item عيّن مركبتي شعاع التوجيه $\overrightarrow{AB}$ للمستقيم $(d_1)$، ثم أثبت أن معادلة ديكارتية للمستقيم $(d_1)$ هي $2x - 3y + 9 = 0$.
+    \item باستعمال شرط الارتباط الخطي، حدّد حسابياً أيّ الخطرين ($R$ أم $C$) يقع فعلاً على مسار السفينة $(d_1)$، وأيّهما يقع خارجه رغم قربه البصري.
+    \item \begin{enumerate}
+        \item عيّن شعاع توجيه $\vec{v}$ للمستقيم $(d_2)$، ثم أثبت باستعمال المحدّد (أو الارتباط الخطي) أن المستقيمين $(d_1)$ و$(d_2)$ متقاطعان.
+        \item حلّ الجملة الموافقة لـ $(d_1)$ و$(d_2)$ \textbf{بطريقة الجمع} لإيجاد إحداثيتي نقطة الاعتراض $K$. هل يعترض خفر السواحل السفينة قبل بلوغها الخطر الواقع على مسارها؟ علّل.
+    \end{enumerate}
+    \item لتجنّب الاصطدام، يُوجَّه قبطان السفينة نحو قناة تحويل آمنة $(d_3)$ توازي $(d_1)$ وتمرّ بمدخل الميناء $P(4\,;0)$. عيّن معادلة ديكارتية للمستقيم $(d_3)$.
+    \item أرسل رادار ثانٍ معادلة مسار هي $(d_4): -4x + 6y - 18 = 0$. ما الوضع النسبي للمستقيمين $(d_1)$ و$(d_4)$؟ وما مجموعة حلول الجملة المكوّنة من معادلتيهما؟
+\end{enumerate}
+%%ENDEXO
+\end{mapexo}
+
+\ifdefined\BayanSol
+\MapSolStart{02}{خريطةُ الميناءِ والممرّ البحريّ الآمن}
+%%SOL
+\begin{enumerate}
+    \item \textbf{شعاع التوجيه ومعادلة $(d_1)$:}
+    لدينا $\overrightarrow{AB}\begin{pmatrix}0-(-3)\\ 3-1\end{pmatrix} = \begin{pmatrix}3\\ 2\end{pmatrix}$.
+    النقطة $M(x\,;y)$ تنتمي إلى $(d_1)$ تكافئ ارتباط $\overrightarrow{BM}\begin{pmatrix}x\\ y-3\end{pmatrix}$ و$\overrightarrow{AB}\begin{pmatrix}3\\ 2\end{pmatrix}$ خطياً:
+    $$2x - 3(y-3) = 0 \iff 2x - 3y + 9 = 0.$$
+    \item \textbf{كشف الخطر الحقيقي بالارتباط الخطي:}
+    \begin{itemize}
+        \item للنقطة $R(6\,;7)$: $\overrightarrow{AR}\begin{pmatrix}9\\ 6\end{pmatrix}$. نختبر: $3\times 6 - 2\times 9 = 18 - 18 = 0$. إذن $R$ \textbf{تقع فعلاً} على مسار السفينة $(d_1)$.
+        \item للنقطة $C(5\,;6)$: $\overrightarrow{AC}\begin{pmatrix}8\\ 5\end{pmatrix}$. نختبر: $3\times 5 - 2\times 8 = 15 - 16 = -1 \neq 0$. إذن $C$ \textbf{خارج} المسار $(d_1)$.
+    \end{itemize}
+    \item \begin{enumerate}
+        \item للمستقيم $(d_2): x + 2y - 13 = 0$ شعاع توجيه $\vec{v}\begin{pmatrix}-2\\ 1\end{pmatrix}$.\\
+        محدّد الجملة (أو محدّد شعاعي التوجيه $\overrightarrow{AB}(3\,;2)$ و$\vec{v}(-2\,;1)$) هو:
+        $$D = \begin{vmatrix} 2 & -3 \\ 1 & 2 \end{vmatrix} = 2\times 2 - (-3)\times 1 = 4 + 3 = 7 \neq 0.$$
+        الشعاعان غير مرتبطين خطياً، ومنه $(d_1)$ و$(d_2)$ \textbf{متقاطعان} في نقطة وحيدة $K$.
+        \item \textbf{الحل بطريقة الجمع:}
+        $$\begin{cases} 2x - 3y = -9 & (1) \\ x + 2y = 13 & (2) \end{cases}$$
+        نضرب المعادلة $(2)$ في $(-2)$ فنحصل على $-2x - 4y = -26$، ثم نجمعها مع $(1)$:
+        $$-7y = -35 \implies y = 5.$$
+        بالتعويض في $(2)$: $x + 10 = 13 \implies x = 3$. إذن نقطة الاعتراض هي $K(3\,;5)$.\\
+        بما أن فاصلة $K$ محصورة بين $B$ و$R$ ($0 < 3 < 6$)، فإن خفر السواحل يعترض السفينة \textbf{قبل} بلوغها الصخرة $R(6\,;7)$.
+    \end{enumerate}
+    \item \textbf{قناة التحويل $(d_3)$:} بما أن $(d_3)\parallel(d_1)$، فللمستقيم $(d_3)$ معادلة من الشكل $2x - 3y + c = 0$.\\
+    وبما أن $P(4\,;0)\in(d_3)$، نجد $2(4) - 3(0) + c = 0 \implies c = -8$. إذن $(d_3): 2x - 3y - 8 = 0$.
+    \item \textbf{الوضع النسبي لـ $(d_1)$ و$(d_4)$:} نلاحظ أن معاملات $(d_4)$ متناسبة مع معاملات $(d_1)$ لأن:
+    $$-4x + 6y - 18 = -2(2x - 3y + 9) = 0 \iff 2x - 3y + 9 = 0.$$
+    المستقيمان $(d_1)$ و$(d_4)$ \textbf{منطبقان}، ومجموعة حلول الجملة هي ما لا نهاية من الثنائيات (كل نقط المستقيم $(d_1)$، أي الثنائيات $(x\,;\frac{2}{3}x+3)$ حيث $x\in\mathbb{R}$).
+\end{enumerate}
+%%ENDSOL
+\MapSolEnd
+\fi
+
+% ======================================================================
+% التمرين الثالث (05 نقاط) — 5 أسئلة
+% ======================================================================
+\begin{mapexo}{03}{مقارنةُ تسعيراتِ الشّحن السّريع وفاتورةُ التّرييض}{05}{box-open}
+%%EXO points=05 title="مقارنة تسعيرات الشحن السريع وفاتورة الترييض" idea="استعادة تسعيرة مجهولة من فاتورتين عبر جملة خطية ومقارنة ثلاث صيغ شحن بيانيا ثم اختبار عرض مختلط بالترييض"
+تقترح شركة توصيل طرود على تاجر إلكتروني ثلاث صيغ تسعير شهرية لإرسال $x$ طرداً ($x\in[0\,;50]$)، حيث يُقاس المبلغ $y$ بـ \textbf{آلاف الدنانير الجزائرية} ($1\text{ وحدة} = 1000\text{ DA}$):
+
+\begin{itemize}
+    \item \textbf{الصيغة 1} (المستقيم $(D_1)$): تسعيرة دون اشتراك؛
+    \item \textbf{الصيغة 2} (المستقيم $(D_2)$): اشتراك شهري ثابت $b$ يُضاف إليه سعر ثابت $a$ لكلّ طرد ($y = ax + b$)؛
+    \item \textbf{الصيغة 3} (المستقيم $(D_3)$): اشتراك ذهبي شامل بمبلغ شهري ثابت مهما كان عدد الطرود حتى $50$ طرداً.
+\end{itemize}
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=12.4cm, height=4.8cm,
+    axis lines=left,
+    axis line style={->, thick, black},
+    xlabel={$x$ \RL{(عدد الطرود)}}, ylabel={$y$ \RL{(ألف دينار)}},
+    xmin=0, xmax=53, ymin=0, ymax=26.5,
+    xtick={0,10,20,30,40,50},
+    ytick={0,6,12,18,24},
+    grid=both,
+    grid style={gray!24, thin},
+    tick label style={font=\scriptsize}
+]
+    % المستقيمات الثلاثة
+    \addplot[blue, very thick, domain=0:42, samples=2] {0.6*x};
+    \addplot[teal, very thick, domain=0:50, samples=2] {0.3*x + 6};
+    \addplot[orange, very thick, domain=0:50, samples=2] {18};
+
+    % الإسقاطات المتقطعة لنقطتي التوازن M و N
+    \draw[dotted, thick, red] (axis cs:20,0) -- (axis cs:20,12) -- (axis cs:0,12);
+    \draw[dotted, thick, red] (axis cs:40,0) -- (axis cs:40,18);
+
+    % النقط
+    \filldraw[red] (axis cs:20,12) circle (2.3pt);
+    \filldraw[red] (axis cs:40,18) circle (2.3pt);
+
+    % تسميات نظيفة تماماً
+    \node[blue, font=\footnotesize\bfseries] at (axis cs:35.5, 24.0) {$(D_1)$};
+    \node[teal, font=\footnotesize\bfseries] at (axis cs:46.8, 22.3) {$(D_2)$};
+    \node[orange, font=\footnotesize\bfseries] at (axis cs:10.5, 19.8) {$(D_3)$};
+    \node[red, font=\footnotesize\bfseries] at (axis cs:22.2, 10.2) {$M$};
+    \node[red, font=\footnotesize\bfseries] at (axis cs:42.2, 16.0) {$N$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{enumerate}
+    \item أُتلِفَ جدول أسعار الصيغة 2، غير أن التاجر يحتفظ بفاتورتين قديمتين لها: دفع $9000\text{ DA}$ مقابل $10$ طرود، ثم $15000\text{ DA}$ مقابل $30$ طرداً.\\
+    ترجم هاتين الفاتورتين إلى جملة معادلتين بمجهولين $(a\,;b)$ (بآلاف الدنانير)، ثم حلّها لاستنتاج عبارة الصيغة 2: $y = ax + b$.
+    \item اقرأ من التمثيل البياني المعادلتين المختصرتين للمستقيمين $(D_1)$ و$(D_3)$، وفسّر معناهما المالي بالدينار الجزائري.
+    \item \begin{enumerate}
+        \item تحقّق جبرياً بحلّ جملتين خطيّتين من إحداثيتي نقطتي التقاطع $M$ و$N$ الظاهرتين على الرسم.
+        \item اعتماداً على التمثيل البياني، حدّد الصيغة \textbf{الأكثر اقتصاداً} للتاجر حسب عدد الطرود $x\in[0\,;50]$.
+    \end{enumerate}
+    \item في شهر آخر، تلقّى التاجر عرضاً خاصّاً من شركة منافسة لإرسال $45$ طرداً موزّعة بين $u$ طرداً محلياً (بسعر $400\text{ DA}$ للطرد) و$v$ طرداً بعيداً (بسعر $700\text{ DA}$ للطرد)، فبلغت الفاتورة الإجمالية $22500\text{ DA}$.\\
+    عيّن عدد الطرود $u$ و$v$ بحلّ جملة معادلتين، وهل كان هذا العرض أوفر للتاجر من الصيغة 3؟
+\end{enumerate}
+%%ENDEXO
+\end{mapexo}
+
+\ifdefined\BayanSol
+\MapSolStart{03}{مقارنةُ تسعيراتِ الشّحن السّريع وفاتورةُ التّرييض}
+%%SOL
+\begin{enumerate}
+    \item \textbf{استعادة معادلة الصيغة 2:} بآلاف الدنانير ($9000\text{ DA}=9$ و$15000\text{ DA}=15$)، نكتب الجملة:
+    $$\begin{cases} 10a + b = 9 & (1) \\ 30a + b = 15 & (2) \end{cases}$$
+    بطرح $(1)$ من $(2)$ نجد $20a = 6 \implies a = \dfrac{6}{20} = 0{,}3$ (أي $300\text{ DA}$ للطرد).\\
+    بالتعويض في $(1)$: $10(0{,}3) + b = 9 \implies b = 6$ (أي اشتراك شهري قدره $6000\text{ DA}$). ومنه $(D_2): y = 0{,}3x + 6$.
+    \item \textbf{القراءة البيانية لـ $(D_1)$ و$(D_3)$:}
+    \begin{itemize}
+        \item $(D_1)$ يشمل $(0\,;0)$ و$(20\,;12)$، إذن معامل توجيهه $\dfrac{12}{20} = 0{,}6$ ومعادلته $y = 0{,}6x$ (سعر الطرد الواحد $600\text{ DA}$ دون اشتراك).
+        \item $(D_3)$ مستقيم أفقي معادلته $y = 18$ (مبلغ ثابت قدره $18000\text{ DA}$ شهرياً مهما كان $x\le 50$).
+    \end{itemize}
+    \item \begin{enumerate}
+        \item \textbf{تقاطع $(D_1)$ و$(D_2)$:} $0{,}6x = 0{,}3x + 6 \implies 0{,}3x = 6 \implies x = 20$ و$y = 12$، إذن $M(20\,;12)$.\\
+        \textbf{تقاطع $(D_2)$ و$(D_3)$:} $0{,}3x + 6 = 18 \implies 0{,}3x = 12 \implies x = 40$ و$y = 18$، إذن $N(40\,;18)$.
+        \item \textbf{الصيغة الأكثر اقتصاداً (أدنى مستقيم على البيان):}
+        \begin{itemize}
+            \item من أجل $x\in [0\,;20[$: الصيغة 1 هي الأوفر؛
+            \item عند $x = 20$: تتساوى الصيغتان 1 و2 ($12000\text{ DA}$)، وعند $x = 40$: تتساوى الصيغتان 2 و3 ($18000\text{ DA}$);
+            \item من أجل $x\in ]20\,;40[$: الصيغة 2 هي الأوفر؛
+            \item من أجل $x\in ]40\,;50]$: الصيغة 3 هي الأوفر.
+        \end{itemize}
+    \end{enumerate}
+    \item \textbf{ترييض عرض الشركة المنافسة:} نكتب الجملة (بقسمة معادلة السعر على $100$):
+    $$\begin{cases} u + v = 45 \\ 4u + 7v = 225 \end{cases}$$
+    نحسب المحدّد: $D = 1\times 7 - 1\times 4 = 3 \neq 0$. نضرب المعادلة الأولى في $4$ ونطرحها من الثانية:
+    $$3v = 225 - 180 = 45 \implies v = 15 \quad \text{ثم} \quad u = 45 - 15 = 30.$$
+    إذن أرسل التاجر $30$ طرداً محلياً و$15$ طرداً بعيداً. وبما أن $22500\text{ DA} > 18000\text{ DA}$، فإن هذا العرض \textbf{ليس أوفر} من الصيغة 3 (الصيغة 3 توفّر له $4500\text{ DA}$).
+\end{enumerate}
+%%ENDSOL
+\MapSolEnd
+\fi
+
+% ======================================================================
+% التمرين الرابع (06 نقاط) — 6 أسئلة
+% ======================================================================
+\begin{mapexo}{04}{برجُ الإرسالِ المتحرّك ومناقشةُ شبكةِ المحاور $(D_m)$}{06}{broadcast-tower}
+%%EXO points=06 title="برج الإرسال المتحرك ومناقشة شبكة المحاور" idea="عائلة مستقيمات بوسيط m تدور حول برج ثابت مع دراسة التوازي والانطباق والمحدّد على خريطة اتصالات"
+في معلم متعامد ومتجانس $(O\,;\vec{i},\vec{j})$ يمثّل خريطة شبكة اتصالات، يمتدّ خطّ ألياف بصرية رئيسي وفق المستقيم الثابت $(d): 2x - y + 1 = 0$.
+
+نربط بكلّ عدد حقيقي $m$ مسار حزمة هوائية قابلة للتوجيه $(D_m)$ معادلتها الديكارتية:
+$$(D_m):\; (m - 1)x + (2m + 1)y - (5m - 2) = 0.$$
+
+يُظهر المخطّط الموالي خطّ الألياف $(d)$، ومحطة التوصيل $E(1\,;3)$ الواقعة عليه، وثلاث حزم خاصة من العائلة $(D_m)$ تدور حول برج ثابت $I$.
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=11.8cm, height=5.0cm,
+    axis lines=middle,
+    axis line style={->, thick, black},
+    xlabel={$x$}, ylabel={$y$},
+    xmin=-1.5, xmax=5.8, ymin=-1.5, ymax=6.8,
+    xtick={-1,1,2,3,4,5},
+    ytick={-1,1,2,3,4,5,6},
+    grid=both,
+    grid style={gray!24, thin},
+    tick label style={font=\scriptsize}
+]
+    % الخط الثابت (d): y = 2x + 1
+    \addplot[blue, very thick, domain=-1.2:2.85, samples=2] {2*x + 1};
+
+    % ثلاث حزم خاصة عبر I(3;1): (D_1): y=1، (D_{-1/2}): x=3، (D_{-1/5}): y=2x-5
+    \addplot[teal, thick, dashed, domain=-1.45:5.65, samples=2] {1};
+    \draw[orange, thick, dashed] (axis cs:3,-1.45) -- (axis cs:3,6.65);
+    \addplot[red, thick, dotted, domain=1.8:5.65, samples=2] {2*x - 5};
+
+    % النقطتان I(3;1) و E(1;3)
+    \filldraw[red] (axis cs:3,1) circle (2.4pt);
+    \filldraw[teal] (axis cs:1,3) circle (2.3pt);
+
+    % تسميات مدروسة بلا أي تداخل
+    \node[blue, font=\footnotesize\bfseries] at (axis cs:1.85, 5.85) {$(d)$};
+    \node[teal, font=\footnotesize\bfseries] at (axis cs:4.95, 1.42) {$(D_1)$};
+    \node[orange, font=\footnotesize\bfseries] at (axis cs:3.72, 5.95) {$(D_{-1/2})$};
+    \node[red, font=\footnotesize\bfseries] at (axis cs:4.95, 3.65) {$(D_{-1/5})$};
+    \node[red, font=\footnotesize\bfseries] at (axis cs:3.62, 0.42) {$I$};
+    \node[teal, font=\footnotesize\bfseries] at (axis cs:0.42, 3.35) {$E(1\,;3)$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{enumerate}
+    \item علّل لماذا $(D_m)$ مستقيم من أجل كلّ $m\in\mathbb{R}$، ثم عيّن بدلالة $m$ مركبتي شعاع توجيه $\vec{u}_m$ للمستقيم $(D_m)$.
+    \item أثبت أن جميع المستقيمات $(D_m)$ تمرّ بنقطة ثابتة وحيدة $I$ (موضع البرج)، ثم عيّن إحداثيتيها بكتابة المعادلة على الشكل $m\cdot A(x\,;y) + B(x\,;y) = 0$.
+    \item عيّن في كلّ حالة قيمة الوسيط $m$ ومعادلة المستقيم $(D_m)$ الموافق لها عندما يكون $(D_m)$:
+    \begin{itemize}
+        \item موازياً لمحور الفواصل؛ \qquad $\bullet$ موازياً لمحور التراتيب؛ \qquad $\bullet$ مارّاً بالمبدأ $O(0\,;0)$.
+    \end{itemize}
+    \item نعتبر الجملة الخطيّة $(S_m)$ المرتبطة بالمستقيمين $(d)$ و$(D_m)$:
+    $$(S_m):\; \begin{cases} 2x - y = -1 \\ (m - 1)x + (2m + 1)y = 5m - 2 \end{cases}$$
+    \begin{enumerate}
+        \item احسب محدّد الجملة $D(m)$ بدلالة $m$، ثم ناقش حسب قيم الوسيط الحقيقي $m$ عدد حلول الجملة $(S_m)$ والوضع النسبي للمستقيمين $(d)$ و$(D_m)$ (تحقّق في حالة التوازي هل هما متوازيان تماماً أم منطبقان).
+        \item من أجل $m\neq -\dfrac{1}{5}$، عيّن بدلالة $m$ إحداثيتي نقطة التقاطع $(x_m\,;y_m)$ بين $(d)$ و$(D_m)$.
+    \end{enumerate}
+    \item عيّن قيمة الوسيط $m$ التي تجعل الحزمة $(D_m)$ تربط البرج $I$ بمحطة التوصيل $E(1\,;3)$ الواقعة على $(d)$، وتحقّق من النتيجة باستعمال صيغتي $x_m$ و$y_m$.
+\end{enumerate}
+%%ENDEXO
+\end{mapexo}
+
+\ifdefined\BayanSol
+\MapSolStart{04}{برجُ الإرسالِ المتحرّك ومناقشةُ شبكةِ المحاور $(D_m)$}
+%%SOL
+\begin{enumerate}
+    \item \textbf{وجود المستقيم وشعاع التوجيه:}
+    ينعدم معامل $x$ عند $m=1$، وعندها يكون معامل $y$ هو $2(1)+1=3\neq 0$. إذن المعاملان $(m-1)$ و$(2m+1)$ لا ينعدمان معاً أبداً، ومنه $(D_m)$ مستقيم لكل $m\in\mathbb{R}$.\\
+    شعاع توجيه لـ $(D_m)$ هو $\vec{u}_m\begin{pmatrix}-(2m+1)\\ m-1\end{pmatrix} = \begin{pmatrix}-2m-1\\ m-1\end{pmatrix}$.
+
+    \item \textbf{النقطة الثابتة $I$:} ننشر معادلة $(D_m)$ ونجمع الحدود بدلالة $m$:
+    $$mx - x + 2my + y - 5m + 2 = 0 \iff m(x + 2y - 5) + (-x + y + 2) = 0.$$
+    تتحقّق المساواة من أجل كلّ $m\in\mathbb{R}$ إذا وفقط إذا انعدم المعاملان (يكفي ذلك، وهو لازم بأخذ $m=0$ ثم $m=1$)، فنحلّ الجملة:
+    $$\begin{cases} x + 2y = 5 \\ -x + y = -2 \end{cases}$$
+    بجمع المعادلتين نجد $3y = 3 \implies y = 1$، وبالتعويض نجد $x = 5 - 2 = 3$.\\
+    إذن جميع المستقيمات $(D_m)$ تشمل النقطة الثابتة $I(3\,;1)$ (تحقّق: $3(m-1)+(2m+1)-(5m-2)=0$).
+
+    \item \textbf{الحالات الخاصة للوسيط $m$:}
+    \begin{itemize}
+        \item \textbf{موازٍ لمحور الفواصل:} ينعدم معامل $x$، أي $m-1=0 \iff m=1$. المعادلة: $3y - 3 = 0 \iff y = 1$.
+        \item \textbf{موازٍ لمحور التراتيب:} ينعدم معامل $y$، أي $2m+1=0 \iff m=-\dfrac{1}{2}$. المعادلة: $-\dfrac{3}{2}x + \dfrac{9}{2} = 0 \iff x = 3$.
+        \item \textbf{مارّ بالمبدأ $O(0\,;0)$:} ينعدم الحدّ الثابت، أي $5m-2=0 \iff m=\dfrac{2}{5}$. المعادلة: $-\dfrac{3}{5}x + \dfrac{9}{5}y = 0 \iff x - 3y = 0$ (أي $y=\dfrac{1}{3}x$).
+    \end{itemize}
+
+    \item \begin{enumerate}
+        \item \textbf{المحدّد والمناقشة الوسيطية:}
+        $$D(m) = \begin{vmatrix} 2 & -1 \\ m-1 & 2m+1 \end{vmatrix} = 2(2m+1) - (-1)(m-1) = 4m + 2 + m - 1 = 5m + 1.$$
+        \begin{itemize}
+            \item \textbf{إذا كان $m = -\dfrac{1}{5}$:} فإن $D(m) = 0$، فالمستقيمان متوازيان. عند $m=-\dfrac{1}{5}$ تصبح معادلة $(D_{-1/5})$:
+            $$-\frac{6}{5}x + \frac{3}{5}y + 3 = 0 \iff 2x - y - 5 = 0.$$
+            (ونلاحظ أيضاً أن $I(3\,;1)\notin(d)$ لأن $2(3)-1+1=6\neq 0$). إذن المستقيمان \textbf{متوازيان تماماً} (غير منطبقين)، ومجموعة حلول $(S_{-1/5})$ خالية: $\mathcal{S} = \emptyset$.
+            \item \textbf{إذا كان $m \neq -\dfrac{1}{5}$:} فإن $D(m) \neq 0$، فالمستقيمان \textbf{متقاطعان} في نقطة وحيدة، وتقبل $(S_m)$ حلاً وحيداً.
+        \end{itemize}
+        \item \textbf{إحداثيتا نقطة التقاطع من أجل $m\neq -\dfrac{1}{5}$:} نحسب محدّدي البسطين:
+        \begin{align*}
+            D_x(m) &= \begin{vmatrix} -1 & -1 \\ 5m-2 & 2m+1 \end{vmatrix} = -(2m+1) + (5m-2) = 3m - 3, \\
+            D_y(m) &= \begin{vmatrix} 2 & -1 \\ m-1 & 5m-2 \end{vmatrix} = 2(5m-2) + (m-1) = 11m - 5.
+        \end{align*}
+        ومنه الحل الوحيد هو الثنائية:
+        $$x_m = \frac{3m-3}{5m+1} \qquad \text{و} \qquad y_m = \frac{11m-5}{5m+1}.$$
+    \end{enumerate}
+
+    \item \textbf{توجيه الحزمة نحو المحطة $E(1\,;3)$:} نعوّض $(1\,;3)$ في معادلة $(D_m)$:
+    $$(m-1)(1) + (2m+1)(3) - (5m-2) = 0 \implies m - 1 + 6m + 3 - 5m + 2 = 0 \implies 2m + 4 = 0 \implies m = -2.$$
+    \textbf{التحقّق:} من أجل $m = -2$ نجد $x_{-2} = \dfrac{3(-2)-3}{5(-2)+1} = \dfrac{-9}{-9} = 1$ و$y_{-2} = \dfrac{11(-2)-5}{-9} = \dfrac{-27}{-9} = 3$، وهو يوافق $E(1\,;3)$ تماماً.
+\end{enumerate}
+%%ENDSOL
+\MapSolEnd
+\fi
+
+\end{document}

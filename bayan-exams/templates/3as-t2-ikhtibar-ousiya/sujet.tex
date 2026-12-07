@@ -1,0 +1,188 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[moderne]{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{3 علوم تجريبية}
+\duree{ساعتان}
+\titre{اختبار الفصل الثاني في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+%% ===================================================================
+\begin{exercice}[4]
+$(u_n)$ المتتالية العددية المعرّفة على $\N$ بـ: \quad $u_0=0$ \quad و \quad $u_{n+1}=\dfrac12u_n+2$.
+\begin{questions}
+  \item احسب $u_1$ و $u_2$.
+  \begin{solution}
+    $u_1=\frac12\times0+2=2$ \pts{0.5}\\
+    $u_2=\frac12\times2+2=3$ \pts{0.5}
+  \end{solution}
+  \item برهن بالتراجع أنه من أجل كل عدد طبيعي $n$: \ $u_n<4$.
+  \begin{solution}
+    من أجل $n=0$: $u_0=0<4$ محققة. \pts{0.25}\\
+    نفرض أن $u_n<4$ من أجل عدد طبيعي $n$، ومنه $\frac12u_n<2$ أي $\frac12u_n+2<4$، إذن $u_{n+1}<4$. \pts{0.25}\\
+    حسب مبدأ الاستدلال بالتراجع: من أجل كل $n\in\N$، $u_n<4$. \pts{0.25}
+  \end{solution}
+  \item ادرس اتجاه تغيّر المتتالية $(u_n)$، ثم استنتج أنها متقاربة.
+  \begin{solution}
+    $u_{n+1}-u_n=-\frac12u_n+2=\dfrac{4-u_n}{2}>0$ لأن $u_n<4$، إذن $(u_n)$ متزايدة تماماً. \pts{0.5}\\
+    $(u_n)$ متزايدة ومحدودة من الأعلى بـ $4$ فهي متقاربة. \pts{0.25}
+  \end{solution}
+  \item نضع من أجل كل $n\in\N$: \ $v_n=u_n-4$.
+  \begin{questions}
+    \item بيّن أن $(v_n)$ متتالية هندسية يُطلب تعيين أساسها وحدّها الأول.
+    \item اكتب $v_n$ ثم $u_n$ بدلالة $n$، واحسب $\lim\limits_{n\to+\infty}u_n$.
+  \end{questions}
+  \begin{solution}
+    $v_{n+1}=u_{n+1}-4=\frac12u_n-2=\frac12(u_n-4)=\frac12v_n$، إذن $(v_n)$ هندسية أساسها $q=\frac12$ وحدّها الأول $v_0=-4$. \pts{0.5}\\
+    $v_n=-4\left(\frac12\right)^n$ \ و \ $u_n=4-4\left(\frac12\right)^n$ \pts{0.5}\\
+    $-1<\frac12<1$ إذن $\lim\limits_{n\to+\infty}\left(\frac12\right)^n=0$ ومنه $\lim\limits_{n\to+\infty}u_n=4$. \pts{0.25}
+  \end{solution}
+  \item احسب بدلالة $n$ المجموع: \ $S_n=u_0+u_1+\dots+u_n$.
+  \begin{solution}
+    $S_n=\sum\limits_{k=0}^{n}(4+v_k)=4(n+1)+v_0\dfrac{1-\left(\frac12\right)^{n+1}}{1-\frac12}=4(n+1)-8\left(1-\left(\tfrac12\right)^{n+1}\right)$\\
+    ومنه $S_n=4n-4+4\left(\frac12\right)^n$. \ (تحقق: $S_0=0=u_0$) \pts{0.25}
+  \end{solution}
+\end{questions}
+\end{exercice}
+
+%% ===================================================================
+\begin{exercice}[4]
+\begin{questions}
+  \item حلّ في $\R$ المعادلة: \quad $\e^{2x}-(\e+1)\e^{x}+\e=0$.
+  \begin{solution}
+    نضع $X=\e^x$ ($X>0$): \ $X^2-(\e+1)X+\e=0$، أي $(X-1)(X-\e)=0$. \pts{0.75}\\
+    $X=1$ معناه $x=0$، و $X=\e$ معناه $x=1$. \ $S=\{0;1\}$ \pts{0.75}
+  \end{solution}
+  \item حلّ في $\R$ المتراجحة: \quad $\e^{x^2}\leqslant\e^{x+2}$.
+  \begin{solution}
+    الدالة الأسية متزايدة تماماً: $x^2\leqslant x+2$، أي $(x-2)(x+1)\leqslant0$. \pts{0.5}\\
+    $S=[-1;2]$ \pts{0.5}
+  \end{solution}
+  \item احسب النهايات: \quad
+        $\lim\limits_{x\to+\infty}\left(\e^x-x\right)$ \ ؛ \
+        $\lim\limits_{x\to-\infty}x\e^x$ \ ؛ \
+        $\lim\limits_{x\to0}\dfrac{\e^{2x}-1}{x}$.
+  \begin{solution}
+    $\e^x-x=\e^x\left(1-\dfrac{x}{\e^x}\right)$ و $\lim\limits_{x\to+\infty}\dfrac{x}{\e^x}=0$ إذن النهاية $+\infty$. \pts{0.5}\\
+    $\lim\limits_{x\to-\infty}x\e^x=0$ (نهاية شهيرة). \pts{0.5}\\
+    $\dfrac{\e^{2x}-1}{x}=2\times\dfrac{\e^{2x}-1}{2x}$ و $\lim\limits_{t\to0}\dfrac{\e^t-1}{t}=1$ إذن النهاية $2$. \pts{0.5}
+  \end{solution}
+\end{questions}
+\end{exercice}
+
+%% ---- تمرين مُدرج (إثراء 2026-11)
+\begin{exercice}[4][اختيار من متعدد]
+اختر الإجابة الصحيحة الوحيدة في كل حالة مع التعليل:
+\begin{questions}
+  \item العدد $\e^{\ln3+1}$ يساوي: \quad أ) $3+\e$ \qquad ب) $3\e$ \qquad ج) $\e^3$
+  \item المتراجحة $\e^{2x+1}>1$ تكافئ: \quad أ) $x>-\frac12$ \qquad ب) $x>\frac12$ \qquad ج) $x<-\frac12$
+  \item $(u_n)$ هندسية حدّها الأول $u_0=2$ وأساسها $\e^{-1}$. $\lim\limits_{n\to+\infty}u_n$ تساوي: \quad أ) $0$ \qquad ب) $2$ \qquad ج) $+\infty$
+  \item مشتقة الدالة $x\mapsto\e^{-x^2}$ هي: \quad أ) $-2x\e^{-x^2}$ \qquad ب) $\e^{-2x}$ \qquad ج) $-x^2\e^{-x^2-1}$
+\end{questions}
+\begin{solution}
+  ب): $\e^{\ln3}\times\e=3\e$. \pts{1}
+  أ): $2x+1>0$. \pts{1}
+  أ): $0<\e^{-1}<1$ ومنه $\left(\e^{-1}\right)^n\to0$. \pts{1}
+  أ): $\left(\e^{u}\right)'=u'\e^u$ مع $u=-x^2$. \pts{1}
+\end{solution}
+\end{exercice}
+
+%% ===================================================================
+\begin{exercice}[8]
+\textbf{الجزء الأول:} \ $g$ الدالة المعرّفة على $\R$ بـ: \quad $g(x)=1+(x-1)\e^x$.
+\begin{questions}
+  \item احسب $g'(x)$ ثم ادرس اتجاه تغيّر الدالة $g$ (لا يُطلب حساب النهايات).
+  \item احسب $g(0)$ ثم استنتج أنه من أجل كل عدد حقيقي $x$: \ $g(x)\geqslant0$.
+\end{questions}
+\begin{solution}
+  $g'(x)=\e^x+(x-1)\e^x=x\e^x$، وإشارتها من إشارة $x$ لأن $\e^x>0$. \pts{0.75}\\
+  $g$ متناقصة تماماً على $]-\infty;0]$ ومتزايدة تماماً على $[0;+\infty[$:
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.85]
+    \tkzTabInit[lgt=1.6,espcl=2.6]{$x$/0.7,$g'(x)$/0.7,$g(x)$/1.4}{$-\infty$,$0$,$+\infty$}
+    \tkzTabLine{,-,z,+,}
+    \tkzTabVar{+/$1$,-/$0$,+/$+\infty$}
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{0.75}\\
+  $g(0)=1-1=0$ هي القيمة الحدية الصغرى لـ $g$ على $\R$، إذن $g(x)\geqslant0$ لكل $x\in\R$. \pts{0.75}
+\end{solution}
+
+\textbf{الجزء الثاني:} \ $f$ الدالة المعرّفة على $\R$ بـ: \quad $f(x)=x+1+(x-2)\e^x$،
+و $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى معلم متعامد ومتجانس $\repere$.
+\begin{questions}
+  \item احسب $\lim\limits_{x\to-\infty}f(x)$ و $\lim\limits_{x\to+\infty}f(x)$.
+  \begin{solution}
+    $\lim\limits_{x\to-\infty}(x-2)\e^x=\lim\limits_{x\to-\infty}\left(x\e^x-2\e^x\right)=0$ ومنه $\lim\limits_{x\to-\infty}f(x)=-\infty$. \pts{0.5}\\
+    $\lim\limits_{x\to+\infty}f(x)=+\infty$. \pts{0.5}
+  \end{solution}
+  \item بيّن أنه من أجل كل عدد حقيقي $x$: \ $f'(x)=g(x)$، ثم شكّل جدول تغيّرات الدالة $f$.
+  \begin{solution}
+    $f'(x)=1+\e^x+(x-2)\e^x=1+(x-1)\e^x=g(x)$ \pts{0.5}\\
+    $f'(x)\geqslant0$ وتنعدم عند $0$ فقط، إذن $f$ متزايدة تماماً على $\R$:
+    \begin{figltr}
+    \begin{tikzpicture}[scale=0.85]
+      \tkzTabInit[lgt=1.6,espcl=2.6]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.4}{$-\infty$,$0$,$+\infty$}
+      \tkzTabLine{,+,z,+,}
+      \tkzTabVar{-/$-\infty$,R/,+/$+\infty$}
+      \tkzTabIma{1}{3}{2}{$-1$}
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{0.5}
+  \end{solution}
+  \item بيّن أن المستقيم $(\Delta)$ ذا المعادلة $y=x+1$ مقارب مائل لـ $(C_f)$ بجوار $-\infty$،
+        ثم ادرس الوضع النسبي لـ $(C_f)$ و $(\Delta)$.
+  \begin{solution}
+    $\lim\limits_{x\to-\infty}\left[f(x)-(x+1)\right]=\lim\limits_{x\to-\infty}(x-2)\e^x=0$ إذن $(\Delta)$ مقارب مائل بجوار $-\infty$. \pts{0.5}\\
+    إشارة $f(x)-(x+1)=(x-2)\e^x$ من إشارة $x-2$:
+    $(C_f)$ تحت $(\Delta)$ على $]-\infty;2[$، فوقه على $]2;+\infty[$، ويتقاطعان في النقطة $B(2;3)$. \pts{0.5}
+  \end{solution}
+  \item بيّن أن النقطة $A(0;-1)$ نقطة انعطاف للمنحنى $(C_f)$، واكتب معادلة المماس عندها.
+  \begin{solution}
+    $f''(x)=g'(x)=x\e^x$ تنعدم عند $0$ مغيّرة إشارتها، إذن $A(0;f(0))=A(0;-1)$ نقطة انعطاف. \pts{0.25}\\
+    $f'(0)=g(0)=0$: المماس عند $A$ أفقي معادلته $y=-1$. \pts{0.25}
+  \end{solution}
+  \item بيّن أن المعادلة $f(x)=0$ تقبل حلاً وحيداً $\alpha$ حيث $1{,}4<\alpha<1{,}5$.
+  \begin{solution}
+    $f$ مستمرة ومتزايدة تماماً على $\R$، و $f(1{,}4)\approx-0{,}03<0$ و $f(1{,}5)\approx0{,}26>0$،
+    إذن حسب مبرهنة القيم المتوسطة المعادلة $f(x)=0$ تقبل حلاً وحيداً $\alpha\in]1{,}4;1{,}5[$. \pts{0.75}
+  \end{solution}
+  \item ارسم $(\Delta)$ و $(C_f)$ على المجال $]-\infty;2{,}2]$.
+  \begin{solution}
+    \begin{figltr}
+    \begin{tikzpicture}[scale=0.62,>=Stealth]
+      \draw[bxgrid,very thin] (-5,-4) grid (3,5);
+      \draw[->] (-5,0)--(3.3,0) node[below left]{\scriptsize$x$};
+      \draw[->] (0,-4)--(0,5.3) node[below left]{\scriptsize$y$};
+      \foreach \k in {-4,...,2}{\ifnum\k=0\else\node[below,font=\tiny] at (\k,0){$\k$};\fi}
+      \foreach \k in {-3,...,4}{\ifnum\k=0\else\node[left,font=\tiny] at (0,\k){$\k$};\fi}
+      \node[below left,font=\tiny] at (0,0){$O$};
+      \draw[thick,red!70!black,domain=-5:2.95] plot (\x,{\x+1}) node[pos=0.97,above left,font=\scriptsize]{$(\Delta)$};
+      \draw[very thick,bxmain,domain=-5:2.2,samples=150,smooth] plot (\x,{\x+1+(\x-2)*exp(\x)});
+      \node[bxmain,font=\scriptsize] at (1.6,4.4){$(C_f)$};
+      \draw[dashed] (-1.2,-1)--(1.2,-1);
+      \fill (0,-1) circle (2pt) node[above left,font=\tiny]{$A$};
+      \fill (2,3) circle (2pt) node[right,font=\tiny]{$B$};
+      \fill (1.42,0) circle (2pt) node[above right,font=\tiny]{$\alpha$};
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{1}
+  \end{solution}
+  \item حلّ بيانياً المتراجحة: \ $f(x)\leqslant x+1$.
+  \begin{solution}
+    $(C_f)$ تحت $(\Delta)$ أو يقطعه من أجل $x\leqslant2$: \ $S=]-\infty;2]$. \pts{0.5}
+    \begin{masyada}[جوار المقارب المائل في الدوال الأسية والتفرقة بين $+\infty$ و $-\infty$]
+      \textbf{1) جوار المقارب المائل:} المستقيم $(\Delta): y = x+1$ مقارب مائل للمنحنى $(C_f)$ \textbf{بجوار $-\infty$ فقط}، لأن $\lim_{x\to-\infty}(x-2)\e^x = 0$. أما بجوار $+\infty$ فإن $\lim_{x\to+\infty}(x-2)\e^x = +\infty$، وبالتالي لا يكون مقاربًا عند $+\infty$ بل يقبل المنحنى فرعاً مكافئاً باتجاه محور التراتيب.\\
+      \textbf{2) موازنة المتغير في النهاية الشهيرة:} عند حساب $\lim_{x\to 0}\frac{\e^{2x}-1}{x}$، يجب ضرب وقسمة المقام في 2 ليصبح $2 \times \frac{\e^{2x}-1}{2x}$ وتطبيق النهاية الشهيرة. نسيان المعامل 2 يعطي ناتجاً خاطئاً (1 بدلاً من 2).
+    \end{masyada}
+  \end{solution}
+\end{questions}
+\end{exercice}
+
+\finsujet
+\end{document}

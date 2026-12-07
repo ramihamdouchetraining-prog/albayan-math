@@ -1,0 +1,97 @@
+%% =====================================================================
+%%  مكتبة البيان للمواضيع — اختبار تجريبي للسنة الأولى ثانوي (الفصل الثاني)
+%%  المصدر: كتاب «البيان» للسنة الأولى ثانوي — الفصل الثاني، الموضوع التجريبي 10
+%%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+%%  غيّر اسم المؤسسة واسمك أدناه؛ والتصميم من خيارات \documentclass:
+%%    classique | couleur | cadre | colonnes | bac   (و \theme{HEX} للون)
+%% =====================================================================
+%% الحل المفصّل (بيئة hall) يظهر في التصحيح فقط، وكذلك علامات \nuqta.
+\documentclass[couleur]{bayan-exam}
+\theme[E9A93B]{37474F}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{جذع مشترك علوم وتكنولوجيا}
+\duree{ساعتان}
+\titre{الاختبار التجريبي العاشر — الفصل الثاني}
+
+\begin{document}
+\entete
+
+\begin{exercice}[4][البرهان والمثال المضاد]
+\begin{enumerate}
+\item برهن أنه لكل عدد حقيقي $x$: $x^2+x+1>0$. \nuqta{1}
+\item هل العبارة «لكل عدد حقيقي $x$: $x^2\ge x$» صحيحة؟ \nuqta{1}
+\item برهن أن متوازي أضلاع قطراه متساويان مستطيل. \nuqta{1}
+\item هل لكل عددين $a$ و $b$: $\sin(a+b)=\sin a+\sin b$؟ \nuqta{1}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[8][الهندسة المستوية والتحليلية]
+$ABC$ مثلث قائم في $A$ مع $AB=8$ و $AC=6$. $M$ منتصف $[BC]$ و $H$ قدم الارتفاع من $A$.
+\begin{enumerate}
+\item احسب $BC$ و $MA$. \nuqta{2}
+\item بيّن أن $HBA$ و $ABC$ متشابهان، واستنتج $BH$ و $AH$. \nuqta{2}
+\item في المعلم المتعامد والمتجانس $A\xy00$ و $B\xy80$ و $C\xy06$: اكتب معادلة $(BC)$. \nuqta{1}
+\item المستقيم المار بـ $A$ والعمودي على $(BC)$ معامل توجيهه $\frac43$. عيّن $H$ وتحقق من $AH$ و $BH$. \nuqta{3}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[8][مسألة شاملة]
+$f(x)=x^2-2x-8$.
+\begin{enumerate}
+\item اكتب $f(x)$ على الشكل النموذجي ثم حلّلها. \nuqta{2}
+\item شكّل جدول تغيرات $f$. \nuqta{1.5}
+\item حل $f(x)\le-5$. \nuqta{1.5}
+\item حل $\dfrac{f(x)}{x-1}\ge0$. \nuqta{2}
+\item احسب نسبة التزايد $T(x_1,x_2)$ لـ $f$، وأعد بها إثبات اتجاه تغيرها على $[1;+\infty[$. \nuqta{1}
+\end{enumerate}
+\end{exercice}
+
+\finsujet
+
+\begin{hall}[الحل المفصل للموضوع التجريبي العاشر]
+\khatwa{التمرين الأول (04 نقاط):}
+\begin{enumerate}
+\item $x^2+x+1=\left(x+\frac12\right)^2+\frac34\ge\frac34>0$. \radarnuqta{1}
+\item \textbf{خاطئة}: مثال مضاد $x=\frac12$: $\frac14<\frac12$. \radarnuqta{1}
+\item $ABCD$ متوازي أضلاع مع $AC=BD$. المثلثان $ABC$ و $BAD$ متقايسان ($AB$ مشترك، $BC=AD$، $AC=BD$)، فـ $\widehat{ABC}=\widehat{BAD}$. ولأن $(AD)\parallel(BC)$ فمجموعهما $180^\circ$: كل منهما $90^\circ$. متوازي أضلاع بزاوية قائمة: مستطيل. \radarnuqta{1}
+\item \textbf{لا}: $a=b=\frac\pi2$: $\sin\pi=0$ و $\sin\frac\pi2+\sin\frac\pi2=2$. \radarnuqta{1}
+\end{enumerate}
+\khatwa{التمرين الثاني (08 نقاط):}
+% FIG:e10g
+\begin{center}\begin{LTR}\begin{tikzpicture}[font=\small,scale=0.5]
+  \coordinate (A) at (0,0); \coordinate (B) at (8,0); \coordinate (C) at (0,6); \coordinate (M) at (4,3); \coordinate (H) at (2.88,3.84);
+  \draw[line width=1.4pt,ramiNavy,fill=ramiTeal!8] (A)--(B)--(C)--cycle;
+  \draw[line width=1.1pt,ramiPurple] (A)--(H); \draw[line width=1.1pt,ramiOrange,dashed] (A)--(M);
+  \rRight{B}{A}{C} \rRight{A}{H}{B}
+  \rPt{A}{below left}{A} \rPt{B}{below right}{B} \rPt{C}{above}{C} \rPt[ramiOrange]{M}{right}{M} \rPt[ramiPurple]{H}{above}{H}
+\end{tikzpicture}\end{LTR}\end{center}
+\begin{enumerate}
+\item $BC=\sqrt{64+36}=10$. \radarnuqta{1} في المثلث القائم المتوسط المتعلق بالوتر نصفه: $MA=5$. \radarnuqta{1}
+\item $\widehat B$ مشتركة والزاويتان عند $H$ و $A$ قائمتان: متشابهان ($H\leftrightarrow A$، $B\leftrightarrow B$، $A\leftrightarrow C$). \radarnuqta{1} $\frac{BH}{AB}=\frac{AB}{BC}$ فـ $BH=\frac{64}{10}=6.4$، و $\frac{AH}{AC}=\frac{AB}{BC}$ فـ $AH=\frac{48}{10}=4.8$. \radarnuqta{1}
+\item $\frac x8+\frac y6=1$ أي $3x+4y-24=0$. \radarnuqta{1}
+\item $y=\frac43x$. بالتعويض: $3x+\frac{16}3x=24$ فـ $x=\frac{72}{25}=2.88$ و $y=3.84$. \radarnuqta{1.5} $AH=\sqrt{2.88^2+3.84^2}=\sqrt{23.04}=4.8$ و $BH=\sqrt{(8-2.88)^2+3.84^2}=\sqrt{40.96}=6.4$ $\checkmark$. \radarnuqta{1.5}
+\end{enumerate}
+\khatwa{التمرين الثالث (08 نقاط):}
+\begin{enumerate}
+\item $f(x)=(x-1)^2-9=(x-1-3)(x-1+3)=(x-4)(x+2)$. \radarnuqta{2}
+\item متناقصة على $]-\infty;1]$ ومتزايدة على $[1;+\infty[$، القيمة الصغرى $-9$. \radarnuqta{1.5}
+\item $x^2-2x-3\le0\iff(x-3)(x+1)\le0\iff x\in[-1;3]$. \radarnuqta{1.5}
+\item $\frac{(x-4)(x+2)}{x-1}\ge0$: الأصفار $-2$ و $4$ والممنوعة $1$.
+\begin{center}\begin{shakl}\begin{tikzpicture}
+\tkzTabInit[lgt=2.6,espcl=1.9]{$x$/1,$x+2$/0.8,$x-1$/0.8,$x-4$/0.8,$\frac{f(x)}{x-1}$/1.2}{$-\infty$,$-2$,$1$,$4$,$+\infty$}
+\tkzTabLine{, -, z, +, t, +, t, +, }
+\tkzTabLine{, -, t, -, z, +, t, +, }
+\tkzTabLine{, -, t, -, t, -, z, +, }
+\tkzTabLine{, -, z, +, d, -, z, +, }
+\end{tikzpicture}\end{shakl}\end{center}
+$S=[-2;1[\,\cup\,[4;+\infty[$. \radarnuqta{2}
+\item $T=\frac{(x_2^2-x_1^2)-2(x_2-x_1)}{x_2-x_1}=x_1+x_2-2$؛ على $[1;+\infty[$ مع $x_1\neq x_2$: $x_1+x_2>2$ فـ $T>0$: متزايدة. \radarnuqta{1}
+\end{enumerate}
+\begin{masyada}
+في التمرين الأول، المثال المضاد يكفي لإبطال عبارة عامة، أما الأمثلة الموافقة فلا تكفي لإثباتها: في (1) و(3) يُطلب برهان عام.
+\end{masyada}
+\end{hall}
+\end{document}

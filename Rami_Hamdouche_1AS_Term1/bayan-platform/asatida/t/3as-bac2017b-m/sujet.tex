@@ -1,0 +1,727 @@
+% =====================================================================
+% مكتبة البيان للمواضيع — أرشيف الشهادات
+% بكالوريا 2017 (الدورة الاستثنائية)، شعبة رياضيات: نص الموضوع الرسمي
+% مرقوناً بـ LaTeX، مع حل مفصّل وسلّم تنقيط من إعداد منصة البيان (ليس التصحيح الرسمي).
+% صرّف بـ XeLaTeX. الحل: صرّف corrige.tex
+% =====================================================================
+\documentclass[bac]{bayan-exam}
+
+\session{الدورة الاستثنائية 2017}
+\niveau{رياضيات}
+\duree{04 سا و30 د}
+\titre{اختبار في مادة: الرياضيات}
+
+% ترويسة الموضوع الرسمي (بدل ترويسة «البكالوريا التجريبية» في الصنف)
+\makeatletter
+\def\bx@entete@bac{%
+  {\centering\large\bfseries\bx@republique\par\bx@ministere\par الديوان الوطني للامتحانات والمسابقات\par}\vspace{3pt}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries امتحان بكالوريا التعليم الثانوي}{\bfseries الدورة: \bx@session}
+  \bx@bacline{\bfseries الشعبة: \bx@niveau}{}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries\bx@titre}{\bfseries\bx@lblduree: \bx@duree}
+  \hrule height 1.2pt\vspace{3pt}
+  {\centering\small نص الموضوع الرسمي مرقوناً%
+    \ifbx@sol\ — \textbf{الحل وسلّم التنقيط من إعداد منصة البيان، وليسا التصحيح الرسمي}\fi\par}
+  \vspace{4pt}
+  {\centering\bfseries على المترشح أن يختار أحد الموضوعين الآتيين:\par}\vspace{4pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\bx@titre\ / الشعبة: \bx@niveau\ / بكالوريا \bx@session\fi}
+\makeatother
+
+\begin{document}
+\entete
+
+%% =================================================================== الموضوع الأول
+\sujetbac{الأول}
+
+\begin{exercice}[4]
+نعتبر المعادلة $(E)$ ذات المجهولين الصحيحين $x$ و $y$ حيث: $63x + 5y = 159 \dots (E)$.
+\begin{questions}
+  \item تحقّق أنّ العددين $5$ و $63$ أوليان فيما بينهما ثم بيّن أنّ المعادلة $(E)$ تقبل حلولا.
+  \item برهن أنّه إذا كانت الثنائية $(x;y)$ حلاً للمعادلة $(E)$ فإنّ $x \equiv 3\ [5]$ ثم استنتج حلول المعادلة $(E)$.
+  \item $\lambda$ عدد طبيعي يكتب $\overline{5\alpha0\alpha}$ في نظام التعداد ذي الأساس $7$ ويكتب $\overline{\beta10\beta0}$ في نظام التعداد ذي الأساس $5$.\par
+        جد العددين الطبيعيين $\alpha$ و $\beta$ ثم اكتب العدد $\lambda + 2$ في النظام العشري.
+  \item \begin{harfs}
+          \item ادرس حسب قيم العدد الطبيعي $n$ ، باقي القسمة الإقليدية للعدد $3^n$ على $5$.
+          \item عيّن قيم العدد الطبيعي $n$ حتى يقبل العدد $3^{x-y} + 4n + 1438^{2017}$ القسمة على $5$ ، حيث $(x;y)$ حلول المعادلة $(E)$ و $x$ عدد طبيعي.
+        \end{harfs}
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item \textbf{التحقق وإثبات وجود حلول}:
+          بما أنّ $5$ عدد أولي ولا يقسم $63$ (لأنّ $63 = 5 \times 12 + 3$)، فإنّ $\PGCD(63;5) = 1$.
+          وحسب مبرهنة بيزو، بما أنّ $1$ يقسم $159$، فإنّ المعادلة $(E)$ تقبل حلولاً في $\Z^2$. \pts{0.5}
+
+    \item \textbf{إثبات أنّ $x \equiv 3 \pmod 5$ واستنتاج الحلول}:
+          إذا كانت $(x;y)$ حلاً لـ $(E)$ فإنّ: $63x + 5y = 159$.
+          بالانتقال إلى الموافقة بترديد $5$:
+          لدينا $63 \equiv 3 \pmod 5$ و $5y \equiv 0 \pmod 5$ و $159 \equiv 4 \pmod 5$.
+          إذن $3x \equiv 4 \pmod 5 \iff 6x \equiv 8 \pmod 5 \iff x \equiv 3 \pmod 5$.
+          وعليه يوجد $k\in\Z$ بحيث $x = 5k + 3$.
+          بالتعويض في $(E)$: $63(5k + 3) + 5y = 159 \implies 315k + 189 + 5y = 159 \implies 5y = -315k - 30 \implies y = -63k - 6$.
+          إذن مجموعة حلول المعادلة $(E)$ هي: $S = \{(5k + 3\,;\,-63k - 6) \mid k\in\Z\}$. \pts{1}
+
+    \item \textbf{تعيين $\alpha$ و $\beta$ وكتابة $\lambda + 2$ في النظام العشري}:
+          في الأساس $7$: $0 \le \alpha \le 6$، ولدينا:
+          $\lambda = 5 \cdot 7^3 + \alpha \cdot 7^2 + 0 \cdot 7 + \alpha = 5(343) + 49\alpha + \alpha = 1715 + 50\alpha$.
+          في الأساس $5$: $1 \le \beta \le 4$ (لأنّ $\beta$ رقم في أقصى اليسار)، ولدينا:
+          $\lambda = \beta \cdot 5^4 + 1 \cdot 5^3 + 0 \cdot 5^2 + \beta \cdot 5 + 0 = 625\beta + 125 + 5\beta = 630\beta + 125$.
+          بمساواة العبارتين:
+          $630\beta + 125 = 1715 + 50\alpha \implies 630\beta - 50\alpha = 1590 \implies 63\beta - 5\alpha = 159$.
+          وهي المعادلة $(E)$ بوضع $x = \beta$ و $y = -\alpha$.
+          إذن $\beta = 5k + 3$ و $-\alpha = -63k - 6 \implies \alpha = 63k + 6$.
+          بما أنّ $1 \le \beta \le 4$ و $0 \le \alpha \le 6$:
+          من أجل $k = 0$: $\beta = 3$ و $\alpha = 6$ (وكلاهما محقق للشروط).
+          من أجل $k \ge 1$: $\beta \ge 8$ (مرفوض)؛ ومن أجل $k \le -1$: $\beta \le -2$ (مرفوض).
+          إذن: $\alpha = 6$ و $\beta = 3$.
+          قيمة $\lambda$ في النظام العشري: $\lambda = 1715 + 50(6) = 2015$.
+          وعليه: $\lambda + 2 = 2015 + 2 = 2017$. \pts{1}
+
+    \item أ) \textbf{بواقي قسمة $3^n$ على $5$}:
+          $3^0 \equiv 1 \pmod 5$ ، $3^1 \equiv 3 \pmod 5$ ، $3^2 \equiv 4 \pmod 5$ ، $3^3 \equiv 2 \pmod 5$ ، $3^4 \equiv 1 \pmod 5$.
+          إذن بواقي قسمة $3^n$ على $5$ دورية ودورها $4$:
+          \begin{itemize}
+            \item إذا كان $n = 4k$: الباقي هو $1$.
+            \item إذا كان $n = 4k + 1$: الباقي هو $3$.
+            \item إذا كان $n = 4k + 2$: الباقي هو $4$.
+            \item إذا كان $n = 4k + 3$: الباقي هو $2$ ($k\in\N$).
+          \end{itemize} \pts{0.75}
+
+          ب) \textbf{تعيين قيم $n$ المطلوبة}:
+          بما أنّ $x \in \N$ فإنّ $x = 5k + 3 \ge 0 \implies k \ge 0$ ($k\in\N$).
+          لدينا $x - y = (5k + 3) - (-63k - 6) = 68k + 9 = 4(17k + 2) + 1 \equiv 1 \pmod 4$.
+          إذن $3^{x-y} \equiv 3^1 \equiv 3 \pmod 5$.
+          ولدينا $1438 \equiv 3 \pmod 5$ و $2017 = 4(504) + 1 \equiv 1 \pmod 4$، إذن $1438^{2017} \equiv 3^1 \equiv 3 \pmod 5$.
+          العدد المعطى يوافق:
+          $3^{x-y} + 4n + 1438^{2017} \equiv 3 + 4n + 3 \equiv 4n + 6 \equiv 4n + 1 \pmod 5$.
+          يقبل القسمة على $5$ إذا وفقط إذا كان:
+          $4n + 1 \equiv 0 \pmod 5 \iff 4n \equiv -1 \equiv 4 \pmod 5 \iff n \equiv 1 \pmod 5$.
+          إذن قيم $n$ الطبيعية هي: $n = 5p + 1$ مع $p\in\N$. \pts{0.75}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+الفضاء منسوب إلى المعلم المتعامد المتجانس $(O;\vec{\imath},\vec{\jmath},\vec{k})$ حيث $\|\vec{\imath}\| = 1\,\mathrm{cm}$.
+نعتبر النقطة $A\left(-\dfrac{2}{3};2;0\right)$ والمستقيم $(\Delta)$ المعرف بالتمثيل الوسيطي الآتي ($t \in \R$):
+$\begin{cases}
+  x = 3t \\
+  y = t + 1 \\
+  z = -t + 1
+\end{cases}$
+\begin{questions}
+  \item \begin{harfs}
+          \item تحقّق أن النقطة $A$ لا تنتمي إلى $(\Delta)$ ثم اكتب تمثيلا وسيطيا للمستوي $(P)$ الذي يشمل $A$ ويحوي $(\Delta)$.
+          \item بيّن أنّ $3x + y - z = 0$ هي معادلة ديكارتية للمستوي $(Q)$ الذي يشمل $A$ ويعامد $(\Delta)$.
+        \end{harfs}
+  \item لتكن $(P_m)$ مجموعة النقط $M(x;y;z)$ من الفضاء حيث $mx - (m-2)y + 2(m+1)z - m - 4 = 0$ و $m$ وسيط حقيقي.\par
+        برهن أنّ: من أجل كل عدد حقيقي $m$ ، $(P_m)$ مستوٍ، ثم بيّن أنّ كل المستويات $(P_m)$ تتقاطع وفق $(\Delta)$.
+  \item \begin{harfs}
+          \item تحقّق أنّ المستوي $(P)$ هو المستوي $(P_0)$ ثم عيّن قيمة الوسيط الحقيقي $m$ التي يكون من أجلها $(P_m)$ و $(P_0)$ متعامدين.
+          \item استنتج إحداثيات $H$ نقطة تقاطع المستويات الثلاث $(P_0)$ ، $(P_{-4})$ و $(Q)$.
+        \end{harfs}
+  \item بيّن أنّ المثلث $AOH$ قائم ثم جد إحداثيات النقط $M$ من المستقيم $(\Delta)$ حتى يكون حجم رباعي الوجوه $MAOH$ يساوي $\dfrac{11}{9}\,\mathrm{cm}^3$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item أ) \textbf{التحقق من أنّ $A \notin (\Delta)$ وتمثيل وسيطي لـ $(P)$}:
+          لو كانت $A \in (\Delta)$ لكان $3t = -\dfrac{2}{3} \implies t = -\dfrac{2}{9}$، فيكون $y = -\dfrac{2}{9} + 1 = \dfrac{7}{9} \ne 2$، إذن $A \notin (\Delta)$.
+          المستوي $(P)$ يشمل $A\left(-\dfrac{2}{3};2;0\right)$ وموجّه بشعاع توجيه $(\Delta)$ وهو $\vec{u}(3;1;-1)$ وبالشعاع $\overrightarrow{BA}$ حيث $B(0;1;1)$ نقطة من $(\Delta)$ (عند $t=0$): $\overrightarrow{BA}\left(-\dfrac{2}{3};1;-1\right)$ أو $3\overrightarrow{BA}(-2;3;-3)$.
+          تمثيل وسيطي للمستوي $(P)$ هو:
+          $\begin{cases} x = -\dfrac{2}{3} + 3\alpha - 2\beta \\ y = 2 + \alpha + 3\beta \\ z = -\alpha - 3\beta \end{cases} \quad (\alpha,\beta \in \R)$. \pts{0.75}
+
+          ب) \textbf{معادلة ديكارتية للمستوي $(Q)$}:
+          بما أنّ $(Q) \perp (\Delta)$ فإنّ $\vec{u}(3;1;-1)$ شعاع ناظمي لـ $(Q)$، فمعادلته من الشكل $3x + y - z + d = 0$.
+          يشمل $A$: $3\left(-\dfrac{2}{3}\right) + 2 - 0 + d = 0 \implies -2 + 2 + d = 0 \implies d = 0$.
+          إذن معادلة $(Q)$ هي: $3x + y - z = 0$. \pts{0.75}
+
+    \item \textbf{إثبات أنّ $(P_m)$ مستوٍ ويشمل $(\Delta)$}:
+          الشعاع الناظمي لـ $(P_m)$ هو $\vec{n}_m(m\,;\,-m+2\,;\,2m+2)$.
+          الجملة $m = 0$ و $-m+2 = 0$ و $2m+2 = 0$ مستحيلة، فالشعاع $\vec{n}_m \ne \vec{0}$ لكل $m\in\R$، إذن $(P_m)$ مستوٍ دوماً.
+          نعيد ترتيب المعادلة حسب قوى $m$:
+          $m(x - y + 2z - 1) + (2y + 2z - 4) = 0$.
+          تتحقق المعادلة من أجل كل $m\in\R$ إذا وفقط إذا كان:
+          $\begin{cases} x - y + 2z - 1 = 0 \\ 2y + 2z - 4 = 0 \iff y + z - 2 = 0 \end{cases}$
+          من الثانية: $z = -y + 2$. بالتعويض في الأولى: $x - y + 2(-y + 2) - 1 = 0 \implies x - 3y + 3 = 0 \implies x = 3(y - 1)$.
+          بوضع $y - 1 = t \implies y = t + 1$: نجد $x = 3t$ و $z = -(t + 1) + 2 = -t + 1$.
+          وهذا هو التمثيل الوسيطي للمستقيم $(\Delta)$. إذن كل المستويات $(P_m)$ تشترك في المستقيم $(\Delta)$. \pts{1}
+
+    \item أ) \textbf{التحقق من $(P) = (P_0)$ والتعامد}:
+          من أجل $m = 0$: $(P_0): 2y + 2z - 4 = 0 \iff y + z - 2 = 0$.
+          النقطة $A\left(-\dfrac{2}{3};2;0\right)$ تحقق: $2 + 0 - 2 = 0$، والمستقيم $(\Delta) \subset (P_0)$، إذن $(P_0)$ هو المستوي $(P)$.
+          شرط تعامد $(P_m)$ و $(P_0)$: $\vec{n}_m \cdot \vec{n}_0 = 0$ حيث $\vec{n}_0(0;1;1)$:
+          $m(0) + (-m + 2)(1) + (2m + 2)(1) = 0 \iff m + 4 = 0 \iff m = -4$. \pts{0.5}
+
+          ب) \textbf{إحداثيات النقطة $H$}:
+          بما أنّ تقاطع $(P_0)$ و $(P_{-4})$ هو المستقيم $(\Delta)$، فإنّ نقطة تقاطع المستويات الثلاث هي نقطة تقاطع $(\Delta)$ مع $(Q)$:
+          نعوّض تمثيل $(\Delta)$ في معادلة $(Q)$:
+          $3(3t) + (t + 1) - (-t + 1) = 0 \iff 11t = 0 \iff t = 0$.
+          بالتعويض في تمثيل $(\Delta)$ عند $t = 0$: $x = 0$ ، $y = 1$ ، $z = 1$. إذن $H(0;1;1)$. \pts{0.5}
+
+    \item \textbf{طبيعة المثلث $AOH$ وحساب حجم $MAOH$}:
+          لدينا $O(0;0;0)$ و $A\left(-\dfrac{2}{3};2;0\right)$ و $H(0;1;1)$:\par
+          $\overrightarrow{HA}\left(-\dfrac{2}{3};1;-1\right)$ و $\overrightarrow{HO}(0;-1;-1)$.
+          $\overrightarrow{HA}\cdot\overrightarrow{HO} = 0 - 1 + 1 = 0$.
+          فالمثلث $AOH$ قائم في $H$.\par
+          مساحة قاعدته:
+          \[ S_{AOH} = \dfrac{1}{2} HA \times HO = \dfrac{1}{2} \sqrt{\dfrac{4}{9} + 1 + 1} \times \sqrt{0 + 1 + 1} = \dfrac{1}{2} \sqrt{\dfrac{22}{9}} \times \sqrt{2} = \dfrac{\sqrt{11}}{3}\,\mathrm{cm}^2 \]
+          بما أنّ $O, A, H \in (Q)$ والمستقيم $(\Delta)$ يعامد المستوي $(Q)$ في النقطة $H$، فإنّ الارتفاع المتعلق بالرأس $M\in(\Delta)$ هو $h = MH$.
+          حجم رباعي الوجوه: $V = \dfrac{1}{3} S_{AOH} \times MH = \dfrac{1}{3} \times \dfrac{\sqrt{11}}{3} \times MH = \dfrac{\sqrt{11}}{9} MH$.
+          $V = \dfrac{11}{9} \iff \dfrac{\sqrt{11}}{9} MH = \dfrac{11}{9} \iff MH = \sqrt{11}$.
+          بما أنّ $M(3t; t+1; -t+1)$ و $H(0;1;1)$، فإنّ:
+          $MH^2 = (3t)^2 + t^2 + (-t)^2 = 11t^2 \implies MH = |t|\sqrt{11}$.
+          إذن $|t|\sqrt{11} = \sqrt{11} \iff |t| = 1 \iff t = 1$ أو $t = -1$.
+          \begin{itemize}
+            \item من أجل $t = 1$: $M_1(3;2;0)$.
+            \item من أجل $t = -1$: $M_2(-3;0;2)$.
+          \end{itemize} \pts{0.5}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5]
+\textbf{I)} حل في مجموعة الأعداد المركبة $\C$ المعادلة ذات المجهول $z$ الآتية: $2z^2 - 10z + \dfrac{29}{2} = 0$.
+
+\textbf{II)} المستوي المركب منسوب إلى المعلم المتعامد المتجانس $\repereortho$.
+نعتبر النقط $A$ ، $B$ ، $C$ و $D$ التي لاحقاتها $z_A = \dfrac{3}{2} + \sqrt{2}\e^{\im\frac{\pi}{4}}$ ، $z_B = \dfrac{3}{2}\e^{-\im\frac{\pi}{2}}$ ، $z_C = -\overline{z_A}$ ، و $z_D = \im$.
+\begin{questions}
+  \item \begin{harfs}
+          \item اكتب العددين $z_A$ و $z_B$ على الشكل الجبري ثم علّم النقط $A$ ، $B$ ، $C$ و $D$ في المعلم السابق.
+          \item اكتب العدد المركب $\dfrac{z_A - z_B}{z_C - z_B}$ على الشكل الأسي ثم استنتج طبيعة المثلث $ABC$.
+        \end{harfs}
+  \item جد لاحقة النقطة $E$ نظيرة $B$ بالنسبة إلى $D$ ثم استنتج طبيعة الرباعي $ABCE$.
+  \item اكتب العبارة المركبة للتشابه المباشر $S$ الذي مركزه $B$ ويحوّل $A$ إلى $D$ ثم حدّد نسبته وزاويته.
+  \item نعرّف متتالية النقط $(A_n)_{n \in \N}$ كما يلي: $A_0 = A$ و $A_{n+1} = S(A_n)$ ($z_n$ هي لاحقة $A_n$).
+        \begin{harfs}
+          \item برهن بالتراجع أنّ: من أجل كل عدد طبيعي $n$ ، $z_n - z_B = 5\left(\dfrac{\sqrt{2}}{2}\right)^{n+1}\e^{\im\frac{\pi}{4}(n+1)}$.
+          \item عيّن قيم $n$ الطبيعية حتى تنتمي النقط $A_n$ إلى المستقيم $(AB)$.
+        \end{harfs}
+\end{questions}
+\begin{solution}
+  \textbf{الجزء الأول: حل المعادلة في $\C$}:
+  $2z^2 - 10z + \dfrac{29}{2} = 0 \iff 4z^2 - 20z + 29 = 0$.
+  $\Delta' = (-10)^2 - 4(29) = 100 - 116 = -16 = (4\im)^2$.
+  إذن للمعادلة حلان مركبان مترافقان:
+  $z_1 = \dfrac{10 - 4\im}{4} = \dfrac{5}{2} - \im$ و $z_2 = \dfrac{10 + 4\im}{4} = \dfrac{5}{2} + \im$. \pts{0.75}
+
+  \textbf{الجزء الثاني:}
+  \begin{questions}
+    \item أ) \textbf{الشكل الجبري وتعليم النقط}:
+          $z_A = \dfrac{3}{2} + \sqrt{2}\left(\dfrac{\sqrt{2}}{2} + \im\dfrac{\sqrt{2}}{2}\right) = \dfrac{3}{2} + 1 + \im = \dfrac{5}{2} + \im$.
+          $z_B = \dfrac{3}{2}(-\im) = -\dfrac{3}{2}\im$.
+          ولدينا $z_C = -\overline{z_A} = -\left(\dfrac{5}{2} - \im\right) = -\dfrac{5}{2} + \im$ و $z_D = \im$.
+          \begin{figltr}
+          \begin{tikzpicture}[scale=0.58]
+            \draw[bx grid] (-3,-2) grid (3,4);
+            \draw[bx axes] (-3,0)--(3.4,0) node[right,font=\scriptsize]{$x$};
+            \draw[bx axes] (0,-2)--(0,4.4) node[above,font=\scriptsize]{$y$};
+            \foreach \bxk in {-3,-2,-1,1,2,3}{\node[below,font=\tiny,fill=white,inner sep=1pt] at (\bxk,-0.07){$\bxk$};}
+            \foreach \bxk in {-1,1,2,3}{\node[left,font=\tiny,fill=white,inner sep=1pt] at (-0.07,\bxk){$\bxk$};}
+            \node[below left,font=\tiny] at (0,0){$O$};
+            \fill[bxmain] (2.5,1) circle (2.2pt) node[above right,font=\scriptsize]{$A$};
+            \fill[bxmain] (0,-1.5) circle (2.2pt) node[below right,font=\scriptsize]{$B$};
+            \fill[bxmain] (-2.5,1) circle (2.2pt) node[above left,font=\scriptsize]{$C$};
+            \fill[bxmain] (0,1) circle (2.2pt) node[above right,font=\scriptsize]{$D$};
+            \draw[dashed,gray] (2.5,1) -- (0,-1.5) -- (-2.5,1) -- (2.5,1);
+          \end{tikzpicture}
+          \end{figltr} \pts{0.75}
+
+          ب) \textbf{الشكل الأسي للنسبة وطبيعة المثلث $ABC$}:
+          $\dfrac{z_A - z_B}{z_C - z_B} = \dfrac{\frac{5}{2} + \im - \left(-\frac{3}{2}\im\right)}{-\frac{5}{2} + \im - \left(-\frac{3}{2}\im\right)} = \dfrac{\frac{5}{2} + \frac{5}{2}\im}{-\frac{5}{2} + \frac{5}{2}\im} = \dfrac{1 + \im}{-1 + \im} = \dfrac{(1+\im)^2}{-2} = \dfrac{2\im}{-2} = -\im = \e^{-\im\frac{\pi}{2}}$.
+          بما أنّ $\left|\dfrac{z_A - z_B}{z_C - z_B}\right| = 1 \implies BA = BC$ و $\arg\left(\dfrac{z_A - z_B}{z_C - z_B}\right) \equiv -\dfrac{\pi}{2} \pmod{2\pi} \implies (\overrightarrow{BC};\overrightarrow{BA}) = -\dfrac{\pi}{2}$،
+          فإنّ المثلث $ABC$ قائم ومتساوي الساقين في $B$. \pts{1}
+
+    \item \textbf{لاحقة $E$ وطبيعة الرباعي $ABCE$}:
+          النقطة $E$ نظيرة $B$ بالنسبة إلى $D$ تعني أنّ $D$ منتصف $[BE]$:
+          $z_D = \dfrac{z_B + z_E}{2} \implies z_E = 2z_D - z_B = 2(\im) - \left(-\dfrac{3}{2}\im\right) = \dfrac{7}{2}\im$.
+          منتصف $[AC]$ هو النقطة ذات اللاحقة: $\dfrac{z_A + z_C}{2} = \dfrac{\frac{5}{2} + \im - \frac{5}{2} + \im}{2} = \im = z_D$.
+          بما أنّ للقطرين $[AC]$ و $[BE]$ نفس المنتصف $D$، فالرباعي $ABCE$ متوازي أضلاع.
+          وبما أنّ فيه ضلعين متجاورين متقايسين ومتعامدين ($BA = BC$ و $BA \perp BC$)، فإنّ $ABCE$ مربع. \pts{0.75}
+
+    \item \textbf{العبارة المركبة للتشابه $S$}:
+          $S$ تشابه مباشر مركزه $B$ ويحوّل $A$ إلى $D$:
+          $z' - z_B = a(z - z_B)$ حيث:
+          $a = \dfrac{z_D - z_B}{z_A - z_B} = \dfrac{\im - (-\frac{3}{2}\im)}{\frac{5}{2} + \frac{5}{2}\im} = \dfrac{\frac{5}{2}\im}{\frac{5}{2}(1 + \im)} = \dfrac{\im}{1 + \im} = \dfrac{1 + \im}{2} = \dfrac{\sqrt{2}}{2}\e^{\im\frac{\pi}{4}}$.
+          إذن نسبته $k = |a| = \dfrac{\sqrt{2}}{2}$ وزاويته $\theta = \dfrac{\pi}{4}$.
+          العبارة المركبة:\par
+          $z' + \dfrac{3}{2}\im = \left(\dfrac{1+\im}{2}\right)\left(z + \dfrac{3}{2}\im\right) \implies z' = \left(\dfrac{1+\im}{2}\right)z + \dfrac{3\im - 3}{4} - \dfrac{6\im}{4} = \left(\dfrac{1+\im}{2}\right)z - \dfrac{3 + 3\im}{4}$. \pts{0.75}
+
+    \item أ) \textbf{البرهان بالتراجع}:
+          من أجل $n = 0$: $z_0 - z_B = z_A - z_B = \dfrac{5}{2}(1 + \im) = 5\left(\dfrac{\sqrt{2}}{2}\right)\e^{\im\frac{\pi}{4}}$، فالخاصية محققة.
+          نفرض صحة الخاصية من أجل $n$: $z_n - z_B = 5\left(\dfrac{\sqrt{2}}{2}\right)^{n+1}\e^{\im\frac{\pi}{4}(n+1)}$.
+          لدينا $A_{n+1} = S(A_n) \implies z_{n+1} - z_B = a(z_n - z_B)$.
+          إذن:
+          $z_{n+1} - z_B = \left(\dfrac{\sqrt{2}}{2}\e^{\im\frac{\pi}{4}}\right) \left[5\left(\dfrac{\sqrt{2}}{2}\right)^{n+1}\e^{\im\frac{\pi}{4}(n+1)}\right] = 5\left(\dfrac{\sqrt{2}}{2}\right)^{n+2}\e^{\im\frac{\pi}{4}(n+2)}$.
+          إذن الخاصية صحيحة من أجل كل $n\in\N$. \pts{0.5}
+
+          ب) \textbf{تعيين قيم $n$ حتى تنتمي $A_n$ إلى $(AB)$}:
+          $A_n \in (AB) \iff (\overrightarrow{BA};\overrightarrow{BA_n}) \equiv 0 \pmod\pi \iff \arg(z_n - z_B) \equiv \arg(z_A - z_B) \pmod\pi$.
+          لدينا $\arg(z_A - z_B) = \dfrac{\pi}{4}$ و $\arg(z_n - z_B) = (n + 1)\dfrac{\pi}{4}$.
+          إذن: $(n + 1)\dfrac{\pi}{4} \equiv \dfrac{\pi}{4} \pmod\pi \iff n\dfrac{\pi}{4} \equiv 0 \pmod\pi \iff \dfrac{n}{4} = k \iff n = 4k$ ($k\in\N$).
+          إذن $n$ مضاعف للعدد $4$ ($n \in \{0, 4, 8, 12, \dots\}$). \pts{0.5}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+\textbf{I)} نعتبر الدالة $g$ المعرفة على $]0;+\infty[$ كما يلي: $g(x) = x + 2 - \ln x$.\par
+ادرس اتجاه تغيّر الدالة $g$ ثم استنتج إشارة $g(x)$.
+
+\textbf{II)} لتكن الدالة $f$ المعرفة على $\R^*$ كما يلي: $f(x) = \dfrac{1}{2}\left(-x + \e - \dfrac{\ln(x^2)}{x}\right)$.\par
+$(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد المتجانس $\repere$ حيث $\|\vec{\imath}\| = 1\,\mathrm{cm}$.
+\begin{questions}
+  \item بيّن أنّ: من أجل كل عدد حقيقي $x$ غير معدوم ، $f'(x) = \dfrac{-g(x^2)}{2x^2}$ ، ثم استنتج اتجاه تغيّر الدالة $f$.
+  \item \begin{harfs}
+          \item احسب من أجل كل عدد حقيقي $x$ غير معدوم $f(x) + f(-x)$ ، ثم فسّر النتيجة بيانيا.
+          \item احسب $\lim\limits_{\substack{x \to 0 \\ >}} f(x)$ و $\lim\limits_{x \to +\infty} f(x)$ ثمّ استنتج $\lim\limits_{x \to -\infty} f(x)$ و $\lim\limits_{\substack{x \to 0 \\ <}} f(x)$.
+          \item شكّل جدول تغيرات الدالة $f$.
+        \end{harfs}
+  \item بيّن أنّ المستقيم $(\Delta)$ ذا المعادلة $y = -\dfrac{1}{2}x + \dfrac{\e}{2}$ مقارب لـ $(C_f)$ ثم ادرس وضعية $(C_f)$ بالنسبة إلى $(\Delta)$.
+  \item \begin{harfs}
+          \item أثبت أنّه يوجد مماسان للمنحنى $(C_f)$ معامل توجيه كل منهما يساوي $\left(-\dfrac{1}{2}\right)$ ثم جد معادلة لكل منهما.
+          \item بيّن أنّ المنحنى $(C_f)$ يقطع حامل محور الفواصل في نقطتين فاصلتاهما $\alpha$ و $\beta$ حيث $2 < \alpha < 2{,}1$ و $-0{,}5 < \beta < -0{,}4$.
+        \end{harfs}
+  \item ارسم المماسين والمستقيم $(\Delta)$ ثم المنحنى $(C_f)$.
+  \item باستعمال المنحنى $(C_f)$ ، عيّن قيم الوسيط الحقيقي $m$ حتّى تقبل المعادلة $x(\e - 2m) = \ln(x^2)$ حلاّ وحيدا.
+  \item نرمز بـ $A(\alpha)$ إلى مساحة الحيز المستوي المحدّد بالمنحنى $(C_f)$ والمستقيمات التي معادلاتها: $x = \alpha$ ، $x = 1$ و $x + 2y = \e$.\par
+        تحقّق أنّ: $A(\alpha) = \dfrac{1}{2}(\ln\alpha)^2\,\mathrm{cm}^2$.
+\end{questions}
+\begin{solution}
+  \textbf{الجزء الأول: دراسة اتجاه تغير $g$ وإشارتها}:
+  الدالة $g$ قابلة للاشتقاق على $]0;+\infty[$: $g'(x) = 1 - \dfrac{1}{x} = \dfrac{x - 1}{x}$.
+  تنعدم المشتقة عند $x = 1$. على $]0;1[$: $g'(x) < 0$ فالدالة $g$ متناقصة تماماً؛ وعلى $]1;+\infty[$: $g'(x) > 0$ فالدالة $g$ متزايدة تماماً.
+  تبلغ $g$ قيمة حدية صغرى مطلقة عند $x = 1$ هي $g(1) = 1 + 2 - \ln 1 = 3$.
+  بما أنّ القيمة الصغرى موجبة تماماً ($3 > 0$)، فإنّه من أجل كل $x \in ]0;+\infty[$: $g(x) \ge 3 > 0$. \pts{0.5}
+
+  \textbf{الجزء الثاني:}
+  \begin{questions}
+    \item \textbf{مشتقة $f$ واتجاه تغيرها}:
+          من أجل $x \ne 0$: $\left(\dfrac{\ln(x^2)}{x}\right)' = \dfrac{\frac{2x}{x^2}\cdot x - \ln(x^2)\cdot 1}{x^2} = \dfrac{2 - \ln(x^2)}{x^2}$.
+          إذن:
+          \[ f'(x) = \dfrac{1}{2}\left[-1 - \dfrac{2 - \ln(x^2)}{x^2}\right] = \dfrac{-x^2 - 2 + \ln(x^2)}{2x^2} = -\dfrac{x^2 + 2 - \ln(x^2)}{2x^2} = \dfrac{-g(x^2)}{2x^2} \]
+          بما أنّ $x^2 > 0$ فإنّ $g(x^2) > 0$، ومنه $f'(x) < 0$ تماماً على كل من المجالين $]-\infty;0[$ و $]0;+\infty[$.
+          فالدالة $f$ متناقصة تماماً على $]-\infty;0[$ ومتناقصة تماماً على $]0;+\infty[$. \pts{0.75}
+
+    \item أ) \textbf{حساب $f(x) + f(-x)$ والتفسير البياني}:
+          بما أنّ $(-x)^2 = x^2$:
+          $f(-x) = \dfrac{1}{2}\left(x + \e - \dfrac{\ln(x^2)}{-x}\right) = \dfrac{1}{2}\left(x + \e + \dfrac{\ln(x^2)}{x}\right)$.
+          إذن: $f(x) + f(-x) = \dfrac{1}{2}(2\e) = \e = 2\left(\dfrac{\e}{2}\right)$.
+          \textbf{التفسير البياني}: النقطة $\Omega\left(0;\dfrac{\e}{2}\right)$ مركز تناظر للمنحنى $(C_f)$. \pts{0.5}
+
+          ب) \textbf{النهايات}:
+          $\lim\limits_{x\to0^+} \dfrac{\ln(x^2)}{x} = \lim\limits_{x\to0^+} \dfrac{2\ln x}{x} = -\infty \implies \lim\limits_{x\to0^+} f(x) = +\infty$.
+          $\lim\limits_{x\to+\infty} \dfrac{\ln(x^2)}{x} = \lim\limits_{x\to+\infty} \dfrac{2\ln x}{x} = 0 \implies \lim\limits_{x\to+\infty} f(x) = -\infty$.
+          باستعمال التناظر بالنسبة إلى $\Omega\left(0;\dfrac{\e}{2}\right)$:
+          $\lim\limits_{x\to0^-} f(x) = \e - (+\infty) = -\infty$ و $\lim\limits_{x\to-\infty} f(x) = \e - (-\infty) = +\infty$. \pts{0.75}
+
+          جـ) \textbf{جدول التغيرات}:
+          $f$ متناقصة تماماً من $+\infty$ إلى $-\infty$ على $]-\infty;0[$، ومتناقصة تماماً من $+\infty$ إلى $-\infty$ على $]0;+\infty[$، والمستقيم $x = 0$ مقارب عمودي لـ $(C_f)$. \pts{0.5}
+
+    \item \textbf{المستقيم المقارب المائل $(\Delta)$ والوضعية النسبية}:
+          $f(x) - \left(-\dfrac{1}{2}x + \dfrac{\e}{2}\right) = -\dfrac{\ln(x^2)}{2x} = -\dfrac{\ln|x|}{x}$.
+          بما أنّ $\lim\limits_{x\to\pm\infty} \dfrac{\ln|x|}{x} = 0$ فإنّ $(\Delta)$ مقارب مائل لـ $(C_f)$ عند $+\infty$ وعند $-\infty$.
+          \textbf{الوضعية النسبية}: إشارة الفرق $-\dfrac{\ln|x|}{x}$:
+          \begin{itemize}
+            \item على $]0;1[$: $\ln x < 0 \implies -\dfrac{\ln x}{x} > 0$ فـ $(C_f)$ فوق $(\Delta)$.
+            \item على $]1;+\infty[$: $\ln x > 0 \implies -\dfrac{\ln x}{x} < 0$ فـ $(C_f)$ تحت $(\Delta)$.
+            \item عند $x = 1$: يتقاطعان في $\left(1;\dfrac{\e-1}{2}\right)$.
+            \item بالتناظر بالنسبة إلى $\Omega$: على $]-\infty;-1[$ المنحنى فوق $(\Delta)$، وعلى $]-1;0[$ تحته، ويتقاطعان عند $x = -1$.
+          \end{itemize} \pts{0.75}
+
+    \item أ) \textbf{المماسان ذوا معامل التوجيه $-\frac{1}{2}$}:
+          $f'(x) = -\dfrac{1}{2} \iff \dfrac{-g(x^2)}{2x^2} = -\dfrac{1}{2} \iff g(x^2) = x^2 \iff x^2 + 2 - \ln(x^2) = x^2 \iff \ln(x^2) = 2 \iff x^2 = \e^2$.
+          إذن $x = \e$ أو $x = -\e$.
+          \begin{itemize}
+            \item عند $x = \e$: $f(\e) = -\dfrac{1}{\e}$، معادلة المماس $(T_1)$: $y = -\dfrac{1}{2}x + \dfrac{\e}{2} - \dfrac{1}{\e}$.
+            \item عند $x = -\e$: $f(-\e) = \e + \dfrac{1}{\e}$، معادلة المماس $(T_2)$: $y = -\dfrac{1}{2}x + \dfrac{\e}{2} + \dfrac{1}{\e}$.
+          \end{itemize} \pts{0.75}
+
+          ب) \textbf{إثبات وجود الفاصلتين $\alpha$ و $\beta$}:
+          الدالة $f$ مستمرة ومتناقصة تماماً على $[2;2{,}1]$:
+          $f(2) = \dfrac{1}{2}(\e - 2 - \ln 2) \approx 0{,}013 > 0$ و $f(2{,}1) = \dfrac{1}{2}\left(\e - 2{,}1 - \dfrac{\ln(4{,}41)}{2{,}1}\right) \approx -0{,}044 < 0$.
+          إذن حسب مبرهنة القيم المتوسطة، يقطع $(C_f)$ محور الفواصل في نقطة فاصلتها $\alpha \in ]2;2{,}1[$.
+          وعلى المجال $]-\infty;0[$، الدالة $f$ مستمرة ومتناقصة تماماً، ولدينا $f(-0{,}5) \approx 0{,}22 > 0$ و $f(-0{,}4) \approx -0{,}73 < 0$.
+          بما أنّ $f(-0{,}5)\times f(-0{,}4) < 0$، فحسب مبرهنة القيم المتوسطة يوجد جذر وحيد $\beta \in ]-0{,}5;-0{,}4[$. \pts{0.5}
+
+    \item \textbf{رسم $(\Delta)$ والمماسين والمنحنى $(C_f)$}:
+          \begin{figltr}
+          \begin{tikzpicture}[scale=0.88]
+            \draw[bx grid] (-4,-3) grid (4,4);
+            \draw[bx axes] (-4,0)--(4.4,0) node[right,font=\scriptsize]{$x$};
+            \draw[bx axes] (0,-3)--(0,4.4) node[above,font=\scriptsize]{$y$};
+            \foreach \bxk in {-3,-2,-1,1,2,3}{\node[below,font=\tiny,fill=white,inner sep=1pt] at (\bxk,-0.06){$\bxk$};}
+            \foreach \bxk in {-2,-1,1,2,3}{\node[left,font=\tiny,fill=white,inner sep=1pt] at (-0.06,\bxk){$\bxk$};}
+            \node[below left,font=\tiny] at (0,0){$O$};
+            \begin{scope}
+              \clip (-4,-3) rectangle (4,4);
+              \draw[dashed,thick,blue] (-4,{2 + 0.5*exp(1)}) -- (4,{-2 + 0.5*exp(1)});
+              \draw[dotted,thick,red] (-4,{2 + 0.5*exp(1) - exp(-1)}) -- (4,{-2 + 0.5*exp(1) - exp(-1)});
+              \draw[dotted,thick,teal] (-4,{2 + 0.5*exp(1) + exp(-1)}) -- (4,{-2 + 0.5*exp(1) + exp(-1)});
+              \draw[bx curve,domain=0.14:4,samples=140] plot (\x,{0.5*(-\x + exp(1) - 2*ln(\x)/\x)});
+              \draw[bx curve,domain=-4:-0.14,samples=140] plot (\x,{0.5*(-\x + exp(1) - 2*ln(-\x)/\x)});
+            \end{scope}
+            \fill[red] (2.718,-0.368) circle (1.6pt);
+            \fill[teal] (-2.718,3.086) circle (1.6pt);
+            \fill[blue] (0,1.359) circle (1.6pt) node[above right,font=\tiny]{$\Omega$};
+            \node[above right,font=\scriptsize,blue] at (2.1,0.32){$(\Delta)$};
+            \node[below,font=\scriptsize,red] at (2.8,-0.55){$(T_1)$};
+            \node[above,font=\scriptsize,teal] at (-2.7,3.18){$(T_2)$};
+            \node[below left,font=\scriptsize,bxmain] at (3.5,-1.55){$(C_f)$};
+          \end{tikzpicture}
+          \end{figltr} \pts{0.5}
+
+    \item \textbf{المناقشة البيانية}:
+          من أجل $x \ne 0$: $x(\e - 2m) = \ln(x^2) \iff \e - \dfrac{\ln(x^2)}{x} = 2m \iff f(x) = -\dfrac{1}{2}x + m$.
+          المعادلة تعيّن فواصل نقط تقاطع $(C_f)$ مع المستقيم $(D_m)$ ذي المعادلة $y = -\dfrac{1}{2}x + m$ الموازي للمقارب $(\Delta)$ والمماسين $(T_1)$ و $(T_2)$.
+          من الرسم البياني:
+          \begin{itemize}
+            \item إذا كان $m \in \left]-\infty\,;\,\dfrac{\e}{2} - \dfrac{1}{\e}\right[ \cup \left]\dfrac{\e}{2} + \dfrac{1}{\e}\,;\,+\infty\right[$: للمعادلة حلّ وحيد.
+            \item إذا كان $m \in \left\{\dfrac{\e}{2} - \dfrac{1}{\e}\,;\,\dfrac{\e}{2}\,;\,\dfrac{\e}{2} + \dfrac{1}{\e}\right\}$: للمعادلة حلّان (تماس مع $(T_1)$ أو $(T_2)$ مع تقاطع ثانٍ، أو تقاطع مع $(\Delta)$ عند $x = 1$ و $x = -1$).
+            \item إذا كان $m \in \left]\dfrac{\e}{2} - \dfrac{1}{\e}\,;\,\dfrac{\e}{2}\right[ \cup \left]\dfrac{\e}{2}\,;\,\dfrac{\e}{2} + \dfrac{1}{\e}\right[$: للمعادلة ثلاثة حلول.
+          \end{itemize}
+          إذن تقبل المعادلة حلاً وحيداً إذا وفقط إذا كان:
+          \[ m \in \left]-\infty\,;\,\dfrac{\e}{2} - \dfrac{1}{\e}\right[ \cup \left]\dfrac{\e}{2} + \dfrac{1}{\e}\,;\,+\infty\right[ \] \pts{0.75}
+
+    \item \textbf{حساب المساحة $A(\alpha)$}:
+          معادلة المستقيم: $x + 2y = \e \iff y = -\dfrac{1}{2}x + \dfrac{\e}{2}$ (المستقيم المقارب $(\Delta)$).
+          على المجال $[1;\alpha]$: المنحنى $(C_f)$ يقع تحت $(\Delta)$.
+          إذن: $A(\alpha) = \displaystyle\int_1^\alpha \left[\left(-\dfrac{1}{2}x + \dfrac{\e}{2}\right) - f(x)\right]\mathrm{d}x = \int_1^\alpha \dfrac{\ln(x^2)}{2x}\mathrm{d}x = \int_1^\alpha \dfrac{\ln x}{x}\mathrm{d}x$.
+          بوضع $u(x) = \ln x \implies u'(x) = \dfrac{1}{x}$:
+          $A(\alpha) = \left[\dfrac{1}{2}(\ln x)^2\right]_1^\alpha = \dfrac{1}{2}(\ln\alpha)^2 - \dfrac{1}{2}(\ln 1)^2 = \dfrac{1}{2}(\ln\alpha)^2\,\mathrm{cm}^2$. \pts{0.75}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujetbac{الأول}
+
+%% =================================================================== الموضوع الثاني
+\sujetbac{الثاني}
+
+\begin{exercice}[4]
+الفضاء منسوب إلى المعلم المتعامد المتجانس $(O;\vec{\imath},\vec{\jmath},\vec{k})$ حيث $\|\vec{\imath}\| = 1\,\mathrm{cm}$ ، نعتبر النقط: $A(2;6;4)$ ، $B(3;6;2)$ و $C(0;3;3)$ والمستوي $(P)$ المعرّف بالتمثيل الوسيطي:
+$\begin{cases}
+  x = 1 + 2\alpha - 12\beta \\
+  y = 3 + 3\alpha + 10\beta \\
+  z = 1 + \alpha - 6\beta
+\end{cases} \quad (\alpha \in \R \ ;\ \beta \in \R)$
+\begin{questions}
+  \item احسب الجداء السلمي $\overrightarrow{AB}\cdot\overrightarrow{AC}$ ثم استنتج طبيعة المثلث $ABC$ واحسب مساحته.
+  \item تحقّق أنّ $6x - 5y + 3z + 6 = 0$ معادلة للمستوي $(ABC)$ واكتب معادلة ديكارتية للمستوي $(P)$.
+  \item ليكن $(Q)$ المستوي ذو المعادلة: $2x + 3y + z - 12 = 0$.\par
+        بيّن أن المستويين $(P)$ و $(Q)$ متعامدان، ثم عيّن تمثيلا وسيطيا لـ $(\Delta)$ مستقيم تقاطعهما.
+  \item لتكن $M$ نقطة من الفضاء إحداثياتها $\left(2t - 1 ; -\dfrac{5}{3}t + \dfrac{14}{3} ; t\right)$ حيث $t$ عدد حقيقي يختلف عن $1$.\par
+        عيّن $(\Gamma)$ مجموعة النقط $M$ حتّى يكون حجم رباعي الوجوه $MABC$ أصغر من أو يساوي $\dfrac{35}{9}\,\mathrm{cm}^3$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item \textbf{الجداء السلمي $\overrightarrow{AB}\cdot\overrightarrow{AC}$ وطبيعة ومساحة $ABC$}:
+          لدينا $\overrightarrow{AB}(1;0;-2)$ و $\overrightarrow{AC}(-2;-3;-1)$.\par
+          $\overrightarrow{AB}\cdot\overrightarrow{AC} = 1(-2) + 0(-3) + (-2)(-1) = -2 + 0 + 2 = 0$.
+          فالمثلث $ABC$ قائم في النقطة $A$.\par
+          $AB = \sqrt{1^2 + 0^2 + (-2)^2} = \sqrt{5}$ و $AC = \sqrt{(-2)^2 + (-3)^2 + (-1)^2} = \sqrt{14}$.\par
+          مساحة المثلث $ABC$:
+          \[ S_{ABC} = \dfrac{1}{2} AB \times AC = \dfrac{1}{2} \sqrt{5} \times \sqrt{14} = \dfrac{\sqrt{70}}{2}\,\mathrm{cm}^2 \] \pts{1}
+
+    \item \textbf{معادلة $(ABC)$ ومعادلة ديكارتية للمستوي $(P)$}:
+          نعوّض إحداثيات $A, B, C$ في المعادلة $6x - 5y + 3z + 6 = 0$:
+          $A(2;6;4) \implies 6(2) - 5(6) + 3(4) + 6 = 12 - 30 + 12 + 6 = 0$ (محققة).
+          وكذلك $B$ و $C$ تحققان المعادلة، إذن $6x - 5y + 3z + 6 = 0$ معادلة ديكارتية لـ $(ABC)$.
+          \textbf{معادلة $(P)$}:
+          نلاحظ من التمثيل الوسيطي لـ $(P)$ أنّ:
+          $x - 2z = (1 + 2\alpha - 12\beta) - 2(1 + \alpha - 6\beta) = 1 - 2 = -1 \iff x - 2z + 1 = 0$.
+          وهي معادلة ديكارتية للمستوي $(P)$. \pts{1}
+
+    \item \textbf{تعامد $(P)$ و $(Q)$ والتمثيل الوسيطي لـ $(\Delta)$}:
+          شعاع ناظمي لـ $(P)$ هو $\vec{n}_P(1;0;-2)$ ولـ $(Q)$ هو $\vec{n}_Q(2;3;1)$.
+          $\vec{n}_P \cdot \vec{n}_Q = 1(2) + 0(3) + (-2)(1) = 2 - 2 = 0$. إذن المستويان $(P)$ و $(Q)$ متعامدان.
+          \textbf{تقاطع $(P)$ و $(Q)$}:
+          \[ \begin{cases} x - 2z + 1 = 0 \implies x = 2z - 1 \\ 2(2z - 1) + 3y + z - 12 = 0 \implies 3y + 5z - 14 = 0 \implies y = -\dfrac{5}{3}z + \dfrac{14}{3} \end{cases} \]
+          بوضع $z = t$ ($t\in\R$) نجد التمثيل الوسيطي لـ $(\Delta)$:
+          $\begin{cases} x = 2t - 1 \\ y = -\dfrac{5}{3}t + \dfrac{14}{3} \\ z = t \end{cases}$ ($t\in\R$). \pts{1}
+
+    \item \textbf{تعيين مجموعة النقط $(\Gamma)$}:
+          النقطة $M$ تنتمي إلى المستقيم $(\Delta)$ مع $t \ne 1$.
+          المسافة من $M$ إلى المستوي $(ABC)$ هي الارتفاع المتعلق بالقاعدة $ABC$:
+          \[ d(M,(ABC)) = \dfrac{\left|6(2t - 1) - 5\left(-\frac{5}{3}t + \frac{14}{3}\right) + 3t + 6\right|}{\sqrt{6^2 + (-5)^2 + 3^2}} = \dfrac{\left|12t - 6 + \frac{25}{3}t - \frac{70}{3} + 3t + 6\right|}{\sqrt{70}} = \dfrac{\frac{70}{3}|t - 1|}{\sqrt{70}} = \dfrac{\sqrt{70}}{3}|t - 1| \]
+          حجم رباعي الوجوه $MABC$:
+          $V = \dfrac{1}{3} S_{ABC} \times d(M,(ABC)) = \dfrac{1}{3} \times \dfrac{\sqrt{70}}{2} \times \dfrac{\sqrt{70}}{3}|t - 1| = \dfrac{70}{18}|t - 1| = \dfrac{35}{9}|t - 1|$.
+          الشرط $V \le \dfrac{35}{9} \iff \dfrac{35}{9}|t - 1| \le \dfrac{35}{9} \iff |t - 1| \le 1 \iff 0 \le t \le 2$.
+          وبما أنّ $t \ne 1$ فإنّ: $t \in [0;1[ \cup ]1;2]$.
+          إذن $(\Gamma)$ هي القطعة المستقيمة $[M_0 M_2]$ من المستقيم $(\Delta)$ باستثناء النقطة $M_1$ المقابلة لـ $t = 1$، حيث $M_0\left(-1;\dfrac{14}{3};0\right)$ و $M_2\left(3;\dfrac{4}{3};2\right)$. \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+\textbf{I)} نعتبر في مجموعة الأعداد المركبة $\C$ ، المعادلة $z^2 - 2(1 - \sin\alpha)z + 2(1 - \sin\alpha) = 0 \dots (E)$ حيث $\alpha$ عدد حقيقي.\par
+(نرمز بـ $z_1$ و $z_2$ إلى حلي المعادلة $(E)$).
+\begin{questions}
+  \item عيّن الحلين $z_1$ و $z_2$ بدلالة $\alpha$.
+  \item نضع $\alpha = \dfrac{\pi}{6}$ . بيّن أنّ: $z_1^{2017} + z_2^{2017} = 1$.
+\end{questions}
+\textbf{II)} المستوي المركب منسوب إلى المعلم المتعامد والمتجانس $\repereortho$.\par
+نعتبر النقط $A$ ، $B$ و $C$ التي لاحقاتها $z_A = \dfrac{1}{2} + \dfrac{\sqrt{3}}{2}\im$ ، $z_B = \overline{z_A}$ ، و $z_C = 2z_A$.
+\begin{questions}
+  \item عيّن قيم العدد الطبيعي $n$ التي يكون من أجلها $\left(\dfrac{z_A}{z_B}\right)^n$ عددا حقيقيا موجبا تماما.
+  \item ليكن $S$ التحويل النقطي الذي يحوّل النقطة $M$ ذات اللاحقة $z$ إلى النقطة $M'$ ذات اللاحقة $z'$ حيث $z' = (1 + z_A)z + 2z_B$.\par
+        عيّن طبيعة التحويل $S$ ثم حدّد عناصره المميزة.
+  \item $(\Gamma)$ مجموعة النقط $M$ ذات اللاحقة $z$ حيث $\arg(\overline{z} - z_B) = -\dfrac{\pi}{3} + 2k\pi$ و $k \in \Z$.\par
+        تحقّق أنّ النقطة $C$ تنتمي إلى $(\Gamma)$ ، ثم حدّد طبيعة $(\Gamma)$ وأنشئها.
+\end{questions}
+\begin{solution}
+  \textbf{الجزء الأول:}
+  \begin{questions}
+    \item \textbf{تعيين الحلين $z_1$ و $z_2$}:
+          $\Delta' = (1 - \sin\alpha)^2 - 2(1 - \sin\alpha) = (1 - \sin\alpha)(1 - \sin\alpha - 2) = -(1 - \sin\alpha)(1 + \sin\alpha) = -(1 - \sin^2\alpha) = -\cos^2\alpha = (\im\cos\alpha)^2$.
+          إذن الحلان هما:
+          $z_1 = 1 - \sin\alpha + \im\cos\alpha$ و $z_2 = 1 - \sin\alpha - \im\cos\alpha$. \pts{1}
+
+    \item \textbf{إثبات أنّ $z_1^{2017} + z_2^{2017} = 1$ من أجل $\alpha = \dfrac{\pi}{6}$}:
+          لدينا $\sin\dfrac{\pi}{6} = \dfrac{1}{2}$ و $\cos\dfrac{\pi}{6} = \dfrac{\sqrt{3}}{2}$.
+          إذن $z_1 = \dfrac{1}{2} + \im\dfrac{\sqrt{3}}{2} = \e^{\im\frac{\pi}{3}}$ و $z_2 = \dfrac{1}{2} - \im\dfrac{\sqrt{3}}{2} = \e^{-\im\frac{\pi}{3}}$.
+          بما أنّ $2017 = 6 \times 336 + 1$ فإنّ:
+          $z_1^{2017} = \e^{\im\frac{2017\pi}{3}} = \e^{\im\left(672\pi + \frac{\pi}{3}\right)} = \e^{\im\frac{\pi}{3}}$.
+          وكذلك $z_2^{2017} = \e^{-\im\frac{\pi}{3}}$.
+          إذن: $z_1^{2017} + z_2^{2017} = \e^{\im\frac{\pi}{3}} + \e^{-\im\frac{\pi}{3}} = 2\cos\dfrac{\pi}{3} = 2 \times \dfrac{1}{2} = 1$. \pts{0.75}
+  \end{questions}
+
+  \textbf{الجزء الثاني:}
+  \begin{questions}
+    \item \textbf{تعيين قيم $n$ حتى يكون $\left(\frac{z_A}{z_B}\right)^n$ حقيقيا موجبا تماما}:
+          $z_A = \e^{\im\frac{\pi}{3}}$ و $z_B = \e^{-\im\frac{\pi}{3}} \implies \dfrac{z_A}{z_B} = \e^{\im\frac{2\pi}{3}}$.
+          ومنه $\left(\dfrac{z_A}{z_B}\right)^n = \e^{\im\frac{2n\pi}{3}}$.
+          يكون عدداً حقيقياً موجباً تماماً إذا وفقط إذا كان:
+          $\dfrac{2n\pi}{3} = 2k\pi \iff \dfrac{n}{3} = k \iff n = 3k$ ($k\in\N$).
+          إذن $n$ مضاعف للعدد $3$ ($n \in \{0, 3, 6, 9, \dots\}$). \pts{0.75}
+
+    \item \textbf{طبيعة وعناصر التحويل $S$}:
+          $1 + z_A = 1 + \dfrac{1}{2} + \im\dfrac{\sqrt{3}}{2} = \dfrac{3}{2} + \im\dfrac{\sqrt{3}}{2} = \sqrt{3}\left(\dfrac{\sqrt{3}}{2} + \dfrac{1}{2}\im\right) = \sqrt{3}\e^{\im\frac{\pi}{6}}$.
+          بما أنّ العبارة من الشكل $z' = a z + b$ مع $a = \sqrt{3}\e^{\im\frac{\pi}{6}}$ ($|a| = \sqrt{3} \ne 1$ و $a \notin \R$)، فإنّ $S$ هو تشابه مباشر.
+          نسبته: $k = |a| = \sqrt{3}$.
+          زاويته: $\theta = \arg(a) = \dfrac{\pi}{6}$.
+          مركزه النقطة الصامدة $\omega$:
+          $\omega = \dfrac{b}{1 - a} = \dfrac{2z_B}{1 - (1 + z_A)} = \dfrac{2z_B}{-z_A} = -2\e^{-\im\frac{2\pi}{3}} = -2\left(-\dfrac{1}{2} - \im\dfrac{\sqrt{3}}{2}\right) = 1 + \im\sqrt{3} = 2z_A = z_C$.
+          إذن مركز التشابه هو النقطة $C$. \pts{0.75}
+
+    \item \textbf{مجموعة النقط $(\Gamma)$}:
+          لدينا $\overline{z} - z_B = \overline{z - \overline{z_B}} = \overline{z - z_A}$.
+          إذن $\arg(\overline{z} - z_B) = -\arg(z - z_A)$.
+          الشرط يصبح: $-\arg(z - z_A) \equiv -\dfrac{\pi}{3} \pmod{2\pi} \iff \arg(z - z_A) \equiv \dfrac{\pi}{3} \pmod{2\pi}$.
+          \textbf{الانتماء لـ $C$}: $z_C - z_A = 2z_A - z_A = z_A = \e^{\im\frac{\pi}{3}} \implies \arg(z_C - z_A) = \dfrac{\pi}{3}$، إذن $C \in (\Gamma)$.
+          \textbf{طبيعة $(\Gamma)$ وإنشاؤها}: هي نصف المستقيم المفتوح $]A;\vec{w})$ ذو المبدأ $A$ (باستثناء $A$) الذي يصنع زاوية $\dfrac{\pi}{3}$ مع $\vec{u}$، وهو نصف المستقيم المفتوح $]A;C)$ المار بالنقطة $C$.
+          \begin{figltr}
+          \begin{tikzpicture}[scale=0.85]
+            \draw[bx grid] (-1,-1) grid (2,3);
+            \draw[bx axes] (-1.2,0)--(2.4,0) node[right,font=\scriptsize]{$x$};
+            \draw[bx axes] (0,-1.2)--(0,3.3) node[above,font=\scriptsize]{$y$};
+            \foreach \bxk in {-1,1,2}{\node[below,font=\tiny,fill=white,inner sep=1pt] at (\bxk,-0.06){$\bxk$};}
+            \foreach \bxk in {-1,1,2}{\node[left,font=\tiny,fill=white,inner sep=1pt] at (-0.06,\bxk){$\bxk$};}
+            \node[below left,font=\tiny] at (0,0){$O$};
+            \draw[->,bxmain,thick] (0,0)--(1,0) node[midway,above,font=\tiny]{$\vec{u}$};
+            \draw[->,bxmain,thick] (0,0)--(0,1) node[midway,left,font=\tiny]{$\vec{v}$};
+            \draw[dashed,gray] (0,0)--(0.5,{sqrt(3)/2});
+            \draw[dashed,gray] (0.5,{sqrt(3)/2})--(1.65,{sqrt(3)/2});
+            \draw[->,gray] (1.15,{sqrt(3)/2}) arc (0:60:0.65) node[midway,right,font=\tiny]{$\frac{\pi}{3}$};
+            \draw[very thick,bxaccent,->] (0.5,{sqrt(3)/2}) -- ++(60:1.9) node[right,font=\scriptsize]{$(\Gamma)$};
+            \filldraw[fill=white,draw=bxaccent,thick] (0.5,{sqrt(3)/2}) circle (2.4pt) node[above left,xshift=-1pt,yshift=1pt,font=\scriptsize,text=black,fill=white,inner sep=1pt]{$A$};
+            \fill[bxmain] (0.5,{-sqrt(3)/2}) circle (2.1pt) node[below right,font=\scriptsize]{$B$};
+            \fill[bxmain] (1,{sqrt(3)}) circle (2.1pt) node[above left,font=\scriptsize,fill=white,inner sep=1pt]{$C$};
+          \end{tikzpicture}
+          \end{figltr} \pts{0.75}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5]
+نعتبر المتتالية $(u_n)$ المعرّفة بحدّها الأول $u_0 = 0$ ومن أجل كل عدد طبيعي $n$ ، $u_{n+1} = 4u_n + 1$.
+\begin{questions}
+  \item \begin{harfs}
+          \item بيّن أنّ: من أجل كل عدد طبيعي $n$ ، $u_n = \dfrac{1}{3}(4^n - 1)$.
+          \item تحقّق أنّ: من أجل كل عدد طبيعي غير معدوم $n$ ، العددان الطبيعيان $u_n$ و $u_{n+1}$ أوليان فيما بينهما.
+        \end{harfs}
+  \item لتكن المتتالية $(v_n)$ المعرّفة كما يلي: من أجل كل عدد طبيعي $n$ ، $v_n = u_n + \dfrac{1}{3}$.
+        \begin{harfs}
+          \item أثبت أنّ المتتالية $(v_n)$ هندسية يطلب تعيين أساسها $q$ وحدّها الأول $v_0$.
+          \item عبّر بدلالة $n$ عن المجموع $S_n$ حيث $S_n = v_0 + v_1 + v_2 + \dots + v_{3n}$.
+        \end{harfs}
+  \item عيّن من أجل كل عدد طبيعي $n$ غير معدوم ، القاسم المشترك الأكبر للعددين الطبيعيين $4^n - 1$ و $4^{n+1} - 1$.
+  \item \begin{harfs}
+          \item ادرس حسب قيم العدد الطبيعي $n$ ، باقي القسمة الإقليدية للعدد $4^n$ على $7$.
+          \item عيّن قيم العدد الطبيعي $n$ حتى يقبل العدد $A_n$ المعرّف بـ: $A_n = 9S_n - 6n - 3^{6n+4}$ ، القسمة على $7$.
+        \end{harfs}
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item أ) \textbf{البرهان بالتراجع}:
+          من أجل $n = 0$: $u_0 = 0$ و $\dfrac{1}{3}(4^0 - 1) = 0$، فالخاصية محققة.
+          نفرض أنّ $u_n = \dfrac{1}{3}(4^n - 1)$ ونبرهن أنّ $u_{n+1} = \dfrac{1}{3}(4^{n+1} - 1)$:
+          $u_{n+1} = 4u_n + 1 = 4\left[\dfrac{1}{3}(4^n - 1)\right] + 1 = \dfrac{4^{n+1} - 4 + 3}{3} = \dfrac{1}{3}(4^{n+1} - 1)$.
+          إذن من أجل كل $n\in\N$: $u_n = \dfrac{1}{3}(4^n - 1)$. \pts{0.75}
+
+          ب) \textbf{التحقق من أنّ $\PGCD(u_n; u_{n+1}) = 1$}:
+          لدينا من أجل كل $n \ge 1$: $u_{n+1} = 4u_n + 1 \implies u_{n+1} - 4u_n = 1$.
+          حسب مبرهنة بيزو، بما أنّ $1 \cdot u_{n+1} + (-4) \cdot u_n = 1$، فإنّ $u_n$ و $u_{n+1}$ أوليان فيما بينهما. \pts{0.75}
+
+    \item أ) \textbf{إثبات أنّ $(v_n)$ متتالية هندسية}:
+          $v_{n+1} = u_{n+1} + \dfrac{1}{3} = 4u_n + 1 + \dfrac{1}{3} = 4u_n + \dfrac{4}{3} = 4\left(u_n + \dfrac{1}{3}\right) = 4v_n$.
+          إذن $(v_n)$ متتالية هندسية أساسها $q = 4$ وحدها الأول $v_0 = u_0 + \dfrac{1}{3} = \dfrac{1}{3}$. \pts{0.75}
+
+          ب) \textbf{حساب المجموع $S_n$ بدلالة $n$}:
+          عدد حدود المجموع $S_n$ هو $3n + 1$:
+          $S_n = v_0 \dfrac{q^{3n+1} - 1}{q - 1} = \dfrac{1}{3} \cdot \dfrac{4^{3n+1} - 1}{3} = \dfrac{1}{9}(4^{3n+1} - 1)$. \pts{0.75}
+
+    \item \textbf{تعيين $\PGCD(4^n - 1\,;\,4^{n+1} - 1)$}:
+          لدينا $4^n - 1 = 3u_n$ و $4^{n+1} - 1 = 3u_{n+1}$.
+          باستعمال خواص القاسم المشترك الأكبر:
+          $\PGCD(4^n - 1\,;\,4^{n+1} - 1) = \PGCD(3u_n\,;\,3u_{n+1}) = 3 \times \PGCD(u_n\,;\,u_{n+1})$.
+          وبما أنّ $\PGCD(u_n\,;\,u_{n+1}) = 1$، فإنّ:
+          $\PGCD(4^n - 1\,;\,4^{n+1} - 1) = 3 \times 1 = 3$. \pts{0.75}
+
+    \item أ) \textbf{بواقي قسمة $4^n$ على $7$}:
+          $4^0 \equiv 1 \pmod 7$ ، $4^1 \equiv 4 \pmod 7$ ، $4^2 \equiv 2 \pmod 7$ ، $4^3 \equiv 1 \pmod 7$.
+          إذن بواقي قسمة $4^n$ على $7$ دورية ودورها $3$:
+          \begin{itemize}
+            \item إذا كان $n = 3k$: الباقي هو $1$.
+            \item إذا كان $n = 3k + 1$: الباقي هو $4$.
+            \item إذا كان $n = 3k + 2$: الباقي هو $2$ ($k\in\N$).
+          \end{itemize} \pts{0.5}
+
+          ب) \textbf{تعيين قيم $n$ حتى يقبل $A_n$ القسمة على $7$}:
+          لدينا $9S_n = 4^{3n+1} - 1$. بما أنّ $3n+1$ من الشكل $3k+1$ فإنّ $4^{3n+1} \equiv 4 \pmod 7$.
+          إذن $9S_n \equiv 4 - 1 \equiv 3 \pmod 7$.
+          ولدينا $-6n \equiv n \pmod 7$.
+          ودراسة قوى $3$ بترديد $7$: دورها $6$ لأنّ $3^6 \equiv 1 \pmod 7$.
+          بما أنّ $6n + 4 \equiv 4 \pmod 6$، فإنّ $3^{6n+4} \equiv 3^4 = 81 \equiv 4 \pmod 7$.
+          بالتعويض في عبارة $A_n$:
+          $A_n = 9S_n - 6n - 3^{6n+4} \equiv 3 + n - 4 \equiv n - 1 \pmod 7$.
+          يقبل $A_n$ القسمة على $7$ إذا وفقط إذا كان:
+          $n - 1 \equiv 0 \pmod 7 \iff n \equiv 1 \pmod 7$.
+          إذن قيم $n$ المطلوبة هي: $n = 7k + 1$ مع $k\in\N$. \pts{0.75}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+المستوي منسوب إلى المعلم المتعامد المتجانس $\repere$ حيث: $\|\vec{\imath}\| = 1\,\mathrm{cm}$.
+
+\textbf{I)} نعتبر الدالة $f$ المعرفة على $\R$ كما يلي: $f(x) = (x + 1)^2\e^{-x}$ . $(C)$ تمثيلها البياني.
+\begin{questions}
+  \item احسب $\lim\limits_{x \to -\infty} f(x)$ و $\lim\limits_{x \to +\infty} f(x)$.
+  \item ادرس اتجاه تغيّر الدالة $f$ ثم شكّل جدول تغيراتها.
+  \item أثبت أنّ المنحنى $(C)$ يقبل نقطتي انعطاف يطلب تعيين إحداثييهما، احسب $f(-2)$ ، ثم ارسم المنحنى $(C)$.
+\end{questions}
+\textbf{II)} ليكن $m$ وسيط حقيقي ، نعتبر الدالة $f_m$ المعرّفة على $\R$ كما يلي: $f_m(x) = (x^2 + mx + 1)\e^{-x}$ وليكن $(C_m)$ تمثيلها البياني في المعلم السابق.
+\begin{questions}
+  \item أثبت أنّ جميع المنحنيات $(C_m)$ تشمل نقطة ثابتة $\omega$ يطلب تعيين إحداثييها.
+  \item ادرس اتجاه تغيّر الدالة $f_m$ واستنتج قيَم $m$ التي من أجلها تقبل الدالة $f_m$ قيمتين حدّيتين يطلب تعيينهما.
+  \item $M_m$ نقطة من المنحنى $(C_m)$ فاصلتها $x_m$ حيث $x_m = 1 - m$.\par
+        أثبت أنّه عندما يمسح $m$ $\R$ فإنّ $M_m$ تنتمي إلى منحنٍ يطلب تعيين معادلة له.
+  \item ادرس حسب قيم الوسيط الحقيقي $m$ ، حيث $m \ne 2$ ، الوضعية النسبية للمنحنيين $(C)$ و $(C_m)$.
+  \item احسب بدلالة العدد الحقيقي الموجب تماما $\alpha$ ، $A(\alpha)$ مساحة الحيز المستوي المحدّد بالمنحنيين $(C)$ و $(C_3)$ والمستقيمين اللّذين معادلتاهما: $x = 0$ و $x = \alpha$ ، ثم احسب: $\lim\limits_{\alpha \to +\infty} A(\alpha)$.
+\end{questions}
+\begin{solution}
+  \textbf{الجزء الأول:}
+  \begin{questions}
+    \item \textbf{النهايات}:
+          $\lim\limits_{x\to-\infty} f(x) = \lim\limits_{x\to-\infty} (x + 1)^2\e^{-x} = (+\infty)(+\infty) = +\infty$.
+          \[ \lim\limits_{x\to+\infty} f(x) = \lim\limits_{x\to+\infty} \dfrac{(x + 1)^2}{\e^x} = \lim\limits_{x\to+\infty} \left(\dfrac{x^2}{\e^x} + \dfrac{2x}{\e^x} + \dfrac{1}{\e^x}\right) = 0 \] (بالتزايد المقارن).\par
+          محور الفواصل مستقيم مقارب أفقي لـ $(C)$ عند $+\infty$. \pts{0.5}
+
+    \item \textbf{مشتقة $f$ وجدول تغيراتها}:
+          $f'(x) = 2(x + 1)\e^{-x} + (x + 1)^2(-\e^{-x}) = (x + 1)(2 - x - 1)\e^{-x} = (1 - x)(x + 1)\e^{-x} = (1 - x^2)\e^{-x}$.
+          بما أنّ $\e^{-x} > 0$ فإنّ إشارة $f'(x)$ من إشارة $1 - x^2$:
+          \begin{itemize}
+            \item على $]-\infty;-1]$ و $[1;+\infty[$: $f'(x) \le 0$ فالدالة $f$ متناقصة تماماً.
+            \item على $[-1;1]$: $f'(x) \ge 0$ فالدالة $f$ متزايدة تماماً.
+          \end{itemize}
+          القيمتان الحديتان: قيمة صغرى محلية $f(-1) = 0$، وقيمة عظمى محلية $f(1) = 4\e^{-1} = \dfrac{4}{\e} \approx 1{,}47$. \pts{1}
+
+    \item \textbf{نقطتا الانعطاف وحساب $f(-2)$ ورسم $(C)$}:
+          $f''(x) = -2x\e^{-x} + (1 - x^2)(-\e^{-x}) = (x^2 - 2x - 1)\e^{-x}$.
+          تنعدم المشتقة الثانية مغيّرة إشارتها عند جذري $x^2 - 2x - 1 = 0$:
+          $\Delta' = 1 + 1 = 2 \implies x_1 = 1 - \sqrt{2}$ و $x_2 = 1 + \sqrt{2}$.
+          إذن يقبل المنحنى $(C)$ نقطتي انعطاف إحداثياهما:
+          $I_1\left(1-\sqrt{2}\,;\,(6-4\sqrt{2})\e^{\sqrt{2}-1}\right)$ و $I_2\left(1+\sqrt{2}\,;\,(6+4\sqrt{2})\e^{-\sqrt{2}-1}\right)$.
+          حساب $f(-2)$: $f(-2) = (-2 + 1)^2\e^2 = \e^2 \approx 7{,}39$.
+          \textbf{رسم $(C)$}:
+          \begin{figltr}
+          \begin{tikzpicture}[xscale=0.85,yscale=0.45]
+            \draw[bx grid] (-3,-1) grid (5,8);
+            \draw[bx axes] (-3,0)--(5.4,0) node[right,font=\scriptsize]{$x$};
+            \draw[bx axes] (0,-1)--(0,8.5) node[above,font=\scriptsize]{$y$};
+            \foreach \bxk in {-2,-1,1,2,3,4}{\node[below,font=\tiny,fill=white,inner sep=1pt] at (\bxk,-0.1){$\bxk$};}
+            \foreach \bxk in {1,2,3,4,5,6,7}{\node[left,font=\tiny,fill=white,inner sep=1pt] at (-0.08,\bxk){$\bxk$};}
+            \node[below left,font=\tiny] at (0,0){$O$};
+            \begin{scope}
+              \clip (-3,-1) rectangle (5,8.2);
+              \draw[bx curve,domain=-2.1:5,samples=160] plot (\x,{(\x + 1)^2*exp(-\x)});
+            \end{scope}
+            \fill[bxmain] (-2,7.389) circle (2pt) node[right,font=\scriptsize]{$(-2;\e^2)$};
+            \fill[bxmain] (-1,0) circle (2pt);
+            \fill[bxmain] (1,1.472) circle (2pt) node[above,font=\scriptsize]{$\left(1;\frac{4}{\e}\right)$};
+            \node[above,font=\scriptsize,bxmain] at (3.5,0.85){$(C)$};
+          \end{tikzpicture}
+          \end{figltr} \pts{1}
+  \end{questions}
+
+  \textbf{الجزء الثاني:}
+  \begin{questions}
+    \item \textbf{إثبات النقطة الثابتة $\omega$}:
+          $f_m(x) = (x^2 + 1)\e^{-x} + m x\e^{-x}$.
+          المنحنيات تشمل نقطة مشتركة إذا وفقط إذا كان $x\e^{-x} = 0 \iff x = 0$.
+          وعند $x = 0$: $f_m(0) = (0 + 0 + 1)\e^0 = 1$.
+          إذن جميع المنحنيات $(C_m)$ تشمل النقطة الثابتة $\omega(0;1)$. \pts{0.5}
+
+    \item \textbf{اتجاه تغير $f_m$ والقيم الحدية}:
+          $f_m'(x) = (2x + m)\e^{-x} - (x^2 + mx + 1)\e^{-x} = -(x^2 + (m - 2)x + 1 - m)\e^{-x}$.
+          المعادلة $x^2 + (m - 2)x + 1 - m = 0$:
+          مميزها: $\Delta = (m - 2)^2 - 4(1 - m) = m^2 - 4m + 4 - 4 + 4m = m^2$.
+          جذرا المشتقة هما: $x_1 = \dfrac{-(m - 2) - m}{2} = 1 - m$ و $x_2 = \dfrac{-(m - 2) + m}{2} = 1$.
+          ومنه $f_m'(x) = -(x - 1)(x - (1 - m))\e^{-x}$:
+          \begin{itemize}
+            \item إذا كان $m = 0$: $f_0'(x) = -(x - 1)^2\e^{-x} \le 0$ (تنعدم عند $x = 1$ دون تغيير الإشارة)، فالدالة $f_0$ متناقصة تماماً على $\R$ ولا تقبل قيماً حدية.
+            \item إذا كان $m > 0$: لدينا $1 - m < 1$. $f_m'(x) < 0$ على $]-\infty;1-m[$ و $]1;+\infty[$، و $f_m'(x) > 0$ على $]1-m;1[$.
+                  إذن $f_m$ متناقصة تماماً على $]-\infty;1-m]$ و $[1;+\infty[$، ومتزايدة تماماً على $[1-m;1]$؛ وتقبل قيمة حدية صغرى محلية $f_m(1-m) = (2 - m)\e^{m - 1}$ وقيمة حدية عظمى محلية $f_m(1) = \dfrac{m + 2}{\e}$.
+            \item إذا كان $m < 0$: لدينا $1 < 1 - m$. $f_m'(x) < 0$ على $]-\infty;1[$ و $]1-m;+\infty[$، و $f_m'(x) > 0$ على $]1;1-m[$.
+                  إذن $f_m$ متناقصة تماماً على $]-\infty;1]$ و $[1-m;+\infty[$، ومتزايدة تماماً على $[1;1-m]$؛ وتقبل قيمة حدية صغرى محلية $f_m(1) = \dfrac{m + 2}{\e}$ وقيمة حدية عظمى محلية $f_m(1-m) = (2 - m)\e^{m - 1}$.
+          \end{itemize}
+          الاستنتاج: تقبل الدالة $f_m$ قيمتين حديتين إذا وفقط إذا كان $m \ne 0$، وهما:
+          $f_m(1) = \dfrac{m + 2}{\e}$ و $f_m(1 - m) = (2 - m)\e^{m - 1}$. \pts{1}
+
+    \item \textbf{منحنى النقط $M_m$}:
+          لدينا فاصلة $M_m$ هي $x = 1 - m \implies m = 1 - x$.
+          وترتيبها هو $y = f_m(1 - m) = (2 - m)\e^{m - 1}$.
+          نعوّض $m = 1 - x$ في عبارة $y$:
+          $y = [2 - (1 - x)]\e^{(1 - x) - 1} = (x + 1)\e^{-x}$.
+          إذن عندما يمسح $m$ $\R$، تنتمي النقطة $M_m$ إلى المنحنى ذي المعادلة: $y = (x + 1)\e^{-x}$. \pts{0.75}
+
+    \item \textbf{الوضعية النسبية لـ $(C)$ و $(C_m)$ ($m \ne 2$)}:
+          نلاحظ أنّ $(C)$ هو المنحنى المقابل لـ $m = 2$.
+          الفرق: $f(x) - f_m(x) = (x^2 + 2x + 1)\e^{-x} - (x^2 + mx + 1)\e^{-x} = (2 - m)x\e^{-x}$.
+          بما أنّ $\e^{-x} > 0$ فإنّ إشارة الفرق من إشارة $(2 - m)x$:
+          \begin{itemize}
+            \item إذا كان $m < 2$ (أي $2 - m > 0$):
+                  على $]-\infty;0[$: الفرق سالب فـ $(C)$ تحت $(C_m)$؛
+                  وعلى $]0;+\infty[$: الفرق موجب فـ $(C)$ فوق $(C_m)$؛
+                  ويتقاطعان في النقطة $\omega(0;1)$.
+            \item إذا كان $m > 2$ (أي $2 - m < 0$):
+                  على $]-\infty;0[$: الفرق موجب فـ $(C)$ فوق $(C_m)$؛
+                  وعلى $]0;+\infty[$: الفرق سالب فـ $(C)$ تحت $(C_m)$؛
+                  ويتقاطعان في النقطة $\omega(0;1)$.
+          \end{itemize} \pts{0.75}
+
+    \item \textbf{حساب المساحة $A(\alpha)$ ونهايتها}:
+          من أجل $m = 3 > 2$: على $[0;\alpha]$ (مع $\alpha > 0$)، المنحنى $(C)$ يقع تحت $(C_3)$.
+          فرق الترتيبين: $f_3(x) - f(x) = (3 - 2)x\e^{-x} = x\e^{-x}$.
+          $A(\alpha) = \displaystyle\int_0^\alpha x\e^{-x}\,\mathrm{d}x$.
+          باستعمال المكاملة بالتجزئة: نضع $u(x) = x \implies u'(x) = 1$ و $v'(x) = \e^{-x} \implies v(x) = -\e^{-x}$.
+          \[ A(\alpha) = [-x\e^{-x}]_0^\alpha - \int_0^\alpha (-\e^{-x})\,\mathrm{d}x = -\alpha\e^{-\alpha} - [\e^{-x}]_0^\alpha = -\alpha\e^{-\alpha} - (\e^{-\alpha} - 1) = 1 - (\alpha + 1)\e^{-\alpha}\,\mathrm{cm}^2 \]
+          \textbf{حساب النهاية}:
+          بما أنّ $\lim\limits_{\alpha\to+\infty} \alpha\e^{-\alpha} = 0$ و $\lim\limits_{\alpha\to+\infty} \e^{-\alpha} = 0$،
+          فإنّ: $\lim\limits_{\alpha\to+\infty} A(\alpha) = 1\,\mathrm{cm}^2$. \pts{1.5}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujetbac[]{الثاني}
+\end{document}

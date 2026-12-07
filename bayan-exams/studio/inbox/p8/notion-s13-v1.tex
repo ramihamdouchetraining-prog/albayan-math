@@ -1,0 +1,554 @@
+\documentclass[11pt,a4paper]{article}
+
+\providecommand\UseMathForPositioningText{}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\setotherlanguage{english}
+\setmainfont{Amiri}
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.0]{Amiri}
+
+\usepackage[
+  a4paper,
+  top=1.25cm,
+  bottom=1.25cm,
+  left=1.4cm,
+  right=1.4cm
+]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{adjustbox}
+
+\definecolor{workshopink}{HTML}{253C46}
+\definecolor{workshoplight}{HTML}{ECEFEB}
+\definecolor{workshopmark}{HTML}{C8B894}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate]{
+  label=\arabic*.,
+  topsep=3pt,
+  itemsep=4pt,
+  parsep=0pt
+}
+
+% عناصر الإخراج خارج مناطق استخراج التمارين.
+\newcommand{\WorkshopHeading}[2]{%
+  \par\smallskip
+  \noindent
+  \colorbox{workshopink}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \color{white}\bfseries #1 \hfill #2%
+    }%
+  }%
+  \par\smallskip
+}
+
+\newcommand{\QualityPanel}[1]{%
+  \par\smallskip
+  \noindent
+  \fcolorbox{workshopink}{workshoplight}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{#1}%
+  }%
+  \par\smallskip
+}
+
+\newcommand{\SolutionHeading}[1]{%
+  \par\medskip
+  \noindent
+  \fcolorbox{workshopink}{workshoplight}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \bfseries تصحيح #1 وتوزيع النقاط%
+    }%
+  }%
+  \par\smallskip
+}
+
+\begin{document}
+
+% يُضبط كل وجه في نسخة الموضوع داخل صندوق مستقل.
+% لا يُفرض فاصل صفحة داخل نسخة التصحيح.
+\ifdefined\BayanSol
+\else
+  \noindent
+  \begin{adjustbox}{max totalheight=26.8cm,max width=\textwidth}
+  \begin{minipage}{\textwidth}
+\fi
+
+% ترويسة الورشة مرسومة داخل الصفحة، دون طبقة عائمة.
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[workshopink] (0,0) rectangle (17.9,2.45);
+
+  % علامة قياس مستوحاة من أدوات الورشة.
+  \draw[white,line width=0.8pt] (0.55,0.55) -- (0.55,1.90)
+    -- (2.05,1.90);
+  \draw[white,line width=0.6pt] (0.80,1.90) -- (0.80,1.68);
+  \draw[white,line width=0.6pt] (1.05,1.90) -- (1.05,1.57);
+  \draw[white,line width=0.6pt] (1.30,1.90) -- (1.30,1.68);
+  \draw[white,line width=0.6pt] (1.55,1.90) -- (1.55,1.57);
+  \draw[white,line width=0.6pt] (1.80,1.90) -- (1.80,1.68);
+  \draw[white,dashed] (0.55,0.55) -- (2.05,1.90);
+
+  \node[anchor=east,text=white,font=\large\bfseries]
+    at (17.45,1.98) {\RL{فرض الفصل الأول | ورقة الورشة}};
+  \node[anchor=east,text=white]
+    at (17.45,1.45)
+    {\RL{السنة الثالثة ثانوي ـ شعبة تقني رياضي ـ المدة: ساعة}};
+  \node[anchor=east,text=white]
+    at (17.45,0.91) {\RL{الاسم واللقب:}};
+  \draw[white,line width=0.5pt] (8.15,0.79) -- (13.50,0.79);
+  \node[anchor=east,text=white]
+    at (17.45,0.35)
+    {\RL{التمرين الأول: \(10\) ن ـ التمرين الثاني: \(10\) ن}};
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\textbf{بطاقة العمل:} تُبرَّر الإجابات. الأبعاد بالسنتيمتر،
+والحجوم بالسنتيمتر المكعب. سماكة المادة مهملة.
+
+\WorkshopHeading{العملية 1 | من المخطط إلى قرار القص}{\(10\) ن}
+
+%%EXO points=10 title="اللوح الأصلي" idea="قراءة مخطط قص ثم تحسين الحجم ومناقشة شرط إنتاج"
+نصنع علبة مفتوحة من لوح مستطيل. نقطع من أركانه الأربعة
+مربعات متطابقة طول ضلع كل منها \(x\)، ثم نطوي الأجزاء الباقية.
+
+المخطط الآتي هو مصدر أبعاد اللوح. المناطق المظللة تُزال،
+والخطوط المتقطعة خطوط الطي. المسقطان يبيّنان شكل العلبة
+بعد الطي، وليسا مرسومين بمقياس.
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % المسقط العلوي للوح.
+  \draw[black,line width=0.9pt] (1,0.9) rectangle (7.4,4.9);
+
+  \fill[gray!25] (1,0.9) rectangle (1.8,1.7);
+  \fill[gray!25] (6.6,0.9) rectangle (7.4,1.7);
+  \fill[gray!25] (1,4.1) rectangle (1.8,4.9);
+  \fill[gray!25] (6.6,4.1) rectangle (7.4,4.9);
+
+  \draw[black] (1,0.9) rectangle (1.8,1.7);
+  \draw[black] (6.6,0.9) rectangle (7.4,1.7);
+  \draw[black] (1,4.1) rectangle (1.8,4.9);
+  \draw[black] (6.6,4.1) rectangle (7.4,4.9);
+
+  \draw[black,dashed] (1.8,1.7) -- (6.6,1.7);
+  \draw[black,dashed] (1.8,4.1) -- (6.6,4.1);
+  \draw[black,dashed] (1.8,1.7) -- (1.8,4.1);
+  \draw[black,dashed] (6.6,1.7) -- (6.6,4.1);
+
+  % أبعاد اللوح المعطاة في المخطط.
+  \draw[black] (1,0.9) -- (1,0.25);
+  \draw[black] (7.4,0.9) -- (7.4,0.25);
+  \draw[<->,black] (1,0.35) -- (7.4,0.35);
+  \node[fill=white,inner sep=2pt] at (4.2,0.35) {\(32\)};
+
+  \draw[black] (1,0.9) -- (0.25,0.9);
+  \draw[black] (1,4.9) -- (0.25,4.9);
+  \draw[<->,black] (0.35,0.9) -- (0.35,4.9);
+  \node[fill=white,inner sep=2pt] at (0.35,2.9) {\(20\)};
+
+  \draw[black] (1,4.9) -- (1,5.45);
+  \draw[black] (1.8,4.9) -- (1.8,5.45);
+  \draw[<->,black] (1,5.32) -- (1.8,5.32);
+  \node[above] at (1.4,5.34) {\(x\)};
+
+  % المسقط الأمامي بعد الطي.
+  \node[anchor=west] at (9.0,4.72) {\RL{المسقط الأمامي}};
+  \draw[black,line width=0.9pt] (9.2,3.45) rectangle (13.4,4.05);
+  \draw[<->,black] (9.2,3.22) -- (13.4,3.22);
+  \node[fill=white,inner sep=2pt] at (11.3,3.22) {\(L\)};
+  \draw[<->,black] (13.68,3.45) -- (13.68,4.05);
+  \node[right] at (13.72,3.75) {\(x\)};
+
+  % المسقط الجانبي بعد الطي.
+  \node[anchor=west] at (9.0,2.68) {\RL{المسقط الجانبي}};
+  \draw[black,line width=0.9pt] (9.2,1.42) rectangle (11.7,2.02);
+  \draw[<->,black] (9.2,1.19) -- (11.7,1.19);
+  \node[fill=white,inner sep=2pt] at (10.45,1.19) {\(\ell\)};
+  \draw[<->,black] (11.98,1.42) -- (11.98,2.02);
+  \node[right] at (12.02,1.72) {\(x\)};
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{enumerate}
+  \item باستعمال المخطط، عبّر عن \(L\) و\(\ell\) بدلالة \(x\)،
+  وحدّد مجال القيم الممكنة لـ\(x\) حتى تكون أبعاد العلبة
+  الثلاثة موجبة تماماً. \hfill \(1{,}5\) ن
+
+  \item عبّر عن حجم العلبة \(V(x)\)، وعن المساحة الكلية
+  للمربعات الأربعة المزالة. \hfill \(1\) ن
+
+  \item انشر \(V(x)\)، ثم احسب \(V'(x)\) واكتبها على شكل
+  جداء عاملين من الدرجة الأولى. \hfill \(1\) ن
+
+  \item ادرس اتجاه تغير \(V\) على مجالها. استنتج أكبر حجم
+  ممكن، وحدّد ارتفاع العلبة الذي يحققه، مع تبرير وحدانيته.
+  \hfill \(2\) ن
+
+  \item مدَّ تلميذ عبارة \(V\) إلى طرفي المجال، ثم كتب:
+  «الحجم منعدم عند الطرفين، لذا يبلغ بالضرورة قيمته الكبرى
+  في منتصف المجال». حدّد موضع الخلل وانقض الاستنتاج
+  بحساب مناسب. \hfill \(1\) ن
+
+  \item تشترط الورشة حجماً لا يقل عن \(1000\).
+  أثبت أن المعادلة \(V(x)=1000\) تقبل حلين فقط في المجال
+  الممكن، أحدهما \(\alpha\in]2\,;3[\) والآخر
+  \(\beta\in]5\,;6[\). \hfill \(2{,}5\) ن
+
+  \item عبّر بدلالة \(\alpha\) و\(\beta\) عن مجموعة
+  الارتفاعات التي تستجيب لشرط الورشة. هل يدخل ارتفاعا
+  الحدَّين في هذه المجموعة؟ \hfill \(1\) ن
+\end{enumerate}
+%%ENDEXO
+
+\ifdefined\BayanSol
+\SolutionHeading{العملية الأولى}
+%%SOL
+\begin{enumerate}
+  \item يُزال من كل بُعد ضعف \(x\)، ومن المخطط:
+  \[
+    L=32-2x,\qquad \ell=20-2x.
+  \]
+  تقتضي إيجابية الارتفاع وبُعدي القاعدة
+  \(x>0\)، و\(x<16\)، و\(x<10\). إذن المجال الممكن هو
+  \(]0\,;10[\). \hfill \(1{,}5\) ن
+
+  \item
+  \[
+    V(x)=x(32-2x)(20-2x),
+    \qquad
+    S_{\text{المزال}}=4x^2.
+  \]
+  \hfill \(1\) ن
+
+  \item بالنشر والاشتقاق:
+  \[
+    V(x)=4x^3-104x^2+640x,
+  \]
+  \[
+    V'(x)=12x^2-208x+640
+         =4(x-4)(3x-40).
+  \]
+  \hfill \(1\) ن
+
+  \item على \(]0\,;10[\) يكون \(3x-40<0\). لذلك
+  \(V'(x)>0\) إذا \(0<x<4\)، و\(V'(4)=0\)، و
+  \(V'(x)<0\) إذا \(4<x<10\).
+
+  إذن \(V\) متزايدة تماماً على \(]0\,;4]\)، ومتناقصة تماماً
+  على \([4\,;10[\). قيمتها الكبرى الوحيدة هي
+  \[
+    V(4)=4\times24\times12=1152.
+  \]
+  وتتحقق عند الارتفاع \(x=4\). \hfill \(2\) ن
+
+  \item الخلل هو استنتاج موضع القيمة الكبرى من تساوي القيمتين
+  الطرفيتين فقط؛ فذلك لا يفرض تناظر المنحنى. مثلاً منتصف
+  المجال هو \(5\)، لكن
+  \[
+    V(5)=1100<1152=V(4).
+  \]
+  كما أن \(V(3)=1092\) و\(V(7)=756\)، فلا يوجد هنا تناظر
+  حول المستقيم \(x=5\). \hfill \(1\) ن
+
+  \item \(V\) كثيرة حدود، فهي مستمرة. نحسب:
+  \[
+    V(2)=896<1000<V(3)=1092,
+  \]
+  \[
+    V(5)=1100>1000>V(6)=960.
+  \]
+  بمبرهنة القيم المتوسطة يوجد حل \(\alpha\in]2\,;3[\)
+  وحل \(\beta\in]5\,;6[\). الأول وحيد على \(]0\,;4]\)
+  لتزايد \(V\) التام، والثاني وحيد على \([4\,;10[\)
+  لتناقصها التام. وهذان المجالان يغطيان المجال الممكن،
+  فلا توجد حلول أخرى. \hfill \(2{,}5\) ن
+
+  \item من جدول التغيرات، تكون \(V(x)\geq1000\) إذا وفقط إذا
+  \[
+    x\in[\alpha\,;\beta].
+  \]
+  يدخل الطرفان لأن الشرط هو «لا يقل عن»، ولأنهما ينتميان
+  إلى المجال الممكن. \hfill \(1\) ن
+\end{enumerate}
+
+\textbf{الفخ المقصود:} تساوي قيمتين طرفيتين لا يفرض أن تقع
+القيمة الكبرى في منتصف المجال.
+
+\textbf{طريق ثانٍ:} بعد تحديد إشارة \(V'\)، يمكن استنتاج
+مجموعة الارتفاعات المقبولة مباشرة من تقاطع منحنى \(V\)
+مع المستقيم \(y=1000\)، بشرط تبرير وجود نقطتي التقاطع
+ووحدانيتهما.
+%%ENDSOL
+\fi
+
+\QualityPanel{%
+  \textbf{مراقبة الجودة 1 ـ نتيجة يُسمح بنقلها:}
+  \(\square\) نموذج الحجم:
+  \(V(t)=t(32-2t)(20-2t)\) على \(]0\,;10[\). \quad
+  \(\square\) القيمة الكبرى \(1152\)، وتتحقق فقط عند \(t=4\).%
+}
+
+\ifdefined\BayanSol
+\else
+  \end{minipage}
+  \end{adjustbox}
+  \par\clearpage
+
+  \noindent
+  \begin{adjustbox}{max totalheight=26.8cm,max width=\textwidth}
+  \begin{minipage}{\textwidth}
+
+  \noindent
+  \fcolorbox{workshopink}{workshoplight}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \textbf{ورقة الورشة | الوجه الثاني}
+      \hfill السنة الثالثة ثانوي ـ شعبة تقني رياضي%
+    }%
+  }
+  \par\smallskip
+
+  \setlist[enumerate]{
+    label=\arabic*.,
+    topsep=4pt,
+    itemsep=6pt,
+    parsep=0pt
+  }
+\fi
+
+\WorkshopHeading{العملية 2 | التصغير وحدود الآلة}{\(10\) ن}
+
+%%EXO points=10 title="تصغير قابل للتصنيع" idea="جذر تكعيبي من تحسين اللوح ثم اختبار الحل على شبكة آلة القص"
+نصغّر اللوح الأصلي بتشابه معاملُه \(\lambda\)، حيث
+\(0<\lambda\leq1\)، ونصنع منه العلبة بالطريقة نفسها.
+نرمز بـ\(x\) إلى ضلع المربع المقطوع من كل ركن في اللوح المصغّر.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+المواصفة & الشرط \\
+\hline
+الحجم المطلوب & لا يقل عن \(1000\ \mathrm{cm}^3\) \\
+\hline
+كلفة المادة & تتناسب مع مساحة اللوح قبل القص \\
+\hline
+آلة القص & تقبل مضاعفات \(0{,}1\ \mathrm{cm}\) فقط لقيمة \(x\) \\
+\hline
+\end{tabular}
+\end{center}
+
+يمكن استعمال نتيجة مراقبة الجودة 1: أكبر قيمة للدالة
+\(V(t)=t(32-2t)(20-2t)\) على \(]0\,;10[\) هي \(1152\)،
+وتتحقق فقط عند \(t=4\).
+
+في الأسئلة من 1 إلى 5 نهمل تدرّج آلة القص، ثم نأخذه في
+الحسبان في السؤالين 6 و7.
+
+\begin{enumerate}
+  \item حدّد مجال \(x\) بدلالة \(\lambda\). إذا كان
+  \(V_\lambda(x)\) حجم العلبة المصغّرة، فأثبت أن
+  \[
+    V_\lambda(x)=\lambda^3V\!\left(\frac{x}{\lambda}\right).
+  \]
+  \hfill \(1{,}5\) ن
+
+  \item استنتج أكبر حجم يمكن الحصول عليه من لوح معامل تصغيره
+  \(\lambda\)، وحدّد كل قيم \(x\) التي تحققه.
+  \hfill \(1{,}5\) ن
+
+  \item حدّد أصغر قيمة \(\lambda_0\) تسمح بإنتاج علبة تحقق
+  شرط الحجم. اكتبها باستعمال جذر نوني، وبرّر أن هذه القيمة
+  مسموحة وفق مجال \(\lambda\). \hfill \(1{,}5\) ن
+
+  \item عند \(\lambda=\lambda_0\)، حدّد قيمة القص الوحيدة
+  التي تحقق شرط الحجم، ثم عبّر عن أصغر مساحة للوح قبل القص.
+  \hfill \(1\) ن
+
+  \item باستعمال المقارنة بين المكعبات، احصر \(\lambda_0\)
+  بين \(\dfrac{19}{20}\) و\(\dfrac{24}{25}\)، ثم احصر
+  قيمة القص في السؤال السابق. \hfill \(1\) ن
+
+  \item الآن تعمل آلة القص وفق جدول المواصفات. هل يمكن للوح
+  ذي المعامل \(\lambda_0\) أن ينتج علبة تحقق شرط الحجم؟
+  برّر قرارك دون تقريب الجذر النوني. \hfill \(1{,}5\) ن
+
+  \item تقترح الورشة العودة إلى المخطط الأول باستعمال
+  \(\lambda=\dfrac{24}{25}\) و\(x=\dfrac{19}{5}\).
+  تحقّق من صلاحية القص والحجم، ومن أن مساحة اللوح أصغر
+  من مساحة اللوح الأصلي. ثم أثبت، دون حساب قيمة دقيقة،
+  وجود معامل أصغر من \(\dfrac{24}{25}\) يسمح بالقص نفسه
+  ويعطي حجماً يساوي \(1000\) بالضبط. \hfill \(2\) ن
+\end{enumerate}
+%%ENDEXO
+
+\ifdefined\BayanSol
+\SolutionHeading{العملية الثانية}
+%%SOL
+\begin{enumerate}
+  \item أبعاد اللوح المصغّر هي \(32\lambda\) و\(20\lambda\).
+  لإيجابية أبعاد العلبة يجب أن
+  \[
+    0<x<10\lambda.
+  \]
+  وبما أن \(0<x/\lambda<10\)، فإن
+  \[
+    V_\lambda(x)
+    =x(32\lambda-2x)(20\lambda-2x).
+  \]
+  نخرج \(\lambda\) من كل عامل فنحصل على
+  \[
+    V_\lambda(x)
+    =\lambda^3\frac{x}{\lambda}
+      \left(32-2\frac{x}{\lambda}\right)
+      \left(20-2\frac{x}{\lambda}\right)
+    =\lambda^3V\!\left(\frac{x}{\lambda}\right).
+  \]
+  \hfill \(1{,}5\) ن
+
+  \item لأن \(x/\lambda\) يجتاز \(]0\,;10[\)، فإن
+  \[
+    V_\lambda(x)\leq1152\lambda^3.
+  \]
+  تتحقق المساواة إذا وفقط إذا \(x/\lambda=4\)، أي عند
+  \(x=4\lambda\) وحده. وهو مقبول لأن
+  \(0<4\lambda<10\lambda\). \hfill \(1{,}5\) ن
+
+  \item يمكن تحقيق الحجم المطلوب إذا وفقط إذا
+  \(1152\lambda^3\geq1000\). وبما أن التكعيب متزايد تماماً
+  على الأعداد الموجبة، فإن أصغر معامل هو
+  \[
+    \lambda_0
+    =\sqrt[3]{\frac{1000}{1152}}
+    =\sqrt[3]{\frac{125}{144}}.
+  \]
+  وهو موجب وأصغر من \(1\)، لأن \(0<125/144<1\).
+  \hfill \(1{,}5\) ن
+
+  \item عند \(\lambda_0\)، أكبر حجم ممكن هو \(1000\).
+  لذلك لا يتحقق شرط الحجم إلا عند نقطة بلوغ القيمة الكبرى:
+  \[
+    x_0=4\lambda_0.
+  \]
+  مساحة اللوح قبل القص هي \(32\lambda\times20\lambda\)،
+  وهي متزايدة تماماً مع \(\lambda>0\). أصغر مساحة في النموذج
+  المستمر هي
+  \[
+    S_{\min}=640\lambda_0^2
+    =640\left(\sqrt[3]{\frac{125}{144}}\right)^2.
+  \]
+  \hfill \(1\) ن
+
+  \item بالتحقق من المقارنة بين الكسور:
+  \[
+    \left(\frac{19}{20}\right)^3
+    <\frac{125}{144}
+    <\left(\frac{24}{25}\right)^3.
+  \]
+  لأن التكعيب متزايد تماماً:
+  \[
+    \frac{19}{20}<\lambda_0<\frac{24}{25}.
+  \]
+  وبالضرب في \(4\):
+  \[
+    \frac{19}{5}<x_0<\frac{96}{25},
+    \quad\text{أي}\quad
+    3{,}8<x_0<3{,}84.
+  \]
+  \hfill \(1\) ن
+
+  \item لا يمكن. عند \(\lambda_0\) لا يحقق الحجم المطلوب
+  إلا القص \(x_0\). لكن المجال
+  \(]3{,}8\,;3{,}84[\) لا يحتوي أي مضاعف للعدد \(0{,}1\):
+  فالعدد \(3{,}8\) مستبعد، والمضاعف التالي هو \(3{,}9\).
+  إذن كل قص تسمح به الآلة يعطي حجماً أصغر من \(1000\).
+  \hfill \(1{,}5\) ن
+
+  \item القيمة \(x=\dfrac{19}{5}=3{,}8\) من مضاعفات
+  \(0{,}1\)، وهي في المجال
+  \(]0\,;10\lambda[\) عند \(\lambda=\dfrac{24}{25}\).
+  أبعاد القاعدة حينئذ هي
+  \[
+    32\lambda-2x=\frac{578}{25},
+    \qquad
+    20\lambda-2x=\frac{58}{5}.
+  \]
+  ومنه
+  \[
+    V_{24/25}(19/5)
+    =\frac{636956}{625}>1000.
+  \]
+  كما أن مساحة اللوح هي
+  \(640\left(\dfrac{24}{25}\right)^2<640\)، وهي أصغر من
+  مساحة اللوح الأصلي.
+
+  لإثبات إمكان تصغير إضافي، نثبت القص عند \(x=\dfrac{19}{5}\)
+  ونعرّف
+  \[
+    F(\lambda)
+    =\frac{19}{5}
+      \left(32\lambda-\frac{38}{5}\right)
+      \left(20\lambda-\frac{38}{5}\right).
+  \]
+  هذه الدالة مستمرة. عند \(\lambda_0\)، يكون
+  \(F(\lambda_0)<1000\)، لأن القص المختار يختلف عن
+  \(4\lambda_0\) والقيمة الكبرى وحيدة. وعند
+  \(\dfrac{24}{25}\) تكون \(F>1000\). بمبرهنة القيم
+  المتوسطة يوجد معامل
+  \[
+    \lambda_*\in\left]\lambda_0\,;\frac{24}{25}\right[
+  \]
+  يحقق \(F(\lambda_*)=1000\). القص نفسه مسموح للآلة،
+  كما أن أبعاد العلبة موجبة لأن
+  \(\lambda_*>\lambda_0>\dfrac{19}{20}\).
+
+  هذا يثبت أن الاقتراح صالح، لكنه ليس أصغر معامل ممكن
+  حتى مع تثبيت القص المقترح. ولا يلزم منه تحديد أصغر معامل
+  على جميع قيم القص المسموحة للآلة. \hfill \(2\) ن
+\end{enumerate}
+
+\textbf{الفخ المقصود:} الحل الأمثل في نموذج القياسات المستمرة
+قد لا يكون قابلاً للتنفيذ على شبكة القص؛ ولا يجوز عدّ التقريب
+إلى أقرب تدريجة محافظاً على شرط الحجم.
+
+\textbf{طريق ثانٍ:} في السؤال الأخير، كل من
+\(32\lambda-\dfrac{38}{5}\) و\(20\lambda-\dfrac{38}{5}\)
+موجب ومتزايد على المجال المدروس؛ لذا \(F\) متزايدة تماماً
+عليه، ويكون المعامل \(\lambda_*\) وحيداً بالنسبة إلى القص
+المثبت \(x=\dfrac{19}{5}\).
+%%ENDSOL
+\fi
+
+\ifdefined\BayanSol
+\else
+  \QualityPanel{%
+    \textbf{مراقبة الجودة 2 ـ قبل اعتماد القرار:}\par
+    \(\square\) أبعاد القاعدة موجبة.
+    \quad \(\square\) الحجم يستجيب للشرط.
+    \quad \(\square\) القص من تدريجات الآلة.\par
+    \(\square\) مساحة المادة محسوبة قبل إزالة الأركان.
+    \quad \(\square\) لا يُخلط بين الحل المستمر والحل القابل للتنفيذ.%
+  }
+
+  \vfill
+  \noindent\rule{\linewidth}{0.5pt}
+  \begin{center}
+    \textbf{نهاية الفرض}
+    \qquad العملية 1: \(10\) ن
+    \qquad العملية 2: \(10\) ن
+    \qquad المجموع: \(20\) ن
+  \end{center}
+
+  \end{minipage}
+  \end{adjustbox}
+  \par
+\fi
+
+\end{document}

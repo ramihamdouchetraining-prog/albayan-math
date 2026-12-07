@@ -1,0 +1,596 @@
+% مكتبة البيان للمواضيع — سلسلة تمارين — صرّف بـ XeLaTeX
+\documentclass[serie,colonnes]{bayan-exam}
+\theme[C8892B]{14365D}
+
+\etablissement{متوسطة ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{السنة الرابعة متوسط}
+\axe{الحساب على الجذور التربيعية}
+\titre{السلسلة 03: الحساب على الجذور التربيعية}
+
+\begin{document}
+\entete
+
+\souspartie{أولاً: التمارين}
+
+\begin{exercice}[][كتابة جذور على شكل عشري]
+اكتب كل عدد من الأعداد التالية كتابةً عشرية:
+\begin{gather*}
+\sqrt{0{,}0001} \quad\text{؛}\quad \sqrt{25} \quad\text{؛}\quad \sqrt{0{,}16}\\
+\sqrt{0{,}09} \quad\text{؛}\quad \sqrt{1{,}44}
+\end{gather*}
+\begin{solution}
+نبحث عن العدد الموجب الذي مربعه يساوي ما تحت الجذر:
+\begin{align*}
+\sqrt{0{,}0001} &= 0{,}01 &
+\sqrt{25} &= \sqrt{5^2} = 5\\
+\sqrt{0{,}16} &= 0{,}4 &
+\sqrt{0{,}09} &= 0{,}3\\
+\sqrt{1{,}44} &= \sqrt{(1{,}2)^2} = 1{,}2 &&
+\end{align*}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تبسيط جذور وإشارات سالبة]
+اكتب الأعداد التالية على شكل عدد طبيعي:
+\begin{gather*}
+\sqrt{-3(-12)} \quad\text{؛}\quad \sqrt{-(-49)} \quad\text{؛}\quad \sqrt{(-1)^4}\\
+\sqrt{0} \quad\text{؛}\quad \sqrt{(-5)^2}
+\end{gather*}
+\begin{solution}
+\khatwa{حساب ما تحت الجذر أولاً}
+\begin{align*}
+\sqrt{-3(-12)} &= \sqrt{36} = 6 &
+\sqrt{-(-49)} &= \sqrt{49} = 7\\
+\sqrt{(-1)^4} &= \sqrt{1} = 1 &
+\sqrt{0} &= 0\\
+\sqrt{(-5)^2} &= \sqrt{25} = 5 &&
+\end{align*}
+\fakh{انتبه! الجذر التربيعي لعدد موجب يكون دائماً \textbf{موجباً}: $\sqrt{(-5)^2} = \sqrt{25} = 5$ وليس $-5$!}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][جذور قوى العدد $10$]
+اكتب كل عدد من الأعداد التالية على شكل قوة للعدد $10$:
+\begin{gather*}
+\sqrt{10^{-100}} \quad\text{؛}\quad \sqrt{10^4} \quad\text{؛}\quad \sqrt{10^{-4}}\\
+\sqrt{10^2} \quad\text{؛}\quad \sqrt{10^{-2}}
+\end{gather*}
+\begin{solution}
+\tadhkir{من أجل كل عدد صحيح $k$: $\sqrt{10^{2k}} = \sqrt{(10^k)^2} = 10^k$ (نقسم الأس على $2$).}
+\begin{align*}
+\sqrt{10^{-100}} &= 10^{-50} &
+\sqrt{10^4} &= 10^2\\
+\sqrt{10^{-4}} &= 10^{-2} &
+\sqrt{10^2} &= 10^1 = 10\\
+\sqrt{10^{-2}} &= 10^{-1} &&
+\end{align*}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][القيم المقربة إلى $0{,}01$]
+عيّن القيمة المقربة إلى الجزء من $100$ بالنقصان والقيمة المقربة إلى الجزء من $100$ بالزيادة لكل عدد ممّا يلي:
+\begin{gather*}
+\frac{1}{\sqrt{5}} \quad\text{؛}\quad 7 - \sqrt{3} \quad\text{؛}\quad \sqrt{1{,}6}\\
+8 + \sqrt{11} \quad\text{؛}\quad 4\sqrt{2} - 1
+\end{gather*}
+\begin{solution}
+نستعمل الحاسبة لإيجاد الأرقام العشرية الأولى ثم نحصر إلى $0{,}01$ ($10^{-2}$):
+\begin{itemize}
+\item $\dfrac{1}{\sqrt{5}} \approx 0{,}4472\dots \implies$ بالنقصان: \textbf{$0{,}44$} ؛ بالزيادة: \textbf{$0{,}45$}.
+\item $7 - \sqrt{3} \approx 7 - 1{,}7320\dots = 5{,}2679\dots \implies$ بالنقصان: \textbf{$5{,}26$} ؛ بالزيادة: \textbf{$5{,}27$}.
+\item $\sqrt{1{,}6} \approx 1{,}2649\dots \implies$ بالنقصان: \textbf{$1{,}26$} ؛ بالزيادة: \textbf{$1{,}27$}.
+\item $8 + \sqrt{11} \approx 11{,}3166\dots \implies$ بالنقصان: \textbf{$11{,}31$} ؛ بالزيادة: \textbf{$11{,}32$}.
+\item $4\sqrt{2} - 1 \approx 4{,}6568\dots \implies$ بالنقصان: \textbf{$4{,}65$} ؛ بالزيادة: \textbf{$4{,}66$}.
+\end{itemize}
+\fakh{القيمة المقربة إلى $\frac{1}{100}$ بالنقصان تعني أخذ رقمين بعد الفاصلة كما هما (البتر)، وبالزيادة تعني إضافة $0{,}01$ لها، ولا تتعلق بالتدوير!}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][حل المعادلات $x^2 = a$]
+حلّ المعادلات التالية ذات المجهول $x$:
+\begin{gather*}
+x^2 = 2 \quad\text{؛}\quad x^2 = \frac{1}{4} \quad\text{؛}\quad 3x^2 = 12\\
+x^2 + 7 = 7 \quad\text{؛}\quad x^2 = -5
+\end{gather*}
+\begin{solution}
+\begin{questions}
+\item $x^2 = 2$: بما أنّ $2 > 0$، فالمعادلة تقبل حلّين متعاكسين هما $x = \sqrt{2}$ و $x = -\sqrt{2}$.
+\item $x^2 = \dfrac{1}{4}$: بما أنّ $\dfrac{1}{4} > 0$، فالمعادلة تقبل حلّين متعاكسين هما $x = \sqrt{\dfrac{1}{4}} = \dfrac{1}{2}$ و $x = -\dfrac{1}{2}$.
+\item $3x^2 = 12 \implies x^2 = \dfrac{12}{3} = 4$: بما أنّ $4 > 0$، فالمعادلة تقبل حلّين هما $x = 2$ و $x = -2$.
+\item $x^2 + 7 = 7 \implies x^2 = 0$: للمعادلة حلّ وحيد هو $x = 0$.
+\item $x^2 = -5$: بما أنّ $x^2 \ge 0$ و $-5 < 0$، فالمعادلة \textbf{لا تقبل حلاً حقيقياً}.
+\end{questions}
+\begin{masyada}[نسيان الحل السالب!]
+في المعادلة $x^2 = a$ ($a > 0$)، يكتب كثير من التلاميذ الحل الموجب $\sqrt{a}$ وينسون الحل السالب $-\sqrt{a}$!
+\end{masyada}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][نشر وتبسيط وحل معادلة]
+لتكن العبارة $M = x(2x - 3) + 3(x + 2) - 24$.
+\begin{questions}
+\item انشر العبارة $M$ وبسّطها.
+\item عيّن قيم $x$ التي تكون من أجلها $M = 0$.
+\end{questions}
+\begin{solution}
+\khatwa{1. نشر وتبسيط العبارة $M$}
+\[
+M = 2x^2 - 3x + 3x + 6 - 24 = 2x^2 - 18
+\]
+\khatwa{2. تعيين قيم $x$ بحيث $M = 0$}
+\[
+2x^2 - 18 = 0 \implies 2x^2 = 18 \implies x^2 = \frac{18}{2} = 9
+\]
+بما أنّ $9 > 0$، فللمعادلة حلّان متعاكسان هما: $x = 3 \quad\text{أو}\quad x = -3$.
+\tariqaukhra{بالتحليل: $M = 2(x^2 - 9) = 2(x - 3)(x + 3) = 0$، ومنه $x - 3 = 0$ أو $x + 3 = 0$ أي $x = 3$ أو $x = -3$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][حساب جداءات جذرية]
+احسب ما يلي:
+\begin{gather*}
+\sqrt{8} \times \sqrt{2} \quad\text{؛}\quad \sqrt{0{,}9} \times \sqrt{0{,}4}\\
+\sqrt{25 \times 1600} \quad\text{؛}\quad \sqrt{0{,}01 \times 64}
+\end{gather*}
+\begin{solution}
+بتطبيق الخاصية $\sqrt{a \times b} = \sqrt{a} \times \sqrt{b}$:
+\begin{align*}
+\sqrt{8} \times \sqrt{2} &= \sqrt{8 \times 2} = \sqrt{16} = 4\\
+\sqrt{0{,}9} \times \sqrt{0{,}4} &= \sqrt{0{,}9 \times 0{,}4}\\
+  &= \sqrt{0{,}36} = 0{,}6 \;\left(\tfrac{3}{5}\right)\\
+\sqrt{25 \times 1600} &= \sqrt{25} \times \sqrt{1600}\\
+  &= 5 \times 40 = 200\\
+\sqrt{0{,}01 \times 64} &= \sqrt{0{,}01} \times \sqrt{64}\\
+  &= 0{,}1 \times 8 = 0{,}8 \;\left(\tfrac{4}{5}\right)
+\end{align*}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الكتابة على الشكل $a\sqrt{b}$]
+اكتب كل عدد ممّا يلي على الشكل $a\sqrt{b}$ حيث $a$ و $b$ عددان طبيعيان و $b$ أصغر ما يمكن:
+\begin{gather*}
+\sqrt{1053} \quad\text{؛}\quad \sqrt{125} \quad\text{؛}\quad \sqrt{12}\\
+\sqrt{200} \quad\text{؛}\quad \sqrt{252}
+\end{gather*}
+\begin{solution}
+نستخرج أكبر مربع كامل تحت كل جذر:
+\begin{align*}
+\sqrt{1053} &= \sqrt{81 \times 13} = \sqrt{9^2 \times 13} = 9\sqrt{13}\\
+\sqrt{125} &= \sqrt{25 \times 5} = \sqrt{5^2 \times 5} = 5\sqrt{5}\\
+\sqrt{12} &= \sqrt{4 \times 3} = \sqrt{2^2 \times 3} = 2\sqrt{3}\\
+\sqrt{200} &= \sqrt{100 \times 2} = \sqrt{10^2 \times 2} = 10\sqrt{2}\\
+\sqrt{252} &= \sqrt{36 \times 7} = \sqrt{6^2 \times 7} = 6\sqrt{7}
+\end{align*}
+\tahaqquq{للتحقق من $9\sqrt{13}$: نربّع $9^2 \times 13 = 81 \times 13 = 1053$؛ وبالمثل $6^2 \times 7 = 36 \times 7 = 252$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الكتابة على الشكل $\sqrt{n}$]
+اكتب كل عدد ممّا يلي على الشكل $\sqrt{n}$ حيث $n$ عدد طبيعي:
+\begin{gather*}
+3\sqrt{5} \quad\text{؛}\quad 0{,}6\sqrt{100} \quad\text{؛}\quad 4\sqrt{0{,}25}\\
+2\sqrt{8} \quad\text{؛}\quad 7\sqrt{7}
+\end{gather*}
+\begin{solution}
+نستعمل الخاصية العكسية $a\sqrt{b} = \sqrt{a^2 \times b}$ (حيث $a \ge 0$):
+\begin{alignat*}{2}
+3\sqrt{5} &= \sqrt{9 \times 5} = \sqrt{45} &\hspace{0.5em} 2\sqrt{8} &= \sqrt{4 \times 8} = \sqrt{32}\\
+4\sqrt{0{,}25} &= \sqrt{4} &\hspace{0.5em} 7\sqrt{7} &= \sqrt{343}
+\end{alignat*}
+و $0{,}6\sqrt{100} = \sqrt{0{,}36 \times 100} = \sqrt{36}$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][جذور كسور وتبسيطها]
+اكتب كل عدد ممّا يلي على شكل كسر:
+\begin{gather*}
+\sqrt{\frac{1}{169}} \quad\text{؛}\quad \sqrt{\frac{25}{121}} \quad\text{؛}\quad \sqrt{\frac{1600}{22500}}\\
+\sqrt{\frac{1}{3600}} \quad\text{؛}\quad \sqrt{\frac{25600}{400}}
+\end{gather*}
+\begin{solution}
+نختزل داخل الجذر متى أمكن ثم نطبّق $\sqrt{\dfrac{a}{b}} = \dfrac{\sqrt{a}}{\sqrt{b}}$:
+\begin{align*}
+\sqrt{\frac{1}{169}} &= \frac{1}{13} &
+\sqrt{\frac{25}{121}} &= \frac{5}{11}\\
+\sqrt{\frac{1600}{22500}} &= \sqrt{\frac{16}{225}} = \frac{4}{15} &
+\sqrt{\frac{1}{3600}} &= \frac{1}{60}\\
+\sqrt{\frac{25600}{400}} &= \sqrt{64} = \frac{8}{1} \;(= 8) &&
+\end{align*}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تبسيط حاصل قسمة جذرين]
+بسّط كل عدد ممّا يلي وأعطِ النتيجة على شكل كسر:
+\begin{gather*}
+\frac{\sqrt{3}}{\sqrt{12}} \quad\text{؛}\quad \frac{\sqrt{2}}{\sqrt{50}} \quad\text{؛}\quad \frac{\sqrt{900}}{\sqrt{400}}\\
+\frac{\sqrt{1100}}{\sqrt{1584}} \quad\text{؛}\quad \frac{\sqrt{5}}{\sqrt{320}}
+\end{gather*}
+\begin{solution}
+نجمع الجذرين في جذر واحد $\dfrac{\sqrt{a}}{\sqrt{b}} = \sqrt{\dfrac{a}{b}}$ ثم نختزل الكسر داخله:
+\begin{align*}
+\frac{\sqrt{3}}{\sqrt{12}} &= \sqrt{\frac{1}{4}} = \frac{1}{2} &
+\frac{\sqrt{2}}{\sqrt{50}} &= \sqrt{\frac{1}{25}} = \frac{1}{5}\\
+\frac{\sqrt{900}}{\sqrt{400}} &= \frac{30}{20} = \frac{3}{2} &
+\frac{\sqrt{5}}{\sqrt{320}} &= \sqrt{\frac{1}{64}} = \frac{1}{8}
+\end{align*}
+وبالنسبة إلى $\dfrac{\sqrt{1100}}{\sqrt{1584}}$، لدينا $\PGCD(1584\,;\,1100) = 44$ (إذ $1100 = 44 \times 25$ و $1584 = 44 \times 36$):
+\[
+\frac{\sqrt{1100}}{\sqrt{1584}} = \sqrt{\frac{1100 \div 44}{1584 \div 44}} = \sqrt{\frac{25}{36}} = \frac{5}{6}
+\]
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تنطيق مقام نسبة]
+اكتب كل عدد ممّا يلي على شكل نسبة مقامها عدد ناطق:
+\begin{gather*}
+\frac{1 + 2\sqrt{6}}{\sqrt{13}} \quad\text{؛}\quad \frac{1}{\sqrt{7}} \quad\text{؛}\quad \frac{8}{\sqrt{11}}\\
+\frac{\sqrt{3}}{4\sqrt{2}} \quad\text{؛}\quad \frac{\sqrt{12}}{\sqrt{3}} \quad\text{؛}\quad \frac{\sqrt{5} - 3}{2\sqrt{5}}
+\end{gather*}
+\begin{solution}
+نضرب بسط ومقام كل نسبة في الجذر التربيعي الموجود بالمقام:
+\[
+\frac{1 + 2\sqrt{6}}{\sqrt{13}} = \frac{(1 + 2\sqrt{6})\sqrt{13}}{(\sqrt{13})^2} = \frac{\sqrt{13} + 2\sqrt{78}}{13}
+\]
+\begin{alignat*}{2}
+\frac{1}{\sqrt{7}} &= \frac{\sqrt{7}}{7} &\quad
+\frac{8}{\sqrt{11}} &= \frac{8\sqrt{11}}{11}\\
+\frac{\sqrt{3}}{4\sqrt{2}} &= \frac{\sqrt{3\times 2}}{4\times 2} = \frac{\sqrt{6}}{8} &\quad
+\frac{\sqrt{12}}{\sqrt{3}} &= \frac{\sqrt{36}}{3} = 2
+\end{alignat*}
+\[
+\frac{\sqrt{5} - 3}{2\sqrt{5}} = \frac{(\sqrt{5} - 3)\sqrt{5}}{2 \times 5} = \frac{5 - 3\sqrt{5}}{10}
+\]
+\tariqaukhra{في النسبة الخامسة $\dfrac{\sqrt{12}}{\sqrt{3}} = \sqrt{\dfrac{12}{3}} = \sqrt{4} = 2$ مباشرةً!}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تعيين مجهول في معادلة]
+عيّن العدد $n$ في كل حالة ممّا يلي:
+\begin{gather*}
+\frac{1}{\sqrt{3}} = \frac{\sqrt{5}}{n} \quad\text{؛}\quad \frac{n}{\sqrt{7}} = 4 - \sqrt{7}\\
+\sqrt{2}\,n = \frac{\sqrt{3}}{3}
+\end{gather*}
+\begin{solution}
+\begin{questions}
+\item باستعمال الجداء المتصالب: $1 \times n = \sqrt{3} \times \sqrt{5}$، ومنه $n = \sqrt{15}$.
+\item بالضرب في $\sqrt{7}$: $n = \sqrt{7}(4 - \sqrt{7}) = 4\sqrt{7} - 7$.
+\item بقسمة الطرفين على $\sqrt{2}$ ثم تنطيق المقام:
+\[
+n = \frac{\sqrt{3}}{3\sqrt{2}} = \frac{\sqrt{3} \times \sqrt{2}}{3 \times 2} = \frac{\sqrt{6}}{6}
+\]
+\end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تبسيط جذور ومعادلة]
+$A$ و $B$ عددان حقيقيان حيث: $A = \sqrt{180}$ ؛ $B = 2\sqrt{125}$.
+\begin{questions}
+\item اكتب $A$ و $B$ على شكل $a\sqrt{b}$ حيث $a$ و $b$ عددان موجبان و $b$ أصغر ما يمكن.
+\item بيّن أنّ $A \times B$ عدد طبيعي.
+\item حلّ المعادلة $x^2 = A \times B$.
+\end{questions}
+\begin{solution}
+\khatwa{1. كتابة $A$ و $B$ على الشكل $a\sqrt{b}$}
+\begin{align*}
+A &= \sqrt{36 \times 5} = 6\sqrt{5}\\
+B &= 2\sqrt{25 \times 5} = 2 \times 5\sqrt{5} = 10\sqrt{5}
+\end{align*}
+\khatwa{2. إثبات أنّ $A \times B$ عدد طبيعي}
+\begin{align*}
+A \times B &= 6\sqrt{5} \times 10\sqrt{5} = 60 \times (\sqrt{5})^2\\
+  &= 60 \times 5 = 300 \in \N
+\end{align*}
+\khatwa{3. حلّ المعادلة $x^2 = A \times B$}
+المعادلة تصبح $x^2 = 300$. بما أنّ $300 > 0$، فالمعادلة تقبل حلّين متعاكسين:
+\begin{gather*}
+x = \sqrt{300} = \sqrt{100 \times 3} = 10\sqrt{3}\\
+\text{أو}\quad x = -\sqrt{300} = -10\sqrt{3}
+\end{gather*}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][حسابات جذرية وتنطيق (BEM 2009)]
+لتكن الأعداد $A$، $B$، $C$ حيث: $A = \sqrt{80}$ ، $B = 2\sqrt{45}$ ، $C = \sqrt{5} + 1$.
+\begin{questions}
+\item اكتب $A + B$ على الشكل $a\sqrt{5}$ حيث $a$ عدد طبيعي.
+\item بيّن أنّ العدد $A \times B$ هو عدد طبيعي.
+\item اكتب $\dfrac{C^2}{\sqrt{5}}$ على شكل نسبة مقامها عدد ناطق.
+\end{questions}
+\begin{solution}
+\khatwa{1. كتابة $A + B$ على الشكل $a\sqrt{5}$}
+$A = \sqrt{16 \times 5} = 4\sqrt{5}$ و $B = 2\sqrt{9 \times 5} = 6\sqrt{5}$، ومنه:
+$A + B = 4\sqrt{5} + 6\sqrt{5} = 10\sqrt{5}$.
+\khatwa{2. إثبات أنّ $A \times B$ عدد طبيعي}
+\begin{align*}
+A \times B &= 4\sqrt{5} \times 6\sqrt{5} = 24 \times (\sqrt{5})^2\\
+  &= 24 \times 5 = 120 \in \N
+\end{align*}
+\khatwa{3. تنطيق مقام $\dfrac{C^2}{\sqrt{5}}$}
+ننشر $C^2$ أولاً بالمتطابقة الشهيرة $(a+b)^2 = a^2 + 2ab + b^2$:
+\begin{align*}
+C^2 &= (\sqrt{5} + 1)^2 = (\sqrt{5})^2 + 2\sqrt{5} + 1^2\\
+  &= 5 + 2\sqrt{5} + 1 = 6 + 2\sqrt{5}
+\end{align*}
+ثم نضرب البسط والمقام في $\sqrt{5}$:
+\[
+\frac{C^2}{\sqrt{5}} = \frac{(6 + 2\sqrt{5})\sqrt{5}}{\sqrt{5}\times\sqrt{5}} = \frac{6\sqrt{5} + 2 \times 5}{5} = \frac{6\sqrt{5} + 10}{5}
+\]
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تبسيط جذور وجداء ناطق (BEM 2012)]
+ليكن العددان الحقيقيان $m$ و $n$ حيث:
+\begin{gather*}
+m = \sqrt{112} - 3\sqrt{28} + 3\sqrt{7} - \sqrt{25}\\
+n = (\sqrt{7} + 3)(4 - \sqrt{7})
+\end{gather*}
+\begin{questions}
+\item اكتب كلاً من العددين $m$ و $n$ على الشكل $a\sqrt{7} + b$ حيث $a$ و $b$ عددان نسبيان.
+\item بيّن أنّ الجداء $m \times n$ عدد ناطق.
+\item اجعل مقام النسبة $\dfrac{\sqrt{7} - 5}{\sqrt{7}}$ عدداً ناطقاً.
+\end{questions}
+\begin{solution}
+\khatwa{1. كتابة $m$ و $n$ على الشكل $a\sqrt{7} + b$}
+\begin{align*}
+m &= \sqrt{16 \times 7} - 3\sqrt{4 \times 7} + 3\sqrt{7} - 5\\
+  &= 4\sqrt{7} - 6\sqrt{7} + 3\sqrt{7} - 5 = \sqrt{7} - 5\\
+n &= 4\sqrt{7} - (\sqrt{7})^2 + 12 - 3\sqrt{7}\\
+  &= 4\sqrt{7} - 7 + 12 - 3\sqrt{7} = \sqrt{7} + 5
+\end{align*}
+\khatwa{2. إثبات أنّ $m \times n$ عدد ناطق}
+نلاحظ المتطابقة الشهيرة $(A - B)(A + B) = A^2 - B^2$:
+\begin{align*}
+m \times n &= (\sqrt{7} - 5)(\sqrt{7} + 5)\\
+  &= (\sqrt{7})^2 - 5^2 = 7 - 25 = -18 \in \Q
+\end{align*}
+\khatwa{3. تنطيق مقام $\dfrac{\sqrt{7} - 5}{\sqrt{7}}$}
+\[
+\frac{\sqrt{7} - 5}{\sqrt{7}} = \frac{(\sqrt{7} - 5)\sqrt{7}}{(\sqrt{7})^2} = \frac{7 - 5\sqrt{7}}{7}
+\]
+\tahaqquq{بتقدير عددي: $\sqrt{7}\approx 2{,}646 \implies m\approx -2{,}354$ و $n\approx 7{,}646$، وجداؤهما $\approx -18$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][كسور وكتابة علمية وجذور (BEM 2014)]
+إليك الأعداد $A$، $B$، $C$ حيث:
+\begin{gather*}
+A = \frac{3}{5} + \frac{2}{5} \times \frac{7}{4} \quad\text{؛}\quad
+B = \frac{1{,}2 \times 10^{-2} \times 7}{12{,}5 \times 10^3}\\
+C = \sqrt{175} - \sqrt{112} + 6\sqrt{7}
+\end{gather*}
+\begin{questions}
+\item احسب $A$ ثم اكتبه على الشكل العشري.
+\item أعطِ الكتابة العلمية للعدد $B$.
+\item اكتب $C$ على أبسط شكل ممكن.
+\end{questions}
+\begin{solution}
+\khatwa{1. حساب $A$ وكتابته عشرياً}
+\[
+A = \frac{3}{5} + \frac{14}{20} = \frac{3}{5} + \frac{7}{10} = \frac{6}{10} + \frac{7}{10} = \frac{13}{10} = 1{,}3
+\]
+\khatwa{2. الكتابة العلمية للعدد $B$}
+\begin{align*}
+B &= \frac{1{,}2 \times 7}{12{,}5} \times \frac{10^{-2}}{10^3} = \frac{8{,}4}{12{,}5} \times 10^{-5}\\
+  &= 0{,}672 \times 10^{-5} = 6{,}72 \times 10^{-6}
+\end{align*}
+\khatwa{3. تبسيط العدد $C$}
+\begin{align*}
+C &= \sqrt{25 \times 7} - \sqrt{16 \times 7} + 6\sqrt{7}\\
+  &= 5\sqrt{7} - 4\sqrt{7} + 6\sqrt{7} = 7\sqrt{7}
+\end{align*}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][جذور وتنطيق ومتطابقة (BEM 2017)]
+$A$، $B$ عددان حقيقيان حيث: $A = \sqrt{108} - \sqrt{12}$ ؛ $B = \dfrac{3}{2\sqrt{3}}$.
+\begin{questions}
+\item اكتب العدد $A$ على الشكل $a\sqrt{3}$ حيث $a$ عدد طبيعي.
+\item اكتب العدد $B$ على شكل نسبة مقامها عدد ناطق.
+\item بيّن أنّ $C$ هو عدد طبيعي حيث: $C = (A + 1)(8B - 1)$.
+\end{questions}
+\begin{solution}
+\khatwa{1. كتابة $A$ على الشكل $a\sqrt{3}$}
+\[
+A = \sqrt{36 \times 3} - \sqrt{4 \times 3} = 6\sqrt{3} - 2\sqrt{3} = 4\sqrt{3}
+\]
+\khatwa{2. تنطيق مقام $B$}
+\[
+B = \frac{3 \times \sqrt{3}}{2\sqrt{3} \times \sqrt{3}} = \frac{3\sqrt{3}}{2 \times 3} = \frac{\sqrt{3}}{2}
+\]
+\khatwa{3. إثبات أنّ $C$ عدد طبيعي}
+نعوّض $A = 4\sqrt{3}$ و $B = \dfrac{\sqrt{3}}{2}$ في العبارة $C$:
+\begin{align*}
+C &= (4\sqrt{3} + 1)\left(8 \times \frac{\sqrt{3}}{2} - 1\right)\\
+  &= (4\sqrt{3} + 1)(4\sqrt{3} - 1) = (4\sqrt{3})^2 - 1^2\\
+  &= 48 - 1 = 47 \in \N
+\end{align*}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][جذور وتبسيط نسبة (BEM 2018)]
+$A$ و $B$ عددان حيث: $A = 3\sqrt{8} \times \sqrt{2}$ و $B = 2\sqrt{27} - 2\sqrt{3} + \sqrt{12}$.
+\begin{questions}
+\item بيّن أنّ $A$ عدد طبيعي.
+\item اكتب العدد $B$ على شكل $a\sqrt{3}$ حيث $a$ عدد طبيعي.
+\item بيّن أنّ: $\dfrac{A}{B} = \dfrac{2\sqrt{3}}{3}$.
+\end{questions}
+\begin{solution}
+\khatwa{1. إثبات أنّ $A$ عدد طبيعي}
+\[
+A = 3\sqrt{8 \times 2} = 3\sqrt{16} = 3 \times 4 = 12 \in \N
+\]
+\khatwa{2. كتابة $B$ على الشكل $a\sqrt{3}$}
+\begin{align*}
+B &= 2\sqrt{9 \times 3} - 2\sqrt{3} + \sqrt{4 \times 3}\\
+  &= 6\sqrt{3} - 2\sqrt{3} + 2\sqrt{3} = 6\sqrt{3}
+\end{align*}
+\khatwa{3. إثبات أنّ $\dfrac{A}{B} = \dfrac{2\sqrt{3}}{3}$}
+\[
+\frac{A}{B} = \frac{12}{6\sqrt{3}} = \frac{2}{\sqrt{3}} = \frac{2\sqrt{3}}{(\sqrt{3})^2} = \frac{2\sqrt{3}}{3}
+\]
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][كسور وجذور وتنطيق (BEM 2019)]
+ليكن العددان الحقيقيان $A$ و $B$ حيث:
+\begin{gather*}
+A = \frac{9}{7} \times \left(\frac{10}{3} - 1\right)\\
+B = 5\sqrt{3} + 3\sqrt{12} - \sqrt{48}
+\end{gather*}
+\begin{questions}
+\item بيّن أنّ $A$ عدد طبيعي.
+\item اكتب العدد $B$ على الشكل $a\sqrt{3}$ حيث $a$ عدد طبيعي.
+\item اكتب $\dfrac{A}{B}$ على شكل نسبة مقامها عدد ناطق.
+\end{questions}
+\begin{solution}
+\khatwa{1. إثبات أنّ $A$ عدد طبيعي}
+\[
+A = \frac{9}{7} \times \left(\frac{10}{3} - \frac{3}{3}\right) = \frac{9}{7} \times \frac{7}{3} = \frac{9}{3} = 3 \in \N
+\]
+\khatwa{2. كتابة $B$ على الشكل $a\sqrt{3}$}
+\begin{align*}
+B &= 5\sqrt{3} + 3\sqrt{4 \times 3} - \sqrt{16 \times 3}\\
+  &= 5\sqrt{3} + 6\sqrt{3} - 4\sqrt{3} = 7\sqrt{3}
+\end{align*}
+\khatwa{3. كتابة $\dfrac{A}{B}$ بمقام ناطق}
+\[
+\frac{A}{B} = \frac{3}{7\sqrt{3}} = \frac{3 \times \sqrt{3}}{7 \times (\sqrt{3})^2} = \frac{3\sqrt{3}}{7 \times 3} = \frac{\sqrt{3}}{7}
+\]
+\end{solution}
+\end{exercice}
+
+\souspartie{ثانياً: الوضعيات الإدماجية}
+
+\begin{exercice}[][مساحة مستطيل]
+$a$ و $b$ عددان حقيقيان حيث: $a = \dfrac{\sqrt{5} + \sqrt{3}}{\sqrt{5}}$ و $b = \dfrac{\sqrt{5} - \sqrt{3}}{\sqrt{5}}$.
+\begin{questions}
+\item اكتب كلاً من العددين $a$ و $b$ على شكل نسبة مقامها عدد ناطق.
+\item احسب مساحة قطعة أرض مستطيلة الشكل بعداها $a$ و $b$ (وحدة الطول هي الكيلومتر).
+\end{questions}
+\begin{solution}
+\khatwa{1. تنطيق مقامي $a$ و $b$}
+\begin{align*}
+a &= \frac{(\sqrt{5} + \sqrt{3})\sqrt{5}}{(\sqrt{5})^2} = \frac{5 + \sqrt{15}}{5}\\
+b &= \frac{(\sqrt{5} - \sqrt{3})\sqrt{5}}{(\sqrt{5})^2} = \frac{5 - \sqrt{15}}{5}
+\end{align*}
+\khatwa{2. حساب مساحة المستطيل}
+\begin{align*}
+\mathcal{S} &= a \times b = \frac{5 + \sqrt{15}}{5} \times \frac{5 - \sqrt{15}}{5}\\
+  &= \frac{25 - 15}{25} = \frac{10}{25} = 0{,}4\text{ km}^2
+\end{align*}
+\tariqaukhra{بالضرب قبل التنطيق: $\mathcal{S} = \dfrac{5 - 3}{5} = \dfrac{2}{5} = 0{,}4\text{ km}^2$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تزيين حافة غرفة مربعة]
+غرفة آلاء على شكل مربع مساحتها $16\text{ m}^2$؛ تريد تزيين حافة أرضية الغرفة بإحاطتها بشريط لاصق مزخرف.
+\begin{itemize}
+\item ساعد آلاء على إيجاد طول الشريط.
+\end{itemize}
+\begin{solution}
+\khatwa{1. حساب طول ضلع الغرفة}
+ليكن $a$ طول ضلع الغرفة المربعة ($a > 0$): $a^2 = 16 \implies a = \sqrt{16} = 4\text{ m}$.
+\khatwa{2. حساب طول الشريط (محيط الغرفة)}
+$P = 4 \times a = 4 \times 4 = 16\text{ m}$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][السبّاك ومتوازي المستطيلات]
+سبّاك لديه أنبوب نحاسي طوله $95\text{ cm}$ وصندوق شكله متوازي مستطيلات أبعاده: $AB = 80\text{ cm}$، $BC = 40\text{ cm}$، $FB = 20\sqrt{5}\text{ cm}$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.60,line cap=round,line join=round]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (4.6,0);
+  \coordinate (F) at (4.6,2.1);
+  \coordinate (E) at (0,2.1);
+  \coordinate (D) at (1.15,0.72);
+  \coordinate (C) at (5.75,0.72);
+  \coordinate (G) at (5.75,2.82);
+  \coordinate (H) at (1.15,2.82);
+
+  % الوجه الأمامي مظلل بلون أزرق خفيف
+  \fill[ramiBlue!14] (A)--(B)--(F)--(E)--cycle;
+  % الحواف الخلفية المخفية
+  \draw[ramiNavy,dashed,thick] (D)--(A) (D)--(C) (D)--(H);
+  % الحواف الظاهرة
+  \draw[ramiNavy,line width=1pt] (A)--(B)--(F)--(E)--cycle (E)--(H)--(G)--(F) (B)--(C)--(G);
+  % القطران الحمراوان المنقطان [AC] و [AG]
+  \draw[ramiRed,dotted,line width=1.4pt] (A)--(C) (A)--(G);
+
+  % علامات الزاوية القائمة عند A و B و C
+  \rRight{E}{A}{B} \rRight{F}{B}{A} \rRight{G}{C}{A}
+
+  % تسميات الرؤوس
+  \node[below left,font=\footnotesize\bfseries] at (A) {$A$};
+  \node[below right,font=\footnotesize\bfseries] at (B) {$B$};
+  \node[above right=1pt,font=\footnotesize\bfseries] at (C) {$C$};
+  \node[above left,font=\footnotesize\bfseries] at (D) {$D$};
+  \node[left,font=\footnotesize\bfseries] at (E) {$E$};
+  \node[above left,font=\footnotesize\bfseries] at ($(F)+(-0.08,0.06)$) {$F$};
+  \node[above right,font=\footnotesize\bfseries] at (G) {$G$};
+  \node[above left,font=\footnotesize\bfseries] at (H) {$H$};
+
+  % أسهم الأبعاد
+  \draw[<->,ramiGreen!80!black,thick] (0,-0.45)--(4.6,-0.45) node[midway,below,font=\scriptsize\bfseries,ramiRed] {$80\text{ cm}$};
+  \draw[<->,ramiGreen!80!black,thick] (5.12,-0.22)--(6.27,0.50) node[midway,below right,font=\scriptsize\bfseries,ramiRed] {$40\text{ cm}$};
+  \draw[<->,ramiGreen!80!black,thick] (6.35,0.72)--(6.35,2.82) node[midway,right,font=\scriptsize\bfseries,ramiRed] {$20\sqrt{5}\text{ cm}$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{itemize}
+\item هل يستطيع هذا السبّاك وضع هذا الأنبوب في الصندوق (اشرح ذلك، علماً أنّ قطر وسمك الصندوق مهملان).
+\end{itemize}
+\begin{solution}
+\limadha{أكبر قطعة مستقيمة يمكن وضعها داخل متوازي المستطيلات هي القطر الفضائي الرئيسي $[AG]$؛ لذا نحسب أولاً قطر القاعدة $[AC]$ ثم نحسب $[AG]$ بمبرهنة فيثاغورس مرتين.}
+\khatwa{1. حساب قطر القاعدة $AC$}
+الوجه $ABCD$ مستطيل، فالمثلث $ABC$ قائم في $B$. حسب خاصية فيثاغورس:
+\begin{align*}
+AC^2 &= AB^2 + BC^2 = 80^2 + 40^2\\
+  &= 6400 + 1600 = 8000
+\end{align*}
+\khatwa{2. حساب القطر الرئيسي للصندوق $AG$}
+الحرف $[CG]$ عمودي على القاعدة $(ABCD)$، ومنه $(CG) \perp (AC)$ فالمثلث $ACG$ قائم في $C$، ولدينا $CG = FB = 20\sqrt{5}\text{ cm}$. حسب فيثاغورس:
+\begin{align*}
+AG^2 &= AC^2 + CG^2 = 8000 + \left(20\sqrt{5}\right)^2\\
+  &= 8000 + 2000 = 10\,000
+\end{align*}
+ومنه: $AG = \sqrt{10\,000} = 100\text{ cm}$.
+\khatwa{3. الاستنتاج والمقارنة}
+بما أنّ طول الأنبوب $95\text{ cm} < 100\text{ cm}$، فإنّ السبّاك \textbf{يستطيع} وضع الأنبوب قطرياً داخل الصندوق.
+\tahaqquq{$80^2 + 40^2 + (20\sqrt{5})^2 = 10\,000 = 100^2$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][أبعاد سجادة مستطيلة]
+أرادت أسيل شراء سجادة مستطيلة الشكل لوضعها على أرضية غرفة الاستقبال. عندما طلبت من البائع بعديها أجاب التاجر بالعبارة التالية: مساحتها $24\,\mathrm{m}^2$ وطولها ضعف عرضها.
+\begin{itemize}
+\item ساعد أسيل على معرفة طول وعرض هذه السجادة (تُدوّر النتائج إلى $\text{cm}$).
+\end{itemize}
+\begin{solution}
+\khatwa{1. ترييض المسألة}
+نرمز لعرض السجادة بـ $x$ (بالمتر، $x > 0$)، فيكون طولها $2x$.\par
+المساحة تساوي $24\,\mathrm{m}^2$:
+\[
+x \times (2x) = 24 \implies 2x^2 = 24 \implies x^2 = 12
+\]
+\khatwa{2. إيجاد العرض والطول بالقيمة المضبوطة ثم المدوّرة}
+بما أنّ $x > 0$:
+\begin{align*}
+x &= \sqrt{12} = 2\sqrt{3}\text{ m} \approx 3{,}4641\text{ m}\\
+  &= 346{,}41\text{ cm} \approx 346\text{ cm}
+\end{align*}
+والطول يساوي $2x$:
+\[
+2x = 4\sqrt{3}\text{ m} \approx 6{,}9282\text{ m} \implies 693\text{ cm}
+\]
+\begin{masyada}[فخّ التدوير المبكر!]
+لا تحسب الطول بضرب العرض المدوّر $346 \times 2 = 692\text{ cm}$! يجب دائماً الانطلاق من القيمة المضبوطة $4\sqrt{3}\text{ m} = 692{,}82\dots\text{ cm}$ التي تتدوّر إلى \textbf{$693\text{ cm}$} وليس $692\text{ cm}$.
+\end{masyada}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

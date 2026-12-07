@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مُركِّب المواضيع — فضاء الأساتذة | منصة البيان</title>
+<meta name="description" content="ركّب فرضك أو اختبارك من بنك تمارين الرياضيات المحلولة: عاين كل تمرين قبل اختياره، شاهد موضوعك يُبنى أمامك، اختر القالب والتصميم، ثم حمّل LaTeX أو افتحه في Overleaf.">
+<link rel="canonical" href="https://albayan-math.vercel.app/asatida-murakkib.html">
+<meta property="og:title" content="مُركِّب المواضيع — منصة البيان">
+<meta property="og:description" content="فرضك جاهز في دقائق: أكثر من 400 تمرين بمعاينة حقيقية، ومعاينة حية للموضوع وهو يُبنى.">
+<meta property="og:image" content="https://albayan-math.vercel.app/img/og-murakkib.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B2545">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/asatida.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/murakkib.css">
+<link rel="stylesheet" href="css/texview.css">
+</head>
+<body class="mk2-body">
+<header class="top">
+  <a class="brand" href="asatida.html"><span class="logo"><svg class="mk" viewBox="8 18 84 72" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M50 64 C40 54 28 50 14 52 L14 30 C28 28 40 32 50 42"/><path d="M50 64 C60 54 72 50 86 52 L86 30 C72 28 60 32 50 42"/></g><circle class="dot" cx="50" cy="80" r="6.5"/></svg></span><span><b>البيان</b><small>مُركِّب المواضيع</small></span></a>
+  <a class="iconbtn" href="asatida.html" title="المكتبة" aria-label="العودة إلى المكتبة">📚</a>
+  <button class="iconbtn" data-theme-toggle aria-label="الوضع الداكن">🌙</button>
+</header>
+
+<main class="mk2">
+  <!-- ======================= الرأس + الخطوات ======================= -->
+  <section class="mk2-hero">
+    <div>
+      <p class="kicker">فضاء الأساتذة — مُركِّب المواضيع</p>
+      <h1>فرضك جاهز في دقائق</h1>
+      <p class="lead">عاين كل تمرين قبل اختياره، وشاهد موضوعك يُبنى أمامك بالتصميم الذي تختاره، ثم حمّله بمصدر <b>LaTeX</b> وتصحيحه، أو افتحه في <b>Overleaf</b>.</p>
+    </div>
+    <div class="ax-stats" id="mk-stats"></div>
+  </section>
+
+  <ol class="mk2-steps" aria-label="الخطوات">
+    <li><button type="button" data-go="tpl"><b>1</b><span>القالب</span></button></li>
+    <li><button type="button" data-go="head"><b>2</b><span>الترويسة</span></button></li>
+    <li><button type="button" data-go="bank"><b>3</b><span>التمارين</span></button></li>
+    <li><button type="button" data-go="export"><b>4</b><span>التصدير</span></button></li>
+  </ol>
+
+  <!-- ======================= 1. القالب ======================= -->
+  <details class="mk2-tpl panel" id="mk-tpl" open>
+    <summary class="mk2-tpl-sum"><h2>القالب</h2><span id="mk-tpl-cur"></span><span class="mk2-link">تغيير</span></summary>
+    <div class="mk2-tpl-head">
+      <div class="mk2-seg" id="mk-types" role="radiogroup" aria-label="نوع الورقة"></div>
+    </div>
+    <div class="mk2-tpl-row">
+      <div class="mk2-designs" id="mk-designs" role="radiogroup" aria-label="التصميم"></div>
+      <div class="mk2-from">
+        <label>أو انطلق من موضوع جاهز من المكتبة، ثم عدّله كما تشاء
+          <select id="mk-from"><option value="">— اختر موضوعاً —</option></select></label>
+        <p class="mk2-hint">التصميم يُطبَّق على المعاينة الحية وعلى ملف LaTeX معاً.</p>
+      </div>
+    </div>
+  </details>
+
+  <div class="mk2-work">
+    <!-- ======================= التصفية ======================= -->
+    <aside class="mk2-filters panel" id="mk-filters" aria-label="تصفية التمارين">
+      <div class="mk2-fhead"><b>تصفية التمارين</b><button class="mk2-link" type="button" id="mk-reset">مسح الكل</button></div>
+      <div class="mk2-fbody" id="mk-fbody"></div>
+    </aside>
+
+    <!-- ======================= البنك ======================= -->
+    <section class="mk2-bank" id="mk-bank" aria-label="بنك التمارين">
+      <div class="mk2-bar">
+        <label class="ax-search"><span class="sr">بحث</span>
+          <input id="mk-q" type="search" placeholder="ابحث: متتالية، احتمالات، الدالة الأسية، طاليس…" autocomplete="off"></label>
+        <select id="mk-sort" aria-label="الترتيب">
+          <option value="">الترتيب الافتراضي</option><option value="mix">تنويع عشوائي</option>
+          <option value="pdesc">النقاط: الأكثر</option><option value="pasc">النقاط: الأقل</option><option value="q">الأكثر أسئلة</option>
+        </select>
+        <button class="btn mk2-ffab" type="button" id="mk-ffab">⚙ تصفية <span id="mk-fn"></span></button>
+        <button class="btn gold" type="button" id="mk-suggest" title="يختار 3 أو 4 تمارين متنوعة مجموعها 20 من نتائج التصفية الحالية">🎲 اقترح موضوعاً</button>
+      </div>
+      <div class="mk2-pills" id="mk-pills"></div>
+      <p class="ax-count" id="mk-count"></p>
+      <div class="mk2-grid" id="mk-list"></div>
+      <button class="btn mk-more" id="mk-more" type="button" hidden>عرض المزيد</button>
+    </section>
+
+    <!-- ======================= الموضوع: معاينة حية + ترويسة + تصدير ======================= -->
+    <aside class="mk2-side" id="mk-side" aria-label="موضوعك">
+      <div class="mk2-tabs" role="tablist">
+        <button role="tab" type="button" data-tab="sheet" aria-selected="true">موضوعي <small id="mk-tot"></small></button>
+        <button role="tab" type="button" data-tab="head" aria-selected="false">الترويسة</button>
+      </div>
+      <div class="mk2-pane" id="mk-pane-sheet">
+        <p class="mk2-meter" id="mk-meter"></p>
+        <div class="mk2-paper-wrap"><div class="mk2-paper" id="mk-paper"></div></div>
+      </div>
+      <form class="mk2-pane mk2-head" id="mk-pane-head" hidden autocomplete="on"></form>
+      <div class="mk2-export" id="mk-export">
+        <p class="ax-note" id="mk-warn" hidden></p>
+        <div class="mk2-ex-row">
+          <button class="btn gold" id="mk-zip" type="button" disabled>⬇ تحميل ZIP</button>
+          <button class="btn ax-overleaf" id="mk-ol" type="button" disabled>فتح في Overleaf</button>
+        </div>
+        <div class="mk2-ex-row">
+          <button class="btn teal" id="mk-waraqa" type="button" disabled title="رمز QR لقسمك: تصحيح ذاتي للتلاميذ وتقرير مجهول الهوية لك">📱 ورقة ذكية</button>
+          <button class="btn" id="mk-copy" type="button" disabled>نسخ sujet.tex</button>
+          <button class="btn" id="mk-clear" type="button" disabled title="إفراغ الموضوع">🗑</button>
+        </div>
+        <details class="mk-preview"><summary>كود LaTeX</summary><pre dir="ltr" id="mk-src"></pre></details>
+      </div>
+    </aside>
+  </div>
+
+  <!-- شريط الهاتف -->
+  <nav class="mk2-mob" aria-label="التنقّل">
+    <button type="button" data-mob="bank" aria-pressed="true">📚<span>التمارين</span></button>
+    <button type="button" data-mob="sheet" aria-pressed="false">📄<span>موضوعي <b id="mk-mobn">0</b></span></button>
+    <button type="button" data-mob="head" aria-pressed="false">✍<span>الترويسة</span></button>
+  </nav>
+</main>
+
+<!-- معاينة تمرين -->
+<dialog class="mk2-dlg" id="mk-dlg" aria-labelledby="mk-d-title">
+  <div class="mk2-dhead">
+    <div><p class="ax-kick" id="mk-d-kick"></p><h2 id="mk-d-title"></h2></div>
+    <button class="iconbtn" type="button" id="mk-d-close" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="mk2-dtools">
+    <div class="mk2-seg" role="group" aria-label="العرض">
+      <button type="button" data-v="s" aria-pressed="true">التمرين</button>
+      <button type="button" data-v="c" aria-pressed="false">مع الحل</button>
+    </div>
+    <div class="ax-tagrow" id="mk-d-tags"></div>
+  </div>
+  <div class="mk2-dbody" id="mk-d-body"></div>
+  <div class="mk2-dfoot">
+    <button class="btn" type="button" id="mk-d-prev">→ السابق</button>
+    <a class="mk2-link" id="mk-d-src" target="_blank" rel="noopener">الموضوع الأصلي ↗</a>
+    <button class="btn teal" type="button" id="mk-d-add">＋ أضف إلى موضوعي</button>
+    <button class="btn" type="button" id="mk-d-next">التالي ←</button>
+  </div>
+</dialog>
+
+<script>
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/ziptools.js"></script>
+<script src="js/libovl.js"></script>
+<script src="js/waraqa-core.js"></script>
+<script src="js/normexo.js"></script>
+<script src="js/texview.js"></script>
+<script src="js/murakkib.js" defer></script>
+<script src="js/tours.js" defer></script>
+<script src="js/tour.js" data-page="murakkib" defer></script>
+<script src="js/share.js" defer></script>
+<script src="js/legalfoot.js" defer></script>
+</body>
+</html>

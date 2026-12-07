@@ -1,0 +1,292 @@
+% مكتبة البيان للمواضيع — سلسلة تمارين: أنظمة التعداد والتحويلات — صرّف بـ XeLaTeX
+\documentclass[moderne,serie]{bayan-exam}
+
+\etablissement{ثانوية الخنساء — ولاية تيزي وزو}
+\enseignant{الأستاذة: رويبح رقية}
+\anneescolaire{2026/2025}
+\niveau{3 رياضيات / تقني رياضي}
+\axe{الحساب — أنظمة التعداد بمختلف الأسس}
+\titre{سلسلة تمارين: أنظمة التعداد والتحويلات}
+
+\begin{document}
+\entete
+
+\begin{exercice}[][التحويل المباشر بين الأسس 8 و 2 و 16]
+\begin{questions}
+\item اكتب العددين $\overline{1302}^{(4)}$ و $\overline{2A5}^{(16)}$ في النظام العشري ($A = 10$).
+\item اكتب العدد العشري $2026$ في الأساس $8$، ثم استنتج كتابته في الأساسين $2$ و $16$ دون إجراء قسمات جديدة.
+\end{questions}
+\begin{solution}
+\textbf{1. التحويل إلى النظام العشري (بالنشر):}
+\[\overline{1302}^{(4)} = 1(4^3) + 3(4^2) + 0(4) + 2 = 64 + 48 + 2 = \mathbf{114}\]
+\[\overline{2A5}^{(16)} = 2(16^2) + 10(16) + 5 = 512 + 160 + 5 = \mathbf{677}\]
+
+\textbf{2. كتابة $2026$ في الأسس $8$، $2$، و $16$:}
+بالقسمات الإقليدية المتتالية على $8$: $2026 = 8(253) + \mathbf{2}$، $253 = 8(31) + \mathbf{5}$، $31 = 8(3) + \mathbf{7}$، $3 = 8(0) + \mathbf{3}$. إذن $\mathbf{2026 = \overline{3752}^{(8)}}$.\\
+للاستنتاج المباشر: نستبدل كل رقم ثماني بـ 3 أرقام ثنائية ($8=2^3$)، ثم نجمعها رباعيات من اليمين نحو الست عشري ($16=2^4$):
+
+\begin{figltr}
+\begin{tikzpicture}[scale=0.85]
+% الأساس 8
+\node[font=\small\bfseries, bxmain, anchor=east] at (-1.15, 2.2) {\RL{الأساس} $8$};
+\foreach \i/\d in {0/3, 1/7, 2/5, 3/2} {
+\node[draw=bxmain, very thick, fill=bxmain!10, rounded corners=3pt, minimum width=1.6cm, minimum height=0.65cm, font=\bfseries, text=bxmain] (o\i) at (\i*2.1, 2.2) {$\d$};
+}
+% الأساس 2
+\node[font=\small\bfseries, ramiGreen!80!black, anchor=east] at (-1.15, 1.1) {\RL{الأساس} $2$};
+\foreach \i/\b in {0/011, 1/111, 2/101, 3/010} {
+\node[draw=ramiGreen!80!black, thick, fill=ramiGreen!80!black!8, rounded corners=3pt, minimum width=1.6cm, minimum height=0.65cm, font=\ttfamily\bfseries, text=black] (b\i) at (\i*2.1, 1.1) {\b};
+\draw[->, thick, bxaccent] (o\i.south) -- (b\i.north);
+}
+% إعادة التجميع رباعيات للأساس 16
+\node[font=\small\bfseries, ramiOrange, anchor=east] at (-1.15, 0.0) {\RL{الأساس} $16$};
+\node[draw=ramiOrange, very thick, fill=ramiOrange!10, rounded corners=3pt, minimum width=2.2cm, minimum height=0.65cm, font=\bfseries, text=ramiOrange] (h0) at (0.6, 0.0) {$0111 \to \mathbf{7}$};
+\node[draw=ramiOrange, very thick, fill=ramiOrange!10, rounded corners=3pt, minimum width=2.2cm, minimum height=0.65cm, font=\bfseries, text=ramiOrange] (h1) at (3.2, 0.0) {$1110 \to \mathbf{E}$};
+\node[draw=ramiOrange, very thick, fill=ramiOrange!10, rounded corners=3pt, minimum width=2.2cm, minimum height=0.65cm, font=\bfseries, text=ramiOrange] (h2) at (5.8, 0.0) {$1010 \to \mathbf{A}$};
+\draw[->, thick, bxaccent] (0.6, 0.75) -- (h0.north);
+\draw[->, thick, bxaccent] (3.2, 0.75) -- (h1.north);
+\draw[->, thick, bxaccent] (5.8, 0.75) -- (h2.north);
+\end{tikzpicture}
+\end{figltr}
+ومنه: $\mathbf{2026 = \overline{11111101010}^{(2)} = \overline{7EA}^{(16)}}$ (التحقق: $7(256) + 14(16) + 10 = 1792 + 224 + 10 = 2026$).
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الجمع والضرب مباشرة في الأساس 6]
+أنجز مباشرة في الأساس $6$ (دون المرور بالنظام العشري) العمليتين الآتيتين، ثم تحقّق بالنظام العشري:
+\begin{questions}
+  \item احسب المجموع: $\overline{453}^{(6)} + \overline{235}^{(6)}$
+  \item احسب الجداء: $\overline{24}^{(6)} \times \overline{15}^{(6)}$
+\end{questions}
+\begin{solution}
+\textbf{1. عملية الجمع في الأساس $6$ (الاحتفاظ يكون بمضاعفات $6$):}
+\begin{itemize}
+\item الآحاد: $3 + 5 = 8 = \mathbf{1} \times 6 + \mathbf{2}$ (نكتب $2$ ونحتفظ بـ $1$).
+\item الخانة الثانية: $5 + 3 + 1 = 9 = \mathbf{1} \times 6 + \mathbf{3}$ (نكتب $3$ ونحتفظ بـ $1$).
+\item الخانة الثالثة: $4 + 2 + 1 = 7 = \mathbf{1} \times 6 + \mathbf{1}$ (نكتب $11$).
+\end{itemize}
+النتيجة: $\mathbf{\overline{453}^{(6)} + \overline{235}^{(6)} = \overline{1132}^{(6)}}$ (تحقق عشري: $177 + 95 = 272 = 216 + 36 + 18 + 2$).
+
+\textbf{2. عملية الضرب في الأساس $6$:}
+\begin{itemize}
+\item نضرب $\overline{24}^{(6)}$ في $5$: $5 \times 4 = 20 = \mathbf{3}\times 6 + \mathbf{2}$ (نكتب $2$ ونحتفظ بـ $3$)؛ ثم $5 \times 2 + 3 = 13 = \mathbf{2}\times 6 + \mathbf{1} \implies \overline{212}^{(6)}$.
+\item نضرب $\overline{24}^{(6)}$ في $\overline{10}^{(6)}$ فنجد $\overline{240}^{(6)}$.
+\item نجمع في الأساس $6$: $\overline{212}^{(6)} + \overline{240}^{(6)} = \mathbf{\overline{452}^{(6)}}$ (تحقق عشري: $16 \times 11 = 176 = 144 + 30 + 2$).
+\end{itemize}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تعيين الأساس المجهول من معادلة جمع]
+عيّن أساس التعداد $x$ الذي تتحقق فيه المساواة: $\mathbf{\overline{132}^{(x)} + \overline{243}^{(x)} = \overline{430}^{(x)}}$.
+\begin{solution}
+\begin{questions}
+\item \textbf{شرط وجود الأساس $x$:} أكبر رقم ظاهر هو $4$، إذن بالضرورة $x \in \mathbb{N}$ و $\mathbf{x \ge 5}$.
+\item \textbf{النشر في النظام العشري:}
+\[(x^2 + 3x + 2) + (2x^2 + 4x + 3) = 4x^2 + 3x \iff 3x^2 + 7x + 5 = 4x^2 + 3x \iff \mathbf{x^2 - 4x - 5 = 0}\]
+\item \textbf{الحل والفرز:} لدينا $(x - 5)(x + 1) = 0$، ومنه $x = -1$ (مرفوض) أو $\mathbf{x = 5}$ (مقبول لأن $5 \ge 5$).
+\end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][معادلة المربع التام في الأساس المجهول]
+\begin{questions}
+\item بيّن أنه من أجل كل أساس $x \ge 5$ تتحقق المساواة $\left(\overline{21}^{(x)}\right)^2 = \overline{441}^{(x)}$.
+\item عيّن الأساس $x$ الذي تتحقق فيه المساواة: $\mathbf{\left(\overline{32}^{(x)}\right)^2 = \overline{1354}^{(x)}}$.
+\end{questions}
+\begin{solution}
+\textbf{1. إثبات المساواة العامة:}
+لدينا $\left(\overline{21}^{(x)}\right)^2 = (2x + 1)^2 = 4x^2 + 4x + 1$. وبما أن $x \ge 5$، فإن جميع المعاملات $4, 4, 1$ أصغر تماماً من $x$، ومنه فهي أرقام العدد في الأساس $x$: $\mathbf{4x^2 + 4x + 1 = \overline{441}^{(x)}}$.
+
+\textbf{2. إيجاد الأساس $x$:}
+أكبر رقم ظاهر هو $5$، إذن $\mathbf{x \ge 6}$. ننشر الطرفين:
+\[(3x + 2)^2 = x^3 + 3x^2 + 5x + 4 \iff 9x^2 + 12x + 4 = x^3 + 3x^2 + 5x + 4\]
+\[\iff x^3 - 6x^2 - 7x = 0 \iff x(x^2 - 6x - 7) = 0 \iff \mathbf{x(x - 7)(x + 1) = 0}\]
+بما أن $x \ge 6$، نرفض $0$ و $-1$ ونقبل الحل الوحيد $\mathbf{x = 7}$ (التحقق: $23^2 = 529 = 343 + 147 + 35 + 4$).
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][كتابة كثير حدود في الأساس n]
+ليكن $n$ عدداً طبيعياً بحيث $n \ge 3$. اكتب العدد $A = n^3 + 2n^2 + 3n + 4$ في النظام ذي الأساس $n$ (ناقش حسب قيم $n$).
+\begin{solution}
+لكي تكون المعاملات $1, 2, 3, 4$ أرقاماً صالحة في الأساس $n$، يجب أن تكون كلها أصغر تماماً من $n$ (أي $n > 4$):
+\begin{itemize}
+\item \textbf{من أجل $n \ge 5$:} جميع الأرقام أصغر من $n$، ومنه مباشرة: $\mathbf{A = \overline{1234}^{(n)}}$.
+\item \textbf{من أجل $n = 4$:} الرقم $4$ مرفوض في الأساس $4$، فنُجري التجميع (نستبدل كل $4$ بوحدة في الرتبة الموالية):
+\[A = 4^3 + 2(4^2) + 3(4) + 4 = 4^3 + 2(4^2) + 4(4) = 4^3 + 3(4^2) + 0(4) + 0 = \mathbf{\overline{1300}^{(4)}}\]
+\item \textbf{من أجل $n = 3$:} نُفكّك $4 = 3 + 1$ ونُجمّع قوى $3$:
+\[A = 3^3 + 2(3^2) + 3(3) + (3 + 1) = 3^3 + 3(3^2) + 1(3) + 1 = 2(3^3) + 0(3^2) + 1(3) + 1 = \mathbf{\overline{2011}^{(3)}}\]
+\end{itemize}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][معكوس الأرقام بين الأساسين 5 و 7]
+عيّن جميع الأعداد الطبيعية $N$ التي تُكتب $\overline{abc}^{(5)}$ في الأساس $5$ وتُكتب $\overline{cba}^{(7)}$ في الأساس $7$ (مع $a \neq 0$ و $c \neq 0$).
+\begin{solution}
+الأرقام $a, b, c$ تظهر في الأساس $5$، إذن $\mathbf{a, c \in \{1, 2, 3, 4\}}$ و $\mathbf{b \in \{0, 1, 2, 3, 4\}}$. ننشر المساواة:
+\[25a + 5b + c = 49c + 7b + a \iff 24a = 48c + 2b \iff 12a = 24c + b \iff \mathbf{b = 12(a - 2c)}\]
+نستنتج أن $12$ يقسم $b$. لكن $0 \le b \le 4$، والعدد الوحيد المضاعف لـ $12$ في هذا المجال هو $\mathbf{b = 0}$!\\
+بالتعويض نجد $a - 2c = 0 \implies \mathbf{a = 2c}$. وبما أن $1 \le a \le 4$ و $1 \le c \le 4$، لدينا حالتان فقط:
+\begin{itemize}
+\item $c = 1 \implies a = 2 \implies N = \overline{201}^{(5)} = \overline{102}^{(7)} = \mathbf{51}$.
+\item $c = 2 \implies a = 4 \implies N = \overline{402}^{(5)} = \overline{204}^{(7)} = \mathbf{102}$.
+\end{itemize}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تعيين الأساس وقابلية القسمة على 63]
+\begin{questions}
+\item عيّن أساس التعداد $x$ الذي يحقق المساواة:
+\[\overline{123}^{(x)} \times \overline{21}^{(x)} = \overline{2603}^{(x)}\]
+\item نعمل الآن في الأساس $8$. برهن معياري قابلية القسمة على $7$ وعلى $9$ لعدد مكتوب في الأساس $8$.
+\item ليكن $N = \overline{5\alpha\beta 2}^{(8)}$ عدداً طبيعياً في الأساس $8$. عيّن الثنائية $(\alpha, \beta)$ التي تجعل $N$ قابلاً للقسمة على $63$، ثم اكتب $N$ في النظام العشري.
+\end{questions}
+\begin{solution}
+\textbf{1. إيجاد الأساس $x$:} أكبر رقم ظاهر هو $6$، إذن بالضرورة $\mathbf{x \in \mathbb{N}}$ و $\mathbf{x \ge 7}$. ننشر الطرفين:
+\begin{align*}
+(x^2 + 2x + 3)(2x + 1) &= 2x^3 + 6x^2 + 3 \\
+2x^3 + 5x^2 + 8x + 3 &= 2x^3 + 6x^2 + 3 \\
+x^2 - 8x &= 0 \iff x(x - 8) = 0
+\end{align*}
+بما أن $x \ge 7$، الحل الوحيد المقبول هو $\mathbf{x = 8}$ (تحقق: $83 \times 17 = 1411 = \overline{2603}^{(8)}$).
+
+\textbf{2. معيارا القسمة على $7$ و $9$ في الأساس $8$:}
+ليكن $M = \overline{a_k \dots a_1 a_0}^{(8)} = \sum_{i=0}^k a_i 8^i$:
+\begin{itemize}
+\item \textbf{على $7$:} $8 \equiv 1\,[7] \implies 8^i \equiv 1\,[7]$، ومنه $M \equiv \sum_{i=0}^k a_i\,[7]$ (مجموع الأرقام مضاعف لـ $7$).
+\item \textbf{على $9$:} $8 \equiv -1\,[9] \implies 8^i \equiv (-1)^i\,[9]$، ومنه $M \equiv \sum_{i=0}^k (-1)^i a_i\,[9]$ (المجموع المتناوب للأرقام مضاعف لـ $9$).
+\end{itemize}
+
+\textbf{3. تعيين $(\alpha, \beta)$ لكي يقسم $63$ العدد $N = \overline{5\alpha\beta 2}^{(8)}$:}
+لدينا $\alpha, \beta \in \{0, 1, \dots, 7\}$، ومنه $\mathbf{0 \le \alpha + \beta \le 14}$ و $\mathbf{-7 \le \alpha - \beta \le 7}$.
+بما أن $63 = 7 \times 9$ و $\mathrm{PGCD}(7, 9) = 1$:
+\begin{itemize}
+\item \textbf{$7 \mid N$:} $5 + \alpha + \beta + 2 \equiv 0\,[7] \iff \alpha + \beta \equiv 0\,[7] \implies \mathbf{\alpha + \beta \in \{0, 7, 14\}}$.
+\item \textbf{$9 \mid N$:} $2 - \beta + \alpha - 5 \equiv 0\,[9] \iff \alpha - \beta \equiv 3\,[9] \implies \mathbf{\alpha - \beta \in \{-6, 3\}}$.
+\end{itemize}
+\textbf{ملاحظة الشفعية الحاسمة:} العددان $(\alpha+\beta)$ و $(\alpha-\beta)$ لهما دوماً \textbf{نفس الشفعية} (لأن فرقهما $2\beta$ زوجي):
+\begin{itemize}
+\item إذا كان $\alpha+\beta \in \{0, 14\}$ فهما يفرضان $\alpha=\beta=0$ أو $\alpha=\beta=7$، وكلاهما يعطي $\alpha-\beta=0$ (مرفوض!).
+\item يبقى $\alpha+\beta = 7$ (فردي)، فنقرنه حتماً مع القيمة الفردية الوحيدة $\alpha-\beta = 3$:
+\[\begin{cases} \alpha + \beta = 7 \\ \alpha - \beta = 3 \end{cases} \implies \mathbf{\alpha = 5,\quad \beta = 2}\]
+\end{itemize}
+العدد الوحيد هو $N = \overline{5522}^{(8)} = 5(512)+5(64)+2(8)+2 = \mathbf{2898} = 63 \times 46$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][العدد المتناظر 10101 في كل أساس]
+نعتبر من أجل كل أساس $x \ge 2$ العدد المتناظر:
+\[N_x = \overline{10101}^{(x)}\]
+\begin{questions}
+\item حلّل $N_x$ إلى جداء عاملين باستعمال المتطابقة $a^2 - b^2$، واكتب كلا العاملين في الأساس $x$.
+\item استنتج أنه من أجل كل أساس $x \ge 2$، العدد $N_x$ \textbf{ليس أولياً أبداً}.
+\item عيّن جميع الأسس $x \ge 2$ التي يكون من أجلها $N_x$ قابلاً للقسمة على $7$.
+\item اكتب العدد $N_x$ في الأساس $y = x^2$.
+\end{questions}
+\begin{solution}
+\textbf{1. التحليل السحري:} نضيف ونطرح $x^2$ لإظهار فرق مربعين:
+\begin{align*}
+N_x &= x^4 + x^2 + 1 = (x^4 + 2x^2 + 1) - x^2 \\
+&= (x^2 + 1)^2 - x^2 \\
+&= \mathbf{(x^2 - x + 1)(x^2 + x + 1)}
+\end{align*}
+في الأساس $x \ge 2$: العامل الثاني هو $\overline{111}^{(x)}$. والعامل الأول يُكتب $x(x - 1) + 1 = \overline{(x-1)\,1}^{(x)}$ (مثلاً في الأساس $3$ هو $\overline{21}^{(3)}$).
+
+\textbf{2. $N_x$ مركّب دوماً:} من أجل كل $x \ge 2$:
+\[x^2 - x + 1 = x(x - 1) + 1 \ge 2(1) + 1 = 3 > 1\]
+وكذلك $x^2 + x + 1 \ge 7 > 1$. إذن $N_x$ هو جداء عددين طبيعيين أكبر تماماً من $1$، فهو \textbf{غير أولي أبداً}!
+
+\textbf{3. قابلية القسمة على $7$:} لأن $7$ أولي:
+\[7 \mid N_x \iff \big(7 \mid (x^2+x+1)\big) \;\text{أو}\; \big(7 \mid (x^2-x+1)\big)\]
+نفحص بواقي $x \in \{0,1,2,3,4,5,6\}\,[7]$:
+\begin{itemize}
+\item $x^2+x+1 \equiv 0\,[7]$ تتحقق عند $\mathbf{x \equiv 2\,[7]}$ أو $\mathbf{x \equiv 4\,[7]}$.
+\item $x^2-x+1 \equiv 0\,[7]$ تتحقق عند $\mathbf{x \equiv 3\,[7]}$ أو $\mathbf{x \equiv 5\,[7]}$.
+\end{itemize}
+ومنه: $7 \mid N_x \iff \mathbf{x \equiv 2, 3, 4 \;\text{أو}\; 5 \pmod{7}}$ (أي $x \not\equiv 0, 1, 6\,[7]$).
+
+\textbf{4. الكتابة في الأساس $y = x^2$:}
+\[N_x = 1\cdot(x^2)^2 + 1\cdot(x^2)^1 + 1\cdot(x^2)^0 = \mathbf{\overline{111}^{(x^2)}}\]
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][مساواة عددين في أساسين متتاليين]
+\begin{questions}
+\item عيّن الأساس $x$ الذي يحقق المساواة: $\overline{235}^{(x)} = \overline{164}^{(x+1)}$.
+\item اكتب العدد المشترك $N$ في الأسس $10$، $2$، $16$، ثم في الأساس $12$ ($\alpha=10, \beta=11$).
+\end{questions}
+\begin{solution}
+\textbf{1.} شروط الأرقام تفرض $x \ge 6$ و $x+1 \ge 7 \implies \mathbf{x \ge 6}$. ننشر الطرفين:
+\begin{align*}
+2x^2 + 3x + 5 &= (x+1)^2 + 6(x+1) + 4 = x^2 + 8x + 11 \\
+x^2 - 5x - 6 &= 0 \iff (x - 6)(x + 1) = 0 \implies \mathbf{x = 6}
+\end{align*}
+\textbf{2.} $N = \overline{235}^{(6)} = 2(36) + 18 + 5 = \mathbf{95}$ (تحقق: $\overline{164}^{(7)} = 49 + 42 + 4 = 95$).
+\begin{itemize}
+\item في الأساس $16$: $95 = 5(16) + 15 = \mathbf{\overline{5F}^{(16)}}$.
+\item في الأساس $2$ (من الرباعيات): $5 \to 0101$ و $F \to 1111 \implies \mathbf{\overline{1011111}^{(2)}}$.
+\item في الأساس $12$: $95 = 7(12) + 11 = \mathbf{\overline{7\beta}^{(12)}}$.
+\end{itemize}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تفكيك كثير حدود وكتابته في الأساس n]
+ليكن $n \ge 5$ عدداً طبيعياً. اكتب العدد $A = (n + 1)^3 + n^2 + 4n + 5$ في نظام التعداد ذي الأساس $n$ (ناقش حسب قيم $n$).
+\begin{solution}
+ننشر $A$: $A = (n^3+3n^2+3n+1) + n^2 + 4n + 5 = n^3 + 4n^2 + 7n + 6$.
+المعاملات تصل إلى $7$، لذا نميّز الحالات حسب $n \ge 5$:
+\begin{itemize}
+\item \textbf{$n \ge 8$:} جميع المعاملات أصغر من $n \implies \mathbf{A = \overline{1476}^{(n)}}$.
+\item \textbf{$n = 7$:} $7n = 7^2 \implies 7^3 + 5(7^2) + 0(7) + 6 = \mathbf{\overline{1506}^{(7)}}$.
+\item \textbf{$n = 6$:} $6 = 1(6)$ و $7(6)+6 = 8(6) = 6^2 + 2(6) \implies 6^3 + 5(6^2) + 2(6) + 0 = \mathbf{\overline{1520}^{(6)}}$.
+\item \textbf{$n = 5$:} $A = 125 + 100 + 35 + 6 = 266 = 2(125) + 0(25) + 3(5) + 1 = \mathbf{\overline{2031}^{(5)}}$.
+\end{itemize}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الأعداد المتناظرة الرباعية في الأساس 5]
+\begin{questions}
+\item أثبت أن كل عدد متناظر من 4 أرقام $N = \overline{abba}^{(b)}$ في أي أساس $b \ge 2$ يقبل القسمة دوماً على $(b + 1)$.
+\item في الأساس $5$ ($a \in \{1,\dots,4\},\; b \in \{0,\dots,4\}$)، عيّن عدد الأعداد المتناظرة $\overline{abba}^{(5)}$ القابلة للقسمة على $12$، ثم القابلة للقسمة على $24$.
+\end{questions}
+\begin{solution}
+\textbf{1.} بما أن $b \equiv -1\,[b+1]$:
+\[N = a(b^3 + 1) + b(b^2 + b) \equiv a(-1+1) + b(1-1) = \mathbf{0\,[b+1]}\]
+\begin{figltr}
+\begin{tikzpicture}[x=1cm, y=1cm]
+\foreach \i/\ch/\w in {0/a/5^3, 1/b/5^2, 2/b/5^1, 3/a/5^0} {
+\node[draw=bxmain, thick, fill=bxmain!8, rounded corners=3pt, minimum width=1.1cm, minimum height=0.55cm, font=\small\bfseries, text=bxmain] (d\i) at (\i*1.55, 0) {$\ch$};
+\node[font=\scriptsize, ramiOrange] at (\i*1.55, -0.5) {$\w$};
+}
+\draw[<->, very thick, bxaccent] (d0.north) to[out=38, in=142] node[above=3pt, font=\scriptsize\bfseries, bxaccent] {$5^3+1=126$} (d3.north);
+\draw[<->, thick, ramiGreen!80!black] (d1.north) to[out=20, in=160] node[above=1pt, font=\scriptsize\bfseries, ramiGreen!80!black, fill=white, inner sep=1pt] {$30$} (d2.north);
+\end{tikzpicture}
+\end{figltr}
+\textbf{2.} في الأساس $5$: $N = 126a + 30b = 6(21a + 5b)$، فهو مضاعف لـ $6$ دوماً!
+\begin{itemize}
+\item \textbf{$12 \mid N$:} يكافئ $2 \mid (21a+5b) \iff 2 \mid (a+b)$ ($a, b$ من نفس الشفعية).
+لفردية $a \in \{1,3\}$ و $b \in \{1,3\}$: $2 \times 2 = 4$ أعداد؛ ولزوجية $a \in \{2,4\}$ و $b \in \{0,2,4\}$: $2 \times 3 = 6$ أعداد. المجموع $\mathbf{10}$ أعداد.
+\item \textbf{$24 \mid N$:} يكافئ $4 \mid (21a+5b) \iff 4 \mid (a+b)$ (لأن $21 \equiv 5 \equiv 1\,[4]$).
+الأزواج $(a,b)$ الممكنة لـ $a+b \in \{4, 8\}$ هي: $(1,3), (2,2), (3,1), (4,0), (4,4)$، أي $\mathbf{5}$ أعداد فقط!
+\end{itemize}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][عكس الأرقام بين الأساسين 6 و 9]
+عيّن جميع الأعداد الطبيعية $N$ التي تُكتب $\overline{abc}^{(6)}$ في الأساس $6$ وتُكتب $\overline{cba}^{(9)}$ في الأساس $9$ ($a \neq 0,\; c \neq 0$).
+\begin{solution}
+لدينا $a, c \in \{1,2,3,4,5\}$ و $b \in \{0,1,2,3,4,5\}$. بنشر المساواة:
+\begin{align*}
+36a + 6b + c &= 81c + 9b + a \\
+35a - 80c &= 3b \iff \mathbf{3b = 5(7a - 16c)}
+\end{align*}
+بما أن $5 \mid 3b$ و $\mathrm{PGCD}(5,3)=1$، فإن $5 \mid b \implies \mathbf{b \in \{0, 5\}}$:
+\begin{itemize}
+\item \textbf{لو كان $b = 0$:} $7a = 16c \implies 7 \mid c$، مستحيل لأن $1 \le c \le 5$.
+\item \textbf{إذا كان $b = 5$:} $7a - 16c = 3$. نختبر $c \in \{1,\dots,5\}$: فقط $c=2$ يعطي $7a = 35 \implies \mathbf{a = 5}$ (لأن $c \ge 3 \implies 7a \ge 51 > 35$).
+\end{itemize}
+يوجد عدد وحيد هو: $N = \overline{552}^{(6)} = \overline{255}^{(9)} = \mathbf{212}$.
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

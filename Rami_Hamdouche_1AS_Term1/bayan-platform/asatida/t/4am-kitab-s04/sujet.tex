@@ -1,0 +1,548 @@
+% مكتبة البيان للمواضيع — سلسلة تمارين — صرّف بـ XeLaTeX
+\documentclass[serie,colonnes]{bayan-exam}
+\theme[C8892B]{14365D}
+
+\etablissement{متوسطة ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{السنة الرابعة متوسط}
+\axe{الحساب المثلثي في المثلث القائم}
+\titre{السلسلة 04: الحساب المثلثي في المثلث القائم}
+
+\begin{document}
+\entete
+
+\souspartie{أولاً: التمارين}
+
+\begin{exercice}[][عكسية فيثاغورس والنسب المثلثية]
+$EFG$ مثلث حيث: $EF = 3{,}7\text{ cm}$ ؛ $EG = 3{,}5\text{ cm}$ ؛ $FG = 1{,}2\text{ cm}$.
+\begin{questions}
+\item أثبت أنّ المثلث $EFG$ قائم.
+\item احسب كلاً من $\cos\widehat{FEG}$ ، $\sin\widehat{FEG}$ ، $\tan\widehat{FEG}$.
+\end{questions}
+\begin{solution}
+\khatwa{1. إثبات أنّ المثلث $EFG$ قائم}
+أطول ضلع في المثلث $EFG$ هو $[EF]$. نحسب كل طرف على حدة:
+\begin{align*}
+EF^2 &= 3{,}7^2 = 13{,}69\\
+EG^2 + FG^2 &= 3{,}5^2 + 1{,}2^2\\
+&= 12{,}25 + 1{,}44 = 13{,}69
+\end{align*}
+بما أنّ $EF^2 = EG^2 + FG^2$، فحسب الخاصية العكسية لمبرهنة فيثاغورس، المثلث $EFG$ \textbf{قائم في $G$}.
+\khatwa{2. حساب النسب المثلثية للزاوية $\widehat{FEG}$}
+في المثلث $EFG$ القائم في $G$، الوتر هو $[EF]$، والمجاور للزاوية $\widehat{FEG}$ هو $[EG]$، والمقابل لها هو $[FG]$:
+\begin{align*}
+\cos\widehat{FEG} &= \frac{EG}{EF} = \frac{3{,}5}{3{,}7} = \frac{35}{37} \approx 0{,}946\\
+\sin\widehat{FEG} &= \frac{FG}{EF} = \frac{1{,}2}{3{,}7} = \frac{12}{37} \approx 0{,}324\\
+\tan\widehat{FEG} &= \frac{FG}{EG} = \frac{1{,}2}{3{,}5} = \frac{12}{35} \approx 0{,}343
+\end{align*}
+\tahaqquq{$\left(\frac{35}{37}\right)^2 + \left(\frac{12}{37}\right)^2 = \frac{1225 + 144}{1369} = 1$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][النسب المثلثية وقيس الزاويتين]
+$ABC$ مثلث قائم في $A$ حيث: $AB = 12\text{ cm}$ ؛ $BC = 13\text{ cm}$.
+\begin{questions}
+\item احسب الطول $AC$.
+\item احسب $\cos\widehat{B}$ ، $\sin\widehat{B}$ ، $\tan\widehat{B}$ ، $\cos\widehat{C}$ ، $\sin\widehat{C}$ ، $\tan\widehat{C}$.
+\item احسب بالتدوير إلى الوحدة من الدرجة قيس الزاويتين $\widehat{B}$ و $\widehat{C}$.
+\end{questions}
+\begin{solution}
+\khatwa{1. حساب الطول $AC$}
+في المثلث $ABC$ القائم في $A$، حسب خاصية فيثاغورس:
+\begin{align*}
+AC^2 &= BC^2 - AB^2 = 13^2 - 12^2\\
+     &= 169 - 144 = 25 \implies AC = 5\text{ cm}
+\end{align*}
+\khatwa{2. حساب النسب المثلثية للزاويتين $\widehat{B}$ و $\widehat{C}$}
+\begin{align*}
+\cos\widehat{B} &= \frac{12}{13} \approx 0{,}923 &
+\sin\widehat{B} &= \frac{5}{13} \approx 0{,}385\\
+\tan\widehat{B} &= \frac{5}{12} \approx 0{,}417 &
+\cos\widehat{C} &= \frac{5}{13} \approx 0{,}385\\
+\sin\widehat{C} &= \frac{12}{13} \approx 0{,}923 &
+\tan\widehat{C} &= \frac{12}{5} = 2{,}4
+\end{align*}
+\khatwa{3. تعيين قيس الزاويتين بالتدوير إلى الوحدة}
+باستعمال الآلة الحاسبة (في الوضع \textenglish{DEG}):
+\[
+\cos\widehat{B} = \frac{12}{13} \implies \widehat{B} \approx 22{,}62^\circ \approx 23^\circ
+\]
+وبما أنّ الزاويتين $\widehat{B}$ و $\widehat{C}$ متتامتان ($\widehat{B} + \widehat{C} = 90^\circ$):
+\[
+\widehat{C} = 90^\circ - 22{,}62^\circ \approx 67{,}38^\circ \approx 67^\circ
+\]
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][حساب النسب المثلثية والزاوية]
+$MNP$ مثلث قائم في $M$ حيث: $MN = 4\text{ cm}$ ؛ $NP = 5\text{ cm}$.
+\begin{questions}
+\item احسب $\cos\widehat{MNP}$ ، $\sin\widehat{MNP}$ ، $\tan\widehat{MNP}$.
+\item احسب بالتدوير إلى الوحدة من الدرجة قيس الزاوية $\widehat{MNP}$.
+\end{questions}
+\begin{solution}
+\khatwa{1. حساب $MP$ ثم النسب المثلثية}
+في المثلث $MNP$ القائم في $M$، الوتر هو $[NP] = 5\text{ cm}$. حسب فيثاغورس:
+\begin{align*}
+MP^2 &= NP^2 - MN^2 = 5^2 - 4^2 = 9\\
+&\implies MP = 3\text{ cm}
+\end{align*}
+ومنه النسب المثلثية للزاوية $\widehat{MNP}$:
+\begin{align*}
+\cos\widehat{MNP} &= \frac{MN}{NP} = \frac{4}{5} = 0{,}8\\
+\sin\widehat{MNP} &= \frac{MP}{NP} = \frac{3}{5} = 0{,}6\\
+\tan\widehat{MNP} &= \frac{MP}{MN} = \frac{3}{4} = 0{,}75
+\end{align*}
+\khatwa{2. تعيين قيس الزاوية $\widehat{MNP}$}
+\[
+\cos\widehat{MNP} = 0{,}8 \implies \widehat{MNP} \approx 36{,}87^\circ \approx 37^\circ
+\]
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][إنشاء زاوية علم جيبها]
+أنشئ بدون استعمال منقلة، زاوية بحيث جيبها يساوي $0{,}8$.\par
+عيّن قيس هذه الزاوية (بالحاسبة وبالمنقلة)، وتُدوّر النتيجة إلى الدرجة.
+\begin{solution}
+\khatwa{1. كتابة النسبة على شكل كسر وتحليل الأضلاع}
+لدينا $\sin x = 0{,}8 = \dfrac{8}{10} = \dfrac{4}{5}$.\par
+نريد إنشاء مثلث $ABC$ قائم في $A$ بحيث $\sin\widehat{C} = \dfrac{AB}{BC} = \dfrac{4}{5}$، أي الضلع المقابل $AB = 4\text{ cm}$ والوتر $BC = 5\text{ cm}$.
+\khatwa{2. خطوات الإنشاء بالمسطرة والمدور}
+\begin{enumerate}
+\item نرسم زاوية قائمة $\widehat{CAB}$ رأسها $A$.
+\item نعيّن على أحد ضلعيها النقطة $B$ حيث $AB = 4\text{ cm}$.
+\item نفتح المدور على طول $5\text{ cm}$، نضع الإبرة في $B$ ونرسم قوساً يقطع الضلع الثاني للزاوية القائمة في $C$.
+\item الزاوية المطلوبة هي $\widehat{ACB}$، لأنّ $\sin\widehat{ACB} = \dfrac{4}{5} = 0{,}8$.
+\end{enumerate}
+بالحاسبة نجد: $\sin^{-1}(0{,}8) \approx 53{,}13^\circ \approx 53^\circ$، وبالمنقلة نتحقق أنّ $\widehat{C} \approx 53^\circ$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.68,line cap=round]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (4,0);
+  \coordinate (C) at (0,3);
+  \fill[ramiTeal!12] (A)--(B)--(C)--cycle;
+  \draw[ramiNavy,thick] (0,3.8)--(A)--(4.6,0);
+  \draw[ramiNavy,thick] (B)--(C);
+  \draw[ramiRed,dashed] (B) ++(135:5) arc (135:151:5);
+  \rRight{C}{A}{B}
+  \draw[ramiRed,thick] (C) ++(-90:0.7) arc (-90:-36.9:0.7);
+  \node[below left,font=\footnotesize\bfseries] at (A) {$A$};
+  \node[below,font=\footnotesize\bfseries] at (B) {$B$};
+  \node[left,font=\footnotesize\bfseries] at (C) {$C$};
+  \node[below,font=\scriptsize] at (2,0) {$4\text{ cm}$};
+  \node[above right,font=\scriptsize] at (2,1.5) {$5\text{ cm}$};
+  \node[font=\scriptsize\bfseries,ramiRed] at (0.55,1.95) {$x$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][برهان علاقة مترية بجيب التمام (BEM 2011)]
+$ABC$ مثلث قائم الزاوية في $A$. $[AH]$ الارتفاع المتعلق بالوتر $[BC]$.\par
+بيّن أنّ: $AB^2 = BH \times BC$ (يمكنك الاعتماد على $\cos\widehat{ABC}$ في كل من المثلثين $ABC$ و $ABH$).
+\begin{solution}
+\limadha{الزاوية $\widehat{ABC}$ مشتركة بين المثلثين القائمين $ABC$ و $ABH$؛ وبحساب $\cos\widehat{ABC}$ مرّتين نربط بين الوتر $BC$، والضلع $AB$، والجزء $BH$ دون الحاجة لأي أطوال عددية!}
+\khatwa{1. التعبير عن $\cos\widehat{ABC}$ في المثلثين القائمين}
+\begin{itemize}
+\item في المثلث $ABC$ القائم في $A$:
+\[
+\cos\widehat{ABC} = \frac{AB}{BC} \qquad\text{\textbf{(1)}}
+\]
+\item في المثلث $ABH$ القائم في $H$ (لأنّ $[AH]$ ارتفاع):
+\[
+\cos\widehat{ABC} = \frac{BH}{AB} \qquad\text{\textbf{(2)}}
+\]
+\end{itemize}
+\khatwa{2. المساواة والجداء المتصالب}
+من \textbf{(1)} و \textbf{(2)} نستنتج:
+\[
+\frac{AB}{BC} = \frac{BH}{AB} \implies AB^2 = BH \times BC
+\]
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.75,line cap=round]
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (4.5,0);
+  \coordinate (A) at (1.3,2.04);
+  \coordinate (H) at (1.3,0);
+  \draw[ramiNavy,thick] (B)--(C)--(A)--cycle;
+  \draw[ramiRed,dashed,thick] (A)--(H);
+  \rRight{C}{A}{B} \rRight{A}{H}{B}
+  \draw[ramiTeal,thick] (B) ++(0:0.55) arc (0:57.5:0.55);
+  \node[above,font=\footnotesize\bfseries] at (A) {$A$};
+  \node[below left,font=\footnotesize\bfseries] at (B) {$B$};
+  \node[below right,font=\footnotesize\bfseries] at (C) {$C$};
+  \node[below,font=\footnotesize\bfseries] at (H) {$H$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][طالس والظلّ لحساب طول وزاوية (BEM 2013)]
+$ABC$ مثلث قائم في $B$ حيث: $AB = 4\text{ cm}$ و $CB = 8\text{ cm}$.\par
+لتكن $M$ نقطة من $[BC]$ حيث $BM = \dfrac{BC}{4}$، المستقيم $(\Delta)$ العمودي على $(BC)$ في النقطة $M$ يقطع $[AC]$ في النقطة $H$.
+\begin{questions}
+\item احسب الطول $MH$.
+\item احسب $\tan\widehat{AMB}$ واستنتج قيس الزاوية $\widehat{AMB}$ بالتدوير إلى الدرجة.
+\end{questions}
+\begin{solution}
+\khatwa{1. حساب الطول $MH$}
+لدينا $BM = \dfrac{BC}{4} = \dfrac{8}{4} = 2\text{ cm}$، ومنه:
+\[
+CM = CB - BM = 8 - 2 = 6\text{ cm}
+\]
+بما أنّ $(MH) \perp (BC)$ و $(AB) \perp (BC)$، فإنّ $(MH) \parallel (AB)$.\par
+بتطبيق خاصية طالس في المثلث $CBA$:
+\begin{align*}
+\frac{CM}{CB} &= \frac{MH}{AB} \implies \frac{6}{8} = \frac{MH}{4}\\
+\implies MH &= \frac{6 \times 4}{8} = 3\text{ cm}
+\end{align*}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.62,line cap=round]
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (5.6,0);
+  \coordinate (A) at (0,2.8);
+  \coordinate (M) at (1.4,0);
+  \coordinate (H) at (1.4,2.1);
+  \draw[ramiNavy,thick] (B)--(C)--(A)--cycle;
+  \draw[ramiTeal,thick] (M)--(H);
+  \draw[ramiRed,dashed] (A)--(M);
+  \rRight{A}{B}{C} \rRight{H}{M}{C}
+  \node[below left,font=\footnotesize\bfseries] at (B) {$B$};
+  \node[below right,font=\footnotesize\bfseries] at (C) {$C$};
+  \node[above left,font=\footnotesize\bfseries] at (A) {$A$};
+  \node[below,font=\footnotesize\bfseries] at (M) {$M$};
+  \node[above right,font=\footnotesize\bfseries] at (H) {$H$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\khatwa{2. حساب $\tan\widehat{AMB}$ واستنتاج قيس $\widehat{AMB}$}
+في المثلث $ABM$ القائم في $B$:
+\[
+\tan\widehat{AMB} = \frac{AB}{BM} = \frac{4}{2} = 2
+\]
+باستعمال الحاسبة ($\tan^{-1}(2)$):
+\[
+\widehat{AMB} \approx 63{,}43^\circ \approx 63^\circ
+\]
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][شبه منحرف قائم والحساب المثلثي (BEM 2014)]
+الشكل $ABCD$ شبه منحرف قائم في $B$، فيه $\widehat{ACB} = 25^\circ$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.72,line cap=round]
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (5.5,0);
+  \coordinate (A) at (0,2.56);
+  \coordinate (D) at (3.0,2.56);
+  \fill[ramiGray!35] (A)--(D)--(C)--cycle;
+  \draw[ramiNavy,thick] (B)--(C)--(D)--(A)--cycle;
+  \draw[ramiNavy,thick] (A)--(C);
+  \rRight{A}{B}{C} \rRight{B}{A}{D}
+  \draw[ramiRed,thick] (C) ++(180:0.85) arc (180:155:0.85);
+  \node[font=\scriptsize\bfseries,ramiRed] at (4.15,0.28) {$25^\circ$};
+  \node[above left,font=\footnotesize\bfseries] at (A) {$A$};
+  \node[below left,font=\footnotesize\bfseries] at (B) {$B$};
+  \node[below right,font=\footnotesize\bfseries] at (C) {$C$};
+  \node[above right,font=\footnotesize\bfseries] at (D) {$D$};
+  \node[above,font=\scriptsize\bfseries,ramiRed] at (1.5,2.6) {$12\text{ m}$};
+  \node[below,font=\scriptsize\bfseries,ramiRed] at (2.75,-0.05) {$22\text{ m}$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{questions}
+\item احسب الطول $AB$ بالتدوير إلى الوحدة (استعن بـ: $\tan\widehat{ACB}$).
+\item احسب مساحة كلّ من شبه المنحرف $ABCD$ والمثلث $ABC$، ثم استنتج مساحة الجزء المظلّل.\par
+تُعطى مساحة شبه المنحرف:
+\[
+\frac{(\text{القاعدة الكبرى} + \text{القاعدة الصغرى}) \times \text{الارتفاع}}{2}
+\]
+\end{questions}
+\begin{solution}
+\khatwa{1. حساب الطول $AB$ بالتدوير إلى الوحدة}
+في المثلث $ABC$ القائم في $B$:
+\[
+\tan\widehat{ACB} = \frac{AB}{BC} \implies \tan 25^\circ = \frac{AB}{22}
+\]
+ومنه:
+\begin{align*}
+AB &= 22 \times \tan 25^\circ \approx 22 \times 0{,}4663\\
+   &\approx 10{,}26\text{ m} \approx 10\text{ m}
+\end{align*}
+\khatwa{2. حساب المساحات واستنتاج مساحة الجزء المظلّل}
+باستعمال القيمة المدوّرة $AB = 10\text{ m}$ كما في الحلّ الرسمي لشهادة \textenglish{BEM}:
+\begin{itemize}
+\item مساحة شبه المنحرف $ABCD$:
+\begin{align*}
+\mathcal{A}_{ABCD} &= \frac{(BC + AD) \times AB}{2}\\
+  &= \frac{(22 + 12) \times 10}{2} = 170\text{ m}^2
+\end{align*}
+\item مساحة المثلث القائم $ABC$:
+\[
+\mathcal{A}_{ABC} = \frac{22 \times 10}{2} = 110\text{ m}^2
+\]
+\item مساحة الجزء المظلّل ($ADC$):
+\[
+\mathcal{A}_{ADC} = 170 - 110 = 60\text{ m}^2
+\]
+\end{itemize}
+\tariqaukhra{مساحة المثلث $ADC$ مباشرةً: قاعدته $AD = 12\text{ m}$ وارتفاعه $AB \approx 10\text{ m}$، ومنه $\mathcal{A}_{ADC} = \dfrac{12 \times 10}{2} = 60\text{ m}^2$.}
+\begin{masyada}[القيمة المدوّرة أم المضبوطة؟]
+في هذا التمرين طلب السؤال (1) صراحةً تدوير $AB$ إلى الوحدة ($10\text{ m}$) ثم توظيفه في السؤال (2)، لذا اعتُمدت النتيجة $60\text{ m}^2$ (بينما تعطي القيمة غير المدوّرة $10{,}26\text{ m}$ مساحةً تساوي $61{,}55\text{ m}^2$).
+\end{masyada}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][عكسية فيثاغورس والارتفاع (BEM 2018)]
+(وحدة الطول هي $\text{cm}$). $TIC$ مثلث فيه: $CI = 13$ ؛ $TI = 5$ ؛ $TC = 12$.
+\begin{questions}
+\item بيّن أنّ المثلث $TIC$ قائم ثم احسب مساحته.
+\item لتكن $H$ المسقط العمودي للنقطة $T$ على الضلع $[CI]$. احسب الطول $TH$ بالتدوير إلى $0{,}1$.
+\end{questions}
+\begin{solution}
+\khatwa{1. إثبات أنّ المثلث $TIC$ قائم وحساب مساحته}
+أطول ضلع هو $[CI] = 13\text{ cm}$. نحسب:
+\begin{align*}
+CI^2 &= 13^2 = 169\\
+TI^2 + TC^2 &= 5^2 + 12^2 = 25 + 144 = 169
+\end{align*}
+بما أنّ $CI^2 = TI^2 + TC^2$، فحسب الخاصية العكسية لفيثاغورس المثلث $TIC$ \textbf{قائم في $T$}.\par
+مساحته:
+\[
+\mathcal{A}_{TIC} = \frac{TI \times TC}{2} = \frac{5 \times 12}{2} = 30\text{ cm}^2
+\]
+\khatwa{2. حساب الارتفاع $TH$ بالتدوير إلى $0{,}1$}
+نعبر عن مساحة المثلث $TIC$ باستعمال الوتر $[CI]$ والارتفاع المتعلق به $[TH]$:
+\begin{align*}
+\mathcal{A}_{TIC} &= \frac{CI \times TH}{2} \implies 30 = \frac{13 \times TH}{2}\\
+\implies TH &= \frac{60}{13} \approx 4{,}615\text{ cm} \approx 4{,}6\text{ cm}
+\end{align*}
+\tariqaukhra{بالحساب المثلثي: في $\triangle TIC$ لدينا $\sin\widehat{TIC} = \dfrac{12}{13}$؛ وفي $\triangle THI$ القائم في $H$: $TH = 5 \times \dfrac{12}{13} = \dfrac{60}{13} \approx 4{,}6\text{ cm}$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الجيب وفيثاغورس وطالس (BEM 2019)]
+$RST$ مثلث قائم في $R$ حيث: $\sin\widehat{RTS} = 0{,}8$ و $RS = 8\text{ cm}$.
+\begin{questions}
+\item احسب الطولين $ST$ و $TR$.
+\item لتكن $M$ نقطة من $[TR]$ حيث $TM = 4\text{ cm}$، المستقيم $(\Delta)$ العمودي على $(TR)$ في النقطة $M$ يقطع $[TS]$ في النقطة $N$. احسب الطول $MN$ بالتدوير إلى الوحدة من السنتيمتر.
+\end{questions}
+\begin{solution}
+\khatwa{1. حساب الطولين $ST$ و $TR$}
+في المثلث $RST$ القائم في $R$:
+\begin{align*}
+\sin\widehat{RTS} &= \frac{RS}{ST} \implies 0{,}8 = \frac{8}{ST}\\
+\implies ST &= \frac{8}{0{,}8} = 10\text{ cm}
+\end{align*}
+وبتطبيق خاصية فيثاغورس في المثلث $RST$ القائم في $R$:
+\begin{align*}
+TR^2 &= ST^2 - RS^2 = 10^2 - 8^2 = 36\\
+\implies TR &= 6\text{ cm}
+\end{align*}
+\khatwa{2. حساب الطول $MN$ بالتدوير إلى الوحدة}
+لدينا $(MN) \perp (TR)$ و $(RS) \perp (TR)$، إذن $(MN) \parallel (RS)$.\par
+بتطبيق خاصية طالس في المثلث $TRS$ ($M \in [TR]$، $N \in [TS]$):
+\begin{align*}
+\frac{TM}{TR} &= \frac{MN}{RS} \implies \frac{4}{6} = \frac{MN}{8}\\
+\implies MN &= \frac{32}{6} = \frac{16}{3} \approx 5{,}33\text{ cm} \approx 5\text{ cm}
+\end{align*}
+\tariqaukhra{في $\triangle RST$ لدينا $\tan\widehat{RTS} = \dfrac{4}{3}$؛ وفي $\triangle TMN$ القائم في $M$: $MN = 4 \times \dfrac{4}{3} = \dfrac{16}{3} \approx 5\text{ cm}$.}
+\end{solution}
+\end{exercice}
+
+\souspartie{ثانياً: الوضعيات الإدماجية}
+
+\begin{exercice}[][قياس ارتفاع مقام الشهيد]
+يريد أمجد قياس ارتفاع المعلم التاريخي «مقام الشهيد» المتواجد بالجزائر العاصمة.\par
+لإنجاز هذه المهمة، استعان بعمود كهربائي طوله $2{,}30\text{ m}$ ووقف في مكان حيث يشاهد قمّة العمود الكهربائي وقمّة «مقام الشهيد».
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.86,line cap=round]
+  \coordinate (O) at (6.8,0);
+  \coordinate (Lbase) at (5.0,0);
+  \coordinate (Ltop) at (5.0,1.17);
+  \coordinate (Mbase) at (0.8,0);
+  \coordinate (Mtop) at (0.8,3.9);
+  % سطح الأرض
+  \draw[ramiBlue,dotted,line width=1.1pt] (0,0)--(7.2,0);
+  % رسم مبسط لمقام الشهيد
+  \fill[ramiGray!30] (0.35,0) .. controls (0.45,2.2) and (0.65,3.3) .. (0.8,3.9)
+    .. controls (0.95,3.3) and (1.15,2.2) .. (1.25,0) -- cycle;
+  \draw[ramiGray!80,thick] (0.35,0) .. controls (0.45,2.2) and (0.65,3.3) .. (0.8,3.9)
+    .. controls (0.95,3.3) and (1.15,2.2) .. (1.25,0);
+  \draw[ramiRed,<->,thick] (0.8,0)--(0.8,3.9);
+  % العمود الكهربائي
+  \draw[ramiNavy,line width=1.5pt] (Lbase)--(Ltop);
+  \fill[ramiGold] (Ltop) circle (2.5pt);
+  \node[above left,font=\scriptsize,ramiNavy] at (5.0,0.55) {$2{,}30\text{ m}$};
+  % خط البصر المستقيم
+  \draw[ramiBlue,dotted,line width=1.1pt] (O)--(Mtop);
+  % علامات التعامد والزاوية x
+  \rRight{Mtop}{Mbase}{O} \rRight{Ltop}{Lbase}{O}
+  \draw[ramiRed,thick] (O) ++(180:0.55) arc (180:147:0.55);
+  \node[font=\scriptsize\bfseries,ramiRed] at (6.05,0.22) {$x$};
+  % الأسهم الأفقية للأبعاد
+  \draw[ramiRed,<->,thick] (0.8,-0.45)--(5.0,-0.45) node[midway,below,font=\scriptsize\bfseries] {$95{,}55\text{ m}$};
+  \draw[ramiRed,<->,thick] (5.0,-0.45)--(6.8,-0.45) node[midway,below,font=\scriptsize\bfseries] {$2{,}45\text{ m}$};
+  \fill[ramiNavy] (O) circle (2pt);
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{questions}
+\item ساعد أمجد على إيجاد ارتفاع هذا المقام.
+\item عيّن قيس الزاوية $x$ المحدّدة على الشكل (يُعطى المدوّر إلى الدرجة للزاوية $x$).
+\end{questions}
+\begin{solution}
+\limadha{لإيجاد ارتفاع المعلم بدقة تامة دون أي خطأ تقريب، نطبّق خاصية طالس مباشرةً في السؤال (1) بدلاً من حساب الزاوية $x$ أولاً!}
+\khatwa{1. حساب ارتفاع مقام الشهيد $H$ بخاصية طالس}
+العمود الكهربائي ومقام الشهيد عموديان على سطح الأرض الأفقي، إذن هما متوازيان. وبما أنّ النقط الثلاث (عين الراصد، قمّة العمود، قمّة المقام) في استقامية، فبتطبيق خاصية طالس:
+\[
+\frac{2{,}30}{H} = \frac{2{,}45}{95{,}55 + 2{,}45} = \frac{2{,}45}{98}
+\]
+بالتبسيط نلاحظ أنّ $98 \div 2{,}45 = 40$، ومنه:
+\[
+\frac{2{,}30}{H} = \frac{1}{40} \implies H = 2{,}30 \times 40 = 92\text{ m}
+\]
+\khatwa{2. تعيين قيس الزاوية $x$ بالتدوير إلى الدرجة}
+في المثلث القائم الصغير الذي شكّله العمود الكهربائي وسطح الأرض:
+\begin{align*}
+\tan x &= \frac{2{,}30}{2{,}45} = \frac{46}{49} \approx 0{,}9388\\
+\implies x &\approx 43{,}19^\circ \approx 43^\circ
+\end{align*}
+\tahaqquq{ارتفاع مقام الشهيد الحقيقي بالجزائر العاصمة هو فعلاً $92\text{ m}$، ويمكن التحقق باستعمال $H = 98\tan x \approx 98\times\frac{46}{49} = 92\text{ m}$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][إنقاذ وإطفاء حريق (الحماية المدنية)]
+الصورة المقابلة تمثل عملية إطفاء لحريق وإنقاذ لمواطنين محاصرين فوق العمارة؛ طول حبل الإنقاذ $32\text{ m}$ والزاوية التي يصنعها حبل الإنقاذ مع الأفق $44^\circ$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.84,line cap=round]
+  % سطح الأرض
+  \draw[ramiNavy,thick] (-0.3,0)--(8.4,0);
+  % العمارة (يسار)
+  \fill[ramiGold!32] (0,0) rectangle (2.2,4.4);
+  \draw[ramiOrange!85!black,thick] (0,0) rectangle (2.2,4.4);
+  \foreach \y in {1.2,2.2,3.2} {
+    \fill[ramiGreen!60!black] (0.35,\y) rectangle (0.9,\y+0.55);
+    \fill[ramiGreen!60!black] (1.3,\y) rectangle (1.85,\y+0.55);
+  }
+  \fill[ramiOrange!70!black] (0.85,0) rectangle (1.4,0.75);
+  % شاحنة الإطفاء (يمين)
+  \fill[ramiRed!85!black,rounded corners=2pt] (4.8,0.22) rectangle (8.3,0.75);
+  \fill[ramiRed!85!black,rounded corners=2pt] (6.85,0.22) rectangle (8.15,1.25);
+  \fill[ramiBlue!25] (6.95,0.78) rectangle (7.45,1.14);
+  \fill[ramiNavy] (5.55,0.22) circle (0.22) (7.6,0.22) circle (0.22);
+  \node[white,font=\scriptsize\bfseries] at (5.8,0.48) {\RL{الحماية المدنية}};
+  % خط سطح الشاحنة الأفقي (y=0.75)
+  \draw[ramiGray,dashed,thick] (2.2,0.75)--(6.3,0.75);
+  \draw[ramiNavy,<->,dotted,thick] (2.4,0)--(2.4,0.75) node[midway,right,font=\scriptsize\bfseries] {$2\text{ m}$};
+  \coordinate (rrP1_1) at (2.2,4.4); \coordinate (rrP1_2) at (2.2,0.75); \coordinate (rrP1_3) at (4.8,0.75); \rRight{rrP1_1}{rrP1_2}{rrP1_3}
+  \node[below,font=\scriptsize\bfseries,ramiNavy] at (3.55,0.72) {$21\text{ m}$};
+  % السلم (من (4.8,0.75) إلى (2.2,2.55))
+  \draw[ramiGray!80!black,line width=1.6pt] (4.8,0.75) -- node[below,sloped,pos=0.55,font=\scriptsize\bfseries,ramiNavy] {\RL{سلم : $25\text{ m}$}} (2.2,2.55);
+  \draw[ramiTeal,thick] (4.8,0.75) ++(180:0.7) arc (180:145.3:0.7);
+  \node[font=\scriptsize\bfseries,ramiTeal] at (3.92,0.98) {$\alpha$};
+  % حبل الإنقاذ (من (6.15,0.75) إلى (2.2,4.4))
+  \draw[ramiRed,line width=1.3pt] (6.15,0.75) -- node[above,sloped,pos=0.52,font=\scriptsize\bfseries,ramiRed] {\RL{حبل الإنقاذ : $32\text{ m}$}} (2.2,4.4);
+  \draw[ramiRed,thick] (6.15,0.75) ++(180:0.62) arc (180:137.3:0.62);
+  \node[font=\scriptsize\bfseries,ramiRed] at (5.25,1.02) {$44^\circ$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{questions}
+\item احسب ارتفاع العمارة بالتدوير إلى الوحدة، حيث ارتفاع الشاحنة عن الأرض $2\text{ m}$.
+\item كما مبيّن لك في الشكل، طول السلّم $25\text{ m}$ وبُعد الشاحنة عن العمارة $21\text{ m}$، أوجد قيس الزاوية $\alpha$ التي يصنعها السلّم مع الأفق مدوّراً إلى الوحدة.
+\end{questions}
+\begin{solution}
+\khatwa{1. حساب ارتفاع العمارة بالتدوير إلى الوحدة}
+نحسب أولاً الارتفاع $h$ فوق مستوى سطح الشاحنة باستعمال الجيب في المثلث القائم الذي وتره حبل الإنقاذ ($32\text{ m}$):
+\begin{align*}
+\sin 44^\circ &= \frac{h}{32} \implies h = 32 \times \sin 44^\circ\\
+&\approx 32 \times 0{,}69466 \approx 22{,}23\text{ m}
+\end{align*}
+نضيف ارتفاع الشاحنة عن الأرض ($2\text{ m}$) لإيجاد الارتفاع الكلي للعمارة $H$:
+\[
+H = h + 2 \approx 22{,}23 + 2 = 24{,}23\text{ m} \approx 24\text{ m}
+\]
+\begin{masyada}[نسيان ارتفاع الشاحنة!]
+يُخطئ كثير من التلاميذ فيتوقفون عند $h \approx 22\text{ m}$ وينسون إضافة ارتفاع الشاحنة $2\text{ m}$؛ اقرأ المعطيات والأبعاد المرسومة في الشكل بعناية!
+\end{masyada}
+\khatwa{2. إيجاد قيس الزاوية $\alpha$ التي يصنعها السلّم مع الأفق}
+في المثلث القائم الذي وتره السلّم ($25\text{ m}$) والضلع المجاور للزاوية $\alpha$ يساوي $21\text{ m}$:
+\[
+\cos\alpha = \frac{21}{25} = 0{,}84 \implies \alpha \approx 32{,}86^\circ \approx 33^\circ
+\]
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][شراع السفينة الصغيرة]
+المخطط المقابل يمثّل وجهاً جانبياً لسفينة شراعية صغيرة؛ نريد دراسة شراع هذه السفينة الذي هو على شكل مثلث $ABC$ قائم في $A$ وهو مثبّت بعمود $[CB]$ على سطح السفينة عند النقطة $C$، المستقيمان $(CB)$ و $(IA)$ متعامدان، وبحيث $AB = 1{,}5\text{ m}$ و $CA = 2\text{ m}$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.88,line cap=round,line join=round]
+  % الأمواج الزرقاء
+  \fill[ramiTeal!22] (-0.3,-0.1) rectangle (5.6,0.55);
+  \draw[ramiTeal,thick] (-0.3,0.55) sin (0.4,0.68) cos (1.1,0.55) sin (1.8,0.42) cos (2.5,0.55) sin (3.2,0.68) cos (3.9,0.55) sin (4.6,0.42) cos (5.6,0.55);
+  % هيكل السفينة الخشبي
+  \fill[ramiOrange!55!brown] (0.5,1.3) -- (5.0,1.3) -- (4.55,0.55) -- (1.1,0.55) -- cycle;
+  \draw[ramiNavy,thick] (0.5,1.3) -- (5.0,1.3) -- (4.55,0.55) -- (1.1,0.55) -- cycle;
+  % الشراع ABC (إحداثيات دقيقة متعامدة في A و I)
+  \coordinate (C) at (4.0,1.3);
+  \coordinate (B) at (4.0,4.55);
+  \coordinate (I) at (4.0,3.38);
+  \coordinate (A) at (2.44,3.38);
+  \fill[ramiGold!28] (A)--(B)--(C)--cycle;
+  \draw[ramiNavy,line width=1.1pt] (A)--(B)--(C)--cycle;
+  \draw[ramiRed,thick] (A)--(I);
+  \draw[ramiGray,thin] (B)--(0.6,1.3);
+  \rRight{B}{I}{A} \rRight{B}{A}{C}
+  \node[left,font=\footnotesize\bfseries] at (A) {$A$};
+  \node[above,font=\footnotesize\bfseries] at (B) {$B$};
+  \node[below right,font=\footnotesize\bfseries] at (C) {$C$};
+  \node[right,font=\footnotesize\bfseries] at (I) {$I$};
+  \node[font=\scriptsize\bfseries,ramiOrange!90!black] at (1.5,2.75) {\RL{شراع}};
+  \draw[->,ramiOrange!90!black,thin] (1.95,2.75)--(3.0,2.75);
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{questions}
+\item احسب ارتفاع الشراع $CB$.
+\item علماً أنّ $IC = 1{,}6\text{ m}$، احسب الطول $IA$.
+\item احسب $\cos\widehat{ICA}$، واستنتج قيس الزاوية $\widehat{ICA}$ بالتدوير إلى الوحدة.
+\end{questions}
+\begin{solution}
+\khatwa{1. حساب ارتفاع الشراع $CB$}
+في المثلث $ABC$ القائم في $A$، حسب خاصية فيثاغورس:
+\begin{align*}
+CB^2 &= AB^2 + CA^2 = 1{,}5^2 + 2^2 = 6{,}25\\
+\implies CB &= \sqrt{6{,}25} = 2{,}5\text{ m}
+\end{align*}
+\khatwa{2. حساب الطول $IA$}
+المثلث $IAC$ قائم في $I$ لأنّ $(CB) \perp (IA)$. حسب خاصية فيثاغورس:
+\begin{align*}
+IA^2 &= CA^2 - IC^2 = 2^2 - 1{,}6^2 = 1{,}44\\
+\implies IA &= 1{,}2\text{ m}
+\end{align*}
+\tariqaukhra{بمساحة $\triangle ABC$: $\dfrac{AB \times CA}{2} = \dfrac{CB \times IA}{2}$، ومنه $IA = \dfrac{1{,}5 \times 2}{2{,}5} = 1{,}2\text{ m}$.}
+\khatwa{3. حساب $\cos\widehat{ICA}$ واستنتاج قيس الزاوية $\widehat{ICA}$}
+في المثلث $IAC$ القائم في $I$:
+\[
+\cos\widehat{ICA} = \frac{IC}{CA} = \frac{1{,}6}{2} = 0{,}8
+\]
+باستعمال الآلة الحاسبة ($\cos^{-1}(0{,}8)$):
+\[
+\widehat{ICA} \approx 36{,}87^\circ \approx 37^\circ
+\]
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

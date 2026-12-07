@@ -1,0 +1,371 @@
+%%EXO points=04 title="صحيح أم خاطئ مع التبرير" idea="فحص عبارات في النهايات والتناظر والأسية والقيم الحدية"
+لكل عبارة من العبارات الآتية، اكتب «صحيحة» أو «خاطئة»،
+مع تبرير الإجابة.
+
+\begin{enumerate}
+  \item \(\displaystyle\lim_{x\to+\infty}\mathrm e^{-x}\sin x=0\).
+
+  \item المنحنى الممثل للدالة \(u\) المعرفة على
+  \(\mathbb{R}\setminus\{0\}\) بـ
+  \(u(x)=x+2+\dfrac1x\) يقبل النقطة \(I(0;1)\) مركزاً للتناظر.
+
+  \item مجموعة حلول المتراجحة
+  \(\mathrm e^{2x}-3\mathrm e^x+2\leq0\) هي \([0\,;1]\).
+
+  \item تقبل الدالة \(v\) المعرفة على \(\mathbb{R}\) بـ
+  \(v(x)=x\mathrm e^{-x}\) قيمة عظمى تساوي \(\dfrac1{\mathrm e}\).
+\end{enumerate}
+%%ENDEXO
+%%SOL
+\begin{enumerate}
+  \item \bacq{1} العبارة صحيحة. \bacmark{0,25}\par
+  لدينا
+  \(-\mathrm e^{-x}\leq\mathrm e^{-x}\sin x\leq\mathrm e^{-x}\).
+  وبما أن \(\mathrm e^{-x}\to0\) عندما \(x\to+\infty\)،
+  فالنتيجة بمبرهنة الحصر. \bacmark{0,75}
+
+  \item \bacq{1} العبارة خاطئة. \bacmark{0,25}\par
+  \(u(1)=4\) و\(u(-1)=0\). لو كانت \(I(0;1)\) مركز
+  تناظر لكان مجموع القيمتين \(2\)، لكنه يساوي \(4\).
+  \bacmark{0,75}
+
+  \item \bacq{1} العبارة خاطئة. \bacmark{0,25}\par
+  العدد \(1\) ينتمي إلى \([0\,;1]\)، لكن
+  \(\mathrm e^2-3\mathrm e+2=(\mathrm e-1)(\mathrm e-2)>0\).
+  إذن \(1\) لا يحقق المتراجحة. \bacmark{0,75}
+
+  \item \bacq{1} العبارة صحيحة. \bacmark{0,25}\par
+  \(v'(x)=(1-x)\mathrm e^{-x}\). إذن \(v\) متزايدة إلى
+  غاية \(1\)، ثم متناقصة، وقيمتها العظمى هي
+  \(v(1)=1/\mathrm e\). \bacmark{0,75}
+\end{enumerate}
+%%ENDSOL
+
+%%EXO points=04 title="قراءة بيانية وتعيين دالة أسية" idea="تعيين دالة أسية من منحناها ومقاربها ومماسها"
+الدالة العددية \(f\) معرفة وقابلة للاشتقاق على \(\mathbb{R}\).
+يمثل الشكل الآتي منحناها \((C_f)\)، ومستقيماً مقارباً له
+\((\Delta)\) عند \(+\infty\)، ومماساً \((T)\) عند النقطة
+ذات الفاصلة \(0\). النقط المعلَّمة تقع على عقد الشبكة.
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=0.95cm,y=0.9cm]
+  \draw[gray!45,dotted,step=1] (-1,0) grid (3,5);
+  \draw[->,black] (-1.65,0) -- (3.45,0) node[right] {\(x\)};
+  \draw[->,black] (0,-0.35) -- (0,5.25) node[above] {\(y\)};
+
+  \foreach \n in {-1,1,2,3}{
+    \draw (\n,-0.05) -- (\n,0.05);
+    \node[below] at (\n,-0.08) {\(\n\)};
+  }
+  \foreach \n in {1,2,3,4,5}{
+    \draw (-0.05,\n) -- (0.05,\n);
+    \node[left] at (-0.08,\n) {\(\n\)};
+  }
+  \node[below left] at (0,0) {\(O\)};
+
+  \draw[black,dashed,line width=0.8pt] (-1.4,-0.4) -- (3.2,4.2);
+  \draw[black,dotted,line width=1pt] (-1.5,2) -- (3.2,2);
+  \draw[black,line width=1.1pt,domain=-1.5:3.2,samples=160]
+    plot (\x,{\x+1+exp(-\x)});
+
+  \node[left,fill=white,inner sep=1pt] at (-0.09,2) {\(2\)};
+    \node[left,fill=white,inner sep=1pt] at (-0.09,1) {\(1\)};
+    \fill[black] (-1,0) circle (1.5pt);
+  \fill[black] (0,1) circle (1.5pt);
+  \fill[black] (0,2) circle (1.8pt);
+
+  \draw[black,line width=1.1pt] (3.85,4.55) -- (4.35,4.55);
+  \node[anchor=west] at (4.45,4.55) {\((C_f)\)};
+  \draw[black,dashed,line width=0.8pt] (3.85,3.85) -- (4.35,3.85);
+  \node[anchor=west] at (4.45,3.85) {\((\Delta)\)};
+  \draw[black,dotted,line width=1pt] (3.85,3.15) -- (4.35,3.15);
+  \node[anchor=west] at (4.45,3.15) {\((T)\)};
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{enumerate}
+  \item باستعمال الشكل:
+  \begin{enumerate}
+    \item اقرأ \(f(0)\) و\(f'(0)\).
+    \item عيّن معادلة المستقيم \((\Delta)\).
+    \item استنتج
+    \(\displaystyle\lim_{x\to+\infty}(f(x)-x)\).
+  \end{enumerate}
+
+  \item يُعلم أن \(f(x)=ax+b+c\mathrm e^{-x}\)، حيث
+  \(a\) و\(b\) و\(c\) أعداد حقيقية. عيّن هذه الأعداد.
+
+  \item ادرس اتجاه تغير \(f\) على \(\mathbb{R}\)، وحدّد
+  قيمتها الصغرى.
+\end{enumerate}
+%%ENDEXO
+%%SOL
+\begin{enumerate}
+  \item \bacq{2}
+  من النقطة المعلَّمة \(f(0)=2\). \bacmark{0,5}\par
+  المماس \((T)\) أفقي، ومنه \(f'(0)=0\). \bacmark{0,5}\par
+  يمر \((\Delta)\) بالنقطتين \((-1;0)\) و\((0;1)\)،
+  فمعادلته \(y=x+1\). \bacmark{0,5}\par
+  بما أنه مقارب عند \(+\infty\)، فإن
+  \(\displaystyle\lim_{x\to+\infty}(f(x)-x)=1\). \bacmark{0,5}
+
+  \item \bacq{1,5}
+  بما أن \(\mathrm e^{-x}\to0\) عند \(+\infty\)،
+  فالمقارب هو \(y=ax+b\). ومنه \(a=1\). \bacmark{0,5}\par
+  وبالمقارنة مع معادلة المقارب نجد \(b=1\). \bacmark{0,5}\par
+  من \(f(0)=2\) نحصل على \(b+c=2\)، ومنه \(c=1\).
+  \bacmark{0,5}
+
+  \item \bacq{0,5}
+  \(f'(x)=1-\mathrm e^{-x}\). وهي سالبة إذا \(x<0\)،
+  وموجبة إذا \(x>0\). إذن \(f\) متناقصة ثم متزايدة،
+  وقيمتها الصغرى \(f(0)=2\). \bacmark{0,5}
+\end{enumerate}
+%%ENDSOL
+
+%%EXO points=05 title="دالة ناطقة ومنحنى الدالة المرفقة" idea="دراسة دالة ناطقة وإنشاء منحنى دالة مرفقة"
+لتكن الدالة العددية \(f\) المعرفة على
+\(\mathbb{R}\setminus\{1\}\) بـ:
+\[
+  f(x)=\frac{x^2+1}{x-1}.
+\]
+و\((C_f)\) تمثيلها البياني في المستوي المنسوب إلى المعلم
+المتعامد والمتجانس \((O\,;\vec{i},\vec{j})\).
+
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item عيّن العددين الحقيقيين \(a\) و\(b\) حتى يكون
+    \(f(x)=x+1+\dfrac{a}{x-b}\) لكل \(x\neq1\).
+    \item احسب نهايات \(f\) عند \(1\) وعند \(-\infty\)
+    و\(+\infty\). استنتج المستقيمات المقاربة لـ\((C_f)\)
+    وادرس الوضع النسبي للمنحنى والمقارب المائل.
+  \end{enumerate}
+
+  \item
+  \begin{enumerate}
+    \item احسب \(f'(x)\) واكتب بسطها على شكل فرق مربعين.
+    \item ادرس اتجاه تغير \(f\)، ثم شكّل جدول تغيراتها.
+  \end{enumerate}
+
+  \item عيّن معادلة المماس لـ\((C_f)\) عند النقطة ذات
+  الفاصلة \(0\).
+
+  \item نعرّف \(h(x)=f(|x|)\).
+  \begin{enumerate}
+    \item عيّن مجموعة تعريف \(h\)، وادرس زوجيتها وقابليتها
+    للاشتقاق عند \(0\).
+    \item ارسم \((C_f)\)، ثم أنشئ منحنى \(h\) انطلاقاً منه.
+  \end{enumerate}
+\end{enumerate}
+%%ENDEXO
+%%SOL
+\begin{enumerate}
+  \item \bacq{1,75}
+  بقسمة \(x^2+1\) على \(x-1\) نجد
+  \(f(x)=x+1+\dfrac2{x-1}\). إذن \(a=2\) و\(b=1\).
+  \bacmark{0,5}\par
+  نهايتا \(f\) عند \(-\infty\) و\(+\infty\) هما على
+  الترتيب \(-\infty\) و\(+\infty\). \bacmark{0,25}\par
+  \(\displaystyle\lim_{x\to1^-}f(x)=-\infty\) و
+  \(\displaystyle\lim_{x\to1^+}f(x)=+\infty\). \bacmark{0,25}\par
+  المستقيم \(x=1\) مقارب عمودي، والمستقيم \(y=x+1\)
+  مقارب مائل عند \(-\infty\) و\(+\infty\). \bacmark{0,5}\par
+  بما أن \(f(x)-(x+1)=2/(x-1)\)، فالمنحنى تحت المقارب
+  المائل إذا \(x<1\)، وفوقه إذا \(x>1\). \bacmark{0,25}
+
+  \item \bacq{1,5}
+  \(f'(x)=\dfrac{(x-1)^2-2}{(x-1)^2}\). \bacmark{0,5}\par
+  تنعدم المشتقة عند \(x_1=1-\sqrt2\) و\(x_2=1+\sqrt2\)،
+  وتكون موجبة خارج \([x_1\,;x_2]\) وسالبة داخله، مع استثناء
+  \(x=1\). \bacmark{0,5}\par
+  \(f\) متزايدة على \(]-\infty\,;x_1]\) و\([x_2\,;+\infty[\)،
+  ومتناقصة على \([x_1\,;1[\) و\(]1\,;x_2]\)، حيث
+  \(f(x_1)=2-2\sqrt2\) و\(f(x_2)=2+2\sqrt2\). \bacmark{0,5}
+
+  \begin{center}
+  \begin{LTR}
+  \begin{tikzpicture}
+  \tkzTabInit[lgt=1.3,espcl=1.9]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.5}{$-\infty$,$x_1$,$1$,$x_2$,$+\infty$}
+  \tkzTabLine{,+,z,-,d,-,z,+,}
+  \tkzTabVar{-/$-\infty$,+/$2-2\sqrt2$,-D+/$-\infty$/$+\infty$,-/$2+2\sqrt2$,+/$+\infty$}
+\end{tikzpicture}
+  \end{LTR}
+  \end{center}
+
+  \item \bacq{0,5}
+  \(f(0)=-1\) و\(f'(0)=-1\)، لذا معادلة المماس هي
+  \(y=-x-1\). \bacmark{0,5}
+
+  \item \bacq{1,25}
+  مجموعة تعريف \(h\) هي
+  \(\mathbb{R}\setminus\{-1;1\}\). \bacmark{0,25}\par
+  \(h\) زوجية لأن \(h(-x)=h(x)\) على مجموعة تعريفها.
+  \bacmark{0,25}\par
+  مشتق \(h\) على يمين \(0\) هو \(f'(0)=-1\)، وعلى يساره
+  \(-f'(0)=1\). إذن \(h\) غير قابلة للاشتقاق عند \(0\).
+  \bacmark{0,25}\par
+  يُنشأ منحنى \(h\) بإبقاء جزء \((C_f)\) الواقع في
+  \(x\geq0\)، ثم رسم صورته بالتناظر حول محور التراتيب.
+  \bacmark{0,5}
+
+  في الرسم، الخط المتقطع يمثل \((C_f)\)، والخط المتصل
+  يمثل منحنى \(h\).
+
+  \begin{center}
+  \begin{LTR}
+  \begin{tikzpicture}[x=0.5cm,y=0.5cm]
+    \draw[gray!40,dotted,step=1] (-4,-5) grid (4,7);
+    \draw[->,black] (-4.3,0) -- (4.3,0) node[right] {\(x\)};
+    \draw[->,black] (0,-5.3) -- (0,7.3) node[above] {\(y\)};
+
+    \foreach \n in {-4,-3,-2,-1,1,2,3,4}{
+      \draw (\n,-0.07) -- (\n,0.07);
+      \node[below,font=\footnotesize] at (\n,-0.1) {\(\n\)};
+    }
+    \foreach \n in {-4,-2,2,4,6}{
+      \draw (-0.07,\n) -- (0.07,\n);
+      \node[left,font=\footnotesize] at (-0.1,\n) {\(\n\)};
+    }
+
+    \begin{scope}
+      \clip (-4.1,-5.1) rectangle (4.1,7.1);
+      \draw[gray,dashed,domain=-4:0.94,samples=180]
+        plot (\x,{\x+1+2/(\x-1)});
+      \draw[gray,dashed,domain=1.06:4,samples=140]
+        plot (\x,{\x+1+2/(\x-1)});
+
+      \draw[black,line width=0.9pt,domain=-4:-1.06,samples=140]
+        plot (\x,{abs(\x)+1+2/(abs(\x)-1)});
+      \draw[black,line width=0.9pt,domain=-0.94:0.94,samples=160]
+        plot (\x,{abs(\x)+1+2/(abs(\x)-1)});
+      \draw[black,line width=0.9pt,domain=1.06:4,samples=140]
+        plot (\x,{abs(\x)+1+2/(abs(\x)-1)});
+    \end{scope}
+  \end{tikzpicture}
+  \end{LTR}
+  \end{center}
+\end{enumerate}
+%%ENDSOL
+
+%%EXO points=07 title="مسألة: مقاربان مائلان ومركز تناظر" idea="دراسة دالة ذات مقاربين مائلين ومناقشة مستقيمات موازية"
+لتكن الدالة العددية \(F\) المعرفة على \(\mathbb{R}\) بـ:
+\[
+  F(x)=x+\frac4{1+\mathrm e^x}.
+\]
+و\((C_F)\) تمثيلها البياني في المستوي المنسوب إلى المعلم
+المتعامد والمتجانس \((O\,;\vec{i},\vec{j})\).
+
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item احسب نهايتي \(F\) عند \(-\infty\) و\(+\infty\).
+    أثبت أن \((C_F)\) يقبل مقاربين مائلين، أحدهما عند
+    \(-\infty\) والآخر عند \(+\infty\)، وعيّن معادلتيهما.
+    \item ادرس الوضع النسبي لـ\((C_F)\) وكل من المقاربين.
+    ثم أثبت أن النقطة \(I(0;2)\) مركز تناظر لـ\((C_F)\).
+  \end{enumerate}
+
+  \item
+  \begin{enumerate}
+    \item احسب \(F'(x)\)، ثم بيّن أن
+    \[
+      F'(x)=\left(\frac{\mathrm e^x-1}{\mathrm e^x+1}\right)^2.
+    \]
+    استنتج اتجاه تغير \(F\).
+    \item أثبت أن المعادلة \(F(x)=0\) تقبل حلاً وحيداً
+    \(\alpha\)، وأن \(-4<\alpha<-3\).
+  \end{enumerate}
+
+  \item
+  \begin{enumerate}
+    \item عيّن معادلة المماس لـ\((C_F)\) عند النقطة \(I\).
+    \item ادرس الوضع النسبي لـ\((C_F)\) وهذا المماس.
+  \end{enumerate}
+
+  \item
+  \begin{enumerate}
+    \item ارسم المستقيمين المقاربين والمماس عند \(I\)، ثم
+    ارسم \((C_F)\).
+    \item ناقش بيانياً، حسب قيم الوسيط الحقيقي \(m\)، عدد
+    حلول المعادلة \(F(x)=x+m\). ميّز حالتي المستقيمين
+    المقاربين.
+  \end{enumerate}
+\end{enumerate}
+%%ENDEXO
+%%SOL
+\begin{enumerate}
+  \item \bacq{1,5}
+  \(\displaystyle\lim_{x\to-\infty}F(x)=-\infty\) و
+  \(\displaystyle\lim_{x\to+\infty}F(x)=+\infty\).
+  \bacmark{0,5}\par
+  عند \(-\infty\)، \(F(x)-(x+4)\to0\)، وعند \(+\infty\)،
+  \(F(x)-x\to0\). المقاربان هما \(y=x+4\) و\(y=x\)
+  على الترتيب. \bacmark{0,5}\par
+  لكل \(x\)، لدينا \(x<F(x)<x+4\). كما أن
+  \(F(-x)+F(x)=4\)، لذا \(I(0;2)\) مركز تناظر.
+  \bacmark{0,5}
+
+  \item \bacq{1,5}
+  \(F'(x)=1-\dfrac{4\mathrm e^x}{(1+\mathrm e^x)^2}
+  =\left(\dfrac{\mathrm e^x-1}{\mathrm e^x+1}\right)^2\).
+  \bacmark{0,5}\par
+  \(F'(x)>0\) لكل \(x\neq0\)، و\(F'(0)=0\). إذن \(F\)
+  متزايدة تماماً على \(\mathbb{R}\). \bacmark{0,5}\par
+  \(F(-4)<0\)، و\(F(-3)>0\) لأن \(\mathrm e^3>3\).
+  بالاستمرارية ومبرهنة القيم المتوسطة والرتابة التامة،
+  يوجد حل وحيد \(\alpha\in]-4\,;-3[\). \bacmark{0,5}
+
+  \item \bacq{1,5}
+  \(F(0)=2\) و\(F'(0)=0\)، فمعادلة المماس عند \(I\)
+  هي \(y=2\). \bacmark{0,5}\par
+  بما أن \(F\) متزايدة تماماً، فإن \(F(x)<2\) إذا
+  \(x<0\)، و\(F(x)>2\) إذا \(x>0\). \bacmark{0,5}\par
+  إذن \((C_F)\) تحت مماسه يسار \(I\)، وفوقه يمين \(I\).
+  \bacmark{0,5}
+
+  \item \bacq{2,5}
+  يُرسم \((C_F)\) متزايداً، مارّاً بـ\(I\)، ومحصوراً
+  بين المقاربين، مع مماس أفقي عند \(I\). \bacmark{1}\par
+  إذا \(m\leq0\) أو \(m\geq4\)، فلا حل، لأن
+  \(0<F(x)-x<4\). \bacmark{0,5}\par
+  إذا \(0<m<4\)، يوجد حل وحيد، لأن
+  \(x\mapsto4/(1+\mathrm e^x)\) مستمرة ومتناقصة تماماً
+  من \(4\) إلى \(0\) دون بلوغ الطرفين. \bacmark{0,5}\par
+  عند \(m=0\) و\(m=4\) ينطبق المستقيم \(y=x+m\) على أحد
+  المقاربين، ولا يقطع \((C_F)\). \bacmark{0,5}
+
+  \begin{center}
+  \begin{LTR}
+  \begin{tikzpicture}[x=0.52cm,y=0.52cm]
+    \draw[gray!40,dotted,step=1] (-5,-2) grid (5,6);
+    \draw[->,black] (-5.3,0) -- (5.3,0) node[right] {\(x\)};
+    \draw[->,black] (0,-2.3) -- (0,6.3) node[above] {\(y\)};
+
+    \foreach \n in {-4,-2,2,4}{
+      \draw (\n,-0.07) -- (\n,0.07);
+      \node[below,font=\footnotesize] at (\n,-0.1) {\(\n\)};
+    }
+    \foreach \n in {-2,2,4,6}{
+      \draw (-0.07,\n) -- (0.07,\n);
+      \node[left,font=\footnotesize] at (-0.1,\n) {\(\n\)};
+    }
+
+    \begin{scope}
+      \clip (-5.1,-2.1) rectangle (5.1,6.1);
+      \draw[gray,dashed,line width=0.8pt] (-5,-5) -- (5,5);
+      \draw[gray,dashed,line width=0.8pt] (-5,-1) -- (2,6);
+      \draw[black,dotted,line width=0.8pt] (-5,2) -- (5,2);
+      \draw[black,line width=1pt,domain=-5:5,samples=180]
+        plot (\x,{\x+4/(1+exp(\x))});
+    \end{scope}
+
+    \fill[black] (0,2) circle (1.6pt);
+    \node[above left] at (-0.08,2.1) {\(I\)};
+  \end{tikzpicture}
+  \end{LTR}
+  \end{center}
+\end{enumerate}
+%%ENDSOL

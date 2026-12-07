@@ -1,0 +1,114 @@
+% =====================================================================
+%  مكتبة البيان للمواضيع — اختبار الفصل الثاني، 3 علوم تجريبية (ساعتان)
+%  البنية: معادلات أسية ولوغاريتمية (04) + متتالية ولوغاريتم (04) + صحيح أم خطأ (04) + مسألة (08)
+%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+% =====================================================================
+\documentclass[cadre]{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{3 علوم تجريبية}
+\duree{ساعتان}
+\titre{اختبار الفصل الثاني في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+%% ------------------------------------------------------------------ التمرين 1
+\begin{exercice}[4][معادلات ومتراجحات]
+حلّ في $\R$ كلاً مما يلي:
+\begin{questions}
+  \item $\ln(2x-1)=\ln(x+3)$.
+  \item $\ln x+\ln(x-1)=\ln6$.
+  \item $\ln(x-2)\leqslant0$.
+  \item $\e^{2x}-5\e^x+6=0$.
+\end{questions}
+\begin{solution}
+  شرط: $x>\frac12$؛ $2x-1=x+3$ ومنه $x=4$ \pts{1}\\
+  شرط: $x>1$؛ $x(x-1)=6$ أي $x=3$ أو $x=-2$ (مرفوض): $S=\{3\}$ \pts{1}\\
+  $0<x-2\leqslant1$: $S=]2;3]$ \pts{1}\\
+  $X=\e^x>0$: $(X-2)(X-3)=0$: $S=\{\ln2;\ln3\}$ \pts{1}
+  \begin{masyada}[مجموعة التعريف والجذور الدخيلة في المعادلات والمتراجحات اللوغاريتمية]
+    \textbf{1) الجذور الدخيلة:} عند حل $\ln x + \ln(x-1) = \ln 6$، يجب أولاً تحديد مجال التعريف: $x > 0$ و $x > 1$ أي $x \in ]1; +\infty[$. المعادلة $x(x-1)=6$ تقبل حلين هما $3$ و $-2$. الفخ الشائع هو قبول $-2$ بدعوى أن $(-2)\times(-3)=6$، بينما $\ln(-2)$ غير معرّف إطلاقاً في $\R$.\\
+    \textbf{2) المتراجحات اللوغاريتمية:} في المتراجحة $\ln(x-2) \leqslant 0$، احذر من الاكتفاء بالشرط $x-2 \leqslant \e^0 = 1$ وكتابة $S = ]-\infty; 3]$! شرط وجود اللوغاريتم يفرض $x-2 > 0$، فتكون الحلول الصحيحة هي المجال المفتوح-المغلق $]2; 3]$.
+  \end{masyada}
+\end{solution}
+\end{exercice}
+
+%% ------------------------------------------------------------------ التمرين 2
+\begin{exercice}[4][متتالية ولوغاريتم]
+$(u_n)$ المتتالية المعرّفة بـ: $u_0=\e^2$ و $u_{n+1}=\sqrt{\e\,u_n}$. نضع $w_n=\ln u_n-1$.
+\begin{questions}
+  \item احسب $u_1$ ثم بيّن أن $(w_n)$ متتالية هندسية يُطلب أساسها وحدّها الأول.
+  \item اكتب $w_n$ ثم $u_n$ بدلالة $n$، واحسب $\lim\limits_{n\to+\infty}u_n$.
+  \item احسب بدلالة $n$ المجموع $S_n=\ln u_0+\ln u_1+\dots+\ln u_n$.
+  \item استنتج الجداء $P_n=u_0\times u_1\times\dots\times u_n$.
+\end{questions}
+\begin{solution}
+  $u_1=\sqrt{\e^3}=\e^{\frac32}$ ؛ $\ln u_{n+1}=\frac12(1+\ln u_n)$ ومنه $w_{n+1}=\frac12w_n$ ، $w_0=1$ \pts{1.25}\\
+  $w_n=\left(\frac12\right)^n$ ، $u_n=\e^{1+\left(\frac12\right)^n}\to\e$ \pts{1.25}\\
+  $S_n=(n+1)+2\left(1-\left(\frac12\right)^{n+1}\right)$ \pts{1}\\
+  $P_n=\e^{S_n}$ \pts{0.5}
+\end{solution}
+\end{exercice}
+
+%% ---- تمرين مُدرج (إثراء 2026-11)
+\begin{exercice}[4][صحيح أم خطأ]
+أجب بـ«صحيح» أو «خطأ» مع التعليل:
+\begin{questions}
+  \item $\ln\left(\e^2\right)-\ln\left(\dfrac1\e\right)=3$.
+  \item مجموعة تعريف الدالة $x\mapsto\ln\left(x^2-1\right)$ هي $]1;+\infty[$.
+  \item $\lim\limits_{x\to0^+}x\ln x=-\infty$.
+  \item مجموعة حلول المتراجحة $\ln(2x-1)\leqslant0$ هي $\left]\frac12;1\right]$.
+\end{questions}
+\begin{solution}
+  صحيح: $2-(-1)=3$. \pts{1}
+  خطأ: $x^2-1>0\iff x\in\,]-\infty;-1[\,\cup\,]1;+\infty[$. \pts{1}
+  خطأ: $\lim\limits_{x\to0^+}x\ln x=0$. \pts{1}
+  صحيح: $0<2x-1\leqslant1\iff\frac12<x\leqslant1$. \pts{1}
+\end{solution}
+\end{exercice}
+
+%% ------------------------------------------------------------------ التمرين 3: المسألة
+\begin{exercice}[8][الدالة اللوغاريتمية]
+\textbf{الجزء الأول:} $g$ الدالة المعرّفة على $]0;+\infty[$ بـ: $g(x)=x^2-1+\ln x$.
+\begin{questions}
+  \item ادرس اتجاه تغيّر $g$، احسب $g(1)$ واستنتج إشارة $g(x)$.
+\end{questions}
+\textbf{الجزء الثاني:} $f(x)=x-1-\dfrac{\ln x}{x}$ على $]0;+\infty[$، و $(C_f)$ تمثيلها البياني.
+\begin{questions}[start=2]
+  \item احسب $\lim\limits_{x\to0^+}f(x)$ و $\lim\limits_{x\to+\infty}f(x)$.
+  \item بيّن أن $f'(x)=\dfrac{g(x)}{x^2}$ وشكّل جدول تغيّرات $f$.
+  \item بيّن أن $(\Delta):\ y=x-1$ مقارب مائل، وادرس الوضع النسبي لـ $(C_f)$ و $(\Delta)$.
+  \item بيّن أن $(C_f)$ يقبل مماساً $(T)$ يوازي $(\Delta)$، يُطلب كتابة معادلته.
+  \item ارسم $(\Delta)$ ، $(T)$ و $(C_f)$.
+\end{questions}
+\begin{solution}
+  $g'(x)=2x+\frac1x>0$: $g$ متزايدة تماماً و $g(1)=0$: $g<0$ على $]0;1[$ و $g>0$ على $]1;+\infty[$. \pts{2}\\
+  $\dfrac{\ln x}{x}\to-\infty$ عند $0^+$: $\lim\limits_{0^+}f=+\infty$ ؛ $\dfrac{\ln x}x\to0$: $\lim\limits_{+\infty}f=+\infty$ \pts{1.25}\\
+  $f'(x)=1-\dfrac{1-\ln x}{x^2}=\dfrac{g(x)}{x^2}$ \pts{0.75}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.75]
+    \tkzTabInit[lgt=1.5,espcl=2.5]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.5}{$0$,$1$,$+\infty$}
+    \tkzTabLine{d,-,z,+,}
+    \tkzTabVar{D+/$+\infty$,-/$0$,+/$+\infty$}
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{0.75}\\
+  $f(x)-(x-1)=-\dfrac{\ln x}{x}\to0$؛ $(C_f)$ فوق $(\Delta)$ على $]0;1[$، تحته على $]1;+\infty[$، ويتقاطعان في $(1;0)$. \pts{1.25}\\
+  $f'(x)=1\iff1-\ln x=0\iff x=\e$ ؛ $f(\e)=\e-1-\frac1\e$: \ $(T):\ y=x-1-\frac1\e$ \pts{0.75}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.55]
+    \bxrepere{0}{6}{-1}{5}
+    \draw[thick,bxaccent,domain=0:6] plot (\x,\x-1);
+    \draw[thick,gray,dashed,domain=1:6] plot (\x,{\x-1-0.3679});
+    \draw[bx curve,domain=0.35:6,samples=100] plot (\x,{\x-1-ln(\x)/\x});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

@@ -1,0 +1,71 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+% التصميم: colonnes (عمودان)
+\documentclass[colonnes]{bayan-exam}
+\theme{2E7D32}
+
+\etablissement{متوسطة ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعة واحدة}
+\titre{الفرض الأول للفصل الثالث في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{exercice}[7]
+ثمن $1\,\mathrm{kg}$ من البرتقال $250\,$دج. نسمي $x$ الكتلة المشتراة و $f(x)$ الثمن المدفوع.
+\begin{questions}
+  \item عبّر عن $f(x)$ بدلالة $x$. ما طبيعة الدالة $f$؟
+  \item احسب $f(3)$ وعيّن العدد الذي صورته $1500$.
+  \item ارتفع الثمن بنسبة $20\%$. عيّن الدالة الخطية الجديدة $h$.
+\end{questions}
+\begin{solution}
+  $f(x)=250x$: دالة خطية معاملها $250$. \pts{2}\\
+  $f(3)=750$ ؛ \ $250x=1500$ ومنه $x=6$. \pts{2.5}\\
+  $h(x)=250\times1{,}2\,x=300x$ \pts{2.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+$g$ الدالة التآلفية حيث: \ $g(x)=-2x+3$.
+\begin{questions}
+  \item احسب $g(0)$ و $g(2)$، وعيّن العدد الذي صورته $-5$.
+  \item مثّل بيانياً الدالة $g$ في معلم متعامد ومتجانس.
+  \item $k(x)=x$. احسب إحداثيي نقطة تقاطع تمثيلي $g$ و $k$.
+\end{questions}
+\begin{solution}
+  $g(0)=3$ ، $g(2)=-1$ ؛ \ $-2x+3=-5$ ومنه $x=4$. \pts{2.5}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.42]
+    \bxrepere{-2}{4}{-3}{4}
+    \draw[very thick,bxmain] (-0.5,4)--(3,-3) node[right,font=\tiny]{$g$};
+    \draw[very thick,bxaccent] (-2,-2)--(4,4) node[left,font=\tiny]{$k$};
+    \fill (1,1) circle (4pt);
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{2}\\
+  $-2x+3=x$ ومنه $x=1$: نقطة التقاطع $(1;1)$. \pts{2.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[6]
+علامات $11$ تلميذاً في فرض الرياضيات:
+\begin{center}
+$8$ ؛ $12$ ؛ $15$ ؛ $9$ ؛ $11$ ؛ $14$ ؛ $10$ ؛ $13$ ؛ $7$ ؛ $16$ ؛ $12$
+\end{center}
+\begin{questions}
+  \item رتّب العلامات تصاعدياً، ثم عيّن الوسيط والمدى.
+  \item احسب المتوسط الحسابي (يُدوّر إلى $0{,}01$).
+  \item ما النسبة المئوية للتلاميذ الذين تحصلوا على $12$ فأكثر؟
+\end{questions}
+\begin{solution}
+  $7,8,9,10,11,12,12,13,14,15,16$: الوسيط $12$ (القيمة السادسة)، المدى $16-7=9$. \pts{2.5}\\
+  $\overline{x}=\dfrac{127}{11}\approx11{,}55$ \pts{2}\\
+  $\dfrac{6}{11}\approx54{,}5\%$ \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

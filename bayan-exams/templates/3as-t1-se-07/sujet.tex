@@ -1,0 +1,145 @@
+\documentclass[classique]{bayan-exam}
+\theme[DC2626]{312E81}
+\etablissement{ثانوية .........................}
+\enseignant{الأستاذ(ة) .........................}
+\anneescolaire{2026/2025}
+\niveau{3 علوم تجريبية}
+\duree{ساعة واحدة}
+\titre{الفرض الأول في الرياضيات — الدالة الأسية والنهايات}
+
+\begin{document}
+\newgeometry{top=1.55cm,bottom=1.65cm,left=1.35cm,right=1.35cm,footskip=0.6cm,headheight=14pt,headsep=8pt}
+\makeatletter
+\AddToHook{shipout/background}{\put(0,0){\begin{tikzpicture}[remember picture,overlay]
+  \fill[bxmain] ([xshift=1.1cm,yshift=-0.55cm]current page.north west) rectangle ([xshift=-1.1cm,yshift=-0.68cm]current page.north east);
+  \fill[bxaccent] ([xshift=1.1cm,yshift=0.50cm]current page.south west) rectangle ([xshift=-1.1cm,yshift=0.58cm]current page.south east);
+\end{tikzpicture}}}
+\def\bx@entete@classique{%
+  \begin{center}
+    {\bfseries\color{bxmain}\bx@republique}\\[1pt]{\small\bx@ministere}
+  \end{center}\vspace{-6pt}
+  \renewcommand\arraystretch{1.28}%
+  \begin{tabularx}{\linewidth}{|>{\hsize=1.25\hsize}X|X|>{\hsize=.75\hsize}X|}\hline
+    \rowcolor{bxmain!6}\bx@inforows{\hline}
+  \end{tabularx}\par\vspace{4pt}
+  {\centering\color{bxmain}\large\bfseries\bx@fulltitle\par}
+  \vspace{2pt}{\color{bxmain}\hrule height 1.2pt}\vspace{1.2pt}{\color{bxaccent}\hrule height 0.5pt}\par\vspace{3pt}}
+\RenewDocumentEnvironment{exercice}{oo}{%
+  \stepcounter{bxexo}\def\bx@tt{\bx@exotitle{#1}{#2}}%
+  \bx@exogap{7pt}\needspace{3\baselineskip}\noindent
+  \leavevmode\tikz[baseline=(s.base)]\node[fill=bxmain,text=white,inner sep=2.5pt,minimum size=5mm,font=\small\bfseries](s){\bx@ordinal{\value{bxexo}}};%
+  \ {\color{bxmain}\bfseries\bx@tt}\par\nopagebreak\vspace{1.5pt}{\color{bxaccent}\hrule height 0.7pt}\par\nobreak\vspace{2pt}}{\par}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\color{bxmain}\bx@titre\ — \bx@niveau\fi}
+\renewcommand\headrule{\ifnum\value{page}>1 {\color{bxaccent}\hrule height 0.5pt}\fi}
+\makeatother
+\entete
+
+\begin{exercice}[8][معادلات ونهايات ومشتقة أسية]
+\begin{questions}
+  \item حلّ في $\R$ كلاً من المعادلة والمتراجحة التاليتين:
+    \begin{harfs}
+      \item $\e^{2x}-5\e^x+4=0$.
+      \item $\e^{2x}-5\e^x+4 \geqslant 0$.
+    \end{harfs}
+  \item نعتبر الدالة $g$ المعرّفة على $\R$ بـ: \ $g(x)=\dfrac{\e^x-1}{\e^x+2}$، وليكن $(C_g)$ تمثيلها البياني في معلم متعامد ومتجانس.
+    \begin{harfs}
+      \item احسب $\lim\limits_{x\to -\infty} g(x)$ و $\lim\limits_{x\to +\infty} g(x)$، ثم فسّر النتيجتين هندسياً.
+      \item احسب $g'(x)$، ثم استنتج اتجاه تغيّر الدالة $g$ وشكّل جدول تغيّراتها.
+      \item اكتب معادلة المماس $(T_g)$ للمنحنى $(C_g)$ عند النقطة ذات الفاصلة $0$، ثم حدّد إشارة $g(x)$ على $\R$.
+    \end{harfs}
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item
+      \begin{harfs}
+        \item بوضع $X=\e^x > 0$ نجد $X^2-5X+4=0 \iff (X-1)(X-4)=0$، ومنه $X=1$ أو $X=4$، أي $x=0$ أو $x=\ln 4 = 2\ln 2$. مجموعة الحلول: $S=\{0\,;\,2\ln 2\}$. \pts{1.5}
+        \item $(X-1)(X-4)\geqslant 0 \iff X \leqslant 1$ أو $X \geqslant 4$ (مع $X>0$)، أي $x \leqslant 0$ أو $x \geqslant 2\ln 2$. إذن $S=]-\infty\,;\,0]\cup[2\ln 2\,;\,+\infty[$. \pts{1.5}
+      \end{harfs}
+    \item
+      \begin{harfs}
+        \item $\lim\limits_{x\to -\infty}\e^x=0$ ومنه $\lim\limits_{x\to -\infty}g(x)=-\dfrac{1}{2}$، إذن $(C_g)$ يقبل مستقيماً مقارباً أفقياً معادلته $y=-\dfrac{1}{2}$ بجوار $-\infty$. وعند $+\infty$ نكتب $g(x)=\dfrac{1-\e^{-x}}{1+2\e^{-x}}$، وبما أن $\lim\limits_{x\to +\infty}\e^{-x}=0$ فإن $\lim\limits_{x\to +\infty}g(x)=1$، إذن $(C_g)$ يقبل مقارباً أفقياً معادلته $y=1$ بجوار $+\infty$. \pts{1.5}
+        \item من أجل كل $x\in\R$:
+        \[
+          g'(x)=\dfrac{\e^x(\e^x+2)-\e^x(\e^x-1)}{(\e^x+2)^2}=\dfrac{3\e^x}{(\e^x+2)^2} > 0.
+        \]
+        الدالة $g$ متزايدة تماماً على $\R$.
+        \begin{figltr}
+        \begin{tikzpicture}[scale=0.72]
+          \tkzTabInit[lgt=1.5,espcl=2.4]{$x$/0.7,$g'(x)$/0.7,$g(x)$/1.5}{$-\infty$,$0$,$+\infty$}
+          \tkzTabLine{,+,t,+,}
+          \tkzTabVar{-/$-\frac{1}{2}$,R/,+/$1$}
+          \tkzTabVal[draw]{1}{3}{0.5}{$0$}{$0$}
+        \end{tikzpicture}
+        \end{figltr}
+        \pts{2}
+        \item لدينا $g(0)=0$ و $g'(0)=\dfrac{3}{9}=\dfrac{1}{3}$، ومنه معادلة المماس $(T_g):\ y=\dfrac{1}{3}x$. من جدول التغيّرات (أو من إشارة $\e^x-1$): $g(x)<0$ على $]-\infty\,;\,0[$، $g(0)=0$، و $g(x)>0$ على $]0\,;\,+\infty[$. \pts{1.5}
+      \end{harfs}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[12][دراسة دالة أسية ومبرهنة القيم المتوسطة]
+نعتبر الدالة $f$ المعرّفة على $\R$ بـ: \ $f(x)=\e^x-x^2-2$، وليكن $(C_f)$ تمثيلها البياني في معلم متعامد ومتجانس $\repere$.
+\begin{questions}
+  \item احسب $\lim\limits_{x\to -\infty} f(x)$ و $\lim\limits_{x\to +\infty} f(x)$.
+  \item
+    \begin{harfs}
+      \item بيّن أنه من أجل كل $x\in\R$: \ $f'(x)=\e^x-2x$ \ و \ $f''(x)=\e^x-2$.
+      \item ادرس إشارة $f''(x)$ على $\R$، ثم استنتج تغيّرات الدالة $f'$.
+      \item احسب $f'(\ln 2)$، ثم استنتج إشارة $f'(x)$ على $\R$ وشكّل جدول تغيّرات الدالة $f$.
+    \end{harfs}
+  \item بيّن أن المعادلة $f(x)=0$ تقبل حلاً وحيداً $\alpha$ في $\R$، ثم تحقّق أن $1{,}3 < \alpha < 1{,}4$، واستنتج إشارة $f(x)$ على $\R$.
+  \item بيّن أن المنحنى $(C_f)$ يقبل نقطة انعطاف وحيدة $I$ يُطلب تعيين إحداثييها.
+  \item اكتب معادلة المماس $(T)$ للمنحنى $(C_f)$ عند النقطة ذات الفاصلة $0$.
+  \item ارسم $(T)$ و $(C_f)$ في المعلم $\repere$ (يُؤخذ $\ln 2 \approx 0{,}69$ و $(\ln 2)^2 \approx 0{,}48$).
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $\lim\limits_{x\to -\infty}f(x)=-\infty$ لأن $\lim\limits_{-\infty}\e^x=0$ و $\lim\limits_{-\infty}(-x^2-2)=-\infty$. وعند $+\infty$: $f(x)=\e^x\!\left(1-\dfrac{x^2}{\e^x}-\dfrac{2}{\e^x}\right)$، وبالتزايد المقارن $\lim\limits_{x\to +\infty}\dfrac{x^2}{\e^x}=0$ ومنه $\lim\limits_{x\to +\infty}f(x)=+\infty$. \pts{1.5}
+    \item
+      \begin{harfs}
+        \item الدالة $f$ قابلة للاشتقاق مرتين على $\R$، ونجد $f'(x)=\e^x-2x$ و $f''(x)=\e^x-2$. \pts{1}
+        \item $f''(x)=0 \iff \e^x=2 \iff x=\ln 2$. إذن $f''(x)<0$ على $]-\infty\,;\,\ln 2[$ و $f''(x)>0$ على $]\ln 2\,;\,+\infty[$، ومنه $f'$ متناقصة تماماً على $]-\infty\,;\,\ln 2]$ ومتزايدة تماماً على $[\ln 2\,;\,+\infty[$. \pts{1.5}
+        \item $f'(\ln 2)=\e^{\ln 2}-2\ln 2=2(1-\ln 2) > 0$ لأن $2<\e \implies \ln 2 < 1$. بما أن $2(1-\ln 2)$ هو القيمة الحدية الصغرى لـ $f'$ على $\R$ فإن $f'(x)>0$ من أجل كل $x\in\R$، وبالتالي $f$ متزايدة تماماً على $\R$.
+        \begin{figltr}
+        \begin{tikzpicture}[scale=0.72]
+          \tkzTabInit[lgt=1.5,espcl=2.8]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.5}{$-\infty$,$+\infty$}
+          \tkzTabLine{,+,}
+          \tkzTabVar{-/$-\infty$,+/$+\infty$}
+        \end{tikzpicture}
+        \end{figltr}
+        \pts{2}
+      \end{harfs}
+    \item الدالة $f$ مستمرة ومتزايدة تماماً على $\R$ وتمسح $]-\infty\,;\,+\infty[$، إذن تقبل المعادلة $f(x)=0$ حلاً وحيداً $\alpha\in\R$. ولدينا $f(1{,}3)=\e^{1{,}3}-1{,}69-2\approx -0{,}021 < 0$ و $f(1{,}4)=\e^{1{,}4}-1{,}96-2\approx 0{,}095 > 0$، ومنه $1{,}3<\alpha<1{,}4$. الإشارة: $f(x)<0$ على $]-\infty\,;\,\alpha[$، $f(\alpha)=0$، و $f(x)>0$ على $]\alpha\,;\,+\infty[$. \pts{2}
+    \item $f''(x)$ تنعدم عند $x=\ln 2$ وتغيّر إشارتها، و $f(\ln 2)=2-(\ln 2)^2-2=-(\ln 2)^2 \approx -0{,}48$، إذن $I\!\left(\ln 2\,;\,-(\ln 2)^2\right)$ هي نقطة الانعطاف الوحيدة للمنحنى $(C_f)$. \pts{1}
+    \item $f(0)=-1$ و $f'(0)=1$، ومنه معادلة المماس عند $0$ هي: $(T):\ y=x-1$. \pts{1}
+    \item التمثيل البياني:
+    \begin{figltr}
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=9.2cm, height=5.8cm,
+        axis lines=middle,
+        axis line style={->, thick},
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-2.5, xmax=2.2, ymin=-3.5, ymax=3.0,
+        xtick={-2,-1,0,1,2}, ytick={-3,-2,-1,0,1,2},
+        grid=both, grid style={gray!22, thin},
+        tick label style={font=\scriptsize}
+      ]
+        \addplot[bxaccent, thick, dashed, domain=-2.2:2.1, samples=2] {x-1};
+        \node[bxaccent, above left, font=\scriptsize] at (axis cs:-1.3,-2.3) {$(T)$};
+        \addplot[bxmain, very thick, domain=-1.3:1.85, samples=80] {exp(x)-x^2-2};
+        \node[bxmain, left, font=\scriptsize] at (axis cs:1.68,2.2) {$(C_f)$};
+        \filldraw[bxmain] (axis cs:0,-1) circle (1.8pt);
+        \filldraw[bxaccent] (axis cs:0.693,-0.480) circle (1.8pt) node[below right, font=\scriptsize]{$I$};
+        \filldraw[bxpts] (axis cs:1.32,0) circle (1.8pt) node[below right, font=\scriptsize]{$\alpha$};
+      \end{axis}
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{2}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

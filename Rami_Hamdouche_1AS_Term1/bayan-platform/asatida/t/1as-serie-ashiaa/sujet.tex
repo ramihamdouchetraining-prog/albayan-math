@@ -1,0 +1,92 @@
+% مكتبة البيان للمواضيع — سلسلة تمارين — صرّف بـ XeLaTeX
+\documentclass[serie,couleur]{bayan-exam}
+\theme[FFB300]{0277BD}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{1 ج م علوم وتكنولوجيا}
+\axe{الأشعة والمعالم}
+\titre{سلسلة التمارين رقم 6}
+
+\begin{document}
+\entete
+
+\begin{exercice}[][علاقة شال]
+بسّط: \ $\vect{AB}+\vect{CA}+\vect{BC}$ \ ؛ \ $\vect{MN}-\vect{PN}+\vect{PM}$.
+\begin{solution}
+$\vect{AB}+\vect{BC}+\vect{CA}=\vect{AA}=\vec0$ ؛ \ $\vect{MN}+\vect{NP}+\vect{PM}=\vec0$
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][مركبات ومتوازي أضلاع]
+\cotecote{0.55}{%
+$A(-2;1)$ ، $B(3;4)$ ، $C(1;-2)$ في معلم متعامد ومتجانس.
+\begin{questions}
+  \item احسب مركبتي $\vect{AB}$ وإحداثيي $I$ منتصف $[AB]$.
+  \item عيّن $D$ حتى يكون $ABCD$ متوازي أضلاع.
+  \item احسب الطول $AB$.
+\end{questions}}{%
+\begin{LTR}\begin{tikzpicture}[scale=0.38]
+  \bxrepere{-5}{4}{-5}{5}
+  \draw[very thick,bxmain,-{Stealth}] (-2,1)--(3,4);
+  \draw[very thick,bxaccent,-{Stealth}] (3,4)--(1,-2);
+  \draw[dashed] (1,-2)--(-4,-5)--(-2,1);
+  \foreach \p/\x/\y in {A/-2/1,B/3/4,C/1/-2,D/-4/-5}\fill (\x,\y) circle (4pt) node[above left,font=\tiny]{$\p$};
+\end{tikzpicture}\end{LTR}}
+\begin{solution}
+$\vect{AB}(5;3)$ ، $I\left(\frac12;\frac52\right)$ ؛ $\vect{AD}=\vect{BC}(-2;-6)$ ومنه $D(-4;-5)$ ؛ $AB=\sqrt{34}$
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الاستقامية]
+$\vec u(2;-3)$ و $\vec v(-4;6)$. هل لهما نفس المنحى؟ ثم: هل النقط $E(1;2)$ ، $F(3;-1)$ ، $G(5;-4)$ على استقامة واحدة؟
+\begin{solution}
+$\det(\vec u,\vec v)=12-12=0$: نعم ($\vec v=-2\vec u$). \ $\vect{EF}(2;-3)$ و $\vect{EG}(4;-6)=2\vect{EF}$: نعم.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][مركز الثقل]
+عيّن إحداثيي النقطة $G$ حيث $\vect{GA}+\vect{GB}+\vect{GC}=\vec0$ (النقط من التمرين 2).
+\begin{solution}
+$G\left(\frac{-2+3+1}3;\frac{1+4-2}3\right)=G\left(\frac23;1\right)$: مركز ثقل المثلث $ABC$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][نقطة معرّفة بعلاقة شعاعية]
+$ABC$ مثلث. أنشئ $M$ حيث $\vect{AM}=\vect{AB}+\vect{AC}$، ثم بيّن أن $ABMC$ متوازي أضلاع.
+\begin{solution}
+$\vect{AM}=\vect{AB}+\vect{AC}$ معناه $\vect{BM}=\vect{AM}-\vect{AB}=\vect{AC}$: إذن $ABMC$ متوازي أضلاع.
+\end{solution}
+\end{exercice}
+
+%% ------------------------------------------------------------------ تمارين أُضيفت لإثراء السلسلة
+\begin{exercice}[][منتصفان ومركز ثقل]
+في معلم متعامد ومتجانس: $A(-1;2)$ ، $B(3;0)$ ، $C(1;4)$.
+\begin{questions}
+  \item عيّن إحداثيي $I$ منتصف $[AB]$ و $J$ منتصف $[AC]$.
+  \item بيّن أن $\vect{IJ}=\frac12\vect{BC}$. ماذا تستنتج؟
+  \item عيّن إحداثيي $G$ مركز ثقل المثلث $ABC$.
+  \item بيّن أن النقط $C$ ، $G$ و $I$ على استقامة واحدة.
+\end{questions}
+\begin{solution}
+  $I(1;1)$ ، $J(0;3)$ ؛ $\vect{IJ}(-1;2)$ و $\vect{BC}(-2;4)$: $\vect{IJ}=\frac12\vect{BC}$، أي $(IJ)\parallel(BC)$ (مبرهنة المنتصفين).\\
+  $G\left(\frac{-1+3+1}3;\frac{2+0+4}3\right)=G(1;2)$ ؛ $\vect{CI}(0;-3)$ و $\vect{CG}(0;-2)$: $\det=0$، النقط على استقامة واحدة.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][علاقة شعاعية وانسحاب]
+$ABC$ مثلث، و $M$ النقطة المعرّفة بـ: $\vect{AM}=2\vect{AB}-\vect{AC}$.
+\begin{questions}
+  \item باستعمال علاقة شال، بيّن أن $\vect{BM}=\vect{CB}$.
+  \item استنتج أن $M$ صورة $B$ بالانسحاب الذي شعاعه $\vect{CB}$، وأن $B$ منتصف $[CM]$.
+  \item أنشئ الشكل.
+\end{questions}
+\begin{solution}
+  $\vect{BM}=\vect{BA}+\vect{AM}=-\vect{AB}+2\vect{AB}-\vect{AC}=\vect{AB}-\vect{AC}=\vect{AB}+\vect{CA}=\vect{CB}$.\\
+  $\vect{BM}=\vect{CB}$ معناه $M$ صورة $B$ بالانسحاب ذي الشعاع $\vect{CB}$، و $\vect{CB}=\vect{BM}$ يعني أن $B$ منتصف $[CM]$.
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

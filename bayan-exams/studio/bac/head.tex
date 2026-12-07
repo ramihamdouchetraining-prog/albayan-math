@@ -1,0 +1,159 @@
+% !TeX program = xelatex
+% قالب «ورقة البكالوريا» — يحاكي تخطيط الورقة الرسمية (الترويسة، الخطوط، الترقيم، جدول الإجابة النموذجية)
+% دون اسم الديوان الوطني للامتحانات والمسابقات ولا شعاره: الموضوع تجريبي من إعداد منصة البيان.
+% التصحيح: صرّف بـ \def\BayanSol{} قبل \input
+\documentclass[11pt,a4paper]{article}
+\providecommand\UseMathForPositioningText{}
+\ifdefined\BayanSol
+  \usepackage[left=4.55cm,right=1.65cm,top=4.55cm,bottom=2.75cm,headheight=22pt,headsep=52pt,footskip=1.35cm]{geometry}
+\else
+  \usepackage[left=1.6cm,right=1.6cm,top=1.85cm,bottom=1.8cm,headheight=30pt,headsep=7pt,footskip=0.8cm]{geometry}
+\fi
+\usepackage{amsmath}
+\usepackage{newtxmath}
+\usepackage{amsfonts}
+\usepackage{array,tabularx,multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,patterns,decorations.pathreplacing,intersections,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tkz-tab}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{eso-pic}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\setotherlanguage{english}
+% خطوط الورقة الرسمية إن وُجدت في الجهاز، وإلا فخط Amiri
+\IfFontExistsTF{Simplified Arabic}{%
+  \setmainfont[Script=Arabic]{Simplified Arabic}
+  \newfontfamily\arabicfont[Script=Arabic]{Simplified Arabic}
+  \newfontfamily\arabicfontsf[Script=Arabic]{Simplified Arabic}
+  \newfontfamily\arabicfonttt[Script=Arabic]{Simplified Arabic}
+}{%
+  \setmainfont[Script=Arabic]{Amiri}
+  \newfontfamily\arabicfont[Script=Arabic]{Amiri}
+  \newfontfamily\arabicfontsf[Script=Arabic]{Amiri}
+  \newfontfamily\arabicfonttt[Script=Arabic]{Amiri}
+}
+\IfFontExistsTF{Traditional Arabic}{%
+  \newfontfamily\bachead[Script=Arabic,Scale=1.14]{Traditional Arabic}
+}{%
+  \newfontfamily\bachead[Script=Arabic]{Amiri}
+}
+\IfFontExistsTF{Times New Roman}{\newfontfamily\englishfont{Times New Roman}}{\newfontfamily\englishfont{TeX Gyre Termes}}
+
+\newcommand\bacabjad[1]{\expandafter\bacabjadI\csname c@#1\endcsname}
+\newcommand\bacabjadI[1]{\ifcase#1\or أ\or ب\or جـ\or د\or هـ\or و\or ز\fi}
+\setlength\parindent{0pt}
+\setlength\parskip{1pt}
+\emergencystretch=1.5em
+\AddEnumerateCounter{\bacabjad}{\bacabjadI}{جـ}
+\setlist{nosep,topsep=1pt,itemsep=2.2pt,parsep=0pt,labelsep=5pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*)},leftmargin=*}
+\setlist[enumerate,2]{label=\textbf{\bacabjad*)},leftmargin=*}
+\setlist[enumerate,3]{label=--,leftmargin=*}
+\setlist[itemize]{label=\textbullet,leftmargin=*}
+
+% ---------------------------------------------------------------- الرأس والتذييل
+\newcommand\bacstream{تقني رياضي}
+\newcommand\bacyear{2027}
+\newcommand\bacsujetname{الأول}
+\newcommand\bacpagestext{(03) صفحات}
+% قابلة للتغيير من المركِّب (اختبار فصلي بموضوع واحد)
+\newcommand\bacexamtitle{امتحان البكالوريا التجريبي — برنامج الفصل الأول}
+\newcommand\bacrunning{بكالوريا تجريبي \bacyear}
+\newcommand\bacsolrunning{بكالوريا تجريبي: \bacyear}
+\newcommand\bacsolcol{عناصر الإجابة (الموضوع \bacsujetname)}
+\newcommand\bacrule[1][0.6pt]{\par\nointerlineskip\vskip1.5pt\hrule height #1\nointerlineskip\vskip1.5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\ifdefined\BayanSol\fancyhfoffset[R]{2.9cm}\fi
+\ifdefined\BayanSol
+  \renewcommand\headrulewidth{0pt}
+  \fancyhead[C]{\bachead\bfseries\normalsize الإجابة النموذجية لموضوع اختبار مادة: الرياضيات\,/ الشعبة: \bacstream\,/ \bacsolrunning\\\rule{13cm}{0.8pt}}
+\else
+  \renewcommand\headrulewidth{0pt}
+  \fancyhead[C]{\ifnum\value{page}>1
+    \vbox{\hsize=\textwidth\hrule height 0.5pt\vskip2pt
+      \centerline{\bachead\bfseries\small اختبار في مادة: الرياضيات\ //\ الشعبة: \bacstream\ //\ \bacrunning}%
+      \vskip2pt\hrule height 0.5pt}\fi}
+\fi
+\renewcommand\footrulewidth{0.5pt}
+\fancyfoot[C]{\bachead\bfseries\normalsize صفحة \thepage\ من \pageref{LastPage}}
+\fancyfoot[R]{\color{black!45}\scriptsize موضوع تجريبي من إعداد منصة البيان}
+
+% ---------------------------------------------------------------- ترويسة الصفحة الأولى
+\newcommand\bacemblem{%
+  \LR{\begin{tikzpicture}[baseline=(c.base)]
+    \draw[line width=0.8pt] (0,0) circle (0.66);
+    \draw[line width=0.35pt] (0,0) circle (0.57);
+    \node (c) at (0,0.08) {\bachead\bfseries\normalsize\textarabic{البيان}};
+    \node at (0,-0.31) {\fontsize{5}{6}\selectfont\textarabic{الرياضيات}};
+  \end{tikzpicture}}}
+\newcommand\bacentete[1]{% #1 = المدة
+  \vspace*{-1.05cm}%
+  \begingroup\bachead\bfseries\large\linespread{0.9}\selectfont
+  \hrule height 0.6pt\vskip5pt
+  \centerline{الجمهورية الجزائرية الديمقراطية الشعبية}
+  \centerline{وزارة التربية الوطنية}
+  \vskip-2pt
+  \noindent\begin{minipage}[c]{0.56\linewidth}
+    ثانوية: \dotfill\mbox{}\par
+    \bacexamtitle\par
+    الشعبة: \bacstream
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.24\linewidth}\centering
+    \bacemblem\par\vskip1pt
+    دورة: ديسمبر 2026
+  \end{minipage}\par
+  \vskip1pt\hrule height 0.6pt\vskip1pt
+  \noindent اختبار في مادة: الرياضيات\hfill المدة: #1\par
+  \vskip1pt\hrule height 0.6pt
+  \endgroup\vskip3pt}
+\newcommand\bacchoix{{\centering\bachead\bfseries\Large على المترشح أن يختار أحد الموضوعين الآتيين:\par}}
+\newcommand\bactitresujet[4]{% الاسم، من، إلى
+  \renewcommand\bacsujetname{#1}%
+  {\centering\bachead\bfseries\Large الموضوع #1\par}%
+  \vskip-1pt
+  {\centering\bachead\bfseries\normalsize يحتوي الموضوع #1 على \bacpagestext\ (من الصفحة #2 من #4 إلى الصفحة #3 من #4)\par}\vskip3pt}
+\newcommand\bacexo[2]{\par\addvspace{6pt plus 6pt}%
+  {\bachead\bfseries\large التمرين #1: (#2 نقاط)\par}\nopagebreak\vskip1pt}
+\newcommand\bacfin[1]{\par\vfill\noindent\hfill{\bachead\bfseries\large انتهى الموضوع #1}\par}
+
+% ---------------------------------------------------------------- جدول الإجابة النموذجية
+% أعمدة ثابتة على الصفحة: مجموع (1,4–2,9 سم) ، مجزأة (2,9–4,25 سم) ، عناصر الإجابة (4,25–19,6 سم)
+\ifdefined\BayanSol
+\AddToShipoutPictureBG{\LR{\begin{tikzpicture}[remember picture,overlay,line width=0.7pt]
+  \coordinate (o) at (current page.north west);
+  \draw ($(o)+(1.4,-3.05)$) rectangle ($(o)+(19.6,-27.4)$);
+  \draw ($(o)+(1.4,-4.15)$) -- ($(o)+(19.6,-4.15)$);
+  \draw ($(o)+(2.9,-3.6)$) -- ($(o)+(2.9,-27.4)$);
+  \draw ($(o)+(4.25,-3.05)$) -- ($(o)+(4.25,-27.4)$);
+  \draw ($(o)+(1.4,-3.6)$) -- ($(o)+(4.25,-3.6)$);
+  \node at ($(o)+(2.82,-3.32)$) {\bachead\bfseries\normalsize\textarabic{العلامة}};
+  \node at ($(o)+(2.15,-3.88)$) {\bachead\bfseries\small\textarabic{مجموع}};
+  \node at ($(o)+(3.57,-3.88)$) {\bachead\bfseries\small\textarabic{مجزأة}};
+  \node at ($(o)+(11.9,-3.6)$) {\bachead\bfseries\large\textarabic{\bacsolcol}};
+\end{tikzpicture}}}
+\fi
+% \bacmark{0,25} علامة مجزأة أمام السطر ؛ \bacq{01} مجموع سؤال مع خط فاصل فوقه
+\newcommand\bacmark[1]{\leavevmode\LR{\tikz[remember picture,overlay,baseline=0pt]\coordinate(bacm);%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=base,inner sep=0pt,font=\small] at ([xshift=3.57cm]current page.west |- bacm) {#1};
+  \end{tikzpicture}}}
+\newcommand\bacq[1]{\leavevmode\rule{0pt}{2.2em}\LR{\tikz[remember picture,overlay,baseline=0pt]\coordinate(bacs);%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[line width=0.5pt] ([xshift=1.4cm,yshift=2.05em]current page.west |- bacs) -- ([xshift=19.6cm,yshift=2.05em]current page.west |- bacs);
+    \node[anchor=base,inner sep=0pt,font=\small\bfseries] at ([xshift=2.15cm]current page.west |- bacs) {#1};
+  \end{tikzpicture}}}
+\newcommand\bacsolexo[2]{\par\addvspace{12pt}%
+  \leavevmode\LR{\tikz[remember picture,overlay,baseline=0pt]\coordinate(bacs);%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[line width=0.9pt] ([xshift=1.4cm,yshift=1.55em]current page.west |- bacs) -- ([xshift=19.6cm,yshift=1.55em]current page.west |- bacs);
+    \node[anchor=base,inner sep=0pt,font=\bfseries] at ([xshift=2.15cm]current page.west |- bacs) {#2};
+  \end{tikzpicture}}%
+  {\bachead\bfseries\large\underline{التمرين #1 (#2 نقاط)}}\par\nopagebreak\vskip3pt}

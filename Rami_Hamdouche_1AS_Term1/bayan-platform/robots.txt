@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /admin
+Disallow: /supabase/
+Disallow: /brand/
+Disallow: /tests/
+
+Sitemap: https://albayan-math.vercel.app/sitemap.xml

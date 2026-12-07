@@ -1,0 +1,19 @@
+{
+  "id": "3as-t2-devoir-complexes-fr",
+  "title": "Devoir — Nombres complexes (version française)",
+  "level": "3AS",
+  "stream": "رياضيات / تقني رياضي",
+  "term": 2,
+  "type": "فرض",
+  "duration": "ساعة ونصف",
+  "chapters": [
+    "الأعداد المركبة",
+    "الشكل الأسي",
+    "كثيرات الحدود في C",
+    "الهندسة بالأعداد المركبة"
+  ],
+  "lang": "fr",
+  "difficulty": 2,
+  "summary": "Forme algébrique et exponentielle, valeurs exactes de cos(π/12), équation du troisième degré dans C, triangle équilatéral et cercle circonscrit.",
+  "design": "classique"
+}

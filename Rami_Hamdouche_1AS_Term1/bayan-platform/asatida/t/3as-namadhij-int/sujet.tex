@@ -1,0 +1,726 @@
+%% =====================================================================
+%%  مكتبة البيان للمواضيع — سلسلة نماذج البكالوريا — الدوال الأصلية والحساب التكاملي
+%%  المصدر: كتاب «البيان في رياضيات البكالوريا»، قسم النماذج المعيارية
+%%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+%%  غيّر اسم المؤسسة واسمك أدناه؛ والتصميم من خيارات \documentclass:
+%%    classique | couleur | cadre | colonnes | bac   (و \theme{HEX} للون)
+%% =====================================================================
+%% كل تمرين: نص بكالوريا سابقة (مذكور مصدره) + حل مفصّل يظهر في corrige.pdf فقط.
+\documentclass[serie,couleur]{bayan-exam}
+\theme[E9A93B]{00695C}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{3 ثانوي — علوم تجريبية / رياضيات / تقني رياضي}
+\duree{}
+\axe{الدوال الأصلية والحساب التكاملي}
+\titre{سلسلة نماذج البكالوريا: الدوال الأصلية والحساب التكاملي}
+
+\begin{document}
+\entete
+
+%% ---------------------------------------------------------- fr3
+\begin{exercice}[][منحنيان ومساحتان متساويتان ومعادلة متسامية]
+{\small\color{ramiGray}\textbf{المصدر:} مشترك: ع ت · ر · ت ر · باك المراكز الأجنبية 2011 — نص التمرين (05 نقاط)}\par\smallskip
+$f$ و $g$ الدالتان المعرّفتان على $\R$ بـ:
+\[f(x) = x\,\e^{1-x} \qquad \text{و} \qquad g(x) = x^2\,\e^{1-x}\]
+ونرمز بـ $(C)$ و $(C')$ لتمثيليهما البيانيين على الترتيب في معلم متعامد ومتجانس $(O;\vec\imath,\vec\jmath)$.
+\begin{enumerate}
+\item \par
+أ) احسب نهايتي $f$ و $g$ عند $-\infty$. \quad \par
+ب) بيّن أن $f(x) = \e\cdot\dfrac{x}{\e^{x}}$ وأن $g(x) = 4\e\left(\dfrac{x/2}{\e^{x/2}}\right)^2$، ثم استنتج نهايتيهما عند $+\infty$. \quad \par
+جـ) ادرس اتجاه تغيّر كلٍّ من $f$ و $g$، وشكّل جدولي تغيّراتهما.
+\item من أجل كل عدد طبيعي $n$ نضع: $I_n = \displaystyle\int_0^1 x^n\,\e^{1-x}\dd x$. \par
+أ) احسب القيمة المضبوطة لـ $I_0$. \quad \par
+ب) باستعمال المكاملة بالتجزئة، بيّن أنه من أجل كل $n \in \N$: $I_{n+1} = (n+1)I_n - 1$. \quad \par
+جـ) استنتج القيمتين المضبوطتين لكل من $I_1$ و $I_2$.
+\item \par
+أ) ادرس الوضع النسبي للمنحنيين $(C)$ و $(C')$. \quad \par
+ب) بيّن أن مساحة الحيّز المحصور بين $(C)$ و $(C')$ والمستقيمين $x = 0$ و $x = 1$ هي: $\mathcal{A} = 3 - \e\ (\text{u.a})$.
+\item ليكن $a$ عدداً حقيقياً حيث $a > 1$. نرمز بـ $S(a)$ لمساحة الحيّز المحصور بين $(C)$ و $(C')$ والمستقيمين $x = 1$ و $x = a$. \par
+أ) تحقّق أن الدالة $P: x \mapsto -(x^2 + x + 1)\e^{1-x}$ هي دالة أصلية للدالة $x \mapsto (x^2 - x)\e^{1-x}$ على $\R$، ثم استنتج أن:
+\[S(a) = 3 - (a^2 + a + 1)\e^{1-a}\]
+ب) بيّن أن المساواة $S(a) = \mathcal{A}$ تكافئ المعادلة المتسامية: $\e^a = a^2 + a + 1$. \par
+جـ) نضع $\varphi(x) = \e^x - x^2 - x - 1$ على المجال $[1, +\infty[$. \par
+ادرس إشارة $\varphi''$ ثم اتجاه تغيّر $\varphi'$، واستنتج أن المعادلة $\varphi(x) = 0$ تقبل في $]1, +\infty[$ حلاً وحيداً $a_0$، وتحقّق أن $1.79 < a_0 < 1.80$.
+\end{enumerate}
+\begin{solution}
+\tadhkir{علاقة التراجع التكاملية $I_{n+1} = (n+1)I_n - 1$ تشكل جسراً نموذجياً بين المتتاليات العددية والحساب التكاملي. وعند دراسة معادلة تتضمن دالة أسية وكثير حدود، إذا استعصت إشارة المشتقة الأولى $\varphi'$، نلجأ إلى تقنية «سلّم المشتقات» باشتقاقها مرة ثانية للحصول على $\varphi''$ ذات الإشارة الواضحة، ثم الصعود خطوة فخطوة.}
+
+\khatwa{1 — أ) حساب النهايات عند $-\infty$}
+لما $x \to -\infty$: لدينا $1 - x \to +\infty \implies \e^{1-x} \to +\infty$.
+\begin{itemize}
+\item بالنسبة لـ $f$: $\lim\limits_{x\to -\infty} f(x) = \lim\limits_{x\to -\infty} x\,\e^{1-x} = (-\infty)(+\infty) = -\infty$.
+\item بالنسبة لـ $g$: $\lim\limits_{x\to -\infty} g(x) = \lim\limits_{x\to -\infty} x^2\,\e^{1-x} = (+\infty)(+\infty) = +\infty$.
+\end{itemize}
+
+\khatwa{ب) التزايد المقارن والنهايات عند $+\infty$}
+لدينا من خواص القوى: $\e^{1-x} = \e^1 \cdot \e^{-x} = \dfrac{\e}{\e^x}$.
+\begin{itemize}
+\item إذن: $f(x) = x \cdot \dfrac{\e}{\e^x} = \e \cdot \dfrac{x}{\e^x}$.
+\item وبالنسبة لـ $g$: بما أن $\left(\dfrac{x/2}{\e^{x/2}}\right)^2 = \dfrac{x^2/4}{\e^x} = \dfrac{x^2}{4\e^x}$،
+فإن: $4\e \left(\dfrac{x/2}{\e^{x/2}}\right)^2 = 4\e \cdot \dfrac{x^2}{4\e^x} = \e \cdot \dfrac{x^2}{\e^x} = x^2\e^{1-x} = g(x)$.
+\end{itemize}
+بالتزايد المقارن الشهير: $\lim\limits_{X\to +\infty} \dfrac{X}{\e^X} = 0$.
+بوضع $X = x$ لـ $f$ و $X = \frac{x}{2}$ لـ $g$:
+\[\lim\limits_{x\to +\infty} f(x) = \e \times 0 = 0, \qquad \lim\limits_{x\to +\infty} g(x) = 4\e \times 0^2 = 0.\]
+\textbf{التفسير الهندسي:} محور الفواصل ذو المعادلة $y = 0$ مستقيم مقارب أفقي للمنحنيين $(C)$ و $(C')$ بجوار $+\infty$.
+
+\khatwa{جـ) اتجاه تغيّر الدالتين $f$ و $g$ وجدولا تغيّراتهما}
+الدالتان $f$ و $g$ قابلتان للاشتقاق على $\R$:
+\begin{itemize}
+\item $f'(x) = 1\cdot\e^{1-x} + x(-\e^{1-x}) = (1 - x)\e^{1-x}$.
+بما أن $\e^{1-x} > 0$ تماماً، فإن إشارة $f'(x)$ من إشارة $1 - x$:
+موجبة على $]-\infty, 1]$ وسالبة على $[1, +\infty[$؛ والدالة $f$ تبلغ قيمة عظمى هي $f(1) = 1\cdot\e^0 = 1$.
+
+\item $g'(x) = 2x\e^{1-x} + x^2(-\e^{1-x}) = x(2 - x)\e^{1-x}$.
+إشارتها من إشارة ثلاثي الحدود $x(2 - x)$:
+تنعدم عند $0$ و $2$، موجبة داخل الحلين $[0, 2]$ وسالبة خارجهما.
+القيم الحدية: $g(0) = 0$ (صغرى محلية ومطلقة) و $g(2) = 4\e^{-1} = \dfrac{4}{\e} \approx 1.47$ (عظمى محلية).
+\end{itemize}
+
+\begin{shakl}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.4,espcl=2.2]{$x$/1,$f'(x)$/1,$f(x)$/1.6}{$-\infty$,$1$,$+\infty$}
+\tkzTabLine{,+,z,-,}
+\tkzTabVar{-/$-\infty$,+/$1$,-/$0$}
+\end{tikzpicture}\qquad
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.4,espcl=1.7]{$x$/1,$g'(x)$/1,$g(x)$/1.6}{$-\infty$,$0$,$2$,$+\infty$}
+\tkzTabLine{,-,z,+,z,-,}
+\tkzTabVar{+/$+\infty$,-/$0$,+/$\frac{4}{\e}$,-/$0$}
+\end{tikzpicture}
+\end{shakl}
+
+\khatwa{2 — أ) حساب التكامل $I_0$}
+\[I_0 = \int_0^1 x^0 \e^{1-x}\dd x = \int_0^1 \e^{1-x}\dd x = \Big[-\e^{1-x}\Big]_0^1 = -\e^0 - (-\e^1) = -1 + \e = \e - 1.\]
+
+\khatwa{ب) إثبات علاقة التراجع بالتجزئة}
+لحساب $I_{n+1} = \int_0^1 x^{n+1}\e^{1-x}\dd x$، نضع:
+\[\begin{cases} u(x) = x^{n+1} \\ v'(x) = \e^{1-x} \end{cases} \implies \begin{cases} u'(x) = (n+1)x^n \\[4pt] v(x) = -\e^{1-x} \end{cases}\]
+بتطبيق قانون المكاملة بالتجزئة:
+\begin{align*}
+I_{n+1} &= \Big[-x^{n+1}\e^{1-x}\Big]_0^1 - \int_0^1 (n+1)x^n(-\e^{1-x})\dd x \\
+&= \big(-1^{n+1}\e^0 - 0\big) + (n+1)\int_0^1 x^n\e^{1-x}\dd x \\
+&= -1 + (n+1)I_n = (n+1)I_n - 1. \quad \checkmark
+\end{align*}
+
+\khatwa{جـ) استنتاج قيمتي $I_1$ و $I_2$}
+\begin{itemize}
+\item من أجل $n = 0$: $I_1 = (0 + 1)I_0 - 1 = I_0 - 1 = (\e - 1) - 1 = \e - 2 \approx 0.718$.
+\item من أجل $n = 1$: $I_2 = (1 + 1)I_1 - 1 = 2(\e - 2) - 1 = 2\e - 4 - 1 = 2\e - 5 \approx 0.437$.
+\end{itemize}
+
+\khatwa{3 — أ) الوضع النسبي للمنحنيين $(C)$ و $(C')$}
+ندرس إشارة الفرق $f(x) - g(x)$:
+\[f(x) - g(x) = x\e^{1-x} - x^2\e^{1-x} = x(1 - x)\e^{1-x}.\]
+بما أن $\e^{1-x} > 0$ تماماً، فإن إشارة الفرق تتحدد بإشارة $x(1 - x)$:
+\begin{itemize}
+\item على المجالين $]-\infty, 0[$ و $]1, +\infty[$: $x(1-x) < 0 \implies (C)$ \textbf{يقع تحت} $(C')$.
+\item على المجال $]0, 1[$: $x(1-x) > 0 \implies (C)$ \textbf{يقع فوق} $(C')$.
+\item يتقاطع المنحنيان في نقطتين هما المبدأ $O(0, 0)$ والنقطة $(1, 1)$.
+\end{itemize}
+
+\khatwa{ب) حساب المساحة $\mathcal{A}$}
+بما أن $(C)$ فوق $(C')$ على المجال $[0, 1]$:
+\[\mathcal{A} = \int_0^1 \big[f(x) - g(x)\big]\dd x = \int_0^1 x\e^{1-x}\dd x - \int_0^1 x^2\e^{1-x}\dd x = I_1 - I_2.\]
+بالتعويض:
+\[\mathcal{A} = (\e - 2) - (2\e - 5) = \e - 2 - 2\e + 5 = 3 - \e\ \text{u.a} \approx 0.2817\ \text{u.a}.\]
+
+\khatwa{4 — أ) التحقق من الدالة الأصلية وحساب $S(a)$}
+نشتق الدالة $P(x) = -(x^2 + x + 1)\e^{1-x}$:
+\begin{align*}
+P'(x) &= -(2x + 1)\e^{1-x} - (x^2 + x + 1)(-\e^{1-x}) \\
+&= \Big[-(2x + 1) + (x^2 + x + 1)\Big]\e^{1-x} \\
+&= (x^2 + x + 1 - 2x - 1)\e^{1-x} = (x^2 - x)\e^{1-x}. \quad \checkmark
+\end{align*}
+بما أن $a > 1$، فإن $g(x) \ge f(x)$ على المجال $[1, a]$؛ ومنه:
+\begin{align*}
+S(a) &= \int_1^a \big[g(x) - f(x)\big]\dd x = \int_1^a (x^2 - x)\e^{1-x}\dd x = \Big[P(x)\Big]_1^a = P(a) - P(1) \\
+&= -(a^2 + a + 1)\e^{1-a} - \Big(-(1^2 + 1 + 1)\e^{1-1}\Big) = -(a^2 + a + 1)\e^{1-a} - (-3) \\
+&= 3 - (a^2 + a + 1)\e^{1-a}.
+\end{align*}
+
+\khatwa{ب) التكافؤ مع المعادلة المتسامية}
+تتساوى المساحتان إذا وفقط إذا:
+\begin{align*}
+S(a) = \mathcal{A} &\iff 3 - (a^2 + a + 1)\e^{1-a} = 3 - \e \\
+&\iff (a^2 + a + 1)\e^{1-a} = \e \\
+&\iff a^2 + a + 1 = \e \cdot \e^{a-1} = \e^{1 + a - 1} = \e^a. \quad \checkmark
+\end{align*}
+
+\khatwa{جـ) دراسة المعادلة $\varphi(x) = 0$ بتقنية سلّم المشتقات}
+لدينا $\varphi(x) = \e^x - x^2 - x - 1$ على $[1, +\infty[$:
+\begin{itemize}
+\item المشتقة الأولى: $\varphi'(x) = \e^x - 2x - 1$.
+\item المشتقة الثانية: $\varphi''(x) = \e^x - 2$.
+\end{itemize}
+على المجال $[1, +\infty[$: لدينا $x \ge 1 \implies \e^x \ge \e^1 \approx 2.718 > 2$.
+إذن $\varphi''(x) > 0$ تماماً على كل $[1, +\infty[$.
+نستنتج أن المشتقة الأولى $\varphi'$ \textbf{متزايدة تماماً} على $[1, +\infty[$:
+\begin{itemize}
+\item $\varphi'(1) = \e^1 - 2(1) - 1 = \e - 3 \approx -0.282 < 0$.
+\item $\varphi'(2) = \e^2 - 2(2) - 1 = \e^2 - 5 \approx 7.389 - 5 = +2.389 > 0$.
+\end{itemize}
+بما أن $\varphi'$ مستمرة ومتزايدة تماماً وتغيّر إشارتها، فإنها تنعدم مرة واحدة فقط عند $\beta \in ]1, 2[$.
+\par جدول إشارة $\varphi'$ واتجاه تغيّر $\varphi$:
+\begin{itemize}
+\item على $[1, \beta]$: $\varphi'(x) \le 0 \implies \varphi$ متناقصة تماماً من $\varphi(1) = \e - 3 < 0$ إلى قيمة سالبة صغرى $\varphi(\beta) < 0$.
+\item على $[\beta, +\infty[$: $\varphi'(x) \ge 0 \implies \varphi$ مستمرة ومتزايدة تماماً من $\varphi(\beta) < 0$ إلى $+\infty$ (لأن الأسية تتغلب على كثير الحدود).
+\end{itemize}
+بما أن $\varphi$ مستمرة ومتزايدة تماماً على $[\beta, +\infty[$ وصورة المجال هي $[\varphi(\beta), +\infty[$ مع $0 \in [\varphi(\beta), +\infty[$،
+فإنه حسب مبرهنة القيم المتوسطة تقبل المعادلة $\varphi(x) = 0$ حلاً وحيداً $a_0 \in ]1, +\infty[$.
+\par وللتحقق من الحصر:
+\begin{itemize}
+\item $\varphi(1.79) = \e^{1.79} - (1.79)^2 - 1.79 - 1 \approx 5.9894 - 3.2041 - 1.79 - 1 = -0.0047 < 0$.
+\item $\varphi(1.80) = \e^{1.80} - (1.80)^2 - 1.80 - 1 \approx 6.0496 - 3.2400 - 1.80 - 1 = +0.0096 > 0$.
+\end{itemize}
+بما أن $\varphi(1.79) \times \varphi(1.80) < 0$، فإن:
+\[1.79 < a_0 < 1.80 \quad (\text{وبدقة تامة: } a_0 \approx 1.7933).\]
+
+\khatwa{التمثيل البياني البصري للمساحتين المتساويتين}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[
+  width=11.5cm, height=7.5cm,
+  axis lines=middle,
+  xmin=-0.3, xmax=3.2,
+  ymin=-0.2, ymax=1.6,
+  grid=both,
+  grid style={ramiGray!25, dashed},
+  tick label style={font=\scriptsize},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1)}, anchor=north west},
+  ylabel style={at={(ticklabel* cs:1)}, anchor=south west},
+  xtick={0, 1, 1.793, 2, 3},
+  xticklabels={$0$, $1$, $a_0$, $2$, $3$},
+  ytick={0.5, 1, 1.47}
+]
+% المساحة الأولى A المحصورة بين 0 و 1
+\addplot[fill=ramiTeal!30, draw=none, domain=0:1, samples=60] {x*exp(1-x)} \closedcycle;
+\addplot[fill=white, draw=none, domain=0:1] {x^2*exp(1-x)} \closedcycle;
+
+% المساحة الثانية S(a0) المحصورة بين 1 و a0
+\addplot[fill=ramiOrange!30, draw=none, domain=1:1.7933, samples=60] {x^2*exp(1-x)} \closedcycle;
+\addplot[fill=white, draw=none, domain=1:1.7933] {x*exp(1-x)} \closedcycle;
+
+% المنحنى (C)
+\addplot[ramiBlue, line width=1.4pt, domain=0:3.1, samples=120] {x*exp(1-x)};
+
+% المنحنى (C')
+\addplot[ramiPurple, line width=1.4pt, domain=0:3.1, samples=120] {x^2*exp(1-x)};
+
+% النقاط المميزة
+\addplot[only marks, mark=*, mark size=2pt, fill=ramiNavy] coordinates {
+  (0, 0) (1, 1) (1.7933, 0.7933) (2, 1.4715)
+};
+
+\node[ramiBlue, font=\small\bfseries] at (axis cs:2.8, 0.45) {$(C)$};
+\node[ramiPurple, font=\small\bfseries] at (axis cs:2.7, 1.1) {$(C')$};
+\node[above left, font=\scriptsize] at (axis cs:1, 1) {$(1, 1)$};
+\node[ramiTeal!80!black, font=\scriptsize\bfseries] at (axis cs:0.55, 0.45) {$\mathcal{A} = 3-\e$};
+\node[ramiOrange!80!black, font=\scriptsize\bfseries] at (axis cs:1.42, 0.95) {$S(a_0) = 3-\e$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+
+\tahaqquq{حساب تكاملي عددي للمساحتين: $\mathcal{A} = 3 - \e \approx 0.28172\ \text{u.a}$، وعند $a_0 = 1.7933$ نجد $S(1.7933) = 3 - (1.7933^2 + 1.7933 + 1)\e^{-0.7933} \approx 3 - (6.0093)(0.4523) \approx 3 - 2.7180 \approx 0.2820\ \text{u.a}$. المساحتان متطابقتان تماماً! \checkmark}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- FRSI08
+\begin{exercice}[][قراءة دالة أصلية بيانياً وحصر مساحة هندسية]
+{\small\color{ramiGray}\textbf{الامتحان:} بكالوريا فرنسا — الأنتيل وغويانا — شعبة العلوم \LR{(S)} — دورة جوان 2010؛ التمرين الثالث}\par\smallskip
+الشكل البياني الآتي يمثّل دالة عددية $f$ معرّفة ومستمرة على المجال $I = [-3, 8]$:
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[
+  width=11.2cm, height=5.5cm,
+  axis lines=middle,
+  xmin=-3.5, xmax=8.5,
+  ymin=-2.2, ymax=3.8,
+  grid=both,
+  grid style={ramiGray!20, dashed},
+  tick label style={font=\scriptsize},
+  xlabel={$x$}, ylabel={$y$},
+  xtick={-3,-2,-1,0,1,2,3,4,5,6,7,8},
+  ytick={-2,-1,0,1,2,3}
+]
+% منحنى الدالة f
+\addplot[ramiBlue, line width=1.4pt, smooth] coordinates {
+  (-3, -2) (-2, -1.5) (-1, -0.8) (0, 0) (1, 2) (2, 3) (3, 2.2) (4, 0) (5, -1) (6, -1.6) (7, -1.8) (8, -1.5)
+};
+\node[ramiBlue, font=\small\bfseries] at (axis cs:2.5, 3.2) {$(C_f)$};
+\addplot[only marks, mark=*, mark size=1.8pt, fill=ramiNavy] coordinates {(0,0) (2,3) (4,0)};
+\node[above, font=\scriptsize] at (axis cs:2, 3.05) {$D(2,3)$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+
+نعرّف الدالة $F$ على المجال $I$ بـ: $F(x) = \displaystyle\int_0^x f(t)\dd t$.
+\begin{enumerate}
+\item \par
+أ) ما هي قيمة $F(0)$؟ \par
+ب) حدّد إشارة $F(x)$ على المجال $[0,4]$ ثم على المجال $[-3,0]$ مع التعليل الرياضي الدقيق. \par
+جـ) بيّن بيانياً العناصر الهندسية التي تبرّر الحصر: $6 \le F(4) \le 12$.
+\item \par
+أ) ماذا تمثّل الدالة $f$ بالنسبة إلى الدالة $F$؟ \par
+ب) حدّد اتجاه تغيّر الدالة $F$ على المجال $I$، مع التعليل بالاعتماد على القراءة البيانية لإشارة $f$.
+\item لدينا في الشكل الموالي المنحنيان $(C_A)$ و $(C_B)$ على المجال $I$:
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[
+  width=11.2cm, height=5.5cm,
+  axis lines=middle,
+  xmin=-3.5, xmax=8.5,
+  ymin=-1.5, ymax=8.5,
+  grid=both,
+  grid style={ramiGray!20, dashed},
+  tick label style={font=\scriptsize},
+  xlabel={$x$}, ylabel={$y$},
+  xtick={-3,-2,-1,0,1,2,3,4,5,6,7,8},
+  ytick={0,2,4,6,8}
+]
+% المنحنى A (لا يمر بالأصل)
+\addplot[ramiRed, line width=1.2pt, dashed, smooth] coordinates {
+  (-3, 4) (-2, 2.6) (-1, 1.5) (0, 1.1) (1, 2.8) (2, 5.5) (3, 7.2) (4, 7.8) (5, 7.2) (6, 5.8) (7, 4.2) (8, 2.8)
+} node[pos=0.88, above, font=\scriptsize] {\RL{المنحنى $(A)$}};
+
+% المنحنى B (يمر بالأصل لكن F(4) < 5)
+\addplot[ramiPurple, line width=1.2pt, dashdotted, smooth] coordinates {
+  (-3, 2.8) (-2, 1.6) (-1, 0.6) (0, 0) (1, 1.2) (2, 2.9) (3, 4.0) (4, 4.4) (5, 3.8) (6, 2.5) (7, 1.1) (8, -0.2)
+} node[pos=0.88, below right, font=\scriptsize] {\RL{المنحنى $(B)$}};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+هل يمكن لأحد هذين المنحنيين أن يمثّل الدالة $F$؟ علّل جوابك بدقة.
+\end{enumerate}
+\begin{solution}
+\tadhkir{المبرهنة الأساسية في الحساب التكاملي: إذا كانت $f$ مستمرة على مجال $I$، فإن الدالة $F(x) = \int_{x_0}^x f(t)\dd t$ هي الدالة الأصلية لـ $f$ التي تنعدم عند $x_0$، ومشتقتها هي $F'(x) = f(x)$. وانتبه: عند المكاملة بقيم أصغر من الصفر $(x < 0)$، فإن ترتيب حدود التكامل ينعكس: $\int_0^x f = -\int_x^0 f$.}
+
+\khatwa{1 — أ) حساب قيمة $F(0)$}
+بتطبيق تعريف الدالة الأصلية التكاملية:
+\[F(0) = \int_0^0 f(t)\dd t = 0.\]
+
+\khatwa{ب) تحديد إشارة $F(x)$ على المجالين $[0,4]$ و $[-3,0]$}
+\begin{itemize}
+\item \textbf{على المجال $[0,4]$:}
+نلاحظ من الرسم أن المنحنى $(C_f)$ يقع فوق محور الفواصل تماماً، أي $f(t) \ge 0$.
+وبما أن $x \in [0,4]$ فإن حدود التكامل في الاتجاه الموجب $(0 \le t \le x)$.
+إذن:
+\[F(x) = \int_0^x f(t)\dd t \ge 0.\]
+\item \textbf{على المجال $[-3,0]$:}
+نلاحظ من الرسم أن المنحنى $(C_f)$ يقع تحت محور الفواصل، أي $f(t) \le 0$.
+لكن بما أن $x \le 0$، فإن ترتيب حدود التكامل معكوس؛ وباستعمال خاصية علاقة شال لعكس الحدود:
+\[F(x) = \int_0^x f(t)\dd t = -\int_x^0 f(t)\dd t.\]
+بما أن $x \le t \le 0$ فإن الدالة $f(t) \le 0$، وبالتالي تكاملها سالب: $\int_x^0 f(t)\dd t \le 0$.
+وبضرب هذا التكامل السالب في إشارة الناقص الخارجية، ينتج:
+\[F(x) = -\left(\int_x^0 f(t)\dd t\right) \ge 0.\]
+\end{itemize}
+\textbf{النتيجة:} الدالة $F(x)$ موجبة أو معدومة على كامل المجال $[-3, 4]$، وتنعدم فقط عند $x = 0$.
+
+\khatwa{جـ) تبرير الحصر الهندسي $6 \le F(4) \le 12$}
+يمثّل العدد $F(4) = \int_0^4 f(t)\dd t$ هندسياً مساحة الحيز المستوي المحصور بين $(C_f)$ ومحور الفواصل والمستقيمين $x = 0$ و $x = 4$.
+ننشئ على الرسم الهندسي:
+\begin{itemize}
+\item النقط: $O(0,0)$، $A(4,0)$، $B(4,3)$، $C(0,3)$، وذروة المنحنى $D(2,3)$.
+\item \textbf{المثلث المحتوى $OAD$:} قاعدته $OA = 4$ وارتفاعه هو ترتيب القمة $y_D = 3$.
+مساحة المثلث هي:
+\[\mathcal{S}_{OAD} = \frac{OA \times y_D}{2} = \frac{4 \times 3}{2} = 6.\]
+بما أن المثلث $OAD$ يقع بالكامل داخل الحيز تحت المنحنى، فإن: $F(4) \ge 6$.
+
+\item \textbf{المستطيل الحاصر $OABC$:} بعداه $OA = 4$ و $OC = 3$.
+مساحة المستطيل هي:
+\[\mathcal{S}_{OABC} = OA \times OC = 4 \times 3 = 12.\]
+بما أن الحيز تحت المنحنى محتوى بالكامل داخل المستطيل $OABC$ (لأن $f(t) \le 3$ على $[0,4]$)، فإن: $F(4) \le 12$.
+\end{itemize}
+إذن نستنتج الحصر الهندسي المباشر:
+\[6 \le F(4) \le 12. \quad \checkmark\]
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[
+  width=11.2cm, height=6.2cm,
+  axis lines=middle,
+  xmin=-0.5, xmax=4.8,
+  ymin=-0.5, ymax=3.8,
+  grid=both,
+  grid style={ramiGray!20, dashed},
+  tick label style={font=\scriptsize},
+  xlabel={$x$}, ylabel={$y$},
+  xtick={0,2,4}, ytick={0,3}
+]
+% المستطيل الحاصر OABC
+\draw[ramiGray, dashed, line width=1pt] (axis cs:0,3) -- (axis cs:4,3) -- (axis cs:4,0);
+
+% تظليل المثلث الداخلي OAD
+\addplot[fill=ramiOrange!25, draw=ramiOrange, line width=1pt] coordinates {(0,0) (2,3) (4,0) (0,0)};
+
+% تظليل مساحة المنحنى
+\addplot[fill=ramiTeal!20, draw=none, domain=0:4, samples=60] {-0.75*x*(x-4)} \closedcycle;
+
+% المنحنى (Cf)
+\addplot[ramiBlue, line width=1.5pt, domain=0:4, samples=100] {-0.75*x*(x-4)};
+
+% النقاط
+\addplot[only marks, mark=*, mark size=2pt, fill=ramiNavy] coordinates {
+  (0,0) (4,0) (4,3) (0,3) (2,3)
+};
+\node[below left, font=\scriptsize] at (axis cs:0,0) {$O$};
+\node[below, font=\scriptsize] at (axis cs:4,0) {$A(4,0)$};
+\node[above right, font=\scriptsize] at (axis cs:4,3) {$B(4,3)$};
+\node[above left, font=\scriptsize] at (axis cs:0,3) {$C(0,3)$};
+\node[above, font=\scriptsize, ramiNavy] at (axis cs:2,3.05) {$D(2,3)$};
+\node[ramiOrange!80!black, font=\scriptsize\bfseries] at (axis cs:2, 1.2) {\RL{المثلث: $6$}};
+\node[ramiTeal!80!black, font=\scriptsize\bfseries] at (axis cs:3.2, 2.2) {$(C_f)$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+
+\khatwa{2 — أ) علاقة الدالة $f$ بالدالة $F$}
+بما أن $f$ مستمرة على $I$، فإن الدالة $F$ قابلة للاشتقاق على $I$ ومشتقتها هي:
+\[F'(x) = f(x).\]
+إذن: الدالة $f$ تمثّل \textbf{مشتقة} الدالة $F$، والدالة $F$ هي \textbf{الدالة الأصلية} لـ $f$ التي تنعدم عند $0$.
+
+\khatwa{ب) اتجاه تغيّر الدالة $F$}
+بما أن $F'(x) = f(x)$، فإن اتجاه تغيّر $F$ يُستنتج مباشرة من الإشارة البيانية لـ $f$:
+\begin{itemize}
+\item على المجال $[-3, 0]$: لدينا $f(x) \le 0 \implies F'(x) \le 0$، إذن الدالة $F$ \textbf{متناقصة تماماً}.
+\item على المجال $[0, 4]$: لدينا $f(x) \ge 0 \implies F'(x) \ge 0$، إذن الدالة $F$ \textbf{متزايدة تماماً}.
+\item على المجال $[4, 8]$: لدينا $f(x) \le 0 \implies F'(x) \le 0$، إذن الدالة $F$ \textbf{متناقصة تماماً}.
+\end{itemize}
+
+\khatwa{3) فحص المنحنيين المقترحين $(A)$ و $(B)$}
+\textbf{لا يمكن لأي من المنحنيين أن يمثّل الدالة $F$:}
+\begin{enumerate}
+\item \textbf{استبعاد المنحنى $(A)$:}
+نعلم برهانياً من السؤال (1 أ) أن $F(0) = 0$، أي أن تمثيل $F$ يجب أن يمر حتماً بمبدأ المعلم $O(0,0)$.
+بينما نلاحظ في المنحنى $(A)$ أن ترتيب النقطة ذات الفاصلة $0$ يقارب $1.1 \ne 0$. إذن $(A)$ مرفوض قطعاً.
+
+\item \textbf{استبعاد المنحنى $(B)$:}
+المنحنى $(B)$ يمر بالمبدأ $O(0,0)$ ويوافق اتجاه التغير؛ لكن بالنظر إلى قيمة ترتيبه عند الفاصلة $x = 4$:
+نلاحظ بوضوح أن القيمة على المنحنى $(B)$ هي حوالي $4.4 < 5$.
+وهذا يناقض الحصر الهندسي المبرهن رياضياً في السؤال (1 جـ): $F(4) \ge 6$.
+إذن المنحنى $(B)$ مرفوض أيضاً.
+\end{enumerate}
+
+\limadha{لماذا هذا السؤال امتحاني بامتياز؟ لأنه يُعلّم التلميذ ألا يكتفي بالرتابة العامة (التزايد والتناقص)، بل يجب دوماً اختبار: أولاً الشروط الابتدائية $(F(0)=0)$، وثانياً المقادير الكمية المحصورة $(F(4) \ge 6)$.}
+\fakh{إياك أن تظن أن $f(t) < 0$ على $[-3,0]$ تعني أن $F(x) < 0$! فعكس حدود التكامل من $0$ إلى $x$ يقلب الإشارة السالبة إلى موجبة!}
+\tahaqquq{إذا نمذجنا $f$ على $[0,4]$ بشلجم مقوس $f(t) = -\frac{3}{4}t(t-4)$ ذروته $(2,3)$، فإن تكامله الدقيق هو $\int_0^4 -\frac{3}{4}(t^2-4t)\dd t = -\frac{3}{4}[\frac{64}{3} - 32] = 8$، وهو يقع بدقة تامة في منتصف الحصر $[6, 12]$! \checkmark}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- FRSI11
+\begin{exercice}[][تقسيم مساحة بالتنصيف الرأسي والأفقي]
+{\small\color{ramiGray}\textbf{الامتحان:} بكالوريا فرنسا — المراكز الأجنبية — شعبة العلوم \LR{(S)} — دورة جوان 2013؛ التمرين الثالث}\par\smallskip
+لتكن الدالة $g$ المعرّفة على المجال $[0,1]$ بـ:
+\[g(x) = 1 + \e^{-x}\]
+ونرمز بـ $(C)$ لتمثيلها البياني في معلم متعامد، وبـ $\mathcal{D}$ للحيّز المستوي المحدّد بالمنحنى $(C)$ ومحور الفواصل والمستقيمين $x = 0$ و $x = 1$.
+الهدف من هذا التمرين هو تقسيم الحيّز $\mathcal{D}$ إلى حيزين متساويي المساحة بطريقتين مختلفتين:
+أولاً بمستقيم رأسي مواز لمحور التراتيب (الجزء \LR{A})، وثانياً بمستقيم أفقي مواز لمحور الفواصل (الجزء \LR{B}).
+
+\par\smallskip
+\textbf{الجزء الأول (التنصيف الرأسي بمستقيم $x = a$):} \par
+ليكن $a$ عدداً حقيقياً حيث $0 < a < 1$.
+نرمز بـ $\mathcal{A}_1$ لمساحة الحيّز المحدّد بـ $(C)$ ومحور الفواصل والمستقيمين $x = 0$ و $x = a$؛
+وبـ $\mathcal{A}_2$ لمساحة الحيّز المحدّد بـ $(C)$ ومحور الفواصل والمستقيمين $x = a$ و $x = 1$.
+\begin{enumerate}
+\item أ) أثبت أن: $\mathcal{A}_1 = a - \e^{-a} + 1$. \par
+ب) عبّر عن $\mathcal{A}_2$ بدلالة $a$، ثم استنتج المساحة الكلية $\mathcal{A}$ للحيّز $\mathcal{D}$.
+\item نعتبر الدالة $f$ المعرّفة على المجال $[0,1]$ بـ: $f(x) = 2x - 2\e^{-x} + \dfrac{1}{\e}$. \par
+أ) شكّل جدول تغيّرات الدالة $f$ على $[0,1]$ مع إعطاء القيمتين الدقيقتين لـ $f(0)$ و $f(1)$. \par
+ب) أثبت أن المعادلة $f(x) = 0$ تقبل في المجال $[0,1]$ حلاً وحيداً $\alpha$، وأعطِ قيمة مقربة له بالتدوير إلى جزء من مئة.
+\item استنتج قيمة تقريبية للعدد $a$ التي تقسم الحيّز $\mathcal{D}$ إلى نصفين متساويي المساحة $(\mathcal{A}_1 = \mathcal{A}_2)$.
+\end{enumerate}
+
+\par\smallskip
+\textbf{الجزء الثاني (التنصيف الأفقي بمستقيم $y = b$):} \par
+ليكن $b > 0$. نريد تقسيم الحيّز $\mathcal{D}$ إلى حيزين متساويي المساحة بواسطة المستقيم الأفقي ذي المعادلة $y = b$.
+\begin{enumerate}
+\item علّل هندسياً وجبرياً أن: $b < 1 + \dfrac{1}{\e}$.
+\item أوجد القيمة المضبوطة للعدد $b$ التي تحقق تنصيف المساحة.
+\end{enumerate}
+
+\par
+\textbf{التمثيل البياني البصري للتقسيمين الرأسي والأفقي:}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[
+  width=11.2cm, height=6.2cm,
+  axis lines=middle,
+  xmin=-0.15, xmax=1.25,
+  ymin=-0.2, ymax=2.3,
+  grid=both,
+  grid style={ramiGray!20, dashed},
+  tick label style={font=\scriptsize},
+  xlabel={$x$}, ylabel={$y$},
+  xtick={0, 0.45, 1},
+  xticklabels={$0$, $a\approx0.45$, $1$},
+  ytick={0, 0.816, 1.368, 2},
+  yticklabels={$0$, $b\approx0.82$, $1+\frac{1}{\e}$, $2$}
+]
+% المساحة A1
+\addplot[fill=ramiTeal!25, draw=none, domain=0:0.452] {1 + exp(-x)} \closedcycle;
+
+% المساحة A2
+\addplot[fill=ramiOrange!25, draw=none, domain=0.452:1] {1 + exp(-x)} \closedcycle;
+
+% خط التقسيم الرأسي x = a
+\draw[ramiNavy, dashed, line width=1.1pt] (axis cs:0.452, 0) -- (axis cs:0.452, 1.636)
+  node[pos=0.5, left, font=\tiny\bfseries] {$x=a$};
+
+% خط التقسيم الأفقي y = b
+\addplot[ramiRed, dashdotted, line width=1.1pt, domain=0:1] {0.816}
+  node[pos=0.08, above right, font=\tiny\bfseries] {$y=b$};
+
+% المنحنى C
+\addplot[ramiBlue, line width=1.4pt, domain=0:1, samples=80] {1 + exp(-x)};
+
+% حدود الحيز
+\draw[ramiGray, line width=0.8pt] (axis cs:1, 0) -- (axis cs:1, 1.368);
+
+\node[ramiBlue, font=\small\bfseries] at (axis cs:0.8, 1.7) {$(C)$};
+\node[ramiTeal!80!black, font=\scriptsize\bfseries] at (axis cs:0.22, 0.8) {$\mathcal{A}_1$};
+\node[ramiOrange!80!black, font=\scriptsize\bfseries] at (axis cs:0.75, 0.8) {$\mathcal{A}_2$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\begin{solution}
+\tadhkir{مساحة الحيز الواقع تحت منحنى دالة موجبة على $[a,b]$ تساوي تكاملها $\int_a^b g(t)\dd t$. وعندما يكون خط التقسيم أفقياً $y=b$ واقعاً تماماً تحت أدنى قيمة للمنحنى على المجال $(\min g \ge b)$، فإن الجزء السفلي يتحول إلى مستطيل هندسي تام مساحته الطول في العرض: $1 \times b = b$.}
+
+\khatwa{الجزء الأول — 1) أ) حساب المساحة $\mathcal{A}_1$}
+الدالة $g(x) = 1 + \e^{-x}$ مستمرة وموجبة تماماً على $[0,1]$.
+دالة أصلية لها على $\R$ هي:
+\[G(x) = x - \e^{-x}.\]
+بما أن $0 < a < 1$، فإن المساحة $\mathcal{A}_1$ هي:
+\[\mathcal{A}_1 = \int_0^a g(x)\dd x = \Big[x - \e^{-x}\Big]_0^a = (a - \e^{-a}) - (0 - \e^0) = a - \e^{-a} - (-1) = a - \e^{-a} + 1\ \text{u.a}. \quad \checkmark\]
+
+\khatwa{ب) التعبير عن $\mathcal{A}_2$ والمساحة الكلية $\mathcal{A}$}
+المساحة $\mathcal{A}_2$ على المجال $[a, 1]$ هي:
+\begin{align*}
+\mathcal{A}_2 &= \int_a^1 g(x)\dd x = \Big[x - \e^{-x}\Big]_a^1 = (1 - \e^{-1}) - (a - \e^{-a}) \\
+&= 1 - \frac{1}{\e} - a + \e^{-a}\ \text{u.a}.
+\end{align*}
+المساحة الكلية للحيّز $\mathcal{D}$ هي مجموع الجزأين:
+\[\mathcal{A} = \mathcal{A}_1 + \mathcal{A}_2 = (a - \e^{-a} + 1) + (1 - \e^{-1} - a + \e^{-a}) = 2 - \e^{-1} = 2 - \frac{1}{\e}\ \text{u.a}.\]
+عددياً: $\mathcal{A} \approx 2 - 0.367879 = 1.632121\ \text{u.a}$.
+
+\khatwa{2 — أ) دراسة تغيّرات الدالة $f$ على $[0,1]$}
+الدالة $f(x) = 2x - 2\e^{-x} + \frac{1}{\e}$ قابلة للاشتقاق على $[0,1]$:
+\[f'(x) = 2 - 2(-\e^{-x}) + 0 = 2 + 2\e^{-x} = 2(1 + \e^{-x}).\]
+بما أن $\e^{-x} > 0$ تماماً، فإن $f'(x) > 0$ تماماً على كل $[0,1]$.
+إذن الدالة $f$ \textbf{متزايدة تماماً} على $[0,1]$.
+\par حساب القيمتين الطرفيتين:
+\begin{itemize}
+\item $f(0) = 2(0) - 2\e^0 + \dfrac{1}{\e} = -2 + \dfrac{1}{\e} \approx -2 + 0.3679 = -1.6321 < 0$.
+\item $f(1) = 2(1) - 2\e^{-1} + \dfrac{1}{\e} = 2 - \dfrac{2}{\e} + \dfrac{1}{\e} = 2 - \dfrac{1}{\e} \approx 2 - 0.3679 = +1.6321 > 0$.
+\end{itemize}
+
+\begin{shakl}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.8,espcl=2.6]{$x$/1,$f'(x)$/1,$f(x)$/2}{$0$,$1$}
+\tkzTabLine{,+,}
+\tkzTabVar{-/$-2+\frac{1}{\e}$,+/$2-\frac{1}{\e}$}
+\end{tikzpicture}
+\end{shakl}
+
+\khatwa{ب) مبرهنة القيم المتوسطة والحل الوحيد $\alpha$}
+بما أن الدالة $f$ مستمرة ومتزايدة تماماً على المجال $[0,1]$، ولدينا $f(0) < 0$ و $f(1) > 0$، أي $f(0) \times f(1) < 0$؛
+فإنه حسب \textbf{مبرهنة القيم المتوسطة} تقبل المعادلة $f(x) = 0$ حلاً وحيداً $\alpha$ في المجال $]0, 1[$.
+\par وللحصر العددي:
+\begin{itemize}
+\item $f(0.45) = 2(0.45) - 2\e^{-0.45} + \e^{-1} \approx 0.90 - 1.2753 + 0.3679 \approx -0.0074 < 0$.
+\item $f(0.455) = 2(0.455) - 2\e^{-0.455} + \e^{-1} \approx 0.91 - 1.2689 + 0.3679 \approx +0.0090 > 0$.
+\end{itemize}
+بما أن $f(0.45) \times f(0.455) < 0$، فإن:
+\[0.45 < \alpha < 0.455 \implies \alpha \approx 0.45.\]
+
+\khatwa{3) استنتاج قيمة التنصيف الرأسي $a$}
+تكون المساحتان متساويتين $(\mathcal{A}_1 = \mathcal{A}_2)$ إذا وفقط إذا كان:
+\begin{align*}
+\mathcal{A}_1 - \mathcal{A}_2 = 0 &\iff (a - \e^{-a} + 1) - (1 - \e^{-1} - a + \e^{-a}) = 0 \\
+&\iff 2a - 2\e^{-a} + \frac{1}{\e} = 0 \\
+&\iff f(a) = 0.
+\end{align*}
+وبما أن المعادلة $f(a) = 0$ تقبل حلاً وحيداً هو $\alpha$، فإن القيمة التقريبية هي:
+\[a = \alpha \approx 0.45.\]
+
+\khatwa{الجزء الثاني — 1) تعليل أن $b < 1 + \dfrac{1}{\e}$}
+المساحة الكلية للحيّز $\mathcal{D}$ هي $\mathcal{A} = 2 - \e^{-1} \approx 1.632\ \text{u.a}$.
+لكي يقسم المستقيم الأفقي $y = b$ الحيّز إلى نصفين متساويين، يجب أن تكون مساحة الجزء السفلي الواقع تحته مساوية لنصف المساحة الكلية:
+\[\mathcal{A}_{\text{سفلي}} = \frac{\mathcal{A}}{2} = \frac{2 - \e^{-1}}{2} = 1 - \frac{1}{2\e} \approx 0.816\ \text{u.a}.\]
+من جهة أخرى، أدنى قيمة تبلغها الدالة $g$ على المجال $[0,1]$ هي عند $x = 1$ (لأنها متناقصة تماماً):
+\[g(1) = 1 + \e^{-1} \approx 1.368 > 1.\]
+لو كان $b \ge 1 + \e^{-1}$، لكان المستقيم $y=b$ يقطع أو يعلو المنحنى عند جميع نقاطه، ولكانت مساحة الجزء تحته تفوق $1\ \text{u.a}$ (إذ المستطيل الأساسي $[0,1]\times[0,1]$ وحده مساحته $1$).
+وبما أن نصف المساحة المطلوب هو $0.816 < 1$، فإن المستقيم $y=b$ يقع بالضرورة تماماً تحت أدنى نقطة للمنحنى.
+وعليه:
+\[b < 1 < 1 + \frac{1}{\e}. \quad \checkmark\]
+
+\khatwa{2) القيمة المضبوطة للعدد $b$}
+بما أن $b < g(1) = \min_{[0,1]} g(x)$، فإن المستقيم $y = b$ يقطع فقط الضلعين الرأسيين $x=0$ و $x=1$ ولا يمس أو يقطع المنحنى $(C)$ إطلاقاً داخل المجال $[0,1]$.
+وبالتالي فإن الجزء السفلي هو عبارة عن \textbf{مستطيل تام} قاعدته الأفقية طولها $1 - 0 = 1$ وارتفاعه الرأسي هو $b$.
+مساحة هذا المستطيل هي:
+\[\mathcal{S}_{\text{مستطيل}} = 1 \times b = b.\]
+وبما أننا نريد تنصيف المساحة الكلية:
+\[b = \frac{\mathcal{A}}{2} = \frac{2 - \e^{-1}}{2} = 1 - \frac{1}{2\e}.\]
+إذن القيمة المضبوطة هي:
+\[b = 1 - \frac{1}{2\e} \approx 0.816060.\]
+
+\limadha{لماذا هذا التمرين فائق الروعة؟ لأنه يُقارن بين نوعين من المعادلات في التحليل الرياضي: التنصيف الرأسي يؤدي إلى معادلة متسامية تُحل بالتقريب عبر مبرهنة القيم المتوسطة، بينما التنصيف الأفقي يتحوّل عبر ملاحظة هندسية ذكية إلى حساب جبري صريح ومباشر تماماً.}
+\fakh{إياك أن تفترض أن $a = 0.5$ بالتماثل البسيط! فالدالة $g$ متناقصة وليست ثابتة، مما يقتضي إزاحة خط التنصيف الرأسي نحو اليسار $(a \approx 0.45 < 0.5)$ للتعويض عن الارتفاع الأكبر للمنحنى قرب الصفر.}
+\tahaqquq{التكامل العددي عند $a = 0.452253$ يعطي بدقة: $\mathcal{A}_1 \approx 0.816060$ و $\mathcal{A}_2 \approx 0.816060$. وهي تطابق تماماً قيمة $b = 1 - \frac{1}{2\e} \approx 0.816060$. انسجام تام لا تشوبه شائبة! \checkmark}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- FRSI13
+\begin{exercice}[][مساحة لوغاريتمية تساوي مساحة مستطيل]
+{\small\color{ramiGray}\textbf{الامتحان:} بكالوريا فرنسا — أمريكا الشمالية (روشامبو) — شعبة العلوم \LR{(S)} — دورة جوان 2006؛ التمرين الثالث}\par\smallskip
+\begin{enumerate}
+\item لتكن الدالة $g$ المعرّفة على المجال $]0, +\infty[$ بـ:
+\[g(x) = \ln x - \frac{2}{x}\]
+أثبت أن الدالة $g$ متزايدة تماماً على $]0, +\infty[$، واحسب نهايتيها عند $0^+$ وعند $+\infty$، ثم بيّن أن المعادلة $g(x) = 0$ تقبل حلاً وحيداً $x_0$ في المجال $]0, +\infty[$، وتحقّق أن $2.3 < x_0 < 2.4$.
+\item لتكن الدالة $f$ المعرّفة على المجال $]0, +\infty[$ بـ:
+\[f(x) = \frac{5\ln x}{x}\]
+\begin{enumerate}
+\item أثبت أن: $f(x_0) = \dfrac{10}{x_0^2}$، حيث $x_0$ هو العدد الحقيقي المعرّف سابقاً.
+\item من أجل كل عدد حقيقي $a > 1$، احسب بدلالة $a$ التكامل: $\displaystyle\int_1^a f(t)\dd t$.
+\end{enumerate}
+\item في معلم متعامد ومتجانس $(O;\vec\imath,\vec\jmath)$ نرمز بـ $(C_f)$ و $(C_g)$ لتمثيلي الدالتين $f$ و $g$ على الترتيب. \par
+نعتبر النقط: $I(1, 0)$، و $P_0(x_0, 0)$ نقطة تقاطع $(C_g)$ مع محور الفواصل، و $M_0$ نقطة من $(C_f)$ فاصلتها $x_0$، و $H_0$ الإسقاط العمودي للنقطة $M_0$ على محور التراتيب. \par
+نسمّي $\mathcal{D}_1$ الحيّز المستوي المحدّد بالمنحنى $(C_f)$ والقطعتين $[IP_0]$ و $[P_0M_0]$ ومحور الفواصل؛ \par
+ونسمّي $\mathcal{D}_2$ المستطيل المبني على القطعتين $[OI]$ و $[OH_0]$.
+\begin{enumerate}
+\item أثبت أن للحيّزين $\mathcal{D}_1$ و $\mathcal{D}_2$ نفس المساحة تماماً.
+\item استنتج حصراً عددياً لهذه المساحة بسعة $0.2$.
+\end{enumerate}
+\end{enumerate}
+
+\par
+\textbf{التمثيل البياني الهندسي للمنحنيين والحيزين $\mathcal{D}_1$ و $\mathcal{D}_2$:}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[
+  width=11.2cm, height=6.2cm,
+  axis lines=middle,
+  xmin=-0.3, xmax=4.2,
+  ymin=-1.8, ymax=2.5,
+  grid=both,
+  grid style={ramiGray!20, dashed},
+  tick label style={font=\scriptsize},
+  xlabel={$x$}, ylabel={$y$},
+  xtick={0, 1, 2.346, 3, 4},
+  xticklabels={$0$, $I(1)$, $P_0(x_0)$, $3$, $4$},
+  ytick={-1, 0, 1, 1.817, 2},
+  yticklabels={$-1$, $0$, $1$, $H_0$, $2$}
+]
+% المستطيل D2
+\addplot[fill=ramiOrange!25, draw=ramiOrange, line width=0.9pt] coordinates {
+  (0,0) (1,0) (1,1.817) (0,1.817) (0,0)
+};
+
+% الحيز D1 تحت Cf من 1 إلى x0
+\addplot[fill=ramiTeal!25, draw=none, domain=1:2.346, samples=60] {5*ln(x)/x} \closedcycle;
+
+% المنحنى Cf
+\addplot[ramiBlue, line width=1.4pt, domain=0.4:4.1, samples=120] {5*ln(x)/x};
+
+% المنحنى Cg
+\addplot[ramiPurple, line width=1.2pt, domain=0.6:4.1, samples=100] {ln(x) - 2/x};
+
+% خطوط الإسقاط للنقطة M0
+\draw[ramiGray, dashed, line width=0.8pt] (axis cs:2.346, 0) -- (axis cs:2.346, 1.817) -- (axis cs:0, 1.817);
+
+% النقاط المميزة
+\addplot[only marks, mark=*, mark size=2pt, fill=ramiNavy] coordinates {
+  (1,0) (2.346, 0) (2.346, 1.817) (0, 1.817)
+};
+
+\node[above, font=\scriptsize, ramiNavy] at (axis cs:2.346, 1.85) {$M_0(x_0, f(x_0))$};
+\node[ramiBlue, font=\small\bfseries] at (axis cs:3.6, 1.6) {$(C_f)$};
+\node[ramiPurple, font=\small\bfseries] at (axis cs:3.8, 0.7) {$(C_g)$};
+\node[ramiOrange!80!black, font=\scriptsize\bfseries] at (axis cs:0.5, 0.9) {$\mathcal{D}_2$};
+\node[ramiTeal!80!black, font=\scriptsize\bfseries] at (axis cs:1.7, 0.7) {$\mathcal{D}_1$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\begin{solution}
+\tadhkir{تكامل الدوال من الشكل $u'(t)\cdot u(t)$: الدالة الأصلية للدالة $\frac{\ln t}{t} = \frac{1}{t}\ln t$ هي $\frac{1}{2}(\ln t)^2$. والعلاقة $g(x_0) = 0$ تسمح باستبدال القيمة المتسامية $\ln x_0$ بالمقدار الجبري الكسري $\frac{2}{x_0}$، وهو المفتاح لإثبات تساوي مساحة التكامل المنحني مع مساحة المستطيل الهندسي.}
+
+\khatwa{1) دراسة تغيّرات الدالة $g$ وإثبات وجود الصفر الوحيد $x_0$}
+الدالة $g$ معرّفة وقابلة للاشتقاق على $]0, +\infty[$ كمجموع دالتين مألوفتين:
+\[g'(x) = (\ln x)' - \left(\frac{2}{x}\right)' = \frac{1}{x} - \left(-\frac{2}{x^2}\right) = \frac{1}{x} + \frac{2}{x^2} = \frac{x + 2}{x^2}.\]
+بما أن $x > 0$، فإن $x + 2 > 0$ والمقام $x^2 > 0$؛ ومنه:
+\[g'(x) > 0 \quad \text{تماماً على } ]0, +\infty[.\]
+إذن الدالة $g$ \textbf{متزايدة تماماً} على $]0, +\infty[$.
+\par\textbf{حساب النهايات:}
+\begin{itemize}
+\item عند $0^+$: لدينا $\lim\limits_{x\to 0^+} \ln x = -\infty$ و $\lim\limits_{x\to 0^+} \frac{2}{x} = +\infty$؛ إذن:
+\[\lim\limits_{x\to 0^+} g(x) = -\infty - (+\infty) = -\infty.\]
+\item عند $+\infty$: لدينا $\lim\limits_{x\to +\infty} \ln x = +\infty$ و $\lim\limits_{x\to +\infty} \frac{2}{x} = 0$؛ إذن:
+\[\lim\limits_{x\to +\infty} g(x) = +\infty - 0 = +\infty.\]
+\end{itemize}
+\textbf{وجود ووحدانية الحل $x_0$:}
+بما أن الدالة $g$ مستمرة ومتزايدة تماماً على $]0, +\infty[$، وصورتها هي $g(]0,+\infty[) = \R$ مع $0 \in \R$؛
+فإنه حسب \textbf{مبرهنة القيم المتوسطة} تقبل المعادلة $g(x) = 0$ حلاً وحيداً $x_0$ في المجال $]0, +\infty[$.
+\par وللتحقق من الحصر:
+\begin{itemize}
+\item $g(2.3) = \ln(2.3) - \frac{2}{2.3} \approx 0.832909 - 0.869565 = -0.036656 < 0$.
+\item $g(2.4) = \ln(2.4) - \frac{2}{2.4} \approx 0.875469 - 0.833333 = +0.042136 > 0$.
+\end{itemize}
+بما أن $g(2.3) \times g(2.4) < 0$، فإن:
+\[2.3 < x_0 < 2.4 \quad (\text{وبدقة تامة: } x_0 \approx 2.34575).\]
+
+\khatwa{2 — أ) إثبات أن $f(x_0) = \dfrac{10}{x_0^2}$}
+بما أن $x_0$ هو جذر المعادلة $g(x) = 0$:
+\[g(x_0) = 0 \iff \ln x_0 - \frac{2}{x_0} = 0 \iff \ln x_0 = \frac{2}{x_0}.\]
+نعوض $\ln x_0$ في عبارة الدالة $f(x_0)$:
+\[f(x_0) = \frac{5\ln x_0}{x_0} = \frac{5 \left(\frac{2}{x_0}\right)}{x_0} = \frac{\frac{10}{x_0}}{x_0} = \frac{10}{x_0^2}. \quad \checkmark\]
+
+\khatwa{ب) حساب التكامل بدلالة $a$}
+من أجل كل $a > 1$:
+\[\int_1^a f(t)\dd t = \int_1^a \frac{5\ln t}{t}\dd t = 5 \int_1^a (\ln t) \cdot \frac{1}{t}\dd t.\]
+نلاحظ أن $\frac{1}{t} = (\ln t)'$، أي أن الدالة المكاملة من الشكل $u'(t)\cdot u(t)$ حيث دالتها الأصلية هي $\frac{1}{2}u(t)^2$:
+\[\int_1^a f(t)\dd t = 5 \left[\frac{1}{2}(\ln t)^2\right]_1^a = \frac{5}{2}\Big[(\ln a)^2 - (\ln 1)^2\Big] = \frac{5}{2}(\ln a)^2.\]
+
+\khatwa{3 — أ) إثبات تساوي مساحتي الحيّزين $\mathcal{D}_1$ و $\mathcal{D}_2$}
+\begin{itemize}
+\item \textbf{مساحة الحيّز $\mathcal{D}_1$:}
+بما أن $x_0 > 1$ والدالة $f$ موجبة تماماً على $[1, x_0]$ (لأن $\ln t \ge 0$)، فإن مساحة $\mathcal{D}_1$ بوحدات المساحة هي:
+\[\mathcal{A}_1 = \int_1^{x_0} f(t)\dd t = \frac{5}{2}(\ln x_0)^2.\]
+باستعمال النتيجة السابقة $\ln x_0 = \frac{2}{x_0}$:
+\[\mathcal{A}_1 = \frac{5}{2}\left(\frac{2}{x_0}\right)^2 = \frac{5}{2} \cdot \frac{4}{x_0^2} = \frac{20}{2x_0^2} = \frac{10}{x_0^2}\ \text{u.a}.\]
+
+\item \textbf{مساحة المستطيل $\mathcal{D}_2$:}
+المستطيل مبني على القطعتين $[OI]$ و $[OH_0]$؛
+طول قاعدته الأفقية: $OI = 1 - 0 = 1$.
+وارتفاعه الرأسي: $OH_0 = y_{M_0} = f(x_0)$.
+إذن مساحته هي جداء البعدين:
+\[\mathcal{A}_2 = OI \times OH_0 = 1 \times f(x_0) = 1 \times \frac{10}{x_0^2} = \frac{10}{x_0^2}\ \text{u.a}.\]
+\end{itemize}
+بما أن $\mathcal{A}_1 = \frac{10}{x_0^2}$ و $\mathcal{A}_2 = \frac{10}{x_0^2}$،
+فإن للحيّزين $\mathcal{D}_1$ و $\mathcal{D}_2$ \textbf{نفس المساحة تماماً}:
+\[\mathcal{A}_1 = \mathcal{A}_2. \quad \checkmark\]
+
+\khatwa{ب) حصر المساحة المشتركة بسعة $0.2$}
+نعلم من السؤال (1) أن: $2.3 < x_0 < 2.4$.
+بتربيع الأطراف (لأن الأعداد موجبة):
+\[(2.3)^2 < x_0^2 < (2.4)^2 \iff 5.29 < x_0^2 < 5.76.\]
+بأخذ المقلوب (فتنعكس المتراجحة):
+\[\frac{1}{5.76} < \frac{1}{x_0^2} < \frac{1}{5.29}.\]
+بالضرب في $10$:
+\[\frac{10}{5.76} < \frac{10}{x_0^2} < \frac{10}{5.29}.\]
+بحساب القيم العشرية:
+\[\frac{10}{5.76} \approx 1.736111 \dots \qquad \text{و} \qquad \frac{10}{5.29} \approx 1.890359 \dots\]
+بما أن $1.7 < 1.7361$ و $1.8904 < 1.9$، نستنتج الحصر الآتي:
+\[1.7 < \mathcal{A}_1 < 1.9.\]
+سعة هذا الحصر هي بدقة: $1.9 - 1.7 = 0.2$.
+
+\limadha{لماذا هذه المساواة مبهرة؟ لأنها تثبت أن المساحة المنحنية المتعرجة تحت الدالة اللوغاريتمية المعقدة تكافئ هندسياً مساحة مستطيل بسيط طوله واحد وارتفاعه هو بدقة ترتيب نقطة تقاطع الدالة مع المنحنى المساعد.}
+\fakh{انتبه لقلب اتجاه المتباينة عند أخذ مقلوب $x_0^2$. واحرص على ألا تقرب مبكراً حتى لا تتجاوز السعة الدقيقة $0.2$ المطلوبة في نص البكالوريا.}
+\tahaqquq{القيمة الحقيقية للمساحة هي $\frac{10}{(2.34575)^2} \approx 1.81734\ \text{u.a}$، وهي تقع بدقة متناهية بين $1.7$ و $1.9$! \checkmark}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

@@ -1,0 +1,22 @@
+{
+  "lang": "ar",
+  "difficulty": 2,
+  "design": "moderne",
+  "duration": "ساعة",
+  "id": "3as-studio-fard-al-mukhattat",
+  "title": "فرض الفصل الأول — المخطط المعماري: النهايات والمقاربات",
+  "level": "3AS",
+  "stream": "علوم تجريبية",
+  "term": 1,
+  "type": "فرض",
+  "chapters": [
+    "النهايات والاستمرارية",
+    "الاشتقاقية ودراسة الدوال"
+  ],
+  "summary": "بهوية مخطط معماري: قراءة منحنى ثم برهنة ما قُرئ، ومقارب مائل ووضع نسبي.",
+  "open": true,
+  "main": "sujet.tex",
+  "engine": "xelatex",
+  "reviewed": true,
+  "corrigeToggle": "\\def\\BayanSol{1}"
+}

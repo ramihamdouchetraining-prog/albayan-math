@@ -1,0 +1,62 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[cadre]{bayan-exam}
+\theme[2E7D32]{1B263B}
+
+\etablissement{..............................}
+\enseignant{أستاذ المادة}
+\anneescolaire{2027/2026}
+\niveau{السنة الأولى ثانوي — جذع مشترك علوم وتكنولوجيا}
+\duree{ساعة واحدة}
+\titre{فرض الفصل الثاني: معادلات المستقيمات وجمل المعادلات}
+
+\begin{document}
+\entete
+
+\begin{exercice}[11][معادلات مستقيمات في معلم]
+المستوي منسوب إلى معلم متعامد ومتجانس $(O\,;\,\vec{i}\,,\,\vec{j})$. نعتبر النقط: $A(-2\,;\,1)$ ، $B(2\,;\,3)$ ، $C(4\,;\,-1)$.
+\begin{questions}
+  \item احسب مركبتي كل من الشعاعين $\overrightarrow{AB}$ و $\overrightarrow{AC}$. هل النقط $A$ ، $B$ ، $C$ في استقامية؟
+  \item اكتب معادلة للمستقيم $(AB)$.
+  \item اكتب معادلة للمستقيم $(\Delta)$ الذي يشمل $C$ ويوازي $(AB)$.
+  \item اكتب معادلة للمستقيم $(BC)$.
+  \item عيّن إحداثيي النقطة $I$ تقاطع المستقيم $(BC)$ مع محور الفواصل.
+\end{questions}
+\begin{solution}
+  \khatwa{الشعاعان:}
+  $\overrightarrow{AB}\,(4\,;\,2)$ و $\overrightarrow{AC}\,(6\,;\,-2)$ \pts{1}؛ $4\times(-2)-2\times6=-20\neq0$: غير مرتبطين خطياً، فالنقط ليست في استقامية. \pts{1.5}
+  \khatwa{المستقيم $(AB)$:}
+  معامل التوجيه $\dfrac{2}{4}=\dfrac12$، و $1=\dfrac12(-2)+p$ ومنه $p=2$: $(AB):\ y=\dfrac12x+2$. \pts{2}
+  \khatwa{المستقيم $(\Delta)$:}
+  له المعامل نفسه $\dfrac12$، و $-1=2+p$ ومنه $p=-3$: $(\Delta):\ y=\dfrac12x-3$. \pts{2}
+  \khatwa{المستقيم $(BC)$:}
+  $m=\dfrac{-1-3}{4-2}=-2$، و $3=-4+p$ ومنه $p=7$: $(BC):\ y=-2x+7$. \pts{2}
+  \khatwa{النقطة $I$:}
+  $-2x+7=0$ ومنه $x=\dfrac72$: $I\left(\dfrac72\,;\,0\right)$. \pts{2.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[9][جملة معادلتين وترييض]
+\begin{questions}
+  \item حل الجملة: $\begin{cases}2x-3y=1\\ x+2y=4\end{cases}$
+  \item فسّر الحل بيانياً.
+  \item سعر $3$ كراريس و $2$ أقلام هو $260\,\mathrm{DA}$، وسعر كراسين و $5$ أقلام هو $210\,\mathrm{DA}$.
+  \begin{harfs}
+    \item ترجم المعطيات إلى جملة معادلتين، حيث $x$ سعر الكراس و $y$ سعر القلم.
+    \item عيّن سعر الكراس وسعر القلم.
+  \end{harfs}
+\end{questions}
+\begin{solution}
+  \khatwa{حل الجملة:}
+  من الثانية $x=4-2y$، نعوّض: $8-4y-3y=1$ أي $y=1$ ثم $x=2$. الحل $(2\,;\,1)$. \pts{2.5}
+  \khatwa{التفسير البياني:}
+  المستقيمان ذوا المعادلتين $y=\dfrac23x-\dfrac13$ و $y=-\dfrac12x+2$ يتقاطعان في النقطة $(2\,;\,1)$. \pts{1.5}
+  \khatwa{الترجمة:}
+  $\begin{cases}3x+2y=260\\ 2x+5y=210\end{cases}$ \pts{2}
+  \khatwa{الحل:}
+  نضرب الأولى في $2$ والثانية في $3$: $6x+4y=520$ و $6x+15y=630$، بالطرح $11y=110$ أي $y=10$ \pts{2}، ثم $3x=240$ أي $x=80$: الكراس بـ $80\,\mathrm{DA}$ والقلم بـ $10\,\mathrm{DA}$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

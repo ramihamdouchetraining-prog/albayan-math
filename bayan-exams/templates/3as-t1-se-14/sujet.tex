@@ -1,0 +1,200 @@
+\documentclass[moderne]{bayan-exam}
+\theme[059669]{7C2D12}
+\etablissement{ثانوية .........................}
+\enseignant{الأستاذ(ة) .........................}
+\anneescolaire{2026/2025}
+\niveau{3 علوم تجريبية}
+\duree{ساعتان}
+\titre{اختبار الفصل الأول في الرياضيات — النموذج 14}
+
+\begin{document}
+\newgeometry{top=1.65cm,bottom=1.5cm,left=1.35cm,right=1.35cm,footskip=0.75cm,headheight=14pt,headsep=8pt}
+\makeatletter
+\AddToHook{shipout/background}{\put(0,0){\begin{tikzpicture}[remember picture,overlay]
+  \ifnum\value{page}=1 \fill[bxmain] (current page.north west) rectangle ([yshift=-3mm]current page.north east);
+  \fill[bxaccent] ([yshift=-3mm]current page.north west) rectangle ([yshift=-3.7mm]current page.north east);\fi
+\end{tikzpicture}}}
+\def\bx@entete@moderne{%
+  \begin{tcolorbox}[enhanced,colback=white,colframe=bxmain,boxrule=0.6pt,arc=1.5mm,
+      left=2mm,right=2mm,top=1.4mm,bottom=1.4mm,borderline west={4pt}{0pt}{bxaccent}]
+    {\footnotesize\color{bxmain}\bx@republique\hfill\bx@ministere}\par\vspace{2pt}
+    {\centering\Large\bfseries\color{bxmain}\bx@fulltitle\par}\vspace{3pt}
+    \renewcommand\arraystretch{1.2}\small
+    \begin{tabularx}{\linewidth}{>{\hsize=1.25\hsize}XX>{\hsize=.75\hsize}X}\bx@inforows{}\end{tabularx}
+  \end{tcolorbox}\vspace{2pt}}
+\def\bx@modtitle#1#2{%
+  \leavevmode
+  \tikz[baseline=(c.base)]\node[circle,fill=bxmain,text=white,minimum size=6mm,inner sep=1pt,font=\small\bfseries](c){\bx@ordinal{\value{bxexo}}};%
+  \ {\color{bxmain}\bfseries\bx@lblexo}%
+  \IfValueT{#1}{\IfStrEq{#1}{}{}{\ \tikz[baseline=(p.base)]\node[fill=bxaccent,text=white,rounded corners=1mm,
+    inner xsep=4.5pt,inner ysep=1.8pt,font=\footnotesize\bfseries](p){\bx@RL{\bx@pts{#1}}};}}%
+  \IfValueT{#2}{\ {\color{bxmain!85}\bfseries — #2}}%
+  \par\nopagebreak\vspace{1.5pt}{\color{bxmain!25}\hrule height 1pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \tikz[baseline=(h.base)]\node[fill=bxmain!10,draw=bxaccent,rounded corners=1mm,
+  inner xsep=6pt,inner ysep=1.5pt,font=\small\bfseries,text=bxmain](h){\bx@RL{\bx@titre\ — \bx@niveau}};\fi}
+\renewcommand\headrule{}
+\makeatother
+\entete
+
+\begin{exercice}[4][متتالية جذرية وحصر الفرق]
+لتكن $(u_n)$ المتتالية العددية المعرّفة على $\N$ بـ: \ $u_0=0$، ومن أجل كل $n\in\N$: \ $u_{n+1}=\sqrt{6u_n+7}$.
+\begin{questions}
+  \item احسب الحدّين $u_1$ و $u_2$.
+  \item برهن بالتراجع أنّه من أجل كل $n\in\N$: \ $0 \leqslant u_n < 7$.
+  \item ادرس اتجاه تغيّر المتتالية $(u_n)$ على $\N$.
+  \item
+    \begin{harfs}
+      \item تحقّق أنّه من أجل كل $n\in\N$: \ $7-u_{n+1}=\dfrac{6(7-u_n)}{7+u_{n+1}}$، ثم استنتج أنّ $7-u_{n+1} \leqslant \dfrac{6}{7}(7-u_n)$.
+      \item برهن أنّه من أجل كل $n\in\N$: \ $0 < 7-u_n \leqslant 7\left(\dfrac{6}{7}\right)^n$، ثم استنتج $\lim\limits_{n\to +\infty} u_n$.
+    \end{harfs}
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $u_1=\sqrt{6(0)+7}=\sqrt{7}$، و $u_2=\sqrt{6\sqrt{7}+7}$. \pts{0.5}
+    \item من أجل $n=0$: $0 \leqslant u_0=0 < 7$ محقّقة. نفرض $0 \leqslant u_n < 7$، فنجد $7 \leqslant 6u_n+7 < 49$، وبأخذ الجذر التربيعي $\sqrt{7} \leqslant u_{n+1} < 7$، ومنه $0 \leqslant u_{n+1} < 7$. \pts{0.75}
+    \item من أجل كل $n\in\N$:
+    \[
+      \begin{aligned}
+        u_{n+1}-u_n &= \sqrt{6u_n+7}-u_n \\
+        &= \dfrac{6u_n+7-u_n^2}{u_{n+1}+u_n}=\dfrac{(7-u_n)(u_n+1)}{u_{n+1}+u_n} > 0
+      \end{aligned}
+    \]
+    لأنّ $0 \leqslant u_n < 7$. المتتالية $(u_n)$ متزايدة تماماً على $\N$. \pts{0.75}
+    \item
+      \begin{harfs}
+        \item بالمرافق: $7-u_{n+1}=7-\sqrt{6u_n+7}=\dfrac{49-(6u_n+7)}{7+\sqrt{6u_n+7}}=\dfrac{6(7-u_n)}{7+u_{n+1}}$. وبما أنّ $u_{n+1} \geqslant 0$ فإنّ $7+u_{n+1} \geqslant 7$، ومنه $\dfrac{6}{7+u_{n+1}} \leqslant \dfrac{6}{7}$، أي $7-u_{n+1} \leqslant \dfrac{6}{7}(7-u_n)$. \pts{1.25}
+        \item بالتراجع نجد $0 < 7-u_n \leqslant (7-u_0)\left(\dfrac{6}{7}\right)^n=7\left(\dfrac{6}{7}\right)^n$. وبما أنّ $\lim\limits_{n\to+\infty}\left(\dfrac{6}{7}\right)^n=0$ فإنّ $\lim\limits_{n\to+\infty}u_n=7$. \pts{0.75}
+      \end{harfs}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][جذر وحيد بالقيم المتوسطة وإشارته]
+لتكن $h$ الدالة كثير الحدود المعرّفة من أجل كلّ عدد حقيقي $x$ بالعبارة: \ $h(x)=x^3+4x+6$.
+\begin{questions}
+  \item أوجد نهايتي الدالة $h$ عند $-\infty$ وعند $+\infty$، ثمّ تحقّق أنّها رتيبة تماماً على $\R$.
+  \item أثبت وجود عدد حقيقي وحيد $\alpha$ يحقّق $h(\alpha)=0$، ثمّ برّر الحصر $-1{,}2 < \alpha < -1{,}1$.
+  \item عيّن إشارة $h(x)$ تبعاً لقيم $x\in\R$، واستنتج إشارة المقدار $h(\e^x)$ لكلّ $x\in\R$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $\lim\limits_{-\infty}h=-\infty$ و $\lim\limits_{+\infty}h=+\infty$. $h'(x)=3x^2+4>0$ على $\R$، فالدالة $h$ متزايدة تماماً على $\R$. \pts{1}
+    \item الدالة $h$ مستمرة ومتزايدة تماماً على $\R$ وتمسح $\R$، و $h(-1{,}2)=-0{,}528<0$ و $h(-1{,}1)=0{,}269>0$، فالحل $\alpha$ وحيد مع $-1{,}2<\alpha<-1{,}1$. \pts{1.25}
+    \item $h(x)<0$ على $]-\infty\,;\,\alpha[$ و $h(x)>0$ على $]\alpha\,;\,+\infty[$. وبما أنّ $\e^x>0>\alpha$ لكل $x\in\R$ فإنّ $h(\e^x)>0$ دوماً على $\R$. \pts{0.75}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4][اختيار من متعدد في الدالة الأسية]
+اختر الإجابة الصحيحة الوحيدة مع التعليل في كل حالة:
+\begin{questions}
+  \item $\lim\limits_{x\to +\infty}\left(\e^x-x^3\right)$ تساوي:\\
+    أ) $0$ \hfill ب) $+\infty$ \hfill ج) $-\infty$
+  \item مشتقة الدالة $u(x)=\e^{x^2-3x}$ هي:\\
+    أ) $(2x-3)\e^{x^2-3x}$ \hfill ب) $\e^{2x-3}$ \hfill ج) $(x^2-3x)\e^{x^2-3x}$
+  \item $\lim\limits_{x\to 0}\dfrac{\e^{2x}-\e^x}{x}$ تساوي:\\
+    أ) $0$ \hfill ب) $1$ \hfill ج) $2$
+  \item معادلة المماس لمنحنى الدالة $v(x)=(2x+1)\e^{-x}$ عند النقطة ذات الفاصلة $0$ هي:\\
+    أ) $y=x+1$ \hfill ب) $y=2x+1$ \hfill ج) $y=-x+1$
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item ب): نكتب $\e^x-x^3=x^3\left(\dfrac{\e^x}{x^3}-1\right)\xrightarrow[x\to+\infty]{}+\infty$ بالتزايد المقارن. \pts{1}
+    \item أ): مشتقة $\e^{w(x)}$ هي $w'(x)\e^{w(x)}$، أي $(2x-3)\e^{x^2-3x}$. \pts{1}
+    \item ب): $\dfrac{\e^{2x}-\e^x}{x}=\dfrac{\e^{2x}-1}{x}-\dfrac{\e^x-1}{x}\xrightarrow[x\to 0]{}2-1=1$. \pts{1}
+    \item أ): $v(0)=1$ و $v'(x)=(1-2x)\e^{-x}$ ومنه $v'(0)=1$، فالمماس هو $y=x+1$. \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[9][دالة أسية بمقاربين مائلين ومركز تناظر]
+لتكن $f$ الدالة العددية المعرّفة على $\R$ بـ: \ $f(x)=x-2+\dfrac{2\e^x}{\e^x+1}$، وليكن $(C_f)$ منحناها البياني في معلم متعامد ومتجانس $\repere$.
+\begin{questions}
+  \item احسب $\lim\limits_{x\to -\infty} f(x)$ و $\lim\limits_{x\to +\infty} f(x)$.
+  \item
+    \begin{harfs}
+      \item احسب $f'(x)$ من أجل كل $x\in\R$، ثم استنتج اتجاه تغيّر $f$.
+      \item شكّل جدول تغيّرات الدالة $f$.
+    \end{harfs}
+  \item
+    \begin{harfs}
+      \item تحقّق أنّه من أجل كل $x\in\R$: \ $f(x)=x-\dfrac{2}{\e^x+1}$، ثم استنتج أنّ $(C_f)$ يقبل مستقيمين مقاربين مائلين $(\Delta_1):\ y=x-2$ بجوار $-\infty$ و $(\Delta_2):\ y=x$ بجوار $+\infty$.
+      \item ادرس الوضعية النسبية للمنحنى $(C_f)$ بالنسبة إلى كلّ من $(\Delta_1)$ و $(\Delta_2)$.
+    \end{harfs}
+  \item أثبت أنّ النقطة $\Omega(0\,;\,-1)$ مركز تناظر للمنحنى $(C_f)$، وبيّن أنّها نقطة انعطاف له.
+  \item اكتب معادلة المماس $(T)$ للمنحنى $(C_f)$ عند النقطة $\Omega$.
+  \item بيّن أنّ المعادلة $f(x)=0$ تقبل حلاً وحيداً $\beta$ في $\R$، وأنّ $0{,}6 < \beta < 0{,}7$.
+  \item ارسم $(\Delta_1)$ و $(\Delta_2)$ و $(T)$ و $(C_f)$ في المعلم $\repere$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $\lim\limits_{x\to -\infty}\dfrac{2\e^x}{\e^x+1}=0$ ومنه $\lim\limits_{x\to -\infty}f(x)=-\infty$. وعند $+\infty$: $\lim\limits_{x\to +\infty}\dfrac{2\e^x}{\e^x+1}=\lim\limits_{x\to +\infty}\dfrac{2}{1+\e^{-x}}=2$، ومنه $\lim\limits_{x\to +\infty}f(x)=+\infty$. \pts{1}
+    \item
+      \begin{harfs}
+        \item من أجل كل $x\in\R$:
+        \[
+          \begin{aligned}
+            f'(x) &= 1+\dfrac{2\e^x(\e^x+1)-2\e^x\cdot\e^x}{(\e^x+1)^2} \\
+            &= 1+\dfrac{2\e^x}{(\e^x+1)^2} > 0
+          \end{aligned}
+        \]
+        إذن الدالة $f$ متزايدة تماماً على $\R$. \pts{1}
+        \item جدول التغيّرات:
+        \begin{figltr}
+        \begin{tikzpicture}[scale=0.76,font=\scriptsize]
+          \tkzTabInit[lgt=1.1,espcl=2.2]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.5}{$-\infty$,$+\infty$}
+          \tkzTabLine{,+,}
+          \tkzTabVar{-/$-\infty$,+/$+\infty$}
+        \end{tikzpicture}
+        \end{figltr}
+        \pts{0.75}
+      \end{harfs}
+    \item
+      \begin{harfs}
+        \item $x-2+\dfrac{2\e^x}{\e^x+1}=x+\dfrac{-2\e^x-2+2\e^x}{\e^x+1}=x-\dfrac{2}{\e^x+1}$.\\
+        $\lim\limits_{x\to -\infty}[f(x)-(x-2)]=\lim\limits_{x\to -\infty}\dfrac{2\e^x}{\e^x+1}=0$، و $\lim\limits_{x\to +\infty}[f(x)-x]=\lim\limits_{x\to +\infty}\dfrac{-2}{\e^x+1}=0$. إذن $(\Delta_1):\ y=x-2$ مقارب مائل بجوار $-\infty$ و $(\Delta_2):\ y=x$ مقارب مائل بجوار $+\infty$. \pts{1.5}
+        \item بما أنّ $\dfrac{2\e^x}{\e^x+1}>0$ فإنّ $(C_f)$ فوق $(\Delta_1)$ على $\R$، وبما أنّ $-\dfrac{2}{\e^x+1}<0$ فإنّ $(C_f)$ تحت $(\Delta_2)$ على $\R$. \pts{1}
+      \end{harfs}
+    \item لكل $x\in\R$:
+    \[
+      \begin{aligned}
+        f(-x)+f(x) &= \left(-x-2+\dfrac{2}{\e^x+1}\right)+\left(x-\dfrac{2}{\e^x+1}\right) \\
+        &= -2 = 2(-1)
+      \end{aligned}
+    \]
+    ومنه $\Omega(0\,;\,-1)$ مركز تناظر لـ $(C_f)$. كما أنّ $f''(x)=\dfrac{2\e^x(1-\e^x)}{(\e^x+1)^3}$ تنعدم مغيّرة إشارتها عند $0$، فهي نقطة انعطاف. \pts{1.25}
+    \item $f(0)=-1$ و $f'(0)=1+\dfrac{2}{4}=\dfrac{3}{2}$، ومنه $(T):\ y=\dfrac{3}{2}x-1$. \pts{0.75}
+    \item $f$ مستمرة ومتزايدة تماماً على $\R$ وتمسح $\R$، و $f(0{,}6)\approx -0{,}109<0$ و $f(0{,}7)\approx 0{,}036>0$، إذن $\beta$ وحيد مع $0{,}6<\beta<0{,}7$. \pts{0.75}
+    \item التمثيل البياني:
+    \begin{figltr}
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=8.8cm, height=4.8cm,
+        axis lines=middle,
+        axis line style={->, thick},
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-3.8, xmax=3.8, ymin=-5.5, ymax=4.2,
+        xtick={-3,-2,-1,0,1,2,3}, ytick={-5,-4,-3,-2,-1,0,1,2,3,4},
+        grid=both, grid style={gray!22, thin},
+        tick label style={font=\scriptsize}
+      ]
+        \addplot[bxaccent, thick, dashed, domain=-3.6:3.6, samples=2] {x-2};
+        \node[bxaccent, below right, font=\scriptsize] at (axis cs:1.4,-0.6) {$(\Delta_1)$};
+        \addplot[bxaccent, thick, dashed, domain=-3.6:3.5, samples=2] {x};
+        \node[bxaccent, above left, font=\scriptsize] at (axis cs:-2.1,-2.1) {$(\Delta_2)$};
+        \addplot[darkgray, thick, dotted, domain=-2.5:3.2, samples=2] {1.5*x-1};
+        \node[darkgray, above left, font=\scriptsize] at (axis cs:2.5,2.75) {$(T)$};
+        \addplot[bxmain, very thick, domain=-3.6:3.5, samples=85] {x-2+2*exp(x)/(exp(x)+1)};
+        \node[bxmain, below right, font=\scriptsize] at (axis cs:2.1,1.9) {$(C_f)$};
+        \filldraw[bxpts] (axis cs:0,-1) circle (1.6pt);
+        \filldraw[bxmain] (axis cs:0.65,0) circle (1.5pt);
+      \end{axis}
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

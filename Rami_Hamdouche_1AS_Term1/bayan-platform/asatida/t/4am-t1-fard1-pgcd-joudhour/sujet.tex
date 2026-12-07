@@ -1,0 +1,94 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[cadre]{bayan-exam}
+\theme[00897B]{0B2545}
+
+\etablissement{..............................}
+\enseignant{أستاذ المادة}
+\anneescolaire{2027/2026}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعة واحدة}
+\titre{الفرض الأول للفصل الأول في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{exercice}[7][القاسم المشترك الأكبر ومسألة توزيع]
+\begin{questions}
+  \item باستعمال خوارزمية إقليدس، احسب $\PGCD(1386\,;\,1050)$.
+  \item اكتب الكسر $\dfrac{1050}{1386}$ على شكل كسر غير قابل للاختزال.
+  \item جمعية خيرية لديها $1386$ كراساً و $1050$ قلماً، تريد توزيعها كلها على أكبر عدد ممكن من الحقائب المتماثلة (لكل حقيبة نفس العدد من الكراريس ونفس العدد من الأقلام).
+  \begin{harfs}
+    \item ما هو أكبر عدد ممكن من الحقائب؟ علّل.
+    \item ما هو عدد الكراريس وعدد الأقلام في كل حقيبة؟
+  \end{harfs}
+\end{questions}
+\begin{solution}
+  \khatwa{خوارزمية إقليدس:}
+  $1386 = 1\times 1050 + 336$ \pts{0.5}\\
+  $1050 = 3\times 336 + 42$ \pts{0.5}\\
+  $336 = 8\times 42 + 0$ \pts{0.5}\\
+  آخر باقٍ غير معدوم هو $42$، إذن $\PGCD(1386\,;\,1050)=42$. \pts{0.5}
+  \khatwa{الاختزال:}
+  $\dfrac{1050}{1386}=\dfrac{1050\div 42}{1386\div 42}=\dfrac{25}{33}$ \pts{1}\\
+  وهو غير قابل للاختزال لأننا قسمنا البسط والمقام على قاسمهما المشترك الأكبر. \pts{0.5}
+  \khatwa{المسألة:}
+  أ) عدد الحقائب يقسم $1386$ و $1050$ معاً، وأكبره هو $\PGCD(1386\,;\,1050)=42$ حقيبة. \pts{1.5}\\
+  ب) في كل حقيبة: $1386\div 42=33$ كراساً \pts{1} و $1050\div 42=25$ قلماً. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7][الحساب على الجذور التربيعية]
+نعتبر العددين: \quad $A=\sqrt{75}-2\sqrt{12}+\sqrt{27}$ \quad و \quad $B=\left(2\sqrt{3}-1\right)^2$.
+\begin{questions}
+  \item اكتب العدد $A$ على الشكل $a\sqrt{3}$ حيث $a$ عدد طبيعي.
+  \item انشر $B$ ثم اكتبه على الشكل $b+c\sqrt{3}$ حيث $b$ و $c$ عددان صحيحان.
+  \item بيّن أن $A+B$ عدد طبيعي.
+  \item اكتب النسبة $\dfrac{6}{\sqrt{3}}$ بمقام ناطق، ثم قارن بينها وبين $\dfrac{A}{2}$.
+\end{questions}
+\begin{solution}
+  \khatwa{تبسيط $A$:}
+  $A=\sqrt{25\times 3}-2\sqrt{4\times 3}+\sqrt{9\times 3}=5\sqrt3-4\sqrt3+3\sqrt3$ \pts{1}\\
+  $A=4\sqrt{3}$ \pts{1}
+  \khatwa{نشر $B$ (المتطابقة $(a-b)^2=a^2-2ab+b^2$):}
+  $B=(2\sqrt3)^2-2\times 2\sqrt3\times 1+1^2=12-4\sqrt3+1$ \pts{1}\\
+  $B=13-4\sqrt3$ \pts{0.5}
+  \khatwa{المجموع:}
+  $A+B=4\sqrt3+13-4\sqrt3=13$، وهو عدد طبيعي. \pts{1.5}
+  \khatwa{إنطاق المقام والمقارنة:}
+  $\dfrac{6}{\sqrt3}=\dfrac{6\sqrt3}{\sqrt3\times\sqrt3}=\dfrac{6\sqrt3}{3}=2\sqrt3$ \pts{1}\\
+  و $\dfrac{A}{2}=\dfrac{4\sqrt3}{2}=2\sqrt3$، إذن العددان متساويان. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[6][الجذور في وضعية هندسية]
+\cotecote{0.62}{%
+$EFGH$ مستطيل بُعداه بالسنتيمتر: $EF=\sqrt{75}$ و $FG=\sqrt{12}$.
+\begin{questions}
+  \item احسب محيط المستطيل واكتبه على الشكل $k\sqrt3$.
+  \item بيّن أن مساحة المستطيل عدد طبيعي يُطلب تعيينه.
+  \item احسب الطول $EG$ (قطر المستطيل) قيمةً مضبوطة.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.62]
+  \draw[thick,bxmain] (0,0) rectangle (5,2);
+  \node[below left] at (0,0) {$H$}; \node[below right] at (5,0) {$G$};
+  \node[above right] at (5,2) {$F$}; \node[above left] at (0,2) {$E$};
+  \draw[bxaccent,dashed] (0,2)--(5,0);
+  \node[above] at (2.5,2) {$\sqrt{75}$}; \node[right] at (5,1) {$\sqrt{12}$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  \khatwa{المحيط:}
+  $EF=5\sqrt3$ و $FG=2\sqrt3$ \pts{1}\\
+  $P=2\left(5\sqrt3+2\sqrt3\right)=2\times 7\sqrt3=14\sqrt3\ \mathrm{cm}$ \pts{1}
+  \khatwa{المساحة:}
+  $S=\sqrt{75}\times\sqrt{12}=\sqrt{900}=30\ \mathrm{cm^2}$ \pts{2}
+  \khatwa{القطر (خاصية فيثاغورس في المثلث القائم $EFG$):}
+  $EG^2=EF^2+FG^2=75+12=87$ \pts{1}\\
+  ومنه $EG=\sqrt{87}\ \mathrm{cm}$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

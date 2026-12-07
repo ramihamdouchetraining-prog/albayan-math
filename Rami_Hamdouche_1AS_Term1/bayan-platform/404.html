@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الصفحة غير موجودة — منصة البيان</title>
+<script>
+  /* تصحيح تلقائي للروابط المنسوخة بعلامة ترقيم زائدة (admin.html. أو bac.html،) أو بلا امتداد */
+  (function () {
+    var p = location.pathname, fixed = p.replace(/[.,،؛;:!?)\]»"'\s]+$/, '');
+    var map = { '/admin': '/admin.html', '/bac': '/bac.html', '/1as': '/1as.html', '/4am': '/4am.html', '/index': '/', '/admin/': '/admin.html', '/bac/': '/bac.html', '/4am/': '/4am.html' };
+    fixed = map[fixed] || fixed;
+    if (fixed !== p && fixed.length) location.replace(fixed + location.search + location.hash);
+  })();
+</script>
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="logo"><svg class="mk" viewBox="8 18 84 72" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M50 64 C40 54 28 50 14 52 L14 30 C28 28 40 32 50 42"/><path d="M50 64 C60 54 72 50 86 52 L86 30 C72 28 60 32 50 42"/></g><circle class="dot" cx="50" cy="80" r="6.5"/></svg></span><span><b>البيان</b><small>منصة الرياضيات للتعليم الثانوي</small></span></a></header>
+<main>
+  <section class="hero"><p class="kicker">خطأ 404</p><h1>الصفحة غير موجودة</h1>
+    <p class="lead">تحقّق من الرابط (قد تكون فيه علامة زائدة في آخره)، أو اختر وجهتك:</p></section>
+  <div class="grid two" style="margin-top:16px">
+    <a class="card" href="/bac.html"><span class="ico">🎓</span><span class="ct"><b>فضاء البكالوريا</b><small>السنة الثالثة ثانوي</small></span></a>
+    <a class="card" href="/1as.html"><span class="ico">📘</span><span class="ct"><b>السنة الأولى ثانوي</b><small>جذع مشترك علوم وتكنولوجيا</small></span></a>
+    <a class="card" href="/4am.html"><span class="ico">🗺️</span><span class="ct"><b>السنة الرابعة متوسط</b><small>رحلة البيان إلى الشهادة</small></span></a>
+  </div>
+</main>
+<script src="/js/legalfoot.js" defer></script>
+</body>
+</html>

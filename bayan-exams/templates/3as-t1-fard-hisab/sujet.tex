@@ -1,0 +1,58 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[classique]{bayan-exam}
+\theme[00838F]{0B2545}
+
+\etablissement{..............................}
+\enseignant{أستاذ المادة}
+\anneescolaire{2027/2026}
+\niveau{السنة الثالثة ثانوي — رياضيات}
+\duree{ساعة واحدة}
+\titre{الفرض الأول للفصل الأول: القسمة والموافقات في $\mathbb{Z}$}
+
+\begin{document}
+\entete
+
+\begin{exercice}[10][بواقي قسمة قوى العدد 3 على 7]
+\begin{questions}
+  \item ادرس، حسب قيم العدد الطبيعي $n$، بواقي القسمة الإقليدية للعدد $3^n$ على $7$.
+  \item استنتج باقي القسمة الإقليدية للعدد $3^{2026}$ على $7$.
+  \item عيّن الأعداد الطبيعية $n$ التي يكون من أجلها $3^n+4$ مضاعفاً للعدد $7$.
+  \item بيّن أنه من أجل كل عدد طبيعي $k$: $3^{6k+3}+1\equiv0\ [7]$.
+\end{questions}
+\begin{solution}
+  \khatwa{دراسة البواقي:}
+  $3^0\equiv1$ ، $3^1\equiv3$ ، $3^2\equiv2$ ، $3^3\equiv6$ ، $3^4\equiv4$ ، $3^5\equiv5$ ، $3^6\equiv1\ [7]$ \pts{2}\\
+  البواقي دورية دورها $6$: إذا كان $n=6k+r$ فإن $3^n\equiv3^r\ [7]$. \pts{1}
+  \khatwa{باقي $3^{2026}$:}
+  $2026=6\times337+4$، إذن $3^{2026}\equiv3^4\equiv4\ [7]$. \pts{2}
+  \khatwa{الشرط:}
+  $3^n+4\equiv0\ [7]$ يعني $3^n\equiv3\ [7]$ \pts{1}، أي $n=6k+1$ مع $k\in\mathbb{N}$. \pts{2}
+  \khatwa{البرهان:}
+  $3^{6k+3}=\left(3^6\right)^k\times3^3\equiv1\times6=6\ [7]$، ومنه $3^{6k+3}+1\equiv7\equiv0\ [7]$. \pts{2}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[10][القاسم المشترك الأكبر لعددين بدلالة وسيط]
+$n$ عدد طبيعي. نضع: $a=n+3$ و $b=2n+1$.
+\begin{questions}
+  \item بيّن أن كل قاسم مشترك للعددين $a$ و $b$ يقسم $5$.
+  \item استنتج القيم الممكنة لـ $\PGCD(a\,;\,b)$.
+  \item بيّن أن $\PGCD(a\,;\,b)=5$ إذا وفقط إذا كان $n\equiv2\ [5]$.
+  \item تحقّق من النتيجة من أجل $n=7$، ثم عيّن $\PGCD(a\,;\,b)$ من أجل $n=2026$.
+\end{questions}
+\begin{solution}
+  \khatwa{القاسم المشترك:}
+  $2a-b=2n+6-2n-1=5$؛ إذا قسم $d$ العددين $a$ و $b$ فإنه يقسم $2a-b=5$. \pts{2.5}
+  \khatwa{القيم الممكنة:}
+  قواسم $5$ الموجبة هي $1$ و $5$، إذن $\PGCD(a\,;\,b)\in\{1\,;\,5\}$. \pts{1.5}
+  \khatwa{الشرط:}
+  $\PGCD=5$ يعني $5\mid a$ أي $n+3\equiv0$ أي $n\equiv2\ [5]$ \pts{1.5}؛ وعكسياً إذا كان $n\equiv2$ فإن $a\equiv5\equiv0$ و $b\equiv5\equiv0\ [5]$. \pts{1.5}
+  \khatwa{التحقق:}
+  $n=7$: $a=10$ و $b=15$ و $\PGCD=5$، و $7\equiv2\ [5]$. \pts{1.5}\\
+  $2026\equiv1\ [5]$، إذن $\PGCD=1$ (والعددان $2029$ و $4053$ أوليان فيما بينهما). \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

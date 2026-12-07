@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوح الأشكال — محبرة البيان | منصة البيان</title>
+<meta name="description" content="لوح هندسي للأساتذة: ابنِ الشكل بعلاقاته، وخذ كود tkz-euclide أو TikZ مقروءاً، أو صورة.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B2545">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/mihbara-board.css">
+<link rel="stylesheet" href="css/mihbara-ui.css">
+</head>
+<body class="bd-body">
+<header class="bd-head">
+  <a href="mihbara.html" class="bd-brand" id="bd-brand">البيان</a>
+  <span id="bd-embed" hidden><button type="button" id="bd-done" class="gold">حفظ في الوثيقة</button> <button type="button" id="bd-cancel">إغلاق</button></span>
+  <b>محبرة البيان — لوح الأشكال</b>
+  <span class="sp"></span>
+  <button type="button" id="bd-gallery" data-ic="shapes" data-cap="المكتبة" title="مكتبة الأشكال"></button>
+  <button type="button" id="bd-example" data-ic="star" data-cap="مثال" title="مثال: مستقيم أويلر"></button>
+  <button type="button" id="bd-import" data-ic="paste" data-cap="لصق كود" title="لصق كود من المحبرة"></button>
+  <button type="button" id="bd-clear" data-ic="trash" data-cap="إفراغ" title="لوح جديد"></button>
+  <button type="button" id="bd-codebtn" data-ic="code" data-cap="الكود" title="إظهار الكود والتصدير" aria-pressed="false"></button>
+</header>
+<div class="bd-main">
+  <aside class="bd-lib" id="bd-lib" aria-label="أدوات الرسم"></aside>
+  <section class="bd-center">
+    <div class="bd-bar">
+      <button type="button" id="bd-undo" data-ic="undo" title="تراجع"></button>
+      <button type="button" id="bd-redo" data-ic="redo" title="إعادة"></button>
+      <i class="mh-sep"></i>
+      <label class="bd-toggle" title="إظهار الشبكة"><input type="checkbox" id="bd-grid" checked><span data-ic="grid" title="الشبكة"></span></label>
+      <label class="bd-toggle" title="الالتقاط بالشبكة"><input type="checkbox" id="bd-snap" checked><span data-ic="magnet" title="الالتقاط"></span></label>
+      <select id="bd-ticks" title="عدد شرطات علامة التساوي" aria-label="علامة التساوي"><option value="1">|</option><option value="2">||</option><option value="3">|||</option></select>
+      <span class="sp"></span>
+      <button type="button" id="bd-showall" data-ic="eye" title="إظهار المخفي"></button>
+      <button type="button" id="bd-zout" data-ic="zout" title="تصغير"></button>
+      <button type="button" id="bd-zin" data-ic="zin" title="تكبير"></button>
+      <button type="button" id="bd-fit" data-ic="fit" title="توسيط الشكل"></button>
+    </div>
+    <div class="bd-props" id="bd-props" hidden>
+      <b id="bd-sel"></b>
+      <label id="bd-rename-row">الاسم <input id="bd-name" dir="ltr" size="5"></label>
+      <label id="bd-text-row" class="bd-textrow">النص <input id="bd-text" dir="auto" maxlength="200" placeholder="نص، أو صيغة بين $…$"></label>
+      <span class="bd-sws" id="bd-colors" title="اللون"><input type="color" id="bd-color" title="لون آخر" aria-label="لون آخر"></span>
+      <span class="bd-sws" id="bd-fills" title="التعبئة"></span>
+      <span class="bd-sws" id="bd-widths" title="السمك"></span>
+      <span class="bd-sws" id="bd-heads" title="رأس السهم"></span>
+      <label id="bd-dashrow"><input type="checkbox" id="bd-dash"> متقطع</label>
+      <button type="button" id="bd-figedit" class="gold" title="تعديل بيانات الشكل">تعديل البيانات</button>
+      <span class="sp"></span>
+      <button type="button" id="bd-dup" data-ic="dup" title="نسخة (Ctrl+D)"></button>
+      <button type="button" id="bd-hide" data-ic="eyeoff" title="إخفاء"></button>
+      <button type="button" id="bd-del" data-ic="trash" title="حذف (Delete)"></button>
+    </div>
+    <svg id="bd-svg" direction="ltr" aria-label="لوح الرسم"></svg>
+    <div class="bd-hint" id="bd-hint" aria-live="polite"></div>
+  </section>
+  <aside class="bd-out">
+    <label>الكود
+      <select id="bd-mode"><option value="tkz">tkz-euclide</option><option value="tikz">TikZ بالنقاط المسمّاة</option></select>
+    </label>
+    <label><input type="checkbox" id="bd-full"> وثيقة كاملة</label>
+    <textarea id="bd-code" dir="ltr" readonly spellcheck="false" aria-label="الكود الناتج"></textarea>
+    <div class="bd-row">
+      <button type="button" id="bd-copy" class="gold">نسخ الكود</button>
+      <button type="button" id="bd-tex">‎.tex</button>
+      <button type="button" id="bd-svgdl">SVG</button>
+      <button type="button" id="bd-png">PNG</button>
+    </div>
+  </aside>
+</div>
+<dialog id="bd-dlg">
+  <form method="dialog">
+    <h3>لصق كود من المحبرة</h3>
+    <p>الصق كود الشكل كاملاً (فيه السطر <bdi dir="ltr">%mihbara</bdi>) ليعود رسماً قابلاً للتعديل.</p>
+    <textarea id="bd-paste" dir="ltr" spellcheck="false"></textarea>
+    <div class="bd-row"><button value="cancel">إلغاء</button><button value="ok" class="gold">موافق</button></div>
+  </form>
+</dialog>
+<p id="bd-toast" role="status"></p>
+<script src="js/mihbara/icons.js"></script>
+<script src="js/mihbara/figures/lib.js"></script>
+<script src="js/mihbara/figures/gallery.js"></script>
+<script src="js/mihbara/board/core.js"></script>
+<script src="js/mihbara/board/export.js"></script>
+<script src="js/mihbara/board/board.js"></script>
+</body>
+</html>

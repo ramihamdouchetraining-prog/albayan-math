@@ -1,0 +1,369 @@
+% =====================================================================
+% مكتبة البيان للمواضيع — أرشيف الشهادات
+% بكالوريا 2017 (الدورة العادية)، شعبتا آداب وفلسفة ولغات أجنبية:
+% نص الموضوع الرسمي (الديوان الوطني للامتحانات والمسابقات) مرقوناً بـ LaTeX،
+% مع حل مفصّل وسلّم تنقيط من إعداد البيان (ليس التصحيح الرسمي).
+% صرّف بـ XeLaTeX. الحل: صرّف corrige.tex
+% =====================================================================
+\documentclass[bac]{bayan-exam}
+
+\session{2017}
+\niveau{آداب وفلسفة، لغات أجنبية}
+\duree{02 سا و30 د}
+\titre{اختبار في مادة: الرياضيات}
+
+% ترويسة الموضوع الرسمي (بدل ترويسة «البكالوريا التجريبية» في الصنف)
+\makeatletter
+\def\bx@entete@bac{%
+  {\centering\large\bfseries\bx@republique\par\bx@ministere\par الديوان الوطني للامتحانات والمسابقات\par}\vspace{3pt}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries امتحان بكالوريا التعليم الثانوي}{\bfseries الدورة: \bx@session}
+  \bx@bacline{\bfseries الشعبة: \bx@niveau}{}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries\bx@titre}{\bfseries\bx@lblduree: \bx@duree}
+  \hrule height 1.2pt\vspace{3pt}
+  {\centering\small نص الموضوع الرسمي مرقوناً%
+    \ifbx@sol\ — \textbf{الحل وسلّم التنقيط من إعداد منصة البيان، وليسا التصحيح الرسمي}\fi\par}
+  \vspace{4pt}
+  {\centering\bfseries على المترشح أن يختار أحد الموضوعين الآتيين:\par}\vspace{4pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\bx@titre\ / الشعبة: \bx@niveau\ / بكالوريا \bx@session\fi}
+\makeatother
+
+\begin{document}
+\entete
+
+%% =================================================================== الموضوع الأول
+\sujetbac{الأول}
+
+\begin{exercice}[6]
+نعتبر الأعداد الطبيعية $a$، $b$ و $c$ حيث $a=2016$ ، $b=1437$ و $c=1954$
+\begin{questions}
+  \item عيّن باقي القسمة الإقليدية لكل من الأعداد $a$ ، $b$ و $c$ على $5$.
+  \item استنتج باقي القسمة الإقليدية لكل من الأعداد : $a+b+c$ ، $a\times b\times c$ و $b^4$ على $5$.
+  \item \begin{harfs}
+          \item تحقق أنّه من أجل كل عدد طبيعي $n$ ، $b^{4n}\equiv 1\,[5]$.
+          \item استنتج أنّ العدد $b^{2016}-1$ يقبل القسمة على $5$.
+        \end{harfs}
+  \item \begin{harfs}
+          \item تحقّق أنّ: $c\equiv -1\,[5]$.
+          \item بيّن أنّ: $c^{1438}+c^{2017}\equiv 0\,[5]$.
+        \end{harfs}
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item \textbf{تعيين بواقي القسمة الإقليدية على $5$}:
+          \begin{itemize}[leftmargin=*]
+            \item $a = 2016 = 5\times 403 + 1$، ومنه $a \equiv 1\,[5]$؛ فالباقي هو $1$.
+            \item $b = 1437 = 5\times 287 + 2$، ومنه $b \equiv 2\,[5]$؛ فالباقي هو $2$.
+            \item $c = 1954 = 5\times 390 + 4$، ومنه $c \equiv 4\,[5]$؛ فالباقي هو $4$.
+          \end{itemize}
+          \pts{1.5}
+
+    \item \textbf{استنتاج البواقي على $5$}:
+          \begin{itemize}[leftmargin=*]
+            \item $a+b+c \equiv 1+2+4 = 7 \equiv 2\,[5]$؛ فباقي قسمة $a+b+c$ على $5$ هو $2$.
+            \item $a\times b\times c \equiv 1\times 2\times 4 = 8 \equiv 3\,[5]$؛ فباقي قسمة $a\times b\times c$ على $5$ هو $3$.
+            \item $b^4 \equiv 2^4 = 16 \equiv 1\,[5]$؛ فباقي قسمة $b^4$ على $5$ هو $1$.
+          \end{itemize}
+          \pts{1.5}
+
+    \item أ) \textbf{التحقق أنّ $b^{4n}\equiv 1\,[5]$}:
+          بما أنّ $b^4 \equiv 1\,[5]$، فبرفع الطرفين إلى القوة $n$ ($n\in\N$):
+          \[ b^{4n} = \left(b^4\right)^n \equiv 1^n = 1\,[5]. \]
+          \pts{0.75}
+          ب) \textbf{قابلية قسمة $b^{2016}-1$ على $5$}:
+          لدينا $2016 = 4\times 504$. بتعويض $n=504$ في النتيجة السابقة نجد:
+          $b^{2016} = b^{4\times 504} \equiv 1\,[5]$، ومنه $b^{2016}-1 \equiv 0\,[5]$.
+          إذن العدد $b^{2016}-1$ يقبل القسمة على $5$. \pts{0.75}
+
+    \item أ) \textbf{التحقق أنّ $c\equiv -1\,[5]$}:
+          لدينا $c \equiv 4\,[5]$ و $4 - 5 = -1$، إذن $c \equiv -1\,[5]$ (أي $1954 = 5\times 391 - 1$). \pts{0.5}
+          ب) \textbf{تبيين أنّ $c^{1438}+c^{2017}\equiv 0\,[5]$}:
+          بما أنّ $c\equiv -1\,[5]$، فإنّ:
+          - $c^{1438} \equiv (-1)^{1438} = 1\,[5]$ (لأنّ $1438$ عدد زوجي).
+          - $c^{2017} \equiv (-1)^{2017} = -1\,[5]$ (لأنّ $2017$ عدد فردي).
+          بالجمع نجد: $c^{1438}+c^{2017} \equiv 1 + (-1) = 0\,[5]$. \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[6]
+$(u_n)$ متتالية هندسية حدودها موجبة تماما ، معرّفة على $\N$ حيث $u_1=20$ و $u_3=320$.
+\begin{questions}
+  \item بيّن أنّ أساس المتتالية $(u_n)$ هو $4$ وحدها الأول هو $5$.
+  \item اكتب عبارة الحد العام للمتتالية $(u_n)$ بدلالة $n$ ثم استنتج قيمة حدها السابع.
+  \item \begin{harfs}
+          \item احسب بدلالة العدد الطبيعي $n$ المجموع $S$ حيث $S=u_0+u_1+\dots+u_n$.
+          \item استنتج قيمة المجموع $S'$ حيث $S'=u_0+u_1+\dots+u_6$.
+        \end{harfs}
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item \textbf{تعيين الأساس $q$ والحد الأول $u_0$}:
+          ليكن $q$ أساس المتتالية الهندسية $(u_n)$. لدينا من عبارة الحد العام:
+          $u_3 = u_1 \times q^{3-1} = u_1 \times q^2$.
+          بالتعويض: $320 = 20 \times q^2 \implies q^2 = \dfrac{320}{20} = 16$.
+          بما أنّ حدود المتتالية موجبة تماماً، فإنّ $q > 0$، ومنه $q = 4$.
+          حساب الحد الأول $u_0$: لدينا $u_1 = u_0 \times q$، أي $20 = 4 u_0$، ومنه $u_0 = \dfrac{20}{4} = 5$. \pts{1.5}
+
+    \item \textbf{عبارة الحد العام وقيمة الحد السابع}:
+          من أجل كل عدد طبيعي $n$:
+          \[ u_n = u_0 \times q^n = 5 \times 4^n. \]
+          \pts{1}
+          الحد السابع للمتتالية المعرّفة على $\N$ هو $u_6$ (لأنّ الترقيم يبدأ من $u_0$):
+          \[ u_6 = 5 \times 4^6 = 5 \times 4096 = 20\,480. \]
+          \pts{0.75}
+
+    \item أ) \textbf{حساب المجموع $S$ بدلالة $n$}:
+          عدد الحدود من $u_0$ إلى $u_n$ هو $n-0+1 = n+1$.
+          \[ S = u_0 \times \dfrac{q^{n+1}-1}{q-1} = 5 \times \dfrac{4^{n+1}-1}{4-1} = \dfrac{5}{3}\left(4^{n+1}-1\right). \]
+          \pts{1.5}
+          ب) \textbf{استنتاج قيمة المجموع $S'$}:
+          بتعويض $n=6$ في عبارة المجموع $S$:
+          \[ S' = \dfrac{5}{3}\left(4^7 - 1\right) = \dfrac{5}{3}\left(16\,384 - 1\right) = \dfrac{5 \times 16\,383}{3} = 5 \times 5461 = 27\,305. \]
+          \pts{1.25}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[8]
+نعتبر الدالة العددية $f$ المعرّفة على $\R-\{1\}$ كما يلي: $f(x)=\dfrac{4x-3}{2x-2}$.\par
+$(C_f)$ التمثيل البياني للدالة $f$ في المستوي المنسوب إلى المعلم المتعامد والمتجانس $\repere$.
+\begin{questions}
+  \item تحقّق أنّ: من أجل كل عدد حقيقي $x$ يختلف عن $1$ ، $f(x)=2+\dfrac{1}{2x-2}$.
+  \item \begin{harfs}
+          \item احسب النهايات التالية : $\lim\limits_{x\to-\infty}f(x)$ ، $\lim\limits_{x\to+\infty}f(x)$ ، $\lim\limits_{\substack{x\to 1\\x<1}}f(x)$ و $\lim\limits_{\substack{x\to 1\\x>1}}f(x)$.
+          \item استنتج معادلتي المستقيمين المقاربين للمنحني $(C_f)$.
+        \end{harfs}
+  \item \begin{harfs}
+          \item بيّن أنّ: من أجل كل عدد حقيقي $x$ يختلف عن $1$، $f'(x)=\dfrac{-2}{(2x-2)^2}$.
+          \item استنتج اتجاه تغير الدالة $f$ ثم شكل جدول تغيراتها.
+        \end{harfs}
+  \item جد إحداثيات نقط تقاطع المنحني $(C_f)$ مع حاملي محوري الإحداثيات.
+  \item اكتب معادلة المماس $(\Delta)$ للمنحنى $(C_f)$ عند النقطة ذات الفاصلة $2$.
+  \item ارسم $(\Delta)$ و $(C_f)$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item \textbf{التحقق من عبارة $f(x)$}:
+          من أجل كل $x \in \R-\{1\}$:
+          \[ 2 + \dfrac{1}{2x-2} = \dfrac{2(2x-2)+1}{2x-2} = \dfrac{4x-4+1}{2x-2} = \dfrac{4x-3}{2x-2} = f(x). \]
+          \pts{0.75}
+
+    \item أ) \textbf{حساب النهايات}:
+          \begin{itemize}[leftmargin=*]
+            \item $\lim\limits_{x\to-\infty}f(x) = \lim\limits_{x\to-\infty}\left(2+\dfrac{1}{2x-2}\right) = 2 + 0 = 2$.
+            \item $\lim\limits_{x\to+\infty}f(x) = \lim\limits_{x\to+\infty}\left(2+\dfrac{1}{2x-2}\right) = 2 + 0 = 2$.
+            \item عند $x\to 1$: عندما $x<1$ فإنّ $2x-2 < 0$، ومنه $\lim\limits_{\substack{x\to 1\\x<1}}f(x) = -\infty$.
+            \item عندما $x>1$ فإنّ $2x-2 > 0$، ومنه $\lim\limits_{\substack{x\to 1\\x>1}}f(x) = +\infty$.
+          \end{itemize}
+          \pts{1}
+          ب) \textbf{معادلتا المستقيمين المقاربين}:
+          \begin{itemize}[leftmargin=*]
+            \item المستقيم ذو المعادلة $y = 2$ مقارب أفقي للمنحني $(C_f)$ بجوار $-\infty$ و $+\infty$.
+            \item المستقيم ذو المعادلة $x = 1$ مقارب عمودي للمنحني $(C_f)$.
+          \end{itemize}
+          \pts{0.75}
+
+    \item أ) \textbf{حساب المشتقة $f'(x)$}:
+          الدالة $f$ قابلة للاشتقاق على كل من المجالين $]-\infty;1[$ و $]1;+\infty[$:
+          \[ f'(x) = \dfrac{4(2x-2) - 2(4x-3)}{(2x-2)^2} = \dfrac{8x-8-8x+6}{(2x-2)^2} = \dfrac{-2}{(2x-2)^2}. \]
+          (أو مباشرة باشتقاق $2+\dfrac{1}{2x-2}$). \pts{0.75}
+          ب) \textbf{اتجاه التغير وجدول التغيرات}:
+          من أجل كل $x \in \R-\{1\}$، $(2x-2)^2 > 0$، ومنه $f'(x) < 0$.
+          إذن الدالة $f$ متناقصة تماماً على كل من المجالين $]-\infty;1[$ و $]1;+\infty[$.
+          \begin{center}
+          \begin{tikzpicture}
+            \tkzTabInit[lgt=1.5,espcl=2.2]{$x$/0.7, $f'(x)$/0.7, $f(x)$/1.3}{$-\infty$, $1$, $+\infty$}
+            \tkzTabLine{,-,d,-,}
+            \tkzTabVar{+/ $2$, -D+/ $-\infty$ / $+\infty$, -/ $2$}
+          \end{tikzpicture}
+          \end{center}
+          \pts{1}
+
+    \item \textbf{نقط تقاطع $(C_f)$ مع محوري الإحداثيات}:
+          - مع محور التراتيب ($x=0$): $f(0) = \dfrac{-3}{-2} = \dfrac{3}{2}$، إذن نقطة التقاطع هي $\left(0\,;\,\dfrac{3}{2}\right)$.
+          - مع محور الفواصل ($f(x)=0$): $\dfrac{4x-3}{2x-2} = 0 \iff 4x-3 = 0 \iff x = \dfrac{3}{4}$، إذن نقطة التقاطع هي $\left(\dfrac{3}{4}\,;\,0\right)$. \pts{1}
+
+    \item \textbf{معادلة المماس $(\Delta)$ عند $x=2$}:
+          لدينا $f(2) = \dfrac{4(2)-3}{2(2)-2} = \dfrac{5}{2}$ و $f'(2) = \dfrac{-2}{(2(2)-2)^2} = \dfrac{-2}{4} = -\dfrac{1}{2}$.
+          معادلة $(\Delta)$ هي: $y = f'(2)(x-2)+f(2) = -\dfrac{1}{2}(x-2)+\dfrac{5}{2} = -\dfrac{1}{2}x + 1 + \dfrac{5}{2}$، أي:
+          \[ (\Delta):\ y = -\dfrac{1}{2}x + \dfrac{7}{2}. \]
+          \pts{1.25}
+
+    \item \textbf{الرسم البياني}:
+          \begin{figltr}
+          \begin{tikzpicture}[scale=0.58]
+            \bxrepere{-4}{6}{-3}{7}
+            \draw[thick,dashed] (1,-3)--(1,7) (-4,2)--(6,2);
+            \draw[thick,dotted,bxaccent,domain=-2:6] plot (\x,{-0.5*\x+3.5}) node[above right,font=\scriptsize]{$(\Delta)$};
+            \draw[bx curve,domain=-4:0.8,samples=100] plot (\x,{2+1/(2*\x-2)});
+            \draw[bx curve,domain=1.2:6,samples=100] plot (\x,{2+1/(2*\x-2)}) node[above left,font=\scriptsize]{$(C_f)$};
+            \fill[bxaccent] (2,2.5) circle(2pt);
+            \fill (0,1.5) circle(2pt) (0.75,0) circle(2pt);
+          \end{tikzpicture}
+          \end{figltr}
+          \pts{1.5}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujetbac{الأول}
+
+%% =================================================================== الموضوع الثاني
+\sujetbac{الثاني}
+
+\begin{exercice}[6]
+$(u_n)$ متتالية حسابية معرفة على المجموعة $\N$ بحدّها الأول $u_0=-5$ و $u_3+u_7=50$.
+\begin{questions}
+  \item عيّن الأساس $r$ للمتتالية $(u_n)$.
+  \item بيّن أنّ: من أجل كل عدد طبيعي $n$ ، $u_n=6n-5$.
+  \item اثبت أنّ العدد $2017$ حد من حدود المتتالية $(u_n)$ ، ماهي رتبته ؟
+  \item احسب بدلالة العدد الطبيعي $n$ المجموع $S$ حيث $S=u_0+u_1+\dots+u_n$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item \textbf{تعيين الأساس $r$}:
+          بما أنّ $(u_n)$ متتالية حسابية، فإنّ $u_3 = u_0 + 3r$ و $u_7 = u_0 + 7r$.
+          ومنه: $u_3 + u_7 = 2u_0 + 10r = 50$.
+          بتعويض $u_0 = -5$: $2(-5) + 10r = 50 \implies -10 + 10r = 50 \implies 10r = 60 \implies r = 6$. \pts{1.5}
+
+    \item \textbf{عبارة الحد العام $u_n$}:
+          من أجل كل $n\in\N$:
+          \[ u_n = u_0 + nr = -5 + 6n = 6n - 5. \]
+          \pts{1}
+
+    \item \textbf{إثبات أنّ $2017$ حد من حدود $(u_n)$ وتعيين رتبته}:
+          نحل المعادلة $u_n = 2017$ في $\N$:
+          \[ 6n - 5 = 2017 \iff 6n = 2022 \iff n = \dfrac{2022}{6} = 337. \]
+          بما أنّ $337 \in \N$، فإنّ العدد $2017$ حد من حدود المتتالية $(u_n)$ وهو $u_{337}$.
+          بما أنّ الحد الأول هو $u_0$، فإنّ رتبة الحد $u_{337}$ هي $337 + 1 = 338$. \pts{1.5}
+
+    \item \textbf{حساب المجموع $S$ بدلالة $n$}:
+          عدد الحدود من $u_0$ إلى $u_n$ هو $n+1$:
+          \[ S = \dfrac{n+1}{2}\left(u_0 + u_n\right) = \dfrac{n+1}{2}\left(-5 + 6n - 5\right) = \dfrac{n+1}{2}(6n - 10) = (n+1)(3n - 5) = 3n^2 - 2n - 5. \]
+          \pts{2}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[6]
+$a$ ، $b$ و $c$ ثلاثة أعداد طبيعية حيث $a\equiv -5\,[7]$ ، $b=1966$ و $c=2017$
+\begin{questions}
+  \item عيّن باقي القسمة الإقليدية لكل من الاعداد $a$ ، $b$ و $c$ على $7$.
+  \item تحقّق أنّ: $b\equiv -1\,[7]$.
+  \item اثبت أنّ العدد: $b^{2017}+3\times c^{1438}-2$ يقبل القسمة على $7$.
+  \item تحقّق أنّ: من أجل كل عدد طبيعي $k$ ، $2^{3k}\equiv 1\,[7]$ ثم استنتج أنّ: $2^{3k+1}\equiv 2\,[7]$ و $2^{3k+2}\equiv 4\,[7]$.
+  \item عيّن قيم العدد الطبيعي $n$ حتى يكون $2^n+3$ قابلا للقسمة على $7$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item \textbf{بواقي القسمة الإقليدية على $7$}:
+          \begin{itemize}[leftmargin=*]
+            \item لدينا $a \equiv -5\,[7]$، وبإضافة $7$: $a \equiv -5 + 7 = 2\,[7]$؛ فالباقي هو $2$.
+            \item $b = 1966 = 7\times 280 + 6$، ومنه $b \equiv 6\,[7]$؛ فالباقي هو $6$.
+            \item $c = 2017 = 7\times 288 + 1$، ومنه $c \equiv 1\,[7]$؛ فالباقي هو $1$.
+          \end{itemize}
+          \pts{1.5}
+
+    \item \textbf{التحقق أنّ $b\equiv -1\,[7]$}:
+          لدينا $b \equiv 6\,[7]$ و $6 - 7 = -1$، إذن $b \equiv -1\,[7]$. \pts{0.5}
+
+    \item \textbf{قابلية قسمة $b^{2017}+3\times c^{1438}-2$ على $7$}:
+          بما أنّ $b \equiv -1\,[7]$ و $c \equiv 1\,[7]$، فإنّ:
+          - $b^{2017} \equiv (-1)^{2017} = -1\,[7]$ (لأنّ $2017$ فردي).
+          - $c^{1438} \equiv 1^{1438} = 1\,[7]$.
+          ومنه: $b^{2017} + 3\times c^{1438} - 2 \equiv -1 + 3(1) - 2 = 0\,[7]$.
+          إذن العدد $b^{2017}+3\times c^{1438}-2$ يقبل القسمة على $7$. \pts{1.25}
+
+    \item \textbf{دراسة بواقي قوى $2$ بترديد $7$}:
+          لدينا $2^3 = 8 = 7\times 1 + 1 \equiv 1\,[7]$.
+          إذن من أجل كل $k\in\N$:
+          - $2^{3k} = \left(2^3\right)^k \equiv 1^k = 1\,[7]$.
+          - $2^{3k+1} = 2^{3k}\times 2 \equiv 1\times 2 = 2\,[7]$.
+          - $2^{3k+2} = 2^{3k}\times 2^2 \equiv 1\times 4 = 4\,[7]$. \pts{1.5}
+
+    \item \textbf{تعيين قيم $n$ بحيث $2^n+3\equiv 0\,[7]$}:
+          العدد $2^n+3$ قابل للقسمة على $7$ يكافئ $2^n \equiv -3 \equiv 4\,[7]$.
+          من السؤال السابق، بواقي قسمة $2^n$ على $7$ دورية دورها $3$ ولا تساوي $4$ إلاّ عندما يكون $n$ من الشكل:
+          \[ n = 3k + 2 \quad (k\in\N). \]
+          \pts{1.25}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[8]
+نعتبر الدالة العددية $f$ المعرّفة على $\R$ بـ : $f(x)=\dfrac{1}{3}x^3-4x$\par
+$(C_f)$ التمثيل البياني للدالة $f$ في المستوي المنسوب إلى المعلم المتعامد والمتجانس $\repere$
+\begin{questions}
+  \item احسب النهايتين التاليتين: $\lim\limits_{x\to-\infty}f(x)$ ، $\lim\limits_{x\to+\infty}f(x)$.
+  \item \begin{harfs}
+          \item بيّن أنّ: من اجل كل عدد حقيقي $x$ ، $f'(x)=(x-2)(x+2)$.
+          \item استنتج اتجاه تغيّر الدالة $f$.
+        \end{harfs}
+  \item شكّل جدول تغيرات الدالة $f$.
+  \item حل في $\R$ المعادلة $f(x)=0$ ، استنتج احداثيات نقط تقاطع $(C_f)$ مع حاملي محوري الإحداثيات.
+  \item بيّن أن $(C_f)$ يقبل نقطة انعطاف هي مبدأ المعلم.
+  \item اكتب معادلة المماس $(T)$ للمنحني $(C_f)$ عند النقطة ذات الفاصلة $0$.
+  \item ارسم $(T)$ و المنحنى $(C_f)$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item \textbf{حساب النهايتين}:
+          الدالة $f$ دالة كثير حدود، فنهايتها عند اللانهاية هي نهاية حدّها الأعلى درجة:
+          \[ \lim\limits_{x\to-\infty}f(x) = \lim\limits_{x\to-\infty}\left(\dfrac{1}{3}x^3\right) = -\infty \qquad \text{و} \qquad \lim\limits_{x\to+\infty}f(x) = \lim\limits_{x\to+\infty}\left(\dfrac{1}{3}x^3\right) = +\infty. \]
+          \pts{0.75}
+
+    \item أ) \textbf{حساب المشتقة}:
+          $f$ قابلة للاشتقاق على $\R$:
+          \[ f'(x) = \dfrac{1}{3}\times 3x^2 - 4 = x^2 - 4 = (x-2)(x+2). \]
+          \pts{0.75}
+          ب) \textbf{اتجاه التغير}:
+          تنعدم $f'(x)$ عند $-2$ و $2$، وتكون:
+          - $f'(x) > 0$ على $]-\infty;-2[\cup]2;+\infty[$: الدالة $f$ متزايدة تماماً على كل من المجالين $]-\infty;-2]$ و $[2;+\infty[$.
+          - $f'(x) < 0$ على $]-2;2[$: الدالة $f$ متناقصة تماماً على $[-2;2]$. \pts{1}
+
+    \item \textbf{جدول التغيرات}:
+          لدينا $f(-2) = \dfrac{-8}{3} + 8 = \dfrac{16}{3}$ و $f(2) = \dfrac{8}{3} - 8 = -\dfrac{16}{3}$.
+          \begin{center}
+          \begin{tikzpicture}
+            \tkzTabInit[lgt=1.5,espcl=2]{$x$/0.7, $f'(x)$/0.7, $f(x)$/1.3}{$-\infty$, $-2$, $2$, $+\infty$}
+            \tkzTabLine{,+,0,-,0,+,}
+            \tkzTabVar{-/ $-\infty$, +/ $\frac{16}{3}$, -/ $-\frac{16}{3}$, +/ $+\infty$}
+          \end{tikzpicture}
+          \end{center}
+          \pts{0.75}
+
+    \item \textbf{حل المعادلة $f(x)=0$ ونقط التقاطع مع المحورين}:
+          \[ f(x) = 0 \iff x\left(\dfrac{1}{3}x^2 - 4\right) = 0 \iff x = 0 \ \text{أو}\ x^2 = 12 \iff x = 0 \ \text{أو}\ x = -2\sqrt{3} \ \text{أو}\ x = 2\sqrt{3}. \]
+          - نقط تقاطع $(C_f)$ مع محور الفواصل هي: $\left(-2\sqrt{3}\,;\,0\right)$، $(0\,;\,0)$ و $\left(2\sqrt{3}\,;\,0\right)$.
+          - نقطة تقاطع $(C_f)$ مع محور التراتيب ($x=0$) هي مبدأ المعلم $(0\,;\,0)$ (لأنّ $f(0)=0$). \pts{1.5}
+
+    \item \textbf{نقطة الانعطاف}:
+          نحسب المشتقة الثانية: $f''(x) = 2x$.
+          تنعدم $f''(x)$ عند $x=0$ وتغيّر إشارتها (سالبة على $]-\infty;0[$ وموجبة على $]0;+\infty[$).
+          بما أنّ $f(0) = 0$، فإنّ مبدأ المعلم $O(0\,;\,0)$ نقطة انعطاف للمنحني $(C_f)$. \pts{1}
+
+    \item \textbf{معادلة المماس $(T)$ عند $x=0$}:
+          لدينا $f(0)=0$ و $f'(0) = 0^2 - 4 = -4$.
+          ومنه معادلة المماس هي:
+          \[ (T):\ y = f'(0)(x-0) + f(0) = -4x. \]
+          \pts{0.75}
+
+    \item \textbf{الرسم البياني}:
+          \begin{figltr}
+          \begin{tikzpicture}[scale=0.58]
+            \bxrepere{-4}{4}{-6}{6}
+            \draw[thick,dashed,bxaccent,domain=-1.45:1.45] plot (\x,{-4*\x}) node[right,font=\scriptsize]{$(T)$};
+            \draw[bx curve,domain=-3.9:3.9,samples=100] plot (\x,{\x*\x*\x/3-4*\x}) node[above left,font=\scriptsize]{$(C_f)$};
+            \fill (-2,5.333) circle(2pt) (2,-5.333) circle(2pt);
+            \fill[bxaccent] (0,0) circle(2pt);
+          \end{tikzpicture}
+          \end{figltr}
+          \pts{1.5}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujetbac[]{الثاني}
+\end{document}

@@ -1,0 +1,57 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[classique]{bayan-exam}
+\theme[D84315]{0B2545}
+
+\etablissement{..............................}
+\enseignant{أستاذ المادة}
+\anneescolaire{2027/2026}
+\niveau{السنة الثالثة ثانوي — علوم تجريبية / رياضيات / تقني رياضي}
+\duree{ساعة واحدة}
+\titre{فرض الفصل الثاني: الدالة الأسية}
+
+\begin{document}
+\entete
+
+\begin{exercice}[8][معادلات ومتراجحات ونهايات]
+\begin{questions}
+  \item حل في $\mathbb{R}$ المعادلة: $e^{2x-1}=e^{x+3}$.
+  \item حل في $\mathbb{R}$ المعادلة: $e^{2x}+e^x-2=0$.
+  \item حل في $\mathbb{R}$ المتراجحة: $e^{x^2}\le e^{x+2}$.
+  \item احسب: $\lim\limits_{x\to+\infty}\left(e^x-x\right)$ و $\lim\limits_{x\to-\infty}xe^x$.
+\end{questions}
+\begin{solution}
+  $2x-1=x+3$ ومنه $x=4$. \pts{2}\\
+  نضع $X=e^x>0$: $X^2+X-2=(X-1)(X+2)=0$، والحل المقبول $X=1$ أي $x=0$. \pts{2}\\
+  الدالة الأسية متزايدة تماماً: $x^2\le x+2$ أي $(x-2)(x+1)\le0$، ومنه $x\in[-1\,;\,2]$. \pts{2}\\
+  $e^x-x=x\left(\dfrac{e^x}{x}-1\right)\to+\infty$ \pts{1}؛ و $\lim\limits_{x\to-\infty}xe^x=0$ (نهاية شهيرة). \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[12][دراسة دالة أسية]
+$f$ الدالة المعرّفة على $\mathbb{R}$ بـ: $f(x)=(x+1)e^{-x}$، و $(C_f)$ منحناها في معلم متعامد ومتجانس.
+\begin{questions}
+  \item احسب نهايتي $f$ عند $-\infty$ و $+\infty$، وفسّر إحداهما بيانياً.
+  \item بيّن أن $f'(x)=-xe^{-x}$، ثم شكّل جدول تغيرات $f$.
+  \item اكتب معادلة المماس $(T)$ للمنحنى $(C_f)$ عند النقطة ذات الفاصلة $-1$.
+  \item عيّن نقطتي تقاطع $(C_f)$ مع محوري الإحداثيات.
+  \item بيّن أن المعادلة $f(x)=\dfrac12$ تقبل حلاً وحيداً $\beta$ في $[0\,;\,+\infty[$، وأن $1{,}6<\beta<1{,}7$.
+\end{questions}
+\begin{solution}
+  \khatwa{النهايات:}
+  $\lim\limits_{x\to-\infty}(x+1)=-\infty$ و $\lim\limits_{x\to-\infty}e^{-x}=+\infty$، إذن $\lim\limits_{x\to-\infty}f(x)=-\infty$. \pts{1}\\
+  $f(x)=xe^{-x}+e^{-x}\xrightarrow[x\to+\infty]{}0$: المستقيم $y=0$ مقارب أفقي عند $+\infty$. \pts{1.5}
+  \khatwa{التغيرات:}
+  $f'(x)=e^{-x}-(x+1)e^{-x}=-xe^{-x}$ \pts{1.5}؛ $f$ متزايدة على $]-\infty;0]$ ومتناقصة على $[0;+\infty[$، و $f(0)=1$. \pts{1.5}
+  \khatwa{المماس:}
+  $f(-1)=0$ و $f'(-1)=e$، إذن $(T):\ y=e(x+1)$. \pts{2}
+  \khatwa{نقطتا التقاطع:}
+  مع محور الفواصل $(-1\,;\,0)$، ومع محور التراتيب $(0\,;\,1)$. \pts{1.5}
+  \khatwa{الحل الوحيد:}
+  على $[0;+\infty[$ الدالة مستمرة ومتناقصة تماماً من $1$ إلى $0$، و $\dfrac12\in\left]0;1\right]$، فالحل وحيد. \pts{1.5}\\
+  $f(1{,}6)\approx0{,}525>\dfrac12$ و $f(1{,}7)\approx0{,}493<\dfrac12$، إذن $1{,}6<\beta<1{,}7$. \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

@@ -1,0 +1,92 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[couleur]{bayan-exam}
+\theme[F6C445]{AD1457}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{1 ج م علوم وتكنولوجيا}
+\duree{ساعتان}
+\titre{اختبار الفصل الثالث في مادة الرياضيات}
+
+% مكعّب بإسقاط مائل
+\newcommand\mukaab[1]{%
+  \begin{scope}[scale=#1]
+    \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (5.6,1.3); \coordinate (D) at (1.6,1.3);
+    \coordinate (E) at (0,4); \coordinate (F) at (4,4); \coordinate (G) at (5.6,5.3); \coordinate (H) at (1.6,5.3);
+    \fill[bxmain!10] (A)--(B)--(F)--(E)--cycle;
+    \fill[bxmain!18] (B)--(C)--(G)--(F)--cycle;
+    \fill[bxmain!6] (E)--(F)--(G)--(H)--cycle;
+    \draw[thick] (A)--(B)--(C)--(G)--(H)--(E)--cycle (B)--(F)--(E) (F)--(G);
+    \draw[dashed] (A)--(D)--(C) (D)--(H);
+    \draw[very thick,bxaccent] (A)--(G);
+    \foreach \p/\q in {A/below left,B/below right,C/right,D/above left,E/left,F/above left,G/above right,H/above}
+      \node[\q,font=\small] at (\p){$\p$};
+  \end{scope}}
+
+\begin{document}
+\entete
+
+\begin{exercice}[7][معادلات مستقيمات]
+المستوي منسوب إلى معلم متعامد ومتجانس. نعتبر النقطتين $A(1;3)$ و $B(4;-3)$، والمستقيم $(d):\ y=\frac12x+1$.
+\begin{questions}
+  \item عيّن معامل توجيه المستقيم $(AB)$ ثم معادلته المختصرة.
+  \item بيّن أن المستقيمين $(AB)$ و $(d)$ متعامدان.
+  \item احسب إحداثيي نقطة تقاطعهما $I$، ثم تحقق بيانياً.
+  \item اكتب معادلة المستقيم $(d')$ الذي يشمل النقطة $B$ ويوازي $(d)$.
+\end{questions}
+\begin{solution}
+  $m=\dfrac{-3-3}{4-1}=-2$ ؛ \ $y=-2x+p$ و $3=-2+p$ ومنه $(AB):\ y=-2x+5$ \pts{2}\\
+  $(-2)\times\frac12=-1$: المستقيمان متعامدان. \pts{1.5}\\
+  $-2x+5=\frac12x+1$ ومنه $\frac52x=4$، أي $x=1{,}6$ و $y=1{,}8$: \ $I(1{,}6;1{,}8)$ \pts{1.5}\\
+  $(d')\parallel(d)$ فله نفس معامل التوجيه $\frac12$: $y=\frac12x+p$، وبتعويض $B(4;-3)$: $-3=2+p$، ومنه $(d'):\ y=\frac12x-5$ \pts{1}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.42]
+    \bxrepere{-2}{5}{-4}{4}
+    \draw[very thick,bxmain] (0.5,4)--(4.5,-4) node[right,font=\tiny]{$(AB)$};
+    \draw[very thick,bxaccent] (-2,0)--(5,3.5) node[right,font=\tiny]{$(d)$};
+    \fill (1.6,1.8) circle (4pt) node[above right,font=\tiny]{$I$};
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7][الهندسة في الفضاء]
+\cotecote{0.56}{%
+$ABCDEFGH$ مكعّب طول حرفه $4\,\mathrm{cm}$ (الشكل المقابل).
+\begin{questions}
+  \item ما الوضع النسبي للمستقيمين $(AE)$ و $(CG)$؟ ثم $(AB)$ و $(CG)$؟
+  \item بيّن أن المستويين $(ABC)$ و $(EFG)$ متوازيان.
+  \item احسب الطول $AC$ ثم طول القطر $AG$.
+  \item احسب حجم الهرم $EABCD$.
+\end{questions}}{%
+\begin{LTR}\begin{tikzpicture}\mukaab{0.55}\end{tikzpicture}\end{LTR}}
+\begin{solution}
+  $(AE)\parallel(CG)$ (حرفان متوازيان) ؛ $(AB)$ و $(CG)$ ليسا من نفس المستوي (غير متوازيين وغير متقاطعين). \pts{2}\\
+  وجها المكعّب $ABCD$ و $EFGH$ متقابلان: المستويان متوازيان. \pts{1}\\
+  $AC=4\sqrt2\,\mathrm{cm}$ ؛ المثلث $ACG$ قائم في $C$: \ $AG^2=32+16=48$ ومنه $AG=4\sqrt3\,\mathrm{cm}$ \pts{2.5}\\
+  $V=\dfrac13\times4^2\times4=\dfrac{64}3\,\mathrm{cm}^3$ \pts{1.5}
+  \begin{masyada}[تعميم خواص الهندسة المستوية على الفضاء وقانون حجم الهرم]
+    \textbf{1) توازي المستقيمات في الفضاء:} في الفضاء، عدم تقاطع مستقيمين لا يعني إطلاقاً أنهما متوازيان! المستقيمان $(AB)$ و $(CG)$ لا يتقاطعان ولا يتوازيان لأنهما \textbf{غير متلازمين في مستوٍ واحد} (non coplanaires). التوازي يستلزم بالضرورة وقوع المستقيمين في مستوٍ واحد.\\
+    \textbf{2) حجم الهرم:} إياك أن تنسى معامل الثلث $\frac{1}{3}$ في قانون حجم الهرم $V = \frac{1}{3} \times \mathcal{B} \times h$؛ فالخلط بينه وبين حجم متوازي المستطيلات خطأ متكرر يفقد التلميذ علامة السؤال.
+  \end{masyada}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[6][جملة معادلتين]
+دفعت عائلة $1300\,$دج ثمن $3$ تذاكر للكبار و $2$ للصغار في متحف، ودفعت عائلة أخرى $1400\,$دج ثمن تذكرتين للكبار و $4$ للصغار.
+\begin{questions}
+  \item ترجم المعطيات بجملة معادلتين.
+  \item حلّ الجملة بطريقة الجمع (أو التعويض)، ثم استنتج ثمن كل تذكرة.
+\end{questions}
+\begin{solution}
+  $\begin{cases}3a+2c=1300\\2a+4c=1400\end{cases}$ \pts{2}\\
+  بضرب الأولى في $2$: $6a+4c=2600$، ثم بالطرح: $4a=1200$ ومنه $a=300$ و $c=200$. \pts{3}\\
+  تذكرة الكبير $300\,$دج وتذكرة الصغير $200\,$دج. \pts{1}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

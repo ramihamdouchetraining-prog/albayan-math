@@ -1,0 +1,65 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[cadre]{bayan-exam}
+\theme[FF7043]{1A237E}
+
+\etablissement{..............................}
+\enseignant{أستاذ المادة}
+\anneescolaire{2027/2026}
+\niveau{السنة الثانية ثانوي — رياضيات / تقني رياضي}
+\duree{ساعة واحدة}
+\titre{الفرض الأول للفصل الأول في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{exercice}[10][المرجح ومجموعة نقط]
+$ABC$ مثلث، و $I$ منتصف القطعة $[BC]$.
+\begin{questions}
+  \item عرّف النقطة $G$ مرجح الجملة $\{(A,2)\,;\,(B,1)\,;\,(C,1)\}$، وبيّن أن $G$ منتصف القطعة $[AI]$.
+  \item بيّن أنه من أجل كل نقطة $M$ من المستوي: $2\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}=4\overrightarrow{MG}$ و $\overrightarrow{MB}-\overrightarrow{MC}=\overrightarrow{CB}$.
+  \item عيّن ثم أنشئ $(\Gamma)$ مجموعة النقط $M$ من المستوي التي تحقق:
+  \[\norm{2\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}}=\norm{\overrightarrow{MB}-\overrightarrow{MC}}.\]
+  \item في معلم، نأخذ $A\xy{1}{3}$ ، $B\xy{-1}{0}$ ، $C\xy{3}{-1}$. احسب إحداثيات $I$ ثم $G$، وتحقق من نتيجة السؤال الأول.
+\end{questions}
+\begin{solution}
+  \khatwa{تعريف $G$:}
+  مجموع المعاملات $2+1+1=4\neq0$، إذن $G$ موجودة ووحيدة وتحقق $2\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\vzero$. \pts{1}\\
+  بالخاصية التجميعية: $I$ مرجح $\{(B,1);(C,1)\}$، إذن $G$ مرجح $\{(A,2);(I,2)\}$، أي منتصف $[AI]$. \pts{2}
+  \khatwa{الاختزال الشعاعي:}
+  $2\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}=4\overrightarrow{MG}+\left(2\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}\right)=4\overrightarrow{MG}$ \pts{1.5}\\
+  $\overrightarrow{MB}-\overrightarrow{MC}=\overrightarrow{MB}+\overrightarrow{CM}=\overrightarrow{CB}$ (علاقة شال). \pts{1}
+  \khatwa{المجموعة $(\Gamma)$:}
+  الشرط يصبح $4MG=BC$ أي $MG=\dfrac{BC}{4}$ \pts{1}، إذن $(\Gamma)$ دائرة مركزها $G$ ونصف قطرها $\dfrac{BC}{4}$. \pts{1}
+  \khatwa{بالإحداثيات:}
+  $I\left(\dfrac{-1+3}{2}\,;\,\dfrac{0-1}{2}\right)=I\xy{1}{-\tfrac12}$ \pts{0.5}\\
+  $G\left(\dfrac{2\times1-1+3}{4}\,;\,\dfrac{2\times3+0-1}{4}\right)=G\xy{1}{\tfrac54}$ \pts{1}\\
+  ومنتصف $[AI]$ هو $\left(1\,;\,\dfrac{3-\frac12}{2}\right)=\xy{1}{\tfrac54}$، وهي $G$ فعلاً. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[10][كثير حدود من الدرجة الثالثة]
+نعتبر كثير الحدود: $P(x)=x^3-2x^2-5x+6$.
+\begin{questions}
+  \item تحقّق أن $1$ جذر لـ $P(x)$.
+  \item عيّن الأعداد الحقيقية $a$ ، $b$ ، $c$ بحيث: $P(x)=(x-1)\left(ax^2+bx+c\right)$.
+  \item حلّل $P(x)$ إلى جداء ثلاثة عوامل من الدرجة الأولى، ثم حلّ المعادلة $P(x)=0$.
+  \item ادرس إشارة $P(x)$، واستنتج حلول المتراجحة $P(x)\ge0$.
+\end{questions}
+\begin{solution}
+  \khatwa{الجذر:}
+  $P(1)=1-2-5+6=0$. \pts{1}
+  \khatwa{المطابقة:}
+  $(x-1)\left(ax^2+bx+c\right)=ax^3+(b-a)x^2+(c-b)x-c$ \pts{1}\\
+  بالمطابقة: $a=1$ ، $b-a=-2$ ، $c-b=-5$ ، $-c=6$، ومنه $a=1$ ، $b=-1$ ، $c=-6$. \pts{2}
+  \khatwa{التحليل والمعادلة:}
+  $x^2-x-6$: $\Delta=25$، جذراه $3$ و $-2$ \pts{1}، إذن $P(x)=(x-1)(x-3)(x+2)$ \pts{1}\\
+  حلول $P(x)=0$: $\{-2\,;\,1\,;\,3\}$. \pts{1}
+  \khatwa{الإشارة (جدول إشارات العوامل الثلاثة):}
+  $P(x)<0$ على $]-\infty;-2[\,\cup\,]1;3[$، و $P(x)>0$ على $]-2;1[\,\cup\,]3;+\infty[$. \pts{2}\\
+  حلول $P(x)\ge0$: $[-2;1]\cup[3;+\infty[$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

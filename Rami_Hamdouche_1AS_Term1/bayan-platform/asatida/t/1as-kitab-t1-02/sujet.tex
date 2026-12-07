@@ -1,0 +1,492 @@
+%% =====================================================================
+%%  مكتبة البيان للمواضيع — اختبار تجريبي للسنة الأولى ثانوي (الفصل الأول)
+%%  المصدر: كتاب «البيان» للسنة الأولى ثانوي — الفصل الأول، الموضوع التجريبي 2
+%%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+%%  غيّر اسم المؤسسة واسمك أدناه؛ والتصميم من خيارات \documentclass:
+%%    classique | couleur | cadre | colonnes | bac   (و \theme{HEX} للون)
+%% =====================================================================
+%% الحل المفصّل (بيئة hall) يظهر في التصحيح فقط، وكذلك علامات \nuqta.
+\documentclass[couleur]{bayan-exam}
+\theme[E9A93B]{7A1F3D}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{جذع مشترك علوم وتكنولوجيا}
+\duree{ساعتان}
+\titre{الاختبار التجريبي الثاني — الفصل الأول}
+
+\begin{document}
+\entete
+
+\begin{exercice}[6][الأعداد والحساب]
+\begin{enumerate}
+\item أثبت باستعمال البرهان بالخلف أن العدد $\sqrt{3}$ عدد غير ناطق ($\sqrt{3} \notin \Q$). \nuqta{2.5}
+\item ليكن $n$ عددًا طبيعيًا.
+بيّن أن العدد $A = n(n+1)(n+2)$ يقبل القسمة دومًا على 6. \nuqta{1.5}
+\item ليكن العددان الطبيعيان: $a = 1540$ و $b = 693$.
+\begin{enumerate}
+\item احسب $\PGCD(a, b)$ باستعمال خوارزمية إقليدس (القسمات الإقليدية المتتالية) موضحًا جميع مراحل الحساب. \nuqta{1.25}
+\item اكتب الكسر $\dfrac{b}{a}$ على شكل غير قابل للاختزال، ثم حدد طبيعة هذا العدد (أصغر مجموعة ينتمي إليها). \nuqta{0.75}
+\end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[6][الترتيب، المجالات والحصر]
+\begin{enumerate}
+\item ليكن $a$ و $b$ عددين حقيقيين بحيث: $3 \le a \le 5$ و $-4 \le b \le -2$.
+اعط حصرًا دقيقًا لكل من الأعداد الآتية:
+$a + b$ \nuqta{0.75}،
+$a - b$ \nuqta{0.75}،
+$a \times b$ \nuqta{0.75}،
+$\dfrac{a}{b}$ \nuqta{0.75}.
+\item حل في $\R$ المعادلة: $|2x - 3| = 5$، ثم فسر الحلول هندسيًا على مستقيم مدرج باستعمال مفهوم المسافة. \nuqta{1.5}
+\item حل في $\R$ المتراجحة: $|x + 2| \le 4$، واكتب مجموعة الحلول على شكل مجال، ثم مثلها على مستقيم مدرج. \nuqta{1.5}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[8][عموميات على الدوال]
+لتكن الدالة الناطقة $f$ المعرفة بـ: $f(x) = \dfrac{2x + 1}{x - 1}$، وليكن $(C_f)$ تمثيلها البياني في معلم متعامد ومتجانس $(O; \vec{i}, \vec{j})$.
+\begin{enumerate}
+\item عيّن $D_f$ مجموعة تعريف الدالة $f$ واكتبها على شكل اتحاد مجالين. \nuqta{1.0}
+\item عيّن العددين الحقيقيين $\alpha$ و $\beta$ بحيث يكون من أجل كل $x \in D_f$:
+\[
+f(x) = \alpha + \frac{\beta}{x - 1}
+\]
+\nuqta{1.5}
+\item 
+\begin{enumerate}
+\item ادرس اتجاه تغير الدالة $f$ على كل من المجالين $]-\infty, 1[$ و $]1, +\infty[$. \nuqta{1.5}
+\item شكّل جدول تغيرات الدالة $f$. \nuqta{1.0}
+\end{enumerate}
+\item احسب إحداثيات نقطتي تقاطع المنحنى $(C_f)$ مع حاملي محوري الإحداثيات (الفواصل والتراتيب). \nuqta{1.0}
+\item 
+\begin{enumerate}
+\item اشرح كيف يمكن إنشاء المنحنى $(C_f)$ انطلاقًا من منحنى الدالة المرجعية مقلوب $h(x) = \dfrac{1}{x}$. \nuqta{1.0}
+\item ارسم المستقيمين المقاربين والمنحنى $(C_f)$ في المعلم $(O; \vec{i}, \vec{j})$. \nuqta{1.0}
+\end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\finsujet
+
+\begin{hall}[الحل المفصل للموضوع التجريبي الثاني]
+\khatwa{حل التمرين الأول (06 نقاط):}
+\begin{enumerate}
+\item \textbf{إثبات أن العدد $\sqrt{3}$ عدد غير ناطق ($\sqrt{3} \notin \Q$) بالبرهان بالخلف:}
+\begin{masyada}[إغفال شرط قابلية الاختزال في برهان الخلف]
+الخطأ القاتل الذي يرتكبه أغلب التلاميذ هو كتابة «نفرض أن $\sqrt{3} = \frac{p}{q}$» دون التنصيص الصريح على أن $\PGCD(p, q) = 1$ (أي أن الكسر غير قابل للاختزال). إغفال هذا الفرض الأولي يهدم البرهان تمامًا؛ لأن التناقض المنطقي لا يتولد إلا من ثبوت وجود قاسم مشترك (وهو 3) للعددين $p$ و $q$ يناقض كونهما أوليين فيما بينهما!
+\end{masyada}
+\tadhkir{البرهان بالخلف يقوم على افتراض نقيض القضية المراد إثباتها، ثم التدرج المنطقي حتى الوصول إلى تناقض لا يقبله العقل أو القواعد الرياضية، مما يثبت صحة القضية الأصلية.}
+\begin{itemize}
+\item لنفرض بالخلف أن $\sqrt{3} \in \Q$. إذن يوجد عددان طبيعيان غير معدومين $p$ و $q$ أوليان فيما بينهما ($\PGCD(p, q) = 1$) بحيث:
+\[
+\sqrt{3} = \frac{p}{q} \radarnuqta{0.50}
+\]
+(أي أن الكسر $\dfrac{p}{q}$ غير قابل للاختزال).
+\item بتربيع الطرفين نجد:
+\[
+3 = \frac{p^2}{q^2} \implies p^2 = 3q^2
+\]
+\item نلاحظ أن $p^2$ يقبل القسمة على 3. وبما أن 3 عدد أولي، فإن $p$ أيضًا يقبل القسمة على 3 (لأن مربع أي عدد غير مضاعف للعدد 3 يترك باقيًا 1 عند القسمة على 3).
+\item إذن يوجد عدد طبيعي غير معدوم $k$ بحيث: $p = 3k$. \radarnuqta{0.75}
+\item نعوض عبارة $p$ في المساواة $p^2 = 3q^2$:
+\[
+(3k)^2 = 3q^2 \implies 9k^2 = 3q^2 \implies q^2 = 3k^2
+\]
+\item ينتج أن $q^2$ يقبل القسمة على 3، وبالتالي فإن $q$ أيضًا يقبل القسمة على 3. \radarnuqta{0.75}
+\item ومنه فإن العدد 3 قاسم مشترك للعددين $p$ و $q$، وهذا يناقض الفرضية الأساسية بأن $\PGCD(p, q) = 1$ (الكسر غير قابل للاختزال).
+\item إذن الفرضية خاطئة، ونستنتج حتمًا أن $\sqrt{3}$ عدد غير ناطق: $\sqrt{3} \notin \Q$. \radarnuqta{0.50}
+\end{itemize}
+
+\begin{center}
+\begin{shakl}
+\begin{LTR}
+\begin{tikzpicture}[scale=1.2, every node/.style={font=\small}]
+  % محور الأعداد
+  \draw[->, >=stealth, line width=1.1pt, ramiNavy] (-4.5, 0) -- (6.0, 0) node[below=2pt, font=\footnotesize] {$x$};
+  
+  \coordinate (A) at (0, 0);
+  \coordinate (Omega) at (2, 0);
+  \coordinate (H) at (3, 0);
+  \coordinate (B) at (4, 0);
+
+  % تدريجات المحور
+  \foreach \x in {0, 1, 2, 3, 4, 5} {
+    \draw[line width=0.6pt, ramiGray] (\x, 0.08) -- (\x, -0.08);
+  }
+  \node[below=3pt, font=\tiny, ramiGray] at (1, 0) {$1$};
+  \node[below=3pt, font=\tiny, ramiGray] at (5, 0) {$5$};
+
+  % نصف الدائرة قطرها AB = 4 ومركزها Omega(2,0)
+  \draw[line width=1.1pt, ramiNavy] (4, 0) arc (0:180:2);
+  \fill[ramiNavy] (Omega) circle (2pt) node[below=3pt, font=\scriptsize\bfseries] {$\Omega(2)$};
+
+  % الارتفاع MH = sqrt(3) عند H(3,0)
+  \coordinate (M) at (3, 1.732);
+  \draw[line width=0.8pt, ramiTeal] (A) -- (M) -- (B);
+  \draw[line width=1.3pt, ramiRed] (H) -- (M) node[midway, right=2pt, font=\small\bfseries] {$MH = \sqrt{3}$};
+
+  % قوس الفرجار لنقل الطول إلى المحور
+  \draw[line width=0.8pt, ramiRed, dashed] (M) arc (90:0:1.732);
+  \coordinate (K) at (4.732, 0);
+  \fill[ramiRed] (K) circle (2.2pt);
+  \node[below=2pt, font=\scriptsize\bfseries, ramiRed] at (4.732, -0.45) {$K(3+\sqrt{3})$};
+  \draw[line width=0.5pt, ramiRed] (4.732, 0) -- (4.732, -0.45);
+
+  \fill[ramiNavy] (A) circle (2pt) node[below=3pt, font=\scriptsize] {$A(0)$};
+  \fill[ramiNavy] (H) circle (2pt) node[below=3pt, font=\scriptsize] {$H(3)$};
+  \fill[ramiNavy] (B) circle (2pt) node[below=3pt, font=\scriptsize] {$B(4)$};
+  \fill[ramiRed] (M) circle (2.2pt) node[above=2pt, font=\scriptsize\bfseries] {$M$};
+
+  % أسهم القياسات بفاصل رأسي يمنع التداخل مع تدريجات المحور
+  \draw[<->, >=stealth, line width=0.7pt, ramiTeal] (0, -0.75) -- node[fill=white, font=\tiny, inner sep=1pt] {$AH = 3$} (3, -0.75);
+  \draw[<->, >=stealth, line width=0.7pt, ramiOrange] (3, -0.75) -- node[fill=white, font=\tiny, inner sep=1pt] {$1$} (4, -0.75);
+
+  % بطاقة التوضيح في المساحة الشاغرة يسار الرسم دون أي حجب للخطوط
+  \node[draw=ramiNavy!40, fill=white, rounded corners=4pt, line width=0.8pt, font=\scriptsize, text=ramiNavy, align=center] at (-2.7, 1.4)
+    {\RL{\textbf{الإنشاء الهندسي للعدد الأصم $\sqrt{3}$ بمبرهنة الارتفاع:}}\\[2pt]
+     $MH^2 = AH \times HB = 3 \times 1 = 3 \implies MH = \sqrt{3}$};
+\end{tikzpicture}
+\end{LTR}
+\end{shakl}
+\end{center}
+
+\item \textbf{إثبات أن $A = n(n+1)(n+2)$ يقبل القسمة دومًا على 6:}
+\limadha{استعملنا خاصية قابلية القسمة على جداء عددين أوليين فيما بينهما: إذا كان $a$ يقسم $N$ و $b$ يقسم $N$ مع $\PGCD(a, b) = 1$، فإن $ab$ يقسم $N$.}
+\begin{itemize}
+\item نلاحظ أن الأعداد $n$، $n+1$، و $n+2$ هي ثلاثة أعداد طبيعية متعاقبة.
+\item من بين أي عددين طبيعيين متعاقبين، يوجد حتمًا عدد زوجي، إذن الجداء $A$ مضاعف للعدد 2 (يقبل القسمة على 2). \radarnuqta{0.50}
+\item من بين أي ثلاثة أعداد طبيعية متعاقبة، يوجد حتمًا عدد مضاعف للعدد 3، إذن الجداء $A$ يقبل القسمة على 3. \radarnuqta{0.50}
+\item بما أن العددين 2 و 3 أوليان فيما بينهما ($\PGCD(2, 3) = 1$)، فإن جداءهما $2 \times 3 = 6$ يقسم العدد $A$.
+\item وعليه، فإن $A = n(n+1)(n+2)$ يقبل القسمة دومًا على 6 من أجل كل $n \in \N$. \radarnuqta{0.50}
+\end{itemize}
+
+\item \textbf{حساب $\PGCD(1540, 693)$ وطبيعة الكسر:}
+\begin{enumerate}
+\item حساب $\PGCD(1540, 693)$ بخوارزمية إقليدس:
+\begin{itemize}
+\item نجري القسمات الإقليدية المتتالية:
+\[
+1540 = 693 \times 2 + 154
+\]
+\[
+693 = 154 \times 4 + 77
+\]
+\[
+154 = 77 \times 2 + 0 \radarnuqta{0.75}
+\]
+\item بما أن آخر باقٍ غير معدوم هو 77، فإن:
+\[
+\PGCD(1540, 693) = 77 \radarnuqta{0.50}
+\]
+\end{itemize}
+\tahaqquq{نتحقق بالتحليل: $1540 = 2^2 \times 5 \times 7 \times 11$ و $693 = 3^2 \times 7 \times 11$. العوامل الأولية المشتركة بأصغر أس هي $7 \times 11 = 77$.}
+
+\item اختزال الكسر وتحديد طبيعته:
+\begin{itemize}
+\item بقسمة كل من البسط والمقام على $\PGCD(1540, 693) = 77$:
+\[
+\frac{b}{a} = \frac{693 \div 77}{1540 \div 77} = \frac{9}{20} \radarnuqta{0.25}
+\]
+\item مقام الكسر المختزل هو $20 = 2^2 \times 5^1$. بما أن تحليله يقتصر على قوى 2 و 5 فقط، فإن الكسر عدد عشري:
+\[
+\frac{9}{20} = \frac{9 \times 5}{20 \times 5} = \frac{45}{100} = 0.45 \in \D \radarnuqta{0.50}
+\]
+\item أصغر مجموعة ينتمي إليها هي مجموعة الأعداد العشرية $\D$.
+\end{itemize}
+\end{enumerate}
+\end{enumerate}
+
+\khatwa{حل التمرين الثاني (06 نقاط):}
+\begin{enumerate}
+\item \textbf{حصر الأعداد:}
+\begin{itemize}
+\item \textbf{حصر $a + b$:}
+لدينا $3 \le a \le 5$ و $-4 \le b \le -2$. بجمع المتباينتين طرفًا لطرف:
+\[
+3 + (-4) \le a + b \le 5 + (-2) \implies -1 \le a + b \le 3 \radarnuqta{0.75}
+\]
+
+\item \textbf{حصر $a - b$:}
+\begin{masyada}[طرح المتباينات طرفاً لطرف]
+طرح المتباينات مباشرة غير جائز إطلاقًا! لحصر الفرق $a - b$، يجب حصر المعاكس $-b$ أولاً بضرب متباينة $b$ في $(-1)$ وعكس اتجاه الترتيب، ثم تطبيق الجمع طرفًا لطرف مع متباينة $a$.
+\end{masyada}
+لدينا $-4 \le b \le -2$. بضرب أطراف المتراجحة في $-1$ (مع عكس اتجاه المتباينة):
+\[
+2 \le -b \le 4
+\]
+نجمع مع $3 \le a \le 5$ طرفًا لطرف:
+\[
+3 + 2 \le a + (-b) \le 5 + 4 \implies 5 \le a - b \le 9 \radarnuqta{0.75}
+\]
+
+\item \textbf{حصر $a \times b$:}
+بما أن $a > 0$ و $b < 0$، نحصر أولاً الجداء ذا الحدود الموجبة $a \times (-b)$:
+\[
+3 \le a \le 5 \quad \text{و} \quad 2 \le -b \le 4
+\]
+بضرب المتباينتين ذات الأطراف الموجبة تمامًا طرفًا لطرف:
+\[
+3 \times 2 \le a(-b) \le 5 \times 4 \implies 6 \le -ab \le 20
+\]
+نضرب أطراف الحصر في $-1$ لعكس الترتيب:
+\[
+-20 \le ab \le -6 \radarnuqta{0.75}
+\]
+
+\item \textbf{حصر $\dfrac{a}{b}$:}
+نعلم أن $\dfrac{a}{b} = a \times \dfrac{1}{b}$.
+من $2 \le -b \le 4$، وبأخذ المقلوب للأطراف الموجبة تمامًا:
+\[
+\frac{1}{4} \le \frac{1}{-b} \le \frac{1}{2}
+\]
+نضرب في $3 \le a \le 5$:
+\[
+3 \times \frac{1}{4} \le \frac{a}{-b} \le 5 \times \frac{1}{2} \implies \frac{3}{4} \le -\frac{a}{b} \le \frac{5}{2}
+\]
+نضرب في $-1$ فنجد:
+\[
+-\frac{5}{2} \le \frac{a}{b} \le -\frac{3}{4} \quad (\text{أي } -2.5 \le \frac{a}{b} \le -0.75) \radarnuqta{0.75}
+\]
+\end{itemize}
+
+\item \textbf{حل المعادلة $|2x - 3| = 5$ وتفسيرها هندسيًا:}
+\begin{masyada}[المركز ونصف القطر في وجود معامل للمجهول]
+عند حل المعادلة $|2x - 3| = 5$ هندسيًا، يقع الكثير في فخ اعتبار المركز هو $c = 3$ ونصف القطر $r = 5$. هذا خطأ! لأن خاصية المسافة $d(x, c) = |x - c|$ تشترط أن يكون معامل $x$ هو $1$. لحل هذا الفخ، نقسم طرفي القيمة المطلقة على 2: $2|x - 1.5| = 5 \iff |x - 1.5| = 2.5$، فيكون المركز الحقيقي هو $c = 1.5$ ونصف القطر هو $r = 2.5$.
+\end{masyada}
+\begin{itemize}
+\item \textbf{الحل الجبري:}
+\[
+|2x - 3| = 5 \iff 2x - 3 = 5 \quad \text{أو} \quad 2x - 3 = -5
+\]
+\[
+2x = 8 \implies x = 4 \quad \text{أو} \quad 2x = -2 \implies x = -1
+\]
+مجموعة الحلول هي: $S = \{-1, 4\}$. \radarnuqta{0.50}
+\item \textbf{التفسير الهندسي:}
+نكتب المعادلة بالشكل:
+\[
+2\left|x - \frac{3}{2}\right| = 5 \iff \left|x - \frac{3}{2}\right| = \frac{5}{2} \iff d(x, 1.5) = 2.5
+\]
+لتكن النقطة $C$ ذات الفاصلة $1.5$ على مستقيم مدرج. الحلول هي فواصل النقط $M(x)$ التي تبعد عن $C$ بمسافة $2.5$ وحدة:
+\[
+x_1 = 1.5 + 2.5 = 4 \quad \text{و} \quad x_2 = 1.5 - 2.5 = -1
+\]
+ومنه هندسيًا نجد نفس المجموعة: $S = \{-1, 4\}$. \radarnuqta{0.50}
+
+\begin{center}
+\begin{shakl}
+\begin{LTR}
+\begin{tikzpicture}[xscale=1.1, every node/.style={font=\small}]
+  \draw[->, >=stealth, line width=1.1pt, ramiNavy] (-3, 0) -- (6, 0) node[right, font=\footnotesize] {$x$};
+  \foreach \x in {-2, -1, 0, 1, 2, 3, 4, 5} {
+    \draw[line width=0.6pt, ramiGray] (\x, 0.1) -- (\x, -0.1);
+    \node[below=3pt, font=\tiny, ramiGray] at (\x, 0) {$\x$};
+  }
+
+  % المركز C(1.5)
+  \fill[ramiRed] (1.5, 0) circle (3pt);
+  \node[above=4pt, font=\footnotesize\bfseries, ramiRed] at (1.5, 0) {\RL{المركز $C\left(\frac{3}{2}\right)$}};
+
+  % الحلول x = -1 و x = 4
+  \fill[ramiTeal] (-1, 0) circle (3.2pt);
+  \node[above=4pt, font=\footnotesize\bfseries, ramiTeal] at (-1, 0) {$M_1(-1)$};
+  \fill[ramiTeal] (4, 0) circle (3.2pt);
+  \node[above=4pt, font=\footnotesize\bfseries, ramiTeal] at (4, 0) {$M_2(4)$};
+
+  % أسهم المسافة r = 2.5
+  \draw[<->, >=stealth, line width=1.1pt, ramiOrange] (-1, -0.6) -- node[below, font=\scriptsize\bfseries] {$r = 2.5$} (1.5, -0.6);
+  \draw[<->, >=stealth, line width=1.1pt, ramiOrange] (1.5, -0.6) -- node[below, font=\scriptsize\bfseries] {$r = 2.5$} (4, -0.6);
+
+  \node[draw=ramiNavy!40, fill=white, rounded corners=3pt, font=\scriptsize, text=ramiNavy] at (1.5, 1.35)
+    {\RL{التفسير الهندسي: $\left|x - \frac{3}{2}\right| = \frac{5}{2} \iff d(x, 1.5) = 2.5 \implies S = \{-1, 4\}$}};
+\end{tikzpicture}
+\end{LTR}
+\end{shakl}
+\end{center}
+\hfill \radarnuqta{0.50}
+\end{itemize}
+
+\item \textbf{حل المتراجحة $|x + 2| \le 4$:}
+\begin{itemize}
+\item نعلم أن $|X| \le r \iff -r \le X \le r$. إذن:
+\[
+|x + 2| \le 4 \iff -4 \le x + 2 \le 4
+\]
+نطرح 2 من جميع الأطراف:
+\[
+-4 - 2 \le x \le 4 - 2 \iff -6 \le x \le 2 \radarnuqta{0.50}
+\]
+\item إذن مجموعة الحلول هي المجال المغلق: $S = [-6, 2]$. \radarnuqta{0.50}
+\item \textbf{التفسير الهندسي:} $|x - (-2)| \le 4 \iff d(x, -2) \le 4$.
+النقط $M(x)$ تبعد عن النقطة $A(-2)$ بمسافة لا تتجاوز 4 وحدات، وهو المجال المتناظر حول النقطة ذات الفاصلة $-2$ بنصف قطر $r = 4$.
+
+\begin{center}
+\begin{shakl}
+\begin{LTR}
+\begin{tikzpicture}[xscale=0.95, every node/.style={font=\small}]
+  \draw[->, >=stealth, line width=1.1pt, ramiNavy] (-8, 0) -- (4, 0) node[right, font=\footnotesize] {$x$};
+  \foreach \x in {-7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3} {
+    \draw[line width=0.5pt, ramiGray!70] (\x, 0.1) -- (\x, -0.1);
+    \node[below=3pt, font=\tiny, ramiGray] at (\x, 0) {$\x$};
+  }
+
+  % المجال المظلل S = [-6, 2]
+  \draw[line width=4pt, ramiTeal, opacity=0.8] (-6, 0) -- (2, 0);
+
+  % المركز A(-2)
+  \fill[ramiRed] (-2, 0) circle (3.2pt);
+  \node[above=4pt, font=\footnotesize\bfseries, ramiRed] at (-2, 0) {\RL{المركز $A(-2)$}};
+
+  % حافتا المجال بحواصر مغلقة
+  \node[font=\bfseries\normalsize, text=ramiNavy] at (-6, 0.05) {$[$};
+  \node[font=\bfseries\normalsize, text=ramiNavy] at (2, 0.05) {$]$};
+
+  % أسهم نصف القطر r = 4
+  \draw[<->, >=stealth, line width=1pt, ramiOrange] (-6, -0.6) -- node[below, font=\scriptsize\bfseries] {$r = 4$} (-2, -0.6);
+  \draw[<->, >=stealth, line width=1pt, ramiOrange] (-2, -0.6) -- node[below, font=\scriptsize\bfseries] {$r = 4$} (2, -0.6);
+
+  \node[draw=ramiTeal!50, fill=white, rounded corners=3pt, font=\scriptsize, text=ramiNavy] at (-2, 1.35)
+    {\RL{مجموعة الحلول: $S = [-6, 2] \iff d(x, -2) \le 4$}};
+\end{tikzpicture}
+\end{LTR}
+\end{shakl}
+\end{center}
+\hfill \radarnuqta{0.50}
+\end{itemize}
+\end{enumerate}
+
+\khatwa{حل التمرين الثالث (08 نقاط):}
+\begin{enumerate}
+\item \textbf{مجموعة تعريف الدالة $f$:}
+الدالة $f$ معرفة إذا وفقط إذا كان المقام غير معدوم:
+\[
+x - 1 \ne 0 \iff x \ne 1 \radarnuqta{0.50}
+\]
+إذن: $D_f = \R \setminus \{1\} = ]-\infty, 1[ \cup ]1, +\infty[$. \radarnuqta{0.50}
+
+\item \textbf{تعيين العددين $\alpha$ و $\beta$:}
+لدينا من أجل كل $x \in D_f$:
+\[
+f(x) = \frac{2x + 1}{x - 1} = \frac{2(x - 1) + 3}{x - 1} = \frac{2(x - 1)}{x - 1} + \frac{3}{x - 1} = 2 + \frac{3}{x - 1} \radarnuqta{0.75}
+\]
+بالمطابقة مع العبارة $f(x) = \alpha + \dfrac{\beta}{x - 1}$ نجد:
+\[
+\alpha = 2 \quad \text{و} \quad \beta = 3 \radarnuqta{0.75}
+\]
+
+\item \textbf{دراسة اتجاه التغير وجدول التغيرات:}
+\begin{enumerate}
+\item \textbf{اتجاه التغير:}
+\begin{masyada}[تعميم التناقص على اتحاد المجالات في مقلوب]
+من الأخطاء الكارثية كتابة: «الدالة $f$ متناقصة تمامًا على $]-\infty, 1[ \cup ]1, +\infty[$». هذا التعبير خاطئ رياضيًا لأن التناقص لا يصح بين عدد يقع يسار القيمة الممنوعة وآخر يمينها (مثلاً $0 < 2$ بينما $f(0) = -1 < f(2) = 5$). الصواب الدقيق: «الدالة متناقصة تمامًا على المجال $]-\infty, 1[$، ومتناقصة تمامًا على المجال $]1, +\infty[$» (كل مجال على حدة).
+\end{masyada}
+\begin{itemize}
+\item \textbf{على المجال $]1, +\infty[$:}
+ليكن $a$ و $b$ عددين من $]1, +\infty[$ بحيث $1 < a < b$.
+\[
+0 < a - 1 < b - 1
+\]
+دالة المقلوب متناقصة تمامًا على $]0, +\infty[$، إذن:
+\[
+\frac{1}{a - 1} > \frac{1}{b - 1}
+\]
+بضرب الطرفين في $3 > 0$ وإضافة 2:
+\[
+2 + \frac{3}{a - 1} > 2 + \frac{3}{b - 1} \implies f(a) > f(b)
+\]
+إذن الدالة $f$ متناقصة تمامًا على المجال $]1, +\infty[$. \radarnuqta{0.75}
+
+\item \textbf{على المجال $]-\infty, 1[$:}
+ليكن $a$ و $b$ عددين من $]-\infty, 1[$ بحيث $a < b < 1$.
+\[
+a - 1 < b - 1 < 0
+\]
+دالة المقلوب متناقصة تمامًا على $]-\infty, 0[$، إذن:
+\[
+\frac{1}{a - 1} > \frac{1}{b - 1}
+\]
+بالضرب في $3 > 0$ وإضافة 2 نجد: $f(a) > f(b)$.
+إذن الدالة $f$ متناقصة تمامًا على المجال $]-\infty, 1[$. \radarnuqta{0.75}
+\end{itemize}
+
+\item \textbf{جدول تغيرات الدالة $f$:}
+\begin{center}
+\begin{shakl}
+\begin{tikzpicture}
+  \tkzTabInit[lgt=3,espcl=2.2]{$x$/1, $f(x)$/2}{$-\infty$, $1$, $+\infty$}
+  \tkzTabVar{+/ $2$, -D+/ $-\infty$ / $+\infty$, -/ $2$}
+\end{tikzpicture}
+\end{shakl}
+\end{center}
+\hfill \radarnuqta{1.00}
+\end{enumerate}
+
+\item \textbf{إحداثيات نقطتي التقاطع مع محوري الإحداثيات:}
+\begin{itemize}
+\item \textbf{مع محور التراتيب ($x = 0$):}
+\[
+f(0) = \frac{2(0) + 1}{0 - 1} = -1 \implies A(0, -1) \radarnuqta{0.50}
+\]
+\item \textbf{مع محور الفواصل ($f(x) = 0$):}
+\[
+\frac{2x + 1}{x - 1} = 0 \iff 2x + 1 = 0 \iff x = -\frac{1}{2} \implies B\left(-\frac{1}{2}, 0\right) \radarnuqta{0.50}
+\]
+\end{itemize}
+
+\item \textbf{إنشاء المنحنى $(C_f)$:}
+\begin{enumerate}
+\item \textbf{طريقة الإنشاء:}
+العبارة $f(x) = 2 + \dfrac{3}{x - 1}$ تُبيّن أن المنحنى $(C_f)$ هو صورة منحنى الدالة $g(x) = \dfrac{3}{x}$ بالانسحاب الذي شعاعه:
+\[
+\vec{v}(1, 2) = \vec{i} + 2\vec{j}
+\]
+نقطة تقاطع المقاربين هي $\Omega(1, 2)$ وهي مركز تناظر للمنحنى $(C_f)$. المنحنى يقبل مستقيمًا مقاربًا عموديًا معادلته $x = 1$ ومستقيمًا مقاربًا أفقيًا معادلته $y = 2$. \radarnuqta{1.00}
+
+\item \textbf{الرسم البياني:}
+\begin{center}
+\begin{shakl}
+\begin{LTR}
+\begin{tikzpicture}[scale=0.85]
+  \draw[very thin, gray!25] (-4.5,-4.5) grid (6.5,6.5);
+  \draw[->, thick, ramiNavy] (-4.5,0) -- (6.5,0) node[below] {$x$};
+  \draw[->, thick, ramiNavy] (0,-4.5) -- (0,6.5) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+
+  \foreach \x in {-4,-3,-2,-1,1,2,3,4,5,6} \draw[ramiGray] (\x, 0.08) -- (\x, -0.08) node[below, font=\tiny] {$\x$};
+  \foreach \y in {-4,-3,-2,-1,1,2,3,4,5,6} \draw[ramiGray] (0.08, \y) -- (-0.08, \y) node[left, font=\tiny] {$\y$};
+  
+  % المنحنى المرجعي y = 3/x (متقطع)
+  \draw[dashed, ramiGray!60, line width=0.8pt, smooth, samples=60, domain=-4:-0.75] 
+    plot (\x, {3/\x});
+  \draw[dashed, ramiGray!60, line width=0.8pt, smooth, samples=60, domain=0.75:5.5] 
+    plot (\x, {3/\x}) node[above right, font=\tiny] {$y=\frac{3}{x}$};
+
+  % المستقيمان المقاربان x=1 و y=2
+  \draw[dashed, line width=0.9pt, ramiRed] (1,-4.5) -- (1,6.5) node[pos=0.95, right, font=\scriptsize\bfseries] {$x=1$};
+  \draw[dashed, line width=0.9pt, ramiRed] (-4.5,2) -- (6.5,2) node[pos=0.95, above, font=\scriptsize\bfseries] {$y=2$};
+  
+  % منحنى الدالة f(x) = 2 + 3/(x-1)
+  \draw[ramiBlue, line width=1.3pt, smooth, samples=80, domain=-4:0.4] 
+    plot (\x, {2 + 3/(\x - 1)});
+  \draw[ramiBlue, line width=1.3pt, smooth, samples=80, domain=1.6:6] 
+    plot (\x, {2 + 3/(\x - 1)});
+
+  % شعاع الانسحاب v(1, 2)
+  \draw[->, >=stealth, line width=1.4pt, ramiOrange] (0,0) -- (1,2) node[midway, above left, font=\scriptsize\bfseries] {$\vec{v}(1,2)$};
+    
+  \fill[ramiOrange] (1,2) circle (2.4pt) node[above right, font=\footnotesize\bfseries] {$\Omega(1,2)$};
+  \fill[ramiGreen] (0,-1) circle (2pt) node[left, font=\footnotesize] {$A(0,-1)$};
+  \fill[ramiGreen] (-0.5,0) circle (2pt) node[below left, font=\footnotesize] {$B(-\frac{1}{2},0)$};
+  
+  \node[ramiBlue, font=\bfseries] at (4.5,3.2) {$(\mathcal{C}_f)$};
+\end{tikzpicture}
+\end{LTR}
+\end{shakl}
+\end{center}
+\hfill \radarnuqta{1.00}
+\end{enumerate}
+\end{enumerate}
+\end{hall}
+\end{document}

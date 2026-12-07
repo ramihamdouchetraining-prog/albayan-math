@@ -1,0 +1,116 @@
+% =====================================================================
+%  مكتبة البيان للمواضيع — اختبار الفصل الأول، 3 علوم تجريبية (ساعتان)
+%  البنية وفق النموذج الجزائري: متتاليات (04) + نهايات واستمرارية (03) + اختيار من متعدد (04) + مسألة (09)
+%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+% =====================================================================
+\documentclass[couleur]{bayan-exam}
+\theme[1A237E]{E65100}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{3 علوم تجريبية}
+\duree{ساعتان}
+\titre{اختبار الفصل الأول في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+%% ------------------------------------------------------------------ التمرين 1
+\begin{exercice}[4][متتالية ومتتالية مساعدة]
+$(u_n)$ معرّفة على $\N$ بـ: \ $u_0=0$ و $u_{n+1}=\dfrac{2u_n+1}{u_n+2}$. نضع $v_n=\dfrac{u_n-1}{u_n+1}$.
+\begin{questions}
+  \item احسب $u_1$ و $u_2$.
+  \item برهن بالتراجع أنه من أجل كل $n\in\N$: \ $0\leqslant u_n<1$.
+  \item ادرس اتجاه تغيّر $(u_n)$.
+  \item بيّن أن $(v_n)$ هندسية أساسها $\frac13$، ثم اكتب $v_n$ بدلالة $n$.
+  \item استنتج أن $u_n=\dfrac{1-\left(\frac13\right)^n}{1+\left(\frac13\right)^n}$، ثم احسب $\lim\limits_{n\to+\infty}u_n$.
+\end{questions}
+\begin{solution}
+  $u_1=\frac12$ ، $u_2=\frac45$ \pts{0.5}\\
+  $u_{n+1}=2-\dfrac{3}{u_n+2}$ دالة متزايدة في $u_n$؛ إذا كان $0\leqslant u_n<1$ فإن $\frac12\leqslant u_{n+1}<1$. \pts{0.75}\\
+  $u_{n+1}-u_n=\dfrac{1-u_n^2}{u_n+2}>0$: $(u_n)$ متزايدة تماماً. \pts{0.75}\\
+  $v_{n+1}=\dfrac{u_n-1}{3(u_n+1)}=\dfrac13v_n$ ، $v_0=-1$ ، $v_n=-\left(\frac13\right)^n$ \pts{1.25}\\
+  $u_n=\dfrac{1+v_n}{1-v_n}$ و $\left(\frac13\right)^n\to0$ ومنه $\lim u_n=1$ \pts{0.75}
+\end{solution}
+\end{exercice}
+
+%% ------------------------------------------------------------------ التمرين 2
+\begin{exercice}[3][نهايات واستمرارية]
+\begin{questions}
+  \item احسب: \ $\lim\limits_{x\to+\infty}\left(\sqrt{x^2+1}-x\right)$ \ و \ $\lim\limits_{x\to2}\dfrac{x^2-4}{x-2}$.
+  \item $h$ الدالة المعرّفة على $\R$ بـ: $h(x)=x^3-3x-1$. ادرس اتجاه تغيّر $h$ على $[1;+\infty[$.
+  \item بيّن أن المعادلة $h(x)=0$ تقبل حلاً وحيداً $\beta$ في $[1;+\infty[$، وأن $1{,}8<\beta<1{,}9$.
+\end{questions}
+\begin{solution}
+  $\sqrt{x^2+1}-x=\dfrac{1}{\sqrt{x^2+1}+x}\to0$ ؛ \ $\dfrac{(x-2)(x+2)}{x-2}=x+2\to4$ \pts{1}\\
+  $h'(x)=3(x^2-1)>0$ على $]1;+\infty[$: $h$ متزايدة تماماً. \pts{1}\\
+  $h$ مستمرة ومتزايدة تماماً، $h(1{,}8)\approx-0{,}57<0$ و $h(1{,}9)\approx0{,}16>0$ ($h(1)=-3$ و $\lim\limits_{+\infty}h=+\infty$). \pts{1}
+\end{solution}
+\end{exercice}
+
+%% ---- تمرين مُدرج (إثراء 2026-11)
+\begin{exercice}[4][اختيار من متعدد]
+اختر الإجابة الصحيحة الوحيدة في كل حالة مع التعليل:
+\begin{questions}
+  \item $\lim\limits_{x\to+\infty}\left(\e^x-x\right)$ تساوي: \quad أ) $0$ \qquad ب) $+\infty$ \qquad ج) $-\infty$
+  \item مجموعة حلول المعادلة $\e^{2x}-3\e^x+2=0$ هي: \quad أ) $\{0;\ln2\}$ \qquad ب) $\{1;2\}$ \qquad ج) $\{\ln2\}$
+  \item الدالة $x\mapsto x\e^x$ مشتقتها: \quad أ) $\e^x$ \qquad ب) $(x+1)\e^x$ \qquad ج) $x\e^{x-1}$
+  \item $g$ مستمرة ومتزايدة تماماً على $[0;2]$ مع $g(0)=-1$ و $g(2)=3$. المعادلة $g(x)=1$ تقبل في $[0;2]$:
+        \quad أ) لا حلاً \qquad ب) حلاً وحيداً \qquad ج) حلين
+\end{questions}
+\begin{solution}
+  ب): $\e^x-x=x\left(\frac{\e^x}x-1\right)$ و $\frac{\e^x}x\to+\infty$. \pts{1}
+  أ): بوضع $X=\e^x$: $X^2-3X+2=0$ ، $X=1$ أو $X=2$ ، أي $x=0$ أو $x=\ln2$. \pts{1}
+  ب): $(x\e^x)'=\e^x+x\e^x=(x+1)\e^x$. \pts{1}
+  ب): مبرهنة القيم المتوسطة مع الرتابة التامة، و $1\in[-1;3]$. \pts{1}
+\end{solution}
+\end{exercice}
+
+%% ------------------------------------------------------------------ التمرين 3: المسألة
+\begin{exercice}[9][دراسة دالة]
+$f$ معرّفة على $\R^*$ بـ: \ $f(x)=x-1+\dfrac{4}{x^2}$، و $(C_f)$ تمثيلها البياني في معلم متعامد ومتجانس.
+\begin{questions}
+  \item احسب النهايات عند أطراف مجموعة التعريف، وفسّر بيانياً النهاية عند $0$.
+  \item بيّن أن $f'(x)=\dfrac{x^3-8}{x^3}$، ثم شكّل جدول تغيّرات $f$.
+  \item بيّن أن $(\Delta):\ y=x-1$ مقارب مائل لـ $(C_f)$، وادرس الوضع النسبي.
+  \item بيّن أن المعادلة $f(x)=0$ تقبل حلاً وحيداً $\alpha$ حيث $-1{,}32<\alpha<-1{,}3$.
+  \item اكتب معادلة المماس $(T)$ لـ $(C_f)$ عند النقطة ذات الفاصلة $1$.
+  \item ارسم $(\Delta)$ ، $(T)$ و $(C_f)$.
+  \item ناقش بيانياً، حسب قيم الوسيط $m$، عدد حلول المعادلة: \ $f(x)=x+m$.
+\end{questions}
+\begin{solution}
+  $\lim\limits_{-\infty}f=-\infty$ ، $\lim\limits_{+\infty}f=+\infty$ ، $\lim\limits_{0}f=+\infty$: محور التراتيب مقارب عمودي. \pts{1.25}\\
+  $f'(x)=1-\dfrac8{x^3}=\dfrac{x^3-8}{x^3}$
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.75]
+    \tkzTabInit[lgt=1.5,espcl=2.1]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.6}{$-\infty$,$0$,$2$,$+\infty$}
+    \tkzTabLine{,+,d,-,z,+,}
+    \tkzTabVar{-/$-\infty$,+D+/$+\infty$/$+\infty$,-/$2$,+/$+\infty$}
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1.5}\\
+  $f(x)-(x-1)=\dfrac4{x^2}\to0$ عند $\pm\infty$، وهي موجبة: $(C_f)$ فوق $(\Delta)$. \pts{1.25}\\
+  على $]0;+\infty[$: $f(x)\geqslant2>0$. على $]-\infty;0[$: $f$ مستمرة ومتزايدة تماماً، $f(-1{,}32)\approx-0{,}024$ و $f(-1{,}3)\approx0{,}067$. \pts{1.25}\\
+  $f(1)=4$ ، $f'(1)=-7$: \ $(T):\ y=-7x+11$ \pts{1}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.42]
+    \bxrepere{-5}{5}{-5}{6}
+    \draw[thick,bxaccent,domain=-4:5] plot (\x,\x-1) node[below right,font=\tiny]{$(\Delta)$};
+    \draw[thick,gray,domain=0.72:2.2] plot (\x,{-7*\x+11}) node[right,font=\tiny]{$(T)$};
+    \draw[bx curve,domain=-4.1:-0.82,samples=80] plot (\x,{\x-1+4/(\x*\x)});
+    \draw[bx curve,domain=0.84:5,samples=80] plot (\x,{\x-1+4/(\x*\x)});
+    \fill (2,2) circle (4pt) (-1.31,0) circle (4pt) (1,4) circle (4pt);
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1.75}\\
+  $f(x)=x+m\iff\dfrac4{x^2}=m+1$: \ $m\leqslant-1$: لا حلول ؛ \ $m>-1$: حلان $x=\pm\dfrac{2}{\sqrt{m+1}}$ (تقاطع $(C_f)$ مع مستقيم يوازي $(\Delta)$). \pts{1}
+  \begin{masyada}[إشارة المقام الفردي في المشتقة وطبيعة المناقشة البيانية المائلة]
+    \textbf{1) المقام ذو الأس الفردي:} في المشتقة $f'(x) = \frac{x^3-8}{x^3}$، المقام هو $x^3$ ذو أس فردي، وبالتالي إشارته تتغير مع إشارة $x$ (سالب تماماً على $]-\infty;0[$). الخطأ الشائع هو معاملة $x^3$ كمقام موجب دوماً، ما يؤدي إلى قلب إشارة المشتقة وخسارة جدول التغيرات.\\
+    \textbf{2) المناقشة المائلة:} المعادلة $f(x) = x+m$ تُناقش بيانياً بحركة مستقيمات مائلة ذات معامل توجيه $1$ توازي المقارب المائل $(\Delta)$ وليست مستقيمات أفقية.
+  \end{masyada}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

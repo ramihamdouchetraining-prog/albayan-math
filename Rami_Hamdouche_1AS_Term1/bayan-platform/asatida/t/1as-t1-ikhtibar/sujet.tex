@@ -1,0 +1,83 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[colonnes]{bayan-exam}
+\theme{6A1B9A}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{1 ج م علوم وتكنولوجيا}
+\duree{ساعتان}
+\titre{اختبار الفصل الأول في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{exercice}[6]
+\begin{questions}
+  \item بيّن أن العدد $x=0{,}\overline{27}=0{,}272727\dots$ ناطق، واكتبه على شكل كسر غير قابل للاختزال.
+  \item انقل الجدول وضع العلامة $\times$ في الخانة المناسبة:
+  \begin{center}\small\renewcommand\arraystretch{1.25}
+  \begin{tabular}{|c|c|c|c|c|c|}\hline
+    \rowcolor{bxmain!10} & $\N$ & $\Z$ & $\D$ & $\Q$ & $\R$\\\hline
+    $-4$ &&&&&\\\hline $\sqrt9$ &&&&&\\\hline $-\frac72$ &&&&&\\\hline $\frac3{11}$ &&&&&\\\hline $\sqrt2$ &&&&&\\\hline
+  \end{tabular}
+  \end{center}
+  \item حلّل $360$ إلى جداء عوامل أولية، واستنتج عدد قواسمه.
+\end{questions}
+\begin{solution}
+  $100x=27{,}\overline{27}$ ومنه $99x=27$ و $x=\dfrac{27}{99}=\dfrac3{11}$ \pts{2}\\
+  $-4\in\Z$ ؛ $\sqrt9=3\in\N$ ؛ $-\frac72=-3{,}5\in\D$ ؛ $\frac3{11}\in\Q$ ؛ $\sqrt2\in\R$ (مع كل المجموعات التي تحويها). \pts{2}\\
+  $360=2^3\times3^2\times5$: عدد القواسم $(3+1)(2+1)(1+1)=24$ \pts{2}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[6]
+\begin{questions}
+  \item احسب: \ $A=\left|2-\sqrt5\right|+\left|\sqrt5-3\right|$.
+  \item حلّ في $\R$: \ $|x+1|\leqslant2$، وفسّر النتيجة بالمسافة.
+  \item عيّن تقاطع مجموعة الحلول مع المجال $[0;4]$.
+\end{questions}
+\begin{solution}
+  $\sqrt5>2$ و $\sqrt5<3$: \ $A=(\sqrt5-2)+(3-\sqrt5)=1$ \pts{2}\\
+  $-2\leqslant x+1\leqslant2$ ومنه $S=[-3;1]$: النقط التي بعدها عن $-1$ أقل من أو يساوي $2$. \pts{2.5}\\
+  $[-3;1]\cap[0;4]=[0;1]$ \pts{1.5}
+  \begin{masyada}[الخلط في إشارة ما بداخل القيمة المطلقة وتفسير المسافة]
+    \textbf{1) إشارة ما بداخل القيمة المطلقة:} احذر من نزع رمز القيمة المطلقة دون دراسة إشارة ما بداخله؛ فبما أن $2 < \sqrt{5}$ (لأن $4 < 5$)، فإن $2-\sqrt{5} < 0$. وبالتالي $|2-\sqrt{5}| = -(2-\sqrt{5}) = \sqrt{5}-2$. كتابة $2-\sqrt{5}$ مباشرة تعطي ناتجاً سالباً للعبارة $A=-1$، وهو تناقض رياضي لأن مجموع مسافتين موجب تماماً.\\
+    \textbf{2) تفسير المسافة على مستقيم:} في المتراجحة $|x+1| \leqslant 2$، نكتب $|x - (-1)| \leqslant 2$؛ فالمسافة هي بين $x$ والعدد $-1$ وليس $+1$. الخطأ الشائع هو اعتبار المركز هو $1$ واستنتاج المجال $[-1; 3]$ بدلاً من المجال الصحيح $[-3; 1]$.
+  \end{masyada}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[8]
+$f$ الدالة المعرّفة على $[-1;3]$ بـ: \ $f(x)=x^2-2x$.
+\begin{questions}
+  \item انقل وأكمل الجدول:
+  \begin{center}\small
+  \begin{tabular}{|c|c|c|c|c|c|}\hline
+    $x$ & $-1$ & $0$ & $1$ & $2$ & $3$\\\hline $f(x)$ &&&&&\\\hline
+  \end{tabular}
+  \end{center}
+  \item مثّل الدالة $f$ في معلم متعامد ومتجانس.
+  \item بيّن أن $f(x)=(x-1)^2-1$، واستنتج القيمة الحدية الصغرى لـ $f$.
+  \item حلّ بيانياً: \ $f(x)=3$ \ و \ $f(x)\leqslant0$.
+  \item هل الدالة $f$ زوجية؟ علّل.
+\end{questions}
+\begin{solution}
+  القيم: $3$ ، $0$ ، $-1$ ، $0$ ، $3$. \pts{1.5}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.5]
+    \bxrepere{-2}{4}{-2}{4}
+    \draw[bx curve,domain=-1:3,samples=60] plot (\x,{\x*\x-2*\x});
+    \fill[bxmain] (-1,3) circle (3pt) (3,3) circle (3pt);
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1.5}\\
+  $(x-1)^2-1=x^2-2x=f(x)$ ؛ \ $f(x)\geqslant-1$ و $f(1)=-1$: الصغرى $-1$. \pts{2}\\
+  $f(x)=3$: $x=-1$ أو $x=3$ ؛ \ $f(x)\leqslant0$: $[0;2]$ \pts{2}\\
+  لا، لأن المجال $[-1;3]$ غير متناظر بالنسبة إلى $0$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

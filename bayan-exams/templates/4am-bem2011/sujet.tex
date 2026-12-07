@@ -1,0 +1,150 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[cadre]{bayan-exam}
+
+\etablissement{الديوان الوطني للامتحانات والمسابقات}
+\enseignant{شهادة التعليم المتوسط — موضوع رسمي}
+\anneescolaire{2011/2010}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعتان}
+\titre{شهادة التعليم المتوسط — دورة جوان 2011 — مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{center}\bfseries\large الجزء الأول (12 نقطة)\end{center}
+
+\begin{exercice}[3][النشر والتحليل وحل معادلة جداء معدوم]
+\begin{questions}
+  \item تحقّق بالنّشر من أنّ: $(2x - 1)(x - 3) = 2x^2 - 7x + 3$.
+  \item لتكن العبارة $A$ حيث: $A = 2x^2 - 7x + 3 + (2x - 1)(3x + 2)$.\\
+        حلّل $A$ إلى جداء عاملين من الدرجة الأولى.
+  \item حلّ المعادلة: $(2x - 1)(4x - 1) = 0$.
+\end{questions}
+\begin{solution}
+  \khatwa{1. التحقّق بالنّشر:}
+  $(2x - 1)(x - 3) = 2x^2 - 6x - x + 3 = 2x^2 - 7x + 3$. \pts{0.75}\\
+  \khatwa{2. تحليل العبارة $A$:}
+  $A = (2x - 1)(x - 3) + (2x - 1)(3x + 2) = (2x - 1)\big[(x - 3) + (3x + 2)\big] = (2x - 1)(4x - 1)$. \pts{0.75}\\
+  \khatwa{3. حلّ المعادلة $(2x - 1)(4x - 1) = 0$:}
+  إمّا $2x - 1 = 0 \implies x = \dfrac{1}{2}$، أو $4x - 1 = 0 \implies x = \dfrac{1}{4}$. للمعادلة حلّان هما $\dfrac{1}{2}$ و $\dfrac{1}{4}$. \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][الحساب على الجذور التربيعية]
+\begin{questions}
+  \item اكتب المجموع $A$ على الشكل $a\sqrt{5}$ ($a$ عدد طبيعي) حيث: $A = \sqrt{125} + \sqrt{45} - \sqrt{20}$.
+  \item احسب $A \times \dfrac{\sqrt{5}}{30}$ مبيّناً مراحل الحساب.
+\end{questions}
+\begin{solution}
+  \khatwa{1. كتابة $A$ على الشكل $a\sqrt{5}$:}
+  $A = \sqrt{25 \times 5} + \sqrt{9 \times 5} - \sqrt{4 \times 5} = 5\sqrt{5} + 3\sqrt{5} - 2\sqrt{5} = 6\sqrt{5}$ (حيث $a = 6$). \pts{1.75}\\
+  \khatwa{2. حساب الجداء $A \times \dfrac{\sqrt{5}}{30}$:}
+  $A \times \dfrac{\sqrt{5}}{30} = 6\sqrt{5} \times \dfrac{\sqrt{5}}{30} = \dfrac{6 \times 5}{30} = \dfrac{30}{30} = 1$. \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][النسب المثلثية في المثلث القائم]
+$ABC$ مثلث قائم الزاوية في $A$. $[AH]$ الارتفاع المتعلّق بالوتر $[BC]$.\\
+بيّن أنّ: $AB^2 = BH \times BC$ (يمكنك الاعتماد على $\cos\widehat{ABC}$ في كلّ من المثلثين $ABC$ و $ABH$).
+\begin{solution}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.72,line cap=round]
+    \coordinate (B) at (0,0);
+    \coordinate (C) at (4.5,0);
+    \coordinate (A) at (1.3,2.04);
+    \coordinate (H) at (1.3,0);
+    \draw[bxmain,thick] (B)--(C)--(A)--cycle;
+    \draw[bxpts,dashed,thick] (A)--(H);
+    \rRight{C}{A}{B} \rRight{A}{H}{B}
+    \draw[bxsol,thick] (B) ++(0:0.55) arc (0:57.5:0.55);
+    \node[above,font=\footnotesize\bfseries] at (A) {$A$};
+    \node[below left,font=\footnotesize\bfseries] at (B) {$B$};
+    \node[below right,font=\footnotesize\bfseries] at (C) {$C$};
+    \node[below,font=\footnotesize\bfseries] at (H) {$H$};
+  \end{tikzpicture}
+  \end{figltr}
+  \khatwa{1. التعبير عن $\cos\widehat{ABC}$ في المثلث القائم $ABC$:}
+  في المثلث $ABC$ القائم في $A$: $\cos\widehat{ABC} = \dfrac{AB}{BC}$. \pts{1.0}\\
+  \khatwa{2. التعبير عن $\cos\widehat{ABC}$ في المثلث القائم $ABH$:}
+  في المثلث $ABH$ القائم في $H$ (لأنّ $[AH]$ ارتفاع): $\cos\widehat{ABC} = \dfrac{BH}{AB}$. \pts{1.0}\\
+  \khatwa{3. الاستنتاج بالجداء المتصالب:}
+  من المساواتين نستنتج أنّ $\dfrac{AB}{BC} = \dfrac{BH}{AB} \implies AB^2 = BH \times BC$. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][المعالم والدوران]
+المستوي مزوّد بمعلم متعامد ومتجانس $(O\,;\,\vec{i},\vec{j})$.
+\begin{questions}
+  \item علّم النقط: $A(-1\,;\,2)$، $B(3\,;\,2)$، $M(+1\,;\,-1)$.
+  \item بيّن أنّ $B$ هي صورة $A$ بالدوران الذي مركزه $M$ وزاويته $\widehat{AMB}$.
+\end{questions}
+\begin{solution}
+  \khatwa{1. تعليم النقط في المعلم:}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.45,line cap=round]
+    \rAxes{-1.8}{3.8}{-1.6}{2.8}
+    \draw[bxsol,dashed] (-1,2) arc (123.7:56.3:3.605);
+    \draw[bxmain,thick] (1,-1)--(-1,2) (1,-1)--(3,2);
+    \rPt[bxmain]{-1,2}{above left}{A}
+    \rPt[bxmain]{3,2}{above right}{B}
+    \rPt[bxpts]{1,-1}{below}{M}
+  \end{tikzpicture}
+  \end{figltr}
+  تعليم النقط $A(-1\,;\,2)$، $B(3\,;\,2)$، $M(1\,;\,-1)$. \pts{0.75}\\
+  \khatwa{2. حساب المسافتين $MA$ و $MB$ والاستنتاج:}
+  $MA = \sqrt{(-1 - 1)^2 + (2 - (-1))^2} = \sqrt{(-2)^2 + 3^2} = \sqrt{4 + 9} = \sqrt{13}$. \pts{0.75}\\
+  $MB = \sqrt{(3 - 1)^2 + (2 - (-1))^2} = \sqrt{2^2 + 3^2} = \sqrt{4 + 9} = \sqrt{13}$. \pts{0.75}\\
+  بما أنّ $MA = MB$، فإنّ $B$ هي صورة $A$ بالدوران الذي مركزه $M$ وزاويته $\widehat{AMB}$ (في الاتّجاه السالب). \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{center}\bfseries\large الجزء الثاني: الوضعية الإدماجية (08 نقاط)\end{center}
+
+\begin{exercice}[8][الدوال الخطية والتآلفية: صيغ التسديد الهاتفي]
+تقترح وكالة تجارية للاتّصالات الهاتفية للتسديد الشهري الصيغ الثلاث الآتية:
+\begin{itemize}[nosep]
+  \item \textbf{الصيغة (أ):} دفع $11$ ديناراً للدقيقة الواحدة.
+  \item \textbf{الصيغة (ب):} دفع $600$ دينار اشتراكاً شهرياً و $5$ دنانير للدقيقة الواحدة.
+  \item \textbf{الصيغة (ج):} دفع $1200$ دينار اشتراكاً شهرياً و $3$ دنانير للدقيقة الواحدة.
+\end{itemize}
+\begin{questions}
+  \item احسب تكلفة المكالمات التي مدّتها $100$ دقيقة في كلّ من الصيغ الثلاث.
+  \item نرمز بـ $y$ إلى الكلفة بالدنانير، وبـ $x$ إلى المدّة الزمنية بالدقائق، اكتب $y$ بدلالة $x$ في كلّ من الصيغ الثلاث، وفي نفس المعلم، مثّل بيانياً الصيغ الثلاث (يمكنك اختيار المعلم بحيث: $1\,\mathrm{cm}$ تمثّل $50$ دقيقة على محور الفواصل، و $1\,\mathrm{cm}$ تمثّل $200\,\mathrm{DA}$ على محور التراتيب) واستنتج الفترة الزمنية التي تكون خلالها الصيغة (ب) أقلّ تكلفة.
+\end{questions}
+\begin{solution}
+  \khatwa{1. تكلفة $100$ دقيقة في الصيغ الثلاث:}
+  الصيغة (أ): $11 \times 100 = 1100\,\mathrm{DA}$ ؛ \ الصيغة (ب): $5 \times 100 + 600 = 1100\,\mathrm{DA}$ ؛ \ الصيغة (ج): $3 \times 100 + 1200 = 1500\,\mathrm{DA}$. \pts{1.5}\\
+  \khatwa{2. التعبير عن الدوال والتمثيل البياني:}
+  $y_A = 11x$ \ ؛ \ $y_B = 5x + 600$ \ ؛ \ $y_C = 3x + 1200$. \pts{1.0}
+  \begin{figltr}
+  \begin{tikzpicture}
+  \begin{axis}[
+    width=7.2cm,height=4.8cm,
+    axis lines=middle,xlabel={$x\;(\mathrm{min})$},ylabel={$y\;(\mathrm{DA})$},
+    xmin=0,xmax=360,ymin=0,ymax=3200,
+    xtick={0,50,100,200,300,350},ytick={0,600,1100,1600,2100,2600},
+    scaled y ticks=false,tick label style={font=\tiny},
+    grid=both,grid style={bxgrid,very thin}
+  ]
+    \addplot[bxmain,line width=1.1pt,domain=0:280]{11*x};
+    \addplot[bxsol,line width=1.2pt,domain=0:350]{5*x+600};
+    \addplot[bxaccent,line width=1.1pt,domain=0:350]{3*x+1200};
+    \draw[gray,dashed,thin](axis cs:100,0)|-(axis cs:0,1100);
+    \draw[gray,dashed,thin](axis cs:300,0)|-(axis cs:0,2100);
+    \fill[bxpts](axis cs:100,1100)circle(1.8pt)(axis cs:300,2100)circle(1.8pt);
+    \node[bxmain,font=\tiny\bfseries]at(axis cs:230,2900){(أ)};
+    \node[bxsol,font=\tiny\bfseries]at(axis cs:220,1450){(ب)};
+    \node[bxaccent,font=\tiny\bfseries]at(axis cs:110,1750){(ج)};
+  \end{axis}
+  \end{tikzpicture}
+  \end{figltr}
+  تمثيل الصيغ الثلاث بيانياً وفق السلم المعطى. \pts{1.5}\\
+  يتقاطع (أ) و(ب) عند $(100\,;\,1100)$، ويتقاطع (ب) و(ج) عند $(300\,;\,2100)$.\\
+  من البيان، تكون الصيغة (ب) أقلّ تكلفة عندما تقع تحت المستقيمين الآخرين، أي خلال الفترة الزمنية $100 < x < 300$ دقيقة. \pts{1.5}\\
+  انسجام الإجابة ($2{,}0$) وتنظيم الورقة ($0{,}5$). \pts{2.5}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

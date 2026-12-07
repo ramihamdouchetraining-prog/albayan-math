@@ -1,0 +1,869 @@
+% !TeX program = xelatex
+\documentclass[10pt, a4paper]{article}
+
+% ======================================================================
+% 1. الحزم الأساسية (تُحمَّل جميعها قبل polyglossia)
+% ======================================================================
+\usepackage[left=1.1cm, right=3.2cm, top=1.15cm, bottom=1.35cm, headheight=14pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta, positioning, shadows, shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\usepackage{eso-pic}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+
+% ======================================================================
+% 2. اللغة العربية والخط (وفق العقد التقني لـ XeLaTeX / TeX Live 2026)
+% ======================================================================
+\providecommand\UseMathForPositioningText{}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\setmainfont[Script=Arabic]{Amiri}
+\newfontfamily\arabicfont[Script=Arabic, Scale=1.06]{Amiri}
+\newfontfamily\arabicfontsf[Script=Arabic, Scale=1.02]{Amiri}
+\newfontfamily\arabicfonttt[Script=Arabic, Scale=0.98]{Amiri}
+
+% ======================================================================
+% 3. الهوية البصرية: الكرّاس الأكاديمي المزدوج (منصة البيان)
+% ======================================================================
+\definecolor{primary}{RGB}{12, 52, 94}       % أزرق ملكي
+\definecolor{secondary}{RGB}{139, 0, 0}      % قرمزي
+\definecolor{accent}{RGB}{190, 136, 0}       % ذهبي
+\definecolor{successgreen}{RGB}{32, 122, 72} % أخضر الحلول
+\definecolor{infoblue}{RGB}{36, 102, 160}    % أزرق مساعد للشارات
+\definecolor{noteblue}{RGB}{168, 212, 252}   % شبكة الكرّاس
+\definecolor{notered}{RGB}{242, 78, 78}      % الهامش الأحمر المزدوج
+\definecolor{ivory}{RGB}{252, 251, 247}      % خلفية ناعمة للصناديق
+\definecolor{inkdark}{RGB}{26, 36, 50}       % نص داكن مريح للقراءة
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.2pt}
+\setlength{\columnsep}{0.65cm}
+\setlength{\columnseprule}{0.65pt}
+\def\columnseprulecolor{\color{primary!38}}
+
+\setlist[itemize]{leftmargin=*, itemsep=1.2pt, topsep=1.5pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=*, itemsep=1.5pt, topsep=1.5pt, parsep=0pt}
+
+% ======================================================================
+% 4. خلفية الكرّاس الملكي: شبكة زرقاء + هامش أحمر مزدوج + دائرة «البيان» بـ TikZ
+% ======================================================================
+\AddToShipoutPictureBG{%
+    \LRE{%
+    \begin{tikzpicture}[remember picture, overlay]
+        % الشبكة الزرقاء
+        \draw[color=noteblue, line width=0.48pt, step=0.75cm, opacity=0.55]
+            (current page.south west) grid (current page.north east);
+        % الهامش الأحمر المزدوج على اليمين
+        \draw[color=notered, line width=1.45pt, opacity=0.82]
+            ([xshift=-2.36cm]current page.north east) -- ([xshift=-2.36cm]current page.south east);
+        \draw[color=notered, line width=0.5pt, opacity=0.82]
+            ([xshift=-2.48cm]current page.north east) -- ([xshift=-2.48cm]current page.south east);
+
+        % دائرة «البيان» في الهامش الأيمن (مرسومة كلياً بـ TikZ دون صور خارجية)
+        \node at ([shift={(-1.18cm, -2.25cm)}]current page.north east) {
+            \begin{tikzpicture}
+                \draw[primary, ultra thick, fill=white] (0,0) circle (0.92cm);
+                \draw[accent, thick, dashed] (0,0) circle (0.79cm);
+                \node[primary, font=\bfseries\large] at (0, 0.22) {\RL{البيان}};
+                \draw[secondary, thick] (-0.42, -0.04) -- (0.42, -0.04);
+                \node[secondary, font=\scriptsize\bfseries] at (0, -0.28) {3AS};
+                \node[accent, font=\tiny\bfseries] at (0, -0.54) {\RL{علوم تجريبية}};
+            \end{tikzpicture}
+        };
+    \end{tikzpicture}%
+    }%
+}
+
+% التذييل
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{%
+    \footnotesize\textcolor{primary}{\textbf{منصّةُ البيان — ملخّصُ الدّوالّ العدديّة: النّهايات، الاستمراريّة والاشتقاقيّة (3 ثانوي ع.ت)}}%
+    \quad\textcolor{secondary}{\textbf{|}}\quad%
+    \footnotesize\textcolor{primary}{\textbf{صفحة \thepage}}%
+}
+
+% ======================================================================
+% 5. الصناديق والشارات البيداغوجية (جميع النصوص في العناوين الداكنة بيضاء صريحة)
+% ======================================================================
+% شارة محور دائرية الحواف
+\newcommand{\axisbadge}[3]{%
+    \par\vspace{0.18cm}\noindent%
+    \begin{tcolorbox}[enhanced, colback=#1, colframe=#1, boxrule=0.6pt, arc=10pt,
+                      left=7pt, right=7pt, top=3pt, bottom=3pt,
+                      drop shadow={opacity=0.14}, before=\par\noindent, after=\par\vspace{0.08cm}]
+        \centering\textbf{\small\textcolor{white}{\faIcon{#2}\;\; #3}}
+    \end{tcolorbox}%
+}
+
+% صندوق القواعد والخصائص (عنوان أزرق داكن)
+\newtcolorbox{rulebox}[2][]{%
+    enhanced, colback=ivory, colframe=primary, colbacktitle=primary,
+    title={\textbf{\small\textcolor{white}{\faIcon{book-open}\;\; #2}}},
+    coltitle=white, coltext=inkdark,
+    boxrule=0.85pt, arc=3.5pt, left=4.5pt, right=4.5pt, top=3.5pt, bottom=3.5pt,
+    toptitle=2.8pt, bottomtitle=2.8pt, drop shadow={opacity=0.10},
+    before=\par\vspace{0.08cm}\noindent, after=\par\vspace{0.08cm}, #1
+}
+
+% صندوق المبرهنات المفصلية (عنوان قرمزي)
+\newtcolorbox{thmbox}[2][]{%
+    enhanced, colback=white, colframe=secondary, colbacktitle=secondary,
+    title={\textbf{\small\textcolor{white}{\faIcon{shield-alt}\;\; #2}}},
+    coltitle=white, coltext=inkdark,
+    boxrule=0.9pt, arc=3.5pt, left=4.5pt, right=4.5pt, top=3.5pt, bottom=3.5pt,
+    toptitle=2.8pt, bottomtitle=2.8pt, drop shadow={opacity=0.10},
+    before=\par\vspace{0.08cm}\noindent, after=\par\vspace{0.08cm}, #1
+}
+
+% صندوق «مفتاح ذهبي» (طريقة العمل بخطوات)
+\newtcolorbox{keybox}[2][]{%
+    enhanced, colback=accent!7, colframe=accent, colbacktitle=accent,
+    title={\textbf{\small\textcolor{white}{\faIcon{key}\;\; مفتاح ذهبي: #2}}},
+    coltitle=white, coltext=inkdark,
+    boxrule=0.85pt, arc=3.5pt, left=4.5pt, right=4.5pt, top=3.5pt, bottom=3.5pt,
+    toptitle=2.8pt, bottomtitle=2.8pt,
+    before=\par\vspace{0.08cm}\noindent, after=\par\vspace{0.08cm}, #1
+}
+
+% صندوق «فخ» مع مثال مضاد
+\newtcolorbox{trapbox}[2][]{%
+    enhanced, colback=secondary!5, colframe=secondary, colbacktitle=secondary,
+    title={\textbf{\small\textcolor{white}{\faIcon{exclamation-triangle}\;\; فخ شائع: #2}}},
+    coltitle=white, coltext=inkdark,
+    boxrule=0.85pt, arc=3.5pt, left=4.5pt, right=4.5pt, top=3.5pt, bottom=3.5pt,
+    toptitle=2.8pt, bottomtitle=2.8pt,
+    before=\par\vspace{0.08cm}\noindent, after=\par\vspace{0.08cm}, #1
+}
+
+% صندوق مثال تطبيقي
+\newtcolorbox{exbox}[2][]{%
+    enhanced, colback=white, colframe=primary!65, colbacktitle=primary!85,
+    title={\textbf{\small\textcolor{white}{\faIcon{calculator}\;\; مثال محلول: #2}}},
+    coltitle=white, coltext=inkdark,
+    boxrule=0.8pt, arc=3.5pt, left=4.5pt, right=4.5pt, top=3.5pt, bottom=3.5pt,
+    toptitle=2.5pt, bottomtitle=2.5pt,
+    before=\par\vspace{0.08cm}\noindent, after=\par\vspace{0.08cm}, #1
+}
+
+% سطر «الحل التفصيلي» الأخضر داخل المثال
+\newcommand{\solline}{%
+    \par\vspace{0.06cm}\noindent%
+    \colorbox{successgreen!13}{\textbf{\footnotesize\textcolor{successgreen}{\faIcon{check-circle}\;\; الحلّ التّفصيليّ:}}}%
+    \par\vspace{0.04cm}\noindent%
+}
+
+% سطر لجدول «بماذا أبدأ؟» (عرض كامل دون مشاكل tabular مع bidi)
+\newcommand{\startrow}[3]{%
+    \begin{tcolorbox}[colback=#1, colframe=primary!28, boxrule=0.55pt, arc=2pt,
+                      left=5pt, right=5pt, top=2.8pt, bottom=2.8pt,
+                      before=\par\vspace{0.04cm}\noindent, after=\par]
+        \begin{minipage}[c]{0.42\linewidth}
+            \footnotesize\textbf{\textcolor{primary}{#2}}
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.04\linewidth}
+            \centering\textcolor{accent}{\faIcon{arrow-left}}
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.52\linewidth}
+            \footnotesize\textcolor{inkdark}{#3}
+        \end{minipage}
+    \end{tcolorbox}%
+}
+
+% ======================================================================
+% بداية الوثيقة
+% ======================================================================
+\begin{document}
+
+% ----------------------------------------------------------------------
+% الترويسة الرسمية بعرض الصفحة (منصة البيان فقط)
+% ----------------------------------------------------------------------
+\begin{tcolorbox}[enhanced, colback=primary, colframe=accent, boxrule=1.15pt, arc=5pt,
+                  left=9pt, right=9pt, top=6pt, bottom=6pt, drop shadow={opacity=0.18},
+                  before=\noindent, after=\par\vspace{0.10cm}]
+    \begin{minipage}[c]{0.70\linewidth}
+        {\scriptsize\textcolor{accent!40!white}{\textbf{منصّةُ البيان التّعليميّة \;\textbullet\; الفصل الأوّل: الدّوالّ العدديّة}}}\\[2pt]
+        {\LARGE\bfseries\textcolor{white}{النّهايات، الاستمراريّة والاشتقاقيّة}}\\[2pt]
+        {\small\textcolor{ivory}{مرجعٌ تركيبيّ شاملٌ لتلاميذ السنة الثالثة ثانوي — شعبة العلوم التجريبيّة}}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.28\linewidth}
+        \raggedleft
+        {\scriptsize\textcolor{white}{\faIcon{layer-group}\; 6 محاور مضبوطة بالبراهين}}\\
+        {\scriptsize\textcolor{noteblue}{\faIcon{drafting-compass}\; رسوم دقيقة وأفخاخ مضادّة}}\\
+        {\scriptsize\textcolor{accent!40!white}{\faIcon{clipboard-check}\; اختبار ذاتيّ بـ 8 أسئلة مبرّرة}}
+    \end{minipage}
+\end{tcolorbox}
+
+% ----------------------------------------------------------------------
+% شريط «خارطة طريق» أفقي في الصفحة الأولى (بصناديق ملوّنة وأسهم)
+% ----------------------------------------------------------------------
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=1cm, y=1cm]
+    \node[draw=primary, very thick, fill=primary, text=white, rounded corners=4pt, minimum width=2.72cm, minimum height=0.98cm, align=center, drop shadow={opacity=0.14}] (s1) at (12.8, 0)
+        {\scriptsize\bfseries\RL{1. النّهايات}\\ \tiny\RL{مرجعية + إزالة ع.ت}};
+    \node[draw=infoblue, very thick, fill=infoblue, text=white, rounded corners=4pt, minimum width=2.72cm, minimum height=0.98cm, align=center, drop shadow={opacity=0.14}] (s2) at (9.6, 0)
+        {\scriptsize\bfseries\RL{2. الحصر والمقارنة}\\ \tiny\RL{ومركّب دالّتين}};
+    \node[draw=accent, very thick, fill=accent, text=white, rounded corners=4pt, minimum width=2.72cm, minimum height=0.98cm, align=center, drop shadow={opacity=0.14}] (s3) at (6.4, 0)
+        {\scriptsize\bfseries\RL{3. المقاربات}\\ \tiny\RL{والوضع النّسبي}};
+    \node[draw=secondary, very thick, fill=secondary, text=white, rounded corners=4pt, minimum width=2.72cm, minimum height=0.98cm, align=center, drop shadow={opacity=0.14}] (s4) at (3.2, 0)
+        {\scriptsize\bfseries\RL{4. الاستمراريّة}\\ \tiny\RL{م.ق.م والتّنصيف}};
+    \node[draw=successgreen, very thick, fill=successgreen, text=white, rounded corners=4pt, minimum width=2.72cm, minimum height=0.98cm, align=center, drop shadow={opacity=0.14}] (s5) at (0, 0)
+        {\scriptsize\bfseries\RL{5. الاشتقاقيّة}\\ \tiny\RL{ودراسة الدّوالّ}};
+
+    \draw[->, very thick, primary] (s1.west) -- (s2.east);
+    \draw[->, very thick, infoblue] (s2.west) -- (s3.east);
+    \draw[->, very thick, accent] (s3.west) -- (s4.east);
+    \draw[->, very thick, secondary] (s4.west) -- (s5.east);
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+\vspace{-0.15cm}
+
+% ======================================================================
+% بداية التدفق بعمودين مع خط فاصل
+% ======================================================================
+\begin{multicols}{2}
+
+% ======================================================================
+% المحور الأول: النهايات والعمليات وحالات عدم التعيين
+% ======================================================================
+\axisbadge{primary}{infinity}{المحور 1: النّهايات، العمليّات وحالات عدم التّعيين}
+
+\begin{rulebox}{النهايات المرجعية والعمليات الأساسية}
+\footnotesize
+من أجل كل عدد طبيعي غير معدوم $n$:
+\begin{itemize}
+    \item $\lim\limits_{x\to +\infty} x^n = +\infty$ و $\lim\limits_{x\to +\infty}\sqrt{x} = +\infty$.
+    \item $\lim\limits_{x\to -\infty} x^n = \begin{cases} +\infty & (n \text{ زوجي}) \\ -\infty & (n \text{ فردي}) \end{cases}$.
+    \item $\lim\limits_{x\to \pm\infty}\dfrac{1}{x^n} = 0$؛ وعند الصفر: $\lim\limits_{x\to 0^+}\dfrac{1}{x}=+\infty$ و$\lim\limits_{x\to 0^-}\dfrac{1}{x}=-\infty$.
+    \item \textbf{كثير حدود عند $\pm\infty$:} نهايته هي نهاية حدّه الأعلى درجة؛ \textbf{دالة ناطقة عند $\pm\infty$:} نهاية حاصل قسمة الحدّين الأعلى درجة (لا يُطبَّق ذلك عند عدد حقيقي $a$!).
+    \item \textbf{حالات عدم التّعيين الأربع (ع.ت):}
+    $$\infty - \infty \;;\; 0\times\infty \;;\; \frac{0}{0} \;;\; \frac{\infty}{\infty}.$$
+\end{itemize}
+\end{rulebox}
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=6.6cm, height=3.45cm,
+    axis lines=middle, axis line style={->, thick, primary},
+    xmin=-1.3, xmax=4.6, ymin=-2.6, ymax=5.6,
+    xtick={1}, ytick={2}, tick label style={font=\tiny},
+    grid=both, grid style={noteblue!45, thin}
+]
+    \draw[dashed, thick, secondary] (axis cs:1,-2.6) -- (axis cs:1,5.6);
+    \draw[dashed, thick, successgreen] (axis cs:-1.3,2) -- (axis cs:4.6,2);
+    \addplot[primary, very thick, domain=-1.2:0.75, samples=50] {2 + 1/(x-1)};
+    \addplot[primary, very thick, domain=1.28:4.5, samples=50] {2 + 1/(x-1)};
+    \node[secondary, font=\tiny\bfseries] at (axis cs:1.85, 4.9) {$x\to 1^+ \Rightarrow +\infty$};
+    \node[secondary, font=\tiny\bfseries] at (axis cs:-0.25, -1.9) {$x\to 1^- \Rightarrow -\infty$};
+    \node[successgreen, font=\tiny\bfseries] at (axis cs:3.35, 2.8) {$x\to +\infty \Rightarrow 2$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{keybox}{خطوات إزالة حالات عدم التعيين الأربع}
+\footnotesize
+\begin{enumerate}
+    \item \textbf{التحليل والاختزال} ($\frac{0}{0}$ في دالة ناطقة عند $a$): نضع $(x-a)$ عاملاً مشتركاً في البسط والمقام ثم نختزل.
+    \item \textbf{الحدّ الأعلى درجة} ($\frac{\infty}{\infty}$ أو $\infty-\infty$): نُخرج أكبر قوّة لـ $x$ عاملاً مشتركاً (وانتبه لـ $\sqrt{x^2}=|x|$!).
+    \item \textbf{المرافق} ($\infty-\infty$ أو $\frac{0}{0}$ بوجود جذور): نضرب ونقسم على المرافق لتطبيق $(A-B)(A+B)=A^2-B^2$.
+    \item \textbf{العدد المشتق} ($\frac{0}{0}$ بصيغة $\frac{u(x)-u(a)}{x-a}$): النهاية تساوي $u'(a)$ إن كانت $u$ قابلة للاشتقاق عند $a$.
+\end{enumerate}
+\end{keybox}
+
+\begin{exbox}{نهاية جذرية خادعة عند $-\infty$}
+\footnotesize
+احسب النهاية: $\displaystyle L = \lim_{x\to -\infty}\left(\sqrt{4x^2-3x+1}+2x\right)$.
+\solline
+عند $-\infty$: $\sqrt{4x^2-3x+1}\to +\infty$ و$2x\to -\infty$ (حالة ع.ت $+\infty-\infty$). نضرب في المرافق $(\sqrt{4x^2-3x+1}-2x > 0$ لأن $x<0)$:
+$$\sqrt{4x^2-3x+1}+2x = \frac{(4x^2-3x+1)-4x^2}{\sqrt{4x^2-3x+1}-2x} = \frac{-3x+1}{\sqrt{4x^2-3x+1}-2x}.$$
+من أجل $x<0$، لدينا $\sqrt{x^2}=|x|=-x$، إذن:
+$$\sqrt{4x^2-3x+1} = -x\sqrt{4-\frac{3}{x}+\frac{1}{x^2}}.$$
+نقسم البسط والمقام على $x$ ($x<0$):
+$$\frac{-3+\frac{1}{x}}{-\sqrt{4-\frac{3}{x}+\frac{1}{x^2}}-2} \xrightarrow[x\to -\infty]{} \frac{-3}{-2-2} = \mathbf{\frac{3}{4}}.$$
+\end{exbox}
+
+\begin{trapbox}{كتابة $\sqrt{x^2}=x$ دون فحص إشارة $x$}
+\footnotesize
+\textbf{الخطأ:} تعويض $\sqrt{x^2}$ بـ $x$ عند $-\infty$.\\
+\textbf{المثال المضاد:} من أجل $x=-3$ نجد $\sqrt{(-3)^2}=3\neq -3$. وعند حساب $\lim\limits_{x\to -\infty}\dfrac{\sqrt{x^2+1}}{x}$ تعطي الكتابة الخاطئة $+1$ بينما النهاية الحقيقية هي $\mathbf{-1}$ لأن $\sqrt{x^2}=|x|=-x$ على $]-\infty\,;0[$.
+\end{trapbox}
+
+% ======================================================================
+% المحور الثاني: نهاية دالة مركبة ومبرهنتا الحصر والمقارنة
+% ======================================================================
+\axisbadge{infoblue}{compress-arrows-alt}{المحور 2: الدّالّة المركّبة، الحصر والمقارنة}
+
+\begin{thmbox}{نهاية دالة مركّبة ومبرهنتا الحصر والمقارنة}
+\footnotesize
+\begin{itemize}
+    \item \textbf{نهاية مركّب دالّتين ($f=v\circ u$):} لتكن $a$ و$b$ و$c$ أعداداً حقيقية أو $\pm\infty$. إذا كان $\lim\limits_{x\to a}u(x)=b$ و$\lim\limits_{X\to b}v(X)=c$ فإن $\lim\limits_{x\to a}v(u(x))=c$.
+    \item \textbf{مبرهنة الحصر:} إذا كان $g(x)\le f(x)\le h(x)$ على مجال من الشكل $[A\,;+\infty[$ وكان $\lim\limits_{x\to +\infty}g(x)=\lim\limits_{x\to +\infty}h(x)=\ell$ ($\ell\in\mathbb{R}$) فإن $\lim\limits_{x\to +\infty}f(x)=\ell$.
+    \item \textbf{مبرهنتا المقارنة (بجوار $+\infty$):}
+    \begin{itemize}
+        \item إذا كان $f(x)\ge g(x)$ و$\lim\limits_{x\to +\infty}g(x)=+\infty$ فإن $\lim\limits_{x\to +\infty}f(x)=+\infty$.
+        \item إذا كان $f(x)\le h(x)$ و$\lim\limits_{x\to +\infty}h(x)=-\infty$ فإن $\lim\limits_{x\to +\infty}f(x)=-\infty$.
+    \end{itemize}
+\end{itemize}
+\end{thmbox}
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=6.6cm, height=3.5cm,
+    axis lines=left, axis line style={->, thick, primary},
+    xmin=0.8, xmax=7.8, ymin=-0.2, ymax=2.45,
+    xtick={1,3,5,7}, ytick={0,1,2}, tick label style={font=\tiny},
+    grid=both, grid style={noteblue!45, thin}
+]
+    \draw[dashed, thick, successgreen] (axis cs:0.8,1) -- (axis cs:7.8,1);
+    \addplot[secondary, thick, dashed, domain=0.9:7.6, samples=50] {1 + 1/x};
+    \addplot[accent, thick, dashed, domain=0.9:7.6, samples=50] {1 - 1/x};
+    \addplot[primary, very thick, domain=0.9:7.6, samples=140] {1 + sin(deg(3.2*x))/x};
+    \node[secondary, font=\tiny\bfseries] at (axis cs:3.2, 1.72) {$h(x)$};
+    \node[accent, font=\tiny\bfseries] at (axis cs:3.2, 0.35) {$g(x)$};
+    \node[primary, font=\tiny\bfseries] at (axis cs:6.3, 1.48) {$f(x)$};
+    \node[successgreen, font=\tiny\bfseries] at (axis cs:7.2, 1.14) {$\ell$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{keybox}{منهجية الحصر والمقارنة في 3 خطوات}
+\footnotesize
+\begin{enumerate}
+    \item انطلق من حصر أساسي معلوم ($-1\le\sin X\le 1$ أو $-1\le\cos X\le 1$).
+    \item ابنِ عبارة $f(x)$ تدريجياً مع \textbf{فحص إشارة المقام} قبل القسمة أو أخذ المقلوب (اختر مجالاً مثل $x\ge 2$ حيث المقام موجب تماماً).
+    \item احسب نهايتي الطرفين؛ فإن تساويتا عند عدد $\ell$ استنتج النهاية مباشرة، وإلّا فابحث عن حصر أدقّ.
+\end{enumerate}
+\end{keybox}
+
+\begin{exbox}{توظيف مزدوج: حصر بمتذبذبين + دالة مركّبة}
+\footnotesize
+\textbf{1)} احسب $\displaystyle \lim_{x\to +\infty}\dfrac{2x+\cos(x^2)}{x+\sin x}$.
+\quad \textbf{2)} احسب $\displaystyle \lim_{x\to -\infty}\sqrt{\dfrac{9x^2+1}{x^2+4}}$.
+\solline
+\textbf{1)} من أجل $x\ge 2$، لدينا $-1\le\cos(x^2)\le 1$ و$-1\le\sin x\le 1$، ومنه:
+$$0 < 2x-1 \le 2x+\cos(x^2) \le 2x+1$$
+و$0 < x-1 \le x+\sin x \le x+1$. لأن كل الأطراف موجبة تماماً، نقسم الأصغر على الأكبر والأكبر على الأصغر:
+$$\frac{2x-1}{x+1} \le \frac{2x+\cos(x^2)}{x+\sin x} \le \frac{2x+1}{x-1}.$$
+بما أن $\lim\limits_{x\to +\infty}\dfrac{2x-1}{x+1} = \lim\limits_{x\to +\infty}\dfrac{2x+1}{x-1} = 2$، فبمبرهنة الحصر تكون النهاية $\mathbf{2}$.\\
+\textbf{2)} نضع $u(x)=\dfrac{9x^2+1}{x^2+4}$ و$v(X)=\sqrt{X}$. لدينا $\lim\limits_{x\to -\infty}u(x)=\lim\limits_{x\to -\infty}\dfrac{9x^2}{x^2}=9$ و$\lim\limits_{X\to 9}\sqrt{X}=3$، إذن بنهاية دالة مركّبة تكون النهاية $\mathbf{3}$.
+\end{exbox}
+
+\begin{trapbox}{الاستنتاج من حصر طرفاه مختلفا النهاية}
+\footnotesize
+\textbf{الخطأ:} «إذا كانت $f$ محصورة بين $1$ و$3$ فإن لها نهاية عند $+\infty$».\\
+\textbf{المثال المضاد:} $1 \le 2+\sin x \le 3$ لكل $x\in\mathbb{R}$، ومع ذلك لا تقبل الدالة $x\mapsto 2+\sin x$ أي نهاية عند $+\infty$ لأنها تتذبذب دون استقرار. يشترط الحصر \textbf{تساوي} نهايتي الطرفين!
+\end{trapbox}
+
+% ======================================================================
+% المحور الثالث: المستقيمات المقاربة والوضع النسبي
+% ======================================================================
+\axisbadge{accent}{arrows-alt}{المحور 3: المستقيمات المقاربة والوضع النّسبي}
+
+\begin{rulebox}{أنواع المستقيمات المقاربة الثلاثة والوضع النسبي}
+\footnotesize
+\begin{itemize}
+    \item \textbf{مقارب عمودي ($x=a$):} إذا كان $\lim\limits_{x\to a^+}f(x)=\pm\infty$ أو $\lim\limits_{x\to a^-}f(x)=\pm\infty$.
+    \item \textbf{مقارب أفقي ($y=b$):} إذا كان $\lim\limits_{x\to +\infty}f(x)=b$ (أو عند $-\infty$).
+    \item \textbf{مقارب مائل ($y=ax+b$، $a\neq 0$):} إذا كان $\lim\limits_{x\to +\infty}[f(x)-(ax+b)]=0$ (أو عند $-\infty$).
+    \item \textbf{الوضع النّسبي لـ $(\mathcal{C}_f)$ بالنسبة إلى $(\Delta): y=ax+b$:} ندرس إشارة الفرق $d(x)=f(x)-(ax+b)$:
+    \begin{itemize}
+        \item $d(x)>0 \iff (\mathcal{C}_f)$ فوق $(\Delta)$؛
+        \item $d(x)<0 \iff (\mathcal{C}_f)$ تحت $(\Delta)$؛
+        \item $d(x)=0 \iff (\mathcal{C}_f)$ يقطع $(\Delta)$ في النقطة $(x\,;ax+b)$.
+    \end{itemize}
+\end{itemize}
+\end{rulebox}
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=6.6cm, height=3.55cm,
+    axis lines=middle, axis line style={->, thick, primary},
+    xmin=-1.8, xmax=4.6, ymin=-3.6, ymax=4.8,
+    xtick={1,2,3}, ytick={-2,2,4}, tick label style={font=\tiny},
+    grid=both, grid style={noteblue!45, thin}
+]
+    \draw[dashed, thick, secondary] (axis cs:1,-3.6) -- (axis cs:1,4.8);
+    \addplot[accent, very thick, dashed, domain=-1.7:4.5, samples=2] {x - 1};
+    \addplot[primary, very thick, domain=-1.7:0.65, samples=55] {x - 1 + 1/(x-1)};
+    \addplot[primary, very thick, domain=1.25:4.5, samples=55] {x - 1 + 1/(x-1)};
+    \node[accent, font=\tiny\bfseries, rotate=34] at (axis cs:3.45, 2.0) {$(\Delta): y=x-1$};
+    \node[successgreen, font=\tiny\bfseries] at (axis cs:2.8, 3.65) {\RL{فوق } ($d>0$)};
+    \node[secondary, font=\tiny\bfseries] at (axis cs:-0.65, -2.95) {\RL{تحت } ($d<0$)};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{keybox}{كيف نبحث عن المقارب المائل إذا لم يُعطَ؟}
+\footnotesize
+\begin{enumerate}
+    \item \textbf{في الدالة الناطقة} (درجة البسط $=$ درجة المقام $+1$): نُجري القسمة الإقليدية (أو المطابقة) للوصول إلى $f(x)=ax+b+\dfrac{c}{Q(x)}$، وبما أن $\dfrac{c}{Q(x)}\to 0$ فإن $y=ax+b$ مقارب مائل.
+    \item \textbf{في الدالة الجذرية أو العامة:} نحسب $a=\lim\limits_{x\to\pm\infty}\dfrac{f(x)}{x}$ (بشرط $a\in\mathbb{R}^*$)، ثم $b=\lim\limits_{x\to\pm\infty}[f(x)-ax]$؛ فإن كان $b\in\mathbb{R}$ فإن $y=ax+b$ مقارب مائل.
+\end{enumerate}
+\end{keybox}
+
+\begin{exbox}{مقارب مائل لدالة جذرية عند $-\infty$ والوضع النسبي}
+\footnotesize
+لتكن $f(x)=\sqrt{x^2+4x+5}$ المعرّفة على $\mathbb{R}$. أثبت أن $(\Delta):y=-x-2$ مقارب مائل لـ $(\mathcal{C}_f)$ عند $-\infty$ وحدّد الوضع النسبي على $\mathbb{R}$.
+\solline
+نلاحظ أن $x^2+4x+5=(x+2)^2+1 > 0$ لكل $x\in\mathbb{R}$. نكتب الفرق $d(x)=f(x)-(-x-2)=\sqrt{(x+2)^2+1}+(x+2)$.\\
+من أجل $x<-2$ يكون $-(x+2)>0$، فنضرب ونقسم على المرافق الموجب تماماً $\sqrt{(x+2)^2+1}-(x+2)$:
+$$d(x) = \frac{((x+2)^2+1)-(x+2)^2}{\sqrt{x^2+4x+5}-x-2} = \frac{1}{\sqrt{x^2+4x+5}-x-2}.$$
+لما $x\to -\infty$، فإن $-x-2\to +\infty$ و$\sqrt{x^2+4x+5}\to +\infty$، ومنه $\lim\limits_{x\to -\infty}d(x)=0$؛ إذن $(\Delta): y=-x-2$ مقارب مائل عند $-\infty$.\\
+\textbf{الوضع النّسبي:} لكل $x\in\mathbb{R}$، لدينا $\sqrt{(x+2)^2+1} > \sqrt{(x+2)^2} = |x+2| \ge -(x+2)$، إذن $d(x)>0$ دوماً: المنحنى $(\mathcal{C}_f)$ يقع \textbf{تماماً فوق} $(\Delta)$ على $\mathbb{R}$.
+\end{exbox}
+
+\begin{trapbox}{اعتقاد أن المنحنى لا يقطع مقاربه أبداً}
+\footnotesize
+\textbf{الخطأ:} «المنحنى يقترب من مقاربه فلا يمكن أن يقطعه».\\
+\textbf{المثال المضاد:} الدالة $g(x)=2+\dfrac{x-1}{x^2+1}$ تقبل مقارباً أفقياً $y=2$ عند $\pm\infty$، ومع ذلك يقطع منحناها هذا المقارب عند $x=1$ لأن $g(1)=2$! (فقط المقارب العمودي لا يُقطع لأن $a\notin\mathcal{D}_f$).
+\end{trapbox}
+
+% ======================================================================
+% المحور الرابع: الاستمرارية، مبرهنة القيم المتوسطة والتنصيف
+% ======================================================================
+\axisbadge{secondary}{wave-square}{المحور 4: الاستمراريّة، م.ق.م والتّنصيف}
+
+\begin{rulebox}{تعريف الاستمرارية وخواصها}
+\footnotesize
+\begin{itemize}
+    \item $f$ مستمرة عند $x_0\in\mathcal{D}_f$ معناه $\lim\limits_{x\to x_0}f(x) = f(x_0)$ (أي النهاية من اليمين $=$ النهاية من اليسار $= f(x_0)$).
+    \item $f$ مستمرة على مجال $I$ إذا كانت مستمرة عند كل عدد من $I$ (هندسياً: يُرسم المنحنى دون رفع القلم).
+    \item كثيرات الحدود مستمرة على $\mathbb{R}$، والدوال الناطقة والجذرية ومجموع وجداء وحاصل قسمة (مقام غير معدوم) ومركّب دوال مستمرة كلّها مستمرة على مجالات تعريفها.
+\end{itemize}
+\end{rulebox}
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=6.6cm, height=3.25cm,
+    axis lines=left, axis line style={->, thick, primary},
+    xmin=0, xmax=4.4, ymin=0, ymax=3.8,
+    xtick={2}, xticklabels={$x_0$},
+    ytick={1.4, 2.5}, yticklabels={$\ell_g$, $\ell_d$},
+    tick label style={font=\tiny},
+    grid=both, grid style={noteblue!45, thin}
+]
+    \draw[dashed, gray] (axis cs:2,0) -- (axis cs:2,2.5);
+    \addplot[primary, very thick, domain=0.2:1.98, samples=30] {0.45*x + 0.5};
+    \addplot[primary, very thick, domain=2.0:4.2, samples=30] {2.5 + 0.22*(x-2)^2};
+    \filldraw[fill=white, draw=secondary, very thick] (axis cs:2,1.4) circle (2.2pt);
+    \filldraw[secondary] (axis cs:2,2.5) circle (2.2pt);
+    \node[secondary, font=\tiny\bfseries] at (axis cs:3.1, 1.1) {\RL{غير مستمرّة: } $\ell_g \neq \ell_d$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{thmbox}{مبرهنة القيم المتوسطة (م.ق.م) وحالة الرتابة التامة}
+\footnotesize
+\begin{itemize}
+    \item \textbf{الوجود:} إذا كانت $f$ \textbf{مستمرة} على $[a\,;b]$، فمن أجل كل عدد حقيقي $k$ محصور بين $f(a)$ و$f(b)$، يوجد على الأقل عدد $c\in[a\,;b]$ يحقّق $f(c)=k$.
+    \item \textbf{الوحدانية (الصيغة الأكثر استعمالاً):} إذا كانت $f$:
+    \begin{enumerate}
+        \item \textbf{مستمرة} على $[a\,;b]$،
+        \item \textbf{رتيبة تماماً} (متزايدة تماماً أو متناقصة تماماً) على $[a\,;b]$،
+        \item وكان $f(a)\cdot f(b) < 0$ (أي $0$ محصور تماماً بين $f(a)$ و$f(b)$)،
+    \end{enumerate}
+    فإن المعادلة $f(x)=0$ تقبل حلاً \textbf{وحيداً} $\alpha$ في المجال المفتوح $]a\,;b[$.
+\end{itemize}
+\end{thmbox}
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=6.6cm, height=3.45cm,
+    axis lines=middle, axis line style={->, thick, primary},
+    xmin=-0.15, xmax=1.18, ymin=-2.35, ymax=2.45,
+    xtick={0.5, 0.75, 1}, xticklabels={$0.5$, $0.75$, $1$},
+    ytick={-2, 2}, tick label style={font=\tiny},
+    grid=both, grid style={noteblue!45, thin}
+]
+    \addplot[primary, very thick, domain=0:1.05, samples=50] {x^3 + 3*x - 2};
+    \draw[dashed, accent, thick] (axis cs:0.5,0) -- (axis cs:0.5,-0.375);
+    \draw[dashed, accent, thick] (axis cs:0.75,0) -- (axis cs:0.75,0.672);
+    \draw[ultra thick, successgreen] (axis cs:0.5,0) -- (axis cs:0.75,0);
+    \filldraw[secondary] (axis cs:0.596,0) circle (2.2pt) node[above left=-1pt, font=\tiny\bfseries, secondary] {$\alpha$};
+    \filldraw[accent] (axis cs:0.5,-0.375) circle (1.6pt);
+    \filldraw[accent] (axis cs:0.75,0.672) circle (1.6pt);
+    \node[primary, font=\tiny\bfseries] at (axis cs:0.28, 1.55) {$g(x)=x^3+3x-2$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{keybox}{خوارزمية حصر حلّ بالتنصيف (سعة $\varepsilon$)}
+\footnotesize
+نعلم أن $\alpha\in]a\,;b[$ مع $f(a)\cdot f(b)<0$:
+\begin{enumerate}
+    \item احسب منتصف المجال $m=\dfrac{a+b}{2}$ ثم احسب إشارة $f(m)$.
+    \item إذا كان $f(a)\cdot f(m)<0$ فضع $b\leftarrow m$، وإلّا فضع $a\leftarrow m$ (السعة تتقلّص إلى النصف).
+    \item كرّر العملية حتى يصبح $b-a \le \varepsilon$ (بعد $n$ خطوة تصبح السعة $\dfrac{b_0-a_0}{2^n}$).
+\end{enumerate}
+\end{keybox}
+
+\begin{exbox}{تحديد وسيط استمرارية + م.ق.م وحصر بالتنصيف}
+\footnotesize
+\textbf{أ)} عيّن $m$ لتكون $f(x)=\dfrac{\sqrt{x+3}-2}{x-1}$ ($x\neq 1$) و$f(1)=m$ مستمرة عند $1$.\\
+\textbf{ب)} أثبت أن $g(x)=x^3+3x-2=0$ تقبل حلاً وحيداً $\alpha\in]0\,;1[$ ثم احصره بسعة $0.25$ بالتنصيف.
+\solline
+\textbf{أ)} نضرب في المرافق عند $x\neq 1$:
+$$f(x) = \frac{(x+3)-4}{(x-1)(\sqrt{x+3}+2)} = \frac{1}{\sqrt{x+3}+2} \xrightarrow[x\to 1]{} \frac{1}{2+2} = \frac{1}{4}.$$
+تكون $f$ مستمرة عند $1$ إذا وفقط إذا كان $\mathbf{m=\dfrac{1}{4}}$.\\
+\textbf{ب)} $g$ كثير حدود فهي مستمرة على $[0\,;1]$، ومشتقتها $g'(x)=3x^2+3>0$ فهي متزايدة تماماً على $[0\,;1]$. لدينا $g(0)=-2<0$ و$g(1)=2>0$ ($g(0)\cdot g(1)<0$)، فبمبرهنة القيم المتوسطة يوجد حلّ وحيد $\alpha\in]0\,;1[$.\\
+\textbf{التّنصيف:}
+\begin{itemize}
+    \item $m_1=0.5$: $g(0.5)=0.125+1.5-2=-0.375<0$. إذن $\alpha\in]0.5\,;1[$ (السعة $0.5$).
+    \item $m_2=0.75$: $g(0.75)=\frac{27}{64}+\frac{9}{4}-2=\frac{43}{64}>0$. إذن $\mathbf{\alpha\in]0.5\,;0.75[}$ (السعة $0.25$).
+\end{itemize}
+\end{exbox}
+
+\begin{trapbox}{تطبيق م.ق.م دون التحقق من الاستمرارية}
+\footnotesize
+\textbf{الخطأ:} «بما أن $h(-1)<0$ و$h(1)>0$ فإن $h(x)=0$ تقبل حلاً في $]-1\,;1[$».\\
+\textbf{المثال المضاد:} نضع $h(x)=\dfrac{1}{x}$ ($x\neq 0$) و$h(0)=1$. لدينا $h(-1)=-1<0$ و$h(1)=1>0$، لكن المعادلة $h(x)=0$ لا تقبل أيّ حلّ في $[-1\,;1]$ لأن $h$ \textbf{غير مستمرّة} عند $0$!
+\end{trapbox}
+
+% ======================================================================
+% المحور الخامس: الاشتقاقية، التفسير الهندسي، والقيم الحدّية
+% ======================================================================
+\axisbadge{successgreen}{chart-line}{المحور 5: الاشتقاقيّة، المماس، والتّغيّرات}
+
+\begin{rulebox}{العدد المشتق، المماس، وعلاقته بالاستمرارية}
+\footnotesize
+\begin{itemize}
+    \item تقبل $f$ الاشتقاق عند $x_0$ إذا كانت $\lim\limits_{h\to 0}\dfrac{f(x_0+h)-f(x_0)}{h} = \ell \in\mathbb{R}$؛ يُسمّى $\ell$ العدد المشتق $f'(x_0)$.
+    \item \textbf{التفسير الهندسي:} يقبل $(\mathcal{C}_f)$ مماساً عند $A(x_0\,;f(x_0))$ معامل توجيهه $f'(x_0)$ ومعادلته:
+    $$(T):\; y = f'(x_0)(x - x_0) + f(x_0).$$
+    \item إذا كانت النسبة تؤول إلى $\pm\infty$ عند $x_0^+$ أو $x_0^-$، فالدالة \textbf{غير قابلة للاشتقاق} عند $x_0$ ويقبل $(\mathcal{C}_f)$ \textbf{نصف مماس عمودي} معادلته $x=x_0$.
+    \item \textbf{خاصية:} كل دالة قابلة للاشتقاق عند $x_0$ هي مستمرة عند $x_0$ \textbf{(والعكس غير صحيح!)}.
+\end{itemize}
+\end{rulebox}
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=6.6cm, height=3.35cm,
+    axis lines=left, axis line style={->, thick, primary},
+    xmin=-0.25, xmax=4.2, ymin=-0.2, ymax=2.45,
+    xtick={1,4}, ytick={1,2}, tick label style={font=\tiny},
+    grid=both, grid style={noteblue!45, thin}
+]
+    \addplot[primary, very thick, domain=0:4.05, samples=80] {sqrt(x)};
+    \addplot[successgreen, thick, dashed, domain=0:3.5, samples=2] {0.5*x + 0.5};
+    \draw[->, ultra thick, secondary] (axis cs:0,0) -- (axis cs:0,1.25);
+    \filldraw[successgreen] (axis cs:1,1) circle (2pt) node[below right=-1pt, font=\tiny\bfseries, successgreen] {$A(1\,;1)$};
+    \node[successgreen, font=\tiny\bfseries, rotate=20] at (axis cs:2.65, 2.05) {$(T): y=\frac{1}{2}x+\frac{1}{2}$};
+    \node[secondary, font=\tiny\bfseries, align=right] at (axis cs:0.92, 0.36) {\RL{نصف مماس}\\ \RL{عمودي}};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{rulebox}{جدول المشتقات والعمليات الأساسية (في الحدود المقرّرة)}
+\footnotesize
+\begin{itemize}
+    \item $(c)' = 0$ \quad|\quad $(x^n)' = nx^{n-1}$ \quad|\quad $\left(\dfrac{1}{x}\right)' = -\dfrac{1}{x^2}$ \quad|\quad $(\sqrt{x})' = \dfrac{1}{2\sqrt{x}}$ ($x>0$).
+    \item $(\sin x)' = \cos x$ \quad|\quad $(\cos x)' = -\sin x$.
+    \item $(u+v)' = u'+v'$ \quad|\quad $(ku)' = ku'$ \quad|\quad $(uv)' = u'v + uv'$.
+    \item $\left(\dfrac{1}{v}\right)' = -\dfrac{v'}{v^2}$ \quad|\quad $\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2}$ ($v\neq 0$).
+    \item \textbf{المشتقات المركّبة المقرّرة:}
+    \begin{itemize}
+        \item $\big(u(ax+b)\big)' = a\cdot u'(ax+b)$؛
+        \item $(u^n)' = n u' u^{n-1}$ \quad|\quad $(\sqrt{u})' = \dfrac{u'}{2\sqrt{u}}$ ($u > 0$).
+    \end{itemize}
+\end{itemize}
+\end{rulebox}
+
+\begin{keybox}{التغيّرات، القيم الحدّية المحلية ونقطة الانعطاف}
+\footnotesize
+\begin{enumerate}
+    \item \textbf{اتجاه التغيّر:} $f'>0$ على $I \implies f$ متزايدة تماماً؛ $f'<0 \implies f$ متناقصة تماماً (وإن انعدمت $f'$ عند نقط معزولة فقط تبقى الرتابة تامة).
+    \item \textbf{القيمة الحدّية المحلية:} إذا انعدمت $f'$ عند $x_0$ \textbf{مغيّرةً إشارتها}، فإن $f(x_0)$ قيمة حدّية محلية (عظمى عند $+ \to -$، صغرى عند $- \to +$).
+    \item \textbf{نقطة الانعطاف $I(x_0\,;f(x_0))$:} تتحقق إذا انعدمت $f''$ عند $x_0$ مغيّرةً إشارتها، \textbf{أو} إذا انعدمت $f'$ عند $x_0$ \textbf{دون أن تغيّر إشارتها} (المماس يخترق المنحنى).
+\end{enumerate}
+\end{keybox}
+
+\begin{exbox}{دراسة الاشتقاقية عند حدّ مجال دالة جذرية}
+\footnotesize
+لتكن $f(x)=x\sqrt{x-1}$ المعرّفة على $[1\,;+\infty[$. ادرس قابلية اشتقاق $f$ على يمين $1$، فسّر هندسياً، ثم احسب $f'(x)$ على $]1\,;+\infty[$.
+\solline
+لدينا $f(1)=0$. من أجل كل $h > 0$:
+$$\frac{f(1+h)-f(1)}{h} = \frac{(1+h)\sqrt{h}}{h} = \frac{1+h}{\sqrt{h}}.$$
+عندما $h\to 0^+$، لدينا $1+h\to 1$ و$\sqrt{h}\to 0^+$، ومنه $\lim\limits_{h\to 0^+}\dfrac{f(1+h)-f(1)}{h} = +\infty$.\\
+\textbf{النتيجة:} $f$ غير قابلة للاشتقاق على يمين $1$ (رغم أنها مستمرة عند $1$). \textbf{هندسياً:} يقبل $(\mathcal{C}_f)$ عند $A(1\,;0)$ \textbf{نصف مماس عمودي موجّه نحو الأعلى} ($x=1$ و$y\ge 0$).\\
+على $]1\,;+\infty[$:
+$$f'(x) = \sqrt{x-1} + x\cdot\frac{1}{2\sqrt{x-1}} = \frac{2(x-1)+x}{2\sqrt{x-1}} = \frac{3x-2}{2\sqrt{x-1}} > 0.$$
+إذن $f$ متزايدة تماماً على $[1\,;+\infty[$.
+\end{exbox}
+
+\begin{trapbox}{«$f'(x_0)=0$ تعني حتماً قيمة حدّية» و«مستمرة تعني قابلة للاشتقاق»}
+\footnotesize
+\textbf{المثال المضاد 1:} الدالة $f(x)=x^3$ تحقق $f'(0)=0$، لكن $f'(x)=3x^2\ge 0$ لا تغيّر إشارتها؛ فالنقطة $O(0\,;0)$ \textbf{نقطة انعطاف} وليست قيمة حدّية!\\
+\textbf{المثال المضاد 2:} الدالة $g(x)=|x-2|$ مستمرة عند $2$، لكن مشتقها من اليمين $+1$ ومن اليسار $-1$، فهي غير قابلة للاشتقاق عند $2$ (نقطة زاوية).
+\end{trapbox}
+
+% ======================================================================
+% المحور السادس: دراسة كاملة لدالة ناطقة أو جذرية
+% ======================================================================
+\axisbadge{primary}{drafting-compass}{المحور 6: الدّراسة الكاملة لدالّة ناطقة أو جذريّة}
+
+\begin{keybox}{المحطات السبع لبناء دراسة دالة دون نسيان}
+\footnotesize
+\begin{enumerate}
+    \item تحديد $\mathcal{D}_f$ (ما تحت الجذر $\ge 0$ والمقام $\neq 0$) وخواص التناظر إن طُلبت: محور تناظر $x=\alpha \iff f(2\alpha-x)=f(x)$؛ مركز تناظر $\Omega(\alpha\,;\beta) \iff f(2\alpha-x)+f(x)=2\beta$.
+    \item حساب النهايات عند كل أطراف $\mathcal{D}_f$ وتحديد المقاربات العمودية والأفقية.
+    \item استخراج المقارب المائل ودراسة الوضع النسبي (إشارة $f(x)-(ax+b)$).
+    \item حساب $f'(x)$ (بتوحيد المقامات والتحليل الجبري)، دراسة إشارتها وتشكيل جدول التغيّرات.
+    \item تعيين المماسات المطلوبة ونقاط التقاطع مع المحورين ($x=0$ ثم $f(x)=0$).
+    \item تطبيق م.ق.م عند تعذّر حل $f(x)=0$ جبرياً.
+    \item \textbf{الإنشاء الهندسي:} نرسم المقاربات، الذرى والمماسات أولاً، ثم نرسم المنحنى مطابقاً لجدول التغيّرات.
+\end{enumerate}
+\end{keybox}
+
+\begin{exbox}{دراسة متكاملة لدالة ناطقة بمقارب مائل ومركز تناظر}
+\footnotesize
+ادرس تغيّرات الدالة $f(x)=\dfrac{x^2-2x+5}{x-1}$ على $\mathbb{R}\setminus\{1\}$ وأنشئ $(\mathcal{C}_f)$.
+\solline
+\textbf{1) التفكيك والنهايات:} نلاحظ $x^2-2x+5=(x-1)^2+4$، إذن:
+$$f(x) = x - 1 + \frac{4}{x-1}.$$
+\begin{itemize}
+    \item $\lim\limits_{x\to -\infty}f(x)=-\infty$ و$\lim\limits_{x\to +\infty}f(x)=+\infty$.
+    \item $\lim\limits_{x\to 1^-}f(x)=-\infty$ و$\lim\limits_{x\to 1^+}f(x)=+\infty$ $\implies$ مقارب عمودي $x=1$.
+\end{itemize}
+\textbf{2) المقارب المائل والوضع النسبي والتناظر:}
+$d(x)=f(x)-(x-1)=\dfrac{4}{x-1}\xrightarrow[x\to\pm\infty]{}0$، إذن $(\Delta):y=x-1$ مقارب مائل عند $\pm\infty$. يقع $(\mathcal{C}_f)$ تحت $(\Delta)$ على $]-\infty\,;1[$ وفوقه على $]1\,;+\infty[$.\\
+بالتحقق: $f(2-x)+f(x) = \left(1-x+\frac{4}{1-x}\right)+\left(x-1+\frac{4}{x-1}\right)=0$، فالنقطة $\Omega(1\,;0)$ مركز تناظر لـ $(\mathcal{C}_f)$.\\
+\textbf{3) المشتقة وجدول التغيّرات:} لكل $x\neq 1$:
+$$f'(x) = 1 - \frac{4}{(x-1)^2} = \frac{(x-1)^2-4}{(x-1)^2} = \frac{(x-3)(x+1)}{(x-1)^2}.$$
+تنعدم $f'$ عند $-1$ و$3$؛ لدينا $f(-1)=-4$ (قيمة عظمى محلية) و$f(3)=4$ (قيمة صغرى محلية)، و$f(0)=-5$.
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=1cm, y=1cm]
+    \draw[thick, primary] (0,0) rectangle (7.0, 2.35);
+    \draw[thick, primary] (0,1.82) -- (7.0,1.82);
+    \draw[primary!70] (0,1.28) -- (7.0,1.28);
+    \draw[thick, primary] (1.15,0) -- (1.15,2.35);
+
+    % خط القيمة الممنوعة المزدوج عند x=1
+    \draw[thick, secondary] (4.02,0) -- (4.02,1.82);
+    \draw[thick, secondary] (4.10,0) -- (4.10,1.82);
+
+    \node[font=\scriptsize\bfseries, primary] at (0.57, 2.08) {$x$};
+    \node[font=\scriptsize\bfseries, primary] at (0.57, 1.55) {$f'(x)$};
+    \node[font=\scriptsize\bfseries, primary] at (0.57, 0.64) {$f(x)$};
+
+    \node[font=\tiny] at (1.52, 2.08) {$-\infty$};
+    \node[font=\tiny\bfseries] at (2.75, 2.08) {$-1$};
+    \node[font=\tiny\bfseries, secondary] at (4.06, 2.08) {$1$};
+    \node[font=\tiny\bfseries] at (5.38, 2.08) {$3$};
+    \node[font=\tiny] at (6.65, 2.08) {$+\infty$};
+
+    \node[font=\tiny\bfseries, successgreen] at (2.12, 1.55) {$+$};
+    \node[font=\tiny\bfseries] at (2.75, 1.55) {$0$};
+    \node[font=\tiny\bfseries, secondary] at (3.40, 1.55) {$-$};
+    \node[font=\tiny\bfseries, secondary] at (4.72, 1.55) {$-$};
+    \node[font=\tiny\bfseries] at (5.38, 1.55) {$0$};
+    \node[font=\tiny\bfseries, successgreen] at (6.02, 1.55) {$+$};
+
+    \node[font=\tiny] (n1) at (1.55, 0.22) {$-\infty$};
+    \node[font=\tiny\bfseries, primary] (n2) at (2.75, 1.04) {$-4$};
+    \node[font=\tiny] (n3) at (3.70, 0.22) {$-\infty$};
+    \node[font=\tiny] (n4) at (4.44, 1.04) {$+\infty$};
+    \node[font=\tiny\bfseries, primary] (n5) at (5.38, 0.22) {$4$};
+    \node[font=\tiny] (n6) at (6.62, 1.04) {$+\infty$};
+
+    \draw[->, thick, primary] (n1) -- (n2);
+    \draw[->, thick, primary] (n2) -- (n3);
+    \draw[->, thick, primary] (n4) -- (n5);
+    \draw[->, thick, primary] (n5) -- (n6);
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=6.6cm, height=4.05cm,
+    axis lines=middle, axis line style={->, thick, primary},
+    xmin=-3.6, xmax=5.6, ymin=-7.6, ymax=7.6,
+    xtick={-3,-1,1,3,5}, ytick={-4,4},
+    tick label style={font=\tiny},
+    grid=both, grid style={noteblue!45, thin}
+]
+    \draw[dashed, thick, secondary] (axis cs:1,-7.6) -- (axis cs:1,7.6);
+    \addplot[accent, thick, dashed, domain=-3.5:5.5, samples=2] {x - 1};
+    \addplot[primary, very thick, domain=-3.5:0.42, samples=60] {x - 1 + 4/(x-1)};
+    \addplot[primary, very thick, domain=1.58:5.5, samples=60] {x - 1 + 4/(x-1)};
+    % مماسان أفقيان عند القيمتين الحديتين
+    \draw[successgreen, very thick] (axis cs:-1.75,-4) -- (axis cs:-0.25,-4);
+    \draw[successgreen, very thick] (axis cs:2.25,4) -- (axis cs:3.75,4);
+    \filldraw[successgreen] (axis cs:-1,-4) circle (1.8pt);
+    \filldraw[successgreen] (axis cs:3,4) circle (1.8pt);
+    \filldraw[secondary] (axis cs:1,0) circle (2pt) node[below right=-1pt, font=\tiny\bfseries, secondary] {$\Omega$};
+    \node[accent, font=\tiny\bfseries, rotate=34] at (axis cs:4.1, 2.3) {$(\Delta)$};
+    \node[primary, font=\tiny\bfseries] at (axis cs:4.5, 6.2) {$(\mathcal{C}_f)$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+\end{exbox}
+
+\begin{trapbox}{إغفال الخطّ المزدوج للقيمة الممنوعة في جدول التغيّرات}
+\footnotesize
+\textbf{الخطأ:} رسم سهم تناقص واحد متّصل من $x=-1$ إلى $x=3$ دون فصل عند $x=1$.\\
+\textbf{المثال المضاد:} في الدالة السابقة $f(-1)=-4$ و$f(3)=4$؛ سهم متّصل واحد يوحي بتناقص الدالة من $-4$ إلى $+4$ وهذا مستحيل رياضياً، لأن الدالة تنقطع عند $x=1$ (تقفز من $-\infty$ إلى $+\infty$).
+\end{trapbox}
+
+\end{multicols}
+
+% ======================================================================
+% جدول «بماذا أبدأ؟» (عرض الصفحة الكامل — مرجع سريع شامل)
+% ======================================================================
+\vspace{0.05cm}
+\begin{tcolorbox}[enhanced, colback=ivory, colframe=primary, colbacktitle=primary,
+                  boxrule=1pt, arc=4pt, left=6pt, right=6pt, top=5pt, bottom=5pt,
+                  toptitle=3.5pt, bottomtitle=3.5pt, drop shadow={opacity=0.14},
+                  title={\textbf{\normalsize\textcolor{white}{\faIcon{sitemap}\;\; جدول «بماذا أبدأ؟» — بوصلةُ القرار السّريع (شكل السّؤال $\longleftarrow$ الأداة والخطوة الأولى)}}}]
+    \begin{tcolorbox}[colback=primary!12, colframe=primary!40, boxrule=0.6pt, arc=2pt,
+                      left=5pt, right=5pt, top=2.5pt, bottom=2.5pt, before=\noindent, after=\par\vspace{0.04cm}]
+        \begin{minipage}[c]{0.42\linewidth}
+            \centering\footnotesize\textbf{\textcolor{primary}{شكل السّؤال أو الوضعيّة}}
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.04\linewidth}
+            \centering\textcolor{secondary}{\faIcon{bolt}}
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.52\linewidth}
+            \centering\footnotesize\textbf{\textcolor{secondary}{الأداة المناسبة والخطوة الأولى}}
+        \end{minipage}
+    \end{tcolorbox}
+
+    \startrow{white}{1) نهاية دالة ناطقة عند $a$ تعطي $\frac{0}{0}$}{التحليل بوضع $(x-a)$ عاملاً مشتركاً في البسط والمقام (القسمة أو المطابقة) ثم الاختزال.}
+    \startrow{primary!4}{2) نهاية دالة جذرية تعطي $\infty-\infty$ أو $\frac{0}{0}$}{الضرب في المرافق، أو إخراج $|x|$ مع الانتباه التامّ إلى $\sqrt{x^2}=-x$ عند $-\infty$.}
+    \startrow{white}{3) نهاية تحتوي على $\sin$ أو $\cos$ عند $\pm\infty$}{تأطير $-1\le\sin X\le 1$ (أو $\cos X$) ثم بناء الدالة وتطبيق مبرهنة الحصر أو المقارنة.}
+    \startrow{primary!4}{4) إثبات أن $(\Delta):y=ax+b$ مقارب مائل ثم الوضع النسبي}{حساب الفرق $d(x)=f(x)-(ax+b)$، إثبات $\lim d(x)=0$، ثم دراسة إشارة $d(x)$ في جدول.}
+    \startrow{white}{5) استمرارية دالة معرّفة بفرعين عند نقطة وصل $x_0$}{حساب $\lim_{x\to x_0^-}f(x)$ و$\lim_{x\to x_0^+}f(x)$ ومقارنتهما بالقيمة $f(x_0)$.}
+    \startrow{primary!4}{6) إثبات وجود حلّ وحيد $\alpha\in]a\,;b[$ لـ $f(x)=0$}{التحقق من 3 شروط: الاستمرارية على $[a\,;b]$، الرتابة التامة على $[a\,;b]$، و$f(a)\cdot f(b)<0$ (م.ق.م).}
+    \startrow{white}{7) حصر الحلّ $\alpha$ بسعة معيّنة $\varepsilon$}{التنصيف: حساب $m=\frac{a+b}{2}$ وإشارة $f(m)$ والاحتفاظ بنصف المجال الذي تتغيّر فيه الإشارة.}
+    \startrow{primary!4}{8) قابلية الاشتقاق عند حدّ مجال جذري (مثل $\sqrt{u(x)}$ عند $u(x_0)=0$)}{العودة إلى تعريف النسبة $\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}$؛ إن آلت إلى $\pm\infty$ فهناك نصف مماس عمودي.}
+    \startrow{white}{9) إثبات وجود نقطة انعطاف أو مماس يوازي مستقيماً $y=ax+b$}{للانعطاف: $f''$ تنعدم مغيّرة إشارتها (أو $f'$ تنعدم دون تغيير الإشارة)؛ للمماس الموازي: حلّ $f'(x_0)=a$.}
+\end{tcolorbox}
+
+% ======================================================================
+% الصفحة الأخيرة: اختبار ذاتي من 8 أسئلة متدرّجة بأجوبتها المبرّرة
+% ======================================================================
+\newpage
+\begin{tcolorbox}[enhanced, colback=secondary, colframe=accent, boxrule=1.1pt, arc=5pt,
+                  left=9pt, right=9pt, top=5.5pt, bottom=5.5pt, drop shadow={opacity=0.16},
+                  before=\noindent, after=\par\vspace{0.10cm}]
+    \textbf{\large\textcolor{white}{\faIcon{clipboard-check}\;\; الاختبارُ الذّاتيّ الشّامل (8 أسئلة متدرّجة) مع الأجوبة المبرّرة}}
+    \hfill
+    {\footnotesize\textcolor{ivory}{\textbf{قيّم تمكّنك قبل مراجعة الأجوبة أسفله}}}
+\end{tcolorbox}
+
+\begin{multicols}{2}
+
+\begin{rulebox}{الأسئلة (من السهل إلى المركّب)}
+\footnotesize
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item \textbf{(نهاية جذرية عند $-\infty$):} احسب النهاية:
+    $$L_1 = \lim_{x\to -\infty}\left(\sqrt{x^2+6x+2}+x\right).$$
+    \item \textbf{(الحصر ومركّب دالّتين):} احسب $\lim\limits_{x\to +\infty}\dfrac{3x-\sin x}{x+2}$ ثم استنتج $\lim\limits_{x\to +\infty}\sqrt{\dfrac{3x-\sin x}{x+2}+1}$.
+    \item \textbf{(ع.ت $\frac{0}{0}$ بطريقتين):} احسب $\lim\limits_{x\to 0}\dfrac{\sqrt{1+3x}-1}{x}$ باستعمال المرافق ثم باستعمال العدد المشتق.
+    \item \textbf{(المقارب المائل والوضع النسبي):} نضع $f(x)=\dfrac{2x^2-3x+2}{x-1}$ على $\mathbb{R}\setminus\{1\}$. أثبت أن $(\Delta):y=2x-1$ مقارب مائل عند $\pm\infty$ وحدّد الوضع النسبي.
+\end{enumerate}
+\end{rulebox}
+
+\begin{rulebox}{تابع الأسئلة (الاستمرارية، م.ق.م والاشتقاقية)}
+\footnotesize
+\begin{enumerate}[label=\textbf{\arabic*.}, start=5]
+    \item \textbf{(استمرارية بوسيط):} عيّن العدد الحقيقي $a$ حتى تكون $g(x)=\dfrac{x^2-9}{\sqrt{x+1}-2}$ ($x\neq 3$) و$g(3)=a$ مستمرة عند $3$.
+    \item \textbf{(م.ق.م والتنصيف):} أثبت أن $x^3+x-3=0$ تقبل حلاً وحيداً $\alpha\in]1\,;2[$، ثم احصر $\alpha$ بسعة $0.5$ بالتنصيف.
+    \item \textbf{(الاشتقاقية عند حدّ مجال):} ادرس قابلية اشتقاق $k(x)=\sqrt{x^2-4}$ على يمين $2$ وفسّر النتيجة هندسياً.
+    \item \textbf{(الانعطاف ونفي القيمة الحدّية):} نضع $p(x)=x^3-3x^2+3x+1$. احسب $p'(x)$ و$p''(x)$، علّل لماذا لا تقبل $p$ قيمة حدّية عند $1$، واكتب معادلة المماس عند نقطة الانعطاف.
+\end{enumerate}
+\end{rulebox}
+
+\end{multicols}
+
+\vspace{0.05cm}
+\begin{tcolorbox}[enhanced, colback=successgreen, colframe=successgreen, boxrule=0.8pt, arc=4pt,
+                  left=8pt, right=8pt, top=3.5pt, bottom=3.5pt, before=\noindent, after=\par\vspace{0.06cm}]
+    \textbf{\small\textcolor{white}{\faIcon{check-double}\;\; الأجوبةُ المبرّرة للاختبار الذّاتيّ (تظهر دائماً للمراجعة الفوريّة)}}
+\end{tcolorbox}
+
+\begin{multicols}{2}
+
+\begin{tcolorbox}[enhanced, colback=ivory, colframe=successgreen, boxrule=0.8pt, arc=3.5pt,
+                  left=5pt, right=5pt, top=4pt, bottom=4pt]
+\footnotesize
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item \textbf{$L_1 = -3$:} نضرب في المرافق الموجب عند $x<0$ ($\sqrt{x^2}=-x$):
+    $$\frac{6x+2}{-x\sqrt{1+\frac{6}{x}+\frac{2}{x^2}}-x} = \frac{6+\frac{2}{x}}{-\sqrt{1+\frac{6}{x}+\frac{2}{x^2}}-1} \xrightarrow[x\to -\infty]{} \frac{6}{-2} = \mathbf{-3}.$$
+
+    \item \textbf{النهاية الأولى $3$ والثانية $2$:} من أجل $x>0$:
+    $$\frac{3x-1}{x+2} \le \frac{3x-\sin x}{x+2} \le \frac{3x+1}{x+2}.$$
+    الطرفان يؤولان إلى $3$، فبالحصر $\lim\limits_{x\to +\infty}\frac{3x-\sin x}{x+2}=3$. ثم نضع $X=\frac{3x-\sin x}{x+2}+1\to 4$ و$\lim\limits_{X\to 4}\sqrt{X}=\mathbf{2}$.
+
+    \item \textbf{النهاية $\dfrac{3}{2}$:}
+    \begin{itemize}
+        \item بالمرافق: $\dfrac{3x}{x(\sqrt{1+3x}+1)} = \dfrac{3}{\sqrt{1+3x}+1}\xrightarrow[x\to 0]{}\mathbf{\dfrac{3}{2}}$.
+        \item بالعدد المشتق: نضع $u(x)=\sqrt{1+3x}$؛ $u(0)=1$ و$u'(x)=\dfrac{3}{2\sqrt{1+3x}}$، ومنه النهاية تساوي $u'(0)=\mathbf{\dfrac{3}{2}}$.
+    \end{itemize}
+
+    \item \textbf{التفكيك والوضع النسبي:} بما أن $(2x-1)(x-1)=2x^2-3x+1$، نجد:
+    $$f(x) = 2x - 1 + \frac{1}{x-1}.$$
+    الفرق $d(x)=\dfrac{1}{x-1}\xrightarrow[x\to\pm\infty]{}0$ فـ $(\Delta):y=2x-1$ مقارب مائل. على $]-\infty\,;1[$: $d(x)<0$ (تحت $(\Delta)$)؛ وعلى $]1\,;+\infty[$: $d(x)>0$ (فوق $(\Delta)$).
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[enhanced, colback=ivory, colframe=successgreen, boxrule=0.8pt, arc=3.5pt,
+                  left=5pt, right=5pt, top=4pt, bottom=4pt]
+\footnotesize
+\begin{enumerate}[label=\textbf{\arabic*.}, start=5]
+    \item \textbf{$a = 24$:} من أجل $x\neq 3$ ($x\ge -1$)، نضرب في مرافق المقام $(\sqrt{x+1}+2)$:
+    $$g(x) = \frac{(x-3)(x+3)(\sqrt{x+1}+2)}{(x+1)-4} = (x+3)(\sqrt{x+1}+2).$$
+    إذن $\lim\limits_{x\to 3}g(x) = 6\times(2+2) = \mathbf{24} = a$.
+
+    \item \textbf{الوحدانية والحصر $\alpha\in]1\,;1.5[$:} نضع $h(x)=x^3+x-3$.
+    $h$ مستمرة على $[1\,;2]$، ومشتقتها $h'(x)=3x^2+1>0$ فهي متزايدة تماماً، ومع $h(1)=-1<0$ و$h(2)=7>0$ يوجد حلّ وحيد $\alpha\in]1\,;2[$.\\
+    بالتنصيف: $m=1.5$، نحسب $h(1.5)=3.375+1.5-3=1.875>0$. لأن $h(1)\cdot h(1.5)<0$ نستنتج $\mathbf{\alpha\in]1\,;1.5[}$.
+
+    \item \textbf{غير قابلة للاشتقاق على يمين $2$:} لدينا $k(2)=0$، ومن أجل $x>2$:
+    $$\frac{k(x)-k(2)}{x-2} = \frac{\sqrt{(x-2)(x+2)}}{x-2} = \sqrt{\frac{x+2}{x-2}} \xrightarrow[x\to 2^+]{} +\infty.$$
+    هندسياً: يقبل $(\mathcal{C}_k)$ عند النقطة $(2\,;0)$ \textbf{نصف مماس عمودي} موجّه نحو الأعلى ($x=2$ و$y\ge 0$).
+
+    \item \textbf{لا قيمة حدّية عند $1$، والمماس $y=2$:}
+    لدينا $p'(x)=3x^2-6x+3=3(x-1)^2\ge 0$ و$p''(x)=6(x-1)$.\\
+    تنعدم $p'$ عند $1$ دون أن تغيّر إشارتها (تبقى موجبة دوماً)، فلا توجد قيمة حدّية محلية عند $1$. بينما تنعدم $p''$ وتغيّر إشارتها عند $1$، فالنقطة $I(1\,;p(1))=I(1\,;2)$ \textbf{نقطة انعطاف}، ومعادلة المماس الأفقي المخترق عندها هي $\mathbf{y=2}$.
+\end{enumerate}
+\end{tcolorbox}
+
+\end{multicols}
+
+\end{document}

@@ -1,0 +1,478 @@
+%% =====================================================================
+%%  مكتبة البيان للمواضيع — اختبار تجريبي للسنة الأولى ثانوي (الفصل الأول)
+%%  المصدر: كتاب «البيان» للسنة الأولى ثانوي — الفصل الأول، الموضوع التجريبي 6
+%%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+%%  غيّر اسم المؤسسة واسمك أدناه؛ والتصميم من خيارات \documentclass:
+%%    classique | couleur | cadre | colonnes | bac   (و \theme{HEX} للون)
+%% =====================================================================
+%% الحل المفصّل (بيئة hall) يظهر في التصحيح فقط، وكذلك علامات \nuqta.
+\documentclass[cadre]{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{جذع مشترك علوم وتكنولوجيا}
+\duree{ساعتان}
+\titre{الاختبار التجريبي السادس — الفصل الأول}
+
+\begin{document}
+\entete
+
+\begin{exercice}[6][الأعداد والحساب]
+\begin{enumerate}
+\item نعتبر العددين الحقيقيين $A$ و $B$ المعرفين كما يلي:
+\[
+A = \dfrac{1}{\sqrt{5} - \sqrt{3}} \quad \text{و} \quad B = \dfrac{\sqrt{5} + \sqrt{3}}{\sqrt{5} - \sqrt{3}}
+\]
+\begin{enumerate}
+\item اجعل مقام كل من العددين $A$ و $B$ عددًا ناطقًا بضرب كل من البسط والمقام في المرافق. \nuqta{2.00}
+\item احسب $(B - 4)^2$، ثم استنتج أن العدد $(B - 4)^2$ هو عدد طبيعي. \nuqta{1.00}
+\item أثبت صحة المساواة الآتية: $B - 2A\sqrt{3} = 1$. \nuqta{0.50}
+\end{enumerate}
+\item ليكن العدد العشري المركب $D$ المعطى بالعبارة:
+\[
+D = \dfrac{0.0035 \times 10^{-4} \times (1.2 \times 10^3)^2}{0.00042 \times 10^{-2}}
+\]
+\begin{enumerate}
+\item بسط العبارة $D$ مبرزًا قوى 10، ثم اكتب الناتج على الشكل العلمي. \nuqta{1.50}
+\item عيّن رتبة مقدار العدد $D$. \nuqta{1.00}
+\end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[6][الترتيب والمجالات والقيمة المطلقة]
+\begin{enumerate}
+\item نعتبر في المجموعة $\R$ المعادلة ذات القيمة المطلقة الآتية:
+\[
+|x - 3| = |x + 1|
+\]
+\begin{enumerate}
+\item حل المعادلة هندسيًا بتفسير القيمة المطلقة على أنها مسافة على المستقيم العددي. \nuqta{1.25}
+\item حل نفس المعادلة جبريًا بالاعتماد على خواص القيمة المطلقة، وتحقق من تطابق النتيجتين. \nuqta{1.25}
+\end{enumerate}
+\item نعتبر في المجموعة $\R$ المعادلة الآتية:
+\[
+|x - 2| + |x + 4| = 8
+\]
+\begin{enumerate}
+\item شكّل جدول إشارة تلخص فيه كتابة العبارة $E(x) = |x - 2| + |x + 4|$ دون رمز القيمة المطلقة على المجالات: $]-\infty, -4]$، $[-4, 2]$، و $[2, +\infty[$. \nuqta{1.50}
+\item حل المعادلة $E(x) = 8$ على كل مجال من المجالات الثلاثة السابقة. \nuqta{1.50}
+\item استنتج مجموعة حلول المعادلة $S$ في $\R$. \nuqta{0.50}
+\end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[8][عموميات على الدوال]
+لتكن الدالة العددية $f$ المعرفة على $\R$ بـ:
+\[
+f(x) = |x - 3| - 2
+\]
+وليكن $(C_f)$ تمثيلها البياني في معلم متعامد ومتجانس $(O; \vec{i}, \vec{j})$.
+\begin{enumerate}
+\item اكتب عبارة $f(x)$ دون رمز القيمة المطلقة حسب قيم $x$ في المجالين $]-\infty, 3]$ و $[3, +\infty[$. \nuqta{2.00}
+\item ادرس اتجاه تغير الدالة $f$ على المجال $]-\infty, 3]$ ثم على المجال $[3, +\infty[$، ثم شكّل جدول تغيراتها الكامل على $\R$. \nuqta{2.00}
+\item لتكن الدالة المرجعية «القيمة المطلقة» المعرفة على $\R$ بـ $g(x) = |x|$:
+\begin{enumerate}
+\item بيّن كيف يمكن الحصول على منحنى الدالة $f$ انطلاقًا من منحنى الدالة $g$ بواسطة انسحاب يُطلب تحديد شعاعه $\vec{v}$. \nuqta{1.00}
+\item أنشئ المنحنى $(C_f)$ في المعلم $(O; \vec{i}, \vec{j})$. \nuqta{1.00}
+\end{enumerate}
+\item 
+\begin{enumerate}
+\item حل جبريًا في $\R$ المعادلة $f(x) = 0$، ثم فسّر النتيجة بيانيًا من خلال نقط تقاطع $(C_f)$ مع محور الفواصل. \nuqta{1.00}
+\item حل بيانيًا وجبريًا في $\R$ المتراجحة $f(x) \le 1$. \nuqta{1.00}
+\end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\finsujet
+
+\begin{hall}[الحل المفصل للموضوع التجريبي السادس]
+\khatwa{حل التمرين الأول (06 نقاط):}
+\begin{enumerate}
+\item 
+\begin{enumerate}
+\item \textbf{جعل المقامات ناطقة باستعمال المرافق:}
+\begin{masyada}[توزيع إشارة السالب عند الضرب في المرافق]
+عند ضرب كسر في مرافق مقامه ذي الحدين، انتبه إلى وضع الأقواس في البسط عند النشر. فإذا كان البسط مسبوقاً بإشارة سالبة أو يحوي فرقاً، فإن إشارة السالب تتوزع على كافة حدود القوس:
+\[
+-(a - b) = -a + b \quad \text{و} \quad -(\sqrt{5} + \sqrt{3}) = -\sqrt{5} - \sqrt{3}
+\]
+نسيان الأقواس يؤدي إلى تغيير إشارة الحد الأول فقط وبقاء إشارة الثاني، وهو خطأ حسابي شائع يحسم عليه المصحح.
+\end{masyada}
+\tadhkir{مرافق العبارة $\sqrt{a} - \sqrt{b}$ هو $\sqrt{a} + \sqrt{b}$، وجداؤهما يعطي فرق مربعي الحدين: $(\sqrt{a} - \sqrt{b})(\sqrt{a} + \sqrt{b}) = a - b$.}
+\begin{itemize}
+\item بالنسبة للعدد $A$:
+مرافق المقام $\sqrt{5} - \sqrt{3}$ هو $\sqrt{5} + \sqrt{3}$.
+\[
+A = \dfrac{1 \times (\sqrt{5} + \sqrt{3})}{(\sqrt{5} - \sqrt{3})(\sqrt{5} + \sqrt{3})} = \dfrac{\sqrt{5} + \sqrt{3}}{(\sqrt{5})^2 - (\sqrt{3})^2} = \dfrac{\sqrt{5} + \sqrt{3}}{5 - 3} = \dfrac{\sqrt{5} + \sqrt{3}}{2} \radarnuqta{1.00}
+\]
+\item بالنسبة للعدد $B$:
+\[
+B = \dfrac{(\sqrt{5} + \sqrt{3})(\sqrt{5} + \sqrt{3})}{(\sqrt{5} - \sqrt{3})(\sqrt{5} + \sqrt{3})} = \dfrac{(\sqrt{5} + \sqrt{3})^2}{5 - 3}
+\]
+ننشر البسط بالمتطابقة الشهيرة الأولى:
+\[
+(\sqrt{5} + \sqrt{3})^2 = (\sqrt{5})^2 + 2\sqrt{5}\sqrt{3} + (\sqrt{3})^2 = 5 + 2\sqrt{15} + 3 = 8 + 2\sqrt{15}
+\]
+ومنه:
+\[
+B = \dfrac{8 + 2\sqrt{15}}{2} = \dfrac{2(4 + \sqrt{15})}{2} = 4 + \sqrt{15} \radarnuqta{1.00}
+\]
+\end{itemize}
+
+\item \textbf{حساب $(B - 4)^2$ واستنتاج طبيعته:}
+بما أن $B = 4 + \sqrt{15}$، فإن:
+\[
+B - 4 = \sqrt{15}
+\]
+بتربيع الطرفين:
+\[
+(B - 4)^2 = (\sqrt{15})^2 = 15 \radarnuqta{0.75}
+\]
+بما أن $15$ هو عدد صحيح طبيعي موجب، فإن $(B - 4)^2 \in \N$. \radarnuqta{0.25}
+
+\item \textbf{إثبات المساواة $B - 2A\sqrt{3} = 1$:}
+نعوض عبارتي $A$ و $B$ المبسطتين:
+\[
+2A\sqrt{3} = 2 \times \left(\dfrac{\sqrt{5} + \sqrt{3}}{2}\right) \times \sqrt{3} = (\sqrt{5} + \sqrt{3})\sqrt{3} = \sqrt{15} + 3
+\]
+وبالتالي:
+\[
+B - 2A\sqrt{3} = (4 + \sqrt{15}) - (\sqrt{15} + 3) = 4 + \sqrt{15} - \sqrt{15} - 3 = 1
+\]
+وهو المطلوب إثباته تمامًا. \radarnuqta{0.50}
+\end{enumerate}
+
+\item 
+\begin{enumerate}
+\item \textbf{تبسيط العبارة $D$ والكتابة العلمية:}
+\tadhkir{الكتابة العلمية لعدد عشري هي كتابته على الشكل $a \times 10^p$ حيث $1 \le a < 10$ (أو $-10 < a \le -1$) و $p \in \Z$.}
+نكتب أولاً كل حد بالترميز العشري والقوى:
+\begin{align*}
+0.0035 &= 3.5 \times 10^{-3} \implies 0.0035 \times 10^{-4} = 3.5 \times 10^{-7} \\
+(1.2 \times 10^3)^2 &= (1.2)^2 \times (10^3)^2 = 1.44 \times 10^6 \\
+0.00042 &= 4.2 \times 10^{-4} \implies 0.00042 \times 10^{-2} = 4.2 \times 10^{-6}
+\end{align*}
+نعوض في الكسر $D$:
+\[
+D = \dfrac{(3.5 \times 10^{-7}) \times (1.44 \times 10^6)}{4.2 \times 10^{-6}} = \dfrac{3.5 \times 1.44}{4.2} \times \dfrac{10^{-7 + 6}}{10^{-6}}
+\]
+نحسب الجزء العددي:
+\[
+\dfrac{3.5 \times 1.44}{4.2} = \dfrac{5.04}{4.2} = 1.2
+\]
+ونحسب قوى 10:
+\[
+\dfrac{10^{-1}}{10^{-6}} = 10^{-1 - (-6)} = 10^5
+\]
+إذن:
+\[
+D = 1.2 \times 10^5 \radarnuqta{1.50}
+\]
+وهي بالفعل مكتوبة على الشكل العلمي لأن $1 \le 1.2 < 10$.
+
+\item \textbf{رتبة مقدار العدد $D$:}
+مدور العدد $1.2$ إلى الوحدة هو $1$ (لأن الجزء العشري $2 < 5$).
+وعليه فإن رتبة مقدار $D$ هي:
+\[
+1 \times 10^5 = 10^5 \radarnuqta{1.00}
+\]
+\end{enumerate}
+\end{enumerate}
+
+\khatwa{حل التمرين الثاني (06 نقاط):}
+\begin{enumerate}
+\item 
+\begin{enumerate}
+\item \textbf{الحل الهندسي للمعادلة $|x - 3| = |x + 1|$:}
+\tadhkir{المسافة بين نقطتين ذات الفاصلتين $a$ و $b$ على مستقيم عددي هي $d(a, b) = |b - a|$.}
+نكتب المعادلة على شكل مسافات:
+\[
+|x - 3| = |x - (-1)| \iff d(x, 3) = d(x, -1)
+\]
+لتكن النقطة $M$ ذات الفاصلة $x$ والنقطتان الثابتتان $A$ ذات الفاصلة $3$ و $B$ ذات الفاصلة $-1$.
+المعادلة تصبح:
+\[
+MA = MB
+\]
+هذا يعني هندسيًا أن النقطة $M$ متساوية البعد عن النقطتين $A$ و $B$، وبما أن النقاط تنتمي إلى نفس المستقيم العددي فإن $M$ هي منتصف القطعة المستقيمة $[AB]$.
+فاصلة منتصف القطعة المستقيمة هي:
+\[
+x_M = \dfrac{x_A + x_B}{2} = \dfrac{3 + (-1)}{2} = \dfrac{2}{2} = 1
+\]
+إذن مجموعة الحلول هندسيًا هي: $S_1 = \{1\}$. \radarnuqta{1.25}
+
+\begin{center}
+\begin{shakl}
+\begin{LTR}
+\begin{tikzpicture}[scale=1.1, >=stealth]
+  % المستقيم العددي
+  \draw[->, line width=1.1pt, ramiNavy] (-3.0, 0) -- (5.5, 0) node[below=2pt, font=\footnotesize] {$x$};
+  \foreach \x in {-2, -1, 0, 1, 2, 3, 4} {
+    \draw[line width=0.8pt, ramiNavy] (\x, 0.1) -- (\x, -0.1);
+    \node[below=3pt, font=\scriptsize, ramiGray] at (\x, 0) {$\x$};
+  }
+  % النقطتان الثابتتان A و B
+  \fill[ramiNavy] (-1, 0) circle (2.5pt);
+  \node[above=4pt, font=\small\bfseries, ramiNavy] at (-1, 0) {$B(-1)$};
+  \fill[ramiNavy] (3, 0) circle (2.5pt);
+  \node[above=4pt, font=\small\bfseries, ramiNavy] at (3, 0) {$A(3)$};
+  % القطعة المستقيمة [AB]
+  \draw[line width=2.5pt, ramiNavy!30] (-1, 0) -- (3, 0);
+  % نقطة المنتصف M(1)
+  \fill[ramiRed] (1, 0) circle (3pt);
+  \node[above=4pt, font=\small\bfseries, ramiRed] at (1, 0) {$M(1)$};
+  % قياسات المسافات المتساوية بفاصل رأسي يمنع التداخل مع تسميات النقط
+  \draw[<->, line width=1pt, ramiTeal] (-1, 0.85) -- node[above, font=\footnotesize\bfseries] {$d(M,B) = 2$} (1, 0.85);
+  \draw[<->, line width=1pt, ramiTeal] (1, 0.85) -- node[above, font=\footnotesize\bfseries] {$d(M,A) = 2$} (3, 0.85);
+  % علامات التساوي
+  \draw[line width=1pt, ramiTeal] (0, 0.75) -- (0, 0.95);
+  \draw[line width=1pt, ramiTeal] (2, 0.75) -- (2, 0.95);
+  % بطاقة توضيحية بفاصل مريح أسفل المحور
+  \node[draw=ramiNavy!40, fill=white, rounded corners=3pt, font=\scriptsize, text=ramiNavy] at (1, -1.15) 
+    {\RL{$M$ منتصف $[AB] \iff MA = MB = 2 \implies x = 1$}};
+\end{tikzpicture}
+\end{LTR}
+\end{shakl}
+\end{center}
+
+\item \textbf{الحل الجبري للمعادلة $|x - 3| = |x + 1|$:}
+\limadha{المعادلة $|X| = |Y|$ تكافئ إما $X = Y$ أو $X = -Y$ لأن عددين لهما نفس القيمة المطلقة إما أن يكونا متساويين أو متعاكسين في الإشارة. هذه الطريقة الجبرية المباشرة توفر الوقت وتغني عن تشكيل جدول إشارة كامل في مثل هذه المعادلات البسيطة.}
+نعلم أن $|X| = |Y| \iff X = Y \quad \text{أو} \quad X = -Y$.
+\begin{itemize}
+\item الحالة الأولى: $x - 3 = x + 1 \implies -3 = 1$ (مستحيل تناقض، لا حل).
+\item الحالة الثانية: $x - 3 = -(x + 1) \implies x - 3 = -x - 1 \implies 2x = 2 \implies x = 1$.
+\end{itemize}
+إذن نجد جبريًا نفس النتيجة: $S_1 = \{1\}$. \radarnuqta{1.25}
+\end{enumerate}
+
+\item 
+\begin{enumerate}
+\item \textbf{جدول الإشارة وكتابة $E(x) = |x - 2| + |x + 4|$ دون رمز القيمة المطلقة:}
+\begin{masyada}[توزيع الإشارة السالبة عند فك القيمة المطلقة]
+عند إزالة رمز القيمة المطلقة لثنائي حد سالب $X \le 0$ نضرب كامل العبارة في $(-1)$ مع توزيع الإشارة بعناية على كِلا الحدين:
+\[
+-(x - 2) = -x + 2 \quad \text{وليس } -x - 2
+\]
+الخطأ القاتل الذي يقع فيه أغلب التلاميذ هو تغيير إشارة $x$ فقط ونسيان تغيير إشارة العدد الثابت، مما يؤدي إلى عبارة جبرية خاطئة ونتائج مغلوطة تماماً للمعادلات والمتراجحات.
+\end{masyada}
+\begin{itemize}
+\item تنعدم العبارة $x - 2$ عند $x = 2$، وتكون سالبة على $]-\infty, 2]$ وموجبة على $[2, +\infty[$.
+\item تنعدم العبارة $x + 4$ عند $x = -4$، وتكون سالبة على $]-\infty, -4]$ وموجبة على $[-4, +\infty[$.
+\end{itemize}
+نلخص ذلك في الجدول الآتي:
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\rowcolor{ramiNavy!10}
+$x$ & $-\infty$ & $-4$ & & $2$ & $+\infty$ \\ \hline
+$|x - 2|$ & $-x + 2$ & $-x + 2$ & $-x + 2$ & $0$ & $x - 2$ \\ \hline
+$|x + 4|$ & $-x - 4$ & $0$ & $x + 4$ & $x + 4$ & $x + 4$ \\ \hline
+\rowcolor{ramiTeal!10}
+$E(x)$ & $-2x - 2$ & & $6$ & & $2x + 2$ \\ \hline
+\end{tabular}
+\end{center}
+ومنه نجد العبارة مجزأة:
+\[
+E(x) = 
+\begin{cases}
+-2x - 2 & \text{إذا كان } x \in ]-\infty, -4] \\
+6 & \text{إذا كان } x \in [-4, 2] \\
+2x + 2 & \text{إذا كان } x \in [2, +\infty[
+\end{cases}
+\]
+\radarnuqta{1.50}
+
+\item \textbf{حل المعادلة $E(x) = 8$ على كل مجال:}
+\begin{itemize}
+\item \textbf{على المجال $]-\infty, -4]$:}
+\[
+-2x - 2 = 8 \implies -2x = 10 \implies x = -5
+\]
+بما أن $-5 \in ]-\infty, -4]$، فإن $x = -5$ هو حل مقبول. \radarnuqta{0.50}
+
+\item \textbf{على المجال $[-4, 2]$:}
+المعادلة تصبح $6 = 8$، وهي مساواة مستحيلة التناقض.
+إذن لا توجد حلول في هذا المجال. \radarnuqta{0.50}
+
+\item \textbf{على المجال $[2, +\infty[$:}
+\[
+2x + 2 = 8 \implies 2x = 6 \implies x = 3
+\]
+بما أن $3 \in [2, +\infty[$، فإن $x = 3$ هو حل مقبول. \radarnuqta{0.50}
+\end{itemize}
+
+\item \textbf{مجموعة الحلول الكلية:}
+مجموعة حلول المعادلة في $\R$ هي:
+\[
+S = \{-5, 3\} \radarnuqta{0.50}
+\]
+\tahaqquq{للتحقق:
+من أجل $x = -5$: $|-5 - 2| + |-5 + 4| = |-7| + |-1| = 7 + 1 = 8$.
+من أجل $x = 3$: $|3 - 2| + |3 + 4| = |1| + |7| = 1 + 7 = 8$.}
+
+\begin{center}
+\begin{shakl}
+\begin{LTR}
+\begin{tikzpicture}[scale=0.95, >=stealth]
+  % المحور المدرج الرئيسي
+  \draw[->, line width=1.1pt, ramiNavy] (-6.5, 0) -- (4.5, 0) node[below=2pt, font=\footnotesize] {$x$};
+  \foreach \x in {-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4} {
+    \draw[line width=0.8pt, ramiNavy] (\x, 0.1) -- (\x, -0.1);
+    \node[below=3pt, font=\tiny, ramiGray] at (\x, 0) {$\x$};
+  }
+  % النقطتان المرجعيتان A(2) و B(-4)
+  \fill[ramiNavy] (2, 0) circle (2.5pt);
+  \node[above=4pt, font=\small\bfseries, ramiNavy] at (2, 0) {$A(2)$};
+  \fill[ramiNavy] (-4, 0) circle (2.5pt);
+  \node[above=4pt, font=\small\bfseries, ramiNavy] at (-4, 0) {$B(-4)$};
+  \draw[line width=2pt, ramiNavy!25] (-4, 0) -- (2, 0);
+  \draw[<->, line width=0.8pt, ramiNavy] (-4, 0.95) -- node[above, font=\scriptsize\bfseries] {$AB = 6$} (2, 0.95);
+
+  % حلول المعادلة MA + MB = 8 (تسمية مقتضبة تمنع التداخل مع A و B)
+  \fill[ramiRed] (-5, 0) circle (3pt);
+  \node[above=4pt, font=\small\bfseries, ramiRed] at (-5, 0) {$M_1$};
+  \fill[ramiRed] (3, 0) circle (3pt);
+  \node[above=4pt, font=\small\bfseries, ramiRed] at (3, 0) {$M_2$};
+
+  % قياس المسافات للحل x = 3
+  \draw[<->, line width=0.8pt, ramiTeal, dashed] (2, -0.65) -- node[below, font=\tiny\bfseries] {$1$} (3, -0.65);
+  % قياس المسافات للحل x = -5
+  \draw[<->, line width=0.8pt, ramiTeal, dashed] (-5, -0.65) -- node[below, font=\tiny\bfseries] {$1$} (-4, -0.65);
+
+  % بطاقة توضيحية بفاصل مريح أسفل خطوط القياس
+  \node[draw=ramiNavy!40, fill=white, rounded corners=3pt, font=\scriptsize, text=ramiNavy, align=center] at (-1, -1.5) 
+    {\RL{التفسير الهندسي: $MA + MB = 8 > AB = 6 \implies S = \{-5, 3\}$}};
+\end{tikzpicture}
+\end{LTR}
+\end{shakl}
+\end{center}
+\end{enumerate}
+\end{enumerate}
+
+\khatwa{حل التمرين الثالث (08 نقاط):}
+\begin{enumerate}
+\item \textbf{كتابة $f(x)$ دون رمز القيمة المطلقة:}
+بما أن:
+\[
+|x - 3| = 
+\begin{cases}
+x - 3 & \text{إذا كان } x \ge 3 \\
+-(x - 3) = -x + 3 & \text{إذا كان } x < 3
+\end{cases}
+\]
+فإن:
+\begin{itemize}
+\item على المجال $[3, +\infty[$: $f(x) = (x - 3) - 2 = x - 5$. \radarnuqta{1.00}
+\item على المجال $]-\infty, 3]$: $f(x) = (-x + 3) - 2 = -x + 1$. \radarnuqta{1.00}
+\end{itemize}
+
+\item \textbf{دراسة اتجاه التغير وجدول التغيرات:}
+\begin{itemize}
+\item على المجال $[3, +\infty[$: عبارة $f(x)$ هي دالة تآلفية من الشكل $ax + b$ حيث معامل التوجيه $a = 1 > 0$. إذن الدالة $f$ \textbf{متزايدة تمامًا} على $[3, +\infty[$. \radarnuqta{0.75}
+\item على المجال $]-\infty, 3]$: عبارة $f(x)$ هي دالة تآلفية حيث معامل التوجيه $a = -1 < 0$. إذن الدالة $f$ \textbf{متناقصة تمامًا} على $]-\infty, 3]$. \radarnuqta{0.75}
+\end{itemize}
+نحسب صورة القيمة المفصلية: $f(3) = |3 - 3| - 2 = -2$.
+جدول التغيرات:
+\begin{center}
+\begin{shakl}
+\begin{tikzpicture}
+  \tkzTabInit[lgt=3,espcl=2.2]{$x$/1, $f(x)$/2}{$-\infty$, $3$, $+\infty$}
+  \tkzTabVar{+/ $+\infty$, -/ $-2$, +/ $+\infty$}
+\end{tikzpicture}
+\end{shakl}
+\end{center}
+\radarnuqta{0.50}
+
+\item \textbf{التمثيل البياني والانسحاب:}
+\begin{enumerate}
+\item لدينا $g(x) = |x|$.
+نلاحظ أن:
+\[
+f(x) = g(x - 3) - 2
+\]
+\tadhkir{منحنى الدالة $x \mapsto g(x - x_0) + y_0$ هو صورة منحنى $g$ بالانسحاب ذي الشعاع $\vec{v}(x_0, y_0)$.}
+إذن، المنحنى $(C_f)$ هو صورة منحنى الدالة المرجعية $g$ بالانسحاب الذي شعاعه:
+\[
+\vec{v}(3, -2) = 3\vec{i} - 2\vec{j} \radarnuqta{1.00}
+\]
+وذروة المنحنى هي النقطة $S(3, -2)$.
+\item \textbf{إنشاء المنحنى $(C_f)$:}
+\begin{masyada}[نقطة الانكسار وزاوية منحنى القيمة المطلقة]
+منحنى دالة القيمة المطلقة $f(x) = |x - 3| - 2$ ليس منحنياً أملساً أو قطعاً مكافئاً!
+المنحنى يتكون بدقة هندسية من نصفي مستقيمين يلتقيان في نقطة انكسار زاوية حادة (نقطة مفصلية) هي النقطة $S(3, -2)$. رسمه كمنحنى مقوس عند الذروة خطأ شائع يحسم عليه المصحح.
+\end{masyada}
+المنحنى يتكون من نصفي مستقيمين يلتقيان عند النقطة $S(3, -2)$:
+\begin{center}
+\begin{shakl}
+\begin{LTR}
+\begin{tikzpicture}[scale=0.85, >=stealth]
+  \draw[step=1cm, gray!25, very thin] (-3.5,-3.5) grid (8.5,4.5);
+  \draw[->, line width=1pt, ramiNavy] (-3.5,0) -- (8.7,0) node[below=2pt] {$x$};
+  \draw[->, line width=1pt, ramiNavy] (0,-3.5) -- (0,4.7) node[left=2pt] {$y$};
+  \node[below left=2pt] at (0,0) {$O$};
+  
+  % المنحنى المرجعي g(x) = |x| متقطع
+  \draw[dashed, line width=1.1pt, ramiTeal] (-3.2, 3.2) -- (0, 0) -- (3.2, 3.2);
+  \node[above, font=\footnotesize, ramiTeal] at (-2.2, 2.5) {$(\mathcal{C}_g): y = |x|$};
+  \fill[ramiTeal] (0,0) circle (2pt);
+
+  % شعاع الانسحاب v = 3i - 2j
+  \draw[->, line width=1.8pt, ramiGold!90!black] (0,0) -- node[midway, below left, font=\scriptsize\bfseries] {$\vec{v} = 3\vec{i}-2\vec{j}$} (3,-2);
+
+  % منحنى الدالة f
+  \draw[line width=1.5pt, ramiNavy] (-1.5, 2.5) -- (3, -2) -- (7.5, 2.5);
+  \node[above right, ramiNavy, font=\bfseries] at (6.8, 1.8) {$(\mathcal{C}_f)$};
+  \fill[ramiRed] (3,-2) circle (2.5pt) node[below=3pt, font=\footnotesize\bfseries] {$S(3,-2)$};
+  \draw[dotted, line width=0.8pt, gray] (3,0) -- (3,-2) -- (0,-2);
+
+  % نقاط التقاطع مع الفواصل
+  \fill[ramiTeal] (1,0) circle (2pt) node[above left=1pt, font=\scriptsize] {$1$};
+  \fill[ramiTeal] (5,0) circle (2pt) node[above right=1pt, font=\scriptsize] {$5$};
+
+  % حل المتراجحة f(x) <= 1
+  \draw[dashed, line width=1pt, ramiRed] (-2.5, 1) -- (8, 1) node[right, font=\footnotesize] {$y = 1$};
+  \fill[ramiRed] (0, 1) circle (2pt) node[above left, font=\scriptsize] {$(0, 1)$};
+  \fill[ramiRed] (6, 1) circle (2pt) node[above right, font=\scriptsize] {$(6, 1)$};
+  \draw[dashed, line width=0.7pt, ramiRed] (6, 1) -- (6, 0);
+  % تظليل مجال الحلول على محور الفواصل [0, 6]
+  \draw[line width=3.5pt, ramiGreen, opacity=0.8] (0, 0) -- (6, 0);
+  \node[below=5pt, font=\scriptsize\bfseries, ramiGreen!80!black] at (3, 0) {\RL{مجال الحل: $[0, 6]$}};
+\end{tikzpicture}
+\end{LTR}
+\end{shakl}
+\end{center}
+\radarnuqta{1.00}
+\end{enumerate}
+
+\item \textbf{حل المعادلات والمتراجحات:}
+\begin{enumerate}
+\item \textbf{حل المعادلة $f(x) = 0$ والتفسير البياني:}
+\[
+f(x) = 0 \iff |x - 3| - 2 = 0 \iff |x - 3| = 2
+\]
+يكافئ:
+\[
+x - 3 = 2 \quad \text{أو} \quad x - 3 = -2 \implies x = 5 \quad \text{أو} \quad x = 1
+\]
+مجموعة الحلول هي: $S = \{1, 5\}$. \radarnuqta{0.50}
+\textbf{التفسير البياني:} حلول المعادلة هي فواصل نقط تقاطع المنحنى $(C_f)$ مع محور الفواصل، وهما النقطتان $(1, 0)$ و $(5, 0)$. \radarnuqta{0.50}
+
+\item \textbf{حل المتراجحة $f(x) \le 1$ بيانيًا وجبريًا:}
+\begin{itemize}
+\item \textbf{جبريًا:}
+\[
+f(x) \le 1 \iff |x - 3| - 2 \le 1 \iff |x - 3| \le 3
+\]
+تكافئ الحصر:
+\[
+-3 \le x - 3 \le 3 \iff 0 \le x \le 6
+\]
+إذن مجموعة الحلول هي المجال: $S = [0, 6]$. \radarnuqta{0.50}
+\item \textbf{بيانيًا:} حلول المتراجحة تمثل فواصل نقط المنحنى $(C_f)$ الواقعة تحت أو على المستقيم الأفقي ذي المعادلة $y = 1$. وبقراءة الإحداثيات نجد أن هذه القطعة من المنحنى ممتدة بين الفاصلتين $x = 0$ و $x = 6$، وهو ما يوافق المجال $[0, 6]$. \radarnuqta{0.50}
+\end{itemize}
+\end{enumerate}
+\end{enumerate}
+\end{hall}
+\end{document}

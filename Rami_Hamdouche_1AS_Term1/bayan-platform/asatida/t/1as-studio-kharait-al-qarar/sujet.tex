@@ -1,0 +1,473 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=1.35cm,headheight=15pt,headsep=8pt,footskip=16pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{needspace}
+
+\providecommand\UseMathForPositioningText{}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\setotherlanguage{english}
+\setmainfont{Amiri}
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.04]{Amiri}
+
+\definecolor{night}{HTML}{15343A}
+\definecolor{signal}{HTML}{087F80}
+\definecolor{sand}{HTML}{F3F5F0}
+\definecolor{edge}{HTML}{C9DCD7}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\linespread{0.98}
+\setlist[enumerate]{itemsep=2pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small خرائط القرار \quad | \quad الدوال المرجعية}
+\fancyhead[L]{\small أولى ثانوي \quad • \quad علوم وتكنولوجيا}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\newcommand{\MapHeader}[2]{%
+  \Needspace{5\baselineskip}%
+  \vspace{5pt}%
+  \begin{tcolorbox}[
+    colback=sand,
+    colframe=edge,
+    boxrule=0.45pt,
+    arc=0pt,
+    left=7pt,right=7pt,top=4pt,bottom=4pt
+  ]
+  {\bfseries\color{night} المحطة #1 \quad / \quad #2}
+  \hfill {\small\color{signal} 05 نقاط}
+  \end{tcolorbox}%
+}
+
+\newenvironment{SolutionFrame}
+  {\begin{tcolorbox}[
+    enhanced,
+    breakable,
+    colback=white,
+    colframe=signal,
+    boxrule=0.55pt,
+    arc=0pt,
+    left=6pt,right=6pt,top=3pt,bottom=3pt,
+    before skip=4pt,after skip=5pt,
+    title={مسار الحل},
+    colbacktitle=signal,
+    coltitle=white,
+    fonttitle=\bfseries
+  ]}
+  {\end{tcolorbox}}
+
+\begin{document}
+
+\begin{tcolorbox}[
+  colback=night,
+  colframe=night,
+  boxrule=0pt,
+  arc=0pt,
+  left=12pt,right=12pt,top=9pt,bottom=9pt
+]
+\color{white}
+{\small سلسلة استدلال \quad / \quad السنة الأولى ثانوي}
+
+\vspace{3pt}
+{\LARGE\bfseries خرائط القرار}
+
+\vspace{2pt}
+{\large أربع محطات بين التخمين والبرهان}
+
+\vspace{3pt}
+مساران يتنافسان، وشيفرة تخفي خطأً، وحديقة لها مجال مقبول، وآلة تترك ثقباً في رسمها.
+\end{tcolorbox}
+
+{\small
+اقرأ كل خريطة بوصفها جزءاً من المعطيات أو أداةً للاستدلال. برّر النتائج، ولا تكتفِ بالقراءة البيانية.
+}
+
+\MapHeader{01}{من يفوز بالمسار؟}
+
+%%EXO points=05 title="من يفوز بالمسار؟" idea="لعبة ترتّب آلتين غير قابلتين للتبديل وتكشف أثر تكرار إحداهما"
+تبدأ لعبة بعدد \(x\) من المجال \([0,1]\). توجد آلتان:
+\[
+A(x)=1-x,\qquad B(x)=x^2.
+\]
+يستعمل كل لاعب الآلتين مرة واحدة: يختار الأول المسار العلوي في الرسم، ويختار الثاني المسار السفلي. يفوز صاحب المخرج الأكبر، ويتعادلان إذا تساوى المخرجان.
+
+\begin{LTR}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node at (0,0.55) {$x$};
+  \node at (2,0.55) {$\square$};
+  \node at (4,0.55) {$\square$};
+  \draw[->,thick,blue] (0.25,0.55) -- (1.65,0.55)
+    node[midway,above] {$A$};
+  \draw[->,thick,blue] (2.35,0.55) -- (3.65,0.55)
+    node[midway,above] {$B$};
+  \node at (0,-0.25) {$x$};
+  \node at (2,-0.25) {$\square$};
+  \node at (4,-0.25) {$\square$};
+  \draw[->,thick,teal] (0.25,-0.25) -- (1.65,-0.25)
+    node[midway,above] {$B$};
+  \draw[->,thick,teal] (2.35,-0.25) -- (3.65,-0.25)
+    node[midway,above] {$A$};
+  \node[right] at (4.4,0.55) {\RL{اللاعب الأول}};
+  \node[right] at (4.4,-0.25) {\RL{اللاعب الثاني}};
+\end{tikzpicture}
+\end{center}
+\end{LTR}
+
+\begin{enumerate}
+  \item بيّن أن مخرج كل آلة يبقى في \([0,1]\) إذا كان مدخلها فيه. ثم اكتب بدلالة \(x\) مخرج كل لاعب.
+  \item من اللاعب الذي لا يخسر أبداً؟ برّر بمقارنة المخرجين، وحدّد متى يحدث التعادل.
+  \item إذا كان \(x=\frac12\)، فهل يكفي معرفة الآلتين المستعملتين دون معرفة ترتيبهما لتحديد المخرج؟ علّل.
+  \item أُريد الحصول على المخرج \(\frac34\). حدّد المدخل الموافق لكل مسار، مع الالتزام بالمجال \([0,1]\).
+  \item خارج اللعبة، تُكرَّر الآلة \(A\) وحدها. ماذا نحصل بعد تطبيقها مرتين متتاليتين على \(x\)؟ وماذا نحصل بعد تطبيقها \(2026\) مرة؟ برّر.
+\end{enumerate}
+%%ENDEXO
+
+\ifdefined\BayanSol
+\begin{SolutionFrame}
+%%SOL
+\begin{enumerate}
+  \item من \(0\leq x\leq1\) نجد \(0\leq1-x\leq1\) و\(0\leq x^2\leq1\). مخرج اللاعب الأول هو
+  \[
+  B(A(x))=(1-x)^2,
+  \]
+  ومخرج الثاني هو
+  \[
+  A(B(x))=1-x^2.
+  \]
+
+  \item الفرق بين مخرج الثاني ومخرج الأول هو
+  \[
+  1-x^2-(1-x)^2=2x(1-x)\geq0.
+  \]
+  إذن اللاعب الثاني لا يخسر. يكون الفرق صفراً عند \(x=0\) أو \(x=1\)، فيحدث التعادل هناك فقط؛ ويفوز الثاني إذا \(0<x<1\).
+
+  \item لا. عند \(x=\frac12\)، مخرج الأول هو \(\frac14\)، ومخرج الثاني هو \(\frac34\). ترتيب الآلتين يغيّر النتيجة.
+
+  \item للمسار العلوي:
+  \[
+  (1-x)^2=\frac34.
+  \]
+  بما أن \(1-x\geq0\)، فإن \(1-x=\frac{\sqrt3}{2}\)، أي \(x=1-\frac{\sqrt3}{2}\)، وهو في المجال المطلوب.
+
+  للمسار السفلي:
+  \[
+  1-x^2=\frac34
+  \quad\Longleftrightarrow\quad
+  x^2=\frac14.
+  \]
+  وبما أن \(x\geq0\)، فالمدخل هو \(x=\frac12\).
+
+  \item \(A(A(x))=1-(1-x)=x\). كل تطبيقين متتاليين يعيدان العدد السابق؛ وبما أن \(2026\) عدد زوجي، فالمخرج بعد \(2026\) تطبيقاً هو \(x\).
+\end{enumerate}
+%%ENDSOL
+\end{SolutionFrame}
+\fi
+
+\MapHeader{02}{الشيفرة والسطر المفقود}
+
+%%EXO points=05 title="الشيفرة والسطر المفقود" idea="فكّ كلمة بالدوال ثم كشف جذر ضائع في حلّ تدعمه قراءة رسم"
+تستعمل شيفرة الحروف الآتية: العدد \(0\) يقابل الحرف ب، والعدد \(\frac14\) يقابل ر، والعدد \(\frac12\) يقابل ه، والعدد \(1\) يقابل ا، والعدد \(2\) يقابل ن.
+
+يُمثّل الرسم جزءاً من منحنى الدالة \(x\mapsto x^2\)، ويُظهر تقاطعه مع المستقيم ذي المعادلة \(y=\frac14\).
+
+\begin{LTR}
+\begin{center}
+\begin{tikzpicture}[x=2cm,y=1.4cm]
+  \draw[->] (-1.15,0) -- (1.2,0) node[right] {$x$};
+  \draw[->] (0,-0.12) -- (0,1.35) node[above] {$y$};
+  \draw[blue,thick,domain=-1.1:1.1,samples=80]
+    plot (\x,{\x*\x});
+  \draw[red] (-1.05,0.25) -- (1.05,0.25);
+  \fill[black] (-0.5,0.25) circle (1.3pt);
+  \fill[black] (0.5,0.25) circle (1.3pt);
+  \draw[dashed,gray] (-0.5,0) -- (-0.5,0.25);
+  \draw[dashed,gray] (0.5,0) -- (0.5,0.25);
+  \node[below] at (-0.5,0) {$-\frac12$};
+  \node[below] at (0.5,0) {$\frac12$};
+  \node[left] at (0,0.25) {$\frac14$};
+  \node[blue,right] at (0.9,0.81) {$y=x^2$};
+  \node[red,right] at (1.05,0.25) {$y=\frac14$};
+\end{tikzpicture}
+\end{center}
+\end{LTR}
+
+\begin{enumerate}
+  \item احسب المخرجات الآتية، ثم استبدل بكل مخرج حرفه واقرأ الحروف وفق الترتيب \(1,2,3,4,5\):
+  \[
+  \begin{aligned}
+  c_1&=2\left(\frac12\right)-1,
+  &c_2&=\left(\frac12\right)^2,
+  &c_3&=\sqrt{\frac14},\\
+  c_4&=\sqrt1,
+  &c_5&=\frac{1}{1/2}.
+  \end{aligned}
+  \]
+  ما الكلمة الناتجة؟
+  \item لحلّ المعادلة \(x^2=\frac14\) على \(\mathbb{R}\)، كتب تلميذ:
+  \[
+  x^2=\frac14
+  \ \overset{(1)}{\Longrightarrow}\
+  \sqrt{x^2}=\frac12
+  \ \overset{(2)}{\Longrightarrow}\
+  x=\frac12.
+  \]
+  أيّ انتقال غير صحيح؟ استخدم الرسم لاكتشاف ما فاته، ثم صحّح الحل جبرياً.
+  \item قارِن بين مجموعة حلول \(x^2=\frac14\) على \(\mathbb{R}\) ومجموعة حلول \(\sqrt{x}=\frac12\). لماذا لا تتطابقان؟
+  \item إذا كان \(0<x<1\)، فأثبت، باستعمال \(x\) وسيطاً، أن \(x^2<\sqrt{x}\).
+\end{enumerate}
+%%ENDEXO
+
+\ifdefined\BayanSol
+\begin{SolutionFrame}
+%%SOL
+\begin{enumerate}
+  \item نجد
+  \[
+  c_1=0,\quad c_2=\frac14,\quad c_3=\frac12,\quad
+  c_4=1,\quad c_5=2.
+  \]
+  الحروف بالترتيب هي ب، ر، ه، ا، ن؛ والكلمة هي «برهان».
+
+  \item الانتقال \((1)\) صحيح، أمّا \((2)\) فغير صحيح: بوجه عام \(\sqrt{x^2}=|x|\)، وليس \(x\). ويُظهر الرسم تقاطعين لا تقاطعاً واحداً. جبرياً:
+  \[
+  x^2=\frac14
+  \quad\Longleftrightarrow\quad
+  \left(x-\frac12\right)\left(x+\frac12\right)=0.
+  \]
+  إذن مجموعة الحلول هي \(\left\{-\frac12,\frac12\right\}\).
+
+  \item في المعادلة الثانية يجب أن يكون \(x\geq0\)، ونحصل على
+  \[
+  \sqrt{x}=\frac12
+  \quad\Longleftrightarrow\quad
+  x=\frac14.
+  \]
+  فمجموعة حلولها هي \(\left\{\frac14\right\}\). الدالتان مختلفتان، والجذر التربيعي غير السالب يعكس التربيع على الأعداد غير السالبة فقط.
+
+  \item بما أن \(0<x<1\)، فإن الضرب في \(x>0\) يعطي \(x^2<x\). كذلك \(0<\sqrt{x}<1\)، ومنه
+  \(x=\sqrt{x}\,\sqrt{x}<\sqrt{x}\). بالتعدّي:
+  \[
+  x^2<x<\sqrt{x}.
+  \]
+\end{enumerate}
+%%ENDSOL
+\end{SolutionFrame}
+\fi
+
+\MapHeader{03}{حديقة على خريطة قرار}
+
+%%EXO points=05 title="حديقة على خريطة قرار" idea="تحويل شرط مساحة إلى مجال مقبول وكشف إسقاط أحد حدّي متراجحة"
+تُخطَّط حديقة مستطيلة محيطها \(20\) متراً. أحد بُعدَيها هو \(x\) متر، ونسمح مؤقتاً بالبُعدين المنعدمين عند دراسة المجال. نرمز لمساحتها بـ\(A(x)\).
+
+يعرض الرسم، للمساعدة، منحنى المساحة مع المستقيم \(y=16\). الوحدات على محور الفواصل بالأمتار وعلى محور التراتيب بالأمتار المربعة.
+
+\begin{LTR}
+\begin{center}
+\begin{tikzpicture}[x=0.65cm,y=0.055cm]
+  \draw[->] (-0.4,0) -- (10.8,0) node[right] {$x$};
+  \draw[->] (0,-2) -- (0,28) node[above] {$y$};
+  \draw[blue,thick,domain=0:10,samples=100]
+    plot (\x,{10*\x-\x*\x});
+  \draw[red] (0,16) -- (10,16);
+  \draw[dashed,gray] (2,0) -- (2,16);
+  \draw[dashed,gray] (8,0) -- (8,16);
+  \draw[dashed,gray] (5,0) -- (5,25);
+  \fill[black] (2,16) circle (1.3pt);
+  \fill[black] (8,16) circle (1.3pt);
+  \fill[black] (5,25) circle (1.3pt);
+  \node[below] at (2,0) {$2$};
+  \node[below] at (5,0) {$5$};
+  \node[below] at (8,0) {$8$};
+  \node[below] at (10,0) {$10$};
+  \node[left] at (0,16) {$16$};
+  \node[left] at (0,25) {$25$};
+  \node[red,right] at (10,16) {$y=16$};
+\end{tikzpicture}
+\end{center}
+\end{LTR}
+
+\begin{enumerate}
+  \item عيّن مجال \(x\)، ثم أثبت أن
+  \[
+  A(x)=x(10-x)=25-(x-5)^2.
+  \]
+  انطلاقاً من منحنى الدالة \(t\mapsto t^2\)، صف التحويلات التي تعطي منحنى الدالة \(x\mapsto25-(x-5)^2\).
+  \item يقتضي المشروع مساحة لا تقلّ عن \(16\) متراً مربعاً. خمّن من الرسم قيم \(x\) المقبولة، ثم أثبت جوابك بحلّ المتراجحة \(A(x)\geq16\).
+  \item قال تلميذ: «من \((x-5)^2\leq9\) نستنتج \(x-5\leq3\)، إذن كل \(x\) من \([0,8]\) مقبول». حدّد موضع الخلل، وقدّم قيمة من المجال الذي اقترحه لا تفي بالشرط.
+  \item أضيف شرط تنظيمي: البعد المسمّى \(x\) لا يتجاوز البعد الآخر. ما المجال الجديد للقيم المقبولة؟
+  \item ما أكبر مساحة يمكن الحصول عليها ضمن الشرطين؟ عيّن بُعدَي الحديقة عندها.
+\end{enumerate}
+%%ENDEXO
+
+\ifdefined\BayanSol
+\begin{SolutionFrame}
+%%SOL
+\begin{enumerate}
+  \item إذا كان البعد الآخر \(y\)، فإن \(2(x+y)=20\)، أي \(y=10-x\). مع السماح بانعدام البُعدين حدّياً يكون \(0\leq x\leq10\). وبالتوسيع:
+  \[
+  A(x)=x(10-x)=10x-x^2=25-(x-5)^2.
+  \]
+  نعكس منحنى \(t\mapsto t^2\) بالنسبة إلى محور الفواصل، ثم ننسحب بالمنحنى الناتج وفق الشعاع ذي المركبتين \((5,25)\). جزء المنحنى الموافق للحديقة هو ما فواصل نقاطه في \([0,10]\).
+
+  \item يوحي الرسم بالمجال \([2,8]\). وللبرهان:
+  \[
+  \begin{aligned}
+  A(x)\geq16
+  &\Longleftrightarrow 25-(x-5)^2\geq16\\
+  &\Longleftrightarrow (x-5)^2\leq9\\
+  &\Longleftrightarrow -3\leq x-5\leq3\\
+  &\Longleftrightarrow 2\leq x\leq8.
+  \end{aligned}
+  \]
+  وهذا المجال محتوى في \([0,10]\).
+
+  \item الاستنتاج \(x-5\leq3\) صحيح لكنه غير كافٍ: أهمل التلميذ الحدّ الآخر \(x-5\geq-3\). مثلاً \(x=1\) ينتمي إلى \([0,8]\)، لكن \(A(1)=9<16\).
+
+  \item الشرط الإضافي هو \(x\leq10-x\)، أي \(x\leq5\). بالتقاطع مع \([2,8]\) نجد المجال الجديد \([2,5]\).
+
+  \item لكل \(x\)، لدينا \((x-5)^2\geq0\)، ومنه \(A(x)\leq25\). تتحقق المساواة عند \(x=5\)، وهو مقبول؛ عندئذ البعد الآخر \(5\) أيضاً. المساحة الكبرى \(25\) متراً مربعاً.
+\end{enumerate}
+%%ENDSOL
+\end{SolutionFrame}
+\fi
+
+\MapHeader{04}{الثقب الذي لا يُختزل}
+
+%%EXO points=05 title="الثقب الذي لا يُختزل" idea="تركيب آلة تناظرية مع المقلوب يكشف ثقباً ضائعاً وقيمتين مستحيلتين للمخرج"
+تعمل آلة من مرحلتين: تحسب أولاً
+\[
+f(x)=\frac{2x+1}{x+1},
+\]
+ثم تحسب مقلوب الناتج. نرمز للمخرج النهائي بـ\(g(x)\).
+
+الرسم أدناه يمثّل منحنى \(g\). الدائرة الفارغة تشير إلى نقطة غير منتمية إليه، والخطان المتقطّعان دليلا إنشاء.
+
+\begin{LTR}
+\begin{center}
+\begin{tikzpicture}[x=1.7cm,y=0.75cm]
+  \draw[dashed,gray] (-0.5,-1.35) -- (-0.5,2.35);
+  \draw[dashed,gray] (-2,0.5) -- (2,0.5);
+  \draw[->] (-2.1,0) -- (2.2,0) node[right] {$x$};
+  \draw[->] (0,-1.45) -- (0,2.5) node[above] {$y$};
+  \draw[blue,thick,domain=-2:-0.65,samples=100]
+    plot (\x,{0.5+1/(4*(\x+0.5))});
+  \draw[blue,thick,domain=-0.35:2,samples=100]
+    plot (\x,{0.5+1/(4*(\x+0.5))});
+  \fill[white] (-1,0) circle (2.5pt);
+  \draw[black,thick] (-1,0) circle (2.5pt);
+  \fill[black] (0,1) circle (1.4pt);
+  \node[below] at (-1,0) {$-1$};
+  \node[below] at (-0.5,0) {$-\frac12$};
+  \node[right] at (0,0.5) {$\frac12$};
+  \node[right] at (0,1) {$1$};
+  \draw[->,gray] (-1.5,1.15) -- (-1.04,0.14);
+  \node[above] at (-1.55,1.15) {\RL{نقطة محذوفة}};
+\end{tikzpicture}
+\end{center}
+\end{LTR}
+
+\begin{enumerate}
+  \item عيّن مجموعة تعريف الآلة المركّبة \(g\). لماذا لا يكفي اشتراط \(x\ne-1\) وحده؟
+  \item أثبت، لكل \(x\) من مجموعة تعريف \(g\)، أن
+  \[
+  g(x)=\frac{x+1}{2x+1}
+  =\frac12+\frac{1}{4\left(x+\frac12\right)}.
+  \]
+  صف كيف نحصل على منحنى العبارة الأخيرة انطلاقاً من منحنى \(x\mapsto1/x\)، ثم بيّن التعديل اللازم للحصول على منحنى الآلة \(g\).
+  \item يقترح تلميذ استعمال العبارة المبسّطة عند \(x=-1\)، فيجد المخرج \(0\). لماذا لا يكون ذلك مخرجاً للآلة الأصلية؟ اربط جوابك بالنقطة الفارغة في الرسم.
+  \item أثبت أن \(g\) متناقصة تماماً على كلٍّ من المجالات
+  \[
+  ]-\infty,-1[,\qquad ]-1,-\tfrac12[,\qquad
+  ]-\tfrac12,+\infty[.
+  \]
+  هل هي متناقصة تماماً على مجموعة تعريفها كلها؟ برّر بمثال عند الحاجة.
+  \item حلّ المعادلة \(g(x)=m\) حسب العدد الحقيقي \(m\). استنتج العددين اللذين لا يمكن أن يظهر أيٌّ منهما مخرجاً للآلة.
+\end{enumerate}
+%%ENDEXO
+
+\ifdefined\BayanSol
+\begin{SolutionFrame}
+%%SOL
+\begin{enumerate}
+  \item يجب أن يكون \(x+1\ne0\) لتعريف \(f(x)\)، وأن يكون \(f(x)\ne0\) لأخذ مقلوبه. وبما أن \(f(x)=0\) يكافئ \(2x+1=0\) عندما \(x\ne-1\)، فإن
+  \[
+  D_g=\mathbb{R}\setminus\left\{-1,-\frac12\right\}.
+  \]
+  استبعاد \(-1\) وحده يترك المدخل \(-\frac12\)، الذي يجعل ناتج المرحلة الأولى صفراً ولا مقلوب له.
+
+  \item على \(D_g\):
+  \[
+  g(x)=\frac{1}{f(x)}
+  =\frac{x+1}{2x+1}
+  =\frac12+\frac{1}{2(2x+1)}
+  =\frac12+\frac{1}{4\left(x+\frac12\right)}.
+  \]
+  ننطلق من منحنى \(x\mapsto1/x\)، ونضرب تراتيب نقاطه في \(\frac14\)، فنحصل على منحنى \(x\mapsto1/(4x)\). ثم ننسحب به وفق الشعاع ذي المركبتين \(\left(-\frac12,\frac12\right)\).
+
+  المنحنى الناتج من العبارة الأخيرة يتضمن النقطة \((-1,0)\)، لكن يجب حذفها لأن \(-1\notin D_g\).
+
+  \item عند \(x=-1\) تكون المرحلة الأولى \(f(-1)\) غير معرّفة؛ لذلك لا تصل الآلة إلى مرحلة أخذ المقلوب. التعويض في عبارة تساوي \(g\) على \(D_g\) لا يضيف مدخلاً إلى مجموعة تعريفها. تمثّل الدائرة الفارغة النقطة \((-1,0)\) المحذوفة.
+
+  \item إذا كان \(u<v\) من مجموعة التعريف وينتميان إلى الجانب نفسه من \(-\frac12\)، فإن
+  \[
+  g(v)-g(u)
+  =\frac{u-v}{4\left(u+\frac12\right)\left(v+\frac12\right)}<0.
+  \]
+  البسط سالب والمقام موجب، ولذلك تتناقص \(g\) تماماً على كل مجال من المجالات الثلاثة المذكورة.
+
+  لكنها ليست متناقصة على مجموعة تعريفها كلها: فمثلاً
+  \[
+  -2<0,\qquad g(-2)=\frac13<1=g(0).
+  \]
+  وقد كان التناقص التام يقتضي عكس ترتيب الصورتين.
+
+  \item لكل \(x\in D_g\):
+  \[
+  g(x)=m
+  \quad\Longleftrightarrow\quad
+  x+1=m(2x+1)
+  \quad\Longleftrightarrow\quad
+  (2m-1)x=1-m.
+  \]
+  إذا \(m=\frac12\)، نحصل على \(0=\frac12\)، فلا حل.
+
+  إذا \(m\ne\frac12\)، فالمرشّح الوحيد هو
+  \[
+  x=\frac{1-m}{2m-1}.
+  \]
+  وعنده
+  \[
+  x+1=\frac{m}{2m-1},
+  \qquad
+  2x+1=\frac{1}{2m-1}.
+  \]
+  إذن يكون هذا المرشّح في \(D_g\) إذا وفقط إذا \(m\ne0\). وعليه:
+  \[
+  \begin{cases}
+  \text{لا حل} & \text{إذا }m=0\text{ أو }m=\frac12,\\[2pt]
+  x=\dfrac{1-m}{2m-1} & \text{في باقي الحالات}.
+  \end{cases}
+  \]
+  العددان المستحيلان هما \(0\) و\(\frac12\).
+\end{enumerate}
+%%ENDSOL
+\end{SolutionFrame}
+\fi
+
+\end{document}

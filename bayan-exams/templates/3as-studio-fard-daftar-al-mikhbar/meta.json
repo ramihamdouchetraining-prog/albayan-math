@@ -1,0 +1,22 @@
+{
+  "lang": "ar",
+  "difficulty": 2,
+  "design": "moderne",
+  "duration": "ساعة ونصف",
+  "id": "3as-studio-fard-daftar-al-mikhbar",
+  "title": "فرض الفصل الأول — دفتر المخبر: الدالة الأسية والتبريد",
+  "level": "3AS",
+  "stream": "علوم تجريبية",
+  "term": 1,
+  "type": "فرض",
+  "chapters": [
+    "الدالة الأسية",
+    "المعادلات التفاضلية"
+  ],
+  "summary": "بهوية دفتر مخبر: معادلات ومتراجحات أسية دون لوغاريتم، دالة بدالة مساعدة ومماس يوازي المقارب، ونموذج تبريد يُقرأ من منحناه.",
+  "open": true,
+  "main": "sujet.tex",
+  "engine": "xelatex",
+  "reviewed": true,
+  "corrigeToggle": "\\def\\BayanSol{1}"
+}

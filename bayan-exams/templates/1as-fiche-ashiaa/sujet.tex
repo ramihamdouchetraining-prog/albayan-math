@@ -1,0 +1,62 @@
+% مكتبة البيان للمواضيع — ملخص درس — صرّف بـ XeLaTeX
+\documentclass[fiche]{bayan-exam}
+\theme[E9A93B]{0E7C86}
+
+\enseignant{.............................}
+\niveau{1 ج م علوم وتكنولوجيا}
+\axe{المنحى، الاتجاه، الطويلة، والمركبات في معلم}
+\titre{الأشعة والمعالم}
+
+\begin{document}
+\entete
+
+\cotecote{0.6}{%
+\begin{definition}[الشعاع]
+الشعاع $\vect{AB}$ ($A\neq B$) يتميّز بـ:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{المنحى}: منحى المستقيم $(AB)$؛
+  \item \textbf{الاتجاه}: من $A$ إلى $B$؛
+  \item \textbf{الطويلة}: الطول $AB$، ونرمز لها $\left\|\vect{AB}\right\|$.
+\end{itemize}
+$\vect{AB}=\vect{CD}$ معناه $ABDC$ متوازي أضلاع.
+\end{definition}}{%
+\begin{LTR}\begin{tikzpicture}[scale=0.75]
+  \fill[bxmain!8] (0,0)--(3,1)--(4,3)--(1,2)--cycle;
+  \draw[very thick,bxmain,-{Stealth}] (0,0)--(3,1); \draw[very thick,bxmain,-{Stealth}] (1,2)--(4,3);
+  \draw[dashed] (0,0)--(1,2) (3,1)--(4,3);
+  \node[below left] at (0,0){$A$}; \node[below right] at (3,1){$B$};
+  \node[above left] at (1,2){$C$}; \node[above right] at (4,3){$D$};
+\end{tikzpicture}\end{LTR}}
+
+\begin{propriete}[علاقة شال]
+من أجل كل النقط $A$ ، $B$ ، $C$: \quad $\vect{AB}+\vect{BC}=\vect{AC}$.
+\end{propriete}
+
+\begin{propriete}[قاعدة متوازي الأضلاع]
+$\vect{AB}+\vect{AD}=\vect{AC}$ إذا وفقط إذا كان $ABCD$ متوازي أضلاع.
+\end{propriete}
+
+\partie{في معلم $\repere$}
+\begin{center}\renewcommand\arraystretch{1.7}
+\begin{tabular}{|l|l|}\hline
+\rowcolor{bxmain!12}المفهوم & الدستور\\\hline
+مركبتا $\vect{AB}$ & $\left(x_B-x_A\,;\,y_B-y_A\right)$\\\hline
+منتصف $[AB]$ & $I\left(\dfrac{x_A+x_B}2\,;\,\dfrac{y_A+y_B}2\right)$\\\hline
+الطول (معلم متعامد ومتجانس) & $AB=\sqrt{\left(x_B-x_A\right)^2+\left(y_B-y_A\right)^2}$\\\hline
+$\vec u(x;y)$ و $\vec v(x';y')$ لهما نفس المنحى & $\det(\vec u,\vec v)=xy'-x'y=0$\\\hline
+\end{tabular}
+\end{center}
+
+\begin{methode}[إثبات استقامية ثلاث نقط]
+نحسب $\vect{AB}$ و $\vect{AC}$، فإذا كان $\det\left(\vect{AB},\vect{AC}\right)=0$ فالنقط $A$ ، $B$ ، $C$ على استقامة واحدة.
+\end{methode}
+\begin{exemple}
+$A(1;2)$ ، $B(3;-1)$ ، $C(5;-4)$: \ $\vect{AB}(2;-3)$ ، $\vect{AC}(4;-6)$ ، $\det=-12+12=0$: على استقامة واحدة.
+\end{exemple}
+
+\begin{remarque}
+في الكتاب المدرسي الجزائري: \textbf{المنحى} يقابل \textit{direction}، و\textbf{الاتجاه} يقابل \textit{sens}، و\textbf{الطويلة} تقابل \textit{norme}.
+\end{remarque}
+
+\finsujet
+\end{document}

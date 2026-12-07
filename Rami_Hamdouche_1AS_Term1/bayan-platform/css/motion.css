@@ -1,0 +1,170 @@
+/* =====================================================================
+   منصة البيان — الكتب ثلاثية الأبعاد، بطاقة الكتاب المجاني، والحركة
+   ===================================================================== */
+@property --p { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --fbp { syntax: '<number>'; inherits: true; initial-value: 0; }
+:root { --spring: cubic-bezier(.2, .8, .2, 1); }
+
+/* ---------------- الكتاب ثلاثي الأبعاد ---------------- */
+.book3d {
+  --w: 150px; --h: 212px; --d: 24px; --ry0: 26deg; --rx0: 6deg;
+  position: relative; display: block; flex: none; width: var(--w); height: var(--h);
+  transform-style: preserve-3d;
+  transform: perspective(1200px) rotateX(calc(var(--rx0) + var(--tx, 0deg))) rotateY(calc(var(--ry0) + var(--ty, 0deg)));
+  left: 0; scale: 1; transition: transform .6s var(--spring), left .9s var(--spring), scale .9s var(--spring);
+}
+.book3d.tilting { transition: transform .12s linear; }
+.book3d > span { position: absolute; display: block; backface-visibility: hidden; }
+.b3-cover { inset: 0; transform: translateZ(calc(var(--d) / 2)); transform-origin: 100% 50%; transform-style: preserve-3d; transition: transform 1s var(--spring); border-radius: 3px 2px 2px 3px; }
+.b3-cover img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; backface-visibility: hidden; }
+/* ثنية الكعب على اليمين (كتاب عربي) ولمعة تعبر الغلاف */
+.b3-cover::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+  background: linear-gradient(270deg, rgba(0,0,0,.35) 0, rgba(255,255,255,.25) 4px, rgba(0,0,0,.12) 9px, transparent 16px); backface-visibility: hidden; }
+.b3-cover::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2; backface-visibility: hidden;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.42) 48%, rgba(255,255,255,.1) 54%, transparent 62%) no-repeat;
+  background-size: 260% 100%; background-position: 160% 0; animation: shine 6s 1.2s ease-in-out infinite; }
+@keyframes shine { 0%, 62% { background-position: 160% 0; } 100% { background-position: -70% 0; } }
+.b3-endpaper { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 2px; transform: rotateY(180deg); backface-visibility: hidden; border-radius: inherit;
+  background: linear-gradient(135deg, #f7efdc, #ead9b4); color: #0B2545; font-family: var(--head); padding: 10px; }
+.b3-endpaper b { font-size: 22px; color: #b07a17; } .b3-endpaper small { font-size: 11px; opacity: .8; }
+.b3-back { inset: 0; transform: translateZ(calc(var(--d) / -2)) rotateY(180deg); background: #0B2545; border-radius: 3px; box-shadow: 0 0 0 1px rgba(233,169,59,.3) inset; }
+/* حافة الأوراق على اليسار */
+.b3-pages { top: 3px; bottom: 3px; left: calc(var(--d) / -2); width: var(--d); transform: rotateY(-90deg);
+  background: linear-gradient(90deg, rgba(0,0,0,.18), transparent 30%, transparent 70%, rgba(0,0,0,.14)), repeating-linear-gradient(90deg, #fbf7ee 0 1px, #ddd4c1 1px 2px); }
+.b3-spine { top: 0; bottom: 0; left: calc(var(--w) - var(--d) / 2); width: var(--d); transform: rotateY(90deg);
+  background: linear-gradient(90deg, #071a33, #12345f 45%, #0B2545); display: grid; place-items: center; border-block: 2px solid #E9A93B; }
+.b3-spine b { writing-mode: vertical-rl; color: #E9A93B; font: 700 calc(var(--d) * .5)/1 var(--head); letter-spacing: 1px; }
+/* أوراق تتقلّب أثناء التحميل */
+.b3-leaves { inset: 2px 3px 2px 0; transform: translateZ(calc(var(--d) / 2 - 1px)); transform-style: preserve-3d; opacity: 0; transition: opacity .3s; backface-visibility: visible !important; }
+.b3-leaves i { position: absolute; inset: 0; border-radius: 2px; transform-origin: 100% 50%; backface-visibility: visible;
+  background: repeating-linear-gradient(180deg, transparent 0 14px, rgba(11,37,69,.14) 14px 15px) 14px 20px / calc(100% - 28px) calc(100% - 40px) no-repeat, linear-gradient(90deg, #f1eadb, #fffdf7 30%); box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
+
+/* ---------------- بطاقة الكتاب المجاني ---------------- */
+.freebook { --fbp: 0; position: relative; display: grid; grid-template-columns: auto 1fr; gap: 26px; align-items: center; margin: 22px 0;
+  padding: 26px 28px; border-radius: var(--r-3); color: #fff; overflow: hidden; isolation: isolate;
+  background: radial-gradient(90% 120% at 100% 0%, rgba(233,169,59,.28), transparent 55%), radial-gradient(120% 140% at 0% 100%, rgba(14,124,134,.5), transparent 55%), linear-gradient(155deg, var(--hero-1), var(--hero-2));
+  border: 1px solid rgba(233,169,59,.5); box-shadow: var(--shadow-2); }
+.freebook::before { content: ""; position: absolute; inset: 0; background: var(--pattern-hero); background-size: 320px; opacity: .7; z-index: -1; }
+.fb-stage { position: relative; padding: 10px 26px 26px; perspective: 1200px; }
+.fb-stage .book3d { animation: bookFloat 6s ease-in-out infinite; }
+.fb-shadow { position: absolute; left: 50%; bottom: 6px; width: 150px; height: 18px; margin-left: -75px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.45), transparent); filter: blur(2px); animation: shadowFloat 6s ease-in-out infinite; z-index: -1; }
+@keyframes bookFloat { 50% { translate: 0 -10px; } }
+@keyframes shadowFloat { 50% { transform: scale(.82); opacity: .7; } }
+.fb-ribbon { position: absolute; top: 0; inset-inline-end: 4px; z-index: 3; background: linear-gradient(180deg, #F4C66A, #E9A93B); color: #0B2545; font: 700 15px/1 var(--head);
+  padding: 9px 14px 14px; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); box-shadow: 0 6px 14px rgba(0,0,0,.25); animation: ribbon 3.2s ease-in-out infinite; transform-origin: 50% 0; }
+@keyframes ribbon { 50% { transform: rotate(-4deg); } }
+.fb-body { min-width: 0; display: grid; gap: 8px; }
+.fb-kick { margin: 0; color: #F4C66A; font-weight: 700; font-size: 14px; }
+.freebook h2 { color: #fff; margin: 0; font-size: clamp(22px, 4.4vw, 30px); line-height: 1.45; }
+.fb-txt { margin: 0; color: rgba(255,255,255,.86); line-height: 1.9; }
+.fb-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 4px 0; }
+.fb-facts li { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 6px 14px; text-align: center; }
+.fb-facts b { display: block; font: 700 22px/1.2 var(--head); color: #F4C66A; font-variant-numeric: tabular-nums; direction: ltr; }
+.fb-facts small { font-size: 12px; opacity: .85; }
+.fb-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; }
+.freebook .btn:not(.gold) { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.22); color: #fff; }
+.freebook .btn.ghost { background: transparent; border-color: transparent; color: rgba(255,255,255,.8); }
+.fb-dl { position: relative; overflow: hidden; min-height: 54px; padding-inline: 20px; font-size: 17px; animation: glow 2.8s ease-in-out infinite; }
+@keyframes glow { 50% { box-shadow: 0 4px 26px rgba(244,198,106,.6), 0 0 0 4px rgba(244,198,106,.18); } }
+.fb-ico { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(11,37,69,.12); animation: nudge 2.8s ease-in-out infinite; }
+@keyframes nudge { 0%, 70%, 100% { transform: none; } 80% { transform: translateY(3px); } 90% { transform: translateY(-1px); } }
+.fb-size { font-weight: 600; opacity: .7; font-size: 12px; direction: ltr; }
+.fb-prog { position: absolute; inset: auto 0 0 0; height: 4px; background: rgba(11,37,69,.15); opacity: 0; transition: opacity .3s; }
+.fb-prog i { display: block; height: 100%; width: calc(var(--fbp) * 100%); margin-inline-start: 0; background: #0B2545; transition: width .2s linear; }
+.fb-note { margin: 0; font-size: 13px; color: rgba(255,255,255,.72); }
+.freebook.had .fb-note { color: #9be3d6; }
+
+/* التحميل: الكتاب ينفتح وأوراقه تتقلّب */
+.freebook.loading { cursor: progress; }
+.freebook.loading .fb-dl { animation: none; }
+.freebook.loading .fb-prog { opacity: 1; }
+.freebook.loading .fb-ico { animation: spin 1s linear infinite; }
+.freebook.loading .fb-stage .book3d { animation-play-state: paused; --ry0: 8deg; --rx0: 10deg; left: calc(var(--w) * -.36); scale: .6; }
+.freebook.done .fb-stage .book3d { transition-delay: 0s, .5s, .5s; }
+.freebook.loading .fb-ribbon { opacity: 0; } .fb-ribbon { transition: opacity .4s; }
+.freebook.loading .b3-cover, .freebook.done .b3-cover { transform: translateZ(calc(var(--d) / 2)) rotateY(150deg); }
+.freebook.loading .b3-leaves { opacity: 1; }
+.freebook.loading .b3-leaves i { animation: leaf 1.1s ease-in-out infinite; }
+.freebook.loading .b3-leaves i:nth-child(2) { animation-delay: .36s; } .freebook.loading .b3-leaves i:nth-child(3) { animation-delay: .72s; }
+@keyframes leaf { 0% { transform: rotateY(0); } 60%, 100% { transform: rotateY(165deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+.freebook.done .b3-cover { animation: closeBook 1.4s .5s var(--spring) forwards; }
+@keyframes closeBook { to { transform: translateZ(calc(var(--d) / 2)); } }
+.freebook.done .fb-stage .book3d { animation: hop .9s 1.6s var(--spring), bookFloat 6s 2.5s ease-in-out infinite; }
+@keyframes hop { 40% { translate: 0 -26px; } 100% { translate: 0 0; } }
+.fb-burst { position: absolute; left: 50%; top: 45%; width: 0; height: 0; z-index: 4; pointer-events: none; }
+.fb-burst i { position: absolute; font: 700 20px/1 var(--head); color: #F4C66A; font-style: normal; direction: ltr; white-space: nowrap; text-shadow: 0 2px 8px rgba(0,0,0,.3); animation: fly var(--t) var(--spring) forwards; }
+@keyframes fly { from { transform: translate(-50%, -50%) scale(.3); opacity: 1; } 70% { opacity: 1; } to { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--r)) scale(1.1); opacity: 0; } }
+
+/* النسخة المختصرة في لوحة البكالوريا */
+.freebook.compact { gap: 18px; padding: 18px 20px; margin: 16px 0 6px; }
+.freebook.compact .book3d { --w: 104px; --h: 147px; --d: 18px; }
+.freebook.compact .fb-stage { padding: 8px 16px 20px; }
+.freebook.compact .fb-shadow { width: 110px; margin-left: -55px; }
+.freebook.compact h2 { font-size: 22px; }
+.freebook.compact .fb-txt { font-size: 14px; line-height: 1.8; }
+.freebook.compact .fb-dl { font-size: 15px; min-height: 48px; }
+@media (max-width: 620px) {
+  .freebook { grid-template-columns: 1fr; text-align: center; justify-items: center; padding: 22px 18px; }
+  .fb-stage { padding-bottom: 22px; } .fb-actions, .fb-facts { justify-content: center; }
+  .freebook.compact { grid-template-columns: auto 1fr; text-align: start; justify-items: stretch; }
+  .freebook.compact .book3d { --w: 84px; --h: 119px; --d: 14px; }
+  .freebook.compact .fb-stage { padding: 4px 6px 16px; } .freebook.compact .fb-ribbon { font-size: 12px; padding: 6px 9px 11px; }
+  .freebook.compact .fb-actions { justify-content: flex-start; } .freebook.compact .fb-actions .btn.ghost { display: none; }
+}
+@media (max-width: 400px) { .freebook.compact { grid-template-columns: 1fr; text-align: center; justify-items: center; } .freebook.compact .fb-actions { justify-content: center; } }
+
+/* أغلفة البطاقات في الصفحة الرئيسية */
+.level .book3d { --w: 116px; --h: 164px; --d: 16px; --ry0: 20deg; --rx0: 4deg; margin: 4px 6px 10px; }
+.level:hover .book3d:not(.tilting) { --ry0: 32deg; --rx0: 8deg; }
+.level .book3d img { width: 100%; height: 100%; transform: none; box-shadow: none; border-radius: inherit; aspect-ratio: auto; }
+@media (max-width: 420px) { .level .book3d { --w: 100px; --h: 142px; } }
+
+/* روابط صفحات الكتاب في خطة المراجعة */
+.pglink { display: inline-flex; align-items: center; gap: 2px; color: inherit; font-weight: 700; text-decoration: none; border-bottom: 2px solid color-mix(in srgb, var(--gold) 70%, transparent); padding: 0 2px; border-radius: 3px; transition: background .15s, color .15s; }
+.pglink i { font-style: normal; font-size: .75em; opacity: .7; transition: transform .2s var(--spring); }
+.pglink:hover { background: color-mix(in srgb, var(--gold) 18%, transparent); }
+.pglink:hover i { transform: translate(-2px, -2px); opacity: 1; }
+
+/* ======================= الحركة (عند تفعيل motion.js) ======================= */
+.mo .rv:not(.in) { opacity: 0; }
+.mo .rv.in { animation: rvUp .62s calc(var(--i, 0) * 55ms) var(--spring) backwards; }
+@keyframes rvUp { from { opacity: 0; transform: translateY(18px) scale(.985); } }
+.mo .opt.rv.in { animation-name: rvSide; animation-duration: .45s; }
+@keyframes rvSide { from { opacity: 0; transform: translateX(-14px); } }
+.mo h2.sec.rv.in::after { animation: lineIn .9s .15s var(--spring) backwards; transform-origin: 100% 50%; }
+@keyframes lineIn { from { transform: scaleX(0); } }
+
+/* حلقات وأشرطة تمتلئ */
+.mo .ring { animation: ringIn 1.5s .15s var(--spring) backwards; }
+@keyframes ringIn { from { --p: 0; } }
+.mo .bigbar i, .mo .mbar span { animation: barIn 1.2s .25s var(--spring) backwards; transform-origin: 100% 50%; }
+@keyframes barIn { from { transform: scaleX(0); } }
+.mo .result .ring { box-shadow: 0 0 0 0 rgba(244,198,106,.0); animation: ringIn 1.6s .2s var(--spring) backwards, ringPulse 2.6s 1.8s ease-out 2; }
+@keyframes ringPulse { 0% { box-shadow: 0 0 0 0 rgba(244,198,106,.45); } 100% { box-shadow: 0 0 0 26px rgba(244,198,106,0); } }
+
+/* الميل ثلاثي الأبعاد للبطاقات + لمعة تتبع المؤشر */
+.mo .tilt:not(.book3d).tilting { transform: perspective(900px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)) translateY(-3px); transition: transform .12s linear, box-shadow .2s; box-shadow: var(--shadow-2); }
+.mo .tilt:not(.book3d)::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--gold) 16%, transparent), transparent 45%); }
+.mo .tilt.tilting::after { opacity: 1; }
+
+/* رموز رياضية سابحة في الواجهات */
+.glyphs { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.glyphs i { position: absolute; left: var(--x); top: var(--y); font: 600 var(--s)/1 var(--head); font-style: normal; color: #F4C66A; opacity: .12; direction: ltr; white-space: nowrap;
+  animation: drift var(--d) var(--dl) ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translate(0, 0) rotate(var(--rot)); } to { transform: translate(14px, -22px) rotate(calc(var(--rot) * -1)); opacity: .2; } }
+
+/* موجة اللمس */
+.mo .btn, .mo .opt, .mo .chiplink { position: relative; overflow: hidden; }
+.rip { position: absolute; border-radius: 50%; pointer-events: none; background: currentColor; opacity: .16; transform: scale(0); animation: rip .62s ease-out forwards; }
+@keyframes rip { to { transform: scale(1); opacity: 0; } }
+
+/* انتقال الشاشات */
+.mo main > .hero, .mo main > .result, .mo main > .qcard { animation: viewIn .5s var(--spring) backwards; }
+@keyframes viewIn { from { opacity: 0; transform: translateY(10px) scale(.99); filter: blur(3px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .book3d { transform: perspective(1200px) rotateY(18deg); }
+  .b3-cover::after, .fb-ribbon, .fb-dl, .fb-ico, .glyphs { animation: none !important; }
+}

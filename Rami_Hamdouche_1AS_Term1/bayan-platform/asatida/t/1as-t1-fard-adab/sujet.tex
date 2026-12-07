@@ -1,0 +1,73 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[classique]{bayan-exam}
+\theme[AB47BC]{311B92}
+
+\etablissement{..............................}
+\enseignant{أستاذ المادة}
+\anneescolaire{2027/2026}
+\niveau{السنة الأولى ثانوي — جذع مشترك آداب}
+\duree{ساعة واحدة}
+\titre{الفرض الأول للفصل الأول في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{exercice}[10][مجموعات الأعداد والحساب]
+\begin{questions}
+  \item انقل الجدول ثم ضع العلامة $\times$ في الخانة المناسبة لكل عدد:
+  \begin{center}
+  \begin{tabular}{|c|c|c|c|c|c|}
+  \hline
+  العدد & $\mathbb{N}$ & $\mathbb{Z}$ & $\mathbb{D}$ & $\mathbb{Q}$ & $\mathbb{R}$\\ \hline
+  $-7$ & & & & & \\ \hline
+  $\sqrt{16}$ & & & & & \\ \hline
+  $0{,}25$ & & & & & \\ \hline
+  $\dfrac13$ & & & & & \\ \hline
+  $\pi$ & & & & & \\ \hline
+  \end{tabular}
+  \end{center}
+  \item احسب واكتب النتيجة على شكل كسر غير قابل للاختزال: \quad $A=\dfrac23+\dfrac56\times\dfrac45$.
+  \item احسب: \quad $B=\dfrac{2^3\times2^{-1}}{4}$.
+  \item اكتب الكتابة العلمية للعدد $C=0{,}000045$.
+\end{questions}
+\begin{solution}
+  \khatwa{التصنيف:}
+  $-7\in\mathbb{Z}$ (وبالتالي في $\mathbb{D},\mathbb{Q},\mathbb{R}$) وليس في $\mathbb{N}$. \pts{0.75}\\
+  $\sqrt{16}=4\in\mathbb{N}$ (وفي كل المجموعات). \pts{0.75}\\
+  $0{,}25=\dfrac{25}{100}\in\mathbb{D}$ (وفي $\mathbb{Q},\mathbb{R}$). \pts{0.75}\\
+  $\dfrac13\in\mathbb{Q}$ وليس عشرياً، وهو في $\mathbb{R}$. \pts{0.75}\\
+  $\pi\in\mathbb{R}$ فقط (عدد غير ناطق). \pts{1}
+  \khatwa{حساب $A$ (الضرب قبل الجمع):}
+  $A=\dfrac23+\dfrac{20}{30}=\dfrac23+\dfrac23=\dfrac43$ \pts{2}
+  \khatwa{حساب $B$:}
+  $B=\dfrac{2^{2}}{2^{2}}=1$ \pts{2}
+  \khatwa{الكتابة العلمية:}
+  $C=4{,}5\times10^{-5}$ \pts{2}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[10][المجالات والمتراجحات]
+\begin{questions}
+  \item مثّل على مستقيم مدرّج المجالين $I=[-2\,;\,3[$ و $J=]1\,;\,+\infty[$.
+  \item عيّن $I\cap J$ و $I\cup J$.
+  \item حلّ المتراجحة $2x-3\le5$، واكتب مجموعة حلولها على شكل مجال.
+  \item حلّ المتراجحة $-3x+6>0$، واكتب مجموعة حلولها على شكل مجال.
+  \item ما هي الأعداد الصحيحة التي تحقق المتراجحتين معاً؟
+\end{questions}
+\begin{solution}
+  \khatwa{التمثيل:}
+  $I$: من $-2$ (مغلق) إلى $3$ (مفتوح)؛ $J$: من $1$ (مفتوح) إلى ما لا نهاية. \pts{2}
+  \khatwa{التقاطع والاتحاد:}
+  $I\cap J=]1\,;\,3[$ \pts{1} و $I\cup J=[-2\,;\,+\infty[$ \pts{1}
+  \khatwa{المتراجحة الأولى:}
+  $2x\le8$ أي $x\le4$، والحلول $]-\infty\,;\,4]$. \pts{2}
+  \khatwa{المتراجحة الثانية (القسمة على عدد سالب تقلب الاتجاه):}
+  $-3x>-6$ أي $x<2$، والحلول $]-\infty\,;\,2[$. \pts{2}
+  \khatwa{الأعداد الصحيحة المشتركة:}
+  التقاطع $]-\infty\,;\,2[$، فالأعداد الصحيحة هي كل الأعداد الصحيحة الأصغر من أو تساوي $1$: $\{\dots;-1;0;1\}$. \pts{2}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

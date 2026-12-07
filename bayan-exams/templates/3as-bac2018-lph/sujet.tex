@@ -1,0 +1,253 @@
+% =====================================================================
+% مكتبة البيان للمواضيع — أرشيف الشهادات
+% بكالوريا 2018، شعبتا آداب وفلسفة ولغات أجنبية: نص الموضوع الرسمي (الديوان الوطني للامتحانات والمسابقات)
+% مرقوناً بـ LaTeX، مع حل مفصّل وسلّم تنقيط من إعداد البيان (ليس التصحيح الرسمي).
+% صرّف بـ XeLaTeX. الحل: صرّف corrige.tex
+% =====================================================================
+\documentclass[bac]{bayan-exam}
+
+\session{2018}
+\niveau{آداب وفلسفة، لغات أجنبية}
+\duree{02 سا و30 د}
+\titre{اختبار في مادة: الرياضيات}
+
+% ترويسة الموضوع الرسمي (بدل ترويسة «البكالوريا التجريبية» في الصنف)
+\makeatletter
+\def\bx@entete@bac{%
+  {\centering\large\bfseries\bx@republique\par\bx@ministere\par الديوان الوطني للامتحانات والمسابقات\par}\vspace{3pt}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries امتحان بكالوريا التعليم الثانوي}{\bfseries الدورة: \bx@session}
+  \bx@bacline{\bfseries الشعبة: \bx@niveau}{}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries\bx@titre}{\bfseries\bx@lblduree: \bx@duree}
+  \hrule height 1.2pt\vspace{3pt}
+  {\centering\small نص الموضوع الرسمي مرقوناً%
+    \ifbx@sol\ — \textbf{الحل وسلّم التنقيط من إعداد منصة البيان، وليسا التصحيح الرسمي}\fi\par}
+  \vspace{4pt}
+  {\centering\bfseries على المترشح أن يختار أحد الموضوعين الآتيين:\par}\vspace{4pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\bx@titre\ / الشعبة: \bx@niveau\ / بكالوريا \bx@session\fi}
+\makeatother
+
+\begin{document}
+\entete
+
+%% =================================================================== الموضوع الأول
+\sujetbac{الأول}
+
+\begin{exercice}[6]
+\begin{questions}
+  \item ادرس حسب قيم العدد الطبيعي $n$ بواقي قسمة $2^n$ على $5$.
+  \item عيّن العدد الطبيعي $a$ بحيث يكون: $2018 = 4a+2$.
+  \item بيّن أنّ العدد: $2^{2018} + 2017^8 - 5$ يقبل القسمة على $5$.
+  \item أ) تحقّق أنّه من أجل كل عدد طبيعي $n$: $12^n \equiv 2^n\,[5]$ و $(-3)^n \equiv 2^n\,[5]$.\par
+        ب) عيّن قيم العدد الطبيعي $n$ بحيث: $12^n + (-3)^n - 4 \equiv 0\,[5]$.
+\end{questions}
+\begin{solution}
+  بواقي قسمة $2^n$ على $5$:
+  $2^0 \equiv 1$, $2^1 \equiv 2$, $2^2 \equiv 4$, $2^3 \equiv 3$, $2^4 \equiv 1\,[5]$.
+  البواقي دورية ودورها $4$، وتلخص تبعا لقيم $n$ ($k \in \N$):
+  إذا كان $n=4k$ فالباقي $1$؛ وإذا كان $n=4k+1$ فالباقي $2$؛ وإذا كان $n=4k+2$ فالباقي $4$؛ وإذا كان $n=4k+3$ فالباقي $3$. \pts{1.5}
+
+  $2018 = 4a+2 \iff 4a = 2016 \iff a = 504$. \pts{1}
+
+  لدينا $2018 = 4(504) + 2$ فـ $2^{2018} \equiv 2^2 \equiv 4\,[5]$.\par
+  ولدينا $2017 \equiv 2\,[5]$ إذن $2017^8 \equiv 2^8 = 2^{4(2)} \equiv 1\,[5]$.\par
+  ولدينا $-5 \equiv 0\,[5]$.\par
+  بالجمع: $2^{2018} + 2017^8 - 5 \equiv 4 + 1 - 0 = 5 \equiv 0\,[5]$، فالعدد يقبل القسمة على $5$. \pts{1.25}
+
+  $12 = 5\times2 + 2 \implies 12 \equiv 2\,[5]$ ومنه $12^n \equiv 2^n\,[5]$.\par
+  $-3 = -5 + 2 \implies -3 \equiv 2\,[5]$ ومنه $(-3)^n \equiv 2^n\,[5]$. \pts{1}
+
+  $12^n + (-3)^n - 4 \equiv 2^n + 2^n - 4 = 2(2^n) - 4 = 2^{n+1} - 4\,[5]$.\par
+  $12^n + (-3)^n - 4 \equiv 0\,[5] \iff 2^{n+1} \equiv 4\,[5]$.\par
+  من نتائج السؤال الأول، $2^{n+1} \equiv 4\,[5] \iff n+1 = 4k+2 \iff n = 4k+1$ مع $k \in \N$. \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[6]
+عيّن الاقتراح الصحيح الوحيد من بين الاقتراحات الثلاثة في كل حالة من الحالات التالية، مع التبرير:
+\begin{questions}
+  \item $(u_n)$ متتالية عددية معرفة على $\N$ بـ: $u_n = n^2-1$.\par
+        المتتالية $(u_n)$:\par
+        أ) متزايدة تماما \qquad ب) متناقصة تماما \qquad ج) ليست رتيبة
+  \item $(v_n)$ متتالية هندسية حدها الأول $v_1 = 3$ و أساسها $q=2$.\par
+        عبارة الحد العام للمتتالية $(v_n)$ هي:\par
+        أ) $v_n = 3 \times 2^n$ \qquad ب) $v_n = 3 \times 2^{n-1}$ \qquad ج) $v_n = 2 \times 3^n$\par
+        المجموع $S_n = v_1 + v_2 + \dots + v_n$ يساوي:\par
+        أ) $3(2^n-1)$ \qquad ب) $(2^n-1)$ \qquad ج) $2(3^n-1)$
+  \item صندوق به 10 كريات لانفرق بينها عند اللمس مرقمة من 11 إلى 20، نسحب عشوائيا كرية واحدة.\par
+        احتمال الحصول على كرية تحمل عددا مضاعفا لـ 3 هو:\par
+        أ) $\dfrac{1}{3}$ \qquad ب) $\dfrac{3}{10}$ \qquad ج) $\dfrac{7}{10}$\par
+        احتمال الحصول على كرية تحمل عددا فرديا ومضاعفا لـ 3 هو:\par
+        أ) $\dfrac{9}{10}$ \qquad ب) $\dfrac{3}{10}$ \qquad ج) $\dfrac{1}{10}$
+\end{questions}
+\begin{solution}
+  \textbf{1)} الاقتراح الصحيح: \textbf{أ) متزايدة تماما}.\par
+  التبرير: من أجل كل $n \in \N$: $u_{n+1}-u_n = \left((n+1)^2-1\right) - (n^2-1) = 2n+1$.\par
+  بما أنّ $n \ge 0$ فإنّ $2n+1 > 0$، ومنه $u_{n+1}-u_n > 0$ فالمتتالية متزايدة تماما. \pts{1.5}
+
+  \textbf{2)} عبارة الحد العام: الاقتراح الصحيح هو \textbf{ب) $v_n = 3 \times 2^{n-1}$}.\par
+  التبرير: $v_n = v_1 \times q^{n-1} = 3 \times 2^{n-1}$. \pts{1}
+
+  المجموع $S_n$: الاقتراح الصحيح هو \textbf{أ) $3(2^n-1)$}.\par
+  التبرير: $S_n = v_1 \times \dfrac{q^n-1}{q-1} = 3 \times \dfrac{2^n-1}{2-1} = 3(2^n-1)$. \pts{1.25}
+
+  \textbf{3)} احتمال الحصول على كرية تحمل عددا مضاعفا لـ 3: الاقتراح الصحيح هو \textbf{ب) $\dfrac{3}{10}$}.\par
+  التبرير: الكريات المضاعفة لـ 3 بين 11 و 20 هي $\{12, 15, 18\}$ (عددها 3 من 10)، فالاحتمال هو $\dfrac{3}{10}$. \pts{1}
+
+  احتمال الحصول على كرية تحمل عددا فرديا ومضاعفا لـ 3: الاقتراح الصحيح هو \textbf{ج) $\dfrac{1}{10}$}.\par
+  التبرير: الكرية الفردية والمضاعفة لـ 3 هي فقط $\{15\}$ (كرية واحدة من 10)، فالاحتمال هو $\dfrac{1}{10}$. \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\newpage
+
+\begin{exercice}[8]
+$f$ الدالة العددية المعرفة على $\R$ بـ: $f(x)=x^3-3x^2$ و $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد المتجانس $\repere$.
+\begin{questions}
+  \item احسب نهاية الدالة $f$ عند كل من $+\infty$ و $-\infty$.
+  \item أ) احسب $f'(x)$ ثم ادرس إشارتها.\par
+        ب) استنتج اتجاه تغير الدالة $f$ ثم شكّل جدول تغيراتها.
+  \item بيّن أنّ المنحنى $(C_f)$ يقبل نقطة انعطاف يطلب تعيين احداثييها.
+  \item اكتب معادلة للمستقيم $(T)$ مماس المنحنى $(C_f)$ عند النقطة ذات الفاصلة 1.
+  \item أ) تحقّق من أنّ النقطة $O$ (مبدأ المعلم) والنقطة $A$ ذات الفاصلة 3 هما نقطتي تقاطع $(C_f)$ مع حامل محور الفواصل.\par
+        ب) ارسم المماس $(T)$ والمنحنى $(C_f)$.
+  \item حلّ في $\R$ بيانيا المتراجحة: $f(x) > 0$.
+  \item بيّن أنّه من أجل كل عدد حقيقي $x$: $f(x)+4 = (x+1)(x-2)^2$ ، ثمّ حلّ المعادلة $f(x) = -4$.
+\end{questions}
+\begin{solution}
+  $\lim\limits_{x\to-\infty} f(x) = -\infty$ \quad و \quad $\lim\limits_{x\to+\infty} f(x) = +\infty$. \pts{1}
+
+  $f'(x) = 3x^2 - 6x = 3x(x-2)$؛ تنعدم عند $x=0$ و $x=2$؛ إشارتها: موجبة تماما على $]-\infty;0[\,\cup\,]2;+\infty[$، سالبة تماما على $]0;2[$. \pts{1}
+
+  الدالة $f$ متزايدة تماما على كل من $]-\infty;0]$ و $[2;+\infty[$، ومتناقصة تماما على $[0;2]$؛ القيمتان الحديتان: $f(0)=0$ و $f(2)=-4$. \pts{1}
+
+  $f''(x) = 6x-6 = 6(x-1)$، تنعدم عند $x=1$ مغيرة إشارتها؛ $f(1) = -2$: نقطة الانعطاف إحداثياها $(1;-2)$. \pts{1}
+
+  معادلة المماس $(T)$: $y = f'(1)(x-1) + f(1) = -3(x-1)-2 = -3x+1$. \pts{1}
+
+  تقاطع $(C_f)$ مع محور الفواصل: $x^2(x-3)=0 \implies x=0$ أو $x=3$: النقطتان هما $O(0;0)$ و $A(3;0)$. \pts{0.75}
+
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.50]
+    \bxrepere{-2}{4}{-5}{4}
+    \draw[thick,dashed,bxaccent,domain=-1:2.3] plot (\x,{-3*\x+1}) node[above left,font=\scriptsize]{$(T)$};
+    \draw[bx curve,domain=-1.15:3.35,samples=90] plot (\x,{\x*\x*\x - 3*\x*\x});
+    \fill[black] (0,0) circle (2pt) node[above left,font=\scriptsize]{$O$};
+    \fill[black] (3,0) circle (2pt) node[above right,font=\scriptsize]{$A$};
+    \fill[bxaccent] (1,-2) circle (2pt) node[right,font=\scriptsize]{$I(1;-2)$};
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1}
+
+  حلول $f(x)>0$ بيانيا هي فواصل النقط التي يكون فيها $(C_f)$ فوق محور الفواصل تماما: $S = ]3;+\infty[$. \pts{0.5}
+
+  $(x+1)(x-2)^2 = (x+1)(x^2-4x+4) = x^3-3x^2+4 = f(x)+4$.\par
+  $f(x) = -4 \iff (x+1)(x-2)^2 = 0 \iff x = -1$ أو $x = 2$: $S = \{-1; 2\}$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\finsujetbac[]{الأول}
+
+%% =================================================================== الموضوع الثاني
+\sujetbac{الثاني}
+
+\begin{exercice}[6]
+$a$ و $b$ عددان طبيعيان غير معدومين حيث $a = 4b+6$.
+\begin{questions}
+  \item عيّن باقي القسمة الإقليدية للعدد $a$ على 4.
+  \item بيّن أنّ $a$ و $b$ متوافقان بترديد 3.
+  \item نضع $b = 489$.\par
+        أ) تحقّق أنّ $a \equiv -1\,[13]$.\par
+        ب) استنتج باقي القسمة الإقليدية للعدد $a^{2018} + 40^{2968}$ على 13.\par
+        ج) عيّن قيم العدد الطبيعي $n$ حتى يكون العدد $a^{2n}+n+3$ قابلا للقسمة على 13.
+\end{questions}
+\begin{solution}
+  $a = 4b+6 = 4(b+1) + 2$ مع $0 \le 2 < 4$: باقي قسمة $a$ على $4$ هو $2$. \pts{1}
+
+  $4 \equiv 1\,[3]$ و $6 \equiv 0\,[3]$ ومنه $a = 4b+6 \equiv b\,[3]$: العددان متوافقان بترديد $3$. \pts{1}
+
+  من أجل $b=489$: $a = 4(489)+6 = 1962 = 13\times150 + 12 \equiv -1\,[13]$. \pts{1}
+
+  $a^{2018} \equiv (-1)^{2018} = 1\,[13]$ و $40^{2968} \equiv 1^{2968} = 1\,[13]$؛ بالجمع: $a^{2018} + 40^{2968} \equiv 2\,[13]$: الباقي هو $2$. \pts{1.5}
+
+  $a^{2n} \equiv 1\,[13]$ ومنه $a^{2n} + n + 3 \equiv n + 4\,[13]$؛ يقبل القسمة على $13 \iff n \equiv -4 \equiv 9\,[13]$: $n = 13k+9$ ($k \in \N$). \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[6]
+$(u_n)$ متتالية هندسية حدودها موجبة تماما، حدها الأول $u_0$ و أساسها $q$ حيث:
+$u_0 \times u_2 = 576$ و $u_0 + u_1 = 30$.
+\begin{questions}
+  \item بيّن أنّ $u_1 = 24$ ، ثم استنتج قيمة $u_0$.
+  \item بيّن أنّ $q=4$ ، ثم اكتب عبارة الحد العام $u_n$ بدلالة $n$.
+  \item أثبت أنّه من أجل كل عدد طبيعي $n$: $u_{n+1}-u_n = 18 \times 4^n$ ، ثم استنتج اتجاه تغير المتتالية $(u_n)$.
+  \item احسب $4^4$ ، ثم تحقق أن العدد 1536 حد من حدود المتتالية $(u_n)$ و عيّن رتبته.
+  \item احسب بدلالة $n$ المجموع: $S_n = u_1 + u_2 + \dots + u_n$.
+\end{questions}
+\begin{solution}
+  خاصية الوسط الهندسي: $u_0 \times u_2 = (u_1)^2 = 576$؛ وبما أنّ الحدود موجبة تماما: $u_1 = \sqrt{576} = 24$.\par
+  $u_0 + u_1 = 30 \implies u_0 = 30 - 24 = 6$. \pts{1.25}
+
+  $u_1 = u_0 \times q \implies 24 = 6q \implies q = 4$؛ عبارة الحد العام: $u_n = 6 \times 4^n$. \pts{1}
+
+  $u_{n+1}-u_n = 6 \times 4^{n+1} - 6 \times 4^n = 18 \times 4^n > 0$: المتتالية متزايدة تماما على $\N$. \pts{1.25}
+
+  $4^4 = 256$؛ $u_n = 1536 \iff 4^n = 256 = 4^4 \iff n = 4$: الحد هو $u_4$ ورتبته هي الخامسة ($4-0+1=5$). \pts{1.25}
+
+  $S_n = u_1 \times \dfrac{4^n-1}{4-1} = 24 \times \dfrac{4^n-1}{3} = 8(4^n-1)$. \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[8]
+لتكن الدالة العددية $f$ المعرفة على $]-\infty;-1[\,\cup\,]-1;+\infty[$ بـ: $f(x) = 3 - \dfrac{a}{x+1}$ حيث $a$ عدد حقيقي.\par
+$(C_f)$ التمثيل البياني للدالة $f$ في المستوي المنسوب إلى المعلم المتعامد المتجانس $\repere$.\par
+\textbf{I.} عيّن العدد الحقيقي $a$ بحيث يشمل المنحنى $(C_f)$ النقطة $O$ مبدأ المعلم.\par
+\textbf{II.} نضع $a=3$.
+\begin{questions}
+  \item أثبت أنّه من أجل كل عدد حقيقي $x$ من $]-\infty;-1[\,\cup\,]-1;+\infty[$: $f(x) = \dfrac{3x}{x+1}$
+  \item أ) احسب نهاية الدالة $f$ عند كل حد من حدود مجالي تعريفها.\par
+        ب) استنتج معادلتي المستقيمين المقاربين للمنحنى $(C_f)$.
+  \item أ) أثبت أنّه من أجل كل عدد حقيقي $x$ يختلف عن $-1$: $f'(x) = \dfrac{3}{(x+1)^2}$\par
+        ب) استنتج اتجاه تغير الدالة $f$ وشكّل جدول تغيراتها.
+  \item $b$ عدد حقيقي، $(\Delta)$ مستقيم معادلته $y = 3x+b$.\par
+        عيّن العدد $b$ حتى يكون المستقيم $(\Delta)$ مماساً للمنحنى $(C_f)$ في النقطة ذات الفاصلة $x_0 = -2$
+  \item ارسم المنحنى $(C_f)$.
+\end{questions}
+\begin{solution}
+  \textbf{I.} يشمل النقطة $O(0;0)$ يعني $f(0)=0 \iff 3 - \dfrac{a}{0+1} = 0 \iff a = 3$. \pts{0.75}
+
+  \textbf{II.} \textbf{1)} $f(x) = 3 - \dfrac{3}{x+1} = \dfrac{3(x+1)-3}{x+1} = \dfrac{3x}{x+1}$. \pts{0.75}
+
+  \textbf{2) أ)} $\lim\limits_{x\to-\infty} f(x) = \lim\limits_{x\to+\infty} f(x) = 3$.\par
+  $\lim\limits_{\substack{x\to-1\\x<-1}} f(x) = \dfrac{-3}{0^-} = +\infty$ \quad و \quad $\lim\limits_{\substack{x\to-1\\x>-1}} f(x) = \dfrac{-3}{0^+} = -\infty$. \pts{1.5}
+
+  \textbf{ب)} المستقيم ذو المعادلة $y=3$ مقارب أفقي للمنحنى $(C_f)$ بجوار $\pm\infty$، والمستقيم ذو المعادلة $x=-1$ مقارب عمودي للمنحنى $(C_f)$. \pts{0.75}
+
+  \textbf{3) أ)} $f'(x) = \dfrac{3(x+1) - 3x(1)}{(x+1)^2} = \dfrac{3}{(x+1)^2}$. \pts{0.75}
+
+  \textbf{ب)} بما أنّ $(x+1)^2 > 0$ و $3 > 0$ على $\R-\{-1\}$، فإنّ $f'(x) > 0$ تماما.\par
+  إذن الدالة $f$ متزايدة تماما على كل من المجالين $]-\infty;-1[$ و $]-1;+\infty[$. \pts{1}
+
+  \textbf{4)} ميل $(\Delta)$ هو $3 = f'(-2)$؛ ونقطة التماس هي $(-2; f(-2)) = (-2; 6)$.\par
+  بما أنّ $(-2;6) \in (\Delta)$ فإنّ: $6 = 3(-2) + b \iff b = 12$. \pts{1}
+
+  \textbf{5)}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.50]
+    \bxrepere{-6}{4}{-4}{7}
+    \draw[thick,dashed] (-1,-4)--(-1,7) node[below left,font=\scriptsize]{$x=-1$};
+    \draw[thick,dashed] (-6,3)--(4,3) node[above left,font=\scriptsize]{$y=3$};
+    \draw[thick,dotted,bxaccent,domain=-3.5:-1.4] plot (\x,{3*\x+12}) node[above left,font=\scriptsize]{$(\Delta)$};
+    \draw[bx curve,domain=-6:-1.45,samples=80] plot (\x,{3*\x/(\x+1)});
+    \draw[bx curve,domain=-0.55:4,samples=80] plot (\x,{3*\x/(\x+1)});
+    \fill[black] (0,0) circle (2pt) node[below right,font=\scriptsize]{$O$};
+    \fill[bxaccent] (-2,6) circle (2pt) node[above right,font=\scriptsize]{$(-2;6)$};
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\finsujetbac[]{الثاني}
+\end{document}

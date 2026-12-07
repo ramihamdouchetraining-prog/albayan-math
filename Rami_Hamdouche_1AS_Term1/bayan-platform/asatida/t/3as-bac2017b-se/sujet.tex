@@ -1,0 +1,530 @@
+% =====================================================================
+% مكتبة البيان للمواضيع — أرشيف الشهادات
+% بكالوريا 2017 الدورة الاستثنائية، شعبة علوم تجريبية: نص الموضوع الرسمي (الديوان الوطني للامتحانات والمسابقات)
+% مرقوناً بـ LaTeX، مع حل مفصّل وسلّم تنقيط من إعداد البيان (ليس التصحيح الرسمي).
+% صرّف بـ XeLaTeX. الحل: صرّف corrige.tex
+% =====================================================================
+\documentclass[bac]{bayan-exam}
+
+\session{الدورة الاستثنائية 2017}
+\niveau{علوم تجريبية}
+\duree{03 سا و30 د}
+\titre{اختبار في مادة: الرياضيات}
+
+% ترويسة الموضوع الرسمي
+\makeatletter
+\def\bx@entete@bac{%
+  {\centering\large\bfseries\bx@republique\par\bx@ministere\par الديوان الوطني للامتحانات والمسابقات\par}\vspace{3pt}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries امتحان بكالوريا التعليم الثانوي}{\bfseries الدورة: \bx@session}
+  \bx@bacline{\bfseries الشعبة: \bx@niveau}{}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries\bx@titre}{\bfseries\bx@lblduree: \bx@duree}
+  \hrule height 1.2pt\vspace{3pt}
+  {\centering\small نص الموضوع الرسمي مرقوناً%
+    \ifbx@sol\ — \textbf{الحل وسلّم التنقيط من إعداد منصة البيان، وليسا التصحيح الرسمي}\fi\par}
+  \vspace{4pt}
+  {\centering\bfseries على المترشح أن يختار أحد الموضوعين الآتيين:\par}\vspace{4pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\bx@titre\ / الشعبة: \bx@niveau\ / بكالوريا \bx@session\fi}
+\makeatother
+
+\begin{document}
+\entete
+
+%% =================================================================== الموضوع الأول
+\sujetbac{الأول}
+
+\begin{exercice}[4]
+نعتبر المتتاليتين $(u_n)$ و $(v_n)$ المعرفتين على مجموعة الأعداد الطبيعية $\mathbb{N}$ كما يلي:
+\[ \begin{cases} u_0 = 1 \\ u_{n+1} = \frac{3}{4}u_n + 1 \end{cases} \quad \text{و} \quad \begin{cases} v_0 = 6 \\ v_{n+1} = \frac{3}{4}v_n + 1 \end{cases} \]
+\begin{questions}
+  \item احسب الحدين: $u_1$ و $v_1$.
+  \item
+  \begin{harfs}
+    \item اكتب $u_{n+2}-u_{n+1}$ بدلالة $u_{n+1}-u_n$.
+    \item باستعمال البرهان بالتراجع برهن أنّ المتتالية $(u_n)$ متزايدة تماما والمتتالية $(v_n)$ متناقصة تماما.
+  \end{harfs}
+  \item نعتبر المتتالية $(w_n)$ المعرفة على $\mathbb{N}$ كما يلي: $w_n = u_n - v_n$.
+  برهن أنّ المتتالية $(w_n)$ هندسية يطلب تعيين أساسها $q$ وحدّها الأول $w_0$ ثم عبّر عن $w_n$ بدلالة $n$.
+  \item بيّن أنّ المتتاليتين $(u_n)$ و $(v_n)$ متجاورتان.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item \textbf{حساب $u_1$ و $v_1$}:
+    $u_1 = \frac{3}{4}(1) + 1 = \frac{7}{4}$ \quad و \quad $v_1 = \frac{3}{4}(6) + 1 = \frac{18}{4} + 1 = \frac{11}{2}$. \pts{0.5}
+
+    \item
+    \begin{harfs}
+      \item \textbf{كتابة $u_{n+2}-u_{n+1}$ بدلالة $u_{n+1}-u_n$}:
+      لدينا $u_{n+2} = \frac{3}{4}u_{n+1} + 1$ و $u_{n+1} = \frac{3}{4}u_n + 1$.
+      بالطرح نجد:
+      $u_{n+2}-u_{n+1} = \frac{3}{4}(u_{n+1}-u_n)$. \pts{0.5}
+
+      \item \textbf{البرهان بالتراجع}:
+      \begin{itemize}
+        \item \textbf{تبيان أنّ $(u_n)$ متزايدة تماماً}:
+        من أجل $n=0$: $u_1-u_0 = \frac{7}{4}-1 = \frac{3}{4} > 0$ (محققة).
+        نفرض أنّ $u_{n+1}-u_n > 0$، فيكون $u_{n+2}-u_{n+1} = \frac{3}{4}(u_{n+1}-u_n) > 0$.
+        إذن حسب مبدأ البرهان بالتراجع، $u_{n+1}-u_n > 0$ لجميع $n\in\mathbb{N}$، فالمتتالية $(u_n)$ متزايدة تماماً.
+        \item \textbf{تبيان أنّ $(v_n)$ متناقصة تماماً}:
+        بالمثل لدينا $v_{n+2}-v_{n+1} = \frac{3}{4}(v_{n+1}-v_n)$.
+        من أجل $n=0$: $v_1-v_0 = \frac{11}{2}-6 = -\frac{1}{2} < 0$.
+        إذا كان $v_{n+1}-v_n < 0$ فإنّ $v_{n+2}-v_{n+1} < 0$.
+        إذن $(v_n)$ متناقصة تماماً على $\mathbb{N}$.
+      \end{itemize} \pts{1}
+    \end{harfs}
+
+    \item \textbf{إثبات أنّ $(w_n)$ هندسية والتعبير عنها بدلالة $n$}:
+    $w_{n+1} = u_{n+1}-v_{n+1} = \left(\frac{3}{4}u_n+1\right) - \left(\frac{3}{4}v_n+1\right) = \frac{3}{4}(u_n-v_n) = \frac{3}{4}w_n$.
+    إذن $(w_n)$ متتالية هندسية أساسها $q = \frac{3}{4}$ وحدها الأول $w_0 = u_0-v_0 = 1-6 = -5$.
+    عبارة الحد العام: $w_n = -5\left(\frac{3}{4}\right)^n$. \pts{1}
+
+    \item \textbf{تبيان أنّ المتتاليتين متجاورتان}:
+    بما أنّ $(u_n)$ متزايدة تماماً، $(v_n)$ متناقصة تماماً، و $\lim\limits_{n\to+\infty} (u_n-v_n) = \lim\limits_{n\to+\infty} \left[-5\left(\frac{3}{4}\right)^n\right] = 0$ (لأنّ $\left|\frac{3}{4}\right|<1$)، فإنّ المتتاليتين $(u_n)$ و $(v_n)$ متجاورتان. \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+الفضاء منسوب إلى المعلم المتعامد والمتجانس $(O;\vec{i},\vec{j},\vec{k})$. نعتبر النقط $A(1;1;-1)$ ، $B(2;-1;-1)$ و $C(4;-4;-2)$ والمستوي $(P)$ ذا المعادلة الديكارتية: $x-2y+2z-3=0$.
+\begin{questions}
+  \item بيّن أنّ النقط $A$ ، $B$ و $C$ تعين مستويا.
+  \item بيّن أنّ المستويين $(P)$ و $(ABC)$ غير متوازيين.
+  \item تحقق أنّ الجملة:
+  \[ \begin{cases} x = -2+\alpha-3\beta \\ y = 6-2\alpha+5\beta \\ z = \beta \end{cases} \quad (\alpha\in\mathbb{R}, \beta\in\mathbb{R}) \]
+  تمثيل وسيطي للمستوي $(ABC)$.
+  \item جد تمثيلا وسيطيا لـ $(\Delta)$ مستقيم تقاطع المستويين $(P)$ و $(ABC)$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item \textbf{تبيان أنّ $A, B, C$ تعين مستوياً}:
+    $\vec{AB}(1;-2;0)$ و $\vec{AC}(3;-5;-1)$. بما أنّ $\frac{1}{3} \neq \frac{-2}{-5}$، فالشعاعان غير مرتبطين خطياً، والنقط $A, B, C$ تعين مستوياً وحيداً $(ABC)$. \pts{0.75}
+
+    \item \textbf{تبيان أنّ $(P)$ و $(ABC)$ غير متوازيين}:
+    ناظم $(P)$ هو $\vec{n}_P(1;-2;2)$.
+    الجداء الشعاعي $\vec{n}_{ABC} = \vec{AB}\wedge\vec{AC} = (2;1;1)$ يعطي ناظماً لـ $(ABC)$، ومعادلته: $2x+y+z-2=0$.
+    بما أنّ $\frac{1}{2} \neq \frac{-2}{1}$، فإنّ الناظمين غير مرتبطين خطياً، فالمستويان يتقاطعان وفق مستقيم $(\Delta)$. \pts{0.75}
+
+    \item \textbf{التحقق من التمثيل الوسيطي لـ $(ABC)$}:
+    نعوض في معادلة $(ABC): 2x+y+z-2=0$:
+    $2(-2+\alpha-3\beta) + (6-2\alpha+5\beta) + \beta - 2 = -4+6-2 + (2-2)\alpha + (-6+5+1)\beta = 0$.
+    المعادلة محققة دوماً، وشعاعا التوجيه $\vec{u}_1(1;-2;0)$ و $\vec{u}_2(-3;5;1)$ غير مرتبطين خطياً. إذن الجملة تمثيل وسيطي لـ $(ABC)$. \pts{1.25}
+
+    \item \textbf{تمثيل وسيطي لتقاطع المستويين $(\Delta)$}:
+    نعوض في معادلة $(P): x-2y+2z-3=0$:
+    $(-2+\alpha-3\beta) - 2(6-2\alpha+5\beta) + 2\beta - 3 = 0 \implies 5\alpha - 11\beta - 17 = 0 \implies \alpha = \frac{11\beta+17}{5}$.
+    بوضع $\beta = 5t - 2$ ($t\in\mathbb{R}$)، نجد $\alpha = 11t - 1$.
+    بالتعويض في التمثيل الوسيطي لـ $(ABC)$:
+    \[ \begin{cases} x = 3 - 4t \\ y = -2 + 3t \\ z = -2 + 5t \end{cases} \quad (t\in\mathbb{R}) \] \pts{1.25}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5]
+\begin{questions}
+  \item[\textbf{I)}] حل في مجموعة الأعداد المركبة $\mathbb{C}$ المعادلة ذات المجهول $z$:
+  \[ (z-2)(z^2+2z+4)=0 \]
+  \item[\textbf{II)}] المستوي المركب منسوب إلى المعلم المتعامد والمتجانس $(O;\vec{u},\vec{v})$ حيث: $\|\vec{u}\| = 2\,\text{cm}$.
+  لتكن النقط $A$ ، $B$ و $C$ التي لاحقاتها: $z_A=2$ ، $z_B=-1+i\sqrt{3}$ و $z_C=\overline{z_B}$ ($\overline{z_B}$ هو مرافق $z_B$).
+  \begin{questions}
+    \item
+    \begin{harfs}
+      \item اكتب العدد $z_B$ على الشكل الأسي ثم استنتج الشكل الأسي للعدد المركب $z_C$.
+      \item عيّن مركز ونصف قطر الدائرة المحيطة بالمثلث $ABC$ ، ثم أنشئ النقط $A$ ، $B$ و $C$.
+    \end{harfs}
+    \item ليكن $S$ التشابه المباشر الذي مركزه النقطة $O$ ونسبته $\frac{1}{2}$ وزاويته $\frac{2\pi}{3}$.
+    \begin{harfs}
+      \item اكتب العبارة المركبة للتشابه $S$ ثم عين لاحقة كل من $A'$ ، $B'$ و $C'$ صور النقط $A$ ، $B$ و $C$ على الترتيب بالتشابه $S$ ثم أنشئ في المعلم السابق النقط $A'$ ، $B'$ ، $C'$.
+      \item احسب بالسنتيمتر المربع مساحة المثلث $A'B'C'$.
+    \end{harfs}
+  \end{questions}
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item[\textbf{I)}] \textbf{حل المعادلة في $\mathbb{C}$}:
+    $(z-2)(z^2+2z+4) = 0 \iff z=2 \text{ أو } z^2+2z+4=0$.
+    المميز $\Delta = 4 - 16 = -12 = (2i\sqrt{3})^2$.
+    الجذران: $z_1 = -1-i\sqrt{3}$ و $z_2 = -1+i\sqrt{3}$.
+    مجموعة الحلول: $S = \{2,\, -1+i\sqrt{3},\, -1-i\sqrt{3}\}$. \pts{1}
+
+    \item[\textbf{II)}]
+    \begin{questions}
+      \item
+      \begin{harfs}
+        \item \textbf{الشكل الأسي لـ $z_B$ و $z_C$}:
+        $|z_B| = \sqrt{1+3} = 2$ و $\arg(z_B) \equiv \frac{2\pi}{3} \pmod{2\pi} \implies z_B = 2e^{i\frac{2\pi}{3}}$.
+        وبما أنّ $z_C = \overline{z_B}$، فإنّ: $z_C = 2e^{-i\frac{2\pi}{3}}$. \pts{0.75}
+
+        \item \textbf{مركز ونصف قطر الدائرة المحيطة بـ $ABC$}:
+        بما أنّ $|z_A| = |z_B| = |z_C| = 2$، فإنّ $OA = OB = OC = 2$.
+        إذن الدائرة المحيطة بالمثلث $ABC$ مركزها مبدأ المعلم $O$ ونصف قطرها $R = 2$ بوحدة المعلم (أي $4\,\text{cm}$). \pts{1}
+      \end{harfs}
+
+      \item
+      \begin{harfs}
+        \item \textbf{العبارة المركبة للتشابه $S$ وصور النقط والإنشاء}:
+        العبارة المركبة: $z' = \frac{1}{2} e^{i\frac{2\pi}{3}} z$.
+        \begin{itemize}
+          \item $z_{A'} = \frac{1}{2} e^{i\frac{2\pi}{3}}(2) = e^{i\frac{2\pi}{3}} = -\frac{1}{2}+i\frac{\sqrt{3}}{2}$.
+          \item $z_{B'} = \frac{1}{2} e^{i\frac{2\pi}{3}}(2e^{i\frac{2\pi}{3}}) = e^{i\frac{4\pi}{3}} = -\frac{1}{2}-i\frac{\sqrt{3}}{2}$.
+          \item $z_{C'} = \frac{1}{2} e^{i\frac{2\pi}{3}}(2e^{-i\frac{2\pi}{3}}) = e^0 = 1$.
+        \end{itemize}
+        {\centering
+        \begin{tikzpicture}[scale=0.65]
+          \bxrepere{-3}{3}{-3}{3}
+          \draw[thick,gray!40] (0,0) circle (2);
+          \draw[thick,gray!40] (0,0) circle (1);
+          \draw[thick,ramiBlue] (2,0) -- (-1,1.732) -- (-1,-1.732) -- cycle;
+          \draw[thick,ramiRed] (-0.5,0.866) -- (-0.5,-0.866) -- (1,0) -- cycle;
+          \fill[ramiBlue] (2,0) circle (1.8pt) node[right,font=\tiny]{$A$};
+          \fill[ramiBlue] (-1,1.732) circle (1.8pt) node[above left,font=\tiny]{$B$};
+          \fill[ramiBlue] (-1,-1.732) circle (1.8pt) node[below left,font=\tiny]{$C$};
+          \fill[ramiRed] (-0.5,0.866) circle (1.8pt) node[above left,font=\tiny]{$A'$};
+          \fill[ramiRed] (-0.5,-0.866) circle (1.8pt) node[below left,font=\tiny]{$B'$};
+          \fill[ramiRed] (1,0) circle (1.8pt) node[above right,font=\tiny]{$C'$};
+        \end{tikzpicture}\par} \pts{1.75}
+
+        \item \textbf{مساحة المثلث $A'B'C'$ بالسنتيمتر المربع}:
+        طول ضلع المثلث المتقايس الأضلاع $ABC$ هو $a = 2\sqrt{3}$ بوحدة المعلم، أي $4\sqrt{3}\,\text{cm}$.
+        مساحة $ABC$: $\text{Area}(ABC) = \frac{\sqrt{3}}{4}(4\sqrt{3})^2 = 12\sqrt{3}\,\text{cm}^2$.
+        مساحة $A'B'C'$: $\text{Area}(A'B'C') = \left(\frac{1}{2}\right)^2 \times 12\sqrt{3} = 3\sqrt{3}\,\text{cm}^2$. \pts{0.5}
+      \end{harfs}
+    \end{questions}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+\cotecote{0.63}{%
+\begin{questions}
+  \item[\textbf{I)}] نعتبر الدالة $g$ المعرفة على $\mathbb{R}$ بـ: $g(x) = x^2 e^x - e$.
+  $(C_g)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد والمتجانس $(O;\vec{i},\vec{j})$ (كما هو في الشكل المقابل).
+  \begin{itemize}
+    \item احسب $g(1)$.
+    \item بقراءة بيانية عيّن إشارة $g(x)$ ثم استنتج إشارة $g(-x)$ حسب قيم العدد الحقيقي $x$.
+  \end{itemize}
+  \item[\textbf{II)}] نعتبر الدالة $f$ المعرفة على المجموعة $\mathbb{R}^*$ كما يلي: $f(x) = e^{-x}-2-\frac{e}{x}$.
+  $(C_f)$ التمثيل البياني للدالة $f$ في المستوي المنسوب إلى المعلم المتعامد والمتجانس $(O;\vec{i},\vec{j})$.
+  \begin{questions}
+    \item احسب النهايات الآتية: $\lim\limits_{x\to-\infty} f(x)$ ، $\lim\limits_{x\to 0^-} f(x)$ ، $\lim\limits_{x\to 0^+} f(x)$ و $\lim\limits_{x\to+\infty} f(x)$.
+    \item بيّن أنّ المنحنى $(\gamma)$ الذي معادلته: $y=e^{-x}-2$ والمنحنى $(C_f)$ متقاربان بجوار $-\infty$ ثم ادرس وضعية المنحنى $(C_f)$ بالنسبة إلى $(\gamma)$.
+    \item بيّن أنّ: من أجل كل عدد حقيقي غير معدوم $x$ لدينا:
+    \[ f'(x) = \frac{-g(-x)}{x^2} \]
+    \item استنتج أنّ الدالة $f$ متزايدة تماما على كل من المجالين $[-1;0[$ و $]0;+\infty[$ ومتناقصة تماما على المجال $]-\infty;-1]$ ، ثم شكّل جدول تغيّرات الدالة $f$.
+    \item بيّن كيف يمكن إنشاء المنحنى $(\gamma)$ انطلاقا من منحنى الدالة: $x\mapsto e^x$ ثم ارسم بعناية كلا من المنحنيين $(\gamma)$ و $(C_f)$ في نفس المعلم السابق.
+    \item ليكن $n$ عددا طبيعيا و $A(n)$ مساحة الحيز المستوي المحدّد بالمنحنيين $(C_f)$ و $(\gamma)$ والمستقيمين اللذين معادلتاهما $x=-e^n$ و $x=-e^{n+1}$.
+    احسب العدد الحقيقي $l$ حيث: $l = A(0)+A(1)+\dots+A(2016)$.
+  \end{questions}
+\end{questions}
+}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.55]
+  \draw[gray!30,step=1] (-5,-3) grid (2,3);
+  \draw[thick,->] (-5,0) -- (2.3,0) node[below]{$x$};
+  \draw[thick,->] (0,-3) -- (0,3.3) node[left]{$y$};
+  \draw[thick,ramiBlue,domain=-5:1.2,samples=80] plot (\x, {(\x)^2 * exp(\x) - 2.71828});
+  \fill[black] (1,0) circle (1.5pt) node[below right,font=\tiny]{$1$};
+  \node[ramiBlue,left,font=\tiny] at (-4,-2.2){$(C_g)$};
+\end{tikzpicture}
+\end{LTR}
+}
+\begin{solution}
+  \begin{questions}
+    \item[\textbf{I)}]
+    $g(1) = 1^2 e^1 - e = 0$. \pts{0.25}
+    إشارة $g(x)$: سالبة تماماً على $]-\infty;1[$، تنعدم عند $1$، وموجبة تماماً على $]1;+\infty[$.
+    إشارة $g(-x)$: موجبة تماماً على $]-\infty;-1[$، تنعدم عند $-1$، وسالبة تماماً على $]-1;+\infty[$. \pts{1}
+
+    \item[\textbf{II)}]
+    \begin{questions}
+      \item \textbf{حساب النهايات}:
+      $\lim\limits_{x\to-\infty} f(x) = +\infty$ ؛ $\lim\limits_{x\to 0^-} f(x) = +\infty$ ؛ $\lim\limits_{x\to 0^+} f(x) = -\infty$ ؛ $\lim\limits_{x\to+\infty} f(x) = -2$. \pts{1}
+
+      \item \textbf{التقارب والوضع النسبي}:
+      $f(x) - (e^{-x}-2) = -\frac{e}{x}$.
+      بما أنّ $\lim\limits_{x\to-\infty} \left(-\frac{e}{x}\right) = 0$، فـ $(\gamma)$ و $(C_f)$ متقاربان بجوار $-\infty$.
+      على $]-\infty;0[$: $-\frac{e}{x} > 0$ فـ $(C_f)$ فوق $(\gamma)$. وعلى $]0;+\infty[$: $-\frac{e}{x} < 0$ فـ $(C_f)$ تحت $(\gamma)$. \pts{1}
+
+      \item \textbf{المشتقة}:
+      $f'(x) = -e^{-x} + \frac{e}{x^2} = \frac{-x^2 e^{-x} + e}{x^2} = \frac{-g(-x)}{x^2}$. \pts{0.75}
+
+      \item \textbf{اتجاه التغير وجدول التغيرات}:
+      إشارة $f'(x)$ من إشارة $-g(-x)$: سالبة على $]-\infty;-1]$ فـ $f$ متناقصة تماماً، وموجبة على كل من $[-1;0[$ و $]0;+\infty[$ فـ $f$ متزايدة تماماً.
+      القيمة الحدية الصغرى: $f(-1) = 2e-2 \approx 3{,}44$.
+      {\centering
+      \begin{tikzpicture}[scale=0.9]
+        \tkzTabInit[lgt=1.5,espcl=2]{$x$/0.7, $f'(x)$/0.7, $f(x)$/1.5}{$-\infty$, $-1$, $0$, $+\infty$}
+        \tkzTabLine{,-,0,+,d,+,}
+        \tkzTabVar{+/ $+\infty$, -/ $2e-2$, +D-/ $+\infty$ / $-\infty$, +/ $-2$}
+      \end{tikzpicture}\par} \pts{0.75}
+
+      \item \textbf{إنشاء $(\gamma)$ ورسم المنحنيين}:
+      ينشأ $(\gamma): y = e^{-x}-2$ بتناظر لمنحنى $y=e^x$ بالنسبة لمحور التراتيب ثم انسحاب بشعاع $-2\vec{j}$.
+      {\centering
+      \begin{tikzpicture}[scale=0.65]
+        \bxrepere{-4}{4}{-4}{5}
+        \draw[thick,dashed,gray] (-4,-2) -- (4,-2) node[below left,font=\tiny]{$y=-2$};
+        \draw[thick,bxaccent,domain=-2.2:4,samples=60] plot (\x, {exp(-\x) - 2}) node[below,font=\tiny]{$(\gamma)$};
+        \draw[thick,ramiBlue,domain=-3.5:-0.4,samples=60] plot (\x, {exp(-\x) - 2 - 2.71828/\x});
+        \draw[thick,ramiBlue,domain=0.7:4,samples=60] plot (\x, {exp(-\x) - 2 - 2.71828/\x});
+        \fill[ramiRed] (-1,3.44) circle (1.5pt) node[above right,font=\tiny]{$(-1;2e-2)$};
+        \node[ramiBlue,above,font=\tiny] at (-2.5,4.0){$(C_f)$};
+      \end{tikzpicture}\par} \pts{1.5}
+
+      \item \textbf{المساحة $A(n)$ والعدد $l$}:
+      $A(n) = \int_{-e^{n+1}}^{-e^n} \left(-\frac{e}{x}\right) dx = [-e\ln|x|]_{-e^{n+1}}^{-e^n} = -e[n-(n+1)] = e$.
+      المساحة ثابتة، ومنه $l = \sum_{n=0}^{2016} A(n) = 2017e$. \pts{0.75}
+    \end{questions}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujetbac{الأول}
+
+%% =================================================================== الموضوع الثاني
+\sujetbac{الثاني}
+
+\begin{exercice}[4]
+الفضاء منسوب إلى المعلم المتعامد والمتجانس $(O;\vec{i},\vec{j},\vec{k})$. نعتبر النقط $A(-8;0;-2)$ ، $B(1;2;1)$ ، $C(2;3;-1)$ و $E(1;1;4)$ والمستوي $(P)$ ذا المعادلة: $2x+y-3=0$.
+\begin{questions}
+  \item
+  \begin{harfs}
+    \item بيّن أنّ النقط $A$ ، $B$ و $C$ تعين مستويا.
+    \item عيّن قيمة العدد الحقيقي $\alpha$ حتّى يكون $\vec{n}(-1;\alpha;1)$ شعاعاً ناظما للمستوي $(ABC)$ ثم عيّن معادلة ديكارتية له.
+  \end{harfs}
+  \item بيّن أنّ المستويين $(ABC)$ و $(P)$ يتقاطعان وفق مستقيم $(\Delta)$ ، ثم تحقّق أنّ النقطة $E$ تنتمي إلى $(\Delta)$ و $\vec{u}(1;-2;7)$ شعاع توجيه له.
+  \item لتكن النقطة $G$ مرجح الجملة $\{(A;1),(B;-2),(C;3)\}$ ، نرمز بـ $(\Gamma)$ إلى مجموعة النقط $M$ من الفضاء التي تحقق:
+  \[ (\vec{MA}-2\vec{MB}+3\vec{MC})\cdot(\vec{MB}-\vec{MC}) = 0 \]
+  عيّن إحداثيات النقطة $G$ ، ثم حدّد طبيعة المجموعة $(\Gamma)$ واكتب معادلة ديكارتية لها.
+  \item عيّن إحداثيات نقط تقاطع $(P)$ ، $(ABC)$ و $(\Gamma)$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item
+    \begin{harfs}
+      \item $\vec{AB}(9;2;3)$ و $\vec{AC}(10;3;1)$ غير مرتبطين خطياً ($\frac{9}{10}\neq\frac{2}{3}$)، فالنقط $A, B, C$ تعين مستوياً وحيداً. \pts{0.5}
+      \item $\vec{n}\cdot\vec{AB} = -9+2\alpha+3 = 2\alpha-6 = 0 \implies \alpha = 3$.
+      معادلة $(ABC)$: $-1(x-1) + 3(y-2) + 1(z-1) = 0 \implies -x+3y+z-6=0$. \pts{1}
+    \end{harfs}
+    \item $\vec{n}_{ABC}(-1;3;1)$ و $\vec{n}_P(2;1;0)$ غير مرتبطين خطياً فالمستويان يتقاطعان وفق $(\Delta)$.
+    $E(1;1;4)\in(ABC)\cap(P)$ لأنّ $-1+3+4-6=0$ و $2(1)+1-3=0$.
+    وشعاع التوجيه $\vec{u}(1;-2;7)$ عمودي على ناظمي المستويين ($\vec{u}\cdot\vec{n}_{ABC} = 0$ و $\vec{u}\cdot\vec{n}_P = 0$). \pts{1}
+    \item إحداثيات المرجح $G$:
+    $x_G = \frac{-8-2+6}{2} = -2$ ، $y_G = \frac{-4+9}{2} = \frac{5}{2}$ ، $z_G = \frac{-2-2-3}{2} = -\frac{7}{2}$.
+    العلاقة: $2\vec{MG}\cdot\vec{CB} = 0 \iff \vec{MG}\cdot\vec{CB} = 0$.
+    طبيعة $(\Gamma)$ هي المستوي الذي يشمل $G$ وعمودي على $(BC)$ (ناظمه $\vec{CB}(-1;-1;2)$).
+    معادلته: $-1(x+2) - 1(y-5/2) + 2(z+7/2) = 0 \implies 2x+2y-4z-15=0$. \pts{1}
+    \item تقاطع $(P)$ و $(ABC)$ هو $(\Delta): x = 1+t, y = 1-2t, z = 4+7t$.
+    بالتعويض في $(\Gamma)$: $2(1+t)+2(1-2t)-4(4+7t)-15 = 0 \implies -30t - 27 = 0 \implies t = -\frac{9}{10} = -0{,}9$.
+    نقطة التقاطع وحيدة إحداثياتها: $\left(\frac{1}{10};\; \frac{14}{5};\; -\frac{23}{10}\right)$. \pts{0.5}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+\cotecote{0.62}{%
+نعتبر الدالة $f$ المعرفة على $[0;+\infty[$ كما يلي: $f(x) = \frac{3x+1}{x+3}$ و $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد والمتجانس $(O;\vec{i},\vec{j})$ والمستقيم $(\Delta)$ ذا المعادلة $y=x$.
+$\alpha$ عدد حقيقي موجب، $(u_n)$ المتتالية العددية المعرفة على $\mathbb{N}$ بحدها الأول $u_0$ حيث $u_0=\alpha$ ومن أجل كل عدد طبيعي $n$ ، $u_{n+1}=f(u_n)$.
+\begin{questions}
+  \item[\textbf{I)}] عيّن قيمة $\alpha$ حتى تكون $(u_n)$ متتالية ثابتة.
+  \item[\textbf{II)}] نضع في كل ما يلي $\alpha = 5$.
+  \begin{questions}
+    \item
+    \begin{harfs}
+      \item انقل الشكل المقابل ثم مثّل على حامل محور الفواصل الحدود $u_0$ ، $u_1$ ، $u_2$ ، $u_3$ (دون حساب الحدود).
+      \item ضع تخمينا حول اتجاه تغير المتتالية $(u_n)$ وتقاربها.
+    \end{harfs}
+    \item نعتبر المتتالية $(v_n)$ المعرفة على $\mathbb{N}$ بـ: $v_n = \frac{u_n-1}{u_n+1}$.
+    \begin{harfs}
+      \item برهن أنّ المتتالية $(v_n)$ هندسية أساسها $\frac{1}{2}$ يطلب تعيين حدها الأول.
+      \item عبّر بدلالة $n$ عن $v_n$ و $u_n$ ثم احسب $\lim\limits_{n\to+\infty} u_n$.
+    \end{harfs}
+    \item احسب بدلالة $n$ المجموع $S_n$ حيث: $S_n = v_n + v_{n+1} + \dots + v_{n+2016}$.
+    ثم استنتج بدلالة $n$ المجموع $S'_n$ حيث:
+    \[ S'_n = \frac{1}{u_n+1} + \frac{1}{u_{n+1}+1} + \frac{1}{u_{n+2}+1} + \dots + \frac{1}{u_{n+2016}+1} \]
+  \end{questions}
+\end{questions}
+}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.55]
+  \draw[gray!30,step=1] (0,0) grid (5.5,4);
+  \draw[thick,->] (0,0) -- (5.8,0) node[below]{$x$};
+  \draw[thick,->] (0,0) -- (0,4.3) node[left]{$y$};
+  \draw[thick,bxaccent,domain=0:4] plot (\x, {\x}) node[above left,font=\tiny]{$(\Delta)$};
+  \draw[thick,ramiBlue,domain=0:5.5,samples=60] plot (\x, {(3*\x+1)/(\x+3)}) node[above left,font=\tiny]{$(C_f)$};
+\end{tikzpicture}
+\end{LTR}
+}
+\begin{solution}
+  \begin{questions}
+    \item[\textbf{I)}] $f(\alpha) = \alpha \iff \alpha^2 = 1 \implies \alpha = 1$ (لأنّ $\alpha > 0$). \pts{0.75}
+
+    \item[\textbf{II)}]
+    \begin{questions}
+      \item
+      \begin{harfs}
+        \item \textbf{تمثيل الحدود على حامل محور الفواصل}:
+        {\centering
+        \begin{tikzpicture}[scale=0.65]
+          \draw[gray!30,step=1] (0,0) grid (6,4);
+          \draw[thick,->] (0,0) -- (6.3,0) node[below]{$x$};
+          \draw[thick,->] (0,0) -- (0,4.3) node[left]{$y$};
+          \draw[thick,bxaccent,domain=0:4] plot (\x, {\x}) node[above left,font=\tiny]{$(\Delta)$};
+          \draw[thick,ramiBlue,domain=0:5.5,samples=50] plot (\x, {(3*\x+1)/(\x+3)}) node[below,font=\tiny]{$(C_f)$};
+          \draw[dashed,ramiRed] (5,0) -- (5,2) -- (2,2) -- (2,1.4) -- (1.4,1.4) -- (1.4,1.18) -- (1.18,1.18);
+          \draw[dotted,ramiRed] (2,2) -- (2,0) node[below,font=\tiny]{$u_1$};
+          \draw[dotted,ramiRed] (1.4,1.4) -- (1.4,0) node[below,font=\tiny]{$u_2$};
+          \draw[dotted,ramiRed] (1.18,1.18) -- (1.18,0) node[below,font=\tiny]{$u_3$};
+          \fill[ramiRed] (5,0) circle (1.8pt) node[below,font=\tiny]{$u_0$};
+        \end{tikzpicture}\par} \pts{0.5}
+        \item \textbf{التخمين}: $(u_n)$ متناقصة تماماً ومتقاربة نحو $1$. \pts{0.5}
+      \end{harfs}
+
+      \item
+      \begin{harfs}
+        \item $v_{n+1} = \frac{u_{n+1}-1}{u_{n+1}+1} = \frac{2(u_n-1)}{4(u_n+1)} = \frac{1}{2}v_n$. فـ $(v_n)$ هندسية أساسها $q=\frac{1}{2}$ وحدها الأول $v_0 = \frac{5-1}{5+1} = \frac{2}{3}$. \pts{0.75}
+        \item $v_n = \frac{2}{3}\left(\frac{1}{2}\right)^n$ ، $u_n = \frac{1+v_n}{1-v_n}$ ، و $\lim\limits_{n\to+\infty} u_n = 1$. \pts{0.75}
+      \end{harfs}
+
+      \item $S_n = v_n \frac{1-(1/2)^{2017}}{1-1/2} = \frac{4}{3}\left(\frac{1}{2}\right)^n \left[1 - \left(\frac{1}{2}\right)^{2017}\right]$. \pts{0.5}\\
+      بما أنّ $\frac{1}{u_k+1} = \frac{1}{2} - \frac{1}{2}v_k$، فإنّ:
+      $S'_n = \frac{2017}{2} - \frac{1}{2}S_n = \frac{2017}{2} - \frac{2}{3}\left(\frac{1}{2}\right)^n \left[1 - \left(\frac{1}{2}\right)^{2017}\right]$. \pts{0.25}
+    \end{questions}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5]
+المستوي المركب منسوب إلى المعلم المتعامد والمتجانس $(O;\vec{u},\vec{v})$.
+نعتبر النقط $A$ ، $B$ و $C$ التي لاحقاتها: $z_A = -3-2i$ ، $z_B = 1+i$ ، و $z_C = 4-3i$.
+\begin{questions}
+  \item عيّن النسبة وزاوية للتشابه المباشر $S$ ذي المركز $A$ والذي يحول النقطة $B$ إلى النقطة $C$.
+  \item اكتب على الشكل الأسي العدد المركب $\frac{z_A-z_B}{z_C-z_B}$ ، ثم استنتج طبيعة المثلث $ABC$.
+  \item نرمز بـ $G$ إلى مركز ثقل المثلث $ABC$ و بـ $I$ إلى منتصف القطعة $[AC]$.
+  عيّن كلاً من $z_G$ و $z_I$ لاحقتي النقطتين $G$ و $I$ ، ثم بيّن أنّ النقط $G$ ، $B$ و $I$ في استقامية.
+  \item نعتبر النقطة $D$ نظيرة $B$ بالنسبة إلى $I$ ، حدّد بدقة طبيعة الرباعي $ABCD$.
+  \item نعتبر $(\Gamma)$ مجموعة النقط $M$ من المستوي التي تحقق: $\|\vec{MA}+\vec{MC}\| = 5\sqrt{2}$.
+  \begin{harfs}
+    \item تحقق أنّ النقطة $C$ تنتمي إلى $(\Gamma)$.
+    \item عيّن طبيعة المجموعة $(\Gamma)$ ثم أنشئها.
+  \end{harfs}
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $\frac{z_C-z_A}{z_B-z_A} = \frac{7-i}{4+3i} = 1-i = \sqrt{2}e^{-i\frac{\pi}{4}}$.
+    إذن نسبة التشابه هي $k = \sqrt{2}$ وزاويته هي $\theta = -\frac{\pi}{4}$. \pts{1}
+
+    \item $\frac{z_A-z_B}{z_C-z_B} = \frac{-4-3i}{3-4i} = -i = e^{-i\frac{\pi}{2}}$.
+    بما أنّ الطويلة $1$ والعمدة $-\frac{\pi}{2}$، فالمثلث $ABC$ قائم ومتساوي الساقين في $B$. \pts{1}
+
+    \item $z_G = \frac{z_A+z_B+z_C}{3} = \frac{2}{3} - \frac{4}{3}i$ ، $z_I = \frac{z_A+z_C}{2} = \frac{1}{2} - \frac{5}{2}i$.
+    $\frac{z_G-z_B}{z_I-z_B} = \frac{2}{3} \in \mathbb{R}$، فالنقط $G, B, I$ في استقامية. \pts{1}
+
+    \item $I$ منتصف $[BD]$ و $[AC]$، فالرباعي متوازي أضلاع. وبما أنّ $BA=BC$ و $BA\perp BC$، فالرباعي $ABCD$ \textbf{مربع}. \pts{1}
+
+    \item
+    \begin{harfs}
+      \item $\|\vec{CA}+\vec{CC}\| = CA = |-7+i| = \sqrt{50} = 5\sqrt{2}$، إذن $C\in(\Gamma)$. \pts{0.5}
+      \item $\|\vec{MA}+\vec{MC}\| = 2MI = 5\sqrt{2} \implies MI = \frac{5\sqrt{2}}{2}$.
+      $(\Gamma)$ هي الدائرة ذات المركز $I\left(\frac{1}{2};-\frac{5}{2}\right)$ ونصف القطر $R = \frac{5\sqrt{2}}{2}$ (المحيطة بالمربع $ABCD$).
+      {\centering
+      \begin{tikzpicture}[scale=0.55]
+        \bxrepere{-5}{5}{-7}{3}
+        \draw[thick,gray!60] (0.5,-2.5) circle (3.535);
+        \draw[thick,ramiBlue] (-3,-2) -- (1,1) -- (4,-3) -- (0,-6) -- cycle;
+        \draw[dashed,gray] (-3,-2) -- (4,-3);
+        \draw[dashed,gray] (1,1) -- (0,-6);
+        \fill[ramiBlue] (-3,-2) circle (1.8pt) node[above left,font=\tiny]{$A$};
+        \fill[ramiBlue] (1,1) circle (1.8pt) node[above right,font=\tiny]{$B$};
+        \fill[ramiBlue] (4,-3) circle (1.8pt) node[below right,font=\tiny]{$C$};
+        \fill[ramiBlue] (0,-6) circle (1.8pt) node[below left,font=\tiny]{$D$};
+        \fill[black] (0.5,-2.5) circle (1.5pt) node[above,font=\tiny]{$I$};
+        \node[gray!80,above left,font=\tiny] at (-2,0.5){$(\Gamma)$};
+      \end{tikzpicture}\par} \pts{0.5}
+    \end{harfs}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+\begin{questions}
+  \item[\textbf{I)}] نعتبر $f$ الدالة العددية المعرفة على $\left]-\frac{1}{2};+\infty\right[$ كما يلي:
+  \[ f(x) = \frac{1+2\ln(2x+1)}{(2x+1)^2} \]
+  $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد والمتجانس $(O;\vec{i},\vec{j})$.
+  \begin{questions}
+    \item احسب النهايتين: $\lim\limits_{x\to -\frac{1}{2}^+} f(x)$ ، $\lim\limits_{x\to+\infty} f(x)$ ثم فسّر النتيجتين بيانيا.
+    \item
+    \begin{harfs}
+      \item بيّن أنّ: من أجل كل $x$ من $\left]-\frac{1}{2};+\infty\right[$ ، $f'(x) = \frac{-8\ln(2x+1)}{(2x+1)^3}$.
+      \item ادرس اتجاه تغير الدالة $f$ ثم شكّل جدول تغيراتها.
+    \end{harfs}
+    \item حل في المجال $\left]-\frac{1}{2};+\infty\right[$ المعادلة $f(x)=0$ ، ثم استنتج إشارة $f(x)$.
+    \item بيّن أنّ المنحنى $(C_f)$ يقبل نقطة انعطاف $\omega$ يطلب تعيين إحداثييها، ثم أنشئ $(C_f)$.
+  \end{questions}
+  \item[\textbf{II)}] لتكن الدالة $g$ المعرفة على $\left]-\frac{1}{2};+\infty\right[$ كما يلي: $g(x) = 2\left[-x+\ln(2x+1)\right]$.
+  \begin{questions}
+    \item
+    \begin{harfs}
+      \item ادرس اتجاه تغير الدالة $g$.
+      \item بيّن أنّ للمعادلة $g(x)=0$ حلين أحدهما معدوم والآخر $\alpha$ حيث: $1{,}2 < \alpha < 1{,}3$.
+      \item استنتج إشارة $g(x)$.
+    \end{harfs}
+    \item نضع من أجل كل عدد طبيعي $n$ أكبر تماما من $1$:
+    \[ I_n = \int_n^{n+1} f(x)\,dx \]
+    أثبت أنّ: من أجل كل $x \ge \frac{3}{2}$ ، $0 < f(x) < \frac{1}{2x+1}$ ثم استنتج $\lim\limits_{n\to+\infty} I_n$.
+  \end{questions}
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item[\textbf{I)}]
+    \begin{questions}
+      \item $\lim\limits_{x\to -\frac{1}{2}^+} f(x) = -\infty$ (مقارب عمودي $x = -\frac{1}{2}$) ؛ $\lim\limits_{x\to+\infty} f(x) = 0$ (مقارب أفقي $y = 0$). \pts{1}
+
+      \item
+      \begin{harfs}
+        \item $f'(x) = \frac{\frac{4}{2x+1}(2x+1)^2 - 4(2x+1)[1+2\ln(2x+1)]}{(2x+1)^4} = \frac{-8\ln(2x+1)}{(2x+1)^3}$. \pts{0.75}
+        \item إشارة $f'(x)$ من إشارة $-8\ln(2x+1)$: موجبة على $\left]-\frac{1}{2};0\right[$ ($f$ متزايدة تماماً)، وسالبة على $]0;+\infty[$ ($f$ متناقصة تماماً)، والذروة $f(0) = 1$.
+        {\centering
+        \begin{tikzpicture}[scale=0.9]
+          \tkzTabInit[lgt=1.5,espcl=2.5]{$x$/0.7, $f'(x)$/0.7, $f(x)$/1.5}{$-\frac{1}{2}$, $0$, $+\infty$}
+          \tkzTabLine{d,+,0,-,}
+          \tkzTabVar{D-/ $-\infty$, +/ $1$, -/ $0$}
+        \end{tikzpicture}\par} \pts{0.75}
+      \end{harfs}
+
+      \item $f(x) = 0 \iff \ln(2x+1) = -\frac{1}{2} \iff x_0 = \frac{e^{-1/2}-1}{2} \approx -0{,}2$.
+      سالبة على $\left]-\frac{1}{2};x_0\right[$، وموجبة على $]x_0;+\infty[$. \pts{1}
+
+      \item $f''(x) = \frac{16[3\ln(2x+1)-1]}{(2x+1)^4}$ تنعدم وتغير إشارتها عند $x_\omega = \frac{e^{1/3}-1}{2} \approx 0{,}2$.
+      نقطة الانعطاف $\omega\left(\frac{e^{1/3}-1}{2};\; \frac{5}{3e^{2/3}}\right)$.
+      {\centering
+      \begin{tikzpicture}[scale=0.65]
+        \bxrepere{-1}{5}{-3}{2}
+        \draw[thick,dashed,gray] (-0.5,-3) -- (-0.5,2) node[above,font=\tiny]{$x=-\frac{1}{2}$};
+        \draw[thick,ramiBlue,domain=-0.42:5,samples=60] plot (\x, {(1 + 2*ln(2*\x+1))/(2*\x+1)^2});
+        \fill[ramiRed] (-0.197,0) circle (1.5pt) node[below left,font=\tiny]{$x_0$};
+        \fill[ramiRed] (0,1) circle (1.5pt) node[above right,font=\tiny]{$(0;1)$};
+        \fill[black] (0.198,0.856) circle (1.5pt) node[above right,font=\tiny]{$\omega$};
+        \node[ramiBlue,above,font=\tiny] at (3,0.3){$(C_f)$};
+      \end{tikzpicture}\par} \pts{1.25}
+    \end{questions}
+
+    \item[\textbf{II)}]
+    \begin{questions}
+      \item
+      \begin{harfs}
+        \item $g'(x) = \frac{2(1-2x)}{2x+1}$: موجبة على $\left]-\frac{1}{2};\frac{1}{2}\right[$ ($g$ متزايدة) وسالبة على $\left]\frac{1}{2};+\infty\right[$ ($g$ متناقصة). \pts{0.5}
+        \item $g(0) = 0$، وعلى $[\frac{1}{2};+\infty[$: $g(1{,}2) \approx +0{,}048 > 0$ و $g(1{,}3) \approx -0{,}038 < 0$ فبمبرهنة القيم المتوسطة يوجد حل ثانٍ وحيد $\alpha \in ]1{,}2; 1{,}3[$. \pts{0.5}
+        \item إشارة $g(x)$: سالبة على $\left]-\frac{1}{2};0\right[$، موجبة على $]0;\alpha[$، وسالبة على $]\alpha;+\infty[$. \pts{0.25}
+      \end{harfs}
+
+      \item من أجل $x \ge \frac{3}{2} > \alpha$: $f(x) > 0$ و $f(x) - \frac{1}{2x+1} = \frac{g(x)}{(2x+1)^2} < 0 \implies 0 < f(x) < \frac{1}{2x+1}$.
+      بالتكامل: $0 < I_n < \frac{1}{2}\ln\left(\frac{2n+3}{2n+1}\right)$. بما أنّ الطرف الأيمن يؤول إلى $0$ عند $+\infty$، فحسب مبرهنة الحصر: $\lim\limits_{n\to+\infty} I_n = 0$. \pts{1}
+    \end{questions}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujetbac[]{الثاني}
+
+\end{document}

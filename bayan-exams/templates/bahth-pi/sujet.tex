@@ -1,0 +1,115 @@
+% مكتبة البيان للمواضيع — بحث — صرّف بـ XeLaTeX
+\documentclass[livret]{bayan-exam}
+\theme[FFC107]{B71C1C}
+
+\etablissement{ثانوية ....................................}
+\enseignant{إعداد: .............................}
+\anneescolaire{2026/2025}
+\niveau{السنة الأولى ثانوي — جذع مشترك}
+\axe{بحث في تاريخ عدد غامض: من بابل إلى الكاشي والحاسوب}
+\titre{العدد $\pi$}
+
+% مضلع منتظم محاط ومحيط بدائرة نصف قطرها 1
+\newcommand\mudalla[2]{% #1 = عدد الأضلاع ، #2 = اللون
+  \draw[thick,#2] (90:1) \foreach \k in {1,...,#1}{ -- (90+360*\k/#1:1)};
+  \draw[thick,#2,dashed] (90:{1/cos(180/#1)}) \foreach \k in {1,...,#1}{ -- (90+360*\k/#1:{1/cos(180/#1)})};}
+
+\begin{document}
+\couverture[{\begin{scope}[scale=2.1]\fill[bxmain!10] (0,0) circle (1);\mudalla{6}{bxmain}\draw[very thick,bxaccent] (0,0) circle (1);\end{scope}}]
+
+\sommaire
+
+\partie{ما هو $\pi$؟}
+\begin{definition}
+$\pi$ هو النسبة بين محيط أي دائرة وقطرها: \ $\pi=\dfrac{P}{d}$. وهو أيضاً مساحة قرص نصف قطره $1$.
+\end{definition}
+$\pi\approx3{,}14159265358979\dots$ عدد \textbf{غير ناطق} (لامبرت، 1761): لا يُكتب على شكل كسر، وأرقامه العشرية لا تتكرر.
+
+\partie{رحلة عبر التاريخ}
+\begin{center}\renewcommand\arraystretch{1.45}
+\begin{tabular}{|l|l|l|}\hline
+\rowcolor{bxmain!12}الحضارة / العالِم & القيمة & عدد الأرقام الصحيحة\\\hline
+بابل (حوالي 1900 ق.م) & $\frac{25}{8}=3{,}125$ & 1\\\hline
+مصر، بردية رايند (1650 ق.م) & $\left(\frac{16}9\right)^2\approx3{,}1605$ & 1\\\hline
+أرخميدس (250 ق.م) & $\frac{223}{71}<\pi<\frac{22}{7}$ & 2\\\hline
+تسو تشونغ تشي (480م) & $\frac{355}{113}\approx3{,}1415929$ & 6\\\hline
+جمشيد الكاشي، «الرسالة المحيطية» (1424م) & $2\pi$ بـ 16 رقماً عشرياً & 16\\\hline
+الحواسيب (2024م) & أكثر من $10^{14}$ رقم & —\\\hline
+\end{tabular}
+\end{center}
+
+\partie{طريقة أرخميدس: حصر الدائرة بين مضلعين}
+\cotecote{0.55}{%
+نحصر دائرة قطرها $1$ بين مضلع منتظم محاط بها (داخلها) وآخر محيط بها (خارجها)، لهما $n$ ضلعاً.
+محيط الأول أصغر من $\pi$ ومحيط الثاني أكبر منه:
+\begin{propriete}
+$n\sin\dfrac{\pi}{n}<\pi<n\tan\dfrac{\pi}{n}$
+\end{propriete}
+بدأ أرخميدس بالسداسي ثم ضاعف عدد الأضلاع أربع مرات حتى $96$ ضلعاً.}{%
+\begin{LTR}\begin{tikzpicture}[scale=1.55]
+  \fill[bxmain!6] (0,0) circle (1);
+  \mudalla{6}{bxmain!70}
+  \mudalla{12}{bxaccent!90!black}
+  \draw[very thick] (0,0) circle (1);
+  \node[font=\tiny,bxmain] at (0,-1.32){$n=6$}; \node[font=\tiny,bxaccent!90!black] at (0,-1.5){$n=12$};
+\end{tikzpicture}\end{LTR}}
+\begin{center}\renewcommand\arraystretch{1.35}
+\begin{tabular}{|c|c|c|}\hline
+\rowcolor{bxmain!12}$n$ & حد أدنى $n\sin\frac\pi n$ & حد أعلى $n\tan\frac\pi n$\\\hline
+$6$ & $3{,}00000$ & $3{,}46410$\\\hline
+$12$ & $3{,}10583$ & $3{,}21539$\\\hline
+$24$ & $3{,}13263$ & $3{,}15966$\\\hline
+$48$ & $3{,}13935$ & $3{,}14609$\\\hline
+$96$ & $3{,}14103$ & $3{,}14271$\\\hline
+\end{tabular}
+\end{center}
+
+\partie{طريقة مونت كارلو: $\pi$ بالصدفة}
+\cotecote{0.52}{%
+نرمي عشوائياً نقاطاً في مربع ضلعه $1$. احتمال أن تقع نقطة داخل ربع القرص هو نسبة المساحتين:
+\begin{propriete}
+$p=\dfrac{\pi/4}{1}$، ومنه \ $\pi\approx4\times\dfrac{\text{عدد النقاط داخل ربع القرص}}{\text{عدد النقاط الكلي}}$
+\end{propriete}
+الشكل المقابل: $600$ نقطة عشوائية رسمها TikZ نفسه. عُدّ النقاط الحمراء وقدّر $\pi$!}{%
+\begin{LTR}\begin{tikzpicture}[scale=3.4]
+  \pgfmathsetseed{2026}
+  \fill[bxmain!6] (0,0) rectangle (1,1);
+  \fill[bxaccent!12] (0,0) -- (1,0) arc (0:90:1) -- cycle;
+  \foreach \i in {1,...,600}{
+    \pgfmathsetmacro\px{rnd}\pgfmathsetmacro\py{rnd}
+    \pgfmathparse{\px*\px+\py*\py<1 ? 1 : 0}
+    \ifnum\pgfmathresult=1 \fill[red!75!black] (\px,\py) circle (0.006);
+    \else \fill[bxmain] (\px,\py) circle (0.006);\fi}
+  \draw[thick] (0,0) rectangle (1,1); \draw[thick,bxaccent] (1,0) arc (0:90:1);
+\end{tikzpicture}\end{LTR}}
+
+\partie{متسلسلة لايبنيز}
+\begin{theoreme}[لايبنيز، 1674]
+$\dfrac{\pi}{4}=1-\dfrac13+\dfrac15-\dfrac17+\dfrac19-\dots$
+\end{theoreme}
+\begin{center}\renewcommand\arraystretch{1.35}
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+\rowcolor{bxmain!12}عدد الحدود & $1$ & $2$ & $3$ & $4$ & $5$\\\hline
+$4\times$ المجموع & $4$ & $2{,}667$ & $3{,}467$ & $2{,}895$ & $3{,}340$\\\hline
+\end{tabular}
+\end{center}
+\begin{remarque}
+تتقارب هذه المتسلسلة ببطء شديد: نحتاج نصف مليون حد تقريباً للحصول على $6$ أرقام عشرية صحيحة، في حين أعطت طريقة الكاشي $16$ رقماً سنة 1424.
+\end{remarque}
+
+\partie{أنشطة مقترحة للتلميذ}
+\begin{questions}
+  \item قِس محيط وقطر ثلاثة أجسام دائرية (كأس، صحن، عجلة) واحسب النسبة. ماذا تلاحظ؟
+  \item احسب بالحاسبة $\frac{22}7$ ، $\frac{223}{71}$ و $\frac{355}{113}$ وقارن بـ $\pi$.
+  \item أكمل جدول أرخميدس من أجل $n=192$.
+  \item عُدّ النقاط الحمراء في شكل مونت كارلو واحسب القيمة المقربة لـ $\pi$.
+\end{questions}
+
+\begin{references}
+  \item أرخميدس، «قياس الدائرة»، القرن الثالث ق.م.
+  \item جمشيد الكاشي، «الرسالة المحيطية»، سمرقند، 1424م.
+  \item \LR{J. Arndt, C. Haenel, \textit{Pi Unleashed}, Springer, 2001.}
+\end{references}
+
+\finsujet
+\end{document}

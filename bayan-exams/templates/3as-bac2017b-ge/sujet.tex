@@ -1,0 +1,565 @@
+% =====================================================================
+% مكتبة البيان للمواضيع — أرشيف الشهادات
+% بكالوريا 2017 (الدورة الاستثنائية)، شعبة تسيير واقتصاد: نص الموضوع الرسمي (الديوان الوطني للامتحانات والمسابقات)
+% مرقوناً بـ LaTeX، مع حل مفصّل وسلّم تنقيط من إعداد البيان (ليس التصحيح الرسمي).
+% صرّف بـ XeLaTeX. الحل: صرّف corrige.tex
+% =====================================================================
+\documentclass[bac]{bayan-exam}
+
+\session{الدورة الاستثنائية 2017}
+\niveau{تسيير واقتصاد}
+\duree{03 سا و30 د}
+\titre{اختبار في مادة: الرياضيات}
+
+% ترويسة الموضوع الرسمي (بدل ترويسة «البكالوريا التجريبية» في الصنف)
+\makeatletter
+\def\bx@entete@bac{%
+  {\centering\large\bfseries\bx@republique\par\bx@ministere\par الديوان الوطني للامتحانات والمسابقات\par}\vspace{3pt}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries امتحان بكالوريا التعليم الثانوي}{\bfseries \bx@session}
+  \bx@bacline{\bfseries الشعبة: \bx@niveau}{}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries\bx@titre}{\bfseries\bx@lblduree: \bx@duree}
+  \hrule height 1.2pt\vspace{3pt}
+  {\centering\small نص الموضوع الرسمي مرقوناً%
+    \ifbx@sol\ — \textbf{الحل وسلّم التنقيط من إعداد منصة البيان، وليسا التصحيح الرسمي}\fi\par}
+  \vspace{4pt}
+  {\centering\bfseries على المترشح أن يختار أحد الموضوعين الآتيين:\par}\vspace{4pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\bx@titre\ / الشعبة: \bx@niveau\ / بكالوريا \bx@session\fi}
+\makeatother
+
+\begin{document}
+\entete
+
+%% =================================================================== الموضوع الأول
+\sujetbac{الأول}
+
+\begin{exercice}[4]
+لتكن $(u_n)$ المتتالية المعرّفة بحدّها الأوّل $u_0=-2$ ومن أجل كل عدد طبيعي $n$ ، $u_{n+1}=\dfrac{1}{2}u_n+1$ .
+\begin{questions}
+  \item أ) بيّن أنّ: من أجل كل عدد طبيعي $n$ ، $u_n < 2$ .\par
+        ب) عيّن اتجاه تغير المتتالية $(u_n)$ ثمّ استنتج أنّها متقاربة.
+  \item لتكن المتتالية $(v_n)$ المعرّفة كما يلي : من أجل كل عدد طبيعي $n$ ، $v_n=2u_n-4$ .\par
+        أ) أثبت أنّ المتتالية $(v_n)$ هندسية يطلب تعيين أساسها $q$ وحدّها الأوّل $v_0$ .\par
+        ب) جد عبارة $v_n$ بدلالة $n$ ثمّ استنتج عبارة $u_n$ بدلالة $n$ .
+  \item احسب بدلالة $n$ المجموع $S_n$ حيث $S_n=u_0+u_1+\dots+u_n$ .
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item أ) \textbf{البرهان بالتراجع أنّ $u_n < 2$ لكل $n\in\N$}:
+          - من أجل $n=0$: لدينا $u_0 = -2 < 2$، فالخاصية محققة.\par
+          - نفرض أنّ $u_n < 2$ من أجل عدد طبيعي كيفي $n$، ونبرهن أنّ $u_{n+1} < 2$:\par
+          لدينا $u_n < 2 \implies \dfrac{1}{2}u_n < 1 \implies \dfrac{1}{2}u_n + 1 < 2$، أي $u_{n+1} < 2$.\par
+          إذن حسب مبدأ البرهان بالتراجع، من أجل كل عدد طبيعي $n$: $u_n < 2$. \pts{0.75}
+
+          ب) \textbf{اتجاه التغير والتقارب}:
+          من أجل كل $n\in\N$:
+          $u_{n+1} - u_n = \dfrac{1}{2}u_n + 1 - u_n = 1 - \dfrac{1}{2}u_n = \dfrac{1}{2}(2 - u_n)$.\par
+          بما أنّ $u_n < 2$ فإنّ $2 - u_n > 0$، ومنه $u_{n+1} - u_n > 0$. فالمتتالية $(u_n)$ متزايدة تماماً.\par
+          وبما أنّها متزايدة تماماً ومحدودة من الأعلى بالعدد $2$، فهي متقاربة. \pts{0.75}
+
+    \item أ) \textbf{إثبات أنّ $(v_n)$ هندسية وتعيين $q$ و $v_0$}:
+          من أجل كل $n\in\N$:
+          $v_{n+1} = 2u_{n+1} - 4 = 2\left(\dfrac{1}{2}u_n + 1\right) - 4 = u_n - 2 = \dfrac{1}{2}(2u_n - 4) = \dfrac{1}{2}v_n$.\par
+          إذن $(v_n)$ متتالية هندسية أساسها $q = \dfrac{1}{2}$ وحدها الأول $v_0 = 2u_0 - 4 = 2(-2) - 4 = -8$. \pts{0.75}
+
+          ب) \textbf{عبارتا $v_n$ و $u_n$ بدلالة $n$}:
+          بما أنّ $(v_n)$ هندسية: $v_n = v_0 q^n = -8\left(\dfrac{1}{2}\right)^n$.\par
+          ومن $v_n = 2u_n - 4$ نجد $2u_n = v_n + 4$، أي:
+          $u_n = \dfrac{1}{2}v_n + 2 = 2 - 4\left(\dfrac{1}{2}\right)^n$. \pts{0.75}
+
+    \item \textbf{حساب المجموع $S_n$}:
+          $S_n = \sum\limits_{k=0}^n u_k = \sum\limits_{k=0}^n \left[2 - 4\left(\dfrac{1}{2}\right)^k\right] = 2(n+1) - 4\sum\limits_{k=0}^n \left(\dfrac{1}{2}\right)^k$.\par
+          لدينا $\sum\limits_{k=0}^n \left(\dfrac{1}{2}\right)^k = \dfrac{1 - \left(\frac{1}{2}\right)^{n+1}}{1 - \frac{1}{2}} = 2\left[1 - \dfrac{1}{2}\left(\dfrac{1}{2}\right)^n\right] = 2 - \left(\dfrac{1}{2}\right)^n$.\par
+          ومنه:
+          $S_n = 2n + 2 - 4\left[2 - \left(\dfrac{1}{2}\right)^n\right] = 2n - 6 + 4\left(\dfrac{1}{2}\right)^n$. \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+الشّجرة المقابلة تنمذج تجربة عشوائية حيث $A$ و $B$ حادثتان ، $\overline{A}$ و $\overline{B}$ حادثتاهما العكسيتان على الترتيب .
+\cotecote{0.58}{%
+\begin{questions}
+  \item انقل وأكمل الشّجرة المقابلة ثمّ احسب الاحتمالات الآتية :
+        $P(A\cap B)$ و $P(A\cap\overline{B})$ .
+  \vspace{2.2cm}
+  \item أ) احسب الاحتمالات الآتية: $P(B)$ ، $P_B(A)$ و $P_{\overline{B}}(A)$ .\par
+        ب) انقل وأكمل الشّجرة المقابلة .
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[grow=right, sloped, level 1/.style={sibling distance=1.7cm,level distance=1.6cm},
+  level 2/.style={sibling distance=0.85cm,level distance=1.6cm}]
+  \node{}
+    child { node {$\overline{A}$}
+      child { node {$\overline{B}$} edge from parent node[below,font=\tiny]{} }
+      child { node {$B$} edge from parent node[above,font=\tiny]{$0{,}55$} }
+      edge from parent node[below,font=\tiny]{$0{,}65$}
+    }
+    child { node {$A$}
+      child { node {$\overline{B}$} edge from parent node[below,font=\tiny]{} }
+      child { node {$B$} edge from parent node[above,font=\tiny]{$0{,}45$} }
+      edge from parent node[above,font=\tiny]{}
+    };
+\end{tikzpicture}\par\vspace{6pt}
+\begin{tikzpicture}[grow=right, sloped, level 1/.style={sibling distance=1.7cm,level distance=1.6cm},
+  level 2/.style={sibling distance=0.85cm,level distance=1.6cm}]
+  \node{}
+    child { node {$\overline{B}$}
+      child { node {$\overline{A}$} }
+      child { node {$A$} }
+    }
+    child { node {$B$}
+      child { node {$\overline{A}$} }
+      child { node {$A$} }
+    };
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  \begin{questions}
+    \item \textbf{إكمال الشجرة الأولى وحساب $P(A\cap B)$ و $P(A\cap\overline{B})$}:
+          مجموع الاحتمالات الصادرة من كل عقدة يساوي $1$، ومنه:\par
+          $P(A) = 1 - P(\overline{A}) = 1 - 0{,}65 = 0{,}35$ ؛ \quad
+          $P_A(\overline{B}) = 1 - 0{,}45 = 0{,}55$ ؛ \quad
+          $P_{\overline{A}}(\overline{B}) = 1 - 0{,}55 = 0{,}45$.
+          \begin{figltr}
+          \begin{tikzpicture}[grow=right, sloped, level 1/.style={sibling distance=2.0cm,level distance=2.4cm},
+            level 2/.style={sibling distance=1.0cm,level distance=2.4cm}]
+            \node{}
+              child { node {$\overline{A}$}
+                child { node {$\overline{B}$} edge from parent node[below,font=\scriptsize]{$0{,}45$} }
+                child { node {$B$} edge from parent node[above,font=\scriptsize]{$0{,}55$} }
+                edge from parent node[below,font=\scriptsize]{$0{,}65$}
+              }
+              child { node {$A$}
+                child { node {$\overline{B}$} edge from parent node[below,font=\scriptsize]{$0{,}55$} }
+                child { node {$B$} edge from parent node[above,font=\scriptsize]{$0{,}45$} }
+                edge from parent node[above,font=\scriptsize]{$0{,}35$}
+              };
+          \end{tikzpicture}
+          \end{figltr}
+          - $P(A\cap B) = P(A)\times P_A(B) = 0{,}35 \times 0{,}45 = 0{,}1575$.\par
+          - $P(A\cap\overline{B}) = P(A)\times P_A(\overline{B}) = 0{,}35 \times 0{,}55 = 0{,}1925$. \pts{1.5}
+
+    \item أ) \textbf{حساب $P(B)$ و $P_B(A)$ و $P_{\overline{B}}(A)$}:
+          - حسب دستور الاحتمالات الكلية:
+          $P(B) = P(A\cap B) + P(\overline{A}\cap B) = 0{,}1575 + 0{,}65 \times 0{,}55 = 0{,}1575 + 0{,}3575 = 0{,}515$.\par
+          - $P_B(A) = \dfrac{P(A\cap B)}{P(B)} = \dfrac{0{,}1575}{0{,}515} = \dfrac{63}{206} \approx 0{,}3058$.\par
+          - لدينا $P(\overline{B}) = 1 - P(B) = 1 - 0{,}515 = 0{,}485$، ومنه:
+          $P_{\overline{B}}(A) = \dfrac{P(A\cap\overline{B})}{P(\overline{B})} = \dfrac{0{,}1925}{0{,}485} = \dfrac{77}{194} \approx 0{,}3969$. \pts{1.5}
+
+          ب) \textbf{إكمال الشجرة الثانية}:
+          لدينا $P_B(\overline{A}) = 1 - \dfrac{63}{206} = \dfrac{143}{206}$ و $P_{\overline{B}}(\overline{A}) = 1 - \dfrac{77}{194} = \dfrac{117}{194}$.
+          \begin{figltr}
+          \begin{tikzpicture}[grow=right, sloped, level 1/.style={sibling distance=2.0cm,level distance=2.4cm},
+            level 2/.style={sibling distance=1.0cm,level distance=2.6cm}]
+            \node{}
+              child { node {$\overline{B}$}
+                child { node {$\overline{A}$} edge from parent node[below,font=\scriptsize]{$\frac{117}{194}$} }
+                child { node {$A$} edge from parent node[above,font=\scriptsize]{$\frac{77}{194}$} }
+                edge from parent node[below,font=\scriptsize]{$0{,}485$}
+              }
+              child { node {$B$}
+                child { node {$\overline{A}$} edge from parent node[below,font=\scriptsize]{$\frac{143}{206}$} }
+                child { node {$A$} edge from parent node[above,font=\scriptsize]{$\frac{63}{206}$} }
+                edge from parent node[above,font=\scriptsize]{$0{,}515$}
+              };
+          \end{tikzpicture}
+          \end{figltr}
+          \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+الجدول الآتي يعطي نسبة الأمية في بلد ما، خلال الفترة الممتدة من $1948$ إلى $2008$ .
+\begin{center}\small
+\begin{tabular}{|c|c|c|c|c|c|c|c|}\hline
+السنة & $1948$ & $1958$ & $1968$ & $1978$ & $1988$ & $1998$ & $2008$\\\hline
+الرتبة $x_i$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$\\\hline
+نسبة الأمية $y_i$ & $14$ & $92$ & $74{,}6$ & $60$ & $31$ & $38{,}4$ & $22$\\\hline
+\end{tabular}
+\end{center}
+\begin{questions}
+  \item أ) احسب إحداثيي النّقطة المتوسطة $G$ . \quad (تدور النتائج إلى $10^{-2}$)\par
+        ب) مثّل سحابة النّقط $M_i(x_i;y_i)$ في معلم متعامد (على حامل محور الفواصل $1\,\mathrm{cm}$ يمثل رتبة واحدة وعلى حامل محور التراتيب $1\,\mathrm{cm}$ يمثل $10\%$ ) .
+  \item بيّن أنّ معادلة مستقيم الانحدار بالمربعات الدّنيا هي : $y=-4{,}53x+65{,}54$ .
+  \item باستعمال التّعديل الخطّي السّابق ، قدّر نسبة الأمية في سنة $2038$ في هذا البلد.
+  \item ابتداءً من أيّ سنة تكون نسبة الأمية في هذا البلد أقل من $5\%$ .
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item أ) \textbf{إحداثيا النقطة المتوسطة $G(\bar{x};\bar{y})$}:
+          $\bar{x} = \dfrac{1+2+3+4+5+6+7}{7} = \dfrac{28}{7} = 4$.\par
+          $\bar{y} = \dfrac{14+92+74{,}6+60+31+38{,}4+22}{7} = \dfrac{332}{7} \approx 47{,}43$.\par
+          إذن النقطة المتوسطة هي $G(4\,;\,47{,}43)$. \pts{0.75}
+
+          ب) \textbf{تمثيل سحابة النقط والمستقيم $(\Delta)$}:
+          \begin{figltr}
+          \begin{tikzpicture}[xscale=0.85,yscale=0.45]
+            \draw[gray!25,very thin] (0,0) grid (8,10);
+            \draw[bx axes] (0,0)--(8.5,0) node[right,font=\scriptsize]{$x$};
+            \draw[bx axes] (0,0)--(0,10.5) node[above,font=\scriptsize]{$y\,(\%)$};
+            \foreach \k in {1,...,8} \node[below,font=\tiny] at (\k,0){$\k$};
+            \foreach \k/\v in {1/10,2/20,3/30,4/40,5/50,6/60,7/70,8/80,9/90,10/100}
+              \node[left,font=\tiny] at (0,\k){$\v$};
+            \node[below left,font=\tiny] at (0,0){$O$};
+            \foreach \x/\y in {1/1.4,2/9.2,3/7.46,4/6.0,5/3.1,6/3.84,7/2.2}
+              \fill[bxmain] (\x,\y) circle (2.2pt);
+            \fill[ramiRed] (4,4.743) circle (2.8pt) node[above right,font=\scriptsize]{$G$};
+            \draw[thick,bxaccent,domain=0:8] plot (\x,{-0.453*\x+6.554}) node[right,font=\scriptsize]{$(\Delta)$};
+          \end{tikzpicture}
+          \end{figltr}
+          \pts{0.75}
+
+    \item \textbf{معادلة مستقيم الانحدار بالمربعات الدنيا $y=ax+b$}:
+          $V(X) = \dfrac{1^2+2^2+\dots+7^2}{7} - 4^2 = \dfrac{140}{7} - 16 = 20 - 16 = 4$.\par
+          $\sum\limits_{i=1}^7 x_i y_i = 1(14)+2(92)+3(74{,}6)+4(60)+5(31)+6(38{,}4)+7(22) = 1201{,}2$.\par
+          $\operatorname{Cov}(X,Y) = \dfrac{1201{,}2}{7} - 4\times\dfrac{332}{7} = \dfrac{1201{,}2 - 1328}{7} = -\dfrac{126{,}8}{7} \approx -18{,}1143$.\par
+          ومنه: $a = \dfrac{\operatorname{Cov}(X,Y)}{V(X)} = -\dfrac{126{,}8}{28} \approx -4{,}5286 \approx -4{,}53$.\par
+          و $b = \bar{y} - a\bar{x} = \dfrac{332}{7} - (-4{,}5286)\times 4 \approx 47{,}4286 + 18{,}1143 = 65{,}5429 \approx 65{,}54$.\par
+          إذن معادلة مستقيم الانحدار هي: $y = -4{,}53x + 65{,}54$. \pts{1}
+
+    \item \textbf{تقدير نسبة الأمية سنة $2038$}:
+          بما أنّ الفارق بين كل رتبتين هو $10$ سنوات، فإنّ رتبة سنة $2038$ هي $x = \dfrac{2038 - 1948}{10} + 1 = 10$.\par
+          نعوض $x=10$ في المعادلة: $y = -4{,}53(10) + 65{,}54 = -45{,}3 + 65{,}54 = 20{,}24\%$. \pts{0.75}
+
+    \item \textbf{السنة التي تصبح فيها نسبة الأمية أقل من $5\%$}:
+          نحل المتراجحة: $-4{,}53x + 65{,}54 < 5 \iff 4{,}53x > 60{,}54 \iff x > \dfrac{60{,}54}{4{,}53} \approx 13{,}36$.\par
+          أول رتبة طبيعية تحقق ذلك هي $x = 14$، وتوافق السنة $1948 + (14-1)\times 10 = 1948 + 130 = 2078$.\par
+          إذن ابتداءً من سنة $2078$ تكون نسبة الأمية أقل من $5\%$. \pts{0.75}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[8]
+\textbf{I)} لتكن $g$ الدالة المعرّفة على $\R$ كما يلي : $g(x)=2x-1-e^{2x}$ .
+\begin{questions}
+  \item ادرس اتجاه تغيّر الدالة $g$ .
+  \item استنتج إشارة $g(x)$ .
+\end{questions}
+
+\textbf{II)} نعتبر الدّالة $f$ المعرّفة على $\R$ كما يلي : $f(x)=x^2-x-\dfrac{1}{2}e^{2x}$ .\par
+$(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد المتجانس $(O;\vec{i},\vec{j})$ حيث $\|\vec{i}\|=2\,\mathrm{cm}$ .
+\begin{questions}
+  \item احسب $\lim\limits_{x\to-\infty} f(x)$ و $\lim\limits_{x\to+\infty} f(x)$ . \quad (يعطى : $\lim\limits_{x\to+\infty}\dfrac{e^{2x}}{x^2}=+\infty$)
+  \item ادرس اتجاه تغيّر الدالة $f$ ثم شكّل جدول تغيّراتها.
+  \item أ) بيّن أنّ المعادلة $f(x)=0$ تقبل حلا وحيدا $\alpha$ حيث $-0{,}25 < \alpha < -0{,}24$ .\par
+        ب) أثبت أنّ المنحنى $(C_f)$ يقبل نقطة انعطاف $A$ إحداثياها $\left(0;-\dfrac{1}{2}\right)$ .\par
+        جـ) اكتب معادلة المماس $(T)$ للمنحنى $(C_f)$ في النقطة $A$ .
+  \item ارسم $(T)$ و $(C_f)$ .
+  \item أ) احسب بالسنتمتر مربع المساحة $A(\alpha)$ للحيّز المستوي المحدّد بالمنحنى $(C_f)$ والمستقيمات التي معادلاتها $x=\alpha$ ، $x=0$ و $y=0$ .\par
+        ب) تحقّق أنّ $A(\alpha)=\dfrac{1}{3}\left(4\alpha^3-12\alpha^2+6\alpha+3\right)\,\mathrm{cm}^2$ .
+\end{questions}
+\begin{solution}
+  \textbf{الجزء الأول:}
+  \begin{questions}
+    \item \textbf{اتجاه تغير الدالة $g$}:
+          الدالة $g$ قابلة للاشتقاق على $\R$، ومن أجل كل $x\in\R$:
+          $g'(x) = 2 - 2e^{2x} = 2(1 - e^{2x})$.\par
+          تنعدم المشتقة عند $e^{2x}=1 \iff x=0$:\par
+          - من أجل $x < 0$: $e^{2x} < 1 \implies g'(x) > 0$، فالدالة $g$ متزايدة تماماً على $]-\infty;0]$.\par
+          - من أجل $x > 0$: $e^{2x} > 1 \implies g'(x) < 0$، فالدالة $g$ متناقصة تماماً على $[0;+\infty[$.\par
+          القيمة الحدية العظمى هي $g(0) = 2(0) - 1 - e^0 = -2$. \pts{1}
+
+    \item \textbf{إشارة $g(x)$}:
+          بما أنّ $g(0) = -2$ هي القيمة العظمى للدالة $g$ على $\R$، فإنّ من أجل كل عدد حقيقي $x$:
+          $g(x) \le g(0) = -2 < 0$.\par
+          إذن $g(x) < 0$ تماماً من أجل كل $x\in\R$. \pts{0.5}
+  \end{questions}
+
+  \textbf{الجزء الثاني:}
+  \begin{questions}
+    \item \textbf{حساب النهايات}:
+          - عند $-\infty$: $\lim\limits_{x\to-\infty}(x^2-x) = +\infty$ و $\lim\limits_{x\to-\infty} e^{2x} = 0$، إذن $\lim\limits_{x\to-\infty} f(x) = +\infty$.\par
+          - عند $+\infty$: نخرج $x^2$ عاملاً مشتركاً ($x\neq 0$):
+          $f(x) = x^2\left(1 - \dfrac{1}{x} - \dfrac{1}{2}\cdot\dfrac{e^{2x}}{x^2}\right)$.\par
+          بما أنّ $\lim\limits_{x\to+\infty}\dfrac{1}{x} = 0$ و $\lim\limits_{x\to+\infty}\dfrac{e^{2x}}{x^2} = +\infty$، فإنّ $\lim\limits_{x\to+\infty} f(x) = -\infty$. \pts{1}
+
+    \item \textbf{اتجاه تغير $f$ وجدول التغيرات}:
+          الدالة $f$ قابلة للاشتقاق على $\R$، ومن أجل كل $x\in\R$:
+          $f'(x) = 2x - 1 - \dfrac{1}{2}(2e^{2x}) = 2x - 1 - e^{2x} = g(x)$.\par
+          بما أنّ $g(x) < 0$ على $\R$، فإنّ $f'(x) < 0$ على $\R$، فالدالة $f$ متناقصة تماماً على $\R$.
+          \begin{figltr}
+          \begin{tikzpicture}
+            \tkzTabInit[lgt=1.6,espcl=3.2]{$x$/0.7, $f'(x)$/0.7, $f(x)$/1.3}{$-\infty$, $+\infty$}
+            \tkzTabLine{,-,}
+            \tkzTabVar{+/ $+\infty$, -/ $-\infty$}
+          \end{tikzpicture}
+          \end{figltr}
+          \pts{1}
+
+    \item أ) \textbf{مبرهنة القيم المتوسطة للمعادلة $f(x)=0$}:
+          الدالة $f$ مستمرة ومتناقصة تماماً على $\R$ وتأخذ قيمها في $\R$ ($\lim\limits_{-\infty} f = +\infty$ و $\lim\limits_{+\infty} f = -\infty$).\par
+          ومنه المعادلة $f(x)=0$ تقبل حلاً وحيداً $\alpha$ على $\R$.\par
+          لدينا: $f(-0{,}25) = (-0{,}25)^2 - (-0{,}25) - \dfrac{1}{2}e^{-0{,}5} = 0{,}3125 - \dfrac{1}{2}e^{-0{,}5} \approx 0{,}0092 > 0$\par
+          و $f(-0{,}24) = (-0{,}24)^2 - (-0{,}24) - \dfrac{1}{2}e^{-0{,}48} = 0{,}2976 - \dfrac{1}{2}e^{-0{,}48} \approx -0{,}0118 < 0$.\par
+          بما أنّ $f(-0{,}25)\times f(-0{,}24) < 0$، فإنّ $-0{,}25 < \alpha < -0{,}24$. \pts{0.75}
+
+          ب) \textbf{إثبات نقطة الانعطاف $A\left(0;-\dfrac{1}{2}\right)$}:
+          الدالة المشتقة الثانية هي $f''(x) = g'(x) = 2 - 2e^{2x}$.\par
+          تنعدم $f''(x)$ عند $x=0$ وتغيّر إشارتها (موجبة على $]-\infty;0[$ وسالبة على $]0;+\infty[$)، وبما أنّ $f(0) = 0 - 0 - \dfrac{1}{2}e^0 = -\dfrac{1}{2}$، فإنّ النقطة $A\left(0\,;\,-\dfrac{1}{2}\right)$ نقطة انعطاف للمنحنى $(C_f)$. \pts{0.75}
+
+          جـ) \textbf{معادلة المماس $(T)$ في النقطة $A$}:
+          $f'(0) = g(0) = -2$ و $f(0) = -\dfrac{1}{2}$، إذن:
+          $(T): y = f'(0)(x - 0) + f(0) = -2x - \dfrac{1}{2}$. \pts{0.5}
+
+    \item \textbf{رسم $(T)$ و $(C_f)$}:
+          \begin{figltr}
+          \begin{tikzpicture}[scale=1.1]
+            \bxrepere{-2}{2}{-4}{4}
+            \draw[thick,dashed,bxaccent,domain=-1.8:1.5] plot (\x,{-2*\x-0.5}) node[right,font=\scriptsize]{$(T)$};
+            \draw[bx curve,domain=-1.5:1.05,samples=120] plot (\x,{\x*\x-\x-0.5*exp(2*\x)}) node[right,font=\scriptsize]{$(C_f)$};
+            \fill[ramiRed] (0,-0.5) circle (1.8pt) node[left,font=\tiny,fill=white,inner sep=1pt]{$A(0;-\frac{1}{2})$};
+            \fill[bxmain] (-0.245,0) circle (1.8pt) node[above left,font=\tiny,fill=white,inner sep=1pt]{$\alpha$};
+          \end{tikzpicture}
+          \end{figltr}
+          \pts{1}
+
+    \item أ) \textbf{حساب المساحة $A(\alpha)$ بالسنتمتر مربع}:
+          وحدة المساحة في المعلم المتعامد والمتجانس هي $1\,\text{u.a.} = \|\vec{i}\|\times\|\vec{j}\| = 2\,\mathrm{cm}\times 2\,\mathrm{cm} = 4\,\mathrm{cm}^2$.\par
+          بما أنّ $f$ متناقصة تماماً و $f(\alpha)=0$، فإنّ على المجال $[\alpha;0]$ لدينا $f(x) \le 0$، أي $(C_f)$ يقع تحت محور الفواصل.\par
+          إذن:
+          $A(\alpha) = 4\displaystyle\int_\alpha^0 \bigl(-f(x)\bigr)\dx = 4\int_\alpha^0 \left(-x^2+x+\dfrac{1}{2}e^{2x}\right)\dx = 4\left[-\dfrac{x^3}{3}+\dfrac{x^2}{2}+\dfrac{1}{4}e^{2x}\right]_\alpha^0$\par
+          $= 4\left[\dfrac{1}{4} - \left(-\dfrac{\alpha^3}{3}+\dfrac{\alpha^2}{2}+\dfrac{1}{4}e^{2\alpha}\right)\right] = 1 + \dfrac{4}{3}\alpha^3 - 2\alpha^2 - e^{2\alpha}\,\mathrm{cm}^2$. \pts{0.75}
+
+          ب) \textbf{التحقق من العبارة المطلوبة}:
+          بما أنّ $f(\alpha)=0$ فإنّ $\alpha^2 - \alpha - \dfrac{1}{2}e^{2\alpha} = 0$، أي $e^{2\alpha} = 2\alpha^2 - 2\alpha$.\par
+          بالتعويض في عبارة $A(\alpha)$:
+          $A(\alpha) = 1 + \dfrac{4}{3}\alpha^3 - 2\alpha^2 - (2\alpha^2 - 2\alpha) = \dfrac{4}{3}\alpha^3 - 4\alpha^2 + 2\alpha + 1 = \dfrac{1}{3}\left(4\alpha^3 - 12\alpha^2 + 6\alpha + 3\right)\,\mathrm{cm}^2$. \pts{0.75}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujetbac{الأول}
+
+%% =================================================================== الموضوع الثاني
+\sujetbac{الثاني}
+
+\begin{exercice}[4]
+يمثّل الجدول الآتي تطور إنتاج مصنع للإسمنت خلال الفترة الممتدة من $2010$ إلى $2014$ .
+\begin{center}\small
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+السنة & $2010$ & $2011$ & $2012$ & $2013$ & $2014$\\\hline
+ترتيب السنوات $x_i$ & $1$ & $2$ & $3$ & $4$ & $5$\\\hline
+الإنتاج بالمليون طن $y_i$ & $4{,}8$ & $5$ & $5{,}5$ & $6{,}2$ & $7$\\\hline
+\end{tabular}
+\end{center}
+\begin{questions}
+  \item عيّن إحداثيي النقطة المتوسطة $G$ ثمّ مثّل سحابة النّقط $\left(M_i(x_i;y_i)\right)$ في معلم متعامد\par
+        ( $1\,\mathrm{cm}$ يمثل رتبة واحدة على حامل محور الفواصل ، $1\,\mathrm{cm}$ يمثل $1$ مليون طن على حامل محور التراتيب )
+  \item لتكن $y=ax+b$ معادلة $(\Delta)$، مستقيم الانحدار بالمربعات الدّنيا للسّلسلة $(x_i;y_i)$ .\par
+        بيّن أنّ: $a=0{,}56$ ثمّ احسب $b$ . \quad ( تعطى النّتيجة مدورة إلى $10^{-2}$ )
+  \item من أهداف المصنع الوصول إلى إنتاج يفوق $8{,}45$ مليون طن في سنة $2017$ .\par
+        هل يمكن تحقيق هذا الهدف باستعمال التعديل الخطي السّابق ؟ مع التبرير.
+  \item ابتداءً من أيّ سنة يتعدى إنتاج المصنع $10{,}17$ مليون طن في السّنة .
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item \textbf{إحداثيا النقطة المتوسطة $G$ وتمثيل سحابة النقط}:
+          $\bar{x} = \dfrac{1+2+3+4+5}{5} = 3$ ، \quad
+          $\bar{y} = \dfrac{4{,}8+5+5{,}5+6{,}2+7}{5} = \dfrac{28{,}5}{5} = 5{,}7$.\par
+          إذن النقطة المتوسطة هي $G(3\,;\,5{,}7)$.
+          \begin{figltr}
+          \begin{tikzpicture}[xscale=0.9,yscale=0.65]
+            \draw[gray!25,very thin] (0,0) grid (6.5,8);
+            \draw[bx axes] (0,0)--(6.8,0) node[right,font=\scriptsize]{$x$};
+            \draw[bx axes] (0,0)--(0,8.4) node[above,font=\scriptsize]{$y$};
+            \foreach \k in {1,...,6} \node[below,font=\tiny] at (\k,0){$\k$};
+            \foreach \k in {1,...,8} \node[left,font=\tiny] at (0,\k){$\k$};
+            \node[below left,font=\tiny] at (0,0){$O$};
+            \foreach \x/\y in {1/4.8,2/5,3/5.5,4/6.2,5/7}
+              \fill[bxmain] (\x,\y) circle (2.2pt);
+            \fill[ramiRed] (3,5.7) circle (2.8pt) node[above left,font=\scriptsize]{$G$};
+            \draw[thick,bxaccent,domain=0:6] plot (\x,{0.56*\x+4.02}) node[right,font=\scriptsize]{$(\Delta)$};
+          \end{tikzpicture}
+          \end{figltr}
+          \pts{1.25}
+
+    \item \textbf{تحديد معادلة مستقيم الانحدار $(\Delta)$}:
+          $V(X) = \dfrac{1^2+2^2+3^2+4^2+5^2}{5} - 3^2 = 11 - 9 = 2$.\par
+          $\sum\limits_{i=1}^5 x_i y_i = 1(4{,}8)+2(5)+3(5{,}5)+4(6{,}2)+5(7) = 4{,}8+10+16{,}5+24{,}8+35 = 91{,}1$.\par
+          $\operatorname{Cov}(X,Y) = \dfrac{91{,}1}{5} - 3\times 5{,}7 = 18{,}22 - 17{,}10 = 1{,}12$.\par
+          إذن $a = \dfrac{1{,}12}{2} = 0{,}56$.\par
+          و $b = \bar{y} - a\bar{x} = 5{,}7 - 0{,}56\times 3 = 5{,}7 - 1{,}68 = 4{,}02$.\par
+          إذن معادلة $(\Delta)$ هي: $y = 0{,}56x + 4{,}02$. \pts{1.25}
+
+    \item \textbf{التحقق من هدف سنة $2017$}:
+          سنة $2017$ توافق الرتبة $x = 2017 - 2009 = 8$.\par
+          نعوض $x=8$ في معادلة التعديل الخطي:
+          $y = 0{,}56\times 8 + 4{,}02 = 4{,}48 + 4{,}02 = 8{,}50$ مليون طن.\par
+          بما أنّ $8{,}50 > 8{,}45$، نعم، يمكن تحقيق هذا الهدف حسب التعديل الخطي السابق. \pts{0.75}
+
+    \item \textbf{السنة التي يتعدى فيها الإنتاج $10{,}17$ مليون طن}:
+          نحل المتراجحة: $0{,}56x + 4{,}02 > 10{,}17 \iff 0{,}56x > 6{,}15 \iff x > \dfrac{6{,}15}{0{,}56} \approx 10{,}98$.\par
+          أول عدد طبيعي يحقق المتراجحة هو $x = 11$، ويوافق السنة $2009 + 11 = 2020$.\par
+          إذن ابتداءً من سنة $2020$ يتعدى إنتاج المصنع $10{,}17$ مليون طن. \pts{0.75}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+نعتبر المتتالية الهندسية $(v_n)$ ذات الأساس $e^2$ والحد الأول $v_0$ حيث $v_0=1$ . \quad ($e$ أساس اللوغاريتم النيبيري)
+\begin{questions}
+  \item احسب بدلالة $n$ المجموع $S_n$ حيث $S_n=v_0+v_1+\dots+v_n$ .
+  \item نعتبر المتتاليتين $(u_n)$ و $(w_n)$ المعرّفتين كما يلي:\par
+        من أجل كل عدد طبيعي $n$ ، $w_n=2n+4+e^{2n}$ و $u_n=w_n-v_n$ .\par
+        بيّن أنّ : المتتالية $(u_n)$ حسابية ، حدّد أساسها $r$ وحدّها الأول $u_0$ .
+  \item أثبت أنّ: من أجل كل عدد طبيعي $n$ ، $4+6+8+\dots+(2n+4)=(n+1)(n+4)$ .
+  \item استنتج المجموع $T_n$ بدلالة $n$ حيث $T_n=w_0+w_1+\dots+w_n$ .
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item \textbf{حساب المجموع $S_n$}:
+          بما أنّ $(v_n)$ متتالية هندسية حدها الأول $v_0=1$ وأساسها $q=e^2 \ne 1$، وعدد حدود المجموع هو $(n+1)$:
+          $S_n = v_0 \cdot \dfrac{q^{n+1} - 1}{q - 1} = \dfrac{\left(e^2\right)^{n+1} - 1}{e^2 - 1} = \dfrac{e^{2n+2} - 1}{e^2 - 1}$. \pts{1}
+
+    \item \textbf{إثبات أنّ $(u_n)$ متتالية حسابية وتعيين $r$ و $u_0$}:
+          من أجل كل $n\in\N$: $v_n = v_0 q^n = 1\cdot (e^2)^n = e^{2n}$.\par
+          ومنه $u_n = w_n - v_n = \left(2n + 4 + e^{2n}\right) - e^{2n} = 2n + 4$.\par
+          نحسب الفرق: $u_{n+1} - u_n = \bigl[2(n+1)+4\bigr] - (2n+4) = 2n + 6 - 2n - 4 = 2$.\par
+          إذن $(u_n)$ متتالية حسابية أساسها $r = 2$ وحدها الأول $u_0 = 2(0)+4 = 4$. \pts{1}
+
+    \item \textbf{إثبات المجموع}:
+          نلاحظ أنّ $4 + 6 + 8 + \dots + (2n+4) = u_0 + u_1 + \dots + u_n$ هو مجموع $(n+1)$ حداً متتابعاً من المتتالية الحسابية $(u_n)$:\par
+          $u_0 + u_1 + \dots + u_n = \dfrac{n+1}{2}(u_0 + u_n) = \dfrac{n+1}{2}(4 + 2n + 4) = \dfrac{n+1}{2}(2n+8) = (n+1)(n+4)$. \pts{1}
+
+    \item \textbf{استنتاج المجموع $T_n$}:
+          بما أنّ $u_k = w_k - v_k$ فإنّ $w_k = u_k + v_k$ لكل $k\in\N$.\par
+          وعليه:
+          $T_n = \sum\limits_{k=0}^n w_k = \sum\limits_{k=0}^n u_k + \sum\limits_{k=0}^n v_k = (n+1)(n+4) + \dfrac{e^{2n+2}-1}{e^2-1}$. \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+في كل حالة من الحالات الآتية ، اقترحت ثلاث إجابات واحدة منها فقط صحيحة، عيّن الاقتراح الصّحيح مع التّبرير.
+\begin{questions}
+  \item $A$ و $B$ حادثتان مستقلتان .\par
+        إذا كان : $P(A\cap B)=0{,}03$ و $P(A)=0{,}4$ فإنّ :\par
+        أ) $P(B)=0{,}43$ \qquad ب) $P(B)=0{,}075$ \qquad جـ) $P(B)=0{,}37$
+  \item $A$ و $B$ حادثتان.\par
+        إذا كان : $P(A\cap B)=\dfrac{3}{100}$ و $P_A(B)=\dfrac{1}{4}$ فإنّ :\par
+        أ) $P(A)=\dfrac{3}{25}$ \qquad ب) $P(A)=\dfrac{4}{25}$ \qquad جـ) $P(A)=\dfrac{3}{400}$
+  \item $A$ و $B$ حادثتان .\par
+        إذا كان : $P(A)=0{,}4$ و $P(B)=0{,}5$ و $P(\overline{A\cup B})=0{,}55$ فإنّ :\par
+        أ) $P(A\cap B)=0{,}2$ \qquad ب) $P(A\cap B)=0{,}45$ \qquad جـ) $P(A\cap B)=0{,}9$
+  \item الجدول التّالي يُعرّف قانون احتمال تجربة عشوائية.
+        \begin{center}\small
+        \begin{tabular}{|c|c|c|c|c|}\hline
+        $x_i$ & $-2$ & $-1$ & $\alpha$ & $3$\\\hline
+        $P(X=x_i)$ & $0{,}12$ & $0{,}50$ & $\beta$ & $0{,}30$\\\hline
+        \end{tabular}
+        \end{center}
+        قيمتا $\alpha$ و $\beta$ حتّى يكون الأمل الرّياضياتي للمتغير العشوائي $X$ يساوي $0{,}32$ هما :\par
+        أ) $\alpha=1$ و $\beta=0{,}08$ \qquad ب) $\alpha=2$ و $\beta=0{,}03$ \qquad جـ) $\alpha=2$ و $\beta=0{,}08$
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item \textbf{الاقتراح الصحيح: ب) $P(B)=0{,}075$}.\par
+          \textbf{التبرير}: بما أنّ $A$ و $B$ مستقلتان فإنّ $P(A\cap B) = P(A)\times P(B)$، ومنه:
+          $P(B) = \dfrac{P(A\cap B)}{P(A)} = \dfrac{0{,}03}{0{,}4} = 0{,}075$. \pts{1}
+
+    \item \textbf{الاقتراح الصحيح: أ) $P(A)=\dfrac{3}{25}$}.\par
+          \textbf{التبرير}: من تعريف الاحتمال الشرطي لدينا $P_A(B) = \dfrac{P(A\cap B)}{P(A)}$، ومنه:
+          $P(A) = \dfrac{P(A\cap B)}{P_A(B)} = \dfrac{3/100}{1/4} = \dfrac{3}{100}\times 4 = \dfrac{12}{100} = \dfrac{3}{25}$. \pts{1}
+
+    \item \textbf{الاقتراح الصحيح: ب) $P(A\cap B)=0{,}45$}.\par
+          \textbf{التبرير}: لدينا $P(A\cup B) = 1 - P(\overline{A\cup B}) = 1 - 0{,}55 = 0{,}45$.\par
+          وباستعمال دستور الاتحاد والتقاطع $P(A\cup B) = P(A) + P(B) - P(A\cap B)$ نجد:\par
+          $P(A\cap B) = P(A) + P(B) - P(A\cup B) = 0{,}4 + 0{,}5 - 0{,}45 = 0{,}45$.\par
+          \textbf{ملاحظة رياضية}: إنّ القيمة المعطاة في نص الموضوع الرسمي $P(\overline{A\cup B})=0{,}55$ تتضمّن خللاً وتناقضاً مع مسلّمات الاحتمالات، إذ تفضي حسابياً إلى $P(A\cup B)=0{,}45 < P(B)=0{,}5$ وإلى $P(A\cap B)=0{,}45 > P(A)=0{,}4$ (بينما يجب دوماً أن يكون $P(A\cap B)\le P(A)$ و $P(A\cup B)\ge P(B)$)؛ ومع ذلك يبقى الاقتراح ب) $0{,}45$ هو الإجابة المقصودة في هذا التمرين وفق التطبيق المباشر للدستور. \pts{1}
+
+    \item \textbf{الاقتراح الصحيح: جـ) $\alpha=2$ و $\beta=0{,}08$}.\par
+          \textbf{التبرير}: مجموع احتمالات قيم $X$ يساوي $1$:
+          $0{,}12 + 0{,}50 + \beta + 0{,}30 = 1 \implies 0{,}92 + \beta = 1 \implies \beta = 0{,}08$.\par
+          ومن شرط الأمل الرياضياتي $E(X) = 0{,}32$:
+          $(-2)(0{,}12) + (-1)(0{,}50) + \alpha(0{,}08) + 3(0{,}30) = 0{,}32$\par
+          $\iff -0{,}24 - 0{,}50 + 0{,}08\alpha + 0{,}90 = 0{,}32 \iff 0{,}16 + 0{,}08\alpha = 0{,}32 \iff 0{,}08\alpha = 0{,}16 \iff \alpha = 2$. \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[8]
+\textbf{I)} نعتبر الدّالة $g$ المعرّفة على $\R$ كما يلي: $g(x)=x^3-x^2-1$ .
+\begin{questions}
+  \item احسب $\lim\limits_{x\to-\infty} g(x)$ و $\lim\limits_{x\to+\infty} g(x)$ .
+  \item ادرس اتجاه تغيّر الدّالة $g$ ثمّ شكّل جدول تغيراتها.
+  \item بيّن أنّ المعادلة $g(x)=0$ تقبل حلا وحيدا $\alpha$ حيث $1{,}46 < \alpha < 1{,}48$ .
+  \item استنتج إشارة $g(x)$ حسب قيم $x$ .
+\end{questions}
+
+\textbf{II)} مؤسسة صناعية تنتج يوميا كميّة $q$ (مقدرة بالطّن) من منتوج بكلفة متوسطة $C_M$ (مقدرة بملايين الدّنانير) معرّفة على $]0;10]$ بـ: $C_M(q)=\dfrac{1}{2}q^2-q+1-\dfrac{1}{2}\ln\left(q^2+1\right)$ .
+\begin{questions}
+  \item بيّن أنّ: من أجل كل عدد حقيقي $q$ من $]0;10]$ ، $C_M'(q)=\dfrac{g(q)}{q^2+1}$ .
+  \item عيّن اتجاه تغيّر الكلفة المتوسطة $C_M$ ثمّ شكّل جدول تغيراتها. \quad ( نأخذ $\alpha\simeq 1{,}47$ )
+  \item عيّن الكميّة التي تُنتج يوميا بأقل كلفة متوسطة ثمّ حدّد هذه الكلفة المتوسطة .
+  \item ما هي الكلفة الإجمالية $C$ لإنتاج $2$ طن يوميا؟
+\end{questions}
+\begin{solution}
+  \textbf{الجزء الأول:}
+  \begin{questions}
+    \item \textbf{حساب النهايات}:
+          $\lim\limits_{x\to-\infty} g(x) = \lim\limits_{x\to-\infty} x^3 = -\infty$ ، \quad
+          $\lim\limits_{x\to+\infty} g(x) = \lim\limits_{x\to+\infty} x^3 = +\infty$. \pts{0.75}
+
+    \item \textbf{اتجاه تغير $g$ وجدول التغيرات}:
+          الدالة $g$ قابلة للاشتقاق على $\R$: $g'(x) = 3x^2 - 2x = x(3x - 2)$.\par
+          تنعدم $g'(x)$ عند $x=0$ و $x=\dfrac{2}{3}$. إشارتها موجبة خارج الجذرين وسالبة بينهما:\par
+          - متزايدة تماماً على $]-\infty;0]$ وعلى $\left[\dfrac{2}{3};+\infty\right[$، ومتناقصة تماماً على $\left[0;\dfrac{2}{3}\right]$.\par
+          لدينا $g(0) = -1$ و $g\left(\dfrac{2}{3}\right) = \dfrac{8}{27} - \dfrac{4}{9} - 1 = -\dfrac{31}{27}$.
+          \begin{figltr}
+          \begin{tikzpicture}
+            \tkzTabInit[lgt=1.6,espcl=2.0]{$x$/0.7, $g'(x)$/0.7, $g(x)$/1.3}{$-\infty$, $0$, $\frac{2}{3}$, $+\infty$}
+            \tkzTabLine{,+,0,-,0,+,}
+            \tkzTabVar{-/ $-\infty$, +/ $-1$, -/ $-\frac{31}{27}$, +/ $+\infty$}
+          \end{tikzpicture}
+          \end{figltr}
+          \pts{1.25}
+
+    \item \textbf{وجود ووحدانية الحل $\alpha$}:
+          على المجال $\left]-\infty;\dfrac{2}{3}\right]$، لدينا $g(x) \le g(0) = -1 < 0$، فلا تقبل المعادلة $g(x)=0$ حلولاً هناك.\par
+          على المجال $\left[\dfrac{2}{3};+\infty\right[$، الدالة $g$ مستمرة ومتزايدة تماماً وتأخذ قيمها في $\left[-\dfrac{31}{27};+\infty\right[$ الذي يحوي $0$، فتقبل المعادلة $g(x)=0$ حلاً وحيداً $\alpha$ على $\R$.\par
+          لدينا: $g(1{,}46) = 1{,}46^3 - 1{,}46^2 - 1 \approx 3{,}1121 - 2{,}1316 - 1 \approx -0{,}0195 < 0$\par
+          و $g(1{,}48) = 1{,}48^3 - 1{,}48^2 - 1 \approx 3{,}2418 - 2{,}1904 - 1 \approx 0{,}0514 > 0$.\par
+          إذن حسب مبرهنة القيم المتوسطة: $1{,}46 < \alpha < 1{,}48$. \pts{1}
+
+    \item \textbf{إشارة $g(x)$}:
+          $g(x) < 0$ من أجل $x\in]-\infty;\alpha[$ ، \quad $g(\alpha)=0$ ، \quad $g(x) > 0$ من أجل $x\in]\alpha;+\infty[$. \pts{0.75}
+  \end{questions}
+
+  \textbf{الجزء الثاني:}
+  \begin{questions}
+    \item \textbf{حساب المشتقة $C_M'(q)$}:
+          الدالة $C_M$ قابلة للاشتقاق على $]0;10]$، ومن أجل كل $q\in]0;10]$:
+          $C_M'(q) = q - 1 - \dfrac{1}{2}\cdot\dfrac{2q}{q^2+1} = q - 1 - \dfrac{q}{q^2+1} = \dfrac{(q-1)(q^2+1) - q}{q^2+1} = \dfrac{q^3 + q - q^2 - 1 - q}{q^2+1} = \dfrac{q^3 - q^2 - 1}{q^2+1} = \dfrac{g(q)}{q^2+1}$. \pts{1.25}
+
+    \item \textbf{اتجاه تغير $C_M$ وجدول التغيرات}:
+          بما أنّ $q^2+1 > 0$، فإنّ إشارة $C_M'(q)$ من إشارة $g(q)$:\par
+          - على $]0;\alpha[$: $C_M'(q) < 0$، فالكلفة المتوسطة متناقصة تماماً على $]0;\alpha]$.\par
+          - على $]\alpha;10]$: $C_M'(q) > 0$، فالكلفة المتوسطة متزايدة تماماً على $[\alpha;10]$.\par
+          لدينا $\lim\limits_{q\to 0^>} C_M(q) = 1$، و $C_M(\alpha)\approx C_M(1{,}47) = \dfrac{1}{2}(1{,}47)^2 - 1{,}47 + 1 - \dfrac{1}{2}\ln(1{,}47^2+1) \approx 0{,}035$،\par
+          و $C_M(10) = 50 - 10 + 1 - \dfrac{1}{2}\ln(101) = 41 - \dfrac{1}{2}\ln(101) \approx 38{,}69$.
+          \begin{figltr}
+          \begin{tikzpicture}
+            \tkzTabInit[lgt=1.7,espcl=2.5,deltacl=1.1]{$q$/0.7, $C_M'(q)$/0.7, $C_M(q)$/1.3}{$0$, $\alpha$, $10$}
+            \tkzTabLine{d,-,0,+,}
+            \tkzTabVar{D+/ $1$, -/ $C_M(\alpha)$, +/ $41-\tfrac{1}{2}\ln 101$}
+          \end{tikzpicture}
+          \end{figltr}
+          \pts{1}
+
+    \item \textbf{الكمية التي تُنتج بأقل كلفة متوسطة وقيمة هذه الكلفة}:
+          من جدول التغيرات، تبلغ الكلفة المتوسطة حدها الأدنى عند $q = \alpha \simeq 1{,}47$ طن يومياً،\par
+          وقيمة هذه الكلفة المتوسطة هي $C_M(1{,}47) \approx 0{,}035$ مليون دينار (أي حوالي $35\,022\,\mathrm{DA}$ للطن). \pts{1}
+
+    \item \textbf{الكلفة الإجمالية $C$ لإنتاج $2$ طن يومياً}:
+          نعلم أنّ الكلفة الإجمالية ترتبط بالكلفة المتوسطة بالعلاقة $C(q) = q\cdot C_M(q)$.\par
+          إذن من أجل $q = 2$:
+          $C(2) = 2\cdot C_M(2) = 2\left(\dfrac{1}{2}(2)^2 - 2 + 1 - \dfrac{1}{2}\ln(2^2+1)\right) = 2\left(1 - \dfrac{1}{2}\ln 5\right) = 2 - \ln 5 \approx 0{,}391$ مليون دينار (أي حوالي $390\,562\,\mathrm{DA}$). \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujetbac[]{الثاني}
+\end{document}

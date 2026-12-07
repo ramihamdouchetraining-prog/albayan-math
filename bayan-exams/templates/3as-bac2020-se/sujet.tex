@@ -1,0 +1,259 @@
+% =====================================================================
+% مكتبة البيان للمواضيع — أرشيف الشهادات
+% بكالوريا 2020، شعبة علوم تجريبية: نص الموضوع الرسمي (الديوان الوطني للامتحانات والمسابقات)
+% مرقوناً بـ LaTeX، مع حل مفصّل وسلّم تنقيط من إعداد البيان (ليس التصحيح الرسمي).
+% صرّف بـ XeLaTeX. الحل: صرّف corrige.tex
+% =====================================================================
+\documentclass[bac]{bayan-exam}
+
+\session{2020}
+\niveau{علوم تجريبية}
+\duree{03 سا و30 د}
+\titre{اختبار في مادة: الرياضيات}
+
+% ترويسة الموضوع الرسمي (بدل ترويسة «البكالوريا التجريبية» في الصنف)
+\makeatletter
+\def\bx@entete@bac{%
+  {\centering\large\bfseries\bx@republique\par\bx@ministere\par الديوان الوطني للامتحانات والمسابقات\par}\vspace{3pt}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries امتحان بكالوريا التعليم الثانوي}{\bfseries الدورة: \bx@session}
+  \bx@bacline{\bfseries الشعبة: \bx@niveau}{}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries\bx@titre}{\bfseries\bx@lblduree: \bx@duree}
+  \hrule height 1.2pt\vspace{3pt}
+  {\centering\small نص الموضوع الرسمي مرقوناً%
+    \ifbx@sol\ — \textbf{الحل وسلّم التنقيط من إعداد منصة البيان، وليسا التصحيح الرسمي}\fi\par}
+  \vspace{4pt}
+  {\centering\bfseries على المترشح أن يختار أحد الموضوعين الآتيين:\par}\vspace{4pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\bx@titre\ / الشعبة: \bx@niveau\ / بكالوريا \bx@session\fi}
+\makeatother
+
+\begin{document}
+\entete
+
+%% =================================================================== الموضوع الأول
+\sujetbac{الأول}
+
+\begin{exercice}[4]
+عيّن الاقتراح الصحيح الوحيد من بين الاقتراحات الثلاثة في كلّ حالة من الحالات التالية، مع التبرير:
+\begin{questions}
+  \item قانون احتمال المتغيّر العشوائي $X$ معرّف بالجدول:
+        \begin{tabular}{|c|c|c|c|c|}\hline $x_i$ & $-2$ & $0$ & $1$ & $3$\\\hline $p(X=x_i)$ & $\frac12$ & $\frac1{20}$ & $\frac14$ & $\frac15$\\\hline\end{tabular}\par
+        الأمل الرياضياتي $E(X)$ للمتغيّر العشوائي $X$ هو: \quad أ) $-\dfrac1{20}$ \qquad ب) $-\dfrac1{10}$ \qquad جـ) $-\dfrac3{20}$
+  \item المتتالية العددية $(w_n)$ معرّفة على مجموعة الأعداد الطبيعية $\N$ بـ: $w_n=4\times5^n-2n+1$. نضع من أجل كل عدد طبيعي $n$: $S_n=w_0+w_1+w_2+\dots+w_n$.\par
+        $S_n$ يساوي: \quad أ) $5^{n+1}-(n+1)^2$ \qquad ب) $5^{n+1}-n^2$ \qquad جـ) $5^n-n^2$
+  \item نعتبر المتراجحة ذات المجهول الحقيقي $x$: $-2\e^{2x}+5\e^x-2\ge0$. مجموعة حلول هذه المتراجحة في مجموعة الأعداد الحقيقية هي:\par
+        أ) $[-\ln2;\ln2]$ \qquad ب) $[-1;-\ln2]$ \qquad جـ) $[\ln2;+\infty[$
+\end{questions}
+\begin{solution}
+  \textbf{جـ)} $E(X)=-2\times\frac12+0+1\times\frac14+3\times\frac15=-1+\frac14+\frac35=-\dfrac3{20}$ \pts{1.25}
+  \textbf{ب)} $S_n=4\times\dfrac{5^{n+1}-1}{4}-2\times\dfrac{n(n+1)}2+(n+1)=5^{n+1}-n^2$ \pts{1.25}
+  \textbf{أ)} بوضع $X=\e^x>0$: $2X^2-5X+2\le0$ أي $(2X-1)(X-2)\le0$ ، ومنه $\frac12\le\e^x\le2$ أي $-\ln2\le x\le\ln2$. \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+\cotecote{0.66}{%
+يحتوي وعاء $U$ على $4$ كريات حمراء و $6$ سوداء، ويحتوي وعاء $V$ على $5$ كريات حمراء و $3$ سوداء وكل الكريات متماثلة ولا نفرّق بينها عند اللّمس. نسحب عشوائياً كريتين في آنٍ واحد من أحد الوعاءين بالكيفية التالية:
+نقوم بسحب بطاقة واحدة عشوائياً من كيس يحتوي على $6$ بطاقات متماثلة ومرقمة من $1$ إلى $6$ ، إذا تحصلنا على أحد الرقمين $3$ أو $5$ نسحب الكريتين من $U$ و في باقي الحالات نسحب الكريتين من $V$.\par
+نسمّي الحدث $A$: «الحصول على أحد الرقمين $3$ أو $5$» ، ونسمّي الحدث $M$: «الحصول على كريتين من نفس اللّون».}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.85,font=\small,grow'=right,level distance=1.6cm,
+    level 1/.style={sibling distance=2.4cm},level 2/.style={sibling distance=1.1cm}]
+  \node{}
+    child{node{$A$} child{node{$M$}} child{node{$\overline M$}}}
+    child{node{$\overline A$} child{node{$M$} edge from parent node[above,font=\scriptsize]{$\frac{13}{28}$}} child{node{$\overline M$}}};
+\end{tikzpicture}
+\end{LTR}}
+\begin{questions}
+  \item تحقّق أنّ $P\left(\overline A\right)$ احتمال السّحب من الوعاء $V$ هو $\dfrac23$.
+  \item علماً أنّ الكريتين المسحوبتين من $U$ ، بيّن أنّ احتمال أن تكونا من نفس اللّون هو $\dfrac7{15}$.
+  \item انقل شجرة الاحتمالات المقابلة ثمّ أكملها واستنتج $P(M)$.
+  \item احسب $P_{\overline M}(A)$ احتمال السّحب من الوعاء $U$ علماً أنّ الكريتين المسحوبتين مختلفتا اللّون؟
+\end{questions}
+\begin{solution}
+  $P(A)=\dfrac26=\dfrac13$ ، ومنه $P\left(\overline A\right)=\dfrac23$. \pts{0.5}
+  $P_A(M)=\dfrac{\binom42+\binom62}{\binom{10}2}=\dfrac{6+15}{45}=\dfrac7{15}$ \pts{0.75}
+  $P_A\left(\overline M\right)=\frac8{15}$ ؛ $P_{\overline A}(M)=\dfrac{\binom52+\binom32}{\binom82}=\dfrac{13}{28}$ و $P_{\overline A}\left(\overline M\right)=\frac{15}{28}$ ؛
+  $P(M)=\dfrac13\times\dfrac7{15}+\dfrac23\times\dfrac{13}{28}=\dfrac7{45}+\dfrac{13}{42}=\dfrac{293}{630}$ \pts{1.5}
+  $P_{\overline M}(A)=\dfrac{P\left(A\cap\overline M\right)}{P\left(\overline M\right)}=\dfrac{\frac13\times\frac8{15}}{1-\frac{293}{630}}=\dfrac{8/45}{337/630}=\dfrac{112}{337}$ \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5]
+المتتالية العددية $(u_n)$ معرّفة بـ: $u_0=\alpha$ ($\alpha$ عدد حقيقي) ، ومن أجل كل عدد طبيعي $n$: $u_{n+1}=\dfrac34u_n-1$.
+\begin{questions}
+  \item نفرض أنّ $\alpha=-4$. برهن بالتراجع أنّه من أجل كل عدد طبيعي $n$: $u_n=-4$.
+  \item نفرض أنّ $\alpha\neq-4$. نعتبر المتتالية العددية $(v_n)$ المعرّفة على مجموعة الأعداد الطبيعية $\N$ بـ: $v_n=u_n+4$.\par
+        أ) أثبت أنّ المتتالية $(v_n)$ هندسية أساسها $\dfrac34$.\par
+        ب) اكتب عبارة الحد العام $u_n$ بدلالة $n$ و $\alpha$ ثمّ بيّن أنّ المتتالية $(u_n)$ متقاربة.\par
+        جـ) نضع من أجل كل عدد طبيعي $n$: $S_n=u_0+u_1+u_2+\dots+u_n$. احسب $S_n$ بدلالة $n$ و $\alpha$ ثم احسب $\lim\limits_{n\to+\infty}S_n$.
+\end{questions}
+\begin{solution}
+  $u_0=-4$ ؛ إذا كان $u_n=-4$ فإن $u_{n+1}=-3-1=-4$. \pts{1}
+  $v_{n+1}=\dfrac34u_n-1+4=\dfrac34\left(u_n+4\right)=\dfrac34v_n$ ، و $v_0=\alpha+4\neq0$. \pts{1}
+  $v_n=(\alpha+4)\left(\dfrac34\right)^n$ و $u_n=(\alpha+4)\left(\dfrac34\right)^n-4$ ؛ $0<\frac34<1$ فـ $\lim u_n=-4$: متقاربة. \pts{1.25}
+  $S_n=\sum\limits_{k=0}^{n}v_k-4(n+1)=4(\alpha+4)\left[1-\left(\dfrac34\right)^{n+1}\right]-4(n+1)$ \pts{1.25}
+  $\lim\limits_{n\to+\infty}S_n=-\infty$ \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+الدالة العددية $f$ معرّفة على $]0;+\infty[$ بـ: $f(x)=x-1-\dfrac{\ln x}{x^2}$. $(C_f)$ التمثيل البياني لـ $f$ في مستوٍ منسوب إلى المعلم المتعامد المتجانس $\repere$ (تُؤخذ وحدة الطول $2\,\mathrm{cm}$).
+\begin{questions}
+  \item أ) احسب $\lim\limits_{\substack{x\to0\\x>0}}f(x)$ و فسّر النتيجة هندسياً ثمّ بيّن أنّ: $\lim\limits_{x\to+\infty}f(x)=+\infty$.\par
+        ب) بيّن أنّ المستقيم $(\Delta)$ ذا المعادلة $y=x-1$ مقارب مائل للمنحنى $(C_f)$ عند $+\infty$. \quad جـ) ادرس وضعية $(C_f)$ بالنسبة إلى المستقيم $(\Delta)$.
+  \item الدالة العددية $g$ معرّفة على $]0;+\infty[$ بـ: $g(x)=x^3-1+2\ln x$.\par
+        أ) بيّن أنّ $g$ متزايدة تماماً على $]0;+\infty[$. \quad ب) احسب $g(1)$ ثمّ استنتج إشارة $g(x)$ حسب قيم $x$ من المجال $]0;+\infty[$.
+  \item أ) بيّن أنّه من أجل كلّ عدد حقيقي $x$ من المجال $]0;+\infty[$: $f'(x)=\dfrac{g(x)}{x^3}$. \quad ب) استنتج اتجاه تغيّر الدالة $f$ ثمّ شكّل جدول تغيّراتها.
+  \item بيّن أنّ التمثيل البياني $(C_f)$ يقبل مماساً $(T)$ موازياً للمستقيم $(\Delta)$ ، ويُطلب تعيين معادلة له.
+  \item أنشئ $(T)$ ، $(\Delta)$ و $(C_f)$.
+  \item الدالة العددية $h$ معرّفة على $]-\infty;0[\cup]0;+\infty[$ بـ: $h(x)=-|x|+1+\dfrac{\ln|x|}{x^2}$.\par
+        أ) بيّن أنّ $h$ دالة زوجية. \quad ب) اشرح كيف يتم إنشاء المنحنى $(C_h)$ الممثّل للدالة $h$ انطلاقاً من $(C_f)$. (لا يُطلب انشاء $(C_h)$).
+\end{questions}
+\begin{solution}
+  $-\dfrac{\ln x}{x^2}\xrightarrow[x\to0^+]{}+\infty$: $\lim\limits_{0^+}f=+\infty$ ، المستقيم $x=0$ مقارب عمودي ؛ $\dfrac{\ln x}{x^2}\to0$ عند $+\infty$ فـ $\lim\limits_{+\infty}f=+\infty$. \pts{0.75}
+  $f(x)-(x-1)=-\dfrac{\ln x}{x^2}\xrightarrow[x\to+\infty]{}0$ \pts{0.5}
+  $(C_f)$ فوق $(\Delta)$ على $]0;1[$ ، تحته على $]1;+\infty[$ ، ويقطعه في $(1;0)$. \pts{0.5}
+  $g'(x)=3x^2+\dfrac2x>0$ \pts{0.5} ؛ $g(1)=0$: $g<0$ على $]0;1[$ و $g>0$ على $]1;+\infty[$. \pts{0.5}
+  $\left(\dfrac{\ln x}{x^2}\right)'=\dfrac{1-2\ln x}{x^3}$ ومنه $f'(x)=1-\dfrac{1-2\ln x}{x^3}=\dfrac{x^3-1+2\ln x}{x^3}=\dfrac{g(x)}{x^3}$ \pts{1}
+  $f$ متناقصة على $]0;1]$ ومتزايدة على $[1;+\infty[$ ، و $f(1)=0$. \pts{0.75}
+  $f'(x)=1\iff1-2\ln x=0\iff x=\sqrt\e$ ؛ $f\left(\sqrt\e\right)=\sqrt\e-1-\dfrac1{2\e}$: $(T):\ y=x-1-\dfrac1{2\e}$ \pts{0.75}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.8]
+    \bxrepere{-1}{4}{-2}{4}
+    \draw[thick,dashed,bxaccent,domain=0:4] plot (\x,{\x-1}) node[right,font=\scriptsize]{$(\Delta)$};
+    \draw[thick,dotted,domain=0.5:4] plot (\x,{\x-1-1/(2*exp(1))}) node[below right,font=\scriptsize]{$(T)$};
+    \draw[bx curve,domain=0.45:4,samples=120] plot (\x,{\x-1-ln(\x)/(\x*\x)});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1}
+  $|{-x}|=|x|$: $h(-x)=h(x)$. \pts{0.25}
+  لـ $x>0$: $h(x)=-x+1+\dfrac{\ln x}{x^2}=-f(x)$: نرسم نظير $(C_f)$ بالنسبة إلى محور الفواصل على $]0;+\infty[$ ، ثم نظيره بالنسبة إلى محور التراتيب. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\finsujetbac{الأول}
+
+%% =================================================================== الموضوع الثاني
+\sujetbac{الثاني}
+
+\begin{exercice}[4]
+عيّن الاقتراح الصحيح الوحيد من بين الاقتراحات الثلاثة في كل حالة من الحالات التالية، مع التبرير:
+\begin{questions}
+  \item نعتبر الدالة $f$ المعرّفة على المجال $]0;+\infty[$ بالشكل: $f(x)=-x+\ln x$. على المجال $]0;+\infty[$ ، الدّالة $f$:\par
+        أ) متزايدة تماماً \qquad ب) متناقصة تماماً \qquad جـ) غير رتيبة
+  \item يتكون فريق عمل من $4$ إناث و $3$ ذكور، يراد تشكيل لجنة تضم $3$ أعضاء. احتمال أن تكون اللجنة من الجنسين هو:\par
+        أ) $\dfrac67$ \qquad ب) $\dfrac47$ \qquad جـ) $\dfrac17$
+  \item لتكن $(u_n)$ متتالية هندسية أساسها $\e$ وحدها الأول $u_0$ ، حيث: $u_0=\e^{-\frac12}$ ($\e$ أساس اللوغاريتم النيبيري). نضع من أجل كل عدد طبيعي $n$: $S_n=\ln\left(u_0\times u_1\times\dots\times u_n\right)$.
+        $S_n$ يساوي: \quad أ) $\dfrac{n^2-1}2$ \qquad ب) $\dfrac{n^2+1}2$ \qquad جـ) $\dfrac{n^2}2$
+\end{questions}
+\begin{solution}
+  \textbf{جـ)} $f'(x)=-1+\dfrac1x$: موجبة على $]0;1[$ وسالبة على $]1;+\infty[$. \pts{1.25}
+  \textbf{أ)} $1-\dfrac{\binom43+\binom33}{\binom73}=1-\dfrac5{35}=\dfrac67$ \pts{1.25}
+  \textbf{أ)} $\ln u_k=k-\frac12$ ، ومنه $S_n=\dfrac{n(n+1)}2-\dfrac{n+1}2=\dfrac{(n+1)(n-1)}2=\dfrac{n^2-1}2$ \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+\cotecote{0.64}{%
+كيس به ثلاث كريات بيضاء وكريتين حمراوين لا نميّز بينها عند اللمس، نسحب عشوائياً كريتين على التوالي من الكيس بالكيفية التالية: إذا كانت الكرية المسحوبة بيضاء نعيدها إلى الكيس و إذا كانت حمراء لا نعيدها إلى الكيس.
+\begin{questions}
+  \item أ) انقل شجرة الاحتمالات المقابلة ثم أكملها. ($B$ يرمز إلى الحصول على كرية بيضاء و $R$ إلى الحصول على كرية حمراء.)\par
+        ب) احسب احتمال أن تكون الكرية المسحوبة الثانية حمراء.
+  \item ليكن $X$ المتغير العشوائي الذي يرفق بكل سحب لكريتين عدد الكريات الحمراء المسحوبة.\par
+        أ) عيّن مجموعة قيم المتغير العشوائي $X$. \quad ب) بيّن أنّ: $P(X=1)=\dfrac{27}{50}$ ، ثمّ عرّف قانون احتمال المتغير العشوائي $X$.\par
+        جـ) احسب $E(X)$ الأمل الرياضياتي للمتغير العشوائي $X$.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.85,font=\small,grow'=right,level distance=1.6cm,
+    level 1/.style={sibling distance=2.4cm},level 2/.style={sibling distance=1.1cm}]
+  \node{}
+    child{node{$B$} child{node{$B$}} child{node{$R$} edge from parent node[below,font=\scriptsize]{$\frac25$}}}
+    child{node{$R$} child{node{$B$} edge from parent node[above,font=\scriptsize]{$\frac34$}} child{node{$R$}}};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  $P(B)=\frac35$ ، $P_B(B)=\frac35$ ، $P_B(R)=\frac25$ (نعيد البيضاء) ؛ $P(R)=\frac25$ ، $P_R(B)=\frac34$ ، $P_R(R)=\frac14$ (يبقى $3B$ و $1R$). \pts{1}
+  $P(\text{الثانية حمراء})=\frac35\times\frac25+\frac25\times\frac14=\dfrac{17}{50}$ \pts{0.75}
+  $X(\Omega)=\{0;1;2\}$ \pts{0.25}
+  $P(X=1)=\frac35\times\frac25+\frac25\times\frac34=\dfrac{27}{50}$ ؛ $P(X=0)=\frac9{25}=\dfrac{18}{50}$ ، $P(X=2)=\frac1{10}=\dfrac5{50}$ \pts{1.25}
+  $E(X)=\dfrac{27+10}{50}=\dfrac{37}{50}$ \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5]
+المتتالية العددية $(u_n)$ معرّفة كما يلي: $u_0=0$ و من أجل كل عدد طبيعي $n$: $u_{n+1}=3u_n-2n+3$.
+\begin{questions}
+  \item احسب كلاً من $u_1$ و $u_2$ ثم خمّن اتجاه تغيّر المتتالية $(u_n)$.
+  \item لتكن $(v_n)$ المتتالية العددية المعرّفة على $\N$ بـ: $v_n=u_n-n+1$.\par
+        أ) بيّن أنّ $(v_n)$ متتالية هندسية أساسها $3$ ، يُطلب حساب حدّها الأول. \quad ب) اكتب $v_n$ بدلالة $n$ ثم استنتج عبارة الحدّ العام $u_n$ بدلالة $n$.\par
+        جـ) ادرس اتجاه تغيّر المتتالية $(u_n)$.
+  \item من أجل كل عدد طبيعي $n$ نضع: $S_n=u_0+u_1+\dots+u_n$.\par
+        أ) بيّن أنّه من أجل كل عدد طبيعي $n$: $S_n=\dfrac12\left(3^{n+1}+n^2-n-3\right)$. \quad ب) احسب: $\lim\limits_{n\to+\infty}S_n$.
+\end{questions}
+\begin{solution}
+  $u_1=3$ ، $u_2=9-2+3=10$ ؛ نخمّن أنّ $(u_n)$ متزايدة. \pts{0.75}
+  $v_{n+1}=3u_n-2n+3-(n+1)+1=3u_n-3n+3=3v_n$ ، و $v_0=1$. \pts{1}
+  $v_n=3^n$ و $u_n=3^n+n-1$ \pts{0.75}
+  $u_{n+1}-u_n=2\times3^n+1>0$: متزايدة تماماً. \pts{0.75}
+  $S_n=\dfrac{3^{n+1}-1}2+\dfrac{n(n+1)}2-(n+1)=\dfrac12\left(3^{n+1}+n^2-n-3\right)$ \pts{1.25}
+  $\lim\limits_{n\to+\infty}S_n=+\infty$ \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+\cotecote{0.62}{%
+\textbf{I)} المستوي منسوب إلى المعلم المتعامد المتجانس $\repere$. في الشّكل المرفق، $(\Gamma)$ المنحنى الممثّل للدّالة $g$ المعرّفة على $\R$ بـ: $g(x)=2x^2+2x-2x\e^x$ ، $(\Delta)$ المستقيم ذو المعادلة: $y=x$ و $(\gamma)$ المنحنى الممثل للدالة: $x\mapsto\e^x$.\par
+\textbf{بقراءة بيانية:}
+\begin{questions}
+  \item برّر أنّه من أجل كل عدد حقيقي $x$: $\e^x-x>0$.
+  \item حدّد تبعاً لقيم العدد الحقيقي $x$ إشارة $g(x)$ علماً أنّ $g(0)=0$.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.7]
+  \draw[gray!25,step=0.5] (-2.5,-2.3) grid (2.5,3.6);
+  \draw[->] (-2.5,0)--(2.6,0); \draw[->] (0,-2.3)--(0,3.7);
+  \foreach \t in {-2,-1,1,2} \node[below,font=\tiny] at (\t,0){$\t$};
+  \foreach \t in {-2,-1,1,2,3} \node[left,font=\tiny] at (0,\t){$\t$};
+  \draw[thick,bxaccent] (-2.3,-2.3)--(2.5,2.5) node[right,font=\scriptsize]{$(\Delta)$};
+  \draw[thick,densely dashed,domain=-2.5:1.25] plot (\x,{exp(\x)}) node[right,font=\scriptsize]{$(\gamma)$};
+  \draw[very thick,bxmain,domain=-1.8:1.1,samples=100] plot (\x,{2*\x*\x+2*\x-2*\x*exp(\x)});
+  \node[font=\scriptsize,bxmain] at (-1.6,3.2){$(\Gamma)$};
+\end{tikzpicture}
+\end{LTR}}
+\textbf{II)} الدّالة العددية $f$ معرّفة على $\R$ بـ: $f(x)=-1+\dfrac{2\e^x}{\e^x-x}$. ليكن $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم السابق.
+\begin{questions}[resume]
+  \item بيّن أنّ: $\lim\limits_{x\to+\infty}f(x)=1$ واحسب $\lim\limits_{x\to-\infty}f(x)$ ثم فسّر نتيجتي النهايتين هندسياً.
+  \item أ) بيّن أنّه من أجل كل عدد حقيقي $x$ يكون: $f'(x)=\dfrac{2\e^x(1-x)}{\left(\e^x-x\right)^2}$. \quad ب) استنتج اتجاه تغيّر الدّالة $f$ ثمّ شكّل جدول تغيّراتها.
+  \item أ) اكتب معادلة لـ $(T)$ المماس للمنحنى $(C_f)$ في النّقطة $A$ ذات الفاصلة $0$.\par
+        ب) بيّن أنّه من أجل كل عدد حقيقي $x$ يكون: $f(x)-(2x+1)=\dfrac{g(x)}{\e^x-x}$.\par
+        جـ) استنتج الوضع النسبي لـ $(C_f)$ و $(T)$ على $\R$ ، ماذا تمثّل النقطة $A$ بالنسبة إلى $(C_f)$؟
+  \item بيّن أنّ المعادلة $f(x)=0$ تقبل حلاً وحيداً $\alpha$ في المجال $]-\infty;1]$ ، ثم تحقّق أنّ: $-0{,}6<\alpha<-0{,}5$.
+  \item أنشئ المماس $(T)$ والمستقيمين المقاربين ثم المنحنى $(C_f)$.
+\end{questions}
+\begin{solution}
+  $(\gamma)$ فوق $(\Delta)$ على $\R$ ، أي $\e^x>x$. \pts{0.5}
+  $g(x)>0$ على $]-\infty;0[$ ($(\Gamma)$ فوق محور الفواصل) ، $g(x)<0$ على $]0;+\infty[$ ، و $g(0)=0$. \pts{0.5}
+  $\dfrac{2\e^x}{\e^x-x}=\dfrac2{1-x\e^{-x}}\xrightarrow[x\to+\infty]{}2$ فـ $\lim\limits_{+\infty}f=1$ ؛ عند $-\infty$: $\e^x\to0$ و $\e^x-x\to+\infty$ فـ $\lim f=-1$:
+  المستقيمان $y=1$ (عند $+\infty$) و $y=-1$ (عند $-\infty$) مقاربان أفقيان. \pts{1}
+  $f'(x)=\dfrac{2\e^x\left(\e^x-x\right)-2\e^x\left(\e^x-1\right)}{\left(\e^x-x\right)^2}=\dfrac{2\e^x(1-x)}{\left(\e^x-x\right)^2}$ \pts{0.75}
+  $f$ متزايدة على $]-\infty;1]$ ومتناقصة على $[1;+\infty[$ ، و $f(1)=\dfrac{\e+1}{\e-1}\approx2{,}16$. \pts{0.75}
+  $f(0)=1$ و $f'(0)=2$: $(T):\ y=2x+1$ \pts{0.5}
+  $f(x)-(2x+1)=\dfrac{-(2+2x)\left(\e^x-x\right)+2\e^x}{\e^x-x}=\dfrac{2x^2+2x-2x\e^x}{\e^x-x}=\dfrac{g(x)}{\e^x-x}$ \pts{0.75}
+  المقام موجب: $(C_f)$ فوق $(T)$ على $]-\infty;0[$ وتحته على $]0;+\infty[$: $(T)$ يخترق $(C_f)$ في $A$ ، فـ $A$ نقطة انعطاف. \pts{0.75}
+  $f$ مستمرة ومتزايدة تماماً على $]-\infty;1]$ من $-1$ إلى $2{,}16$: حل وحيد ؛ $f(-0{,}6)\approx-0{,}04<0$ و $f(-0{,}5)\approx0{,}10>0$. \pts{0.75}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.7]
+    \bxrepere{-5}{5}{-2}{3}
+    \draw[thick,dashed,bxaccent] (-5,1)--(5,1) (-5,-1)--(5,-1);
+    \draw[thick,dotted,domain=-1.4:1] plot (\x,{2*\x+1}) node[right,font=\scriptsize]{$(T)$};
+    \draw[bx curve,domain=-5:5,samples=150] plot (\x,{-1+2*exp(\x)/(exp(\x)-\x)});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\finsujetbac[]{الثاني}
+\end{document}

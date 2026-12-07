@@ -1,0 +1,244 @@
+% =====================================================================
+% مكتبة البيان للمواضيع — أرشيف الشهادات
+% بكالوريا 2021، شعبة علوم تجريبية: نص الموضوع الرسمي (الديوان الوطني للامتحانات والمسابقات)
+% مرقوناً بـ LaTeX، مع حل مفصّل وسلّم تنقيط من إعداد البيان (ليس التصحيح الرسمي).
+% صرّف بـ XeLaTeX. الحل: صرّف corrige.tex
+% =====================================================================
+\documentclass[bac]{bayan-exam}
+
+\session{2021}
+\niveau{علوم تجريبية}
+\duree{03 سا و30 د}
+\titre{اختبار في مادة: الرياضيات}
+
+% ترويسة الموضوع الرسمي (بدل ترويسة «البكالوريا التجريبية» في الصنف)
+\makeatletter
+\def\bx@entete@bac{%
+  {\centering\large\bfseries\bx@republique\par\bx@ministere\par الديوان الوطني للامتحانات والمسابقات\par}\vspace{3pt}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries امتحان بكالوريا التعليم الثانوي}{\bfseries الدورة: \bx@session}
+  \bx@bacline{\bfseries الشعبة: \bx@niveau}{}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries\bx@titre}{\bfseries\bx@lblduree: \bx@duree}
+  \hrule height 1.2pt\vspace{3pt}
+  {\centering\small نص الموضوع الرسمي مرقوناً%
+    \ifbx@sol\ — \textbf{الحل وسلّم التنقيط من إعداد منصة البيان، وليسا التصحيح الرسمي}\fi\par}
+  \vspace{4pt}
+  {\centering\bfseries على المترشح أن يختار أحد الموضوعين الآتيين:\par}\vspace{4pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\bx@titre\ / الشعبة: \bx@niveau\ / بكالوريا \bx@session\fi}
+\makeatother
+
+\begin{document}
+\entete
+
+%% =================================================================== الموضوع الأول
+\sujetbac{الأول}
+
+\begin{exercice}[4]
+يُراد تشكيل بطريقة عشوائية لجنة تتكون من عضوين من بين ثلاثة رجال $H_1$ ، $H_2$ و $H_3$ و امرأتان $F_1$ و $F_2$.
+نعتبر الحوادث $A$ ، $B$ و $C$ حيث: $A$: «عضوا اللجنة من نفس الجنس» ، $B$: «عضوا اللجنة من جنسين مختلفين» ، $C$: «$H_1$ عضو في اللجنة».
+\begin{questions}
+  \item أ) احسب $p(A)$ ، $p(B)$ احتمال $A$ و $B$ على الترتيب. \quad ب) بيّن أنّ احتمال الحدث $C$ يساوي $\dfrac25$.
+  \item المتغير العشوائي $X$ يرفق بكلّ إمكانية اختيار لعضوين عدد الرّجال في اللّجنة.\par
+        أ) برّر أنّ مجموعة قيم $X$ هي $\{0;1;2\}$. \quad ب) عيّن قانون احتمال المتغير العشوائي $X$ و احسب أمله الرياضياتي $E(X)$.
+\end{questions}
+\begin{solution}
+  $\binom52=10$ لجان ؛ $p(A)=\dfrac{\binom32+\binom22}{10}=\dfrac25$ و $p(B)=\dfrac35$ \pts{1}
+  اللجان التي تضم $H_1$: يُختار العضو الثاني من بين $4$: $p(C)=\dfrac4{10}=\dfrac25$ \pts{0.75}
+  في اللجنة رجلان على الأكثر، وقد لا يكون فيها رجل (اللجنة $\{F_1;F_2\}$). \pts{0.5}
+  $p(X=0)=\dfrac1{10}$ ، $p(X=1)=\dfrac{3\times2}{10}=\dfrac35$ ، $p(X=2)=\dfrac3{10}$ ؛ $E(X)=\dfrac35+\dfrac35=\dfrac65$ \pts{1.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+\textbf{أجب بصح أو خطأ مع التبرير في كل حالة من الحالات التالية:}
+\begin{questions}
+  \item الدّالة العددية $f$ معرّفة على $\R$ بـ: $f(x)=x+\dfrac2{\e^x+1}$. من أجل كلّ عدد حقيقي $x$ لدينا: $f(x)+f(-x)=2$.
+  \item $(u_n)$ متتالية هندسية معرّفة على $\N$ بحدّها الأول $2$ وأساسها $\dfrac13$ ، نضع: $S_n=u_0+u_1+\dots+u_n$. من أجل كلّ عدد طبيعي $n$ عبارة $S_n$ هي: $3-\dfrac1{3^{n+1}}$.
+  \item الدّالة العددية $g$ المعرّفة على $[0;+\infty[$ بـ: $g(x)=x+\ln\left(\e^x+1\right)$ تمثيلها البياني $(C)$ في المستوي المنسوب إلى معلم يقبل مستقيماً مقارباً مائلاً معادلته $y=2x$.
+  \item الدّالة العددية $h$ المعرّفة على $\R$ بـ: $h(x)=\e^{3x}+\dfrac13$ هي حلّ للمعادلة التفاضلية: $y'-3y=1$.
+\end{questions}
+\begin{solution}
+  \textbf{صحيح:} $\dfrac2{\e^{-x}+1}=\dfrac{2\e^x}{1+\e^x}$ ، ومنه $f(x)+f(-x)=\dfrac{2+2\e^x}{\e^x+1}=2$. \pts{1}
+  \textbf{خطأ:} $S_n=2\times\dfrac{1-\left(\frac13\right)^{n+1}}{\frac23}=3-\dfrac1{3^n}$. \pts{1}
+  \textbf{صحيح:} $\ln\left(\e^x+1\right)=x+\ln\left(1+\e^{-x}\right)$ ، فـ $g(x)-2x=\ln\left(1+\e^{-x}\right)\xrightarrow[x\to+\infty]{}0$. \pts{1}
+  \textbf{خطأ:} $h'(x)-3h(x)=3\e^{3x}-3\e^{3x}-1=-1\neq1$ (حلولها $y=C\e^{3x}-\frac13$). \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5]
+المتتالية العددية $(u_n)$ معرّفة على $\N$ بـ: $u_n=-4n+3$.
+\begin{questions}
+  \item بيّن أنّ المتتالية $(u_n)$ حسابية يُطلب تعيين أساسها $r$ وحدّها الأول $u_0$.
+  \item من أجل كل عدد طبيعي $n$ نضع: $S_n=u_0+u_1+\dots+u_n$.\par
+        أ) بيّن أنّه من أجل كلّ عدد طبيعي $n$: $S_n=-2n^2+n+3$. \quad ب) عيّن قيمة العدد الطبيعي $n$ حيث: $S_n=-30132$.
+  \item المتتالية العددية $(v_n)$ حدودها موجبة تماماً و من أجل كل عدد طبيعي $n$: $u_n=\ln\left(v_n\right)$.\par
+        أ) اكتب عبارة الحد العام $v_n$ بدلالة $n$. \quad ب) بيّن أنّ المتتالية $(v_n)$ هندسية أساسها $\e^{-4}$.
+  \item من أجل كل عدد طبيعي $n$ نضع: $S'_n=\ln\left[v_0\left(1-\dfrac12\right)\right]+\ln\left[v_1\left(1-\dfrac13\right)\right]+\dots+\ln\left[v_n\left(1-\dfrac1{n+2}\right)\right]$. احسب $S'_n$ بدلالة $n$.
+\end{questions}
+\begin{solution}
+  $u_{n+1}-u_n=-4$: حسابية أساسها $r=-4$ وحدّها الأول $u_0=3$. \pts{0.75}
+  $S_n=\dfrac{(n+1)\left(u_0+u_n\right)}2=\dfrac{(n+1)(6-4n)}2=(n+1)(3-2n)=-2n^2+n+3$ \pts{1}
+  $2n^2-n-30135=0$ ، $\Delta=241081=491^2$ ، والحل الطبيعي $n=\dfrac{1+491}4=123$. \pts{1}
+  $v_n=\e^{u_n}=\e^{3-4n}$ \pts{0.5} ؛ $\dfrac{v_{n+1}}{v_n}=\e^{-4}$: هندسية أساسها $\e^{-4}$. \pts{0.75}
+  $\ln\left[v_k\left(1-\frac1{k+2}\right)\right]=u_k+\ln\dfrac{k+1}{k+2}$ ، والمجموع الثاني متداخل:
+  $S'_n=S_n+\ln\dfrac1{n+2}=-2n^2+n+3-\ln(n+2)$ \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+\textbf{I)} الدالة العددية $g$ معرّفة على $\R$ بـ: $g(x)=2x^3-2x^2+3x-2$.
+\begin{questions}
+  \item بيّن أنّ الدالة $g$ متزايدة تماماً على $\R$.
+  \item أ) بيّن أنّ المعادلة $g(x)=0$ تقبل حلاً وحيداً $\alpha$ يُحقّق: $0{,}7<\alpha<0{,}8$. \quad ب) استنتج حسب قيم العدد الحقيقي $x$ إشارة $g(x)$.
+\end{questions}
+\textbf{II)} الدالة العددية $f$ معرّفة على $]-\infty;0[\cup]0;+\infty[$ بـ: $f(x)=2x-1+\ln\left(1+\dfrac{1-x}{x^2}\right)$ ، $(C)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد المتجانس $\repere$.
+\begin{questions}[resume]
+  \item أ) بيّن أنّ: $\lim\limits_{x\to0}f(x)=+\infty$ ثم فسّر النتيجة هندسيا. \quad ب) احسب $\lim\limits_{x\to-\infty}f(x)$ و $\lim\limits_{x\to+\infty}f(x)$.
+  \item أ) بيّن أنّه من أجل كلّ عدد حقيقي غير معدوم $x$: $f'(x)=\dfrac{g(x)}{x\left(x^2-x+1\right)}$.\par
+        ب) استنتج أنّ الدالة $f$ متزايدة تماماً على كلّ من $]-\infty;0[$ و $[\alpha;+\infty[$ ومتناقصة تماماً على $]0;\alpha]$. \quad جـ) شكّل جدول تغيّرات الدّالة $f$.
+  \item بيّن أنّ المستقيم $(\Delta)$ ذا المعادلة $y=2x-1$ مقارب مائل لـ $(C)$ ثمّ ادرس وضعية $(C)$ بالنسبة إلى $(\Delta)$.
+  \item بيّن أنّ $(C)$ يقبل مماساً $(T)$ موازياً لـ $(\Delta)$ في النّقطة $A$ ذات الفاصلة $2$ ثمّ اكتب معادله له.
+  \item بيّن أنّ $(C)$ يقطع حامل محور الفواصل في نقطة وحيدة فاصلتها $\beta$ تُحقّق: $-0{,}5<\beta<-0{,}4$.
+  \item ارسم $(\Delta)$ ، $(T)$ و المنحنى $(C)$. \ (نأخذ: $f(\alpha)\approx0{,}87$)
+\end{questions}
+\begin{solution}
+  $g'(x)=6x^2-4x+3$ ومميزه $16-72<0$: $g'(x)>0$. \pts{0.5}
+  $g$ مستمرة ومتزايدة تماماً، $g(0{,}7)\approx-0{,}19<0$ و $g(0{,}8)\approx0{,}14>0$: حل وحيد ؛ $g<0$ على $]-\infty;\alpha[$ و $g>0$ على $]\alpha;+\infty[$. \pts{0.75}
+  $1+\dfrac{1-x}{x^2}=\dfrac{x^2-x+1}{x^2}\xrightarrow[x\to0]{}+\infty$: $\lim\limits_{0}f=+\infty$ ، المستقيم $x=0$ مقارب عمودي. \pts{0.5}
+  $\dfrac{1-x}{x^2}\to0$ عند $\pm\infty$: $\lim\limits_{-\infty}f=-\infty$ و $\lim\limits_{+\infty}f=+\infty$. \pts{0.5}
+  $f(x)=2x-1+\ln\left(x^2-x+1\right)-\ln x^2$ ، $f'(x)=2+\dfrac{2x-1}{x^2-x+1}-\dfrac2x=\dfrac{2x^3-2x^2+3x-2}{x\left(x^2-x+1\right)}$ \pts{1}
+  $x^2-x+1>0$ ؛ لـ $x<0$: $g<0$ فـ $f'>0$ ؛ لـ $0<x<\alpha$: $f'<0$ ؛ لـ $x>\alpha$: $f'>0$. $f(\alpha)\approx0{,}87$. \pts{0.75}
+  $f(x)-(2x-1)=\ln\left(1+\dfrac{1-x}{x^2}\right)\xrightarrow[x\to\pm\infty]{}0$ ؛ إشارته إشارة $1-x$: $(C)$ فوق $(\Delta)$ لـ $x<1$ ($x\neq0$) وتحته لـ $x>1$ ، ويقطعه في $(1;1)$. \pts{1}
+  $f'(x)=2\iff x(2x-1)=2\left(x^2-x+1\right)\iff x=2$ ؛ $f(2)=3+\ln\frac34$: $(T):\ y=2x-1+\ln\dfrac34$ \pts{0.75}
+  على $]0;+\infty[$: $f\ge f(\alpha)>0$ ؛ على $]-\infty;0[$: $f$ متزايدة من $-\infty$ إلى $+\infty$ ، $f(-0{,}5)=-2+\ln7\approx-0{,}05$ و $f(-0{,}4)\approx0{,}48$. \pts{0.5}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.55]
+    \bxrepere{-3}{4}{-6}{7}
+    \draw[thick,dashed,bxaccent,domain=-2.5:3.8] plot (\x,{2*\x-1}) node[right,font=\scriptsize]{$(\Delta)$};
+    \draw[bx curve,domain=-2.6:-0.2,samples=100] plot (\x,{2*\x-1+ln(1+(1-\x)/(\x*\x))});
+    \draw[bx curve,domain=0.13:3.8,samples=120] plot (\x,{min(7,2*\x-1+ln(1+(1-\x)/(\x*\x)))});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\finsujetbac{الأول}
+
+%% =================================================================== الموضوع الثاني
+\sujetbac{الثاني}
+
+\begin{exercice}[4]
+صندوق به $9$ بطاقات متماثلة لا نفرّق بينها باللمس، مكتوب على كلّ منها سؤال واحد، منها ثلاثة أسئلة في الهندسة مرقمة بـ: $1$ ، $2$ و $3$ ، أربعة أسئلة في الجبر مرقمة بـ: $1$ ، $2$ ، $3$ و $4$ وسؤالين في التحليل مرقمين بـ: $1$ و $2$.
+نسحب عشوائياً بطاقة واحدة من الصندوق ونعتبر الحوادث التالية: $A$: «سحب سؤال في الهندسة» ، $B$: «سحب سؤال في التحليل» و $C$: «سحب سؤال في الجبر يحمل رقماً زوجياً».
+\begin{questions}
+  \item احسب $p(A)$ ، $p(B)$ و $p(C)$ احتمال الحوادث $A$ ، $B$ و $C$ على الترتيب.
+  \item احسب احتمال سحب سؤال رقمه مختلف عن $1$.
+  \item المتغيّر العشوائي $X$ يرفق بكلّ بطاقة مسحوبة رقم السؤال المسجل عليها.\par
+        أ) برّر أنّ مجموعة قيم $X$ هي $\{1;2;3;4\}$. \quad ب) عيّن قانون الاحتمال للمتغيّر العشوائي $X$ ثمّ احسب $E(X)$ أمله الرّياضياتي.\par
+        جـ) استنتج قيمة $E(2021X+1442)$.
+\end{questions}
+\begin{solution}
+  $p(A)=\dfrac39=\dfrac13$ ، $p(B)=\dfrac29$ ، $p(C)=\dfrac29$ (السؤالان $2$ و $4$ في الجبر). \pts{1}
+  ثلاث بطاقات تحمل الرقم $1$: الاحتمال $1-\dfrac39=\dfrac23$. \pts{0.75}
+  الأرقام المكتوبة هي $1$ ، $2$ ، $3$ ، $4$ فقط. \pts{0.25}
+  $p(X=1)=\dfrac39$ ، $p(X=2)=\dfrac39$ ، $p(X=3)=\dfrac29$ ، $p(X=4)=\dfrac19$ ؛ $E(X)=\dfrac{3+6+6+4}9=\dfrac{19}9$ \pts{1.25}
+  $E(2021X+1442)=2021\times\dfrac{19}9+1442=\dfrac{51377}9$ \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+لكلّ سؤال جواب واحد فقط صحيح من بين الأجوبة الثلاثة المقترحة، عيّنه مع التعليل.
+\begin{questions}
+  \item لتكن $(u_n)$ متتالية حسابية معرّفة على $\N$ بحدّها الأول $1$ و أساسها $2$. نضع من أجل كلّ عدد طبيعي $n$: $P_n=\e^{u_0}\times\e^{u_1}\times\dots\times\e^{u_n}$. عبارة $P_n$ هي:\par
+        أ) $\e^{n(n+1)}$ \qquad ب) $\e^{(n+1)^2}$ \qquad جـ) $\e^{-n(n+1)}$
+  \item الدّالة العددية $f$ معرّفة على $\R$ بـ: $f(x)=\ln\left(x^2+2x+3\right)$. من أجل كلّ عدد حقيقي $x$ لدينا:\par
+        أ) $f(-2-x)=f(x)$ \qquad ب) $f(2-x)=f(x)$ \qquad جـ) $f(-x)=f(x)$
+  \item $\lim\limits_{x\to+\infty}\left[\ln(x+1)-\ln(x+2)\right]$ تساوي: \quad أ) $1$ \qquad ب) $+\infty$ \qquad جـ) $0$
+  \item $(w_n)$ متتالية هندسية معرفة على $\N$ حدودها موجبة تماماً وأساسها عدد حقيقي $q$ موجب تماماً و يختلف عن $1$. نضع من أجل كلّ عدد طبيعي $n$: $v_n=\ln w_n$. $(v_n)$ هي متتالية:\par
+        أ) هندسية. \qquad ب) حسابية. \qquad جـ) لا حسابية و لا هندسية.
+\end{questions}
+\begin{solution}
+  \textbf{ب)} $u_0+\dots+u_n=\dfrac{(n+1)(1+1+2n)}2=(n+1)^2$. \pts{1}
+  \textbf{أ)} $(-2-x)^2+2(-2-x)+3=x^2+2x+3$. \pts{1}
+  \textbf{جـ)} $\ln\dfrac{x+1}{x+2}\xrightarrow[x\to+\infty]{}\ln1=0$. \pts{1}
+  \textbf{ب)} $v_{n+1}-v_n=\ln q$ ثابت. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5]
+المتتالية العددية $(u_n)$ معرفة بحدّها الأول $u_0$ حيث: $u_0=0$ و من أجل كلّ عدد طبيعي $n$: $u_{n+1}=\dfrac38\left(u_n+5\right)$.
+\begin{questions}
+  \item برهن بالتراجع أنّه من أجل كلّ عدد طبيعي $n$: $u_n<3$.
+  \item بيّن أنّ $(u_n)$ متزايدة تماماً ثمّ استنتج أنّها متقاربة.
+  \item المتتالية العددية $(v_n)$ معرّفة على $\N$ بـ: $v_n=3\left(3-u_n\right)$.\par
+        أ) احسب $v_0$ ثمّ بيّن أنّ المتتالية $(v_n)$ هندسية أساسها $\dfrac38$.\par
+        ب) اكتب بدلالة $n$ عبارة الحدّ العام $v_n$ ثمّ استنتج أنّه من أجل كلّ عدد طبيعي $n$: $u_n=3-3\left(\dfrac38\right)^n$. \quad جـ) احسب $\lim\limits_{n\to+\infty}u_n$.
+  \item نضع من أجل كلّ عدد طبيعي $n$: $P_n=\left(3-u_0\right)\times\left(3-u_1\right)\times\dots\times\left(3-u_n\right)$. احسب $P_n$ بدلالة $n$.
+\end{questions}
+\begin{solution}
+  $u_0=0<3$ ؛ إذا كان $u_n<3$ فإن $u_{n+1}<\frac38\times8=3$. \pts{0.75}
+  $u_{n+1}-u_n=\dfrac{15-5u_n}8=\dfrac58\left(3-u_n\right)>0$: متزايدة ومحدودة من الأعلى فهي متقاربة. \pts{0.75}
+  $v_0=9$ ؛ $3-u_{n+1}=\dfrac38\left(3-u_n\right)$ ومنه $v_{n+1}=\dfrac38v_n$. \pts{1}
+  $v_n=9\left(\dfrac38\right)^n$ و $u_n=3-\dfrac{v_n}3=3-3\left(\dfrac38\right)^n$ \pts{1}
+  $\lim u_n=3$ \pts{0.5}
+  $3-u_k=3\left(\frac38\right)^k$ ومنه $P_n=3^{n+1}\left(\dfrac38\right)^{\frac{n(n+1)}2}$ \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+\cotecote{0.64}{%
+\textbf{I)} الدالة العددية $g$ معرّفة على $\R$ بـ: $g(x)=1+x\e^{-x-1}$ ، $(C_g)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد المتجانس $\repere$ (الشكل المقابل).
+\begin{questions}
+  \item احسب $g(-1)$.
+  \item بقراءة بيانية، حدّد حسب قيم $x$ إشارة $g(x)$.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.8]
+  \draw[gray!30,step=0.5] (-1.75,-2) grid (3.5,1.75);
+  \draw[->] (-1.75,0)--(3.6,0); \draw[->] (0,-2)--(0,1.8);
+  \node[below right,font=\tiny] at (0,0){$0$}; \node[below,font=\tiny] at (1,0){$1$}; \node[left,font=\tiny] at (0,1){$1$};
+  \draw[very thick,bxmain,domain=-1.6:3.5,samples=100] plot (\x,{1+\x*exp(-\x-1)});
+  \node[font=\scriptsize,bxmain] at (-1.3,1.2){$(C_g)$};
+\end{tikzpicture}
+\end{LTR}}
+\textbf{II)} الدالة العددية $f$ معرّفة على $\R$ بـ: $f(x)=x-(x+1)\e^{-x-1}$ ، $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد المتجانس $\repere$.
+\begin{questions}[resume]
+  \item تحقّق أنّه من أجل كلّ عدد حقيقي $x$ غير معدوم: $f(x)=x\left[1-\left(1+\dfrac1x\right)\e^{-x-1}\right]$ ثمّ احسب $\lim\limits_{x\to-\infty}f(x)$ و $\lim\limits_{x\to+\infty}f(x)$.
+  \item أ) بيّن أنّه من أجل كلّ عدد حقيقي $x$: $f'(x)=g(x)$.\par
+        ب) استنتج أنّ الدالة $f$ متزايدة تماماً على $[-1;+\infty[$ ومتناقصة تماماً على $]-\infty;-1]$ ثمّ شكّل جدول تغيّراتها.
+  \item أ) احسب $\lim\limits_{x\to+\infty}\left(f(x)-x\right)$ ثمّ فسّر النّتيجة هندسيا. \quad ب) ادرس وضعية $(C_f)$ بالنسبة إلى المستقيم $(\Delta)$ ذي المعادلة $y=x$.\par
+        جـ) بيّن أنّ $(C_f)$ يقبل مماساً $(T)$ موازياً للمستقيم $(\Delta)$ يُطلب كتابة معادلة له.
+  \item أ) بيّن أنّ $(C_f)$ يقطع حامل محور الفواصل في نقطتين فاصلتاهما $\alpha$ و $\beta$ حيث: $0{,}3<\alpha<0{,}4$ و $-1{,}9<\beta<-1{,}8$.\par
+        ب) ارسم المستقيمين $(\Delta)$ و $(T)$ ثمّ ارسم المنحنى $(C_f)$ على المجال $[-2;+\infty[$.
+  \item الدالة العددية $h$ معرّفة على المجال $[-2;2]$ بـ: $h(x)=-|x|+\left(|x|-1\right)\e^{|x|-1}$ ، $(C_h)$ تمثيلها البياني في المعلم السابق.\par
+        أ) بيّن أنّ الدالة $h$ زوجية. \quad ب) بيّن أنّه من أجل كلّ عدد حقيقي $x$ من المجال $[-2;0]$: $h(x)=f(x)$.\par
+        جـ) اشرح كيف يمكن رسم $(C_h)$ انطلاقاً من $(C_f)$ ثمّ ارسمه.
+\end{questions}
+\begin{solution}
+  $g(-1)=1-\e^0=0$ \pts{0.25} ؛ من الشكل: $g(x)<0$ على $]-\infty;-1[$ و $g(x)>0$ على $]-1;+\infty[$. \pts{0.5}
+  $x\left[1-\frac{x+1}x\e^{-x-1}\right]=f(x)$ ؛ عند $-\infty$: $\left(1+\frac1x\right)\e^{-x-1}\to+\infty$ فالقوس $\to-\infty$ و $\lim\limits_{-\infty}f=+\infty$ ؛ عند $+\infty$: $\lim f=+\infty$. \pts{1}
+  $f'(x)=1-\left[\e^{-x-1}-(x+1)\e^{-x-1}\right]=1+x\e^{-x-1}=g(x)$ \pts{0.75}
+  إشارة $f'$ هي إشارة $g$ ؛ $f(-1)=-1$ قيمة حدية صغرى. \pts{0.5}
+  $f(x)-x=-(x+1)\e^{-x-1}\xrightarrow[x\to+\infty]{}0$: $(\Delta)$ مقارب مائل عند $+\infty$. \pts{0.5}
+  $(C_f)$ فوق $(\Delta)$ على $]-\infty;-1[$ ، تحته على $]-1;+\infty[$ ، ويقطعه في $(-1;-1)$. \pts{0.5}
+  $f'(x)=1\iff x\e^{-x-1}=0\iff x=0$ ؛ $f(0)=-\e^{-1}$: $(T):\ y=x-\dfrac1\e$ \pts{0.75}
+  $f(0{,}3)\approx-0{,}05$ ، $f(0{,}4)\approx0{,}06$ ؛ $f(-1{,}9)\approx0{,}31$ ، $f(-1{,}8)\approx-0{,}02$ (و $f$ رتيبة على كل جهة من $-1$). \pts{0.75}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.75]
+    \bxrepere{-2}{3}{-2}{3}
+    \draw[thick,dashed,bxaccent,domain=-2:3] plot (\x,\x) node[right,font=\scriptsize]{$(\Delta)$};
+    \draw[thick,dotted,domain=-1.5:3] plot (\x,{\x-1/exp(1)}) node[below right,font=\scriptsize]{$(T)$};
+    \draw[bx curve,domain=-2:3,samples=120] plot (\x,{\x-(\x+1)*exp(-\x-1)});
+    \draw[bx curve,densely dashed,thin,domain=0:2,samples=80] plot (\x,{-\x+(\x-1)*exp(\x-1)});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{0.75}
+  $|{-x}|=|x|$: $h(-x)=h(x)$ \pts{0.25} ؛ لـ $x\in[-2;0]$: $|x|=-x$ و $h(x)=x+(-x-1)\e^{-x-1}=f(x)$. \pts{0.25}
+  نحتفظ بـ $(C_f)$ على $[-2;0]$ ونكمل بنظيره بالنسبة إلى محور التراتيب (المنحنى المتقطع). \pts{0.25}
+\end{solution}
+\end{exercice}
+
+\finsujetbac[]{الثاني}
+\end{document}

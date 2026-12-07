@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>محبرة البيان — حرّر فرضك | منصة البيان</title>
+<meta name="description" content="محرّر مواضيع الرياضيات للأساتذة: اكتب بالعربية مع صيغ حيّة وأشكال هندسية، ثم اطبع أو صدّر بـ LaTeX بتصميم البيان.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B2545">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/mihbara.css">
+<link rel="stylesheet" href="css/mihbara-ui.css">
+</head>
+<body class="mh-body">
+<header class="mh-head">
+  <button type="button" id="mh-toggle" data-ic="menu" title="وثائقي"></button>
+  <a class="mh-brand" href="asatida.html">البيان</a>
+  <input id="mh-name" aria-label="اسم الوثيقة">
+  <span id="mh-saved" role="status"></span>
+  <span class="sp"></span>
+  <details id="mh-menubox">
+    <summary>القائمة</summary>
+    <div id="mh-menu">
+      <b>طباعة / PDF</b>
+      <button type="button" data-do="student">ورقة التلميذ</button>
+      <button type="button" data-do="hints">ورقة بالتلميحات</button>
+      <button type="button" data-do="teacher">مفتاح الأستاذ (بالحلول)</button>
+      <b>LaTeX</b>
+      <button type="button" data-do="zip">حزمة ZIP (موضوع + تصحيح)</button>
+      <button type="button" data-do="tex">ملف .tex</button>
+      <button type="button" data-do="copy">نسخ المصدر</button>
+      <button type="button" data-do="source">عرض المصدر</button>
+      <button type="button" data-do="overleaf">فتح في Overleaf</button>
+      <b>الملف</b>
+      <button type="button" data-do="export">حفظ ملف ‎.mihbara</button>
+      <button type="button" data-do="import">فتح ملف ‎.mihbara</button>
+      <a href="mihbara-board.html">لوح الأشكال وحده</a>
+    </div>
+  </details>
+</header>
+<div class="mh-main">
+  <nav class="mh-side" aria-label="وثائقي">
+    <button type="button" id="mh-new" class="btn gold">+ ورقة جديدة</button>
+    <input id="mh-search" type="search" placeholder="بحث في وثائقي" aria-label="بحث">
+    <ul id="mh-docs"></ul>
+    <p>تُحفظ الوثائق في هذا المتصفح فقط. احفظ ملف ‎.mihbara لنسخة احتياطية.</p>
+  </nav>
+  <section class="mh-center">
+    <div class="mh-bar">
+      <button type="button" id="mh-undo" data-ic="undo" title="تراجع"></button>
+      <button type="button" id="mh-redo" data-ic="redo" title="إعادة"></button>
+      <i class="mh-sep"></i>
+      <button type="button" id="mh-sum" data-ic="sum" data-cap="صيغة" title="إدراج صيغة"></button>
+      <select id="mh-phr" aria-label="عبارات جاهزة"><option value="">عبارة جاهزة…</option></select>
+    </div>
+    <div class="mh-stage">
+      <div id="mh-work"><article id="mh-page"></article></div>
+      <div id="mh-insert" aria-label="إدراج">
+        <button type="button" id="mh-bankbtn" class="mh-bankbtn" data-ic="bank" data-cap="البنك" title="تمرين جاهز من بنك البيان (1726 تمريناً بحلولها)"></button>
+        <button type="button" data-add="fig" data-ic="fig" data-cap="شكل" title="شكل رياضي"></button>
+        <button type="button" data-add="exo" data-ic="exo" data-cap="تمرين" title="تمرين جديد"></button>
+        <button type="button" data-add="q" data-ic="q" data-cap="سؤال" title="سؤال مرقم"></button>
+        <button type="button" data-add="h" data-ic="h" data-cap="فرع" title="فرع بحرف"></button>
+        <button type="button" data-add="p" data-ic="p" data-cap="نص" title="فقرة نص"></button>
+        <button type="button" data-add="m" data-ic="m" data-cap="معادلة" title="معادلة مستقلة"></button>
+        <button type="button" data-add="tab" data-ic="tab" data-cap="جدول" title="جدول"></button>
+        <button type="button" data-add="n" data-ic="n" data-cap="تلميح" title="تلميح"></button>
+        <button type="button" data-add="s" data-ic="s" data-cap="حل" title="حل"></button>
+        <button type="button" data-add="br" data-ic="br" data-cap="فاصل" title="فاصل صفحة"></button>
+      </div>
+    </div>
+    <footer class="mh-foot">
+      <b id="mh-score" class="mh-score" role="status"></b><span id="mh-status"></span><span class="sp"></span>
+      <label>التكبير <select id="mh-zoom"><option value="0.8">80%</option><option value="1" selected>100%</option><option value="1.2">120%</option><option value="1.4">140%</option></select></label>
+    </footer>
+  </section>
+</div>
+<dialog id="mh-srcdlg" class="mh-dlg"><form method="dialog"><h3>مصدر LaTeX</h3><pre id="mh-src"></pre><button class="btn">إغلاق</button></form></dialog>
+<input type="file" id="mh-file" accept=".mihbara,application/json" hidden>
+<p id="mh-toast" role="status"></p>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="js/ziptools.js"></script>
+<script src="js/mihbara/board/core.js"></script>
+<script src="js/mihbara/board/export.js"></script>
+<script src="js/mihbara/figures/lib.js"></script>
+<script src="js/mihbara/icons.js"></script>
+<script src="js/mihbara/figures/gallery.js"></script>
+<script src="js/normexo.js"></script>
+<script src="js/mihbara/bank.js"></script>
+<script src="js/mihbara/store.js"></script>
+<script type="module" src="js/mihbara/app.js"></script>
+</body>
+</html>

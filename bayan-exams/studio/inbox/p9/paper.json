@@ -1,0 +1,5 @@
+{"stream": "تقني رياضي", "duration": "04 سا و 30 د",
+ "sujets": [
+  {"file": "gemini-a-final.tex", "size": [12.2, 19.6]},
+  {"file": "notion-b-final.tex", "size": [13, 22.5], "extra": "\\setlist{nosep,topsep=2pt,itemsep=5pt,parsep=0pt,labelsep=5pt}"}
+ ]}

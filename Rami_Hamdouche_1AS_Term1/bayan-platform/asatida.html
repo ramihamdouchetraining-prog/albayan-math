@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فضاء الأساتذة — مواضيع رياضيات بلغة LaTeX | منصة البيان</title>
+<meta name="description" content="فروض واختبارات وسلاسل تمارين في الرياضيات وفق النماذج الجزائرية، بمصدر LaTeX كامل وتصحيح نموذجي وسلّم تنقيط: عاين، حمّل ZIP، أو افتح في Overleaf مجاناً.">
+<link rel="canonical" href="https://albayan-math.vercel.app/asatida.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="منصة البيان">
+<meta property="og:locale" content="ar_DZ">
+<meta property="og:title" content="فضاء الأساتذة — مكتبة مواضيع الرياضيات بلغة LaTeX">
+<meta property="og:description" content="فروض واختبارات وسلاسل تمارين بمصدر LaTeX وتصحيح نموذجي، جاهزة للطباعة أو التعديل في Overleaf.">
+<meta property="og:url" content="https://albayan-math.vercel.app/asatida.html">
+<meta property="og:image" content="https://albayan-math.vercel.app/img/og-asatida.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B2545">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/asatida.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><span class="logo"><svg class="mk" viewBox="8 18 84 72" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M50 64 C40 54 28 50 14 52 L14 30 C28 28 40 32 50 42"/><path d="M50 64 C60 54 72 50 86 52 L86 30 C72 28 60 32 50 42"/></g><circle class="dot" cx="50" cy="80" r="6.5"/></svg></span><span><b>البيان</b><small>فضاء الأساتذة</small></span></a>
+  <a class="iconbtn ax-navlink" href="#texlive" title="تثبيت TeX Live" aria-label="تثبيت TeX Live">⬇</a>
+  <button class="iconbtn" data-theme-toggle aria-label="الوضع الداكن">🌙</button>
+</header>
+
+<main class="ax">
+  <section class="hero ax-hero">
+    <p class="kicker">فضاء الأساتذة — مكتبة البيان للمواضيع</p>
+    <h1>مواضيع رياضيات جاهزة، بمصدرها الكامل</h1>
+    <p class="lead">فروض واختبارات وامتحانات تجريبية، سلاسل تمارين، ملخصات دروس، كتيّبات وبحوث مصوّرة، من الرابعة متوسط إلى الثالثة ثانوي وفي كل الشعب، معها <b>تصحيح نموذجي وسلّم تنقيط</b>.
+      عاين قبل التحميل، ثم اطبع، أو حمّل ملف <b>ZIP</b>، أو افتح الموضوع في <b>Overleaf</b> وعدّله دون أي تثبيت.</p>
+    <div class="ax-stats" id="ax-stats"></div>
+    <div class="ax-hero-actions">
+      <a class="btn gold" href="asatida-murakkib.html">🧩 مُركِّب المواضيع: ركّب فرضك من بنك التمارين</a>
+      <a class="btn" href="mihbara.html">✒️ محبرة البيان (تجريبي): حرّر فرضك واكتبه بنفسك</a>
+      <a class="btn teal" href="waraqa.html?c=DEMO26">📱 الورقة الذكية: شاهد مثالاً لتقرير القسم</a>
+      <a class="btn" href="#practice-help">🎓 للتلميذ: وضع التدرّب</a>
+    </div>
+  </section>
+
+  <section class="ax-tools" aria-label="تصفية المواضيع">
+    <label class="ax-search"><span class="sr">بحث</span>
+      <input id="ax-q" type="search" placeholder="ابحث: الدالة الأسية، الأشعة، احتمالات، الموافقات…" autocomplete="off">
+    </label>
+    <div class="ax-filters">
+      <div class="ax-chips" data-key="level" aria-label="المستوى"></div>
+      <div class="ax-chips" data-key="type" aria-label="النوع"></div>
+      <div class="ax-chips" data-key="branch" aria-label="الشعبة"></div>
+      <div class="ax-chips" data-key="term" aria-label="الفصل"></div>
+      <div class="ax-chips" data-key="design" aria-label="التصميم"></div>
+    </div>
+  </section>
+
+  <div class="ax-bar">
+    <p class="ax-count" id="ax-count" aria-live="polite"></p>
+    <div class="ax-mini-pager" id="ax-mini-pager" hidden></div>
+  </div>
+  <div class="ax-grid" id="ax-grid"></div>
+  <nav class="ax-pager" id="ax-pager" aria-label="ترقيم صفحات المكتبة" hidden></nav>
+  <p class="ax-empty" id="ax-empty" hidden>لا توجد مواضيع مطابقة. جرّب تصفية أخرى.</p>
+
+  <h2 class="sec" id="starter">شارك موضوعك — بأي صنف وأي محرّك</h2>
+  <div class="panel ax-starter">
+    <p>المكتبة مفتوحة لكل أستاذ متطوّع، <b>بطريقته هو</b>: article أو exam أو صنف مؤسستك أو صنفك الخاص،
+      pdfLaTeX أو XeLaTeX أو LuaLaTeX، صور ومجلدات وحزم شخصية. محرّك الاستقبال يتعرّف آلياً على الملف الرئيسي
+      والمحرّك والتصحيح (ملف منفصل أو مفتاح داخل الملف)، ثم يصرّف ويتحقق ويعرض عملك بانتظام مع بقية المكتبة، <b>باسمك</b>.</p>
+    <div class="row">
+      <a class="btn gold" href="asatida-musahama.html">📮 شارك موضوعك الآن</a>
+    </div>
+    <ul class="ax-steps">
+      <li><b>اكتب كما تحب</b>: لا قالب مفروض ولا أوامر خاصة.</li>
+      <li><b>أسقط ملفاتك</b> في صفحة المساهمة: نكشف لك الصور الناقصة، الخطوط النادرة والمسارات المطلقة قبل الإرسال.</li>
+      <li><b>جرّب التصريف في Overleaf</b> بنقرة، ثم أرسل. نصرّف بـ TeX Live 2026، نراجع، وننشر.</li>
+    </ul>
+    <h3 class="ax-h3">أو استعمل الصنف الجاهز <code>bayan-exam</code> (اختياري)</h3>
+    <p>إن أردت ترويسة رسمية جاهزة، ترقيماً آلياً للتمارين ونقاطها، وحلاً لا يظهر إلا في التصحيح، فهذه أداة تختصر عليك الوقت. لا أكثر.</p>
+    <div class="row">
+      <a class="btn" href="asatida/t/bayan-exam-starter.zip" download>تحميل القالب الفارغ (ZIP)</a>
+      <a class="btn teal" id="ax-starter-ol" target="_blank" rel="noopener">فتحه في Overleaf</a>
+    </div>
+    <div class="ax-designs">
+      <figure><span class="ax-dz classique"></span><figcaption><code>[classique]</code> جدول رسمي بالأبيض والأسود</figcaption></figure>
+      <figure><span class="ax-dz couleur"></span><figcaption><code>[couleur]</code> ترويسة ملونة وتمارين في بطاقات</figcaption></figure>
+      <figure><span class="ax-dz cadre"></span><figcaption><code>[cadre]</code> تمارين مؤطّرة للطباعة</figcaption></figure>
+    </div>
+    <details class="ax-ref">
+      <summary>مرجع أوامر الصنف الجاهز</summary>
+      <table>
+        <tr><td><code>\documentclass[couleur]{bayan-exam}</code></td><td>التصميم: <code>classique</code> ، <code>couleur</code> ، <code>cadre</code> ، <code>colonnes</code> (عمودان)، <code>moderne</code> (عصري)، <code>bac</code>؛ <code>fr</code> للفرنسية؛ النوع: <code>serie</code> سلسلة، <code>fiche</code> ملخص درس، <code>livret</code> كتيّب أو بحث</td></tr>
+        <tr><td><code>\couverture</code> ، <code>\sommaire</code> ، <code>\partie{…}</code></td><td>غلاف وفهرس وأقسام مرقّمة للكتيّبات والبحوث</td></tr>
+        <tr><td><code>[bac]</code> مع <code>\session{…}</code> ، <code>\sujetbac{الأول}</code> ، <code>\finsujetbac{الأول}</code></td><td>تخطيط ورقة البكالوريا: إطار الصفحة، الترويسة، موضوعان للاختيار، والنقاط بالشكل «(04 نقاط)»</td></tr>
+        <tr><td><code>definition</code> ، <code>propriete</code> ، <code>theoreme</code> ، <code>exemple</code> ، <code>methode</code> ، <code>remarque</code></td><td>صناديق الدروس المرقّمة آلياً</td></tr>
+        <tr><td><code>\theme{0E7C86}</code></td><td>اللون الرئيسي (و <code>\theme[E9A93B]{0E7C86}</code> للثانوي)</td></tr>
+        <tr><td><code>\etablissement \enseignant \niveau \duree \axe \titre</code></td><td>بيانات الترويسة، ثم <code>\entete</code></td></tr>
+        <tr><td><code>\begin{exercice}[5][عنوان]</code></td><td>تمرين مرقّم آلياً بنقاطه وعنوان اختياري</td></tr>
+        <tr><td><code>\begin{questions} \item …</code></td><td>أسئلة 1) 2) ومتداخلة أ) ب)</td></tr>
+        <tr><td><code>\begin{solution} … \pts{0.5}</code></td><td>الحل وسلّم التنقيط: يظهران في <code>corrige.pdf</code> فقط</td></tr>
+        <tr><td><code>\begin{figltr}</code> ، <code>\cotecote{0.55}{نص}{شكل}</code></td><td>شكل TikZ أو جدول تغيّرات، ونص بجانب شكل</td></tr>
+        <tr><td><code>\bxrepere{-4}{4}{-3}{3}</code> ، <code>\begin{encadre}</code></td><td>معلم بشبكة جاهز، وإطار للمعطيات</td></tr>
+      </table>
+    </details>
+  </div>
+
+  <h2 class="sec" id="texlive">تثبيت TeX Live 2026</h2>
+  <div class="panel">
+    <p class="muted">لا تحتاج أي تثبيت مع زر Overleaf. ثبّت TeX Live إن أردت العمل على جهازك دون إنترنت؛ كل المواضيع مُتحقَّق منها بـ TeX Live 2026.</p>
+    <div class="ax-os">
+      <a class="ax-osb" href="https://mirror.ctan.org/systems/texlive/tlnet/install-tl-windows.exe"><b>Windows</b><small>المثبّت الرسمي (ينزّل الحزم أثناء التثبيت)</small></a>
+      <a class="ax-osb" href="https://mirror.ctan.org/systems/texlive/Images/texlive.iso"><b>دون إنترنت (ISO)</b><small>صورة كاملة ≈ 6 غ.ب، تُنقل بفلاشة</small></a>
+      <a class="ax-osb" href="https://www.tug.org/mactex/"><b>macOS</b><small>توزيعة MacTeX</small></a>
+      <a class="ax-osb" href="https://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz"><b>Linux</b><small>المثبّت الرسمي أو <code>texlive-full</code></small></a>
+    </div>
+    <ol class="ax-steps">
+      <li>شغّل المثبّت واترك المسار <code>C:\texlive\2026</code>، واختر <b>scheme-full</b> لتجنّب أي حزمة ناقصة.</li>
+      <li>ثبّت المحرر <a href="https://www.texstudio.org/">TeXstudio</a>، فهو يكتشف TeX Live تلقائياً.</li>
+      <li>في TeXstudio: <b>Options › Configure › Build › Default Compiler › XeLaTeX</b> (إلزامي للعربية).</li>
+      <li>تحقّق: <code>xelatex --version</code> يُظهر <code>TeX Live 2026</code>، ثم افتح <code>sujet.tex</code> من أي ZIP واضغط F5.</li>
+    </ol>
+    <p class="small muted">الروابط تشير إلى المصدر الرسمي <a href="https://www.tug.org/texlive/">tug.org/texlive</a> عبر أقرب مرآة CTAN.</p>
+  </div>
+
+  <h2 class="sec">أسئلة شائعة</h2>
+  <div class="faq ax-faq">
+    <details><summary>هل يمكنني تعديل الموضوع ونشره باسمي؟</summary><p>نعم، عدّل ما شئت واطبعه لتلاميذك. اسمك يُكتب في <code>\enseignant{…}</code> أعلى الملف. نرجو فقط إبقاء الصنف كما هو أو ذكر المصدر عند إعادة النشر.</p></details>
+    <details><summary>زر Overleaf يفتح مشروعاً لا يُصرَّف؟</summary><p>الزر يضبط المحرّك على XeLaTeX تلقائياً. إن غيّرته يدوياً أعده من <b>Menu › Compiler › XeLaTeX</b>. ولإظهار التصحيح اختر <b>Main document › corrige.tex</b>.</p></details>
+    <details id="practice-help"><summary>هل المكتبة للتلاميذ أيضاً؟ (وضع التدرّب)</summary><p>نعم. افتح أي موضوع واضغط «وضع التدرّب» أعلى نافذة المعاينة: يُقفَل التصحيح ويبدأ مؤقت بمدة الموضوع (ساعة، ساعتان…). حلّ على ورقة، ثم اكشف التصحيح النموذجي وسلّم التنقيط وقيّم نفسك. مواضيع كتب «البيان» تتضمن حلاً مفصّلاً خطوة بخطوة مع المصائد الشائعة.</p></details>
+    <details><summary>كيف أركّب موضوعاً خاصاً بقسمي؟</summary><p>استعمل <a href="asatida-murakkib.html">مُركِّب المواضيع</a>: صفِّ التمارين بالمستوى والشعبة والمحور، عاين كل تمرين قبل اختياره، وشاهد موضوعك يُبنى أمامك بالتصميم الذي تختاره، ثم حمّل ZIP أو افتحه في Overleaf. <a href="asatida-murakkib.html?demo">شاهد موضوعاً مثالاً</a>.</p></details>
+    <details><summary>أريد مشاركة مواضيعي في المكتبة، هل يجب أن أستعمل صنفكم؟</summary><p>لا. استعمل ما تكتب به عادة، وادخل إلى <a href="asatida-musahama.html">صفحة المساهمة</a>: أسقط ملفاتك، املأ بطاقة قصيرة، وأرسل. كل موضوع يمرّ بتصريف آلي بمحرّكه (دون تنفيذ أوامر نظام)، وفحص الحروف والصفحات، ثم مراجعة قبل النشر باسمك.</p></details>
+  </div>
+  <p class="foot">المكتبة مجانية بالكامل · المحرّك XeLaTeX · الخط Amiri (OFL) · © الأستاذ رامي حمدوش</p>
+</main>
+
+<dialog id="ax-viewer" class="ax-dlg" aria-labelledby="ax-v-title">
+  <div class="ax-vhead">
+    <div><p class="ax-kick" id="ax-v-kicker"></p><h2 id="ax-v-title"></h2></div>
+    <div class="ax-practice">
+      <button type="button" id="ax-v-practice" aria-pressed="false" title="يُخفي التصحيح حتى تنهي المحاولة">وضع التدرّب</button>
+      <span class="ax-timer" id="ax-v-timer" hidden></span>
+    </div>
+    <button class="iconbtn ax-close" id="ax-v-close" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="ax-vbody">
+    <div class="ax-vmain">
+      <div class="ax-tabs" role="tablist">
+        <button role="tab" data-tab="sujet" aria-selected="true">الموضوع</button>
+        <button role="tab" data-tab="corrige" aria-selected="false">التصحيح</button>
+        <button role="tab" data-tab="code" aria-selected="false">الكود</button>
+      </div>
+      <div class="ax-pages" id="ax-v-pages"></div>
+      <div class="ax-code" id="ax-v-code" hidden>
+        <button class="btn teal ax-copy" id="ax-v-copy">نسخ الكود</button>
+        <pre dir="ltr"><code id="ax-v-src"></code></pre>
+      </div>
+    </div>
+    <aside class="ax-vside">
+      <a class="btn gold" id="ax-v-zip" download>تحميل ZIP <small id="ax-v-zipsize"></small></a>
+      <a class="btn ax-overleaf" id="ax-v-overleaf" target="_blank" rel="noopener">فتح في Overleaf</a>
+      <button class="btn teal" id="ax-v-waraqa" type="button" title="رمز QR لقسمك: تصحيح ذاتي للتلاميذ وتقرير مجهول الهوية لك">📱 ورقة ذكية لقسمي</button>
+      <p class="ax-note" id="ax-v-localnote" hidden>زر Overleaf يعمل من المنصة المنشورة فقط، لأن Overleaf يجلب الملف من رابط عام.</p>
+      <div class="ax-row2">
+        <a class="btn" id="ax-v-pdf-s" target="_blank">PDF الموضوع</a>
+        <a class="btn" id="ax-v-pdf-c" target="_blank">PDF التصحيح</a>
+      </div>
+      <dl class="ax-meta" id="ax-v-meta"></dl>
+      <div class="ax-compat" id="ax-v-compat"></div>
+      <p class="ax-summary" id="ax-v-summary"></p>
+    </aside>
+  </div>
+</dialog>
+
+<script>
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+<script src="js/config.js"></script>
+<script src="js/ziptools.js"></script>
+<script src="js/libovl.js"></script>
+<script src="js/waraqa-core.js"></script>
+<script src="js/asatida.js" defer></script>
+<script src="js/tours.js" defer></script>
+<script src="js/tour.js" data-page="asatida" defer></script>
+<script src="js/share.js" defer></script>
+<script src="js/legalfoot.js" defer></script>
+</body>
+</html>

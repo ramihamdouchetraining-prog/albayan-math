@@ -1,0 +1,56 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[classique]{bayan-exam}
+\theme[AD1457]{0B2545}
+
+\etablissement{..............................}
+\enseignant{أستاذ المادة}
+\anneescolaire{2027/2026}
+\niveau{السنة الأولى ثانوي — جذع مشترك علوم وتكنولوجيا}
+\duree{ساعة واحدة}
+\titre{فرض الفصل الثاني: الحساب المثلثي}
+
+\begin{document}
+\entete
+
+\begin{exercice}[10][الدائرة المثلثية والقيس الرئيسي]
+\begin{questions}
+  \item حوّل $150^\circ$ إلى الراديان، و $\dfrac{3\pi}{4}\ \mathrm{rad}$ إلى الدرجات.
+  \item عيّن القيس الرئيسي لكل من الزاويتين اللتين قيساهما $\dfrac{29\pi}{6}$ و $-\dfrac{17\pi}{4}$.
+  \item عيّن على الدائرة المثلثية النقطتين $M$ و $N$ صورتي العددين $\dfrac{29\pi}{6}$ و $-\dfrac{17\pi}{4}$.
+  \item احسب $\cos\dfrac{29\pi}{6}$ ، $\sin\dfrac{29\pi}{6}$ ، $\cos\left(-\dfrac{17\pi}{4}\right)$ و $\sin\left(-\dfrac{17\pi}{4}\right)$.
+\end{questions}
+\begin{solution}
+  \khatwa{التحويل:}
+  $150^\circ=\dfrac{150\pi}{180}=\dfrac{5\pi}{6}\ \mathrm{rad}$ \pts{1.25}، و $\dfrac{3\pi}{4}\ \mathrm{rad}=\dfrac{3\times180^\circ}{4}=135^\circ$. \pts{1.25}
+  \khatwa{القيس الرئيسي:}
+  $\dfrac{29\pi}{6}=4\pi+\dfrac{5\pi}{6}$، والقيس الرئيسي $\dfrac{5\pi}{6}$ \pts{1.5}؛ $-\dfrac{17\pi}{4}=-4\pi-\dfrac{\pi}{4}$، والقيس الرئيسي $-\dfrac{\pi}{4}$. \pts{1.5}
+  \khatwa{التعيين:}
+  $M$ في الربع الثاني (زاوية $150^\circ$)، و $N$ في الربع الرابع (زاوية $-45^\circ$). \pts{2}
+  \khatwa{النسب:}
+  $\cos\dfrac{5\pi}{6}=-\dfrac{\sqrt3}{2}$ ، $\sin\dfrac{5\pi}{6}=\dfrac12$ \pts{1.25}؛ $\cos\left(-\dfrac{\pi}{4}\right)=\dfrac{\sqrt2}{2}$ ، $\sin\left(-\dfrac{\pi}{4}\right)=-\dfrac{\sqrt2}{2}$. \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[10][المتطابقة الأساسية والزوايا المرتبطة]
+$x$ عدد حقيقي من المجال $\left]\dfrac{\pi}{2}\,;\,\pi\right[$ حيث $\sin x=\dfrac35$.
+\begin{questions}
+  \item احسب $\cos x$.
+  \item استنتج $\tan x$.
+  \item احسب $\cos(\pi-x)$ ، $\sin(\pi+x)$ و $\cos\left(\dfrac{\pi}{2}-x\right)$.
+  \item بسّط العبارة: $A=\sin(\pi-a)+\cos\left(\dfrac{\pi}{2}+a\right)-\cos(-a)+\cos(\pi-a)$، حيث $a$ عدد حقيقي.
+\end{questions}
+\begin{solution}
+  \khatwa{جيب التمام:}
+  $\cos^2x=1-\sin^2x=1-\dfrac{9}{25}=\dfrac{16}{25}$ \pts{1.5}، و $x$ في الربع الثاني فـ $\cos x<0$: $\cos x=-\dfrac45$. \pts{1.5}
+  \khatwa{الظل:}
+  $\tan x=\dfrac{\sin x}{\cos x}=\dfrac{3/5}{-4/5}=-\dfrac34$ \pts{2}
+  \khatwa{الزوايا المرتبطة:}
+  $\cos(\pi-x)=-\cos x=\dfrac45$ \pts{1}، $\sin(\pi+x)=-\sin x=-\dfrac35$ \pts{1}، $\cos\left(\dfrac{\pi}{2}-x\right)=\sin x=\dfrac35$. \pts{1}
+  \khatwa{التبسيط:}
+  $A=\sin a-\sin a-\cos a-\cos a=-2\cos a$ \pts{2}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

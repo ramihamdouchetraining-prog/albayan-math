@@ -1,0 +1,82 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[couleur]{bayan-exam}
+\theme[FFA000]{4527A0}
+
+\etablissement{..............................}
+\enseignant{أستاذ المادة}
+\anneescolaire{2027/2026}
+\niveau{السنة الأولى ثانوي — جذع مشترك آداب}
+\duree{ساعتان}
+\titre{اختبار الفصل الأول في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{exercice}[7][الحساب على الكسور والقوى]
+\begin{questions}
+  \item احسب واكتب على شكل كسر غير قابل للاختزال: \quad $D=\dfrac34-\dfrac12\times\dfrac53$.
+  \item احسب $E=\dfrac{3\times10^{4}\times2\times10^{-6}}{4\times10^{-3}}$ وأعط النتيجة على الشكل العشري.
+  \item بيّن أن العدد $F=\dfrac{\sqrt{50}}{\sqrt2}$ عدد طبيعي.
+  \item رتّب تصاعدياً الأعداد: \quad $\dfrac74$ ، \quad $1{,}7$ ، \quad $\sqrt3$.
+\end{questions}
+\begin{solution}
+  \khatwa{حساب $D$:}
+  $D=\dfrac34-\dfrac56=\dfrac{9}{12}-\dfrac{10}{12}=-\dfrac{1}{12}$ \pts{2}
+  \khatwa{حساب $E$:}
+  $E=\dfrac{6\times10^{-2}}{4\times10^{-3}}=1{,}5\times10^{1}=15$ \pts{2}
+  \khatwa{العدد $F$:}
+  $F=\sqrt{\dfrac{50}{2}}=\sqrt{25}=5\in\mathbb{N}$ \pts{1.5}
+  \khatwa{الترتيب:}
+  $\dfrac74=1{,}75$ و $\sqrt3\approx1{,}732$، إذن $1{,}7<\sqrt3<\dfrac74$. \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[6][المجالات والقيمة المطلقة]
+\begin{questions}
+  \item اكتب على شكل مجال مجموعة الأعداد الحقيقية $x$ التي تحقق: $-1\le x<4$، ثم مثّله على مستقيم مدرّج.
+  \item احسب: \quad $\abs{-5}$ ، \quad $\abs{3-7}$ ، \quad $\abs{2-\sqrt5}$.
+  \item على مستقيم مدرّج، $A$ و $B$ نقطتان فاصلتاهما $-3$ و $5$. احسب المسافة $AB$، وعيّن فاصلة منتصف القطعة $[AB]$.
+  \item حلّ المعادلة $\abs{x-1}=3$ (مستعيناً بالمسافة).
+\end{questions}
+\begin{solution}
+  \khatwa{المجال:}
+  $[-1\,;\,4[$ \pts{1}
+  \khatwa{القيم المطلقة:}
+  $\abs{-5}=5$ ، $\abs{3-7}=4$ ، و $2<\sqrt5$ إذن $\abs{2-\sqrt5}=\sqrt5-2$. \pts{1.5}
+  \khatwa{المسافة والمنتصف:}
+  $AB=\abs{5-(-3)}=8$ \pts{1}، وفاصلة المنتصف $\dfrac{-3+5}{2}=1$. \pts{1}
+  \khatwa{المعادلة:}
+  $\abs{x-1}=3$ يعني المسافة بين $x$ و $1$ تساوي $3$، إذن $x=4$ أو $x=-2$. \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7][دالة تآلفية]
+$f$ الدالة المعرّفة على $\mathbb{R}$ بـ: $f(x)=-2x+4$.
+\begin{questions}
+  \item احسب صور الأعداد $-1$ ، $0$ ، $3$ بالدالة $f$.
+  \item عيّن العدد الذي صورته $10$.
+  \item ما اتجاه تغير الدالة $f$؟ علّل.
+  \item ارسم التمثيل البياني للدالة $f$ في معلم متعامد ومتجانس.
+  \item ادرس إشارة $f(x)$ حسب قيم $x$.
+\end{questions}
+\begin{solution}
+  \khatwa{الصور:}
+  $f(-1)=6$ ، $f(0)=4$ ، $f(3)=-2$ \pts{1.5}
+  \khatwa{السابقة:}
+  $-2x+4=10$ يعني $x=-3$. \pts{1.5}
+  \khatwa{اتجاه التغير:}
+  المعامل $-2<0$، إذن $f$ متناقصة تماماً على $\mathbb{R}$. \pts{1}
+  \khatwa{التمثيل:}
+  مستقيم يمر بالنقطتين $\xy{0}{4}$ و $\xy{2}{0}$. \pts{1.5}
+  \khatwa{الإشارة:}
+  $f(x)=0$ عند $x=2$؛ $f(x)>0$ على $]-\infty\,;\,2[$ و $f(x)<0$ على $]2\,;\,+\infty[$. \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{nasiha}[المتراجحات]
+عند ضرب طرفي متراجحة أو قسمتهما على عدد سالب، يتغير اتجاهها. تحقّق من حلّك بتعويض عدد من المجال الذي وجدته.
+\end{nasiha}
+
+\finsujet
+\end{document}

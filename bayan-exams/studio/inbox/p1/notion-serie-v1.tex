@@ -1,0 +1,441 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[margin=2cm,headheight=16pt,headsep=12pt,footskip=20pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage[svgnames]{xcolor}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+
+\providecommand\UseMathForPositioningText{}
+\usepackage{polyglossia}
+\setmainlanguage{arabic}
+\setotherlanguage{english}
+\setmainfont{Amiri}
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.08]{Amiri}
+
+\definecolor{ink}{HTML}{18333A}
+\definecolor{accent}{HTML}{167D7F}
+\definecolor{paperline}{HTML}{D8E5E1}
+\definecolor{soft}{HTML}{F2F7F5}
+\definecolor{warm}{HTML}{B5623D}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[enumerate]{itemsep=5pt,topsep=4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small مختبر الأثر \quad | \quad الدوال المرجعية}
+\fancyhead[L]{\small السنة الأولى ثانوي}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\newcommand{\ExerciseHeader}[2]{%
+  \begin{tcolorbox}[
+    enhanced,
+    colback=soft,
+    colframe=paperline,
+    boxrule=0.5pt,
+    arc=0pt,
+    left=8pt,right=8pt,top=5pt,bottom=5pt
+  ]
+  {\large\bfseries\color{ink} الملف #1 \quad | \quad #2}
+  \hfill {\small\color{accent} 05 نقاط}
+  \end{tcolorbox}
+}
+
+\newenvironment{SolutionFrame}
+  {\begin{tcolorbox}[
+    enhanced,
+    breakable,
+    colback=white,
+    colframe=accent,
+    boxrule=0.6pt,
+    arc=0pt,
+    left=8pt,right=8pt,top=6pt,bottom=6pt,
+    title={حلّ مفصّل},
+    colbacktitle=accent,
+    coltitle=white,
+    fonttitle=\bfseries
+  ]}
+  {\end{tcolorbox}}
+
+\begin{document}
+
+\begin{tcolorbox}[
+  enhanced,
+  colback=ink,
+  colframe=ink,
+  boxrule=0pt,
+  arc=0pt,
+  left=14pt,right=14pt,top=12pt,bottom=12pt
+]
+{\color{white}
+{\small سلسلة استدلال \quad / \quad جذع مشترك علوم وتكنولوجيا}
+
+\vspace{5pt}
+{\LARGE\bfseries مختبر الأثر}
+
+\vspace{3pt}
+{\large أربع محطات لكشف سلوك الدوال}
+
+\vspace{6pt}
+من سجلّ آلة إلى مركز تناظر: نقرأ الأثر، ونصوغ التخمين، ثم نختبره بالبرهان أو بالمثال المضاد.
+}
+\end{tcolorbox}
+
+\begin{LTR}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[line width=1.2pt,color=paperline] (0,0) -- (12,0);
+  \foreach \x/\n in {0.7/1,4.2/2,7.7/3,11.2/4}{
+    \fill[color=white] (\x,0) circle (0.30);
+    \draw[line width=1pt,color=accent] (\x,0) circle (0.30);
+    \node[color=ink] at (\x,0) {\n};
+  }
+  \node[below=7pt,color=ink] at (0.7,0) {\RL{السجل}};
+  \node[below=7pt,color=ink] at (4.2,0) {\RL{الوسيط}};
+  \node[below=7pt,color=ink] at (7.7,0) {\RL{الخوارزمية}};
+  \node[below=7pt,color=ink] at (11.2,0) {\RL{التناظر}};
+\end{tikzpicture}
+\end{center}
+\end{LTR}
+
+\vspace{2pt}
+{\small\color{ink}
+في كل ملف، المطلوب تبرير النتائج؛ ولا يكفي عرض التخمين وحده.
+}
+
+\ExerciseHeader{01}{سجلّ الآلة}
+
+%%EXO points=05 title="سجلّ الآلة" idea="استعادة دالة تآلفية من سجلّ تشغيل واستنتاج علاقة بين مدخلين دون تحديدهما"
+تستقبل آلة عدداً حقيقياً \(x\)، ثم تعرض العدد \(h(x)\)، حيث
+\(h(x)=ax+b\) و\(a,b\) عددان حقيقيان ثابتان.
+احتُفظ من سجلّ تشغيلها بالمعطيات الآتية:
+\[
+h(1)=-1
+\qquad\text{و}\qquad
+h(4)=5.
+\]
+
+\begin{enumerate}
+  \item عيّن العددين \(a\) و\(b\)، ثم اكتب عبارة \(h(x)\).
+  \item احسب نسبة تزايد \(h\) بين عددين حقيقيين مختلفين \(u\) و\(v\)، واستنتج اتجاه تغيرها على \(\mathbb{R}\).
+  \item قارن، دون حساب صورتي العددين، بين
+  \(h(1+\sqrt{2})\) و\(h(2+\sqrt{2})\). علّل.
+  \item ما العدد الذي تعرض الآلة صورته مساويةً له؟
+  \item أُدخل عددان \(x\) و\(y\) في الآلة، فكان مجموع العددين المعروضين \(10\). هل يمكن تحديد \(x+y\) دون معرفة كلّ من \(x\) و\(y\)؟ برّر إجابتك.
+\end{enumerate}
+%%ENDEXO
+
+\ifdefined\BayanSol
+\begin{SolutionFrame}
+%%SOL
+\begin{enumerate}
+  \item من المعطيات:
+  \[
+  a+b=-1,\qquad 4a+b=5.
+  \]
+  بالطرح نجد \(3a=6\)، ومنه \(a=2\) و\(b=-3\). إذن
+  \[
+  h(x)=2x-3.
+  \]
+
+  \item إذا كان \(u\ne v\)، فإن
+  \[
+  \frac{h(v)-h(u)}{v-u}
+  =\frac{2v-2u}{v-u}=2>0.
+  \]
+  ومنه \(h\) متزايدة تماماً على \(\mathbb{R}\).
+
+  \item بما أن \(1+\sqrt{2}<2+\sqrt{2}\)، وبما أن \(h\) متزايدة تماماً، فإن
+  \[
+  h(1+\sqrt{2})<h(2+\sqrt{2}).
+  \]
+
+  \item نحلّ \(h(x)=x\):
+  \[
+  2x-3=x \quad\Longleftrightarrow\quad x=3.
+  \]
+  والعدد المطلوب هو \(3\).
+
+  \item لدينا
+  \[
+  h(x)+h(y)=2x-3+2y-3=2(x+y)-6.
+  \]
+  ومنه \(2(x+y)-6=10\)، أي \(x+y=8\).
+  لا يلزم تحديد \(x\) و\(y\) كلٍّ على حدة.
+\end{enumerate}
+%%ENDSOL
+\end{SolutionFrame}
+\fi
+
+\clearpage
+\ExerciseHeader{02}{الوسيط الذي يكشف الترتيب}
+
+%%EXO points=05 title="الوسيط الذي يكشف الترتيب" idea="ترتيب أربع عبارات باستعمال عدد وسيط ثم اختبار تعميم بمثال مضاد"
+نأخذ عدداً حقيقياً موجباً تماماً \(x\)، ونشكّل العبارات الأربع:
+\[
+x^2,\qquad x,\qquad \sqrt{x},\qquad \frac{1}{x}.
+\]
+
+\begin{enumerate}
+  \item إذا كان \(0<x<1\)، أثبت أن
+  \[
+  x^2<x<\sqrt{x}<1<\frac{1}{x}.
+  \]
+  يمكنك استعمال \(x\) و\(1\) وسيطين للمقارنة.
+  \item إذا كان \(x>1\)، رتّب العبارات الأربع ترتيباً تصاعدياً، وأثبت ترتيبك.
+  \item ماذا يحدث لترتيب العبارات الأربع عندما \(x=1\)؟ ولماذا لا يمكن تطبيق التمرين على العبارات الأربع معاً عندما \(x=0\)؟
+  \item دون حساب مربّع كل عدد أو جذره أو مقلوبه، قارن بين مربّعه وجذره، ثم بين جذره ومقلوبه، في كلّ من الحالتين:
+  \[
+  x=\frac{36}{100}
+  \qquad\text{و}\qquad
+  x=\frac{121}{100}.
+  \]
+  \item يقول تلميذ: «الدالة \(x\mapsto 1/x\) متناقصة تماماً على \(\mathbb{R}\setminus\{0\}\)». اختبر هذا القول بمثال مضاد أو ببرهان.
+\end{enumerate}
+%%ENDEXO
+
+\ifdefined\BayanSol
+\begin{SolutionFrame}
+%%SOL
+\begin{enumerate}
+  \item من \(0<x<1\)، وبالضرب في \(x>0\)، نحصل على
+  \(x^2<x\).
+
+  كذلك \(0<\sqrt{x}<1\). وبضرب المتراجحة
+  \(\sqrt{x}<1\) في \(\sqrt{x}>0\) نجد
+  \(x<\sqrt{x}\). وأخيراً، من \(0<x<1\) نحصل على
+  \(1<1/x\). إذن
+  \[
+  x^2<x<\sqrt{x}<1<\frac{1}{x}.
+  \]
+
+  \item إذا كان \(x>1\)، فإن \(x^2>x\).
+  كما أن \(\sqrt{x}>1\)، ومن ثم
+  \(x=\sqrt{x}\,\sqrt{x}>\sqrt{x}\).
+  ولدينا أيضاً \(0<1/x<1\). وبالتالي:
+  \[
+  \frac{1}{x}<1<\sqrt{x}<x<x^2.
+  \]
+
+  \item عند \(x=1\) تتساوى العبارات الأربع، وقيمتها \(1\).
+  أمّا عند \(x=0\)، فالعبارة \(1/x\) غير معرّفة، وإن كانت العبارات الثلاث الأخرى معرّفة وتساوي صفراً.
+
+  \item بما أن \(0<36/100<1\)، فإن
+  \[
+  \left(\frac{36}{100}\right)^2
+  <\sqrt{\frac{36}{100}}
+  <\frac{1}{36/100}.
+  \]
+  وبما أن \(121/100>1\)، فإن
+  \[
+  \left(\frac{121}{100}\right)^2
+  >\sqrt{\frac{121}{100}}
+  >\frac{1}{121/100}.
+  \]
+  استعملنا الترتيبين السابقين، دون حساب القيم المطلوبة.
+
+  \item القول غير صحيح. مثلاً:
+  \[
+  -1<1
+  \qquad\text{لكن}\qquad
+  \frac{1}{-1}<\frac{1}{1}.
+  \]
+  لو كانت الدالة متناقصة تماماً على المجموعة المذكورة، لكان ترتيب الصورتين معكوساً. هذا المثال لا يناقض تناقصها على كلٍّ من المجالين \(]-\infty,0[\) و\(]0,+\infty[\).
+\end{enumerate}
+%%ENDSOL
+\end{SolutionFrame}
+\fi
+
+\clearpage
+\ExerciseHeader{03}{خوارزمية الحديقة}
+
+%%EXO points=05 title="خوارزمية الحديقة" idea="ربط خوارزمية قصيرة بمساحة مستطيل وكشف تناظر المدخلات المتساوية المخرجات"
+تريد مدرسة تخصيص قطعة أرض مستطيلة محيطها \(12\) متراً. يُرمز لأحد بُعدَيها، بالمتر، بالعدد \(x\). في مرحلة التخطيط نسمح أيضاً بالقيمتين الحدّيتين \(x=0\) و\(x=6\).
+
+يقترح أحد التلاميذ الخوارزمية الآتية لحساب المساحة بالمتر المربع:
+\[
+\begin{array}{l}
+\text{إدخال }x\text{ بحيث }0\leq x\leq 6\\
+t\leftarrow x-3\\
+u\leftarrow t^2\\
+\text{إظهار }9-u
+\end{array}
+\]
+
+\begin{enumerate}
+  \item عبّر عن البعد الآخر بدلالة \(x\)، ثم بيّن أن المساحة هي
+  \[
+  A(x)=x(6-x)=9-(x-3)^2.
+  \]
+  هل تحسب الخوارزمية هذه المساحة فعلاً؟
+  \item انطلاقاً من المنحنى الممثل للدالة \(x\mapsto x^2\)، صف كيف نحصل على المنحنى الممثل للدالة \(x\mapsto 9-(x-3)^2\)، مع بيان شعاع الانسحاب. ثم حدّد الجزء الموافق لمسألة الحديقة.
+  \item دون حساب المساحتين، قارن بين \(A(2.8)\) و\(A(4)\)، باستعمال بُعد كلّ من \(2.8\) و\(4\) عن \(3\).
+  \item ما أكبر مساحة ممكنة؟ وما بُعدا المستطيل عند بلوغها؟ ثم حدّد قيم \(x\) التي تعطي مساحة \(8\) أمتار مربعة.
+  \item تخمّن التلميذة أن مدخلين مختلفين من المجال \([0,6]\) يعطيان المخرج نفسه إذا وفقط إذا كان مجموعهما \(6\). أثبت هذا التخمين.
+\end{enumerate}
+%%ENDEXO
+
+\ifdefined\BayanSol
+\begin{SolutionFrame}
+%%SOL
+\begin{enumerate}
+  \item إذا كان البعد الآخر \(y\)، فإن
+  \[
+  2(x+y)=12,
+  \]
+  ومنه \(y=6-x\). وبالتالي
+  \[
+  A(x)=x(6-x)=6x-x^2
+  =9-(x^2-6x+9)=9-(x-3)^2.
+  \]
+  تحسب الخوارزمية أولاً \(x-3\)، ثم مربّعه، ثم تطرحه من \(9\)؛ إذن مخرجها هو \(A(x)\).
+
+  \item نحصل أولاً على منحنى الدالة \(x\mapsto -x^2\) بتناظر منحنى \(x\mapsto x^2\) بالنسبة إلى محور الفواصل. ثم ننسحب بالمنحنى الناتج وفق الشعاع ذي المركبتين \((3,9)\)، فنحصل على منحنى \(x\mapsto -(x-3)^2+9\).
+
+  الجزء الموافق للمسألة هو الجزء الذي فواصل نقاطه تنتمي إلى \([0,6]\).
+
+  \item لدينا
+  \[
+  |2.8-3|=0.2<1=|4-3|.
+  \]
+  إذن \((2.8-3)^2<(4-3)^2\)، وبطرح الطرفين من \(9\) ينعكس الترتيب:
+  \[
+  A(2.8)>A(4).
+  \]
+
+  \item بما أن \((x-3)^2\geq 0\)، فإن
+  \[
+  A(x)=9-(x-3)^2\leq 9.
+  \]
+  تتحقق المساواة عند \(x=3\)، ويكون البعد الآخر \(6-3=3\). المساحة الكبرى هي \(9\) أمتار مربعة، والمستطيل عندئذ مربع ضلعُه \(3\) أمتار.
+
+  ولإيجاد المساحة \(8\):
+  \[
+  9-(x-3)^2=8
+  \quad\Longleftrightarrow\quad
+  (x-3)^2=1
+  \quad\Longleftrightarrow\quad
+  x=2\ \text{أو}\ x=4.
+  \]
+  القيمتان تنتميان إلى المجال المسموح.
+
+  \item لتكن \(x,y\in[0,6]\) و\(x\ne y\). لدينا
+  \[
+  \begin{aligned}
+  A(x)=A(y)
+  &\Longleftrightarrow (x-3)^2=(y-3)^2\\
+  &\Longleftrightarrow (x-y)(x+y-6)=0.
+  \end{aligned}
+  \]
+  وبما أن \(x-y\ne0\)، فإن المساواة تكافئ \(x+y=6\). وهكذا ثبت الاتجاهان معاً، والتخمين صحيح.
+\end{enumerate}
+%%ENDSOL
+\end{SolutionFrame}
+\fi
+
+\clearpage
+\ExerciseHeader{04}{العدد المفقود ومركز التناظر}
+
+%%EXO points=05 title="العدد المفقود ومركز التناظر" idea="فكّ دالة تناظرية إلى دالة مقلوب منسحبة واختبار اتجاه تغيرها بمثال مضاد"
+نعتبر الدالة \(f\) المعرّفة على
+\(\mathbb{R}\setminus\{-1\}\) بالعبارة:
+\[
+f(x)=\frac{2x+1}{x+1}.
+\]
+
+\begin{enumerate}
+  \item تحقّق من أن
+  \[
+  f(x)=2-\frac{1}{x+1}.
+  \]
+  انطلاقاً من المنحنى الممثل للدالة \(x\mapsto 1/x\)، صف التحويلين اللذين يسمحان بالحصول على المنحنى الممثل لـ\(f\).
+  \item لتكن \(u<v\)، حيث ينتمي \(u\) و\(v\) كلاهما إلى المجال \(]-\infty,-1[\)، أو ينتمي كلاهما إلى المجال \(]-1,+\infty[\). أثبت أن
+  \[
+  f(v)-f(u)=\frac{v-u}{(u+1)(v+1)}.
+  \]
+  استنتج اتجاه تغير \(f\) على كلٍّ من المجالين.
+  \item هل يصحّ القول إن \(f\) متزايدة تماماً على مجموعة تعريفها كلها؟ اختبر القول بمثال مناسب.
+  \item بيّن أنه لكل \(x\ne-1\):
+  \[
+  f(-2-x)=4-f(x).
+  \]
+  استنتج مركز تناظر المنحنى الممثل لـ\(f\)، وفسّر دور العددين \(x\) و\(-2-x\).
+  \item أراد مستعمل للآلة الحصول على مخرج يساوي عدداً حقيقياً \(m\). حلّ المعادلة \(f(x)=m\) حسب قيم \(m\). ما العدد الوحيد الذي لا يمكن أن يظهر مخرجاً؟
+\end{enumerate}
+%%ENDEXO
+
+\ifdefined\BayanSol
+\begin{SolutionFrame}
+%%SOL
+\begin{enumerate}
+  \item لكل \(x\ne-1\):
+  \[
+  2-\frac{1}{x+1}
+  =\frac{2(x+1)-1}{x+1}
+  =\frac{2x+1}{x+1}=f(x).
+  \]
+  نعكس أولاً منحنى \(x\mapsto 1/x\) بالنسبة إلى محور الفواصل، فنحصل على منحنى \(x\mapsto -1/x\). ثم ننسحب بالمنحنى الناتج وفق الشعاع ذي المركبتين \((-1,2)\)، فنحصل على منحنى \(f\).
+
+  \item باستعمال العبارة السابقة:
+  \[
+  \begin{aligned}
+  f(v)-f(u)
+  &=\left(2-\frac{1}{v+1}\right)
+    -\left(2-\frac{1}{u+1}\right)\\
+  &=\frac{1}{u+1}-\frac{1}{v+1}\\
+  &=\frac{v-u}{(u+1)(v+1)}.
+  \end{aligned}
+  \]
+  البسط موجب لأن \(u<v\). والمقام موجب أيضاً لأن \(u+1\) و\(v+1\) لهما الإشارة نفسها في كل حالة من الحالتين. إذن \(f(v)>f(u)\)، ومنه \(f\) متزايدة تماماً على كلٍّ من المجالين
+  \(]-\infty,-1[\) و\(]-1,+\infty[\).
+
+  \item لا يصحّ القول على مجموعة التعريف كلها. مثلاً:
+  \[
+  -2<0,\qquad f(-2)=3,\qquad f(0)=1.
+  \]
+  هنا \(f(-2)>f(0)\)، وهو عكس ما يقتضيه التزايد التام على المجموعة كلها.
+
+  \item إذا كان \(x\ne-1\)، فإن \(-2-x\ne-1\)، ومنه
+  \[
+  f(-2-x)
+  =2-\frac{1}{-1-x}
+  =2+\frac{1}{x+1}
+  =4-f(x).
+  \]
+  نقطتا المنحنى ذواتا الفاصلتين \(x\) و\(-2-x\) لهما منتصف فاصلتاه وترتيبه:
+  \[
+  \left(\frac{x+(-2-x)}{2},
+  \frac{f(x)+f(-2-x)}{2}\right)=(-1,2).
+  \]
+  إذن النقطة \((-1,2)\) مركز تناظر المنحنى. والعددان \(x\) و\(-2-x\) متناظران بالنسبة إلى \(-1\).
+
+  \item من أجل \(x\ne-1\):
+  \[
+  \begin{aligned}
+  f(x)=m
+  &\Longleftrightarrow 2-\frac{1}{x+1}=m\\
+  &\Longleftrightarrow \frac{1}{x+1}=2-m.
+  \end{aligned}
+  \]
+  إذا كان \(m=2\)، فلا حل لأن \(1/(x+1)\ne0\).
+
+  إذا كان \(m\ne2\)، فإن الحل الوحيد هو
+  \[
+  x+1=\frac{1}{2-m},
+  \qquad
+  x=\frac{m-1}{2-m}.
+  \]
+  وهو مقبول لأن \(x+1=1/(2-m)\ne0\). إذن العدد الوحيد الذي لا يظهر مخرجاً هو \(2\).
+\end{enumerate}
+%%ENDSOL
+\end{SolutionFrame}
+\fi
+
+\end{document}

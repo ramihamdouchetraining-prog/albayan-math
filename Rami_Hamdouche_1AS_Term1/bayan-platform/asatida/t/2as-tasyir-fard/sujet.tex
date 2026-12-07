@@ -1,0 +1,69 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[colonnes]{bayan-exam}
+\theme{37474F}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{2 تسيير واقتصاد}
+\duree{ساعة ونصف}
+\titre{الفرض الأول للفصل الثاني في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{exercice}[7][فوائد بسيطة ومركّبة]
+يودع تاجر مبلغ $100000\,$دج في بنك. نقترح صيغتين:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{(أ)} فائدة بسيطة: $4000\,$دج تضاف كل سنة.
+  \item \textbf{(ب)} فائدة مركّبة: يزداد المبلغ بـ $4\%$ كل سنة.
+\end{itemize}
+نسمي $a_n$ و $b_n$ المبلغ بعد $n$ سنة في الصيغتين.
+\begin{questions}
+  \item احسب $a_1$ ، $a_2$ ، $b_1$ ، $b_2$.
+  \item بيّن أن $(a_n)$ حسابية و $(b_n)$ هندسية، واكتب حدّيهما العامّين.
+  \item قارن بين الصيغتين بعد $5$ سنوات.
+\end{questions}
+\begin{solution}
+  $a_1=104000$ ، $a_2=108000$ ؛ $b_1=104000$ ، $b_2=108160$ \pts{2}\\
+  $a_{n+1}=a_n+4000$: حسابية، $a_n=100000+4000n$ ؛ $b_{n+1}=1{,}04\,b_n$: هندسية، $b_n=100000\times1{,}04^n$ \pts{3}\\
+  $a_5=120000$ و $b_5\approx121665{,}29$: الصيغة (ب) أفضل. \pts{2}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[6][تطوّر الأسعار]
+ارتفع سعر منتوج بـ $10\%$ في السنة الأولى ثم بـ $20\%$ في السنة الثانية.
+\begin{questions}
+  \item ما نسبة الارتفاع الإجمالية؟
+  \item ما النسبة السنوية الثابتة $t$ التي تعطي نفس الارتفاع خلال سنتين؟
+\end{questions}
+\begin{solution}
+  المعامل الإجمالي $1{,}1\times1{,}2=1{,}32$: ارتفاع بـ $32\%$ (وليس $30\%$). \pts{3}\\
+  $(1+t)^2=1{,}32$ ومنه $t=\sqrt{1{,}32}-1\approx14{,}89\%$ \pts{3}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7][الأجور]
+توزيع الأجور الشهرية (بآلاف الدنانير) لـ $50$ عاملاً:
+\begin{center}\small\renewcommand\arraystretch{1.3}
+\begin{tabular}{|c|c|}\hline
+  \rowcolor{bxmain!12}الفئة & التكرار\\\hline
+  $[20;30[$ & $5$\\\hline $[30;40[$ & $12$\\\hline $[40;50[$ & $18$\\\hline
+  $[50;60[$ & $10$\\\hline $[60;70[$ & $5$\\\hline
+\end{tabular}
+\end{center}
+\begin{questions}
+  \item احسب الوسط الحسابي.
+  \item عيّن التكرارات المجمّعة الصاعدة والفئة الوسيطة.
+  \item احسب قيمة مقرّبة للوسيط بالاستكمال الخطي.
+\end{questions}
+\begin{solution}
+  $\overline{x}=\dfrac{125+420+810+550+325}{50}=\dfrac{2230}{50}=44{,}6$ ألف دج \pts{2.5}\\
+  $5$ ، $17$ ، $35$ ، $45$ ، $50$: الفئة الوسيطة $[40;50[$ \pts{2}\\
+  $Me\approx40+\dfrac{25-17}{18}\times10\approx44{,}44$ ألف دج \pts{2.5}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

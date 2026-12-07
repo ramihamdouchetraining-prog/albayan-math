@@ -1,0 +1,877 @@
+% !TeX program = xelatex
+\documentclass[10pt, a4paper]{article}
+
+% ======================================================================
+% 1. الحزم الأساسية (تُحمَّل جميعها قبل polyglossia)
+% ======================================================================
+\usepackage[left=1.1cm, right=3.2cm, top=1.15cm, bottom=1.35cm, headheight=14pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta, positioning, shadows, shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+\usepackage{eso-pic}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+
+% ======================================================================
+% 2. اللغة العربية والخط (وفق العقد التقني لـ XeLaTeX / TeX Live 2026)
+% ======================================================================
+\providecommand\UseMathForPositioningText{}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\setmainfont[Script=Arabic]{Amiri}
+\newfontfamily\arabicfont[Script=Arabic, Scale=1.06]{Amiri}
+\newfontfamily\arabicfontsf[Script=Arabic, Scale=1.02]{Amiri}
+\newfontfamily\arabicfonttt[Script=Arabic, Scale=0.98]{Amiri}
+
+% ======================================================================
+% 3. الهوية البصرية: الكرّاس الأكاديمي المزدوج (منصة البيان)
+% ======================================================================
+\definecolor{primary}{RGB}{12, 52, 94}       % أزرق ملكي
+\definecolor{secondary}{RGB}{139, 0, 0}      % قرمزي
+\definecolor{accent}{RGB}{190, 136, 0}       % ذهبي
+\definecolor{successgreen}{RGB}{32, 122, 72} % أخضر الحلول
+\definecolor{infoblue}{RGB}{36, 102, 160}    % أزرق مساعد للشارات
+\definecolor{noteblue}{RGB}{168, 212, 252}   % شبكة الكرّاس
+\definecolor{notered}{RGB}{242, 78, 78}      % الهامش الأحمر المزدوج
+\definecolor{ivory}{RGB}{252, 251, 247}      % خلفية ناعمة للصناديق
+\definecolor{inkdark}{RGB}{26, 36, 50}       % نص داكن مريح للقراءة
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\columnsep}{0.65cm}
+\setlength{\columnseprule}{0.65pt}
+\def\columnseprulecolor{\color{primary!38}}
+
+\setlist[itemize]{leftmargin=*, itemsep=1.2pt, topsep=1.4pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=*, itemsep=1.4pt, topsep=1.4pt, parsep=0pt}
+
+% ======================================================================
+% 4. خلفية الكرّاس الملكي: شبكة زرقاء + هامش أحمر مزدوج + دائرة «البيان» بـ TikZ
+% ======================================================================
+\AddToShipoutPictureBG{%
+    \LRE{%
+    \begin{tikzpicture}[remember picture, overlay]
+        % الشبكة الزرقاء
+        \draw[color=noteblue, line width=0.48pt, step=0.75cm, opacity=0.55]
+            (current page.south west) grid (current page.north east);
+        % الهامش الأحمر المزدوج على اليمين
+        \draw[color=notered, line width=1.45pt, opacity=0.82]
+            ([xshift=-2.36cm]current page.north east) -- ([xshift=-2.36cm]current page.south east);
+        \draw[color=notered, line width=0.5pt, opacity=0.82]
+            ([xshift=-2.48cm]current page.north east) -- ([xshift=-2.48cm]current page.south east);
+
+        % دائرة «البيان» في الهامش الأيمن (مرسومة كلياً بـ TikZ دون صور خارجية)
+        \node at ([shift={(-1.18cm, -2.25cm)}]current page.north east) {
+            \begin{tikzpicture}
+                \draw[primary, ultra thick, fill=white] (0,0) circle (0.92cm);
+                \draw[accent, thick, dashed] (0,0) circle (0.79cm);
+                \node[primary, font=\bfseries\large] at (0, 0.22) {\RL{البيان}};
+                \draw[secondary, thick] (-0.42, -0.04) -- (0.42, -0.04);
+                \node[secondary, font=\scriptsize\bfseries] at (0, -0.28) {3AS};
+                \node[accent, font=\tiny\bfseries] at (0, -0.54) {\RL{علوم تجريبية}};
+            \end{tikzpicture}
+        };
+    \end{tikzpicture}%
+    }%
+}
+
+% التذييل
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{%
+    \footnotesize\textcolor{primary}{\textbf{منصّةُ البيان — ملخّصُ الاشتقاقيّة ودراسة الدّوالّ (3 ثانوي علوم تجريبيّة)}}%
+    \quad\textcolor{secondary}{\textbf{|}}\quad%
+    \footnotesize\textcolor{primary}{\textbf{صفحة \thepage}}%
+}
+
+% ======================================================================
+% 5. الصناديق والشارات البيداغوجية (قابلة للانقسام عبر breakable لمنع الفراغ)
+% ======================================================================
+% شارة محور دائرية الحواف
+\newcommand{\axisbadge}[3]{%
+    \par\vspace{0.16cm}\noindent%
+    \begin{tcolorbox}[enhanced, colback=#1, colframe=#1, boxrule=0.6pt, arc=10pt,
+                      left=6pt, right=6pt, top=2.8pt, bottom=2.8pt,
+                      drop shadow={opacity=0.14}, before=\par\noindent, after=\par\vspace{0.06cm}]
+        \centering\textbf{\small\textcolor{white}{\faIcon{#2}\;\; #3}}
+    \end{tcolorbox}%
+}
+
+% صندوق القواعد والخصائص (عنوان أزرق داكن — قابل للانقسام)
+\newtcolorbox{rulebox}[2][]{%
+    enhanced, breakable, colback=ivory, colframe=primary, colbacktitle=primary,
+    title={\textbf{\small\textcolor{white}{\faIcon{book-open}\;\; #2}}},
+    coltitle=white, coltext=inkdark,
+    boxrule=0.85pt, arc=3.5pt, left=4.5pt, right=4.5pt, top=3.2pt, bottom=3.2pt,
+    toptitle=2.6pt, bottomtitle=2.6pt, pad at break=2mm,
+    before=\par\vspace{0.06cm}\noindent, after=\par\vspace{0.06cm}, #1
+}
+
+% صندوق المبرهنات المفصلية (عنوان قرمزي — قابل للانقسام)
+\newtcolorbox{thmbox}[2][]{%
+    enhanced, breakable, colback=white, colframe=secondary, colbacktitle=secondary,
+    title={\textbf{\small\textcolor{white}{\faIcon{shield-alt}\;\; #2}}},
+    coltitle=white, coltext=inkdark,
+    boxrule=0.9pt, arc=3.5pt, left=4.5pt, right=4.5pt, top=3.2pt, bottom=3.2pt,
+    toptitle=2.6pt, bottomtitle=2.6pt, pad at break=2mm,
+    before=\par\vspace{0.06cm}\noindent, after=\par\vspace{0.06cm}, #1
+}
+
+% صندوق «مفتاح ذهبي» (طريقة العمل بخطوات — قابل للانقسام)
+\newtcolorbox{keybox}[2][]{%
+    enhanced, breakable, colback=accent!7, colframe=accent, colbacktitle=accent,
+    title={\textbf{\small\textcolor{white}{\faIcon{key}\;\; مفتاح ذهبي: #2}}},
+    coltitle=white, coltext=inkdark,
+    boxrule=0.85pt, arc=3.5pt, left=4.5pt, right=4.5pt, top=3.2pt, bottom=3.2pt,
+    toptitle=2.6pt, bottomtitle=2.6pt, pad at break=2mm,
+    before=\par\vspace{0.06cm}\noindent, after=\par\vspace{0.06cm}, #1
+}
+
+% صندوق «فخ» مع مثال مضاد (قابل للانقسام)
+\newtcolorbox{trapbox}[2][]{%
+    enhanced, breakable, colback=secondary!5, colframe=secondary, colbacktitle=secondary,
+    title={\textbf{\small\textcolor{white}{\faIcon{exclamation-triangle}\;\; فخ شائع: #2}}},
+    coltitle=white, coltext=inkdark,
+    boxrule=0.85pt, arc=3.5pt, left=4.5pt, right=4.5pt, top=3.2pt, bottom=3.2pt,
+    toptitle=2.6pt, bottomtitle=2.6pt, pad at break=2mm,
+    before=\par\vspace{0.06cm}\noindent, after=\par\vspace{0.06cm}, #1
+}
+
+% صندوق مثال تطبيقي (قابل للانقسام)
+\newtcolorbox{exbox}[2][]{%
+    enhanced, breakable, colback=white, colframe=primary!65, colbacktitle=primary!85,
+    title={\textbf{\small\textcolor{white}{\faIcon{calculator}\;\; مثال محلول: #2}}},
+    coltitle=white, coltext=inkdark,
+    boxrule=0.8pt, arc=3.5pt, left=4.5pt, right=4.5pt, top=3.2pt, bottom=3.2pt,
+    toptitle=2.4pt, bottomtitle=2.4pt, pad at break=2mm,
+    before=\par\vspace{0.06cm}\noindent, after=\par\vspace{0.06cm}, #1
+}
+
+% سطر «الحل التفصيلي» الأخضر داخل المثال
+\newcommand{\solline}{%
+    \par\vspace{0.05cm}\noindent%
+    \colorbox{successgreen!13}{\textbf{\footnotesize\textcolor{successgreen}{\faIcon{check-circle}\;\; الحلّ التّفصيليّ:}}}%
+    \par\vspace{0.03cm}\noindent%
+}
+
+% سطر لجدول «بماذا أبدأ؟» (عرض كامل مضبوط)
+\newcommand{\startrow}[3]{%
+    \begin{tcolorbox}[colback=#1, colframe=primary!28, boxrule=0.55pt, arc=2pt,
+                      left=5pt, right=5pt, top=2.5pt, bottom=2.5pt,
+                      before=\par\vspace{0.035cm}\noindent, after=\par]
+        \begin{minipage}[c]{0.42\linewidth}
+            \footnotesize\textbf{\textcolor{primary}{#2}}
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.04\linewidth}
+            \centering\textcolor{accent}{\faIcon{arrow-left}}
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.52\linewidth}
+            \footnotesize\textcolor{inkdark}{#3}
+        \end{minipage}
+    \end{tcolorbox}%
+}
+
+% ضبط تباعد المعادلات داخل الأعمدة
+\AtBeginDocument{%
+    \setlength{\abovedisplayskip}{3.5pt}%
+    \setlength{\belowdisplayskip}{3.5pt}%
+    \setlength{\abovedisplayshortskip}{2pt}%
+    \setlength{\belowdisplayshortskip}{2pt}%
+}
+
+% ======================================================================
+% بداية الوثيقة
+% ======================================================================
+\begin{document}
+
+% ----------------------------------------------------------------------
+% الترويسة الرسمية بعرض الصفحة (منصة البيان فقط)
+% ----------------------------------------------------------------------
+\begin{tcolorbox}[enhanced, colback=primary, colframe=accent, boxrule=1.15pt, arc=5pt,
+                  left=9pt, right=9pt, top=5.5pt, bottom=5.5pt, drop shadow={opacity=0.18},
+                  before=\noindent, after=\par\vspace{0.08cm}]
+    \begin{minipage}[c]{0.70\linewidth}
+        {\scriptsize\textcolor{accent!40!white}{\textbf{منصّةُ البيان التّعليميّة \;\textbullet\; الدّوالّ العدديّة والتّحليل الهندسيّ}}}\\[2pt]
+        {\LARGE\bfseries\textcolor{white}{الاشتقاقيّةُ ودراسةُ الدّوالّ}}\\[2pt]
+        {\small\textcolor{ivory}{مرجعٌ تركيبيّ شاملٌ لتلاميذ السنة الثالثة ثانوي — شعبة العلوم التجريبيّة}}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.28\linewidth}
+        \raggedleft
+        {\scriptsize\textcolor{white}{\faIcon{layer-group}\; 6 محاور مضبوطة بالشروط}}\\
+        {\scriptsize\textcolor{noteblue}{\faIcon{drafting-compass}\; رسوم مفسّرة وأفخاخ مضادّة}}\\
+        {\scriptsize\textcolor{accent!40!white}{\faIcon{clipboard-check}\; اختبار ذاتيّ بـ 8 أسئلة مبرّرة}}
+    \end{minipage}
+\end{tcolorbox}
+
+% ----------------------------------------------------------------------
+% شريط «خارطة طريق» أفقي في الصفحة الأولى
+% ----------------------------------------------------------------------
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=1cm, y=1cm]
+    \node[draw=primary, very thick, fill=primary, text=white, rounded corners=4pt, minimum width=2.30cm, minimum height=0.92cm, align=center, drop shadow={opacity=0.14}] (s1) at (13.25, 0)
+        {\scriptsize\bfseries\RL{1. العدد المشتق}\\ \tiny\RL{المماس والتّقريب}};
+    \node[draw=infoblue, very thick, fill=infoblue, text=white, rounded corners=4pt, minimum width=2.30cm, minimum height=0.92cm, align=center, drop shadow={opacity=0.14}] (s2) at (10.60, 0)
+        {\scriptsize\bfseries\RL{2. الاشتقاقيّة}\\ \tiny\RL{زاوية ونصف مماس}};
+    \node[draw=accent, very thick, fill=accent, text=white, rounded corners=4pt, minimum width=2.30cm, minimum height=0.92cm, align=center, drop shadow={opacity=0.14}] (s3) at (7.95, 0)
+        {\scriptsize\bfseries\RL{3. المشتقات}\\ \tiny\RL{حدّيات وانعطاف}};
+    \node[draw=secondary, very thick, fill=secondary, text=white, rounded corners=4pt, minimum width=2.30cm, minimum height=0.92cm, align=center, drop shadow={opacity=0.14}] (s4) at (5.30, 0)
+        {\scriptsize\bfseries\RL{4. الدّراسة}\\ \tiny\RL{تناظر ومساعدة}};
+    \node[draw=successgreen, very thick, fill=successgreen, text=white, rounded corners=4pt, minimum width=2.30cm, minimum height=0.92cm, align=center, drop shadow={opacity=0.14}] (s5) at (2.65, 0)
+        {\scriptsize\bfseries\RL{5. المناقشة}\\ \tiny\RL{ومماسات من نقطة}};
+    \node[draw=primary!85, very thick, fill=primary!85, text=white, rounded corners=4pt, minimum width=2.30cm, minimum height=0.92cm, align=center, drop shadow={opacity=0.14}] (s6) at (0, 0)
+        {\scriptsize\bfseries\RL{6. الاستنتاج}\\ \tiny $|f|,\;f(|x|),\;-f$};
+
+    \draw[->, very thick, primary] (s1.west) -- (s2.east);
+    \draw[->, very thick, infoblue] (s2.west) -- (s3.east);
+    \draw[->, very thick, accent] (s3.west) -- (s4.east);
+    \draw[->, very thick, secondary] (s4.west) -- (s5.east);
+    \draw[->, very thick, successgreen] (s5.west) -- (s6.east);
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+\vspace{-0.18cm}
+
+% ======================================================================
+% بداية التدفق بعمودين مع خط فاصل
+% ======================================================================
+\begin{multicols}{2}
+
+% ======================================================================
+% المحور الأول: العدد المشتق، تفسيراه، المماس والتقريب التآلفي
+% ======================================================================
+\axisbadge{primary}{drafting-compass}{المحور 1: العدد المشتق، المماس والتّقريب التّآلفي}
+
+\begin{rulebox}{العدد المشتق، تفسيراه، والمماس والتقريب التآلفي}
+\footnotesize
+لتكن $f$ معرّفة على مجال مفتوح $I$ يشمل $x_0$. نقول إنّ $f$ \textbf{قابلة للاشتقاق عند $x_0$} إذا قبلت نسبة التّزايد نهاية حقيقية منتهية $\ell\in\mathbb{R}$:
+$$\lim_{h\to 0}\frac{f(x_0+h)-f(x_0)}{h} = \lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0} = \ell = f'(x_0).$$
+\begin{itemize}
+    \item \textbf{التّفسير الهندسيّ:} يقبل المنحنى $(\mathcal{C}_f)$ عند النقطة $A(x_0\,;f(x_0))$ \textbf{مماساً} $(T)$ معامل توجيهه $f'(x_0)$ ومعادلته:
+    $$(T):\; y = f'(x_0)(x - x_0) + f(x_0).$$
+    \item \textbf{التّفسير العدديّ والفيزيائيّ:} يمثّل $f'(x_0)$ \textbf{معدّل التّغيّر اللحظي} (أو السرعة اللحظية عند $t_0$ إذا كانت $f(t)$ مسافة).
+    \item \textbf{التّقريب التّآلفي:} بجوار $h=0$ (أي $x$ قريب من $x_0$)، نستبدل المنحنى بمماسه فنكتب:
+    $$f(x_0+h) \approx f(x_0) + h\,f'(x_0).$$
+\end{itemize}
+يبيّن الرسم أسفله كيف ينطبق القاطع $(AM)$ على المماس $(T)$ لما $h\to 0$، وكيف تقترب قيمة المماس من $f(x_0+h)$.
+\par\vspace{2pt}
+{\centering
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=6.4cm, height=3.1cm,
+    axis lines=left, axis line style={->, thick, primary},
+    xmin=0, xmax=3.2, ymin=0, ymax=3.5,
+    xtick={1,2.5}, xticklabels={$x_0$,$x_0+h$},
+    ytick={0.95,2.7875}, yticklabels={$f(x_0)$,$f(x_0+h)$},
+    tick label style={font=\tiny},
+    grid=both, grid style={noteblue!45, thin}
+]
+    \addplot[primary, very thick, domain=0.1:2.85, samples=55] {0.35*x^2 + 0.6};
+    \addplot[successgreen, very thick, domain=0.1:3.0, samples=2] {0.7*x + 0.25};
+    \addplot[accent, thick, dashed, domain=0.7:2.75, samples=2] {1.225*x - 0.275};
+    \filldraw[secondary] (axis cs:1,0.95) circle (1.8pt) node[above left=-1pt, font=\tiny\bfseries, secondary] {$A$};
+    \filldraw[accent] (axis cs:2.5,2.7875) circle (1.7pt) node[above left=-1pt, font=\tiny\bfseries, accent] {$M$};
+    \node[successgreen, font=\tiny\bfseries, rotate=18] at (axis cs:2.45, 1.62) {$(T)$};
+    \node[primary, font=\tiny\bfseries] at (axis cs:1.85, 2.95) {$(\mathcal{C}_f)$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}\par}
+\end{rulebox}
+
+\begin{keybox}{توظيف العدد المشتق في النهايات والتقريب التآلفي}
+\footnotesize
+\begin{enumerate}
+    \item \textbf{لحساب نهاية $\frac{0}{0}$ عند $x_0$:} تعرّف على الدالّة $u$ بحيث يأخذ البسط شكل $u(x)-u(x_0)$، تحقّق من اشتقاق $u$ عند $x_0$، واستنتج أنّ النهاية تساوي $u'(x_0)$.
+    \item \textbf{للتقريب التآلفي لعدد $N$:} اختر دالّة $f$ ونقطة مرجعية $x_0$ سهلة الحساب قريبة من $N$، ضع $h=N-x_0$ (صغير)، ثم احسب $f(x_0)+hf'(x_0)$.
+\end{enumerate}
+\end{keybox}
+
+\begin{exbox}{نهاية بالعدد المشتق + تقريب تآلفي لدالّة جذرية مقلوبة}
+\footnotesize
+\textbf{1)} احسب $\displaystyle \lim_{x\to 1}\dfrac{\sqrt{x^2+3}-2}{x-1}$ باستعمال العدد المشتق.\\
+\textbf{2)} عيّن التّقريب التّآلفي للدالّة $f(x)=\dfrac{1}{\sqrt{x}}$ بجوار $x_0=4$، ثم استنتج قيمة تقريبية للعدد $\dfrac{1}{\sqrt{4.08}}$.
+\solline
+\textbf{1)} نضع $u(x)=\sqrt{x^2+3}$. بما أنّ $x^2+3>0$ دوماً، فإنّ $u$ قابلة للاشتقاق على $\mathbb{R}$ ولدينا $u(1)=\sqrt{4}=2$ و:
+$$u'(x) = \frac{2x}{2\sqrt{x^2+3}} = \frac{x}{\sqrt{x^2+3}}.$$
+إذن النهاية هي العدد المشتق عند $1$:
+$$\lim_{x\to 1}\frac{u(x)-u(1)}{x-1} = u'(1) = \frac{1}{\sqrt{4}} = \mathbf{\frac{1}{2}}.$$
+\textbf{2)} لدينا $f(4)=\dfrac{1}{2}=0.5$، ومن أجل $x>0$:
+$$f'(x) = -\frac{\frac{1}{2\sqrt{x}}}{x} = -\frac{1}{2x\sqrt{x}}.$$
+عند $x_0=4$: $f'(4) = -\dfrac{1}{2\times 4\times 2} = -\dfrac{1}{16} = -0.0625$.\\
+منه التّقريب التّآلفي بجوار $4$ هو $f(4+h)\approx 0.5 - 0.0625h$.\\
+بوضع $h=0.08$ نجد:
+$$\frac{1}{\sqrt{4.08}} = f(4+0.08) \approx 0.5 - 0.0625\times 0.08 = \mathbf{0.495}.$$
+\end{exbox}
+
+\begin{trapbox}{وضع $f'(x)$ بدل $f'(x_0)$ في معادلة المماس}
+\footnotesize
+\textbf{الخطأ:} كتابة معادلة المماس عند $x_0$ على الشكل $y=f'(x)(x-x_0)+f(x_0)$.\\
+\textbf{المثال المضاد:} للدالّة $f(x)=x^2$ عند $x_0=1$، تعطي الكتابة الخاطئة $y=2x(x-1)+1=2x^2-2x+1$ (قطع مكافئ لا مستقيم!). الصواب تعويض $x_0$ أوّلاً: $f'(1)=2$، فيكون $(T): y=2x-1$.
+\end{trapbox}
+
+% ======================================================================
+% المحور الثاني: قابلية الاشتقاق، الاستمرارية، نقط الزاوية ونصف المماس
+% ======================================================================
+\axisbadge{infoblue}{bezier-curve}{المحور 2: الاشتقاقيّة، الاستمراريّة، الزّاوية ونصف المماس}
+
+\begin{thmbox}{العلاقة بالاستمرارية وحالات عدم قابلية الاشتقاق}
+\footnotesize
+\begin{itemize}
+    \item \textbf{مبرهنة:} إذا كانت $f$ قابلة للاشتقاق عند $x_0$ فهي \textbf{مستمرّة} عند $x_0$ \textbf{(والعكس غير صحيح!)}.
+    \item \textbf{الاشتقاق على اليمين واليسار:} ندرس:
+    \begin{align*}f'_d(x_0) &= \lim_{h\to 0^+}\frac{f(x_0+h)-f(x_0)}{h}\\ f'_g(x_0) &= \lim_{h\to 0^-}\frac{f(x_0+h)-f(x_0)}{h}\end{align*}
+    \item \textbf{نقطة الزاوية:} إذا كان $f'_d(x_0)$ و$f'_g(x_0)$ منتهيين ومختلفين ($f'_d(x_0)\neq f'_g(x_0)$)، فإنّ $f$ \textbf{غير قابلة للاشتقاق} عند $x_0$ ويقبل $(\mathcal{C}_f)$ \textbf{نصفي مماسين} مائلين (نقطة زاوية).
+    \item \textbf{نصف مماس عمودي:} إذا آلت نسبة التّزايد عند $x_0^+$ (أو $x_0^-$) إلى $+\infty$ أو $-\infty$ (مع استمرارية $f$ عند $x_0$)، فالدّالّة غير قابلة للاشتقاق ويقبل $(\mathcal{C}_f)$ \textbf{نصف مماس عمودي} معادلته $x=x_0$.
+\end{itemize}
+يُظهر الرسمان أسفله الفرق البصري بين نقطة زاوية (يسار) ونصف مماس عمودي موجّه نحو الأسفل (يمين).
+\par\vspace{2pt}
+{\centering
+\begin{LTR}
+\begin{tikzpicture}
+    \begin{axis}[
+        name=axL, width=3.35cm, height=2.9cm,
+        axis lines=left, axis line style={->, thin, primary},
+        xmin=-0.2, xmax=2.3, ymin=-0.2, ymax=1.5,
+        xtick={1}, ytick={0}, tick label style={font=\tiny},
+        grid=both, grid style={noteblue!40, thin}
+    ]
+        \addplot[primary, very thick, domain=-0.1:2.1, samples=41] {abs(x-1)};
+        \filldraw[secondary] (axis cs:1,0) circle (1.8pt);
+        \node[secondary, font=\tiny\bfseries, align=center] at (axis cs:1.05, 1.15) {\RL{نقطة زاوية}\\ $f'_g\neq f'_d$};
+    \end{axis}
+    \begin{axis}[
+        at={($(axL.east)+(0.38cm,0)$)}, anchor=west,
+        width=3.35cm, height=2.9cm,
+        axis lines=middle, axis line style={->, thin, primary},
+        xmin=0.4, xmax=3.2, ymin=-1.7, ymax=0.4,
+        xtick={1}, ytick=\empty, tick label style={font=\tiny},
+        grid=both, grid style={noteblue!40, thin}
+    ]
+        \addplot[primary, very thick, domain=1:3.0, samples=60] {-sqrt(x-1)};
+        \draw[->, ultra thick, secondary] (axis cs:1,0) -- (axis cs:1,-1.15);
+        \filldraw[secondary] (axis cs:1,0) circle (1.8pt);
+        \node[secondary, font=\tiny\bfseries, align=right] at (axis cs:2.18, -0.35) {\RL{نصف مماس}\\ \RL{عمودي لأسفل}};
+    \end{axis}
+\end{tikzpicture}
+\end{LTR}\par}
+\end{thmbox}
+
+\begin{keybox}{بروتوكول دراسة الاشتقاقية عند نقطة وصل أو حدّ جذري}
+\footnotesize
+\begin{enumerate}
+    \item احسب أوّلاً $f(x_0)$، ثم اكتب عبارة $f(x)$ دون قيمة مطلقة على يمين ويسار $x_0$.
+    \item احسب $\lim\dfrac{f(x)-f(x_0)}{x-x_0}$ (لا تستعمل قواعد المشتقة الجاهزة عند نقطة شكّ!).
+    \item لتحديد جهة نصف المماس العمودي عند $x_0^+$: إذا كانت النهاية $+\infty$ فهو نحو الأعلى ($y\ge f(x_0)$)، وإذا كانت $-\infty$ فهو نحو الأسفل ($y\le f(x_0)$).
+\end{enumerate}
+\end{keybox}
+
+\begin{exbox}{نقطة زاوية ونصف مماس عمودي موجّه نحو الأسفل}
+\footnotesize
+\textbf{1)} ادرس قابلية اشتقاق $f(x)=(x-1)|x-2|$ عند $x_0=2$ وفسّر هندسياً.\\
+\textbf{2)} ادرس قابلية اشتقاق $g(x)=(x-3)\sqrt{x-1}$ على يمين $1$ وفسّر هندسياً.
+\solline
+\textbf{1)} لدينا $f(2)=0$. ندرس نسبة التزايد على اليمين واليسار:
+\begin{itemize}
+    \item من أجل $x>2$: $|x-2|=x-2$، ومنه:
+    $$\frac{f(x)-f(2)}{x-2} = x - 1 \xrightarrow[x\to 2^+]{} 1 = f'_d(2).$$
+    \item من أجل $x<2$: $|x-2|=-(x-2)$، ومنه:
+    $$\frac{f(x)-f(2)}{x-2} = -(x - 1) \xrightarrow[x\to 2^-]{} -1 = f'_g(2).$$
+\end{itemize}
+بما أنّ $f'_d(2)\neq f'_g(2)$، فإنّ $f$ \textbf{غير قابلة للاشتقاق} عند $2$، والنقطة $A(2\,;0)$ \textbf{نقطة زاوية} يقبل فيها $(\mathcal{C}_f)$ نصفي مماسين معادلتاهما $y=x-2$ ($x\ge 2$) و$y=-x+2$ ($x\le 2$).\\[2pt]
+\textbf{2)} لدينا $g(1)=0$. من أجل $h>0$:
+$$\frac{g(1+h)-g(1)}{h} = \frac{(h-2)\sqrt{h}}{h} = \frac{h-2}{\sqrt{h}}.$$
+لما $h\to 0^+$: البسط يؤول إلى $-2<0$ والمقام إلى $0^+$، فالنهاية هي $\mathbf{-\infty}$. إذن $g$ غير قابلة للاشتقاق على يمين $1$، ويقبل $(\mathcal{C}_g)$ عند $(1\,;0)$ \textbf{نصف مماس عمودي موجّه نحو الأسفل} ($x=1$ مع $y\le 0$).
+\end{exbox}
+
+\begin{trapbox}{إهمال إشارة البسط في نصف المماس العمودي}
+\footnotesize
+\textbf{الخطأ:} القول دائماً إنّ نصف المماس العمودي عند حدّ جذري موجّه نحو الأعلى، أو الاعتقاد بأنّ $f$ مستمرّة تستلزم أنّها قابلة للاشتقاق.\\
+\textbf{المثال المضاد:} في $g(x)=(x-3)\sqrt{x-1}$، إشارة $(x-3)$ عند $1$ سالبة فالنصف مماس موجّه نحو الأسفل؛ والدالّة $x\mapsto |x|$ مستمرّة عند $0$ وغير قابلة للاشتقاق عنده.
+\end{trapbox}
+
+% ======================================================================
+% المحور الثالث: المشتقات، المركّبة، القيم الحدّية ونقطة الانعطاف
+% ======================================================================
+\axisbadge{accent}{chart-line}{المحور 3: المشتقات، المركّبة، الحدّيات ونقطة الانعطاف}
+
+\begin{rulebox}{قواعد الاشتقاق ومشتقة الدالة المركّبة}
+\footnotesize
+إذا كانت $u$ و$v$ قابلتين للاشتقاق على مجال $I$:
+\begin{itemize}
+    \item $(u+v)'=u'+v'$ \quad|\quad $(ku)'=ku'$.
+    \item $(uv)'=u'v+uv'$.
+    \item $\left(\dfrac{1}{v}\right)'=-\dfrac{v'}{v^2}$ \quad|\quad $\left(\dfrac{u}{v}\right)'=\dfrac{u'v-uv'}{v^2}$ \quad (بشرط $v\neq 0$).
+    \item \textbf{مشتقة المركّبة $(v\circ u)$:} إذا كانت $u$ قابلة للاشتقاق على $I$ و$v$ قابلة للاشتقاق على $u(I)$ فإنّ:
+    $$(v\circ u)'(x) = u'(x)\cdot v'\big(u(x)\big).$$
+    \item \textbf{نتائج فوريّة كثيرة الاستعمال:}
+    \begin{align*}
+        (u^n)' &= n u' u^{n-1} & (\sqrt{u})' &= \frac{u'}{2\sqrt{u}}\;(u>0) \\
+        (e^u)' &= u' e^u & \big(u(ax+b)\big)' &= a\,u'(ax+b)
+    \end{align*}
+\end{itemize}
+\end{rulebox}
+
+\begin{thmbox}{اتجاه التّغيّر، القيم الحدّية المحليّة ونقطة الانعطاف}
+\footnotesize
+\begin{itemize}
+    \item \textbf{اتّجاه التّغيّر:} $f'>0$ على $I \implies f$ متزايدة تماماً؛ $f'<0 \implies f$ متناقصة تماماً (وتبقى الرتابة تامّة إذا انعدمت $f'$ عند نقط معزولة فقط).
+    \item \textbf{القيمة الحدّية المحليّة:} إذا انعدمت $f'$ عند $x_0$ \textbf{مغيّرةً إشارتها}، فإنّ $f(x_0)$ قيمة حدّية محلية (عظمى عند $+\to -$، صغرى عند $-\to +$).
+    \item \textbf{المشتق الثّاني ونقطة الانعطاف $I(x_0\,;f(x_0))$:} تكون $I$ نقطة انعطاف (يخترق عندها المماس المنحنى) في إحدى الحالتين:
+    \begin{enumerate}
+        \item تنعدم $f''$ عند $x_0$ \textbf{مغيّرةً إشارتها}؛
+        \item أو تنعدم $f'$ عند $x_0$ \textbf{دون أن تغيّر إشارتها}.
+    \end{enumerate}
+\end{itemize}
+يلخّص المنحنى $y=\frac{1}{3}x^3-x^2+1$ أسفله القيمة العظمى، الصغرى، ونقطة الانعطاف $I(1\,;\frac{1}{3})$ حيث يخترق المماس المنحنى.
+\par\vspace{2pt}
+{\centering
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=6.4cm, height=3.1cm,
+    axis lines=middle, axis line style={->, thick, primary},
+    xmin=-1.1, xmax=3.2, ymin=-1.2, ymax=2.2,
+    xtick={1,2}, ytick={1}, tick label style={font=\tiny},
+    grid=both, grid style={noteblue!45, thin}
+]
+    \addplot[primary, very thick, domain=-1.0:3.05, samples=65] {(1/3)*x^3 - x^2 + 1};
+    % مماسان أفقيان عند 0 و 2
+    \draw[successgreen, very thick] (axis cs:-0.55,1) -- (axis cs:0.55,1);
+    \draw[successgreen, very thick] (axis cs:1.45,-0.333) -- (axis cs:2.55,-0.333);
+    % المماس المخترق عند I(1 ; 1/3) : y = -x + 4/3
+    \addplot[secondary, thick, dashed, domain=0.25:1.85, samples=2] {-x + 4/3};
+    \filldraw[successgreen] (axis cs:0,1) circle (1.7pt);
+    \filldraw[successgreen] (axis cs:2,-0.333) circle (1.7pt);
+    \filldraw[secondary] (axis cs:1,0.333) circle (2pt) node[above right=-1pt, font=\tiny\bfseries, secondary] {$I$};
+    \node[successgreen, font=\tiny\bfseries] at (axis cs:0.32, 1.38) {\RL{عظمى}};
+    \node[successgreen, font=\tiny\bfseries] at (axis cs:2.25, -0.78) {\RL{صغرى}};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}\par}
+\end{thmbox}
+
+\begin{keybox}{خطوات إثبات وجود نقطة انعطاف أو قيمة حدّية}
+\footnotesize
+\begin{enumerate}
+    \item احسب $f'(x)$ وحلّلها إلى عوامل واضحة الإشارة، ثم أنشئ جدول إشارتها.
+    \item افحص تغيّر الإشارة حول كلّ جذر لـ $f'$: إن تغيّرت فهناك حدّية، وإن بقيت ثابتة فهي نقطة انعطاف بمماس أفقي!
+    \item إن لم تنعدم $f'$ دون تغيير إشارة، احسب $f''(x)$ وادرس انعدامها وتغيّر إشارتها لإيجاد نقاط الانعطاف المائلة.
+\end{enumerate}
+\end{keybox}
+
+\begin{exbox}{مشتقة جذر مركّب + نقطة انعطاف لدالّة أسّيّة}
+\footnotesize
+\textbf{1)} عيّن القيمة الصغرى للدالّة $u(x)=\sqrt{x^2+2x+5}$ على $\mathbb{R}$.\\
+\textbf{2)} نضع $f(x)=(x-1)e^{-x}$ على $\mathbb{R}$. عيّن القيمة الحدّية ونقطة الانعطاف لـ $(\mathcal{C}_f)$.
+\solline
+\textbf{1)} نلاحظ أنّ $x^2+2x+5=(x+1)^2+4\ge 4>0$ لكلّ $x\in\mathbb{R}$. بتطبيق $(\sqrt{w})'=\frac{w'}{2\sqrt{w}}$:
+$$u'(x) = \frac{2x+2}{2\sqrt{x^2+2x+5}} = \frac{x+1}{\sqrt{x^2+2x+5}}.$$
+تنعدم $u'$ عند $-1$ وتغيّر إشارتها من $(-)$ إلى $(+)$؛ إذن تقبل $u$ \textbf{قيمة صغرى} هي $u(-1)=\sqrt{4}=\mathbf{2}$.\\[2pt]
+\textbf{2)} نشتقّ $f$ كجداء دالّتين ثم نشتقّ مرّة ثانية:
+\begin{align*}
+    f'(x)  &= 1\cdot e^{-x} + (x-1)(-e^{-x}) = (2-x)e^{-x} \\
+    f''(x) &= -1\cdot e^{-x} + (2-x)(-e^{-x}) = (x-3)e^{-x}.
+\end{align*}
+\begin{itemize}
+    \item تنعدم $f'$ عند $2$ وتغيّر إشارتها ($+\to -$): تقبل $f$ \textbf{قيمة عظمى محلية} هي $f(2)=\mathbf{e^{-2}}$.
+    \item تنعدم $f''$ عند $3$ وتغيّر إشارتها ($-\to +$): النقطة $\mathbf{I(3\,;2e^{-3})}$ \textbf{نقطة انعطاف} لـ $(\mathcal{C}_f)$.
+\end{itemize}
+\end{exbox}
+
+\begin{trapbox}{«$f'(x_0)=0$ تكفي لإثبات قيمة حدّية» ونسيان $u'$ في المركّبة}
+\footnotesize
+\textbf{المثال المضاد 1:} الدالّة $f(x)=(x-1)^3$ تحقّق $f'(1)=0$، لكن $f'(x)=3(x-1)^2\ge 0$ لا تغيّر إشارتها، فـ $(1\,;0)$ نقطة انعطاف لا حدّية!\\
+\textbf{المثال المضاد 2:} مشتقة $\sqrt{x^2+1}$ ليست $\dfrac{1}{2\sqrt{x^2+1}}$، بل $\dfrac{x}{\sqrt{x^2+1}}$ (لأنّ $(x^2+1)'=2x$).
+\end{trapbox}
+
+% ======================================================================
+% المحور الرابع: التناظر، الدالة المساعدة، المقارب المائل والوضع النسبي
+% ======================================================================
+\axisbadge{secondary}{balance-scale}{المحور 4: التّناظر، الدّالّة المساعدة والمقارب المائل}
+
+\begin{rulebox}{محور ومركز التناظر، المقارب المائل والوضع النسبي}
+\footnotesize
+\begin{itemize}
+    \item \textbf{محور التّناظر $x=\alpha$:} من أجل كلّ $x\in\mathcal{D}_f$:
+    $$2\alpha - x \in \mathcal{D}_f \qquad \text{و} \qquad f(2\alpha - x) = f(x).$$
+    \item \textbf{مركز التّناظر $\Omega(\alpha\,;\beta)$:} من أجل كلّ $x\in\mathcal{D}_f$:
+    $$2\alpha - x \in \mathcal{D}_f \qquad \text{و} \qquad f(2\alpha - x) + f(x) = 2\beta.$$
+    \item \textbf{المقارب المائل $(\Delta):y=ax+b$ ($a\neq 0$):} يتحقّق إذا كان $\lim\limits_{x\to\pm\infty}[f(x)-(ax+b)]=0$. ويُحدَّد \textbf{الوضع النّسبي} بإشارة الفرق $d(x)=f(x)-(ax+b)$ (موجب: فوق؛ سالب: تحت؛ معدوم: تقاطع).
+\end{itemize}
+\end{rulebox}
+
+\begin{keybox}{منهجيّة «الدّالّة المساعدة $g(x)$» في مسائل البكالوريا}
+\footnotesize
+تُطرح دالّة مساعدة $g$ عندما يصعب تحديد إشارة $f'(x)$ مباشرةً:
+\begin{enumerate}
+    \item ادرس تغيّرات $g$ وحدّد إشارتها (إمّا بـ \textbf{م.ق.م} لإثبات وجود جذر وحيد $\alpha$ لـ $g(x)=0$، أو عبر قيمة صغرى موجبة تماماً / عظمى سالبة تماماً).
+    \item اربط المشتقة $f'(x)$ بالدّالّة $g(x)$ (مثل $f'(x)=\frac{P(x)g(x)}{(\text{موجب})}$) لاستنتاج جدول تغيّرات $f$ بدلالة $\alpha$.
+    \item \textbf{لتبسيط $f(\alpha)$:} استعمل العلاقة $\mathbf{g(\alpha)=0}$ لتعويض أعلى قوّة أو أسّيّة في عبارة $f(\alpha)$ دون حساب قيمة $\alpha$.
+\end{enumerate}
+\end{keybox}
+
+\begin{exbox}{دالّة ناطقة بمقارب مائل ودالّة مساعدة وتبسيط $f(\alpha)$}
+\footnotesize
+لتكن $f(x)=\dfrac{x^3+1}{x^2+1}$ المعرّفة على $\mathbb{R}$. \textbf{1)} استخرج المقارب المائل والوضع النسبي. \textbf{2)} ادرس تغيّرات $f$ باستعمال الدالة المساعدة $g(x)=x^3+3x-2$ وبسّط $f(\alpha)$.
+\solline
+\textbf{1) المقارب المائل والوضع النسبي:} نكتب البسط بإظهار $x(x^2+1)$:
+$$f(x) = \frac{x(x^2+1)+1-x}{x^2+1} = x + \frac{1-x}{x^2+1}.$$
+بما أنّ $\lim\limits_{x\to\pm\infty}\dfrac{1-x}{x^2+1}=\lim\limits_{x\to\pm\infty}\dfrac{-x}{x^2}=0$، فإنّ $(\Delta): y=x$ \textbf{مقارب مائل} عند $-\infty$ و$+\infty$.\\
+إشارة الفرق $\dfrac{1-x}{x^2+1}$ من إشارة $(1-x)$: يقع $(\mathcal{C}_f)$ فوق $(\Delta)$ على $]-\infty\,;1[$، وتحته على $]1\,;+\infty[$، ويقطعه في $A(1\,;1)$.\\[2pt]
+\textbf{2) الدالّة المساعدة والتّغيّرات:} نشتقّ $f$:
+\begin{align*}
+    f'(x) &= \frac{3x^2(x^2+1)-2x(x^3+1)}{(x^2+1)^2} \\
+          &= \frac{x^4+3x^2-2x}{(x^2+1)^2} = \frac{x\,g(x)}{(x^2+1)^2}.
+\end{align*}
+الدالّة المساعدة $g(x)=x^3+3x-2$ مستمرّة ومتزايدة تماماً على $\mathbb{R}$ ($g'(x)=3x^2+3>0$)؛ ومع $g(0)=-2<0$ و$g(1)=2>0$، تقبل $g(x)=0$ حلاً وحيداً $\alpha\in]0\,;1[$ ($\alpha\approx 0.60$).\\
+إذن $g(x)<0$ على $]-\infty\,;\alpha[$ و$g(x)>0$ على $]\alpha\,;+\infty[$، ومنه إشارة الجداء $x\,g(x)$ موجبة على $]-\infty\,;0[\cup]\alpha\,;+\infty[$ وسالبة على $]0\,;\alpha[$ (عظمى محلية $f(0)=1$ وصغرى محلية عند $\alpha$).\\
+\textbf{تبسيط $f(\alpha)$:} من $g(\alpha)=0$ نجد $\alpha^3 = 2-3\alpha$، وبالتعويض:
+$$f(\alpha) = \frac{(2-3\alpha)+1}{\alpha^2+1} = \mathbf{\frac{3(1-\alpha)}{\alpha^2+1}}.$$
+كما يوضّح المنحنى أسفله، يقطع $(\mathcal{C}_f)$ مقاربه المائل في $A(1\,;1)$ بعد مروره بالذروتين $0$ و$\alpha$.
+\par\vspace{2pt}
+{\centering
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=6.4cm, height=3.15cm,
+    axis lines=middle, axis line style={->, thick, primary},
+    xmin=-2.1, xmax=2.7, ymin=-1.9, ymax=2.85,
+    xtick={-1,1,2}, ytick={-1,1,2}, tick label style={font=\tiny},
+    grid=both, grid style={noteblue!45, thin}
+]
+    \addplot[accent, thick, dashed, domain=-1.9:2.65, samples=2] {x};
+    \addplot[primary, very thick, domain=-2.05:2.65, samples=75] {(x^3+1)/(x^2+1)};
+    \filldraw[secondary] (axis cs:1,1) circle (1.8pt) node[below right=-1pt, font=\tiny\bfseries, secondary] {$A$};
+    \filldraw[successgreen] (axis cs:0,1) circle (1.6pt);
+    \filldraw[successgreen] (axis cs:0.596,0.894) circle (1.6pt);
+    \node[accent, font=\tiny\bfseries, rotate=32] at (axis cs:2.1, 1.55) {$(\Delta)$};
+    \node[primary, font=\tiny\bfseries] at (axis cs:-1.3, -0.3) {$(\mathcal{C}_f)$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}\par}
+\end{exbox}
+
+\begin{trapbox}{إهمال شرط تناظر مجموعة التعريف في التناظر}
+\footnotesize
+\textbf{الخطأ:} التحقّق من المساواة الجبرية $f(2\alpha-x)=f(x)$ فقط دون فحص الشرط $2\alpha-x\in\mathcal{D}_f$.\\
+\textbf{المثال المضاد:} الدالّة $f(x)=x^2$ المعرّفة على $[0\,;+\infty[$ تحقّق جبرياً $(-x)^2=x^2$، لكن محور التراتيب $(Oy)$ ليس محور تناظر لمنحناها لأنّ $-x\notin[0\,;+\infty[$ من أجل $x>0$!
+\end{trapbox}
+
+% ======================================================================
+% المحور الخامس: المماسات المارّة من نقطة والمناقشة البيانيّة
+% ======================================================================
+\axisbadge{successgreen}{sliders-h}{المحور 5: المماسات المارّة من نقطة والمناقشة البيانيّة}
+
+\begin{rulebox}{المماسات من نقطة خارج المنحنى وأنواع المناقشة البيانية}
+\footnotesize
+\begin{itemize}
+    \item \textbf{المماس المارّ من نقطة $A(x_A\,;y_A)$:} نكتب معادلة المماس عند فاصلة تماس \textbf{مجهولة} $x_0$: $y=f'(x_0)(x-x_0)+f(x_0)$، ثم نفرض انتماء $A$ إليه بحلّ المعادلة ذات المجهول $x_0$:
+    $$y_A = f'(x_0)(x_A - x_0) + f(x_0).$$
+    \item \textbf{المناقشة البيانيّة (حلول المعادلة هي فواصل نقط تقاطع $(\mathcal{C}_f)$ مع $(D_m)$):}
+    \begin{enumerate}
+        \item \textbf{أفقية $f(x)=m$:} تقاطع مع مستقيم أفقي $y=m$ (القيم الحرجة: القيم الحدّية والمقاربات الأفقية).
+        \item \textbf{مائلة $f(x)=ax+m$:} تقاطع مع مستقيم موازٍ للمستقيم $y=ax$ (القيم الحرجة: المماسات التي معامل توجيهها $a$ والمقاربات المائلة الموازية).
+        \item \textbf{دورانيّة $f(x)=mx$:} تقاطع مع مستقيم يدور حول المبدأ $O(0\,;0)$ (القيم الحرجة: معاملات توجيه المماسات المارّة من $O$ والمقاربات المائلة).
+    \end{enumerate}
+\end{itemize}
+يوضّح الرسمان أسفله المناقشة المائلة $y=x+m$ (يسار) والدورانية $y=mx$ حول $O$ (يمين).
+\par\vspace{2pt}
+{\centering
+\begin{LTR}
+\begin{tikzpicture}
+    \begin{axis}[
+        name=dL, width=3.35cm, height=3.0cm,
+        axis lines=left, axis line style={->, thin, primary},
+        xmin=-0.5, xmax=3.1, ymin=0, ymax=6.8,
+        xtick={1,1.5}, xticklabels={$1$,$\frac{3}{2}$},
+        ytick={1.75,3}, yticklabels={$1.75$,$3$},
+        tick label style={font=\tiny},
+        grid=both, grid style={noteblue!40, thin}
+    ]
+        \addplot[primary, very thick, domain=-0.3:2.85, samples=50] {x^2 - 2*x + 4};
+        \addplot[secondary, thick, dashed, domain=-0.3:2.9, samples=2] {x + 1.75};
+        \addplot[successgreen, thick, dotted, domain=-0.3:2.9, samples=2] {x + 3.4};
+        \filldraw[secondary] (axis cs:1.5,3.25) circle (1.6pt);
+        \node[secondary, font=\tiny\bfseries] at (axis cs:1.8, 1.3) {\RL{مائلة } $x+m$};
+    \end{axis}
+    \begin{axis}[
+        at={($(dL.east)+(0.42cm,0)$)}, anchor=west,
+        width=3.35cm, height=3.0cm,
+        axis lines=middle, axis line style={->, thin, primary},
+        xmin=-2.1, xmax=2.1, ymin=-0.4, ymax=4.8,
+        xtick={-1,1}, ytick={1,2}, tick label style={font=\tiny},
+        grid=both, grid style={noteblue!40, thin}
+    ]
+        \addplot[primary, very thick, domain=-1.9:1.9, samples=50] {x^2 + 1};
+        \addplot[secondary, thick, dashed, domain=-0.2:2.0, samples=2] {2*x};
+        \addplot[secondary, thick, dashed, domain=-2.0:0.2, samples=2] {-2*x};
+        \addplot[successgreen, thick, dotted, domain=-0.1:1.5, samples=2] {3*x};
+        \filldraw[secondary] (axis cs:1,2) circle (1.5pt);
+        \filldraw[secondary] (axis cs:-1,2) circle (1.5pt);
+        \node[secondary, font=\tiny\bfseries] at (axis cs:0, 4.25) {\RL{دورانيّة } $mx$};
+    \end{axis}
+\end{tikzpicture}
+\end{LTR}\par}
+\end{rulebox}
+
+\begin{keybox}{الترتيب الذهبي للمناقشة البيانية دون نسيان أي حالة}
+\footnotesize
+\begin{enumerate}
+    \item اكتب المعادلة بدقة على الشكل $f(x)=m$ أو $f(x)=x+m$ أو $f(x)=mx$، وسمّ المستقيم المتحرّك $(D_m)$.
+    \item استخرج كلّ \textbf{القيم الحرجة} لـ $m$ مرتّبة تصاعدياً (التراتيب الحدّية للأفقية، الترتيب إلى المبدأ للمماس في المائلة، ومعاملات توجيه المماسات المارّة من $O$ في الدورانية).
+    \item امسح $m$ بانتظام من $-\infty$ إلى $+\infty$ واذكر لكلّ مجال وكلّ قيمة حرجة: \textbf{عدد الحلول} (وإشارتها إن طُلبت).
+\end{enumerate}
+\end{keybox}
+
+\begin{exbox}{مماسان من $O$ + مناقشة دورانية ومائلة لدالّة واحدة}
+\footnotesize
+نضع $f(x)=x^2-2x+4$ على $\mathbb{R}$. \textbf{1)} عيّن معادلتي المماسين لـ $(\mathcal{C}_f)$ المارّين من $O(0\,;0)$. \textbf{2)} ناقش بيانياً عدد حلول $f(x)=mx$ ثم $f(x)=x+m$.
+\solline
+لدينا $f'(x)=2x-2$ (ذروة صغرى عند $(1\,;3)$).\\
+\textbf{1) المماسان المارّان من $O(0\,;0)$:} نكتب معادلة المماس عند $x_0$ ونعوّض $(0\,;0)$:
+\begin{align*}
+    0 &= (2x_0-2)(0-x_0) + (x_0^2-2x_0+4) \\
+      &= -2x_0^2 + 2x_0 + x_0^2 - 2x_0 + 4 = -x_0^2 + 4.
+\end{align*}
+نجد $x_0=2$ أو $x_0=-2$:
+\begin{itemize}
+    \item عند $x_0=2$: $f'(2)=2$ و$f(2)=4 \implies (T_1): \mathbf{y=2x}$.
+    \item عند $x_0=-2$: $f'(-2)=-6$ و$f(-2)=12 \implies (T_2): \mathbf{y=-6x}$.
+\end{itemize}
+\textbf{2) أ) المناقشة الدورانيّة $f(x)=mx$:} القيمتان الحرجتان لمعامل التوجيه هما $-6$ و$2$:
+\begin{itemize}
+    \item $m\in]-6\,;2[$: لا يوجد أيّ حلّ؛
+    \item $m=-6$ أو $m=2$: حلّ وحيد مضاعف (نقطة التماس)؛
+    \item $m\in]-\infty\,;-6[\cup]2\,;+\infty[$: حلّان متمايزان.
+\end{itemize}
+\textbf{2) ب) المناقشة المائلة $f(x)=x+m$:} نبحث عن المماس الموازي لـ $y=x$ بحلّ $f'(x_0)=1 \iff 2x_0-2=1 \iff x_0=1.5$.\\
+لدينا $f(1.5)=3.25$، فمعادلة المماس هي $y=1(x-1.5)+3.25=x+1.75$. ومنه:
+\begin{itemize}
+    \item $m < 1.75$: لا حلول؛ \quad $\bullet$ $m = 1.75$: حلّ وحيد ($1.5$)؛
+    \item $m > 1.75$: حلّان متمايزان.
+\end{itemize}
+\end{exbox}
+
+\begin{trapbox}{تعويض $A$ داخل $f'$ في مسألة المماس المارّ من نقطة خارجية}
+\footnotesize
+\textbf{الخطأ:} كتابة معادلة المماس المارّ من $A(x_A\,;y_A)$ على الشكل $y=f'(x_A)(x-x_A)+y_A$.\\
+\textbf{المثال المضاد:} في $f(x)=x^2+1$ مع $A(0\,;0)$، التعويض في $f'$ يعطي $f'(0)=0$ والمستقيم $y=0$ الذي لا يمسّ $(\mathcal{C}_f)$ إطلاقاً! الصواب هو البحث عن \textbf{فاصلة التماس $x_0$} أوّلاً.
+\end{trapbox}
+
+% ======================================================================
+% المحور السادس: استنتاج التمثيلات البيانية (-f و |f| و f(|x|))
+% ======================================================================
+\axisbadge{primary}{clone}{المحور 6: استنتاجُ التّمثيلات البيانيّة ($-f$، $|f|$، $f(|x|)$)}
+
+\begin{rulebox}{قواعد التحويل الهندسي لاستنتاج المنحنيات}
+\footnotesize
+انطلاقاً من التمثيل البياني $(\mathcal{C}_f)$ المعلوم:
+\begin{itemize}
+    \item \textbf{منحنى $g(x)=-f(x)$:} هو \textbf{نظير} $(\mathcal{C}_f)$ بالنسبة إلى \textbf{محور الفواصل $(Ox)$}.
+    \item \textbf{منحنى $g(x)=f(-x)$:} هو \textbf{نظير} $(\mathcal{C}_f)$ بالنسبة إلى \textbf{محور التراتيب $(Oy)$}.
+    \item \textbf{منحنى $h(x)=|f(x)|$:}
+    \begin{itemize}
+        \item على المجالات حيث $f(x)\ge 0$: ينطبق $(\mathcal{C}_h)$ على $(\mathcal{C}_f)$؛
+        \item على المجالات حيث $f(x)<0$: $(\mathcal{C}_h)$ هو \textbf{نظير} $(\mathcal{C}_f)$ بالنسبة إلى $(Ox)$.
+    \end{itemize}
+    \item \textbf{منحنى $k(x)=f(|x|)$:} الدالّة $k$ \textbf{زوجيّة}، ومجموعة تعريفها $\{x\in\mathbb{R} : |x|\in\mathcal{D}_f\}$:
+    \begin{itemize}
+        \item من أجل $x\ge 0$: ينطبق $(\mathcal{C}_k)$ على جزء $(\mathcal{C}_f)$ الواقع على يمين $(Oy)$؛
+        \item من أجل $x\le 0$: نُكمل الرسم بـ \textbf{التّناظر بالنسبة إلى محور التراتيب $(Oy)$} (ونُهمل جزء $(\mathcal{C}_f)$ السالب الأصلي!).
+    \end{itemize}
+\end{itemize}
+يُبرز الرسمان أسفله التحويلين $|f(x)|$ (يسار) و$f(|x|)$ (يمين) لنفس الدالة $f(x)=x^2-2x$ (متقطّع رمادي).
+\par\vspace{2pt}
+{\centering
+\begin{LTR}
+\begin{tikzpicture}
+    \begin{axis}[
+        name=gL, width=3.35cm, height=2.9cm,
+        axis lines=middle, axis line style={->, thin, primary},
+        xmin=-0.6, xmax=2.6, ymin=-1.25, ymax=2.2,
+        xtick={1,2}, ytick={-1,1}, tick label style={font=\tiny},
+        grid=both, grid style={noteblue!40, thin}
+    ]
+        \addplot[gray, thick, dashed, domain=-0.5:2.5, samples=45] {x^2 - 2*x};
+        \addplot[primary, very thick, domain=-0.5:2.5, samples=75] {abs(x^2 - 2*x)};
+        \node[primary, font=\tiny\bfseries] at (axis cs:1.0, 1.55) {$|f(x)|$};
+    \end{axis}
+    \begin{axis}[
+        at={($(gL.east)+(0.38cm,0)$)}, anchor=west,
+        width=3.35cm, height=2.9cm,
+        axis lines=middle, axis line style={->, thin, primary},
+        xmin=-2.3, xmax=2.3, ymin=-1.25, ymax=2.2,
+        xtick={-1,1}, ytick={-1,1}, tick label style={font=\tiny},
+        grid=both, grid style={noteblue!40, thin}
+    ]
+        \addplot[gray, thick, dashed, domain=-0.6:2.2, samples=40] {x^2 - 2*x};
+        \addplot[secondary, very thick, domain=-2.2:2.2, samples=75] {abs(x)^2 - 2*abs(x)};
+        \node[secondary, font=\tiny\bfseries] at (axis cs:0, 1.55) {$f(|x|)$};
+    \end{axis}
+\end{tikzpicture}
+\end{LTR}\par}
+\end{rulebox}
+
+\begin{keybox}{اختبار التمييز السريع بين $|f(x)|$ و$f(|x|)$}
+\footnotesize
+\begin{enumerate}
+    \item القيمة المطلقة \textbf{خارج} $f$ (أي $|f(x)|$): تُعدّل التراتيب السالبة $\implies$ تناظر حول \textbf{$(Ox)$}، وتظهر نقط زاوية عند تقاطع $(\mathcal{C}_f)$ مع $(Ox)$ إن لم يكن المماس أفقياً.
+    \item القيمة المطلقة \textbf{داخل} $f$ (أي $f(|x|)$): تجعل الدالّة \textbf{زوجيّة} $\implies$ تناظر حول \textbf{$(Oy)$}، وتظهر نقطة زاوية عند $x=0$ إذا كان $f'(0)\neq 0$.
+\end{enumerate}
+\end{keybox}
+
+\begin{exbox}{تغيّر مجموعة التعريف ونقط الزاوية في $|f(x)|$ و$f(|x|)$}
+\footnotesize
+لتكن $f(x)=\dfrac{2x-2}{x+1}=2-\dfrac{4}{x+1}$ المعرّفة على $\mathbb{R}\setminus\{-1\}$. ادرس مجموعة تعريف واشتقاقية $h(x)=|f(x)|$ عند $1$، و$k(x)=f(|x|)$ عند $0$.
+\solline
+لدينا $f'(x)=\dfrac{4}{(x+1)^2}>0$ على كلّ من $]-\infty\,;-1[$ و$]-1\,;+\infty[$، وتنعدم $f$ عند $x=1$ فقط.\\[2pt]
+\textbf{1) الدالّة $h(x)=|f(x)|$:} مجموعة تعريفها $\mathcal{D}_h=\mathbb{R}\setminus\{-1\}$. على $]-1\,;1[$ يكون $f(x)<0$ فيُناظر $(\mathcal{C}_f)$ بالنسبة إلى $(Ox)$، وعلى $]1\,;+\infty[$ يكون $f(x)>0$ فينطبق عليه. عند $x=1$:
+$$h'_d(1) = f'(1) = 1 \qquad \text{و} \qquad h'_g(1) = -f'(1) = -1.$$
+إذن $h$ غير قابلة للاشتقاق عند $1$، والنقطة $(1\,;0)$ نقطة زاوية.\\[2pt]
+\textbf{2) الدالّة $k(x)=f(|x|)=\dfrac{2|x|-2}{|x|+1}$:} بما أنّ $|x|+1\ge 1>0$ لكلّ $x\in\mathbb{R}$، فإنّ $\mathbf{\mathcal{D}_k = \mathbb{R}}$ (اختفى المقارب العمودي $x=-1$!).\\
+الدالّة $k$ زوجية؛ على $[0\,;+\infty[$ تنطبق على $f$ فهي متزايدة تماماً من $k(0)=-2$ إلى $2$، وبالتناظر على $]-\infty\,;0]$ متناقصة تماماً من $2$ إلى $-2$. عند $0$: $k'_d(0)=f'(0)=4$ و$k'_g(0)=-4$، إذن $(0\,;-2)$ نقطة زاوية.
+\end{exbox}
+
+\begin{trapbox}{افتراض أنّ $\mathcal{D}_{f(|x|)}=\mathcal{D}_f$ أو الخلط بين محوري التّناظر}
+\footnotesize
+\textbf{الخطأ:} القول إنّ $k(x)=f(|x|)$ في المثال السابق غير معرّفة عند $-1$ مثل $f$.\\
+\textbf{المثال المضاد:} $k(-1)=f(|-1|)=f(1)=0$ معرّفة تماماً! فقط القيم التي تحقّق $|x|=-1$ هي الممنوعة، وهي مجموعة خالية.
+\end{trapbox}
+
+\end{multicols}
+
+% ======================================================================
+% جدول «بماذا أبدأ؟» (عرض الصفحة الكامل — بوصلة القرار السريع)
+% ======================================================================
+\vspace{0.04cm}
+\begin{tcolorbox}[enhanced, colback=ivory, colframe=primary, colbacktitle=primary,
+                  boxrule=1pt, arc=4pt, left=6pt, right=6pt, top=4.2pt, bottom=4.2pt,
+                  toptitle=3pt, bottomtitle=3pt, drop shadow={opacity=0.14},
+                  title={\textbf{\normalsize\textcolor{white}{\faIcon{sitemap}\;\; جدول «بماذا أبدأ؟» — بوصلةُ القرار السّريع (شكل السّؤال $\longleftarrow$ الأداة والخطوة الأولى)}}}]
+    \begin{tcolorbox}[colback=primary!12, colframe=primary!40, boxrule=0.6pt, arc=2pt,
+                      left=5pt, right=5pt, top=2.2pt, bottom=2.2pt, before=\noindent, after=\par\vspace{0.03cm}]
+        \begin{minipage}[c]{0.42\linewidth}
+            \centering\footnotesize\textbf{\textcolor{primary}{شكل السّؤال أو الوضعيّة}}
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.04\linewidth}
+            \centering\textcolor{secondary}{\faIcon{bolt}}
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.52\linewidth}
+            \centering\footnotesize\textbf{\textcolor{secondary}{الأداة المناسبة والخطوة الأولى}}
+        \end{minipage}
+    \end{tcolorbox}
+
+    \startrow{white}{1) نهاية من الشكل $\frac{0}{0}$ عند $x_0$ أو تقريب قيمة عددية}{توظيف العدد المشتق $u'(x_0)$ للنهاية؛ أو التّقريب التّآلفي $f(x_0+h)\approx f(x_0)+hf'(x_0)$.}
+    \startrow{primary!4}{2) قابلية الاشتقاق عند حدّ جذري أو نقطة انعدام قيمة مطلقة}{العودة إلى تعريف نسبة التّزايد $\lim\frac{f(x)-f(x_0)}{x-x_0}$ يميناً ويساراً (نقطة زاوية أو نصف مماس عمودي).}
+    \startrow{white}{3) إثبات وجود نقطة انعطاف لـ $(\mathcal{C}_f)$}{حساب $f''(x)$ وإثبات انعدامها وتغيّر إشارتها عند $x_0$ (أو انعدام $f'$ دون تغيّر الإشارة).}
+    \startrow{primary!4}{4) إثبات أنّ $x=\alpha$ محور تناظر أو $\Omega(\alpha\,;\beta)$ مركز تناظر}{التحقّق أوّلاً من $2\alpha-x\in\mathcal{D}_f$، ثم إثبات $f(2\alpha-x)=f(x)$ أو $f(2\alpha-x)+f(x)=2\beta$.}
+    \startrow{white}{5) إشارة $f'(x)$ معقّدة وتُعطى قبلها دالّة مساعدة $g(x)$}{تشكيل جدول إشارة $g$ (عبر م.ق.م أو حدّية)، ربط $f'$ بـ $g$، ثم استغلال $g(\alpha)=0$ لتبسيط $f(\alpha)$.}
+    \startrow{primary!4}{6) إيجاد المماسات المارّة من نقطة $A(x_A\,;y_A)$ خارج $(\mathcal{C}_f)$}{كتابة المماس عند $x_0$ مجهول، تعويض $(x_A\,;y_A)$، ثم حلّ المعادلة ذات المجهول $x_0$.}
+    \startrow{white}{7) مناقشة بيانية لـ $f(x)=m$ أو $f(x)=x+m$ أو $f(x)=mx$}{تحديد نوع المستقيم $(D_m)$ (أفقي، مائل، دوراني حول $O$)، استخراج قيم $m$ الحرجة، ثم المسح من $-\infty$ إلى $+\infty$.}
+    \startrow{primary!4}{8) استنتاج منحنيات $-f(x)$، $|f(x)|$، $f(|x|)$}{التناظر حول $(Ox)$ للجزء السالب في $|f(x)|$ (أو الكلّ في $-f$)؛ وحول $(Oy)$ للجزء $x\ge 0$ في $f(|x|)$.}
+\end{tcolorbox}
+
+% ======================================================================
+% الصفحة الأخيرة: اختبار ذاتي من 8 أسئلة متدرّجة بأجوبتها المبرّرة
+% ======================================================================
+\newpage
+\begin{tcolorbox}[enhanced, colback=secondary, colframe=accent, boxrule=1.1pt, arc=5pt,
+                  left=9pt, right=9pt, top=5pt, bottom=5pt, drop shadow={opacity=0.16},
+                  before=\noindent, after=\par\vspace{0.08cm}]
+    \textbf{\large\textcolor{white}{\faIcon{clipboard-check}\;\; الاختبارُ الذّاتيّ الشّامل (8 أسئلة متدرّجة) مع الأجوبة المبرّرة}}
+    \hfill
+    {\footnotesize\textcolor{ivory}{\textbf{قيّم تمكّنك قبل مراجعة الأجوبة أسفله}}}
+\end{tcolorbox}
+
+\begin{multicols}{2}
+
+\begin{rulebox}[breakable=false]{الأسئلة (من العدد المشتق إلى الانعطاف)}
+\footnotesize
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item \textbf{(العدد المشتق والتقريب التآلفي):} احسب $\lim\limits_{x\to 0}\dfrac{\sqrt{4+x}-2}{x}$ باستعمال العدد المشتق، ثم أعطِ قيمة تقريبية للعدد $\sqrt{4.08}$.
+    \item \textbf{(نقطة الزاوية):} ادرس قابلية اشتقاق $f(x)=x|x-3|$ عند $x_0=3$ وفسّر النتيجة هندسياً.
+    \item \textbf{(مشتقة مركّبة وقيمة حدّية):} احسب مشتقة $g(x)=\sqrt{x^2-4x+8}$ على $\mathbb{R}$، ثم استنتج قيمتها الصغرى.
+    \item \textbf{(نقطة الانعطاف):} نضع $p(x)=x^3-6x^2+9x+1$. عيّن إحداثيي نقطة الانعطاف $I$ ومعادلة المماس عندها.
+\end{enumerate}
+\end{rulebox}
+
+\begin{rulebox}[breakable=false]{تابع الأسئلة (التناظر، المساعدة، المماسات والمناقشة)}
+\footnotesize
+\begin{enumerate}[label=\textbf{\arabic*.}, start=5]
+    \item \textbf{(التناظر والمقارب):} نضع $h(x)=\dfrac{x^2-2x+2}{x-1}$ على $\mathbb{R}\setminus\{1\}$. فكّك $h(x)$ لاستخراج المقارب المائل، وأثبت أنّ $\Omega(1\,;0)$ مركز تناظر لـ $(\mathcal{C}_h)$.
+    \item \textbf{(الدالّة المساعدة):} نضع $F(x)=x^2+2e^{-x}$ على $\mathbb{R}$. أثبت أنّ $F'(x)=2g(x)$ حيث $g(x)=x-e^{-x}$، بيّن وجود جذر وحيد $\alpha\in]0\,;1[$ لـ $g(x)=0$، وبسّط $F(\alpha)$.
+    \item \textbf{(مماسان من نقطة):} عيّن معادلتي المماسين لمنحنى $q(x)=x^2+4$ المارّين من المبدأ $O(0\,;0)$.
+    \item \textbf{(مناقشة دورانية واستنتاج بياني):} استنتج من السؤال 7 عدد حلول $q(x)=mx$ حسب $m\in\mathbb{R}$؛ ثم حدّد نقطتي الزاوية لـ $|v(x)|$ و$v(|x|)$ حيث $v(x)=x-2$.
+\end{enumerate}
+\end{rulebox}
+
+\end{multicols}
+
+\vspace{0.02cm}
+\begin{tcolorbox}[enhanced, colback=successgreen, colframe=successgreen, boxrule=0.8pt, arc=4pt,
+                  left=8pt, right=8pt, top=3.2pt, bottom=3.2pt, before=\noindent, after=\par\vspace{0.05cm}]
+    \textbf{\small\textcolor{white}{\faIcon{check-double}\;\; الأجوبةُ المبرّرة للاختبار الذّاتيّ (تظهر دائماً للمراجعة الفوريّة)}}
+\end{tcolorbox}
+
+\begin{multicols}{2}
+
+\begin{tcolorbox}[enhanced, colback=ivory, colframe=successgreen, boxrule=0.8pt, arc=3.5pt,
+                  left=4.5pt, right=4.5pt, top=3.5pt, bottom=3.5pt]
+\footnotesize
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item \textbf{النهاية $\dfrac{1}{4}$ والتقريب $2.02$:} نضع $u(x)=\sqrt{4+x}$، فنجد $u(0)=2$ و$u'(x)=\dfrac{1}{2\sqrt{4+x}}$، ومنه النهاية $u'(0)=\mathbf{\dfrac{1}{4}}=0.25$.\\
+    التّقريب التّآلفي: $\sqrt{4+h}\approx 2+0.25h$، ولـ $h=0.08$: $\sqrt{4.08}\approx 2+0.02=\mathbf{2.02}$.
+
+    \item \textbf{نقطة زاوية عند $A(3\,;0)$:} لدينا $f(3)=0$.
+    \begin{itemize}
+        \item على اليمين ($x>3$): $\frac{f(x)-f(3)}{x-3}=x\to \mathbf{3}=f'_d(3)$.
+        \item على اليسار ($x<3$): $\frac{f(x)-f(3)}{x-3}=-x\to \mathbf{-3}=f'_g(3)$.
+    \end{itemize}
+    لأنّ $3\neq -3$، $f$ غير قابلة للاشتقاق عند $3$، ويقبل $(\mathcal{C}_f)$ نصفي مماسين $y=3x-9$ ($x\ge 3$) و$y=-3x+9$ ($x\le 3$).
+
+    \item \textbf{القيمة الصغرى تساوي $2$:} لدينا $x^2-4x+8=(x-2)^2+4>0$ دوماً، ومنه:
+    $$g'(x) = \frac{2x-4}{2\sqrt{x^2-4x+8}} = \frac{x-2}{\sqrt{x^2-4x+8}}.$$
+    تنعدم $g'$ عند $2$ وتغيّر إشارتها ($-\to +$)، فالقيمة الصغرى هي $g(2)=\sqrt{4}=\mathbf{2}$.
+
+    \item \textbf{الانعطاف $I(2\,;3)$ والمماس $y=-3x+9$:}
+    لدينا $p'(x)=3x^2-12x+9$ و$p''(x)=6x-12$. تنعدم $p''$ وتغيّر إشارتها عند $2$. نحسب $p(2)=3$ و$p'(2)=-3$، فالمماس عند $I(2\,;3)$ هو $y=-3(x-2)+3=\mathbf{-3x+9}$.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[enhanced, colback=ivory, colframe=successgreen, boxrule=0.8pt, arc=3.5pt,
+                  left=4.5pt, right=4.5pt, top=3.5pt, bottom=3.5pt]
+\footnotesize
+\begin{enumerate}[label=\textbf{\arabic*.}, start=5]
+    \item \textbf{المقارب $y=x-1$ والمركز $\Omega(1\,;0)$:}
+    $h(x)=\dfrac{(x-1)^2+1}{x-1}=x-1+\dfrac{1}{x-1}$، ومنه $y=x-1$ مقارب مائل. من أجل $x\neq 1$ لدينا $2-x\neq 1$ و:
+    $$h(2-x)+h(x)=\left(1-x+\frac{1}{1-x}\right)+\left(x-1+\frac{1}{x-1}\right)=0.$$
+    إذن $\Omega(1\,;0)$ مركز تناظر لـ $(\mathcal{C}_h)$.
+
+    \item \textbf{الدالّة المساعدة وتبسيط $F(\alpha)$:}
+    $F'(x)=2x-2e^{-x}=2g(x)$. لدينا $g'(x)=1+e^{-x}>0$ (متزايدة تماماً ومستمرّة)، و$g(0)=-1<0$ و$g(1)=1-e^{-1}>0$، فبم.ق.م يوجد حلّ وحيد $\alpha\in]0\,;1[$. من $g(\alpha)=0$ نجد $e^{-\alpha}=\alpha$، ومنه $F(\alpha)=\mathbf{\alpha^2+2\alpha}$.
+
+    \item \textbf{المماسان $y=4x$ و$y=-4x$:}
+    معادلة المماس عند $x_0$ هي $y=2x_0(x-x_0)+x_0^2+4$. يمرّ بـ $O(0\,;0) \iff -x_0^2+4=0 \iff x_0\in\{-2\,;2\}$. منه $(T_1): \mathbf{y=4x}$ و$(T_2): \mathbf{y=-4x}$.
+
+    \item \textbf{المناقشة ونقطتا الزاوية:}
+    \begin{itemize}
+        \item لـ $q(x)=mx$: إذا $m\in]-4\,;4[$ لا حلول؛ إذا $m\in\{-4\,;4\}$ حلّ وحيد؛ وإذا $m\in]-\infty\,;-4[\cup]4\,;+\infty[$ حلّان متمايزان.
+        \item في $|v(x)|=|x-2|$: نقطة الزاوية عند $\mathbf{(2\,;0)}$ (تقاطع مع $(Ox)$).
+        \item في $v(|x|)=|x|-2$: نقطة الزاوية عند $\mathbf{(0\,;-2)}$ (على محور $(Oy)$).
+    \end{itemize}
+\end{enumerate}
+\end{tcolorbox}
+
+\end{multicols}
+
+\end{document}

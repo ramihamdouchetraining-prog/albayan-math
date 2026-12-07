@@ -1,0 +1,589 @@
+% مكتبة البيان للمواضيع — كتيّب المراجعة الشاملة — صرّف بـ XeLaTeX
+\documentclass[livret,couleur]{bayan-exam}
+\theme[C8892B]{14365D}
+
+\etablissement{متوسطة ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{السنة الرابعة متوسط}
+\axe{ملخّص المعارف الأساسية · مخطّط التحليل الجبري · قوانين المحيط والمساحة والحجم}
+\titre{كتيّب المراجعة الشاملة والملخّصات المرجعية}
+
+\begin{document}
+\couverture[{\begin{scope}[scale=0.62]
+  \coordinate (A) at (-4.2,-2); \coordinate (B) at (3.8,-2); \coordinate (C) at (1.2,3.5);
+  \fill[bxmain!10] (A)--(B)--(C)--cycle; \draw[very thick,bxmain] (A)--(B)--(C)--cycle;
+  \draw[very thick,bxaccent] ($(A)!0.48!(C)$)--($(B)!0.48!(C)$);
+  \draw[thick,bxmain] (6,-2) rectangle (9,1) (6,1)--(7,2)--(10,2)--(9,1) (10,2)--(10,-1)--(9,-2);
+  \draw[thick,bxmain,dashed] (6,-2)--(7,-1)--(10,-1) (7,-1)--(7,2);
+  \draw[thick,bxaccent] (-9.2,-1.2) circle (2.1);
+  \draw[bxmain] (-11.3,-1.2)--(-7.1,-1.2);
+\end{scope}}]
+
+\sommaire
+
+%% =====================================================================
+%%  القسم 1: ملخص بعض المعارف الأساسية
+%% =====================================================================
+\partie{ملخّص بعض المعارف الأساسية}
+
+\souspartie{أولاً: العمليات على الكسور}
+\begin{propriete}[جمع وطرح كسرين]
+لجمع (أو طرح) كسرين لهما نفس المقام، نجمع (أو نطرح) البسطين ونحتفظ بالمقام المشترك:
+\[
+\frac{a}{b}+\frac{c}{b}=\frac{a+c}{b}
+\quad\text{؛}\quad
+\frac{a}{b}-\frac{c}{b}=\frac{a-c}{b}
+\qquad (b\neq 0)
+\]
+ولجمع (أو طرح) كسرين مقام أحدهما مضاعف لمقام الآخر، نوحّد المقامين ثم نجمع (أو نطرح) البسطين ونحتفظ بالمقام المشترك.
+\end{propriete}
+\begin{exemple}
+$\dfrac{5}{12}+\dfrac{8}{12}=\dfrac{5+8}{12}=\colorbox{bxsol!15}{\ensuremath{\dfrac{13}{12}}}$ \quad؛\quad
+$\dfrac{5}{17}-\dfrac{9}{17}=\dfrac{5-9}{17}=\colorbox{bxsol!15}{\ensuremath{-\dfrac{4}{17}}}$\\
+$\dfrac{1}{3}+\dfrac{7}{12}=\dfrac{1\times 4}{3\times 4}+\dfrac{7}{12}=\dfrac{4}{12}+\dfrac{7}{12}=\colorbox{bxsol!15}{\ensuremath{\dfrac{11}{12}}}$ \quad؛\quad
+$\dfrac{1}{2}-\dfrac{9}{16}=\dfrac{8}{16}-\dfrac{9}{16}=\colorbox{bxsol!15}{\ensuremath{-\dfrac{1}{16}}}$
+\end{exemple}
+
+\begin{propriete}[ضرب وقسمة كسرين]
+لضرب كسرين، نضرب البسطين فيما بينهما والمقامين فيما بينهما:
+$\dfrac{a}{b}\times\dfrac{c}{d}=\dfrac{a\times c}{b\times d}$ \ $(b\neq 0,\ d\neq 0)$.\\
+ولقسمة كسر على كسر غير معدوم، نضرب الكسر الأول في مقلوب الكسر الثاني.
+\end{propriete}
+\begin{exemple}
+$\dfrac{2}{3}\times\dfrac{5}{7}=\colorbox{bxsol!15}{\ensuremath{\dfrac{10}{21}}}$ \quad؛\quad
+$3\times\dfrac{4}{5}=\colorbox{bxsol!15}{\ensuremath{\dfrac{12}{5}}}$ \quad؛\quad
+$\dfrac{2}{3}\div\dfrac{5}{13}=\dfrac{2}{3}\times\dfrac{13}{5}=\colorbox{bxsol!15}{\ensuremath{\dfrac{26}{15}}}$ \quad؛\quad
+$\dfrac{1}{3}\div\dfrac{2}{7}=\dfrac{1}{3}\times\dfrac{7}{2}=\colorbox{bxsol!15}{\ensuremath{\dfrac{7}{6}}}$
+\end{exemple}
+
+\souspartie{ثانياً: القوى ذات أسس صحيحة نسبية}
+\begin{propriete}[قواعد الحساب على قوى عدد نسبي]
+$a$ و $b$ عددان نسبيان غير معدومين؛ $n$ و $m$ عددان صحيحان نسبيان:
+\begin{gather*}
+a^n\times a^m=a^{n+m}
+\hspace{1em}\text{؛}\hspace{1em}
+\frac{a^n}{a^m}=a^{n-m}
+\hspace{1em}\text{؛}\hspace{1em}
+(a^n)^m=a^{n\times m} \\[2pt]
+(a\times b)^n=a^n\times b^n
+\hspace{1em}\text{؛}\hspace{1em}
+\left(\frac{a}{b}\right)^n=\frac{a^n}{b^n}
+\end{gather*}
+\end{propriete}
+\begin{exemple}
+$10^3\times 10^4=10^7$ \quad؛\quad
+$\dfrac{10^7}{10^5}=10^2$ \quad؛\quad
+$(10^2)^3=10^6$ \quad؛\quad
+$\left(\dfrac{5}{3}\right)^2=\dfrac{25}{9}$ \quad؛\quad
+$(5\times 3)^2=5^2\times 3^2=225$
+\end{exemple}
+
+\souspartie{ثالثاً: القيم المقرّبة والتدوير}
+\begin{exemple}[$A=\dfrac{41}{13}\approx 3{,}153846\dots$]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{بالنقصان:} $3$ (إلى الوحدة)، $3{,}1$ (إلى $0{,}1$)، $3{,}15$ (إلى $0{,}01$)، $3{,}153$ (إلى $0{,}001$).
+  \item \textbf{بالزيادة:} $4$ (إلى الوحدة)، $3{,}2$ (إلى $0{,}1$)، $3{,}16$ (إلى $0{,}01$)، $3{,}154$ (إلى $0{,}001$).
+  \item \textbf{المدوّر:} $3$ (إلى الوحدة)، $3{,}2$ (إلى $0{,}1$)، $3{,}15$ (إلى $0{,}01$)، $3{,}154$ (إلى $0{,}001$).
+\end{itemize}
+\end{exemple}
+
+\begin{methode}[تدوير عدد عشري إلى الوحدة]
+مدوّر عدد عشري إلى الوحدة هو أقرب عدد طبيعي إليه؛ ننظر إلى رقم أعشاره:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item إذا كان رقم الأعشار $0,1,2,3,4$ نأخذ القيمة المقرّبة بالنقصان إلى الوحدة (مثال: مدوّر $19{,}287$ هو $19$).
+  \item إذا كان رقم الأعشار $5,6,7,8,9$ نأخذ القيمة المقرّبة بالزيادة إلى الوحدة (مثال: مدوّر $19{,}843$ هو $20$).
+\end{itemize}
+\end{methode}
+\begin{remarque}
+إذا لم يُشترط في السؤال نوع التقريب نأخذ: رقماً واحداً بعد الفاصلة للأطوال، وثلاثة أرقام للنسب المثلثية ($\sin,\cos,\tan$)، والمدوّر إلى الوحدة للزوايا.
+\end{remarque}
+
+\souspartie{رابعاً: الأولوية في الحساب والكتابة العلمية}
+\begin{methode}[سلسلة عمليات والكتابة العلمية]
+في سلسلة عمليات نجري بالترتيب: الأقواس الداخلية أولاً، ثم القوى، ثم الضرب والقسمة، ثم الجمع والطرح.\\
+\textbf{مثال:} $M = 26 - (3-1)^3 \times 3 = 26 - 2^3 \times 3 = 26 - 8 \times 3 = 26 - 24 = 2$.
+\end{methode}
+\begin{definition}[الكتابة العلمية لعدد عشري]
+هي كتابته على الشكل $a \times 10^n$ حيث $n \in \Z$ و $a$ عدد عشري مكتوب برقم واحد غير معدوم قبل الفاصلة.\\
+\textbf{أمثلة:} $4800 = 4{,}8 \times 10^3$ \quad؛\quad $12{,}05 = 1{,}205 \times 10^1$ \quad؛\quad $0{,}067 = 6{,}7 \times 10^{-2}$.
+\end{definition}
+
+\souspartie{خامساً: جداول وحدات القياس والتحويل (من اليسار إلى اليمين)}
+\begin{encadre}
+\small
+\textbf{1. جدول الأطوال:}\hfill\textbf{أمثلة:} $1\text{ km}=1000\text{ m}$ ؛ $1\text{ m}=100\text{ cm}$ ؛ $1\text{ cm}=0{,}01\text{ m}$\par\vspace{2pt}
+\begin{LTR}\centering\begin{adjustbox}{max width=\linewidth}
+\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{10pt}
+\begin{tabular}{|c|c|c|c|c|c|c|}\hline
+\textbf{km} & \textbf{hm} & \textbf{dam} & \textbf{m} & \textbf{dm} & \textbf{cm} & \textbf{mm} \\\hline
+\phantom{0} & \phantom{0} & \phantom{0} & \phantom{0} & \phantom{0} & \phantom{0} & \phantom{0} \\\hline
+\end{tabular}
+\end{adjustbox}\end{LTR}\vspace{4pt}
+
+\textbf{2. جدول المساحات:}\hfill\textbf{أمثلة:} $1\,\mathrm{km}^2=10^6\,\mathrm{m}^2$ ؛ $1\,\mathrm{a}=100\,\mathrm{m}^2$ ؛ $1\,\mathrm{m}^2=0{,}01\,\mathrm{a}$\par\vspace{2pt}
+\begin{LTR}\centering\begin{adjustbox}{max width=\linewidth}
+\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|*{14}{w{c}{0.44cm}|}}
+\cline{3-8}
+\multicolumn{2}{c|}{} & \multicolumn{2}{c|}{\textbf{ha}} & \multicolumn{2}{c|}{\textbf{a}} & \multicolumn{2}{c|}{\textbf{ca}} & \multicolumn{6}{c}{} \\\hline
+\multicolumn{2}{|c|}{$\mathbf{km^2}$} & \multicolumn{2}{c|}{$\mathbf{hm^2}$} & \multicolumn{2}{c|}{$\mathbf{dam^2}$} & \multicolumn{2}{c|}{$\mathbf{m^2}$} & \multicolumn{2}{c|}{$\mathbf{dm^2}$} & \multicolumn{2}{c|}{$\mathbf{cm^2}$} & \multicolumn{2}{c|}{$\mathbf{mm^2}$} \\\hline
+ & & & & & & & & & & & & & \\\hline
+\end{tabular}
+\end{adjustbox}\end{LTR}\vspace{4pt}
+
+\textbf{3. جدول الحجوم:}\hfill\textbf{أمثلة:} $1\,\mathrm{km}^3=10^9\,\mathrm{m}^3$ ؛ $1\,\mathrm{dm}^3=1000\,\mathrm{cm}^3$ ؛ $1\,\mathrm{cm}^3=0{,}001\,\mathrm{dm}^3$\par\vspace{2pt}
+\begin{LTR}\centering\begin{adjustbox}{max width=\linewidth}
+\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{|*{21}{w{c}{0.32cm}|}}\hline
+\multicolumn{3}{|c|}{$\mathbf{km^3}$} & \multicolumn{3}{c|}{$\mathbf{hm^3}$} & \multicolumn{3}{c|}{$\mathbf{dam^3}$} & \multicolumn{3}{c|}{$\mathbf{m^3}$} & \multicolumn{3}{c|}{$\mathbf{dm^3}$} & \multicolumn{3}{c|}{$\mathbf{cm^3}$} & \multicolumn{3}{c|}{$\mathbf{mm^3}$} \\\hline
+ & & & & & & & & & & & & & & & & & & & & \\\hline
+\end{tabular}
+\end{adjustbox}\end{LTR}\vspace{4pt}
+
+\textbf{4. جدول السعات والحجوم:}\hfill\textbf{أمثلة:} $1\,\mathrm{m}^3=10^6\,\mathrm{cm}^3$ ؛ $1\text{ l}=1000\,\mathrm{cm}^3$ ؛ $1\,\mathrm{cm}^3=0{,}001\text{ l}$\par\vspace{2pt}
+\begin{LTR}\centering\begin{adjustbox}{max width=\linewidth}
+\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{|*{15}{w{c}{0.44cm}|}}\hline
+\multicolumn{3}{|c|}{$\mathbf{hm^3}$} & \multicolumn{3}{c|}{$\mathbf{dam^3}$} & \multicolumn{3}{c|}{$\mathbf{m^3}$} & \multicolumn{3}{c|}{$\mathbf{dm^3}$} & \multicolumn{3}{c|}{$\mathbf{cm^3}$} \\\hline
+ & & & & & & & & & \textbf{hl} & \textbf{dal} & \textbf{l} & \textbf{dl} & \textbf{cl} & \textbf{ml} \\\hline
+ & & & & & & & & & & & & & & \\\hline
+\end{tabular}
+\end{adjustbox}\end{LTR}\vspace{4pt}
+
+\textbf{5. جدول الأوزان:}\hfill\textbf{أمثلة:} $1\text{ kg}=1000\text{ g}$ ؛ $1\text{ q}=100\text{ kg}$ ؛ $1\text{ kg}=0{,}01\text{ q}$\par\vspace{2pt}
+\begin{LTR}\centering\begin{adjustbox}{max width=\linewidth}
+\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{8pt}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}\hline
+\textbf{t} & \textbf{q} & \textbf{/} & \textbf{kg} & \textbf{hg} & \textbf{dag} & \textbf{g} & \textbf{dg} & \textbf{cg} & \textbf{mg} \\\hline
+\phantom{0} & \phantom{0} & \phantom{0} & \phantom{0} & \phantom{0} & \phantom{0} & \phantom{0} & \phantom{0} & \phantom{0} & \phantom{0} \\\hline
+\end{tabular}
+\end{adjustbox}\end{LTR}
+\end{encadre}
+
+\souspartie{سادساً: وحدات الزمن ومربّعات الأعداد حتى العدد 30}
+\begin{propriete}[التحويل بين وحدات الزمن]
+$1\text{ min} = 60\text{ s}$ \quad؛\quad
+$1\text{ h} = 60\text{ min} = 3600\text{ s}$ \quad؛\quad
+$1\text{ jour} = 24\text{ h} = 1440\text{ min} = 86400\text{ s}$.
+\end{propriete}
+
+\begin{encadre}
+\centering\small\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}
+\begin{tabular}{|c|c||c|c||c|c|}\hline
+\rowcolor{bxmain!12}\textbf{العدد} & \textbf{مربّعه} & \textbf{العدد} & \textbf{مربّعه} & \textbf{العدد} & \textbf{مربّعه} \\\hline
+1 & 1 & 11 & 121 & 21 & 441 \\\hline
+2 & 4 & 12 & 144 & 22 & 484 \\\hline
+3 & 9 & 13 & 169 & 23 & 529 \\\hline
+4 & 16 & 14 & 196 & 24 & 576 \\\hline
+5 & 25 & 15 & 225 & 25 & 625 \\\hline
+6 & 36 & 16 & 256 & 26 & 676 \\\hline
+7 & 49 & 17 & 289 & 27 & 729 \\\hline
+8 & 64 & 18 & 324 & 28 & 784 \\\hline
+9 & 81 & 19 & 361 & 29 & 841 \\\hline
+10 & 100 & 20 & 400 & 30 & 900 \\\hline
+\end{tabular}
+\end{encadre}
+
+%% =====================================================================
+%%  القسم 2: مخطط تحليل عبارة جبرية
+%% =====================================================================
+\newpage
+\partie{مخطّط تحليل عبارة جبرية على شكل جداء عاملين}
+
+\begin{center}
+\begin{LTR}
+\begin{adjustbox}{max width=\linewidth,max totalheight=0.82\textheight}
+\begin{tikzpicture}[
+  >=Stealth,
+  rootbox/.style={draw=bxmain,fill=bxmain!8,rounded corners=5pt,line width=1.1pt,
+    inner sep=6pt,align=center,font=\bfseries\normalsize},
+  branchbox/.style={draw=bxmain,fill=bxsol!10,rounded corners=4pt,line width=1pt,
+    inner sep=5pt,align=center,font=\bfseries\small},
+  idbox/.style={draw=bxsol!80!black,fill=bxsol!8,rounded corners=4pt,line width=0.9pt,
+    inner xsep=8pt,inner ysep=5pt,align=center,font=\small},
+  subbox/.style={draw=purple!70!black,fill=purple!8,rounded corners=4pt,line width=0.9pt,
+    inner xsep=10pt,inner ysep=4pt,align=center,font=\bfseries\small},
+  tanbox/.style={draw=bxaccent!85!black,fill=bxaccent!12,rounded corners=4pt,line width=0.9pt,
+    inner xsep=8pt,inner ysep=4pt,align=center,font=\bfseries\small},
+  exbox/.style={draw=bxpts,fill=white,rounded corners=4pt,line width=0.85pt,
+    inner xsep=6pt,inner ysep=4pt,align=left,font=\footnotesize},
+  conn/.style={draw=bxmain,line width=0.9pt,->},
+  spine/.style={draw=bxmain,line width=0.9pt}
+]
+% الجذر
+\node[rootbox] (root) at (9.0, 22.8)
+  {\RL{\textcolor{bxpts}{تحليل} عبارة جبرية على شكل جداء عاملين من الدرجة الأولى}};
+\draw[spine] (root.south) -- (9.0, 21.95);
+\draw[spine] (3.6, 21.95) -- (14.2, 21.95);
+
+% الفرع الأيسر: المتطابقات الشهيرة
+\node[branchbox] (b_id) at (3.6, 21.05) {\RL{المتطابقات الشهيرة}};
+\draw[conn] (3.6, 21.95) -- (b_id.north);
+\draw[spine] (b_id.east) -- (7.45, 21.05) -- (7.45, 10.8);
+
+\node[idbox,minimum width=5.8cm] (id1) at (3.45, 19.8)
+  {$a^2 + b^2 + 2ab = (a+b)^2$};
+\draw[conn] (7.45, 19.8) -- (id1.east);
+
+\node[exbox,minimum width=5.8cm] (exE) at (3.45, 17.7) {%
+  $E = 9x^2 + 12x + 4$\\[2pt]
+  $E = (\colorbox{yellow!65}{\ensuremath{3x}})^2 + (\colorbox{cyan!25}{\ensuremath{2}})^2 + 2(\colorbox{yellow!65}{\ensuremath{3x}})(\colorbox{cyan!25}{\ensuremath{2}})$\\[2pt]
+  $E = (3x + 2)^2$
+};
+\draw[conn] (id1.south) -- (exE.north);
+
+\node[idbox,minimum width=5.8cm] (id2) at (3.45, 15.3)
+  {$a^2 + b^2 - 2ab = (a-b)^2$};
+\draw[conn] (7.45, 15.3) -- (id2.east);
+
+\node[exbox,minimum width=5.8cm] (exF) at (3.45, 13.2) {%
+  $F = 9x^2 - 12x + 4$\\[2pt]
+  $F = (\colorbox{yellow!65}{\ensuremath{3x}})^2 + (\colorbox{cyan!25}{\ensuremath{2}})^2 - 2(\colorbox{yellow!65}{\ensuremath{3x}})(\colorbox{cyan!25}{\ensuremath{2}})$\\[2pt]
+  $F = (3x - 2)^2$
+};
+\draw[conn] (id2.south) -- (exF.north);
+
+\node[idbox,minimum width=5.8cm] (id3) at (3.45, 10.8)
+  {$a^2 - b^2 = (a+b)(a-b)$};
+\draw[conn] (7.45, 10.8) -- (id3.east);
+\draw[spine] (id3.south east) -- (7.05, 10.4) -- (7.05, 1.55);
+
+\node[exbox,minimum width=6.1cm] (exG) at (3.3, 9.25) {%
+  $G = 16x^2 - 49$\\[1pt]
+  $G = (4x)^2 - (7)^2$\\[1pt]
+  $G = (4x + 7)(4x - 7)$
+};
+\draw[conn] (7.05, 9.25) -- (exG.east);
+
+\node[exbox,minimum width=6.1cm] (exH) at (3.3, 7.15) {%
+  $H = (x - 5)^2 - 49 = (x - 5)^2 - (7)^2$\\[1pt]
+  $H = [(x - 5) + 7][(x - 5) - 7]$\\[1pt]
+  $H = (x - 5 + 7)(x - 5 - 7) = (x + 2)(x - 12)$
+};
+\draw[conn] (7.05, 7.15) -- (exH.east);
+
+\node[exbox,minimum width=6.1cm] (exM) at (3.3, 4.75) {%
+  $M = (x - 5)^2 - (2x + 1)^2$\\[1pt]
+  $M = [(x - 5) + (2x + 1)][(x - 5) - (2x + 1)]$\\[1pt]
+  $M = (x - 5 + 2x + 1)(x - 5 - 2x - 1)$\\[1pt]
+  $M = (3x - 4)(-x - 6)$
+};
+\draw[conn] (7.05, 4.75) -- (exM.east);
+
+\node[exbox,minimum width=6.1cm] (exN) at (3.3, 1.55) {%
+  $N = 4(x - 5)^2 - 9(x + 1)^2$\\[1pt]
+  $N = 2^2(x - 5)^2 - 3^2(x + 1)^2$\\[1pt]
+  $N = (2(x - 5))^2 - (3(x + 1))^2$\\[1pt]
+  $N = (2x - 10)^2 - (3x + 3)^2$\\[1pt]
+  $N = [(2x - 10) + (3x + 3)][(2x - 10) - (3x + 3)]$\\[1pt]
+  $N = (2x - 10 + 3x + 3)(2x - 10 - 3x - 3)$\\[1pt]
+  $N = (5x - 7)(-x - 13)$
+};
+\draw[conn] (7.05, 1.55) -- (exN.east);
+
+% الفرع الأيمن: استخرج العامل المشترك
+\node[branchbox] (b_cf) at (14.2, 21.05) {\RL{استخرج العامل المشترك}};
+\draw[conn] (14.2, 21.95) -- (b_cf.north);
+\draw[spine] (b_cf.east) -- (18.0, 21.05) -- (18.0, 16.55);
+
+\node[idbox,minimum width=4.8cm] (cf_mono) at (14.2, 19.8) {\RL{\bfseries وحيد حد}};
+\draw[conn] (18.0, 19.8) -- (cf_mono.east);
+\node[exbox,minimum width=5.6cm,align=center] (exMono) at (14.2, 18.25) {%
+  $42x^2 - 24x = 6x(7x - 4)$
+};
+\draw[conn] (cf_mono.south) -- (exMono.north);
+
+\node[idbox,minimum width=4.8cm] (cf_bi) at (14.2, 16.55) {\RL{\bfseries ثنائي حد}};
+\draw[conn] (18.0, 16.55) -- (cf_bi.east);
+\draw[spine] (cf_bi.south east) -- (17.5, 16.15) -- (17.5, 10.6);
+
+\node[subbox,minimum width=4.2cm] (cf_vis) at (13.3, 15.1) {\RL{ظاهر}};
+\draw[conn] (17.5, 15.1) -- (cf_vis.east);
+\node[exbox,minimum width=6.6cm] (exA) at (13.3, 12.95) {%
+  $A = \colorbox{yellow!65}{\ensuremath{(2x+1)}}(x+3) - \colorbox{yellow!65}{\ensuremath{(2x+1)}}(7x-5)$\\[1pt]
+  $A = (2x+1)[(x+3) - (7x-5)]$\\[1pt]
+  $A = (2x+1)(x+3-7x+5)$\\[1pt]
+  $A = (2x+1)(-6x+8)$
+};
+\draw[conn] (cf_vis.south) -- (exA.north);
+
+\node[subbox,minimum width=4.2cm] (cf_hid) at (13.3, 10.6) {\RL{مخفي}};
+\draw[conn] (17.5, 10.6) -- (cf_hid.east);
+\draw[spine] (cf_hid.south east) -- (17.35, 10.2) -- (17.35, 4.25);
+
+\node[tanbox,minimum width=4.4cm] (cf_mul) at (13.0, 9.2) {\RL{بالمضاعفات}};
+\draw[conn] (17.35, 9.2) -- (cf_mul.east);
+\node[exbox,minimum width=6.8cm] (exB) at (13.0, 6.9) {%
+  $B = (8x+4)(x+3) - (2x+1)(7x-5)$\\[1pt]
+  $B = 4\colorbox{yellow!65}{\ensuremath{(2x+1)}}(x+3) - \colorbox{yellow!65}{\ensuremath{(2x+1)}}(7x-5)$\\[1pt]
+  $B = (2x+1)[4(x+3) - (7x-5)]$\\[1pt]
+  $B = (2x+1)(4x+12-7x+5)$\\[1pt]
+  $B = (2x+1)(-3x+17)$
+};
+\draw[conn] (cf_mul.south) -- (exB.north);
+
+\node[tanbox,minimum width=4.4cm] (cf_id) at (13.0, 4.25) {\RL{بالمتطابقات الشهيرة}};
+\draw[conn] (17.35, 4.25) -- (cf_id.east);
+\node[exbox,minimum width=6.8cm] (exC) at (13.0, 1.65) {%
+  $C = (2x+1)(x+3) + x^2 - 9$\\[1pt]
+  $C = (2x+1)(x+3) + x^2 - 3^2$\\[1pt]
+  $C = (2x+1)\colorbox{yellow!65}{\ensuremath{(x+3)}} + \colorbox{yellow!65}{\ensuremath{(x+3)}}(x-3)$\\[1pt]
+  $C = (x+3)[(2x+1) + (x-3)]$\\[1pt]
+  $C = (x+3)(2x+1+x-3) = (x+3)(3x-2)$
+};
+\draw[conn] (cf_id.south) -- (exC.north);
+\end{tikzpicture}
+\end{adjustbox}
+\end{LTR}
+\end{center}
+
+%% =====================================================================
+%%  القسم 3: قوانين المحيط والمساحة والحجم
+%% =====================================================================
+\newpage
+\partie{قوانين المحيط والمساحة والحجم (الأشكال والمجسمات)}
+
+\souspartie{أولاً: الأشكال الهندسية المستوية}
+
+\begin{encadre}
+\cotecote{0.66}{{\bfseries\color{bxpts}1. محيط ومساحة المربع:}\par\vspace{2pt}
+$P = a \times 4$\qquad\qquad $S = a \times a = a^2$}{%
+\begin{LTR}\begin{tikzpicture}[scale=0.64]
+  \filldraw[fill=bxaccent!25,draw=black,line width=0.7pt] (0,0) rectangle (1.6,1.6);
+  \draw (1.6,0.22)--(1.38,0.22)--(1.38,0);
+  \draw[line width=0.7pt] (0.8,-0.09)--(0.8,0.09) (0.8,1.51)--(0.8,1.69);
+  \draw[line width=0.7pt] (-0.09,0.8)--(0.09,0.8) (1.51,0.8)--(1.69,0.8);
+  \node[right,font=\footnotesize] at (1.6,0.8) {$a$};
+\end{tikzpicture}\end{LTR}}
+\end{encadre}
+
+\begin{encadre}
+\cotecote{0.66}{{\bfseries\color{bxpts}2. محيط ومساحة المستطيل:}\par\vspace{2pt}
+$P = (a + b) \times 2$\qquad\qquad $S = a \times b$}{%
+\begin{LTR}\begin{tikzpicture}[scale=0.64]
+  \filldraw[fill=bxaccent!25,draw=black,line width=0.7pt] (0,0) rectangle (2.3,1.3);
+  \draw (2.3,0.22)--(2.08,0.22)--(2.08,0);
+  \draw (0,0.65) ++(-0.08,0) -- ++(0.16,0);
+  \draw (2.3,0.65) ++(-0.08,0) -- ++(0.16,0);
+  \draw (1.10,1.22)--(1.10,1.38) (1.20,1.22)--(1.20,1.38);
+  \draw (1.10,-0.08)--(1.10,0.08) (1.20,-0.08)--(1.20,0.08);
+  \node[right,font=\footnotesize] at (2.3,0.65) {$a$};
+  \node[below,font=\footnotesize] at (1.15,0) {$b$};
+\end{tikzpicture}\end{LTR}}
+\end{encadre}
+
+\begin{encadre}
+\cotecote{0.66}{{\bfseries\color{bxpts}3. محيط ومساحة المثلث:}\par\vspace{2pt}
+$P = a + b + c$\qquad\qquad $S = \dfrac{a \times h}{2}$}{%
+\begin{LTR}\begin{tikzpicture}[scale=0.64]
+  \filldraw[fill=bxaccent!25,draw=black,line width=0.7pt] (0,0) -- (2.5,0) -- (1.6,1.45) -- cycle;
+  \draw[dashed,line width=0.6pt] (1.6,1.45) -- (1.6,0);
+  \draw (1.6,0.20)--(1.80,0.20)--(1.80,0);
+  \node[below,font=\footnotesize] at (1.25,0) {$a$};
+  \node[above left,font=\footnotesize] at (0.8,0.72) {$b$};
+  \node[above right,font=\footnotesize] at (2.05,0.72) {$c$};
+  \node[left,font=\footnotesize] at (1.6,0.72) {$h$};
+\end{tikzpicture}\end{LTR}}
+\end{encadre}
+
+\begin{encadre}
+\cotecote{0.66}{{\bfseries\color{bxpts}4. محيط ومساحة المثلث القائم:}\par\vspace{2pt}
+$P = a + b + c$\qquad\qquad $S = \dfrac{a \times b}{2}$}{%
+\begin{LTR}\begin{tikzpicture}[scale=0.64]
+  \filldraw[fill=bxaccent!25,draw=black,line width=0.7pt] (0,0) -- (2.3,0) -- (0,1.4) -- cycle;
+  \draw (0,0.22)--(0.22,0.22)--(0.22,0);
+  \node[below,font=\footnotesize] at (1.15,0) {$a$};
+  \node[left,font=\footnotesize] at (0,0.7) {$b$};
+  \node[above right,font=\footnotesize] at (1.15,0.7) {$c$};
+\end{tikzpicture}\end{LTR}}
+\end{encadre}
+
+\begin{encadre}
+\cotecote{0.66}{{\bfseries\color{bxpts}5. محيط ومساحة متوازي الأضلاع:}\par\vspace{2pt}
+$P = (a + b) \times 2$\qquad\qquad $S = a \times h$}{%
+\begin{LTR}\begin{tikzpicture}[scale=0.64]
+  \filldraw[fill=bxaccent!25,draw=black,line width=0.7pt] (0,0) -- (2.1,0) -- (2.65,1.3) -- (0.55,1.3) -- cycle;
+  \draw[dashed,line width=0.6pt] (0.55,1.3) -- (0.55,0);
+  \draw (0.55,0.20)--(0.75,0.20)--(0.75,0);
+  \node[below,font=\footnotesize] at (1.05,0) {$a$};
+  \node[right,font=\footnotesize] at (2.38,0.65) {$b$};
+  \node[right,font=\footnotesize] at (0.55,0.65) {$h$};
+\end{tikzpicture}\end{LTR}}
+\end{encadre}
+
+\begin{encadre}
+\cotecote{0.66}{{\bfseries\color{bxpts}6. محيط ومساحة شبه المنحرف:}\par\vspace{2pt}
+$P = a + b + c + d$\qquad\qquad $S = \dfrac{(a + c) \times h}{2}$}{%
+\begin{LTR}\begin{tikzpicture}[scale=0.64]
+  \filldraw[fill=bxaccent!25,draw=black,line width=0.7pt] (0,0) -- (2.6,0) -- (2.0,1.3) -- (0.55,1.3) -- cycle;
+  \draw[dashed,line width=0.6pt] (0.55,1.3) -- (0.55,0);
+  \draw (0.55,0.20)--(0.75,0.20)--(0.75,0);
+  \node[below,font=\footnotesize] at (1.3,0) {$a$};
+  \node[above,font=\footnotesize] at (1.275,1.3) {$c$};
+  \node[right,font=\footnotesize] at (2.3,0.65) {$b$};
+  \node[left,font=\footnotesize] at (0.27,0.65) {$d$};
+  \node[right,font=\footnotesize] at (0.55,0.65) {$h$};
+\end{tikzpicture}\end{LTR}}
+\end{encadre}
+
+\begin{encadre}
+\cotecote{0.66}{{\bfseries\color{bxpts}7. محيط الدائرة ومساحة القرص:}\par\vspace{2pt}
+$P = 2\pi R$\qquad\qquad $S = \pi \times R^2$}{%
+\begin{LTR}\begin{tikzpicture}[scale=0.64]
+  \filldraw[fill=bxaccent!25,draw=black,line width=0.7pt] (0,0) circle (0.88);
+  \draw[dashed,line width=0.6pt] (0,0) -- (0.88,0);
+  \draw (-0.06,-0.06)--(0.06,0.06) (-0.06,0.06)--(0.06,-0.06);
+  \node[above,font=\footnotesize] at (0.44,0) {$R$};
+\end{tikzpicture}\end{LTR}}
+\end{encadre}
+
+\begin{encadre}
+\cotecote{0.66}{{\bfseries\color{bxpts}8. محيط ومساحة المعين:}\par\vspace{2pt}
+$P = a \times 4$\qquad\qquad $S = \dfrac{D \times d}{2}$}{%
+\begin{LTR}\begin{tikzpicture}[scale=0.64]
+  \filldraw[fill=bxaccent!25,draw=black,line width=0.7pt] (0,0) -- (1.3,0.75) -- (0,1.5) -- (-1.3,0.75) -- cycle;
+  \draw[dashed,line width=0.55pt] (-1.3,0.75) -- (1.3,0.75) (0,0) -- (0,1.5);
+  \draw (0,0.93)--(0.18,0.93)--(0.18,0.75);
+  \draw[dashed,<->,>=Stealth,line width=0.5pt] (-1.3,1.72) -- (1.3,1.72) node[midway,above,font=\scriptsize] {$D$};
+  \draw[dashed,<->,>=Stealth,line width=0.5pt] (-1.58,0) -- (-1.58,1.5) node[midway,left,font=\scriptsize] {$d$};
+  \node[above right,font=\footnotesize] at (0.65,1.12) {$a$};
+\end{tikzpicture}\end{LTR}}
+\end{encadre}
+
+\begin{encadre}
+\cotecote{0.66}{{\bfseries\color{bxpts}9. محيط ومساحة المضلع المنتظم:}\par\vspace{2pt}
+$P = a \times n$ ($n$: عدد الأضلاع)\qquad $S = n \times \left(\dfrac{a \times h}{2}\right)$}{%
+\begin{LTR}\begin{tikzpicture}[scale=0.64]
+  \coordinate (O) at (0,0);
+  \foreach \k in {1,...,5}{\coordinate (V\k) at ({90+72*(\k-1)}:0.98);}
+  \filldraw[fill=bxaccent!25,draw=black,line width=0.7pt] (V1)--(V2)--(V3)--(V4)--(V5)--cycle;
+  \foreach \k in {1,...,5}{\draw[dashed,line width=0.5pt] (O)--(V\k);}
+  \coordinate (M) at ($(V3)!0.5!(V4)$);
+  \draw[dashed,line width=0.6pt] (O)--(M);
+  \draw ($(M)+(0,0.16)$) -- ($(M)+(0.16,0.16)$) -- ($(M)+(0.16,0)$);
+  \fill (O) circle (1.2pt);
+  \node[left,inner sep=1.2pt,font=\scriptsize] at ($(O)!0.62!(M)$) {$h$};
+  \draw[dashed,<->,>=Stealth,line width=0.5pt] ($(V3)+(0,-0.22)$) -- ($(V4)+(0,-0.22)$) node[midway,below,font=\scriptsize] {$a$};
+\end{tikzpicture}\end{LTR}}
+\end{encadre}
+
+\souspartie{ثانياً: المجسمات الهندسية في الفضاء}
+
+\begin{encadre}
+\cotecote{0.66}{{\bfseries\color{bxpts}10. مساحة وحجم المكعب:}\par\vspace{2pt}
+\small$\bullet$ القاعدة: \textbf{مربع} \ ($B = a^2$)\qquad $\bullet$ الجانبية: $A = 4B$ \quad الكلية: $S = 6B$\par
+$\bullet$ الحجم: $V = a \times a \times a = a^3$}{%
+\begin{LTR}\begin{tikzpicture}[scale=0.62]
+  \fill[bxaccent!25] (0,0) -- (1.4,0) -- (1.9,0.5) -- (1.9,1.9) -- (0.5,1.9) -- (0,1.4) -- cycle;
+  \draw[line width=0.7pt] (0,0) rectangle (1.4,1.4);
+  \draw[line width=0.7pt] (0,1.4)--(0.5,1.9)--(1.9,1.9)--(1.4,1.4) (1.4,0)--(1.9,0.5)--(1.9,1.9);
+  \draw[dashed,line width=0.55pt] (0,0)--(0.5,0.5)--(1.9,0.5) (0.5,0.5)--(0.5,1.9);
+  \node[below,font=\footnotesize] at (0.7,0) {$a$};
+\end{tikzpicture}\end{LTR}}
+\end{encadre}
+
+\begin{encadre}
+\cotecote{0.66}{{\bfseries\color{bxpts}11. مساحة وحجم متوازي المستطيلات:}\par\vspace{2pt}
+\small$\bullet$ القاعدة: \textbf{مستطيل} \ ($B = a \times b$)\par
+$\bullet$ الجانبية: $A = P \times h$ \quad الكلية: $S = A + 2B$\quad $\bullet$ الحجم: $V = B \times h$}{%
+\begin{LTR}\begin{tikzpicture}[scale=0.62]
+  \fill[bxaccent!25] (0,0) -- (1.8,0) -- (2.35,0.55) -- (2.35,1.7) -- (0.55,1.7) -- (0,1.15) -- cycle;
+  \draw[line width=0.7pt] (0,0) rectangle (1.8,1.15);
+  \draw[line width=0.7pt] (0,1.15)--(0.55,1.7)--(2.35,1.7)--(1.8,1.15) (1.8,0)--(2.35,0.55)--(2.35,1.7);
+  \draw[dashed,line width=0.55pt] (0,0)--(0.55,0.55)--(2.35,0.55) (0.55,0.55)--(0.55,1.7);
+  \draw[dashed,<->,>=Stealth,line width=0.5pt] (-0.28,0) -- (-0.28,1.15) node[midway,left,font=\scriptsize] {$h$};
+  \node[below,font=\footnotesize] at (0.9,0) {$a$};
+  \node[below right,font=\footnotesize] at (2.08,0.28) {$b$};
+\end{tikzpicture}\end{LTR}}
+\end{encadre}
+
+\begin{encadre}
+\cotecote{0.66}{{\bfseries\color{bxpts}12. مساحة وحجم أسطوانة الدوران:}\par\vspace{2pt}
+\small$\bullet$ القاعدة: \textbf{قرص} \ ($B = \pi R^2$)\par
+$\bullet$ الجانبية: $A = P \times h$ \quad الكلية: $S = A + 2B$\quad $\bullet$ الحجم: $V = B \times h$}{%
+\begin{LTR}\begin{tikzpicture}[scale=0.62]
+  \fill[bxaccent!25] (-0.95,0) arc (180:360:0.95 and 0.3) -- (0.95,1.65) arc (0:180:0.95 and 0.3) -- cycle;
+  \draw[line width=0.7pt] (0,1.65) ellipse (0.95 and 0.3);
+  \draw[line width=0.7pt] (-0.95,0) -- (-0.95,1.65) (0.95,0) -- (0.95,1.65);
+  \draw[line width=0.7pt] (-0.95,0) arc (180:360:0.95 and 0.3);
+  \draw[dashed,line width=0.55pt] (-0.95,0) arc (180:0:0.95 and 0.3);
+  \draw[dashed,line width=0.55pt] (0,0) -- (0.95,0);
+  \draw (-0.05,-0.05)--(0.05,0.05) (-0.05,0.05)--(0.05,-0.05);
+  \node[above,font=\scriptsize] at (0.48,0) {$R$};
+  \draw[dashed,<->,>=Stealth,line width=0.5pt] (-1.25,0) -- (-1.25,1.65) node[midway,left,font=\scriptsize] {$h$};
+\end{tikzpicture}\end{LTR}}
+\end{encadre}
+
+\begin{encadre}
+\cotecote{0.66}{{\bfseries\color{bxpts}13. مساحة وحجم الموشور القائم:}\par\vspace{2pt}
+\small$\bullet$ القاعدة: \textbf{مضلع} ($B$ حسب شكل القاعدة)\par
+$\bullet$ الجانبية: $A = P \times h$ \quad الكلية: $S = A + 2B$\quad $\bullet$ الحجم: $V = B \times h$}{%
+\begin{LTR}\begin{tikzpicture}[scale=0.62]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (1.05,-0.45);
+  \coordinate (C) at (2.1,0.15);
+  \coordinate (Ap) at (0,1.55);
+  \coordinate (Bp) at (1.05,1.10);
+  \coordinate (Cp) at (2.1,1.70);
+  \fill[bxaccent!25] (A) -- (B) -- (C) -- (Cp) -- (Ap) -- cycle;
+  \draw[line width=0.7pt] (Ap)--(Bp)--(Cp)--cycle;
+  \draw[line width=0.7pt] (Ap)--(A)--(B)--(C)--(Cp) (B)--(Bp);
+  \draw[dashed,line width=0.55pt] (A)--(C);
+  \draw[dashed,<->,>=Stealth,line width=0.5pt] (-0.28,0) -- (-0.28,1.55) node[midway,left,font=\scriptsize] {$h$};
+\end{tikzpicture}\end{LTR}}
+\end{encadre}
+
+\begin{encadre}
+\cotecote{0.66}{{\bfseries\color{bxpts}14. مساحة وحجم الهرم:}\par\vspace{2pt}
+\small$\bullet$ القاعدة: \textbf{مضلع}\qquad $\bullet$ الجانبية: $A = n \times (\text{\RL{مساحة وجه واحد}})$\par
+$\bullet$ الكلية: $S = A + B$\qquad $\bullet$ الحجم: $V = \dfrac{1}{3} \times B \times h$}{%
+\begin{LTR}\begin{tikzpicture}[scale=0.62]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (1.9,0);
+  \coordinate (C) at (2.5,0.55);
+  \coordinate (D) at (0.6,0.55);
+  \coordinate (S) at (1.25,2.15);
+  \coordinate (H) at (1.25,0.275);
+  \fill[bxaccent!25] (A)--(B)--(C)--(S)--cycle;
+  \draw[line width=0.7pt] (A)--(B)--(C)--(S)--cycle (B)--(S);
+  \draw[dashed,line width=0.55pt] (A)--(D)--(C) (D)--(S) (A)--(C) (B)--(D) (S)--(H);
+  \draw (1.25,0.45)--(1.43,0.45)--(1.43,0.275);
+  \node[left,inner sep=1.5pt,font=\scriptsize] at (1.25,0.80) {$h$};
+\end{tikzpicture}\end{LTR}}
+\end{encadre}
+
+\begin{encadre}
+\cotecote{0.66}{{\bfseries\color{bxpts}15. مساحة وحجم المخروط الدوراني:}\par\vspace{2pt}
+\small$\bullet$ القاعدة: \textbf{قرص} ($B=\pi R^2$)\qquad $\bullet$ الجانبية: $A = \dfrac{P \times \text{\RL{المولد}}}{2}$\par
+$\bullet$ الكلية: $S = A + B$\qquad $\bullet$ الحجم: $V = \dfrac{1}{3} \times B \times h$}{%
+\begin{LTR}\begin{tikzpicture}[scale=0.62]
+  \fill[bxaccent!25] (-1.0,0) arc (180:360:1.0 and 0.32) -- (0,2.0) -- cycle;
+  \draw[line width=0.7pt] (-1.0,0) -- (0,2.0) -- (1.0,0);
+  \draw[line width=0.7pt] (-1.0,0) arc (180:360:1.0 and 0.32);
+  \draw[dashed,line width=0.55pt] (-1.0,0) arc (180:0:1.0 and 0.32);
+  \draw[dashed,line width=0.55pt] (0,2.0) -- (0,0) -- (1.0,0);
+  \draw (0,0.18)--(0.18,0.18)--(0.18,0);
+  \node[left,font=\scriptsize] at (0,1.0) {$h$};
+  \node[below,font=\scriptsize] at (0.5,0) {$R$};
+  \draw[<-,>=Stealth,line width=0.5pt] (0.52,1.0) -- (1.25,1.25) node[right,font=\scriptsize] {\RL{المولد}};
+\end{tikzpicture}\end{LTR}}
+\end{encadre}
+
+\begin{encadre}
+\cotecote{0.66}{{\bfseries\color{bxpts}16. مساحة الكرة وحجم الجُلّة:}\par\vspace{2pt}
+\small$\bullet$ المساحة الكلية: $S = 4\pi \times R^2$\qquad\qquad
+$\bullet$ الحجم: $V = \dfrac{4}{3} \times \pi \times R^3$}{%
+\begin{LTR}\begin{tikzpicture}[scale=0.62]
+  \shade[ball color=bxaccent!55!yellow!45] (0,0) circle (0.95);
+  \draw[line width=0.7pt] (0,0) circle (0.95);
+  \draw[line width=0.6pt] (-0.95,0) arc (180:360:0.95 and 0.31);
+  \draw[dashed,line width=0.55pt] (-0.95,0) arc (180:0:0.95 and 0.31);
+  \draw[dashed,line width=0.55pt] (0,0) -- (0.95,0);
+  \draw (-0.05,-0.05)--(0.05,0.05) (-0.05,0.05)--(0.05,-0.05);
+  \node[above,yshift=2pt,font=\scriptsize] at (0.48,0) {$R$};
+\end{tikzpicture}\end{LTR}}
+\end{encadre}
+
+\finsujet
+\end{document}

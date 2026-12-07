@@ -1,0 +1,22 @@
+{
+  "lang": "ar",
+  "difficulty": 4,
+  "design": "moderne",
+  "duration": "ساعة",
+  "id": "3as-studio-fard-ruqat-al-istidlal",
+  "title": "فرض الفصل الأول — رقعة الاستدلال: الاستمرارية والنقطة الصامدة",
+  "level": "3AS",
+  "stream": "رياضيات",
+  "term": 1,
+  "type": "فرض",
+  "chapters": [
+    "النهايات والاستمرارية",
+    "الاشتقاقية ودراسة الدوال"
+  ],
+  "summary": "بهوية رقعة شطرنج تُقرأ بالأبيض والأسود: دالة بأجزاء تُضبط بوسيطين، وجود نقطة صامدة ووحدانيتها بمثال مضاد، ومتتالية جذور المعادلة x^n+x-1=0 بتخمين من الرسم وحصر ونهاية ودراسة حسب شفعية n.",
+  "open": true,
+  "main": "sujet.tex",
+  "engine": "xelatex",
+  "reviewed": true,
+  "corrigeToggle": "\\def\\BayanSol{1}"
+}

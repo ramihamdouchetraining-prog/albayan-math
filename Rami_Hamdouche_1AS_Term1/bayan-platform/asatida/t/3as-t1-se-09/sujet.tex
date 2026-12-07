@@ -1,0 +1,185 @@
+\documentclass[colonnes]{bayan-exam}
+\theme[E11D48]{0F766E}
+\etablissement{ثانوية .........................}
+\enseignant{الأستاذ(ة) .........................}
+\anneescolaire{2026/2025}
+\niveau{3 علوم تجريبية}
+\duree{ساعتان}
+\titre{اختبار الفصل الأول في الرياضيات — الموضوع الأول}
+
+\begin{document}
+\newgeometry{top=1.2cm,bottom=1.5cm,left=1.25cm,right=1.25cm,footskip=0.75cm,headheight=14pt,headsep=7pt}
+\makeatletter
+\setlength\columnsep{6.5mm}\setlength\columnseprule{0.6pt}
+\def\columnseprulecolor{\color{bxaccent!75}}
+\AddToHook{shipout/background}{\put(0,0){\begin{tikzpicture}[remember picture,overlay]
+  \draw[bxmain,line width=1.1pt] ([xshift=0.85cm,yshift=-1.3cm]current page.north west) |- ([xshift=1.3cm,yshift=-0.85cm]current page.north west);
+  \draw[bxmain,line width=1.1pt] ([xshift=-0.85cm,yshift=-1.3cm]current page.north east) |- ([xshift=-1.3cm,yshift=-0.85cm]current page.north east);
+  \draw[bxaccent,line width=0.9pt] ([xshift=0.85cm,yshift=1.3cm]current page.south west) |- ([xshift=1.3cm,yshift=0.85cm]current page.south west);
+  \draw[bxaccent,line width=0.9pt] ([xshift=-0.85cm,yshift=1.3cm]current page.south east) |- ([xshift=-1.3cm,yshift=0.85cm]current page.south east);
+\end{tikzpicture}}}
+\def\bx@entete@classique{%
+  \begin{tcolorbox}[enhanced,colback=bxmain!7,frame hidden,sharp corners,left=2mm,right=2mm,top=1mm,bottom=1mm,
+      borderline north={2pt}{0pt}{bxmain},borderline south={1pt}{0pt}{bxaccent}]
+    {\footnotesize\color{bxmain}\bfseries\bx@republique\hfill\bx@ministere}\par\vspace{1.5pt}
+    {\centering\large\bfseries\color{bxmain}\bx@fulltitle\par}\vspace{2pt}
+    \renewcommand\arraystretch{1.15}\footnotesize
+    \begin{tabularx}{\linewidth}{>{\hsize=1.25\hsize}XX>{\hsize=.75\hsize}X}\bx@inforows{}\end{tabularx}
+  \end{tcolorbox}\vspace{1pt}}
+\def\bx@exotitle#1#2{%
+  \leavevmode\tikz[baseline=(n.base)]\node[fill=bxmain,text=white,rounded corners=1.2mm,inner xsep=4.5pt,inner ysep=1.8pt,
+    font=\small\bfseries](n){\bx@RL{\bx@lblexo\ \bx@ordinal{\value{bxexo}}}};%
+  \IfValueT{#1}{\IfStrEq{#1}{}{}{\ \tikz[baseline=(p.base)]\node[draw=bxaccent,fill=bxaccent!12,line width=0.6pt,
+    text=bxmain,rounded corners=1.2mm,inner xsep=3.5pt,inner ysep=1.4pt,font=\footnotesize\bfseries](p){\bx@RL{\bx@pts{#1}}};}}%
+  \IfValueT{#2}{\ {\color{bxmain}\bfseries\small #2}}%
+  \par\nopagebreak\vspace{1.5pt}{\color{bxmain!35}\hrule height 0.6pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\color{bxmain}\bx@titre\ — \bx@niveau\fi}
+\renewcommand\headrule{\ifnum\value{page}>1 {\color{bxaccent}\hrule height 0.5pt}\fi}
+\makeatother
+\entete
+
+\begin{exercice}[4][متتالية تراجعية ومتتالية هندسية]
+$(u_n)$ متتالية عددية معرّفة على $\N$ بـ: \ $u_0=1$، ومن أجل كل $n\in\N$: \ $u_{n+1}=\dfrac{4u_n+3}{u_n+2}$.
+\begin{questions}
+  \item احسب $u_1$ و $u_2$.
+  \item برهن بالتراجع أنه من أجل كل $n\in\N$: \ $1 \leqslant u_n < 3$.
+  \item ادرس اتجاه تغيّر المتتالية $(u_n)$.
+  \item نضع من أجل كل $n\in\N$: \ $v_n=\dfrac{u_n-3}{u_n+1}$.
+    \begin{harfs}
+      \item بيّن أن $(v_n)$ متتالية هندسية أساسها $q=\dfrac{1}{5}$، ثم اكتب $v_n$ بدلالة $n$.
+      \item استنتج عبارة $u_n$ بدلالة $n$، ثم احسب $\lim\limits_{n\to +\infty} u_n$.
+    \end{harfs}
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $u_1=\dfrac{4(1)+3}{1+2}=\dfrac{7}{3}$، و $u_2=\dfrac{4(7/3)+3}{7/3+2}=\dfrac{37}{13}$. \pts{0.5}
+    \item من أجل $n=0$: $1 \leqslant u_0 = 1 < 3$ محققة. نفرض $1 \leqslant u_n < 3$. لدينا $u_{n+1}=4-\dfrac{5}{u_n+2}$، وبما أن $3 \leqslant u_n+2 < 5$ فإن $1 < \dfrac{5}{u_n+2} \leqslant \dfrac{5}{3}$ ومنه $\dfrac{7}{3} \leqslant u_{n+1} < 3$، أي $1 \leqslant u_{n+1} < 3$. إذن الخاصية صحيحة لكل $n\in\N$. \pts{0.75}
+    \item من أجل كل $n\in\N$: \ $u_{n+1}-u_n=\dfrac{4u_n+3-u_n^2-2u_n}{u_n+2}=\dfrac{(3-u_n)(u_n+1)}{u_n+2}>0$ لأن $1 \leqslant u_n < 3$. المتتالية $(u_n)$ متزايدة تماماً. \pts{0.75}
+    \item
+      \begin{harfs}
+        \item $v_{n+1}=\dfrac{\frac{4u_n+3}{u_n+2}-3}{\frac{4u_n+3}{u_n+2}+1}=\dfrac{u_n-3}{5u_n+5}=\dfrac{1}{5}v_n$. حدّها الأول $v_0=\dfrac{1-3}{1+1}=-1$، ومنه $v_n=-\left(\dfrac{1}{5}\right)^n$. \pts{1.25}
+        \item من $v_n=\dfrac{u_n-3}{u_n+1}$ نجد $u_n=\dfrac{3+v_n}{1-v_n}=\dfrac{3-\left(\frac{1}{5}\right)^n}{1+\left(\frac{1}{5}\right)^n}$. وبما أن $\lim\limits_{n\to +\infty}\left(\dfrac{1}{5}\right)^n=0$ فإن $\lim\limits_{n\to +\infty}u_n=3$. \pts{0.75}
+      \end{harfs}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][قراءة جدول تغيرات الدالة المشتقة]
+$f$ دالة معرّفة وقابلة للاشتقاق مرتين على $\R$. يبيّن الجدول الآتي تغيّرات دالتها المشتقة $f'$، علماً أن $f'(-1)=0$:
+\begin{figltr}
+\begin{tikzpicture}[scale=0.80,font=\scriptsize]
+  \tkzTabInit[lgt=1.15,espcl=1.7]{$x$/0.7,$f'(x)$/1.4}{$-\infty$,$1$,$+\infty$}
+  \tkzTabVar{-/$-\infty$,+/$2$,-/$0$}
+\end{tikzpicture}
+\end{figltr}
+\begin{questions}
+  \item عيّن إشارة $f'(x)$ على $\R$، ثم استنتج اتجاه تغيّر الدالة $f$.
+  \item استنتج أن الدالة $f$ تقبل قيمة حدية محلية، محدّداً نوعها وفاصلتها.
+  \item بيّن أن المنحنى $(C_f)$ يقبل نقطة انعطاف يُطلب تعيين فاصلتها، مع التعليل.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $f'$ متزايدة تماماً على $]-\infty\,;\,1]$ و $f'(-1)=0$، إذن $f'(x)<0$ على $]-\infty\,;\,-1[$ و $f'(x)>0$ على $]-1\,;\,1]$. وعلى $[1\,;\,+\infty[$ الدالة $f'$ متناقصة تماماً ونهايتها $0$ عند $+\infty$، إذن $f'(x)>0$ على $]-1\,;\,+\infty[$. ومنه $f$ متناقصة تماماً على $]-\infty\,;\,-1]$ ومتزايدة تماماً على $[-1\,;\,+\infty[$. \pts{1}
+    \item بما أن $f'$ تنعدم عند $x=-1$ مغيّرة إشارتها من السالب إلى الموجب، فإن $f$ تقبل قيمة حدية محلية صغرى عند الفاصلة $x=-1$. \pts{1}
+    \item عند $x=1$ تقبل $f'$ قيمة حدية محلية عظمى، أي $f''(1)=0$ مع تغيّر إشارة $f''$ من الموجب إلى السالب حول $1$، ومنه المنحنى $(C_f)$ يقبل نقطة انعطاف فاصلتها $x=1$. \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4][اختيار من متعدد في النهايات والاشتقاق]
+اختر الإجابة الصحيحة الوحيدة في كل حالة مع التعليل:
+\begin{questions}
+  \item $\lim\limits_{x\to +\infty}\left(\sqrt{x^2+4x}-x\right)$ تساوي:\\
+    أ) $0$ \hfill ب) $2$ \hfill ج) $4$
+  \item الدالة $k(x)=x^3+2x+1$ على $[-1\,;\,0]$، المعادلة $k(x)=0$ تقبل في $[-1\,;\,0]$:\\
+    أ) لا حلاً \hfill ب) حلاً وحيداً \hfill ج) حلّين
+  \item المستقيم المقارب المائل لمنحنى الدالة $p(x)=3x-2+\dfrac{5}{x+1}$ بجوار $\pm\infty$ معادلته:\\
+    أ) $y=3x-2$ \hfill ب) $y=3x+5$ \hfill ج) $x=-1$
+  \item إذا كانت $q(x)=\dfrac{x^2+1}{x+1}$ فإن $q'(1)$ يساوي:\\
+    أ) $0$ \hfill ب) $\dfrac{1}{2}$ \hfill ج) $1$
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item ب): بالمرافق $\sqrt{x^2+4x}-x=\dfrac{4x}{\sqrt{x^2+4x}+x}=\dfrac{4}{\sqrt{1+\frac{4}{x}}+1}\xrightarrow[x\to+\infty]{} 2$. \pts{1}
+    \item ب): $k$ مستمرة و $k'(x)=3x^2+2>0$ (متزايدة تماماً)، و $k(-1)=-2<0$ و $k(0)=1>0$، فالحل وحيد بمبرهنة القيم المتوسطة. \pts{1}
+    \item أ): $\lim\limits_{x\to\pm\infty}[p(x)-(3x-2)]=\lim\limits_{x\to\pm\infty}\dfrac{5}{x+1}=0$. \pts{1}
+    \item ب): $q'(x)=\dfrac{2x(x+1)-(x^2+1)}{(x+1)^2}=\dfrac{x^2+2x-1}{(x+1)^2}$، ومنه $q'(1)=\dfrac{2}{4}=\dfrac{1}{2}$. \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[9][دالة مساعدة ودالة ناطقة بمقارب مائل]
+\textbf{الجزء الأول:} نعتبر الدالة $g$ المعرّفة على $\R$ بـ: \ $g(x)=x^3+9x-12$.
+\begin{questions}
+  \item احسب $\lim\limits_{x\to -\infty}g(x)$ و $\lim\limits_{x\to +\infty}g(x)$، ثم ادرس اتجاه تغيّر الدالة $g$.
+  \item بيّن أن المعادلة $g(x)=0$ تقبل حلاً وحيداً $\alpha$ في $\R$، وتحقق أن $1{,}1<\alpha<1{,}2$، ثم استنتج إشارة $g(x)$ على $\R$.
+\end{questions}
+\par\smallskip\noindent\textbf{الجزء الثاني:} نعتبر الدالة $f$ المعرّفة على $\R$ بـ: \ $f(x)=\dfrac{x^3+x^2+9}{x^2+3}$، وليكن $(C_f)$ تمثيلها البياني في معلم متعامد ومتجانس $\repere$.
+\begin{questions}
+  \item تحقق أنه من أجل كل $x\in\R$: \ $f(x)=x+1+\dfrac{6-3x}{x^2+3}$، ثم احسب $\lim\limits_{x\to -\infty}f(x)$ و $\lim\limits_{x\to +\infty}f(x)$.
+  \item
+    \begin{harfs}
+      \item بيّن أنه من أجل كل $x\in\R$: \ $f'(x)=\dfrac{x\,g(x)}{(x^2+3)^2}$.
+      \item استنتج اتجاه تغيّر الدالة $f$ وشكّل جدول تغيّراتها.
+      \item بيّن أن $f(\alpha)=1+\dfrac{9(2-\alpha)}{\alpha^2+3}$، واستنتج حصراً للعدد $f(\alpha)$ (يُؤخذ $f(\alpha)\approx 2{,}74$).
+    \end{harfs}
+  \item بيّن أن المستقيم $(\Delta):\ y=x+1$ مقارب مائل لـ $(C_f)$ بجوار $\pm\infty$، وادرس الوضع النسبي لـ $(C_f)$ بالنسبة إلى $(\Delta)$.
+  \item اكتب معادلة المماس $(T)$ للمنحنى $(C_f)$ عند النقطة ذات الفاصلة $2$.
+  \item ارسم $(\Delta)$ و $(T)$ و $(C_f)$ في المعلم $\repere$.
+  \item ناقش بيانياً حسب قيم الوسيط الحقيقي $m$ عدد حلول المعادلة: \ $f(x)=m$.
+\end{questions}
+\begin{solution}
+  \textbf{الجزء الأول:}
+  \begin{questions}
+    \item $\lim\limits_{-\infty}g=-\infty$ و $\lim\limits_{+\infty}g=+\infty$. $g'(x)=3x^2+9>0$: الدالة $g$ متزايدة تماماً على $\R$. \pts{1}
+    \item $g$ مستمرة ومتزايدة تماماً على $\R$ وتمسح $\R$، و $g(1{,}1)=-0{,}769<0$ و $g(1{,}2)=0{,}528>0$، إذن $\alpha$ وحيد مع $1{,}1<\alpha<1{,}2$. الإشارة: $g(x)<0$ على $]-\infty\,;\,\alpha[$ و $g(x)>0$ على $]\alpha\,;\,+\infty[$. \pts{1.5}
+  \end{questions}
+  \par\noindent\textbf{الجزء الثاني:}
+  \begin{questions}
+    \item $(x+1)(x^2+3)+(6-3x)=x^3+x^2+3x+3+6-3x=x^3+x^2+9$، ومنه المساواة محققة. وعند $\pm\infty$: $\lim\limits_{-\infty}f=-\infty$ و $\lim\limits_{+\infty}f=+\infty$. \pts{1}
+    \item
+      \begin{harfs}
+        \item $f'(x)=1+\dfrac{-3(x^2+3)-2x(6-3x)}{(x^2+3)^2}=\dfrac{x^4+9x^2-12x}{(x^2+3)^2}=\dfrac{x\,g(x)}{(x^2+3)^2}$. \pts{1}
+        \item إشارة $f'(x)$ من إشارة $x\,g(x)$: موجبة على $]-\infty\,;\,0[\cup]\alpha\,;\,+\infty[$ وسالبة على $]0\,;\,\alpha[$. $f(0)=3$.
+        \begin{figltr}
+        \begin{tikzpicture}[scale=0.72,font=\scriptsize]
+          \tkzTabInit[lgt=1.1,espcl=1.45]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.5}{$-\infty$,$0$,$\alpha$,$+\infty$}
+          \tkzTabLine{,+,z,-,z,+,}
+          \tkzTabVar{-/$-\infty$,+/$3$,-/$f(\alpha)$,+/$+\infty$}
+        \end{tikzpicture}
+        \end{figltr}
+        \pts{1}
+        \item بما أن $g(\alpha)=0$ فإن $\alpha^3=12-9\alpha$، ومنه $f(\alpha)=\dfrac{12-9\alpha+\alpha^2+9}{\alpha^2+3}=\dfrac{(\alpha^2+3)+9(2-\alpha)}{\alpha^2+3}=1+\dfrac{9(2-\alpha)}{\alpha^2+3}$. وبما أن $1{,}1<\alpha<1{,}2$ فإن $7{,}2<9(2-\alpha)<8{,}1$ و $4{,}21<\alpha^2+3<4{,}44$، ومنه $2{,}62 < f(\alpha) < 2{,}93$. \pts{0.75}
+      \end{harfs}
+    \item $\lim\limits_{x\to\pm\infty}[f(x)-(x+1)]=\lim\limits_{x\to\pm\infty}\dfrac{3(2-x)}{x^2+3}=0$، إذن $(\Delta):\ y=x+1$ مقارب مائل. الوضع النسبي: $(C_f)$ فوق $(\Delta)$ على $]-\infty\,;\,2[$، يقطعه في $(2\,;\,3)$، وتحته على $]2\,;\,+\infty[$. \pts{1}
+    \item $f(2)=3$ و $f'(2)=\dfrac{2(8+18-12)}{49}=\dfrac{4}{7}$، ومنه $(T):\ y=\dfrac{4}{7}x+\dfrac{13}{7}$. \pts{0.5}
+    \item التمثيل البياني:
+    \begin{figltr}
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=0.92\linewidth, height=3.9cm,
+        axis lines=middle,
+        axis line style={->, thick},
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-2.5, xmax=4.2, ymin=-1.5, ymax=5.2,
+        xtick={-2,-1,0,1,2,3,4}, ytick={-1,0,1,2,3,4,5},
+        grid=both, grid style={gray!22, thin},
+        tick label style={font=\scriptsize}
+      ]
+        \addplot[bxaccent, thick, dashed, domain=-2.3:4.0, samples=2] {x+1} node[pos=0.18, above left, font=\scriptsize]{$(\Delta)$};
+        \addplot[gray, thick, dotted, domain=-1.5:4.0, samples=2] {4*x/7+13/7} node[pos=0.9, below right, font=\scriptsize]{$(T)$};
+        \addplot[bxmain, very thick, domain=-2.3:4.0, samples=90] {(x^3+x^2+9)/(x^2+3)} node[pos=0.92, left, font=\scriptsize]{$(C_f)$};
+        \filldraw[bxmain] (axis cs:0,3) circle (1.6pt);
+        \filldraw[bxpts] (axis cs:1.16,2.74) circle (1.6pt);
+        \filldraw[bxaccent] (axis cs:2,3) circle (1.6pt);
+      \end{axis}
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{0.75}
+    \item المناقشة الأفقية للمعادلة $f(x)=m$: إذا كان $m<f(\alpha)$ أو $m>3$: حل وحيد؛ إذا كان $m=f(\alpha)$ أو $m=3$: حلان؛ إذا كان $f(\alpha)<m<3$: ثلاثة حلول. \pts{0.5}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

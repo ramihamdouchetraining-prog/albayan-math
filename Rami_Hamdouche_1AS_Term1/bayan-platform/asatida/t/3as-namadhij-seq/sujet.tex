@@ -1,0 +1,838 @@
+%% =====================================================================
+%%  مكتبة البيان للمواضيع — سلسلة نماذج البكالوريا — المتتاليات العددية
+%%  المصدر: كتاب «البيان في رياضيات البكالوريا»، قسم النماذج المعيارية
+%%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+%%  غيّر اسم المؤسسة واسمك أدناه؛ والتصميم من خيارات \documentclass:
+%%    classique | couleur | cadre | colonnes | bac   (و \theme{HEX} للون)
+%% =====================================================================
+%% كل تمرين: نص بكالوريا سابقة (مذكور مصدره) + حل مفصّل يظهر في corrige.pdf فقط.
+\documentclass[serie,colonnes]{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{3 ثانوي — علوم تجريبية / رياضيات / تقني رياضي}
+\duree{}
+\axe{المتتاليات العددية}
+\titre{سلسلة نماذج البكالوريا: المتتاليات العددية}
+
+\begin{document}
+\entete
+
+%% ---------------------------------------------------------- bac26s1e3
+\begin{exercice}[][متتالية تراجعية تناظرية وتقارب رتيب]
+{\small\color{ramiGray}\textbf{المصدر:} علوم تجريبية · بكالوريا 2026 م1 — نص التمرين الثالث (05 نقاط)}\par\smallskip
+\begin{enumerate}
+\item ادرس اتجاه تغيّر الدالة $f$ المعرّفة على المجال $]-2,+\infty[$ بـ: $f(x)=\dfrac{4x}{x+2}$.
+\item $(u_n)$ المتتالية المعرّفة بـ: $u_0=4$، ومن أجل كل عدد طبيعي $n$: $u_{n+1}=f(u_n)$.
+\par أ) احسب $u_1$ و $u_2$، ثم خمّن اتجاه تغيّر $(u_n)$. \quad \par
+ب) برهن بالتراجع أنه من أجل كل عدد طبيعي $n$: $u_n>2$. \quad \par
+جـ) ادرس اتجاه تغيّر $(u_n)$.
+\item $(v_n)$ المتتالية المعرّفة على $\N$ بـ: $v_n=\dfrac{u_n-2}{u_n}$.
+\par أ) أثبت أن $(v_n)$ هندسية أساسها $\frac12$، ثم اكتب $v_n$ بدلالة $n$. \quad \par
+ب) عبّر عن $u_n$ بدلالة $n$، ثم احسب نهاية $(u_n)$.
+\item نضع من أجل كل $n$ من $\N$: $S_n=v_0+v_1+\cdots+v_n$ و $T_n=\dfrac1{u_0}+\dfrac1{u_1}+\cdots+\dfrac1{u_n}$.
+\par
+احسب $S_n$ بدلالة $n$، ثم استنتج أن: $T_n=\frac12n+\left(\frac12\right)^{n+2}$.
+\end{enumerate}
+\begin{solution}
+\tadhkir{تذكّر دائمًا: لدراسة اتجاه تغيّر متتالية معرفة بعلاقة تراجعية $u_{n+1}=f(u_n)$، إذا كانت الدالة المرفقة $f$ متزايدة تمامًا، فإن المتتالية $(u_n)$ تكون رتيبة واتجاه تغيرها يتحدد مباشرة بمقارنة الحدين الأولين $u_0$ و $u_1$. وفي البرهان بالتراجع، تزايد الدالة $f$ يحافظ على اتجاه الترتيب دون تغيير المتراجحة.}
+
+\khatwa{1) دراسة اتجاه تغيّر الدالة $f$}
+الدالة $f$ قابلة للاشتقاق على المجال $]-2,+\infty[$ كدالة ناطقة، ولدينا من أجل كل $x > -2$:
+\[f'(x) = \frac{4(x+2) - 4x\times 1}{(x+2)^2} = \frac{4x + 8 - 4x}{(x+2)^2} = \frac{8}{(x+2)^2}.\]
+بما أن البسط موجب تمامًا $(8 > 0)$ والمقام مربع تام موجب تمامًا من أجل كل $x\in]-2,+\infty[$، فإن $f'(x) > 0$.
+إذن الدالة $f$ \textbf{متزايدة تمامًا} على المجال $]-2,+\infty[$.
+
+\limadha{لماذا ندرس الدالة المرفقة $f$ أولًا؟ لأن تزايد الدالة $f$ على مجال يشمل حدود المتتالية هو الأداة الجوهرية التي تتيح تطبيق $f$ مباشرة على طرفي فرضية التراجع $u_n > 2$ للحصول على $f(u_n) > f(2)$ بيسر ودون الدخول في حسابات جُبرية معقدة في كل خطوة.}
+
+\khatwa{2 — أ) حساب الحدود الأولى والتخمين}
+لدينا $u_0 = 4$:
+\begin{itemize}
+\item $u_1 = f(u_0) = f(4) = \dfrac{4\times 4}{4+2} = \dfrac{16}{6} = \dfrac{8}{3} \approx 2.67$.
+\item $u_2 = f(u_1) = f\left(\dfrac{8}{3}\right) = \dfrac{4\times \frac{8}{3}}{\frac{8}{3}+2} = \dfrac{\frac{32}{3}}{\frac{14}{3}} = \dfrac{32}{14} = \dfrac{16}{7} \approx 2.29$.
+\end{itemize}
+بما أن $u_0 > u_1 > u_2$ (حيث $4 > 2.67 > 2.29$)، نخمّن أن المتتالية $(u_n)$ \textbf{متناقصة تمامًا} ومتقاربة نحو فاصلة النقطة الثابتة $\ell = 2$.
+
+\khatwa{التمثيل البياني المعياري ومخطط السلم \LR{(Cobweb Staircase Plot)}}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[
+  width=10.5cm, height=7.2cm,
+  axis lines=middle,
+  xmin=-0.5, xmax=4.8,
+  ymin=-0.5, ymax=4.5,
+  grid=both,
+  grid style={ramiGray!25, dashed},
+  tick label style={font=\scriptsize},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1)}, anchor=north west},
+  ylabel style={at={(ticklabel* cs:1)}, anchor=south west},
+  xtick={0,1,2,3,4},
+  ytick={0,1,2,3,4}
+]
+% المنصف الأول
+\addplot[ramiRed, dashed, line width=0.9pt, domain=0:4.5] {x} node[pos=0.9, above left, font=\scriptsize] {$(\Delta): y=x$};
+
+% منحنى الدالة المرفقة
+\addplot[ramiBlue, line width=1.3pt, domain=0:4.6, samples=120] {(4*x)/(x+2)} node[pos=0.95, below right, font=\scriptsize] {$(C_f)$};
+
+% خطوط السلم المتراجعة
+\addplot[ramiTeal, line width=1pt] coordinates {
+  (4, 0)
+  (4, 2.6667)
+  (2.6667, 2.6667)
+  (2.6667, 2.2857)
+  (2.2857, 2.2857)
+  (2.2857, 2.1333)
+  (2.1333, 2.1333)
+};
+
+% إسقاط الحدود على محور الفواصل
+\addplot[ramiTeal, dashed, line width=0.7pt] coordinates {(2.6667, 2.6667) (2.6667, 0)};
+\addplot[ramiTeal, dashed, line width=0.7pt] coordinates {(2.2857, 2.2857) (2.2857, 0)};
+\addplot[ramiTeal, dashed, line width=0.7pt] coordinates {(2.1333, 2.1333) (2.1333, 0)};
+
+% نقاط الحدود على محور الفواصل
+\addplot[only marks, mark=*, mark size=2pt, fill=ramiNavy] coordinates {
+  (4, 0) (2.6667, 0) (2.2857, 0) (2, 0)
+};
+
+\node[below, font=\scriptsize] at (axis cs:4, -0.05) {$u_0$};
+\node[below, font=\scriptsize] at (axis cs:2.67, -0.05) {$u_1$};
+\node[below, font=\scriptsize] at (axis cs:2.29, -0.05) {$u_2$};
+\node[below, font=\scriptsize, ramiGreen!60!black] at (axis cs:2, -0.05) {$\ell=2$};
+
+% نقطة التقاطع الثابتة
+\addplot[only marks, mark=square*, mark size=2pt, fill=ramiRed] coordinates {(2, 2)};
+\node[above left, font=\scriptsize] at (axis cs:2, 2) {$(2,2)$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+
+\khatwa{ب) البرهان بالتراجع: من أجل كل $n\in\N$: $u_n > 2$}
+نعتبر الخاصية $P(n)$ المعرفة بـ: «$u_n > 2$».
+\begin{itemize}
+\item \textbf{مرحلة التحقق:} من أجل $n = 0$: لدينا $u_0 = 4$، وبما أن $4 > 2$ فإن الخاصية $P(0)$ صحيحة ومحققة.
+\item \textbf{مرحلة الوراثة:} نفرض صحة الخاصية من أجل عدد طبيعي كيفي $n$، أي نفرض أن $u_n > 2$ (فرضية التراجع)، ونبرهن صحة الخاصية من أجل $n+1$، أي نبرهن أن $u_{n+1} > 2$.
+بما أن $u_n > 2$ وأن الدالة $f$ متزايدة تمامًا على المجال $]-2,+\infty[$، فإن تطبيق $f$ يحافظ على اتجاه الترتيب:
+\[f(u_n) > f(2).\]
+وحيث أن $f(u_n) = u_{n+1}$ و $f(2) = \dfrac{4(2)}{2+2} = \dfrac{8}{4} = 2$، نستنتج أن:
+\[u_{n+1} > 2.\]
+إذن الخاصية $P(n+1)$ صحيحة ووراثية.
+\item \textbf{الخلاصة:} حسب مبدأ البرهان بالتراجع، فإنه من أجل كل عدد طبيعي $n$:
+\[u_n > 2.\]
+\end{itemize}
+
+\fakh{فخ منهجي: لا تكتفِ بكتابة «بما أن $f$ متزايدة إذن $u_{n+1}>2$» دون ذكر قيمة $f(2)=2$ صراحة، ودون التأكيد على أن طرفي المتراجحة ينتميان إلى مجال تزايد الدالة $f$.}
+
+\khatwa{جـ) دراسة اتجاه تغيّر المتتالية $(u_n)$}
+لدراسة اتجاه تغيّر $(u_n)$، نحسب الفرق $u_{n+1} - u_n$ من أجل كل $n\in\N$:
+\[u_{n+1} - u_n = \frac{4u_n}{u_n+2} - u_n = \frac{4u_n - u_n(u_n+2)}{u_n+2} = \frac{4u_n - u_n^2 - 2u_n}{u_n+2} = \frac{2u_n - u_n^2}{u_n+2} = \frac{u_n(2 - u_n)}{u_n+2}.\]
+بما أنه حسب السؤال السابق لدينا $u_n > 2$ من أجل كل $n\in\N$:
+\begin{itemize}
+\item $u_n > 0$ (موجب تمامًا).
+\item $2 - u_n < 0$ (سالب تمامًا لأن $u_n > 2$).
+\item $u_n + 2 > 4 > 0$ (موجب تمامًا).
+\end{itemize}
+ومنه فإن جداء البسط سالب والمقام موجب، إذن:
+\[u_{n+1} - u_n < 0.\]
+نستنتج أن المتتالية $(u_n)$ \textbf{متناقصة تمامًا} على $\N$.
+
+\tahaqquq{تحقّق تقارب المتتالية: بما أن $(u_n)$ متناقصة تمامًا ومحدودة من الأسفل بالعدد $2$، فإنها متقاربة نحو نهاية حقيقية $\ell \ge 2$. وبما أن $f$ مستمرة على $[2,+\infty[$، فإن نهايتها تحقق المعادلة $\ell = f(\ell) \iff \ell^2 - 2\ell = 0 \iff \ell(\ell-2) = 0$. وحيث أن $\ell \ge 2$، فإن $\ell = 2$. \checkmark}
+
+\khatwa{3 — أ) إثبات أن $(v_n)$ متتالية هندسية وكتابة عبارتها}
+لدينا من أجل كل $n\in\N$: $v_n = \dfrac{u_n-2}{u_n}$.
+ومنه:
+\[v_{n+1} = \frac{u_{n+1}-2}{u_{n+1}}.\]
+نعوض $u_{n+1} = \dfrac{4u_n}{u_n+2}$:
+\[u_{n+1} - 2 = \frac{4u_n}{u_n+2} - 2 = \frac{4u_n - 2(u_n+2)}{u_n+2} = \frac{2u_n - 4}{u_n+2} = \frac{2(u_n-2)}{u_n+2}.\]
+بالتعويض في عبارة $v_{n+1}$:
+\[v_{n+1} = \frac{\dfrac{2(u_n-2)}{u_n+2}}{\dfrac{4u_n}{u_n+2}} = \frac{2(u_n-2)}{4u_n} = \frac{2}{4}\cdot\frac{u_n-2}{u_n} = \frac{1}{2}\,v_n.\]
+إذن المتتالية $(v_n)$ \textbf{هندسية} أساسها $q = \dfrac{1}{2}$.
+حدها الأول هو:
+\[v_0 = \frac{u_0-2}{u_0} = \frac{4-2}{4} = \frac{2}{4} = \frac{1}{2}.\]
+عبارة الحد العام لـ $(v_n)$ بدلالة $n$:
+\[v_n = v_0\cdot q^n = \frac{1}{2}\left(\frac{1}{2}\right)^n = \left(\frac{1}{2}\right)^{n+1}.\]
+
+\khatwa{ب) التعبير عن $u_n$ بدلالة $n$ وحساب نهايتها}
+من العلاقة $v_n = \dfrac{u_n-2}{u_n} = 1 - \dfrac{2}{u_n}$، نجد:
+\[\frac{2}{u_n} = 1 - v_n \iff u_n = \frac{2}{1 - v_n}.\]
+بتعويض $v_n = \left(\dfrac{1}{2}\right)^{n+1}$:
+\[u_n = \frac{2}{1 - \left(\frac{1}{2}\right)^{n+1}}.\]
+\textbf{حساب النهاية:}
+بما أن $-1 < \dfrac{1}{2} < 1$، فإن:
+\[\lim_{n\to+\infty}\left(\frac{1}{2}\right)^{n+1} = 0.\]
+ومنه بالمرور إلى النهاية:
+\[\lim_{n\to+\infty}u_n = \frac{2}{1 - 0} = 2.\]
+وهذا يطابق النتيجة المحصل عليها بالتحليل الهندسي والتخمين.
+
+\khatwa{4) حساب المجموع $S_n$ ثم استنتاج $T_n$}
+\textbf{حساب $S_n$ بدلالة $n$:}
+المجموع $S_n$ هو مجموع $n+1$ حدًا متتابعة لمتتالية هندسية أساسها $q = \frac{1}{2}$ وحدها الأول $v_0 = \frac{1}{2}$:
+\[S_n = v_0\times\frac{1 - q^{n+1}}{1 - q} = \frac{1}{2}\times\frac{1 - \left(\frac{1}{2}\right)^{n+1}}{1 - \frac{1}{2}} = \frac{1}{2}\times\frac{1 - \left(\frac{1}{2}\right)^{n+1}}{\frac{1}{2}} = 1 - \left(\frac{1}{2}\right)^{n+1}.\]
+
+\textbf{استنتاج المجموع $T_n$ بدلالة $n$:}
+لدينا من العلاقة السابقة: $\dfrac{2}{u_k} = 1 - v_k \iff \dfrac{1}{u_k} = \dfrac{1 - v_k}{2} = \dfrac{1}{2} - \dfrac{1}{2}v_k$.
+بالجمع من $k=0$ إلى $n$:
+\begin{align*}
+T_n &= \sum_{k=0}^{n}\frac{1}{u_k} = \sum_{k=0}^{n}\left(\frac{1}{2} - \frac{1}{2}v_k\right) = \sum_{k=0}^{n}\frac{1}{2} - \frac{1}{2}\sum_{k=0}^{n}v_k \\
+&= \frac{1}{2}(n+1) - \frac{1}{2}S_n.
+\end{align*}
+نعوض عبارة $S_n = 1 - \left(\dfrac{1}{2}\right)^{n+1}$:
+\begin{align*}
+T_n &= \frac{1}{2}n + \frac{1}{2} - \frac{1}{2}\left[1 - \left(\frac{1}{2}\right)^{n+1}\right] \\
+&= \frac{1}{2}n + \frac{1}{2} - \frac{1}{2} + \frac{1}{2}\cdot\left(\frac{1}{2}\right)^{n+1} \\
+&= \frac{1}{2}n + \left(\frac{1}{2}\right)^{n+2}.
+\end{align*}
+وهي العبارة المطلوبة تمامًا.
+
+\tahaqquq{تحقّق الحساب المباشر: عند $n=0$ لدينا $T_0 = \frac{1}{u_0} = \frac{1}{4}$. والدستور المحسوب يعطي: $T_0 = \frac{1}{2}(0) + \left(\frac{1}{2}\right)^2 = \frac{1}{4}$. التطابق تام! \checkmark}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- bac26s2e3
+\begin{exercice}[][متتالية تناظرية ومجموعان هندسي ولوغاريتمي]
+{\small\color{ramiGray}\textbf{المصدر:} علوم تجريبية · بكالوريا 2026 م2 — نص التمرين الثالث (05 نقاط)}\par\smallskip
+\begin{minipage}[t]{0.56\linewidth}
+$f$ الدالة المعرّفة على $\left]-\infty,\frac32\right[$ بـ: $f(x)=\dfrac{-6x+2}{2x-3}$، و $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد والمتجانس $(O;\vec\imath,\vec\jmath)$، و $(\Delta)$ المستقيم ذو المعادلة $y=x$ (الشكل المقابل).
+\par $(u_n)$ المتتالية المعرّفة بـ: $u_0=0$، ومن أجل كل عدد طبيعي $n$: $u_{n+1}=f(u_n)$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\linewidth}\vspace{-6pt}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[width=5.8cm,height=5.8cm,axis lines=middle,xmin=-4.3,xmax=2.3,ymin=-3.3,ymax=3.3,
+  grid=both,grid style={ramiGray!20},tick label style={font=\tiny},xtick={-4,...,2},ytick={-3,...,3}]
+\addplot[ramiBlue,line width=1.2pt,domain=-4.3:0.917,samples=120]{(-6*x+2)/(2*x-3)};
+\addplot[ramiRed,line width=0.9pt,domain=-3.3:2.3]{x};
+\node[ramiBlue] at (axis cs:0.25,-1.9) {\scriptsize$(C_f)$};
+\node[ramiRed] at (axis cs:-2.9,-1.6) {\scriptsize$(\Delta)$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\end{minipage}
+\par 1) بقراءة بيانية، حدّد اتجاه تغيّر الدالة $f$، وبرّر أنه من أجل كل $x$ من $[-2,0]$: $f(x)-x\le0$.
+\par 2) \par
+أ) مثّل على محور الفواصل الحدود $u_0$ و $u_1$ و $u_2$ و $u_3$ دون حسابها، مبرزًا خطوط التمثيل. \quad \par
+ب) خمّن اتجاه تغيّر $(u_n)$ وتقاربها.
+\par 3) \par
+أ) برهن بالتراجع أنه من أجل كل عدد طبيعي $n$: $-2<u_n\le0$. \quad \par
+ب) حدّد اتجاه تغيّر $(u_n)$.
+\par 4) $(v_n)$ المتتالية المعرّفة على $\N$ بـ: $v_n=\dfrac{4+2u_n}{1-2u_n}$.
+\par أ) أثبت أن $(v_n)$ هندسية أساسها $\frac27$، يُطلب كتابة عبارة $v_n$ بدلالة $n$. \quad \par
+ب) عبّر عن $u_n$ بدلالة $n$، ثم احسب نهاية $(u_n)$.
+\par 5) $(w_n)$ المتتالية المعرّفة على $\N$ بـ: $w_n=\ln(v_n)$.
+\par أ) بيّن أن $(w_n)$ حسابية، يُطلب تعيين أساسها وحدّها الأول. \quad \par
+ب) بيّن أنه من أجل كل $n$ من $\N$: $w_0+w_1+\cdots+w_n=\frac12(n+1)\left[(\ln2-\ln7)\,n+4\ln2\right]$.
+\begin{solution}
+\tadhkir{القراءة البيانية الدقيقة تعتمد على الربط المنطقي بين شكل المنحنى والخصائص الجبرية: صعود المنحنى يعني تزايد الدالة، ووقوع المنحنى تحت المنصف الأول $(\Delta): y=x$ يعني $f(x) \le x \iff f(x)-x \le 0$. وتقاطع المنحنى مع المنصف يحدد النقطة الثابتة $\ell$ المرشحة لنهاية المتتالية.}
+
+\khatwa{1) القراءة البيانية وتبرير المتراجحة}
+\begin{itemize}
+\item \textbf{اتجاه تغيّر الدالة $f$:} نلاحظ من التمثيل البياني أن المنحنى $(C_f)$ يصعد باستمرار من اليسار إلى اليمين على المجال $\left]-\infty, \frac{3}{2}\right[$؛ إذن الدالة $f$ \textbf{متزايدة تمامًا} على المجال $\left]-\infty, \frac{3}{2}\right[$.
+\item \textbf{تبرير أن $f(x)-x \le 0$ على $[-2,0]$:} نلاحظ بيانيًا على المجال $[-2,0]$ أن المنحنى $(C_f)$ يقع تمامًا \textbf{تحت} المستقيم $(\Delta)$ ذي المعادلة $y = x$، ويتقاطعان في النقطة ذات الفاصلة $-2$. بما أن ترتيب نقاط $(C_f)$ أصغر من أو يساوي ترتيب نقاط $(\Delta)$، فإن $f(x) \le x$، ومنه:
+\[f(x) - x \le 0.\]
+\end{itemize}
+
+\limadha{لماذا نؤكد على التبرير الجبري إلى جانب القراءة البيانية؟ لأن حساب الفرق جبريًا:
+\[f(x) - x = \frac{-6x+2 - x(2x-3)}{2x-3} = \frac{-2x^2 - 3x + 2}{2x-3} = \frac{-(2x-1)(x+2)}{2x-3}\]
+يعطي يقينًا رياضيًا تامًا: على المجال $[-2,0]$ لدينا $2x-1 < 0$ و $x+2 \ge 0$ و $2x-3 < 0$، فجداء الإشارات سالب أو معدوم، وهو ما يُثبت صحة القراءة البيانية قطعًا.}
+
+\khatwa{2) التمثيل البياني المعياري للحدود وتخمين التقارب}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[
+  width=10.5cm, height=7.2cm,
+  axis lines=middle,
+  xmin=-2.7, xmax=0.9,
+  ymin=-2.5, ymax=0.7,
+  grid=both,
+  grid style={ramiGray!25, dashed},
+  tick label style={font=\scriptsize},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1)}, anchor=north west},
+  ylabel style={at={(ticklabel* cs:1)}, anchor=south west},
+  xtick={-2.5,-2,-1.5,-1,-0.5,0.5},
+  ytick={-2,-1.5,-1,-0.5,0.5}
+]
+% المنصف الأول
+\addplot[ramiRed, line width=0.9pt, domain=-2.4:0.6] {x} node[pos=0.15, below right, font=\scriptsize] {$(\Delta): y=x$};
+
+% منحنى الدالة
+\addplot[ramiBlue, line width=1.3pt, domain=-2.6:0.45, samples=120] {(-6*x+2)/(2*x-3)} node[pos=0.9, above left, font=\scriptsize] {$(C_f)$};
+
+% خطوط السلم Cobweb
+\addplot[ramiTeal, line width=1pt] coordinates {
+  (0, 0)
+  (0, -0.6667)
+  (-0.6667, -0.6667)
+  (-0.6667, -1.3846)
+  (-1.3846, -1.3846)
+  (-1.3846, -1.7867)
+  (-1.7867, -1.7867)
+};
+
+% إسقاط الحدود على محور الفواصل
+\addplot[ramiTeal, dashed, line width=0.7pt] coordinates {(-0.6667, -0.6667) (-0.6667, 0)};
+\addplot[ramiTeal, dashed, line width=0.7pt] coordinates {(-1.3846, -1.3846) (-1.3846, 0)};
+\addplot[ramiTeal, dashed, line width=0.7pt] coordinates {(-1.7867, -1.7867) (-1.7867, 0)};
+
+% نقاط الحدود على محور الفواصل
+\addplot[only marks, mark=*, mark size=2pt, fill=ramiNavy] coordinates {
+  (0, 0) (-0.6667, 0) (-1.3846, 0) (-1.7867, 0) (-2, 0)
+};
+
+\node[above, font=\scriptsize] at (axis cs:0.06, 0.03) {$u_0=0$};
+\node[above, font=\scriptsize] at (axis cs:-0.67, 0.03) {$u_1$};
+\node[above, font=\scriptsize] at (axis cs:-1.38, 0.03) {$u_2$};
+\node[above, font=\scriptsize] at (axis cs:-1.79, 0.03) {$u_3$};
+\node[above, font=\scriptsize, ramiGreen!60!black] at (axis cs:-2, 0.03) {$\ell=-2$};
+
+% نقطة التقاطع
+\addplot[only marks, mark=square*, mark size=2pt, fill=ramiRed] coordinates {(-2, -2)};
+\node[below left, font=\scriptsize] at (axis cs:-2, -2) {$A(-2,-2)$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+
+\textbf{منهجية الإنشاء:} ننطلق من $u_0 = 0$ على محور الفواصل، ننزل عموديًا إلى المنحنى $(C_f)$ فنحصل على النقطة $(0, f(0)) = \left(0, -\frac{2}{3}\right)$، ثم نتجه أفقيًا إلى المستقيم $(\Delta)$ لننقل القيمة إلى محور الفواصل فنحصل على $u_1$، ثم نكرر الخطوات عموديًا وأفقيًا لتعيين $u_2$ و $u_3$.
+\par
+\textbf{التخمين:} نلاحظ أن الحدود تتحرك نحو اليسار متباعدة عن $0$ ومقتربة من $-2$، إذن نخمّن أن المتتالية $(u_n)$ \textbf{متناقصة تمامًا} ومتقاربة نحو $\ell = -2$.
+
+\fakh{تنبيه في الاختبارات: عند طلب «مبرزًا خطوط التمثيل دون حسابها»، يجب الحفاظ على المسارات العمودية والأفقية واضحة في ورقة الإجابة، وعدم تعويض الرسم بالحساب العددي الصرف.}
+
+\khatwa{3 — أ) البرهان بالتراجع: من أجل كل $n\in\N$: $-2 < u_n \le 0$}
+نضع الخاصية $P(n)$: «$-2 < u_n \le 0$».
+\begin{itemize}
+\item \textbf{التحقق:} من أجل $n = 0$: لدينا $u_0 = 0$، وبما أن $-2 < 0 \le 0$ فإن الخاصية $P(0)$ محققة وصحيحة.
+\item \textbf{الوراثة:} نفرض صحة الخاصية من أجل عدد طبيعي كيفي $n$، أي $-2 < u_n \le 0$ (فرضية التراجع)، ونبرهن صحتها من أجل $n+1$، أي $-2 < u_{n+1} \le 0$.
+بما أن الدالة $f$ متزايدة تمامًا على المجال $\left]-\infty, \frac{3}{2}\right[$، فإنها تحافظ على اتجاه الترتيب:
+\[f(-2) < f(u_n) \le f(0).\]
+نحسب الصور:
+\[f(-2) = \frac{-6(-2)+2}{2(-2)-3} = \frac{14}{-7} = -2, \qquad f(0) = \frac{-6(0)+2}{2(0)-3} = -\frac{2}{3}.\]
+وبما أن $f(u_n) = u_{n+1}$ و $-\frac{2}{3} \le 0$، ينتج أن:
+\[-2 < u_{n+1} \le -\frac{2}{3} \le 0 \implies -2 < u_{n+1} \le 0.\]
+إذن الخاصية $P(n+1)$ صحيحة.
+\item \textbf{الخلاصة:} حسب مبدأ البرهان بالتراجع، فإنه من أجل كل عدد طبيعي $n$:
+\[-2 < u_n \le 0.\]
+\end{itemize}
+
+\khatwa{ب) تحديد اتجاه تغيّر المتتالية $(u_n)$}
+لدينا من أجل كل $n\in\N$:
+\[u_{n+1} - u_n = f(u_n) - u_n.\]
+بما أنه حسب السؤال السابق $u_n \in [-2, 0]$ وحسب السؤال (1) أثبتنا أن $f(x) - x \le 0$ من أجل كل $x\in[-2,0]$، فإن:
+\[f(u_n) - u_n \le 0 \iff u_{n+1} - u_n \le 0.\]
+ولدراسة الرتابة الدقيقة، لدينا $u_{n+1} - u_n = \dfrac{-(2u_n-1)(u_n+2)}{2u_n-3}$.
+وحيث أن $-2 < u_n \le 0$:
+\begin{itemize}
+\item $u_n + 2 > 0$
+\item $2u_n - 1 < -1 < 0$
+\item $2u_n - 3 < -3 < 0$
+\end{itemize}
+إذن إشارة الكسر سالبة تمامًا، ومنه $u_{n+1} - u_n < 0$.
+نستنتج أن المتتالية $(u_n)$ \textbf{متناقصة تمامًا} على $\N$.
+
+\khatwa{4 — أ) إثبات أن $(v_n)$ متتالية هندسية}
+لدينا $v_n = \dfrac{4 + 2u_n}{1 - 2u_n}$. إذن:
+\[v_{n+1} = \frac{4 + 2u_{n+1}}{1 - 2u_{n+1}}.\]
+نحسب البسط والمقام على حدة لتفادي الأخطاء الحسابية:
+\begin{align*}
+4 + 2u_{n+1} &= 4 + 2\left(\frac{-6u_n+2}{2u_n-3}\right) = \frac{4(2u_n-3) + 2(-6u_n+2)}{2u_n-3} \\
+&= \frac{8u_n - 12 - 12u_n + 4}{2u_n-3} = \frac{-4u_n - 8}{2u_n-3} = \frac{-4(u_n+2)}{2u_n-3}.
+\end{align*}
+\begin{align*}
+1 - 2u_{n+1} &= 1 - 2\left(\frac{-6u_n+2}{2u_n-3}\right) = \frac{(2u_n-3) - 2(-6u_n+2)}{2u_n-3} \\
+&= \frac{2u_n - 3 + 12u_n - 4}{2u_n-3} = \frac{14u_n - 7}{2u_n-3} = \frac{7(2u_n-1)}{2u_n-3} = \frac{-7(1-2u_n)}{2u_n-3}.
+\end{align*}
+بقسمة البسط على المقام:
+\[v_{n+1} = \frac{\dfrac{-4(u_n+2)}{2u_n-3}}{\dfrac{-7(1-2u_n)}{2u_n-3}} = \frac{-4(u_n+2)}{-7(1-2u_n)} = \frac{4(u_n+2)}{7(1-2u_n)} = \frac{2}{7}\cdot\frac{2(u_n+2)}{1-2u_n} = \frac{2}{7}\cdot\frac{4+2u_n}{1-2u_n} = \frac{2}{7}\,v_n.\]
+إذن المتتالية $(v_n)$ \textbf{هندسية} أساسها $q = \dfrac{2}{7}$.
+حدها الأول:
+\[v_0 = \frac{4 + 2u_0}{1 - 2u_0} = \frac{4 + 0}{1 - 0} = 4.\]
+عبارة $v_n$ بدلالة $n$:
+\[v_n = v_0\cdot q^n = 4\left(\frac{2}{7}\right)^n.\]
+
+\khatwa{ب) التعبير عن $u_n$ بدلالة $n$ وحساب نهايتها}
+لدينا:
+\[v_n(1 - 2u_n) = 4 + 2u_n \iff v_n - 2v_n u_n = 4 + 2u_n \iff v_n - 4 = 2u_n(1 + v_n).\]
+ومنه:
+\[u_n = \frac{v_n - 4}{2(v_n + 1)} = \frac{4\left(\frac{2}{7}\right)^n - 4}{2\left[4\left(\frac{2}{7}\right)^n + 1\right]} = \frac{2\left(\frac{2}{7}\right)^n - 2}{4\left(\frac{2}{7}\right)^n + 1}.\]
+\textbf{حساب النهاية:}
+بما أن $0 < \dfrac{2}{7} < 1$، فإن $\lim_{n\to+\infty}\left(\dfrac{2}{7}\right)^n = 0$.
+إذن:
+\[\lim_{n\to+\infty}u_n = \frac{2(0) - 2}{4(0) + 1} = \frac{-2}{1} = -2.\]
+وهذا يؤكد صحة التخمين البياني.
+
+\khatwa{5 — أ) إثبات أن $(w_n)$ متتالية حسابية}
+بما أن $v_n = 4\left(\frac{2}{7}\right)^n > 0$ تمامًا من أجل كل $n\in\N$، فإن $w_n = \ln(v_n)$ معرفة تمامًا.
+لدينا من أجل كل $n\in\N$:
+\[w_{n+1} - w_n = \ln(v_{n+1}) - \ln(v_n) = \ln\left(\frac{v_{n+1}}{v_n}\right) = \ln\left(\frac{2}{7}\right) = \ln 2 - \ln 7.\]
+بما أن الفرق $w_{n+1} - w_n$ عدد حقيقي ثابت مستقل عن $n$، فإن المتتالية $(w_n)$ \textbf{حسابية} أساسها:
+\[r = \ln 2 - \ln 7.\]
+وحدها الأول:
+\[w_0 = \ln(v_0) = \ln 4 = \ln(2^2) = 2\ln 2.\]
+
+\khatwa{ب) حساب مجموع حدود المتتالية الحسابية}
+المجموع المطلوب يتكون من $n - 0 + 1 = n+1$ حدًا متتابعة لمتتالية حسابية:
+\[S_w = w_0 + w_1 + \cdots + w_n = \frac{n+1}{2}(w_0 + w_n).\]
+لدينا عبارة الحد العام: $w_n = w_0 + n\cdot r = 2\ln 2 + n(\ln 2 - \ln 7)$.
+إذن:
+\begin{align*}
+w_0 + w_n &= 2\ln 2 + 2\ln 2 + n(\ln 2 - \ln 7) \\
+&= 4\ln 2 + n(\ln 2 - \ln 7) = (\ln 2 - \ln 7)n + 4\ln 2.
+\end{align*}
+بالتعويض في صيغة المجموع:
+\[w_0 + w_1 + \cdots + w_n = \frac{1}{2}(n+1)\left[(\ln 2 - \ln 7)n + 4\ln 2\right].\]
+وهي المساواة المطلوبة بدقة تامة.
+
+\tahaqquq{تحقّق المجموع عند $n=0$: الطرف الأيسر يساوي $w_0 = 2\ln 2$. الطرف الأيمن يعطي: $\frac{1}{2}(1)[0 + 4\ln 2] = 2\ln 2$. التطابق تام! \checkmark}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- DZM08
+\begin{exercice}[][متتالية كسرية تربيعية وتقدير هندسي للخطأ]
+{\small\color{ramiGray}\textbf{الامتحان:} بكالوريا الجزائر 2022 — شعبة رياضيات — الموضوع الأول؛ التمرين 3}\par\smallskip
+نعرف الدالة $f$ على المجال $[0,+\infty[$ بـ: $f(x)=\dfrac{2x^2+5}{2x+1}$، وليكن $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى معلم متعامد ومتجانس، و$(\Delta)$ المستقيم ذو المعادلة $y=x$.
+\par نعتبر المتتالية العددية $(u_n)$ المعرفة بـ: $u_0=2$ ومن أجل كل عدد طبيعي $n$: $u_{n+1}=f(u_n)$.
+\begin{enumerate}
+\item أ) ادرس وضعية المنحنى $(C_f)$ بالنسبة إلى المستقيم $(\Delta)$.
+\par ب) انقل الشكل ومثّل على محور الفواصل الحدود $u_0,u_1,u_2$ مبرزًا خطوط التمثيل، ثم ضع تخمينًا حول اتجاه تغيّر المتتالية وتقاربها.
+\item أ) أثبت بالبرهان بالتراجع أنه من أجل كل عدد طبيعي $n$: $2\le u_n < 5$.
+\par ب) ادرس اتجاه تغيّر المتتالية $(u_n)$ واستنتج أنها متقاربة.
+\item أثبت أنه من أجل كل عدد طبيعي $n$: $5 - u_{n+1} = \dfrac{2u_n}{2u_n+1}(5 - u_n)$.
+\item أ) بيّن أنه من أجل كل عدد طبيعي $n$: $\dfrac{2u_n}{2u_n+1} \le \dfrac{10}{11}$.
+\par ب) استنتج أنه من أجل كل عدد طبيعي $n$: $0 < 5 - u_n \le 3\left(\dfrac{10}{11}\right)^n$، ثم احسب $\lim\limits_{n\to+\infty}u_n$.
+\end{enumerate}
+\begin{solution}
+\tadhkir{طريقة تقدير الخطأ الهندسي \LR{(Contractive Error Bound)}: عندما لا يمكن إيجاد عبارة الحد العام $u_n$ صراحة (كما في المتتاليات الكسرية غير الخطية)، فإن إثبات متراجحة خطأ من الشكل $|u_{n+1} - \ell| \le k |u_n - \ell|$ مع $0 \le k < 1$ يسمح ببناء متتالية هندسية كبرى تؤول إلى الصفر، مما يضمن حساب النهاية وسرعة تقارب المتتالية عبر مبرهنة الحصر.}
+
+\khatwa{1 — أ) دراسة وضعية $(C_f)$ بالنسبة إلى $(\Delta): y = x$}
+ندرس إشارة الفرق $f(x) - x$ من أجل كل $x \in [0, +\infty[$:
+\[f(x) - x = \frac{2x^2+5}{2x+1} - x = \frac{2x^2+5 - x(2x+1)}{2x+1} = \frac{2x^2+5 - 2x^2 - x}{2x+1} = \frac{5 - x}{2x+1}.\]
+بما أن $x \ge 0$، فإن المقام $2x+1 \ge 1 > 0$ موجب تمامًا. ومنه فإن إشارة الفرق من نفس إشارة البسط $5 - x$:
+\begin{itemize}
+\item إذا كان $0 \le x < 5$: لدينا $5 - x > 0$، إذن $f(x) - x > 0$؛ ومنه المنحنى $(C_f)$ يقع \textbf{فوق} المستقيم $(\Delta)$.
+\item إذا كان $x = 5$: لدينا $f(5) - 5 = 0$؛ ومنه المنحنى $(C_f)$ \textbf{يتقاطع} مع المستقيم $(\Delta)$ في النقطة ذات الإحداثيات $(5, 5)$.
+\item إذا كان $x > 5$: لدينا $5 - x < 0$، إذن $f(x) - x < 0$؛ ومنه المنحنى $(C_f)$ يقع \textbf{تحت} المستقيم $(\Delta)$.
+\end{itemize}
+
+\khatwa{ب) التمثيل البياني المعياري والتخمين}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[
+  width=10.5cm, height=7.2cm,
+  axis lines=middle,
+  xmin=-0.5, xmax=6.5,
+  ymin=-0.5, ymax=6.5,
+  grid=both,
+  grid style={ramiGray!25, dashed},
+  tick label style={font=\scriptsize},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1)}, anchor=north west},
+  ylabel style={at={(ticklabel* cs:1)}, anchor=south west},
+  xtick={0,1,2,3,4,5,6},
+  ytick={0,1,2,3,4,5,6}
+]
+% المنصف الأول
+\addplot[ramiRed, line width=0.9pt, domain=0:6.2] {x} node[pos=0.85, above left, font=\scriptsize] {$(\Delta): y=x$};
+
+% منحنى الدالة
+\addplot[ramiBlue, line width=1.3pt, domain=0:6.2, samples=120] {(2*x^2+5)/(2*x+1)} node[pos=0.95, below right, font=\scriptsize] {$(C_f)$};
+
+% خطوط السلم Cobweb
+\addplot[ramiTeal, line width=1pt] coordinates {
+  (2, 0)
+  (2, 2.6)
+  (2.6, 2.6)
+  (2.6, 2.9871)
+  (2.9871, 2.9871)
+  (2.9871, 3.275)
+  (3.275, 3.275)
+};
+
+% إسقاط الحدود على محور الفواصل
+\addplot[ramiTeal, dashed, line width=0.7pt] coordinates {(2.6, 2.6) (2.6, 0)};
+\addplot[ramiTeal, dashed, line width=0.7pt] coordinates {(2.9871, 2.9871) (2.9871, 0)};
+
+% نقاط الحدود على محور الفواصل
+\addplot[only marks, mark=*, mark size=2pt, fill=ramiNavy] coordinates {
+  (2, 0) (2.6, 0) (2.9871, 0) (5, 0)
+};
+
+\node[below, font=\scriptsize] at (axis cs:2, -0.05) {$u_0=2$};
+\node[below, font=\scriptsize] at (axis cs:2.6, -0.05) {$u_1$};
+\node[below, font=\scriptsize] at (axis cs:3.0, -0.05) {$u_2$};
+\node[below, font=\scriptsize, ramiGreen!60!black] at (axis cs:5, -0.05) {$\ell=5$};
+
+% نقطة التقاطع الثابتة
+\addplot[only marks, mark=square*, mark size=2.2pt, fill=ramiRed] coordinates {(5, 5)};
+\node[above left, font=\scriptsize] at (axis cs:5, 5) {$(5,5)$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+
+\textbf{حساب الحدود والتخمين:}
+لدينا $u_0 = 2$، ومنه:
+\[u_1 = f(2) = \frac{2(2)^2+5}{2(2)+1} = \frac{13}{5} = 2.6.\]
+\[u_2 = f(2.6) = \frac{2(2.6)^2+5}{2(2.6)+1} = \frac{13.52+5}{6.2} = \frac{18.52}{6.2} = \frac{463}{155} \approx 2.987.\]
+نلاحظ أن $u_0 < u_1 < u_2 < 5$؛ إذن نخمّن أن المتتالية $(u_n)$ \textbf{متزايدة تمامًا} ومتقاربة نحو النهاية $\ell = 5$.
+
+\khatwa{2 — أ) البرهان بالتراجع: \LR{$2 \le u_n < 5$}}
+نضع الخاصية $P(n)$: «\LR{$2 \le u_n < 5$}».
+\begin{itemize}
+\item \textbf{التحقق:} من أجل $n = 0$: لدينا $u_0 = 2$، وبما أن \LR{$2 \le 2 < 5$} فإن $P(0)$ محققة.
+\item \textbf{الوراثة:} نفرض صحة $P(n)$، أي نفرض \LR{$2 \le u_n < 5$}، ونبرهن صحة $P(n+1)$، أي نبرهن \LR{$2 \le u_{n+1} < 5$}.
+لإثبات ذلك نحسب الفرقين جبريًا:
+\begin{align*}
+u_{n+1} - 2 &= f(u_n) - 2 = \frac{2u_n^2+5 - 2(2u_n+1)}{2u_n+1} = \frac{2u_n^2 - 4u_n + 3}{2u_n+1} = \frac{2(u_n-1)^2 + 1}{2u_n+1}.
+\end{align*}
+بما أن $u_n \ge 2 > 0$، فإن المقام موجب، والبسط موجب تمامًا $(2(u_n-1)^2 + 1 \ge 3 > 0)$. إذن $u_{n+1} - 2 > 0 \implies u_{n+1} \ge 2$.
+وكذلك:
+\begin{align*}
+5 - u_{n+1} &= 5 - f(u_n) = \frac{5(2u_n+1) - (2u_n^2+5)}{2u_n+1} = \frac{10u_n - 2u_n^2}{2u_n+1} = \frac{2u_n(5 - u_n)}{2u_n+1}.
+\end{align*}
+بما أن فرضية التراجع تعطي $u_n > 0$ و $5 - u_n > 0$ والمقام موجب، فإن $5 - u_{n+1} > 0 \implies u_{n+1} < 5$.
+نستنتج أن \LR{$2 \le u_{n+1} < 5$}، فالخاصية وراثية.
+\item \textbf{الخلاصة:} حسب مبدأ التراجع، من أجل كل عدد طبيعي $n$: \LR{$2 \le u_n < 5$}.
+\end{itemize}
+
+\limadha{لماذا برهنا بالتفكيك المباشر للفرقين بدل رتابة $f$؟ لأن مشتقة الدالة $f'(x) = \frac{4x(2x+1)-2(2x^2+5)}{(2x+1)^2} = \frac{4x^2+4x-10}{(2x+1)^2}$ تنعدم وتغير إشارتها على $[0,+\infty[$، فالدالة ليست متزايدة على كامل المجال، بل فقط من أجل $x \ge \frac{-1+\sqrt{11}}{2} \approx 1.15$؛ لذا التفكيك الجبري للفرقين أدق وأسلم برهانيًا.}
+
+\fakh{فخ منهجي: لا تعتمد على رتابة الدالة $f$ العامة في برهان التراجع لأنها غير متزايدة على كامل المجال، بل اعتمد دومًا على التفكيك الجبري للفرقين. وكذلك لا يمكن إيجاد صيغة صريحة مباشرة للمتتالية الكسرية التربيعية، بل نعتمد كليًا على متراجحة الخطأ الهندسي.}
+
+\khatwa{ب) اتجاه تغيّر المتتالية $(u_n)$ واستنتاج التقارب}
+لدراسة اتجاه التغيّر، نحسب الفرق $u_{n+1} - u_n$:
+\[u_{n+1} - u_n = f(u_n) - u_n = \frac{5 - u_n}{2u_n+1}.\]
+بما أننا أثبتنا بالتراجع أن $u_n < 5$ و $u_n \ge 2$ من أجل كل $n\in\N$:
+فإن $5 - u_n > 0$ والمقام $2u_n+1 > 0$.
+إذن $u_{n+1} - u_n > 0$.
+ومنه فإن المتتالية $(u_n)$ \textbf{متزايدة تمامًا} على $\N$.
+\par
+\textbf{استنتاج التقارب:}
+بما أن المتتالية $(u_n)$ متزايدة تمامًا ومحدودة من الأعلى بالعدد $5$، فإنها \textbf{متقاربة} نحو نهاية حقيقية $\ell \in [2, 5]$.
+
+\khatwa{3) إثبات العلاقة التراجعية للخطأ}
+لدينا من أجل كل $n\in\N$:
+\begin{align*}
+5 - u_{n+1} &= 5 - \frac{2u_n^2+5}{2u_n+1} = \frac{5(2u_n+1) - (2u_n^2+5)}{2u_n+1} \\
+&= \frac{10u_n + 5 - 2u_n^2 - 5}{2u_n+1} = \frac{10u_n - 2u_n^2}{2u_n+1} \\
+&= \frac{2u_n(5 - u_n)}{2u_n+1} = \frac{2u_n}{2u_n+1}(5 - u_n).
+\end{align*}
+وهي العلاقة المطلوبة.
+
+\khatwa{4 — أ) إثبات أن $\dfrac{2u_n}{2u_n+1} \le \dfrac{10}{11}$}
+نعتبر الدالة $h(t) = \dfrac{2t}{2t+1} = 1 - \dfrac{1}{2t+1}$ المعرفة على $[0, +\infty[$.
+الدالة $t \mapsto 2t+1$ متزايدة وموجبة تمامًا، فمقلوبها متناقص، وبسبقه بإشارة سالب يصبح متزايدًا تمامًا؛ إذن الدالة $h$ \textbf{متزايدة تمامًا} على $[0, +\infty[$.
+بما أن $u_n < 5$ حسب السؤال (2 أ)، فإن تطبيق الدالة المتزايدة تمامًا $h$ يعطي:
+\[h(u_n) < h(5) \iff \frac{2u_n}{2u_n+1} < \frac{2(5)}{2(5)+1} = \frac{10}{11}.\]
+إذن من أجل كل عدد طبيعي $n$:
+\[\frac{2u_n}{2u_n+1} \le \frac{10}{11}.\]
+
+\khatwa{ب) استنتاج الحصر الهندسي وحساب النهاية}
+نضع من أجل كل $n\in\N$: $e_n = 5 - u_n$.
+بما أن $u_n < 5$ فإن $e_n > 0$.
+لدينا من السؤالين السابقين:
+\[e_{n+1} = \frac{2u_n}{2u_n+1} e_n \le \frac{10}{11} e_n.\]
+نبرهن بالتراجع أن $e_n \le 3\left(\dfrac{10}{11}\right)^n$:
+\begin{itemize}
+\item من أجل $n = 0$: $e_0 = 5 - u_0 = 5 - 2 = 3$، و $3\left(\frac{10}{11}\right)^0 = 3$. فالمساواة محققة.
+\item بفرض $e_n \le 3\left(\frac{10}{11}\right)^n$: لدينا $e_{n+1} \le \frac{10}{11}e_n \le \frac{10}{11}\times 3\left(\frac{10}{11}\right)^n = 3\left(\frac{10}{11}\right)^{n+1}$.
+\item إذن بالتراجع: من أجل كل $n\in\N$:
+\[0 < 5 - u_n \le 3\left(\frac{10}{11}\right)^n.\]
+\end{itemize}
+\textbf{حساب النهاية:}
+بما أن $-1 < \dfrac{10}{11} < 1$، فإن $\lim_{n\to+\infty}3\left(\dfrac{10}{11}\right)^n = 0$.
+وحسب مبرهنة الحصر \LR{(Squeeze Theorem)}:
+\[\lim_{n\to+\infty}(5 - u_n) = 0 \iff \lim_{n\to+\infty}u_n = 5.\]
+
+\tahaqquq{تحقّق دقيق: عند $n=1$ لدينا $5 - u_1 = 5 - 2.6 = 2.4$. ومن جهة أخرى $\frac{2u_0}{2u_0+1}(5-u_0) = \frac{4}{5}\times 3 = 2.4$. كما أن $2.4 \le 3\times\frac{10}{11} = \frac{30}{11} \approx 2.727$. الحصر والنسبة متطابقان تمامًا! \checkmark}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- DZM12
+\begin{exercice}[][متتالية متذبذبة بسلم لولبي ومجموعان تحليليان]
+{\small\color{ramiGray}\textbf{الامتحان:} بكالوريا الجزائر 2023 — شعبة رياضيات — الموضوع الأول؛ التمرين 2}\par\smallskip
+نعرف الدالة $f$ على المجال $[0,+\infty[$ بـ: $f(x)=\dfrac{x+4}{x+1}$، وليكن $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى معلم متعامد ومتجانس، و$(D)$ المستقيم ذو المعادلة $y=x$.
+\par نعتبر المتتالية العددية $(u_n)$ المعرفة بـ: $u_0=0$ ومن أجل كل عدد طبيعي $n$: $u_{n+1}=f(u_n)$.
+\begin{enumerate}
+\item أ) انقل الشكل ومثّل على محور الفواصل الحدود $u_0,u_1,u_2,u_3$ دون حسابها مبرزًا خطوط التمثيل.
+\par ب) ضع تخمينًا حول اتجاه تغيّر المتتالية $(u_n)$ وتقاربها.
+\item نضع من أجل كل عدد طبيعي $n$: $v_n=\dfrac{u_n-2}{u_n+2}$.
+\par أ) أثبت أن المتتالية $(v_n)$ هندسية أساسها $-\dfrac{1}{3}$، واحسب حدها الأول $v_0$.
+\par ب) اكتب عبارة $v_n$ بدلالة $n$، ثم استنتج أن: $u_n = -2 + \dfrac{4}{1+\left(-\frac13\right)^n}$.
+\par جـ) احسب نهاية المتتالية $(u_n)$.
+\item نضع من أجل كل عدد طبيعي $n$: $S_n=\sum_{k=0}^n v_k$ \ و \ $T_n=\sum_{k=0}^n\dfrac{1}{u_k+2}$.
+\par احسب $S_n$ بدلالة $n$، ثم أثبت أن: $T_n=\dfrac{1}{16}\left[4n+7+\left(-\dfrac{1}{3}\right)^n\right]$.
+\end{enumerate}
+\begin{solution}
+\tadhkir{السلم اللولبي والأساس السالب \LR{(Cobweb Spiral)}: عندما يكون مشتق الدالة المرفقة سالبًا عند النقطة الثابتة $(f'(\ell) < 0)$ مع $|f'(\ell)| < 1$، فإن خطوط الإنشاء لا تشكل سلمًا صاعدًا أو هابطًا، بل تنعطف مشكلة لولبًا مستطيليًا ينغلق تدريجيًا نحو النقطة الثابتة $(\ell, \ell)$. والمتتالية الناتجة لا تكون رتيبة إطلاقًا، بل تتذبذب متناوبة حول النهاية: الحدود الزوجية $u_{2k} < \ell$ والحدود الفردية $u_{2k+1} > \ell$.}
+
+\khatwa{1 — أ) التمثيل البياني المعياري والسلم اللولبي الداخلي}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[
+  width=10.5cm, height=7.2cm,
+  axis lines=middle,
+  xmin=-0.5, xmax=5.2,
+  ymin=-0.5, ymax=5.2,
+  grid=both,
+  grid style={ramiGray!25, dashed},
+  tick label style={font=\scriptsize},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1)}, anchor=north west},
+  ylabel style={at={(ticklabel* cs:1)}, anchor=south west},
+  xtick={0,1,2,3,4,5},
+  ytick={0,1,2,3,4,5}
+]
+% المنصف الأول
+\addplot[ramiRed, line width=0.9pt, domain=-0.2:4.8] {x} node[pos=0.85, above left, font=\scriptsize] {$(D): y=x$};
+
+% منحنى الدالة المرفقة
+\addplot[ramiBlue, line width=1.3pt, domain=0:5.0, samples=120] {(x+4)/(x+1)} node[pos=0.95, above right, font=\scriptsize] {$(C_f)$};
+
+% خطوط السلم اللولبي (Cobweb Spiral)
+\addplot[ramiTeal, line width=1pt] coordinates {
+  (0, 0)
+  (0, 4)
+  (4, 4)
+  (4, 1.6)
+  (1.6, 1.6)
+  (1.6, 2.1538)
+  (2.1538, 2.1538)
+  (2.1538, 1.9512)
+  (1.9512, 1.9512)
+};
+
+% إسقاط الحدود على محور الفواصل
+\addplot[ramiTeal, dashed, line width=0.7pt] coordinates {(4, 4) (4, 0)};
+\addplot[ramiTeal, dashed, line width=0.7pt] coordinates {(1.6, 1.6) (1.6, 0)};
+\addplot[ramiTeal, dashed, line width=0.7pt] coordinates {(2.1538, 2.1538) (2.1538, 0)};
+
+% نقاط الحدود على محور الفواصل
+\addplot[only marks, mark=*, mark size=2pt, fill=ramiNavy] coordinates {
+  (0, 0) (1.6, 0) (2, 0) (2.1538, 0) (4, 0)
+};
+
+\node[below, font=\scriptsize] at (axis cs:0, -0.05) {$u_0=0$};
+\node[below, font=\scriptsize] at (axis cs:1.6, -0.05) {$u_2$};
+\node[below, font=\scriptsize, ramiGreen!60!black] at (axis cs:2, -0.05) {$\ell=2$};
+\node[below, font=\scriptsize] at (axis cs:2.25, -0.05) {$u_3$};
+\node[below, font=\scriptsize] at (axis cs:4, -0.05) {$u_1$};
+
+% نقطة التقاطع الثابتة
+\addplot[only marks, mark=square*, mark size=2.2pt, fill=ramiRed] coordinates {(2, 2)};
+\node[above left, font=\scriptsize] at (axis cs:2, 2) {$(2,2)$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+
+\textbf{منهجية الإنشاء:}
+ننطلق من $u_0 = 0$ على محور الفواصل، نصعد عموديًا إلى المنحنى $(C_f)$ فنحصل على النقطة $(0, 4)$؛ نتجه أفقيًا إلى المستقيم $(D)$ عند $(4, 4)$، ومنها نسقط عموديًا فنحصل على $u_1 = 4$ على محور الفواصل. ثم ننزل عموديًا من $(4, 4)$ إلى المنحنى $(C_f)$ عند $(4, 1.6)$، ونتجه أفقيًا إلى $(D)$ عند $(1.6, 1.6)$، وبإسقاطها نجد $u_2 = 1.6$. نكرر بالصعود إلى المنحنى عند $(1.6, 2.15)$ ثم أفقيًا إلى $(D)$ لنجد $u_3 \approx 2.15$.
+
+\khatwa{ب) التخمين حول اتجاه التغيّر والتقارب}
+نلاحظ أن الحدود تتناوب حول القيمة $2$:
+\[u_0 = 0 < 2, \quad u_1 = 4 > 2, \quad u_2 = 1.6 < 2, \quad u_3 \approx 2.15 > 2.\]
+فالقيم تقفز بالتناوب من جهة إلى أخرى بينما تضيق المسافة نحو $2$.
+إذن نخمّن أن المتتالية $(u_n)$ \textbf{ليست رتيبة} (متذبذبة)، ونستنتج أن حدودها متقاربة نحو النهاية $\ell = 2$.
+
+\fakh{فخ منهجي شائع: لا تستنتج أبدًا أن المتتالية متزايدة لمجرد أن $u_1 > u_0$، ولا تحكم عليها بالتباعد لمجرد أنها ليست رتيبة؛ فالمتتاليات ذات الأساس السالب تتقارب تذبذبيًا كلما كان مقياس الأساس أصغر تمامًا من 1.}
+
+\khatwa{2 — أ) إثبات أن $(v_n)$ متتالية هندسية}
+لدينا $u_0 = 0 \ge 0$ والدالة $f$ موجبة تمامًا على $[0, +\infty[$، فبالتراجع جميع الحدود $u_n \ge 0$، ومنه المقام $u_n+2 \ge 2 > 0$ غير معدوم دائمًا.
+نحسب الفرقين $u_{n+1} - 2$ و $u_{n+1} + 2$:
+\[u_{n+1} - 2 = \frac{u_n+4}{u_n+1} - 2 = \frac{u_n+4 - 2(u_n+1)}{u_n+1} = \frac{u_n+4 - 2u_n - 2}{u_n+1} = \frac{2 - u_n}{u_n+1} = \frac{-(u_n - 2)}{u_n+1}.\]
+\[u_{n+1} + 2 = \frac{u_n+4}{u_n+1} + 2 = \frac{u_n+4 + 2(u_n+1)}{u_n+1} = \frac{u_n+4 + 2u_n + 2}{u_n+1} = \frac{3u_n + 6}{u_n+1} = \frac{3(u_n + 2)}{u_n+1}.\]
+بالتعويض في عبارة $v_{n+1} = \dfrac{u_{n+1}-2}{u_{n+1}+2}$:
+\[v_{n+1} = \frac{\dfrac{-(u_n-2)}{u_n+1}}{\dfrac{3(u_n+2)}{u_n+1}} = \frac{-(u_n-2)}{3(u_n+2)} = -\frac{1}{3}\cdot\frac{u_n-2}{u_n+2} = -\frac{1}{3}\,v_n.\]
+إذن المتتالية $(v_n)$ \textbf{هندسية} أساسها $q = -\dfrac{1}{3}$.
+حدها الأول:
+\[v_0 = \frac{u_0 - 2}{u_0 + 2} = \frac{0 - 2}{0 + 2} = -1.\]
+
+\limadha{لماذا المتتالية المساعدة $v_n=\frac{u_n-2}{u_n+2}$ بالذات؟ لأن العددين $2$ و $-2$ هما حلّا معادلة النقطة الثابتة $f(x)=x \iff x^2=4$. وتحويل الكسر التكراري بالاعتماد على النقطتين الثابتتين يلغي الثابت ويحوّل العلاقة إلى متتالية هندسية مباشرة ذات أساس سالب $q=-1/3$.}
+
+\khatwa{ب) كتابة $v_n$ واستنتاج عبارة $u_n$ بدلالة $n$}
+عبارة الحد العام لـ $(v_n)$:
+\[v_n = v_0\cdot q^n = (-1)\cdot\left(-\frac{1}{3}\right)^n = -\left(-\frac{1}{3}\right)^n.\]
+\textbf{استنتاج $u_n$ بدلالة $n$:}
+من $v_n = \dfrac{u_n - 2}{u_n + 2}$ نجد:
+\[v_n(u_n + 2) = u_n - 2 \iff v_n u_n + 2v_n = u_n - 2 \iff u_n(1 - v_n) = 2(1 + v_n).\]
+ومنه:
+\[u_n = \frac{2(1 + v_n)}{1 - v_n} = \frac{2(1 - v_n) + 4v_n}{1 - v_n} = 2 + \frac{4v_n}{1 - v_n} = -2 + \frac{4}{1 - v_n}.\]
+نعوض $v_n = -\left(-\dfrac{1}{3}\right)^n$:
+\[u_n = -2 + \frac{4}{1 - \left[-\left(-\frac{1}{3}\right)^n\right]} = -2 + \frac{4}{1 + \left(-\frac{1}{3}\right)^n}.\]
+وهي العبارة المطلوبة تمامًا.
+
+\khatwa{جـ) حساب نهاية المتتالية $(u_n)$}
+بما أن $\left|-\dfrac{1}{3}\right| = \dfrac{1}{3} < 1$، فإن:
+\[\lim_{n\to+\infty}\left(-\frac{1}{3}\right)^n = 0.\]
+ومنه بالمرور إلى النهاية في عبارة $u_n$:
+\[\lim_{n\to+\infty}u_n = -2 + \frac{4}{1 + 0} = -2 + 4 = 2.\]
+وهو ما يبرهن رياضيًا صحة التخمين البياني.
+
+\khatwa{3) حساب المجموع $S_n$ وإثبات عبارة $T_n$}
+\textbf{حساب $S_n$:}
+المجموع $S_n$ هو مجموع $n+1$ حدًا متتابعة لمتتالية هندسية أساسها $q = -\dfrac{1}{3}$ وحدها الأول $v_0 = -1$:
+\[S_n = v_0\times\frac{1 - q^{n+1}}{1 - q} = (-1)\times\frac{1 - \left(-\frac{1}{3}\right)^{n+1}}{1 - \left(-\frac{1}{3}\right)} = (-1)\times\frac{1 - \left(-\frac{1}{3}\right)^{n+1}}{\frac{4}{3}} = -\frac{3}{4}\left[1 - \left(-\frac{1}{3}\right)^{n+1}\right].\]
+
+\textbf{إثبات عبارة $T_n$:}
+نربط الحد $\dfrac{1}{u_k+2}$ بالحد $v_k$:
+لدينا $v_k = \dfrac{u_k - 2}{u_k + 2} = \dfrac{(u_k + 2) - 4}{u_k + 2} = 1 - \dfrac{4}{u_k + 2}$.
+ومنه:
+\[\frac{4}{u_k+2} = 1 - v_k \iff \frac{1}{u_k+2} = \frac{1}{4}(1 - v_k).\]
+بالجمع من $k = 0$ إلى $n$:
+\[T_n = \sum_{k=0}^{n}\frac{1}{u_k+2} = \frac{1}{4}\sum_{k=0}^{n}(1 - v_k) = \frac{1}{4}\left[(n+1) - S_n\right].\]
+نعوض عبارة $S_n$:
+\begin{align*}
+T_n &= \frac{1}{4}\left[(n+1) + \frac{3}{4}\left(1 - \left(-\frac{1}{3}\right)^{n+1}\right)\right] \\
+&= \frac{1}{4}(n+1) + \frac{3}{16} - \frac{3}{16}\left(-\frac{1}{3}\right)^{n+1} \\
+&= \frac{4n + 4}{16} + \frac{3}{16} - \frac{3}{16}\left(-\frac{1}{3}\right)\left(-\frac{1}{3}\right)^n \\
+&= \frac{4n + 7}{16} + \frac{1}{16}\left(-\frac{1}{3}\right)^n \\
+&= \frac{1}{16}\left[4n + 7 + \left(-\frac{1}{3}\right)^n\right].
+\end{align*}
+وهو المطلوب إثباته بدقة متناهية.
+
+\tahaqquq{تحقّق المجموع عند $n=0$: الطرف الأيسر يعطي $T_0 = \frac{1}{u_0+2} = \frac{1}{0+2} = \frac{1}{2}$. والدستور يعطي: $T_0 = \frac{1}{16}[4(0) + 7 + 1] = \frac{8}{16} = \frac{1}{2}$. التحقق ناجح! \checkmark}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- DZSE01
+\begin{exercice}[][متتالية جذرية ونقطة ثابتة بسلم تصاعدي]
+{\small\color{ramiGray}\textbf{الامتحان:} بكالوريا الجزائر، دورة جوان 2012 — شعبة علوم تجريبية — الموضوع الأول؛ التمرين 1}\par\smallskip
+نعتبر المتتالية العددية $(u_n)$ المعرفة بـ: $u_0=1$ ومن أجل كل عدد طبيعي $n$: $u_{n+1}=\sqrt{2u_n+3}$.
+\par الدالة $h$ معرّفة على المجال $\left[-\frac32,+\infty\right[$ بـ: $h(x)=\sqrt{2x+3}$، وليكن $(C)$ تمثيلها البياني والمستقيم $(\Delta)$ ذو المعادلة $y=x$ في معلم متعامد ومتجانس.
+\begin{enumerate}
+\item أعد رسم الشكل ثم مثّل على محور الفواصل الحدود $u_0,u_1,u_2,u_3$ دون حسابها مع إظهار خطوط الإنشاء؛ ثم ضع تخمينًا حول اتجاه تغيّر المتتالية وتقاربها.
+\item برهن بالتراجع أنه من أجل كل عدد طبيعي $n$: \LR{$0 < u_n < 3$}.
+\item ادرس اتجاه تغيّر المتتالية $(u_n)$، واستنتج أنها متقاربة ثم احسب نهايتها.
+\end{enumerate}
+\begin{solution}
+\tadhkir{خواص الدوال الجذرية والمتتاليات: الدالة الجذرية $x \mapsto \sqrt{ax+b}$ (مع $a > 0$) متزايدة تمامًا ومستمرة على مجال تعريفها. وعند دراسة الفرق $u_{n+1}-u_n = \sqrt{2u_n+3} - u_n$، نضرب في المرافق لنقل إشارة الفرق إلى كثير حدود من الدرجة الثانية، فتسهل دراسته بالاعتماد على الحصر المبرهن عليه بالتراجع.}
+
+\khatwa{1) التمثيل البياني المعياري لخطوط الإنشاء والتخمين}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[
+  width=10.5cm, height=7.2cm,
+  axis lines=middle,
+  xmin=-1.5, xmax=4.2,
+  ymin=-0.5, ymax=4.2,
+  grid=both,
+  grid style={ramiGray!25, dashed},
+  tick label style={font=\scriptsize},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1)}, anchor=north west},
+  ylabel style={at={(ticklabel* cs:1)}, anchor=south west},
+  xtick={-1,0,1,2,3,4},
+  ytick={0,1,2,3,4}
+]
+% المنصف الأول
+\addplot[ramiRed, line width=0.9pt, domain=0:3.8] {x} node[pos=0.88, above left, font=\scriptsize] {$(\Delta): y=x$};
+
+% منحنى الدالة الجذرية
+\addplot[ramiBlue, line width=1.3pt, domain=-1.5:3.8, samples=150] {sqrt(2*x+3)} node[pos=0.95, below right, font=\scriptsize] {$(C)$};
+
+% خطوط السلم Cobweb
+\addplot[ramiTeal, line width=1pt] coordinates {
+  (1, 0)
+  (1, 2.2361)
+  (2.2361, 2.2361)
+  (2.2361, 2.7335)
+  (2.7335, 2.7335)
+  (2.7335, 2.9098)
+  (2.9098, 2.9098)
+};
+
+% إسقاط الحدود على محور الفواصل
+\addplot[ramiTeal, dashed, line width=0.7pt] coordinates {(2.2361, 2.2361) (2.2361, 0)};
+\addplot[ramiTeal, dashed, line width=0.7pt] coordinates {(2.7335, 2.7335) (2.7335, 0)};
+\addplot[ramiTeal, dashed, line width=0.7pt] coordinates {(2.9098, 2.9098) (2.9098, 0)};
+
+% نقاط الحدود على محور الفواصل
+\addplot[only marks, mark=*, mark size=2pt, fill=ramiNavy] coordinates {
+  (1, 0) (2.2361, 0) (2.7335, 0) (2.9098, 0) (3, 0)
+};
+
+\node[below, font=\scriptsize] at (axis cs:1, -0.05) {$u_0=1$};
+\node[below, font=\scriptsize] at (axis cs:2.24, -0.05) {$u_1$};
+\node[below, font=\scriptsize] at (axis cs:2.73, -0.05) {$u_2$};
+\node[below, font=\scriptsize] at (axis cs:2.91, -0.05) {$u_3$};
+\node[below, font=\scriptsize, ramiGreen!60!black] at (axis cs:3.1, -0.05) {$\ell=3$};
+
+% نقطة التقاطع الثابتة
+\addplot[only marks, mark=square*, mark size=2.2pt, fill=ramiRed] coordinates {(3, 3)};
+\node[above left, font=\scriptsize] at (axis cs:3, 3) {$(3,3)$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+
+\textbf{منهجية الإنشاء:}
+ننطلق من $u_0 = 1$ على محور الفواصل، نصعد عموديًا إلى المنحنى $(C)$ عند النقطة $(1, \sqrt{5})$، ثم نتجه أفقيًا إلى المستقيم $(\Delta)$ عند $(\sqrt{5}, \sqrt{5})$، وبإسقاطها عموديًا على محور الفواصل نعيّن $u_1 = \sqrt{5} \approx 2.24$. نكرر الصعود العمودي إلى $(C)$ ثم الانتقال الأفقي إلى $(\Delta)$ مرتين لتعيين $u_2 \approx 2.73$ و $u_3 \approx 2.91$.
+\par
+\textbf{التخمين:} نلاحظ أن الحدود تتزايد وتتحرك نحو اليمين مقتربة من فاصلة نقطة التقاطع $3$. إذن نخمّن أن المتتالية $(u_n)$ \textbf{متزايدة تمامًا} ومتقاربة نحو النهاية $\ell = 3$.
+
+\khatwa{2) البرهان بالتراجع: من أجل كل $n\in\N$: \LR{$0 < u_n < 3$}}
+نضع الخاصية $P(n)$: «\LR{$0 < u_n < 3$}».
+\begin{itemize}
+\item \textbf{التحقق:} من أجل $n = 0$: لدينا $u_0 = 1$، وبما أن \LR{$0 < 1 < 3$} فإن الخاصية $P(0)$ صحيحة ومحققة.
+\item \textbf{الوراثة:} نفرض صحة الخاصية من أجل عدد طبيعي كيفي $n$، أي نفرض أن \LR{$0 < u_n < 3$} (فرضية التراجع)، ونبرهن صحتها من أجل $n+1$، أي نبرهن أن \LR{$0 < u_{n+1} < 3$}.
+انطلاقًا من فرضية التراجع:
+\[0 < u_n < 3.\]
+نضرب في $2$ (وهو عدد موجب):
+\[0 < 2u_n < 6.\]
+نضيف $3$ إلى جميع الأطراف:
+\[3 < 2u_n + 3 < 9.\]
+بما أن الدالة الجذر التربيعي متزايدة تمامًا على $[0, +\infty[$:
+\[\sqrt{3} < \sqrt{2u_n + 3} < \sqrt{9}.\]
+وحيث أن $0 < \sqrt{3}$ و $\sqrt{9} = 3$ و $\sqrt{2u_n+3} = u_{n+1}$، نستنتج أن:
+\[0 < u_{n+1} < 3.\]
+إذن الخاصية $P(n+1)$ صحيحة ووراثية.
+\item \textbf{الخلاصة:} حسب مبدأ البرهان بالتراجع، فإنه من أجل كل عدد طبيعي $n$:
+\[0 < u_n < 3.\]
+\end{itemize}
+
+\limadha{لماذا نبدأ ببرهان الحصر قبل دراسة اتجاه التغيّر؟ لأن الحصر \LR{$0 < u_n < 3$} يضمن أن المقدار داخل الجذر $2u_n+3$ موجب تمامًا دومًا، ويضمن أن المقام في عبارة المرافق $\sqrt{2u_n+3}+u_n$ موجب تمامًا ولا ينعدم، مما يجعل دراسة إشارة الفرق جبريًا سليمة قطعيًا.}
+
+\khatwa{3) دراسة اتجاه تغيّر المتتالية $(u_n)$ وحساب نهايتها}
+نحسب الفرق $u_{n+1} - u_n$ من أجل كل $n\in\N$:
+\[u_{n+1} - u_n = \sqrt{2u_n+3} - u_n.\]
+نضرب ونقسم على المرافق $(\sqrt{2u_n+3} + u_n)$:
+\begin{align*}
+u_{n+1} - u_n &= \frac{(\sqrt{2u_n+3} - u_n)(\sqrt{2u_n+3} + u_n)}{\sqrt{2u_n+3} + u_n} \\
+&= \frac{(2u_n+3) - u_n^2}{\sqrt{2u_n+3} + u_n} = \frac{-u_n^2 + 2u_n + 3}{\sqrt{2u_n+3} + u_n}.
+\end{align*}
+نحلل ثلاثي الحدود في البسط $-X^2 + 2X + 3$:
+مميزه $\Delta = 4 - 4(-1)(3) = 16 > 0$، وجذراه هما $X_1 = \dfrac{-2-4}{-2} = 3$ و $X_2 = \dfrac{-2+4}{-2} = -1$.
+ومنه:
+\[-u_n^2 + 2u_n + 3 = -(u_n - 3)(u_n + 1) = (3 - u_n)(u_n + 1).\]
+إذن:
+\[u_{n+1} - u_n = \frac{(3 - u_n)(u_n + 1)}{\sqrt{2u_n+3} + u_n}.\]
+بما أنه حسب السؤال السابق $0 < u_n < 3$ من أجل كل $n\in\N$:
+\begin{itemize}
+\item $3 - u_n > 0$
+\item $u_n + 1 > 1 > 0$
+\item $\sqrt{2u_n+3} + u_n > 0$
+\end{itemize}
+نستنتج أن البسط والمقام موجبان تمامًا، ومنه:
+\[u_{n+1} - u_n > 0.\]
+إذن المتتالية $(u_n)$ \textbf{متزايدة تمامًا} على $\N$.
+
+\par
+\textbf{استنتاج التقارب وحساب النهاية:}
+بما أن المتتالية $(u_n)$ متزايدة تمامًا ومحدودة من الأعلى بالعدد $3$، فإنها \textbf{متقاربة} نحو نهاية حقيقية $\ell$ تحقق $1 \le \ell \le 3$.
+وبما أن الدالة $h(x) = \sqrt{2x+3}$ مستمرة على المجال $[1, 3]$، فإن النهاية $\ell$ هي حل للمعادلة:
+\[\ell = h(\ell) \iff \ell = \sqrt{2\ell+3}.\]
+بتربيع الطرفين (مع $\ell \ge 1 > 0$):
+\[\ell^2 = 2\ell + 3 \iff \ell^2 - 2\ell - 3 = 0 \iff (\ell - 3)(\ell + 1) = 0.\]
+المعادلة تقبل حلين: $\ell = 3$ أو $\ell = -1$.
+بما أن $\ell \ge 1 > 0$، فإن الحل $\ell = -1$ مرفوض تمامًا.
+نستنتج أن:
+\[\lim_{n\to+\infty}u_n = 3.\]
+
+\fakh{فخ رياضي: لا تنسَ اشتراط $\ell \ge 0$ عند تربيع طرفي المعادلة $\ell = \sqrt{2\ell+3}$، فالتربيع قد يدخل جذورًا دخيلة سالبة (مثل $\ell = -1$).}
+
+\tahaqquq{تحقّق عددي: $u_0 = 1$، $u_1 = \sqrt{5} \approx 2.236$، $u_2 = \sqrt{2\sqrt{5}+3} \approx 2.734$، $u_3 = \sqrt{2(2.734)+3} \approx 2.910$. المتتالية تتزايد بوضوح نحو $3$. \checkmark}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

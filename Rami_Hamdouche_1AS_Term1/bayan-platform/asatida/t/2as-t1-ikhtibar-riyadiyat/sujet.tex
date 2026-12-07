@@ -1,0 +1,313 @@
+% =====================================================================
+%  مكتبة البيان للمواضيع — اختبار الفصل الأول (2AS رياضيات وتقني رياضي)
+%  المحرّك: XeLaTeX (إلزامي)
+%  لإظهار الحل وسلّم التنقيط: صرّف الملف المرافق corrige.tex
+% =====================================================================
+\documentclass[couleur]{bayan-exam}
+\theme[C8892B]{14365D}
+
+% --- بيانات الموضوع الرسمية
+\etablissement{ثانوية ....................................}
+\enseignant{الأستاذ .....................}
+\anneescolaire{2026/2025}
+\niveau{2 رياضيات / تقني رياضي}
+\duree{ساعتان}
+\titre{اختبار الفصل الأول في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+%% ------------------------------------------------------------------ التمرين الأول
+\begin{exercice}[6][كثيرات الحدود والمناقشة الوسيطية]
+\textbf{الجزء الأول:} نعتبر كثير الحدود $P(x)$ المعرّف على $\R$ بـ:
+\[
+P(x) = 2x^3 - 5x^2 - 4x + 3
+\]
+\begin{questions}
+  \item احسب $P(-1)$، ثم عيّن الأعداد الحقيقية $a$، $b$ و $c$ بحيث يكون من أجل كل $x \in \R$:
+  \[
+  P(x) = (x + 1)(ax^2 + bx + c)
+  \]
+  \item حلّ في $\R$ المعادلة $P(x) = 0$، ثم ادرس إشارة $P(x)$ واستنتج حلول المتراجحة $P(x) \leqslant 0$.
+  \item استنتج في $\R$ حلول المعادلة:
+  \[
+  2x^6 - 5x^4 - 4x^2 + 3 = 0
+  \]
+\end{questions}
+\textbf{الجزء الثاني:} نعتبر المعادلة $(E_m)$ ذات المجهول الحقيقي $x$ والوسيط الحقيقي $m$:
+\[
+(E_m) : \ mx^2 - 2(m + 1)x + (m + 3) = 0
+\]
+\begin{questions}[resume]
+  \item ناقش حسب قيم الوسيط الحقيقي $m$ وجود وعدد وإشارة حلول المعادلة $(E_m)$.
+\end{questions}
+
+\begin{solution}
+  \textbf{الجزء الأول:}
+  \begin{questions}
+    \item $P(-1) = 2(-1)^3 - 5(-1)^2 - 4(-1) + 3 = -2 - 5 + 4 + 3 = 0$، إذن $-1$ جذر لـ $P(x)$. \pts{0.5}
+    بإجراء القسمة الإقليدية لـ $P(x)$ على $(x + 1)$ أو بالمطابقة:
+    $(x+1)(ax^2+bx+c) = ax^3 + (a+b)x^2 + (b+c)x + c$.
+    بالمطابقة مع $2x^3 - 5x^2 - 4x + 3$: $a = 2$، $a+b = -5 \implies b = -7$، $c = 3$.
+    إذن: $P(x) = (x + 1)(2x^2 - 7x + 3)$. \pts{1}
+
+    \item $P(x) = 0 \iff x + 1 = 0$ أو $2x^2 - 7x + 3 = 0$.
+    المعادلة $2x^2 - 7x + 3 = 0$: مميزها $\Delta = (-7)^2 - 4(2)(3) = 49 - 24 = 25 = 5^2$.
+    الجذران: $x_1 = \dfrac{7 - 5}{4} = \dfrac{1}{2}$ و $x_2 = \dfrac{7 + 5}{4} = 3$.
+    إذن مجموعة حلول المعادلة هي: $S = \left\{-1;\, \dfrac{1}{2};\, 3\right\}$. \pts{0.5}
+
+    جدول إشارة $P(x)$:
+    \begin{figltr}
+    \begin{tikzpicture}[scale=0.8]
+      \tkzTabInit[lgt=2.2,espcl=1.8]{$x$/0.7, $x+1$/0.6, $2x^2-7x+3$/0.6, $P(x)$/0.7}{$-\infty$, $-1$, $\frac{1}{2}$, $3$, $+\infty$}
+      \tkzTabLine{, -, z, +, , +, , +, }
+      \tkzTabLine{, +, , +, z, -, z, +, }
+      \tkzTabLine{, -, z, +, z, -, z, +, }
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{0.5}
+    حلول المتراجحة $P(x) \leqslant 0$ هي: $S = ]-\infty;\, -1] \cup \left[\dfrac{1}{2};\, 3\right]$. \pts{0.5}
+
+    \item بوضع $X = x^2$ حيث $X \geqslant 0$، تصبح المعادلة $2X^3 - 5X^2 - 4X + 3 = 0$ أي $P(X) = 0$.
+    إذن $X \in \left\{-1;\, \dfrac{1}{2};\, 3\right\}$. \pts{0.5}
+    الحل $X = -1$ مرفوض لأن $X \geqslant 0$.
+    - $x^2 = \dfrac{1}{2} \iff x = -\dfrac{\sqrt{2}}{2}$ أو $x = \dfrac{\sqrt{2}}{2}$.
+    - $x^2 = 3 \iff x = -\sqrt{3}$ أو $x = \sqrt{3}$.
+    مجموعة الحلول: $S' = \left\{-\sqrt{3};\, -\dfrac{\sqrt{2}}{2};\, \dfrac{\sqrt{2}}{2};\, \sqrt{3}\right\}$. \pts{0.5}
+  \end{questions}
+
+  \textbf{الجزء الثاني:}
+  \begin{questions}[resume]
+    \item مناقشة وجود وعدد وإشارة حلول المعادلة $(E_m)$:
+    \begin{itemize}[leftmargin=1.5em]
+      \item \textbf{الحالة 1: $m = 0$}:
+      تصبح المعادلة من الدرجة الأولى: $-2x + 3 = 0 \iff x = \dfrac{3}{2}$.
+      للمعادلة حل وحيد موجب تماماً. \pts{0.25}
+
+      \item \textbf{الحالة 2: $m \neq 0$}: المعادلة من الدرجة الثانية.
+      المميز المختصر $\Delta' = (m+1)^2 - m(m+3) = m^2 + 2m + 1 - m^2 - 3m = 1 - m$. \pts{0.25}
+      \begin{itemize}
+        \item إذا كان $m > 1$: $\Delta' < 0$، المعادلة لا تقبل أي حل في $\R$ ($S = \emptyset$). \pts{0.25}
+        \item إذا كان $m = 1$: $\Delta' = 0$، المعادلة تقبل حلاً مضاعفاً: $x_0 = \dfrac{m+1}{m} = 2 > 0$ (موجب تماماً). \pts{0.25}
+        \item إذا كان $m < 1$ مع $m \neq 0$: $\Delta' > 0$، المعادلة تقبل حلين متمايزين $x_1$ و $x_2$.
+        إشارة الحلين تتحدد بالجداء $P = \dfrac{c}{a} = \dfrac{m+3}{m}$ والمجموع $S = \dfrac{-b}{a} = \dfrac{2(m+1)}{m}$:
+        \begin{itemize}
+          \item إذا كان $m \in ]-\infty;\, -3[$: $P > 0$ و $S > 0 \implies$ حلان موجبان تماماً متمايزان.
+          \item إذا كان $m = -3$: $P = 0$ و $S = \dfrac{4}{3} > 0 \implies$ حل معدوم $x_1 = 0$ وحل موجب $x_2 = \dfrac{4}{3}$.
+          \item إذا كان $m \in ]-3;\, -1[$: $P < 0 \implies$ حلان مختلفان في الإشارة مع $|x_{\text{موجب}}| > |x_{\text{سالب}}|$ (لأن $S > 0$).
+          \item إذا كان $m = -1$: $P = -2 < 0$ و $S = 0 \implies$ حلان متعاكسان: $x = \pm\sqrt{2}$.
+          \item إذا كان $m \in ]-1;\, 0[$: $P < 0$ و $S < 0 \implies$ حلان مختلفان في الإشارة مع $|x_{\text{سالب}}| > |x_{\text{موجب}}|$.
+          \item إذا كان $m \in ]0;\, 1[$: $P > 0$ و $S > 0 \implies$ حلان موجبان تماماً متمايزان. \pts{1}
+        \end{itemize}
+      \end{itemize}
+    \end{itemize}
+  \end{questions}
+  \begin{masyada}[إغفال انعدام معامل الدرجة الثانية في المناقشة الوسيطية]
+    عند دراسة وجود وإشارة حلول معادلة وسيطية من الشكل $A(m)x^2 + B(m)x + C(m) = 0$، الخطأ الشائع القاتل هو حساب المميز $\Delta$ مباشرة دون عزل الحالة التي ينعدم فيها معامل $x^2$ ($A(m)=0$). فعندما ينعدم المعامل لا تكون المعادلة من الدرجة الثانية بل تتحول إلى معادلة من الدرجة الأولى تقبل حلاً وحيداً أو تكون مستحيلة الحل.
+  \end{masyada}
+\end{solution}
+\end{exercice}
+
+%% ------------------------------------------------------------------ التمرين الثاني
+\begin{exercice}[6][المرجح في المستوي وتطبيقاته الهندسية]
+$ABC$ مثلث في المستوي.
+\begin{questions}
+  \item برّر وجود النقطة $G$ مرجح الجملة المثقلة $\{(A, 1),\, (B, 2),\, (C, -1)\}$، ثم بيّن أن:
+  \[
+  \vect{AG} = \vect{AB} - \frac{1}{2}\vect{AC}
+  \]
+  \item لتكن النقطة $I$ مرجح الجملة $\{(A, 1),\, (B, 2)\}$.
+  \begin{questions}
+    \item عبّر عن $\vect{AI}$ بدلالة $\vect{AB}$.
+    \item باستعمال الخاصية التجميعية للمرجح، أثبت أن النقط $C$، $I$ و $G$ في استقامية.
+  \end{questions}
+  \item لتكن النقطة $K$ مرجح الجملة $\{(B, 2),\, (C, -1)\}$.
+  \begin{questions}
+    \item أنشئ النقطتين $I$ و $K$.
+    \item بيّن أن $G$ هي منتصف القطعة المستقيمة $[AK]$، ثم استنتج أن المستقيمين $(CI)$ و $(AK)$ يتقاطعان في $G$.
+  \end{questions}
+  \item لتكن $J$ منتصف القطعة $[AC]$. عيّن طبيعة وعناصر كل مجموعة من مجموعات النقط $M$ الآتية ثم أنشئها:
+  \begin{questions}
+    \item $(\Gamma_1)$ مجموعة النقط $M$ من المستوي حيث: \ $\|\vect{MA} + 2\vect{MB} - \vect{MC}\| = 2\|\vect{MA} - \vect{MB}\|$.
+    \item $(\Gamma_2)$ مجموعة النقط $M$ من المستوي حيث: \ $\|\vect{MA} + 2\vect{MB} - \vect{MC}\| = \|\vect{MA} + \vect{MC}\|$.
+  \end{questions}
+\end{questions}
+
+\begin{solution}
+  \begin{questions}
+    \item مجموع المعاملات هو $1 + 2 - 1 = 2 \neq 0$، إذن المرجح $G$ موجود ووحيد. \pts{0.25}
+    لدينا بالعلاقة الشعاعية: $\vect{GA} + 2\vect{GB} - \vect{GC} = \vect{0}$.
+    بإدخال النقطة $A$ بعلاقة شال: $\vect{GA} + 2(\vect{GA}+\vect{AB}) - (\vect{GA}+\vect{AC}) = \vect{0}$
+    $\iff 2\vect{GA} + 2\vect{AB} - \vect{AC} = \vect{0} \iff 2\vect{AG} = 2\vect{AB} - \vect{AC} \iff \vect{AG} = \vect{AB} - \frac{1}{2}\vect{AC}$. \pts{0.5}
+
+    \item
+    \begin{questions}
+      \item $I = \text{bar}\{(A, 1),\, (B, 2)\}$: مجموع المعاملات $1 + 2 = 3 \neq 0$.
+      إذن $\vect{AI} = \dfrac{2}{1+2}\vect{AB} = \dfrac{2}{3}\vect{AB}$. \pts{0.5}
+
+      \item حسب الخاصية التجميعية للمرجح: بما أن $I = \text{bar}\{(A, 1),\, (B, 2)\}$ بمعامل $1+2=3$،
+      فإن $G$ هو مرجح الجملة $\{(I, 3),\, (C, -1)\}$. \pts{0.25}
+      ومنه: $3\vect{GI} - \vect{GC} = \vect{0} \iff \vect{CG} = \dfrac{3}{2}\vect{CI}$، فالشعاعان $\vect{CG}$ و $\vect{CI}$ مرتبطان خطياً والنقط $C$، $I$ و $G$ في استقامية. \pts{0.5}
+    \end{questions}
+
+    \item
+    \begin{questions}
+      \item $K = \text{bar}\{(B, 2),\, (C, -1)\}$: مجموع المعاملات $2 - 1 = 1 \neq 0$.
+      $\vect{BK} = \dfrac{-1}{1}\vect{BC} = -\vect{BC} = \vect{CB}$ (أي $B$ منتصف $[CK]$).
+      إنشاء $I$ على القطعة $[AB]$ بثلثي المسافة من $A$، وإنشاء $K$ بنظيرة $C$ بالنسبة إلى $B$. \pts{0.75}
+
+      \item حسب الخاصية التجميعية، بما أن $K = \text{bar}\{(B, 2),\, (C, -1)\}$ بمعامل $2-1=1$،
+      فإن $G = \text{bar}\{(A, 1),\, (K, 1)\}$.
+      بما أن المعاملين متساويان ($1=1$)، فإن $G$ هو منتصف القطعة المستقيمة $[AK]$. \pts{0.25}
+      بما أن $G$ تنتمي إلى المستقيم $(CI)$ (استقامية $C, I, G$) وتنتمي إلى القطعة $[AK]$، والمستقيمان غير منطبقين (لأن $A, B, C$ مثلث)، فإن $(CI)$ و $(AK)$ يتقاطعان في النقطة $G$. \pts{0.5}
+    \end{questions}
+
+    \item
+    \begin{questions}
+      \item تبسيط الشعاعين:
+      لدينا $\vect{MA} + 2\vect{MB} - \vect{MC} = (1+2-1)\vect{MG} = 2\vect{MG}$.
+      و $\vect{MA} - \vect{MB} = \vect{BA}$. \pts{0.5}
+      إذن العلاقة تصبح:
+      $\|2\vect{MG}\| = 2\|\vect{BA}\| \iff 2 MG = 2 BA \iff MG = BA = AB$.
+      المجموعة $(\Gamma_1)$ هي الدائرة التي مركزها $G$ ونصف قطرها $R = AB$. \pts{0.75}
+
+      \item بما أن $J$ منتصف $[AC]$، فإن $\vect{MA} + \vect{MC} = 2\vect{MJ}$. \pts{0.5}
+      إذن العلاقة تصبح:
+      $\|2\vect{MG}\| = \|2\vect{MJ}\| \iff 2 MG = 2 MJ \iff MG = MJ$.
+      المجموعة $(\Gamma_2)$ هي محور القطعة المستقيمة $[GJ]$ (المستقيم العمودي على $[GJ]$ في منتصفها). \pts{0.75}
+    \end{questions}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+%% ------------------------------------------------------------------ التمرين الثالث
+\begin{exercice}[8][مسألة شاملة في الدوال العددية والتفكيك والمقاربات]
+نعتبر الدالة العددية $f$ المعرّفة على $\R \setminus \{1\}$ بـ:
+\[
+f(x) = \frac{x^2 - 2x + 2}{x - 1}
+\]
+وليكن $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى معلم متعامد ومتجانس $\repere$ (الوحدة: $1\,\mathrm{cm}$).
+\begin{questions}
+  \item عيّن الأعداد الحقيقية $a$، $b$ و $c$ بحيث يكون من أجل كل $x \in \R \setminus \{1\}$:
+  \[
+  f(x) = ax + b + \frac{c}{x - 1}
+  \]
+  \item \begin{questions}
+    \item احسب $\lim\limits_{x \to -\infty} f(x)$ و $\lim\limits_{x \to +\infty} f(x)$.
+    \item احسب $\lim\limits_{\substack{x \to 1 \\ x < 1}} f(x)$ و $\lim\limits_{\substack{x \to 1 \\ x > 1}} f(x)$، وفسّر النتيجتين هندسياً.
+    \item بيّن أن المستقيم $(\Delta)$ ذا المعادلة $y = x - 1$ مستقيم مقارب مائل للمنحنى $(C_f)$ بجوار $+\infty$ و بجوار $-\infty$.
+    \item ادرس الوضع النسبي للمنحنى $(C_f)$ بالنسبة إلى المستقيم المقارب $(\Delta)$.
+  \end{questions}
+  \item \begin{questions}
+    \item أثبت أن النقطة $\Omega(1;\, 0)$ مركز تناظر للمنحنى $(C_f)$.
+    \item بيّن أنه يمكن كتابة $f(x) = (v \circ u)(x)$ حيث $u(x) = x - 1$ و $v(X) = X + \dfrac{1}{X}$.
+    \item ادرس اتجاه تغيّر الدالة $v$ على كل من المجالين $]0;\, 1]$ و $[1;\, +\infty[$، ثم استنتج اتجاه تغيّر الدالة $f$ على كل من المجالين $]1;\, 2]$ و $[2;\, +\infty[$.
+    \item شكّل جدول تغيّرات الدالة $f$ على $\R \setminus \{1\}$.
+  \end{questions}
+  \item \begin{questions}
+    \item أنشئ المستقيمين المقاربين ثم ارسم المنحنى $(C_f)$ بعناية في المعلم $\repere$.
+    \item ناقش بيانياً حسب قيم الوسيط الحقيقي $m$، عدد وإشارة حلول المعادلة:
+    \[
+    f(x) = m
+    \]
+  \end{questions}
+\end{questions}
+
+\begin{solution}
+  \begin{questions}
+    \item نوحد المقامات: $ax + b + \dfrac{c}{x-1} = \dfrac{(ax+b)(x-1)+c}{x-1} = \dfrac{ax^2 + (b-a)x + (c-b)}{x-1}$.
+    بالمطابقة مع $\dfrac{x^2 - 2x + 2}{x-1}$:
+    $a = 1$ ، $b - a = -2 \implies b = -1$ ، $c - b = 2 \implies c = 2 + (-1) = 1$.
+    إذن من أجل كل $x \in \R \setminus \{1\}$: \ $f(x) = x - 1 + \dfrac{1}{x - 1}$. \pts{0.75}
+
+    \item
+    \begin{questions}
+      \item دالة ناطقة بجوار $\pm\infty$: نهاية أعلى درجة:
+      $\lim\limits_{x \to -\infty} f(x) = \lim\limits_{x \to -\infty} \dfrac{x^2}{x} = \lim\limits_{x \to -\infty} x = -\infty$.
+      و $\lim\limits_{x \to +\infty} f(x) = \lim\limits_{x \to +\infty} x = +\infty$. \pts{0.5}
+
+      \item عند $x \to 1$: بسط $f(x)$ يؤول إلى $1^2 - 2(1) + 2 = 1 > 0$ والمقام $x - 1$ يؤول إلى $0$.
+      - $\lim\limits_{x \to 1^-} (x - 1) = 0^- \implies \lim\limits_{x \to 1^-} f(x) = -\infty$.
+      - $\lim\limits_{x \to 1^+} (x - 1) = 0^+ \implies \lim\limits_{x \to 1^+} f(x) = +\infty$. \pts{0.25}
+      \textbf{التفسير الهندسي:} المستقيم ذو المعادلة $x = 1$ مستقيم مقارب عمودي للمنحنى $(C_f)$. \pts{0.25}
+
+      \item لدينا $f(x) - (x - 1) = \dfrac{1}{x - 1}$.
+      $\lim\limits_{x \to \pm\infty} [f(x) - (x - 1)] = \lim\limits_{x \to \pm\infty} \dfrac{1}{x - 1} = 0$.
+      إذن المستقيم $(\Delta): y = x - 1$ مقارب مائل للمنحنى $(C_f)$ عند $-\infty$ و $+\infty$. \pts{0.5}
+
+      \item إشارة الفرق $f(x) - y = \dfrac{1}{x - 1}$ من إشارة $x - 1$:
+      - على المجال $]-\infty;\, 1[$: $x - 1 < 0 \implies f(x) - y < 0$، فالمنحنى $(C_f)$ يقع تحت المستقيم $(\Delta)$.
+      - على المجال $]1;\, +\infty[$: $x - 1 > 0 \implies f(x) - y > 0$، فالمنحنى $(C_f)$ يقع فوق المستقيم $(\Delta)$. \pts{0.5}
+    \end{questions}
+
+    \item
+    \begin{questions}
+      \item إثبات أن $\Omega(1;\, 0)$ مركز تناظر:
+      - من أجل كل $h \neq 0$: $1 - h \in D_f$ و $1 + h \in D_f$.
+      - $f(1 - h) + f(1 + h) = \left((1 - h) - 1 + \dfrac{1}{(1 - h) - 1}\right) + \left((1 + h) - 1 + \dfrac{1}{(1 + h) - 1}\right)$
+      $= \left(-h - \dfrac{1}{h}\right) + \left(h + \dfrac{1}{h}\right) = 0 = 2 \times 0$.
+      إذن النقطة $\Omega(1;\, 0)$ مركز تناظر للمنحنى $(C_f)$. \pts{0.75}
+
+      \item نضع $u(x) = x - 1$ و $v(X) = X + \dfrac{1}{X}$.
+      من أجل كل $x \in \R \setminus \{1\}$: $(v \circ u)(x) = v(u(x)) = v(x - 1) = (x - 1) + \dfrac{1}{x - 1} = f(x)$. \pts{0.5}
+
+      \item اتجاه تغيّر $v(X) = X + \dfrac{1}{X}$ على $]0;\, +\infty[$:
+      ليكن $0 < X_1 < X_2$:
+      $v(X_2) - v(X_1) = (X_2 - X_1) + \left(\dfrac{1}{X_2} - \dfrac{1}{X_1}\right) = (X_2 - X_1) \left(1 - \dfrac{1}{X_1 X_2}\right) = (X_2 - X_1) \dfrac{X_1 X_2 - 1}{X_1 X_2}$.
+      - على $]0;\, 1]$: إذا كان $0 < X_1 < X_2 \leqslant 1$ فإن $X_1 X_2 < 1 \implies X_1 X_2 - 1 < 0$، ومنه $v(X_2) - v(X_1) < 0$، فالدالة $v$ متناقصة تماماً على $]0;\, 1]$.
+      - على $[1;\, +\infty[$: إذا كان $1 \leqslant X_1 < X_2$ فإن $X_1 X_2 > 1 \implies X_1 X_2 - 1 > 0$، ومنه $v(X_2) - v(X_1) > 0$، فالدالة $v$ متزايدة تماماً على $[1;\, +\infty[$. \pts{0.25}
+      استنتاج اتجاه تغيّر $f = v \circ u$:
+      الدالة $u: x \mapsto x - 1$ متزايدة تماماً على $\R$.
+      - لما $x \in ]1;\, 2]$: $u(x) \in ]0;\, 1]$، وبما أن $u$ متزايدة و $v$ متناقصة، فإن $f = v \circ u$ متناقصة تماماً على $]1;\, 2]$.
+      - لما $x \in [2;\, +\infty[$: $u(x) \in [1;\, +\infty[$، وبما أن $u$ و $v$ متزايدتان تماماً، فإن $f = v \circ u$ متزايدة تماماً على $[2;\, +\infty[$. \pts{0.5}
+
+      \item جدول تغيّرات $f$:
+      بالتناظر بالنسبة إلى $\Omega(1;\, 0)$: تكون $f$ متزايدة تماماً على $]-\infty;\, 0]$ ومتناقصة تماماً على $[0;\, 1[$.
+      القيمتان الحديتان: $f(0) = -2$ (قيمة حدية عظمى محلية) و $f(2) = 2$ (قيمة حدية صغرى محلية).
+      \begin{figltr}
+      \begin{tikzpicture}[scale=0.85]
+        \tkzTabInit[lgt=1.8,espcl=2]{$x$/0.7, $f(x)$/1.6}{$-\infty$, $0$, $1$, $2$, $+\infty$}
+        \tkzTabVar{-/$-\infty$, +/$-2$, -D+/$-\infty$/$+\infty$, -/$2$, +/$+\infty$}
+      \end{tikzpicture}
+      \end{figltr}
+      \pts{0.75}
+    \end{questions}
+
+    \item
+    \begin{questions}
+      \item رسم المستقيمين المقاربين والمنحنى $(C_f)$:
+      المقارب العمودي $x = 1$، المقارب المائل $(\Delta): y = x - 1$ يمر بالنقطتين $(1;\, 0)$ و $(3;\, 2)$، الذروتان $(0;\, -2)$ و $(2;\, 2)$.
+      \begin{figltr}
+      \begin{tikzpicture}[scale=0.65]
+        \bxrepere{-5}{7}{-6}{6}
+        % المقاربان
+        \draw[thick,dashed,red!80!black] (1,-6) -- (1,6) node[pos=0.95,left,font=\tiny]{$x=1$};
+        \draw[thick,bxaccent,domain=-5:7] plot (\x,{\x-1}) node[pos=0.92,above left,font=\tiny]{$(\Delta): y=x-1$};
+        % المنحنى
+        \draw[bx curve,domain=-5:0.78,samples=70] plot (\x, {\x - 1 + 1/(\x - 1)});
+        \draw[bx curve,domain=1.22:7,samples=70] plot (\x, {\x - 1 + 1/(\x - 1)});
+        % الذروتان ومركز التناظر
+        \fill[bxmain] (0,-2) circle (2pt) node[left,font=\tiny]{$(0;-2)$};
+        \fill[bxmain] (2,2) circle (2pt) node[right,font=\tiny]{$(2;2)$};
+        \fill[red!80!black] (1,0) circle (2.2pt) node[below right,font=\tiny]{$\Omega(1;0)$};
+        \node[bxmain,font=\small\bfseries] at (5.5,5.2) {$(C_f)$};
+      \end{tikzpicture}
+      \end{figltr}
+      \pts{1.5}
+
+      \item المناقشة البيانية لعدد وإشارة حلول المعادلة $f(x) = m$:
+      حلول المعادلة هي فواصل نقط تقاطع $(C_f)$ مع المستقيم الأفقي $(D_m): y = m$:
+      \begin{itemize}[leftmargin=1.5em]
+        \item إذا كان $m < -2$: يقطع المستقيم المنحنى في نقطتين إحداهما فاصلتها سالبة تماماً والأخرى موجبة تماماً (في المجال $]0;\, 1[$) $\implies$ للمعادلة حلان مختلفان في الإشارة.
+        \item إذا كان $m = -2$: يمس المستقيم المنحنى عند الذروة $(0;\, -2) \implies$ للمعادلة حل مضاعف معدوم $x = 0$.
+        \item إذا كان $-2 < m < 2$: لا يقطع المستقيم المنحنى $\implies$ ليس للمعادلة أي حل ($S = \emptyset$).
+        \item إذا كان $m = 2$: يمس المستقيم المنحنى عند الذروة $(2;\, 2) \implies$ للمعادلة حل مضاعف موجب $x = 2$.
+        \item إذا كان $m > 2$: يقطع المستقيم المنحنى في نقطتين فواصلهما موجبة تماماً (أكبر من 1) $\implies$ للمعادلة حلان موجبان تماماً متمايزان. \pts{1}
+      \end{itemize}
+    \end{questions}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

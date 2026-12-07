@@ -1,0 +1,243 @@
+% =====================================================================
+% مكتبة البيان للمواضيع — أرشيف الشهادات
+% بكالوريا 2019، شعبة تسيير واقتصاد: نص الموضوع الرسمي (الديوان الوطني للامتحانات والمسابقات)
+% مرقوناً بـ LaTeX، مع حل مفصّل وسلّم تنقيط من إعداد البيان (ليس التصحيح الرسمي).
+% صرّف بـ XeLaTeX. الحل: صرّف corrige.tex
+% =====================================================================
+\documentclass[bac]{bayan-exam}
+
+\session{2019}
+\niveau{تسيير واقتصاد}
+\duree{03 سا و30 د}
+\titre{اختبار في مادة: الرياضيات}
+
+% ترويسة الموضوع الرسمي (بدل ترويسة «البكالوريا التجريبية» في الصنف)
+\makeatletter
+\def\bx@entete@bac{%
+  {\centering\large\bfseries\bx@republique\par\bx@ministere\par الديوان الوطني للامتحانات والمسابقات\par}\vspace{3pt}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries امتحان بكالوريا التعليم الثانوي}{\bfseries الدورة: \bx@session}
+  \bx@bacline{\bfseries الشعبة: \bx@niveau}{}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries\bx@titre}{\bfseries\bx@lblduree: \bx@duree}
+  \hrule height 1.2pt\vspace{3pt}
+  {\centering\small نص الموضوع الرسمي مرقوناً%
+    \ifbx@sol\ — \textbf{الحل وسلّم التنقيط من إعداد منصة البيان، وليسا التصحيح الرسمي}\fi\par}
+  \vspace{4pt}
+  {\centering\bfseries على المترشح أن يختار أحد الموضوعين الآتيين:\par}\vspace{4pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\bx@titre\ / الشعبة: \bx@niveau\ / بكالوريا \bx@session\fi}
+\makeatother
+
+\begin{document}
+\entete
+
+%% =================================================================== الموضوع الأول
+\sujetbac{الأول}
+
+\begin{exercice}[4]
+$(u_n)$ المتتالية العددية المعرفة كما يلي: $u_0=-4$ ومن أجل كل عدد طبيعي $n$ ، $u_{n+1}=\dfrac34u_n+2$.
+\begin{questions}
+  \item أ) احسب كلاً من $u_1$ و $u_2$. \quad ب) برهن بالتراجع أنّه: من أجل كل عدد طبيعي $n$ ، $u_n<8$.
+  \item ادرس اتجاه تغير المتتالية $(u_n)$ واستنتج أنها متقاربة.
+  \item من أجل كل عدد طبيعي $n$ ، نضع: $v_n=u_n-\alpha$ ، حيث $\alpha$ عدد حقيقي.\par
+        أ) بيّن أنّه من أجل كل عدد طبيعي $n$ ، $v_{n+1}=\dfrac34v_n-\dfrac14\alpha+2$.\par
+        ب) عيّن قيمة العدد $\alpha$ حتى تكون المتتالية $(v_n)$ هندسية أساسها $\dfrac34$ ، يطلب تعيين حدها الأول $v_0$.\par
+        جـ) نضع $\alpha=8$ ، عبّر عن $v_n$ بدلالة $n$ ، ثم استنتج أنّه من أجل كل عدد طبيعي $n$ ، $u_n=-12\left(\dfrac34\right)^n+8$.
+  \item احسب المجموع $S_n$ بدلالة $n$ حيث: $S_n=u_1+u_2+\dots+u_n$.
+\end{questions}
+\begin{solution}
+  $u_1=-3+2=-1$ و $u_2=-\frac34+2=\frac54$ \pts{0.5}
+  $u_0=-4<8$ ؛ إذا كان $u_n<8$ فإن $u_{n+1}<6+2=8$. \pts{0.5}
+  $u_{n+1}-u_n=2-\frac14u_n=\frac14\left(8-u_n\right)>0$: متزايدة ومحدودة من الأعلى فهي متقاربة. \pts{0.75}
+  $v_{n+1}=\frac34\left(v_n+\alpha\right)+2-\alpha=\frac34v_n-\frac14\alpha+2$ \pts{0.5}
+  هندسية أساسها $\frac34$ إذا وفقط إذا كان $-\frac14\alpha+2=0$ أي $\alpha=8$ ، و $v_0=-12$. \pts{0.5}
+  $v_n=-12\left(\frac34\right)^n$ و $u_n=v_n+8=-12\left(\dfrac34\right)^n+8$ \pts{0.5}
+  $S_n=8n-12\times\dfrac34\times\dfrac{1-\left(\frac34\right)^n}{\frac14}=8n-36\left[1-\left(\dfrac34\right)^n\right]$ \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+نرمي نرداً غير مزيف ذا ستة أوجه مرقمة من $1$ إلى $6$ مرتين متتاليتين ونسجل الرقم الظاهر على الوجه العلوي في كل مرة.
+\begin{questions}
+  \item ما احتمال الحصول على رقمين زوجيين؟
+  \item ما احتمال الحصول على رقمين جداؤهما يساوي $6$؟
+  \item ما احتمال الحصول على رقمين أحدهما ضعف الآخر؟
+  \item ما احتمال الحصول على رقمين زوجيين أحدهما هو $2$؟
+\end{questions}
+\begin{solution}
+  عدد النتائج الممكنة $6\times6=36$ (ثنائيات مرتبة).\\
+  $3\times3=9$: الاحتمال $\dfrac9{36}=\dfrac14$ \pts{1}
+  $(1;6)$ ، $(6;1)$ ، $(2;3)$ ، $(3;2)$: الاحتمال $\dfrac4{36}=\dfrac19$ \pts{1}
+  $(1;2)$ ، $(2;1)$ ، $(2;4)$ ، $(4;2)$ ، $(3;6)$ ، $(6;3)$: الاحتمال $\dfrac6{36}=\dfrac16$ \pts{1}
+  $(2;2)$ ، $(2;4)$ ، $(4;2)$ ، $(2;6)$ ، $(6;2)$: الاحتمال $\dfrac5{36}$ \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5]
+يمثّل الجدول التالي تطور الواردات في الجزائر مقدرة بالمليار دولار من سنة $2009$ إلى سنة $2014$.
+\begin{center}\small
+\begin{tabular}{|c|c|c|c|c|c|c|}\hline
+السنة & $2009$ & $2010$ & $2011$ & $2012$ & $2013$ & $2014$\\\hline
+رتبة السنة $x_i$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$\\\hline
+الواردات $y_i$ & $39{,}29$ & $40{,}47$ & $47{,}25$ & $47{,}49$ & $54{,}85$ & $58{,}33$\\\hline
+\end{tabular}\par
+(المرجع: المركز الوطني للإعلام الآلي والإحصاء التابع للجمارك)
+\end{center}
+\begin{questions}
+  \item مثّل سحابة النقط $M_i\left(x_i;y_i\right)$ في معلم متعامد. (نأخذ $1\,\mathrm{cm}$ لكل سنة على محور الفواصل و $1\,\mathrm{cm}$ لكل $10$ مليار دولار على محور التراتيب).
+  \item جد إحداثيي النقطة المتوسطة $G$ ، ثم علّمها.
+  \item بيّن أنّ معادلة $(\Delta)$ مستقيم الانحدار بالمربّعات الدّنيا لهذه السلسلة الإحصائية هي: $y=3{,}96x+34{,}09$ ثم مثل $(\Delta)$. (تُدوّر النتائج إلى $10^{-2}$).
+  \item اعتماداً على التعديل الخطي السابق، ابتداءً من أيّ سنة تفوق الواردات $77$ مليار دولار؟
+\end{questions}
+\begin{solution}
+  النقط شبه مستقيمة. \pts{0.75}
+  $\bar x=3{,}5$ و $\bar y=\dfrac{287{,}68}6\approx47{,}95$: $G(3{,}5\,;\,47{,}95)$ \pts{1}
+  $a=\dfrac{\sum\left(x_i-\bar x\right)\left(y_i-\bar y\right)}{\sum\left(x_i-\bar x\right)^2}=\dfrac{69{,}29}{17{,}5}\approx3{,}96$ و $b=\bar y-a\bar x\approx34{,}09$ \pts{1.75}
+  $3{,}96x+34{,}09>77\iff x>10{,}84$ ، أي $x=11$: ابتداءً من سنة $2019$. \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+\cotecote{0.66}{%
+\textbf{I)} $g$ الدالة المعرّفة على $\R$ بـ: $g(x)=x^3+x-2$ و $(\Gamma)$ تمثيلها البياني كما هو مبيّن في الشكل.\par
+بقراءة بيانية عيّن $g(1)$ واستنتج إشارة $g(x)$ على $\R$.\par
+\textbf{II)} الدالة $f$ المعرّفة على $\R-\{0\}$ بـ: $f(x)=x-\dfrac{x-1}{x^2}$ و $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد والمتجانس $\repere$.}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.55]
+  \draw[gray!30] (-2,-5) grid (2,3);
+  \draw[->] (-2,0)--(2.2,0); \draw[->] (0,-5)--(0,3.2);
+  \draw[->,thick] (0,0)--(1,0) node[below,font=\scriptsize]{$\vec\imath$}; \draw[->,thick] (0,0)--(0,1) node[left,font=\scriptsize]{$\vec\jmath$};
+  \draw[very thick,bxmain,domain=-1.45:1.55,samples=100] plot (\x,{\x*\x*\x+\x-2});
+  \node[font=\scriptsize,bxmain] at (1.5,2.6){$(\Gamma)$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{questions}
+  \item أ) احسب $\lim\limits_{x\to-\infty}f(x)$ و $\lim\limits_{x\to+\infty}f(x)$. \quad ب) احسب $\lim\limits_{x\to0}f(x)$ وفسّر النتيجة بيانيا.
+  \item بيّن أنّه من أجل كل عدد حقيقي غير معدوم $x$: $f'(x)=\dfrac{g(x)}{x^3}$. — استنتج اتجاه تغير الدالة $f$ ثم شكّل جدول تغيراتها.
+  \item أ) بيّن أنّ المستقيم $(\Delta)$ ذا المعادلة $y=x$ مقارب مائل للمنحنى $(C_f)$. \quad ب) ادرس الوضع النسبي للمنحنى $(C_f)$ و المستقيم $(\Delta)$.
+  \item بيّن أنّ المعادلة $f(x)=0$ تقبل حلا وحيدا $\alpha$ في المجال $]-1{,}4;-1{,}3[$.
+  \item ارسم $(\Delta)$ ثم المنحنى $(C_f)$.
+  \item احسب مساحة الحيز المستوي $\mathcal A$ المحدّد بالمنحنى $(C_f)$ والمستقيمات التي معادلاتها: $y=x$ ، $x=1$ و $x=3$.
+\end{questions}
+\begin{solution}
+  $(\Gamma)$ يقطع محور الفواصل عند $1$: $g(1)=0$ ؛ $g(x)<0$ لـ $x<1$ و $g(x)>0$ لـ $x>1$. \pts{0.75}
+  $\dfrac{x-1}{x^2}\to0$ عند $\pm\infty$: $\lim\limits_{-\infty}f=-\infty$ و $\lim\limits_{+\infty}f=+\infty$ \pts{0.5}
+  $\dfrac{x-1}{x^2}\xrightarrow[x\to0]{}-\infty$ ، فـ $\lim\limits_{0}f=+\infty$: محور التراتيب مقارب عمودي. \pts{0.5}
+  $\left(\dfrac{x-1}{x^2}\right)'=\dfrac{2-x}{x^3}$ ، ومنه $f'(x)=1-\dfrac{2-x}{x^3}=\dfrac{x^3+x-2}{x^3}=\dfrac{g(x)}{x^3}$ \pts{1}
+  $f$ متزايدة على $]-\infty;0[$ و $[1;+\infty[$ ، ومتناقصة على $]0;1]$ ؛ $f(1)=1$. \pts{1}
+  $f(x)-x=-\dfrac{x-1}{x^2}\xrightarrow[x\to\pm\infty]{}0$ \pts{0.5}
+  $(C_f)$ فوق $(\Delta)$ لـ $x<1$ ($x\neq0$) ، تحته لـ $x>1$ ، ويقطعه في $(1;1)$. \pts{0.5}
+  على $]-\infty;0[$: $f$ مستمرة ومتزايدة تماماً من $-\infty$ إلى $+\infty$ ؛ $f(-1{,}4)\approx-0{,}18<0$ و $f(-1{,}3)\approx0{,}06>0$ ؛ وعلى $]0;+\infty[$: $f\ge1>0$. \pts{0.75}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.55]
+    \bxrepere{-5}{5}{-5}{6}
+    \draw[thick,dashed,bxaccent,domain=-5:5] plot (\x,\x) node[right,font=\scriptsize]{$(\Delta)$};
+    \draw[bx curve,domain=-5:-0.48,samples=100] plot (\x,{min(6,\x-(\x-1)/(\x*\x))});
+    \draw[bx curve,domain=0.42:5,samples=100] plot (\x,{min(6,\x-(\x-1)/(\x*\x))});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{0.75}
+  على $[1;3]$ ، $(\Delta)$ فوق $(C_f)$: $\mathcal A=\displaystyle\int_1^3\left(\dfrac1x-\dfrac1{x^2}\right)dx=\left[\ln x+\dfrac1x\right]_1^3=\ln3-\dfrac23\approx0{,}43$ وحدة مساحة. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\finsujetbac{الأول}
+
+%% =================================================================== الموضوع الثاني
+\sujetbac{الثاني}
+
+\begin{exercice}[4]
+\begin{questions}
+  \item حل في مجموعة الأعداد الحقيقية $\R$ المعادلة: $\left(4x^2+3x-1\right)\left(x^2-5x+6\right)=0\ \dots(E)$.
+  \item كيس به أربع كريات تحمل الأرقام $1$ ، $2$ ، $3$ ، $4$ نسحب منه كرية واحدة ونرمز بـ $p_i$ إلى احتمال سحب الكرية التي تحمل الرقم $i$ ونضع: $p_1=3\alpha^2$ ، $p_2=\alpha^2$ ، $p_3=\alpha$ و $p_4=2\alpha$. — حدد قيمة $\alpha$.
+  \item نضع $\alpha=\dfrac14$ ، احسب احتمال الأحداث التالية: $A$: «سحب كرية تحمل رقما فرديا» ، $B$: «سحب كرية تحمل الرقم $4$» ، $C$: «سحب كرية تحمل رقما أصغر من أو يساوي $3$» ، $D$: «سحب كرية تحمل رقما حلا للمعادلة $(E)$».
+\end{questions}
+\begin{solution}
+  $4x^2+3x-1=(4x-1)(x+1)$ و $x^2-5x+6=(x-2)(x-3)$: الحلول $\frac14$ ، $-1$ ، $2$ ، $3$. \pts{1}
+  $4\alpha^2+3\alpha=1$ أي $(4\alpha-1)(\alpha+1)=0$ ، والاحتمال موجب: $\alpha=\dfrac14$. \pts{1}
+  $p_1=\frac3{16}$ ، $p_2=\frac1{16}$ ، $p_3=\frac4{16}$ ، $p_4=\frac8{16}$ ؛
+  $P(A)=\dfrac7{16}$ ، $P(B)=\dfrac12$ ، $P(C)=\dfrac12$ ، $P(D)=p_2+p_3=\dfrac5{16}$ \pts{2}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+$(u_n)$ المتتالية الحسابية المعرفة على $\N$ بـ: $\begin{cases}u_2+2u_5=27\\u_1=\frac92\end{cases}$
+\begin{questions}
+  \item احسب حدها الأول $u_0$ وأساسها $r$.
+  \item اكتب عبارة الحد العام $u_n$ بدلالة $n$.
+  \item بيّن أنّ العدد $2019$ حد من حدود هذه المتتالية ثم احسب كلا من المجموعين $S_1$ و $S_2$ حيث: $S_1=u_1+u_2+u_3+\dots+u_{1344}$ و $S_2=u_2+u_4+u_6+\dots+u_{1344}$. — استنتج حساب المجموع $S_3$ حيث: $S_3=u_1+u_3+u_5+\dots+u_{1343}$.
+  \item $(v_n)$ المتتالية العددية المعرفة على $\N$ بـ: $v_n=\e^{6-2u_n}$. — احسب المجموع $S_n=\dfrac1{v_0}+\dfrac1{v_1}+\dots+\dfrac1{v_n}$.
+\end{questions}
+\begin{solution}
+  $3u_0+12r=27$ و $u_0+r=\frac92$ ، ومنه $3r=\frac92$: $r=\dfrac32$ و $u_0=3$. \pts{1}
+  $u_n=3+\dfrac32n$ \pts{0.5}
+  $3+\frac32n=2019$ يعطي $n=1344$ ؛ $S_1=\dfrac{1344\left(u_1+u_{1344}\right)}2=672\times2023{,}5=1\,359\,792$ ؛
+  $S_2$: $672$ حداً، $S_2=\dfrac{672\left(u_2+u_{1344}\right)}2=336\times2025=680\,400$ ؛ $S_3=S_1-S_2=679\,392$ \pts{1.5}
+  $v_n=\e^{6-6-3n}=\e^{-3n}$ و $\dfrac1{v_n}=\left(\e^3\right)^n$: $S_n=\dfrac{\e^{3(n+1)}-1}{\e^3-1}$ \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5]
+يمثل الجدول التالي تطور الإنتاج السنوي (الوحدة: الطن) لأحد أنواع الأسماك في حوض مائي لتربية الأسماك.
+\begin{center}\small
+\begin{tabular}{|c|c|c|c|c|c|c|}\hline
+السنة & $2013$ & $2014$ & $2015$ & $2016$ & $2017$ & $2018$\\\hline
+الرتبة $x_i$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$\\\hline
+الإنتاج (بالطن) $y_i$ & $490$ & $510$ & $595$ & $630$ & $840$ & $999$\\\hline
+\end{tabular}
+\end{center}
+\begin{questions}
+  \item مثّل سحابة النقط $M_i\left(x_i;y_i\right)$ في معلم متعامد. (نأخذ $1\,\mathrm{cm}$ لكل سنة على محور الفواصل و $1\,\mathrm{cm}$ لكل $100$ طن على محور التراتيب).
+  \item جد إحداثيي النقطة المتوسطة $G$ لهذه السّحابة.
+  \item بيّن أنّ معادلة لمستقيم الانحدار بالمربعات الدنيا لهذه السلسلة هي: $y=102x+320{,}33$ ومثّله بيانيا.
+  \item باعتبار أنّ كمية الإنتاج تتبع نفس الوتيرة: أ) ما هي كمية الإنتاج المتوقعة لسنة $2023$؟ \quad ب) ابتداءً من أي سنة تتجاوز كمية الإنتاج $2000$ طن؟
+\end{questions}
+\begin{solution}
+  النقط تتزايد بانتظام تقريباً. \pts{0.75}
+  $\bar x=3{,}5$ ، $\bar y=\dfrac{4064}6\approx677{,}33$: $G(3{,}5\,;\,677{,}33)$ \pts{1}
+  $a=\dfrac{1785}{17{,}5}=102$ و $b=\bar y-a\bar x\approx320{,}33$ \pts{1.5}
+  سنة $2023$ رتبتها $11$: $y=102\times11+320{,}33\approx1442$ طناً. \pts{0.75}
+  $102x+320{,}33>2000\iff x>16{,}47$ ، أي $x=17$: ابتداءً من سنة $2029$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+\textbf{I)} الدالة العددية $g$ المعرفة على المجال $]-\infty;0]$ كما يلي: $g(x)=2x+6-\e^{2x+1}$.
+\begin{questions}
+  \item أ) أحسب $\lim\limits_{x\to-\infty}g(x)$. \quad ب) ادرس اتجاه تغير الدالة $g$ على المجال $]-\infty;0]$ ثم شكل جدول تغيراتها.
+  \item أ) بيّن أنّ المعادلة $g(x)=0$ تقبل حلا وحيدا $\alpha$ حيث: $-3<\alpha<-2{,}9$. \quad ب) استنتج إشارة $g(x)$ على المجال $]-\infty;0]$.
+\end{questions}
+\textbf{II)} الدالة $f$ المعرفة على المجال $]-\infty;0]$ كما يلي: $f(x)=-2x^2-12x+\e^{2x+1}$ ، $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد $\repere$ حيث الوحدة على محور الفواصل $1\,\mathrm{cm}$ وعلى محور التراتيب $0{,}5\,\mathrm{cm}$.
+\begin{questions}[resume]
+  \item أثبت أنّه من أجل كل عدد حقيقي $x$ من المجال $]-\infty;0]$: $f'(x)=-2g(x)$.
+  \item استنتج اتجاه تغير الدالة $f$ على المجال $]-\infty;0]$.
+  \item احسب $\lim\limits_{x\to-\infty}f(x)$ ثم شكّل جدول التغيرات للدالة $f$.
+  \item بيّن أنّ $f(\alpha)=-2\alpha(\alpha+5)+6$ ، وأعطِ حصراً للعدد $f(\alpha)$ ، ثم ارسم $(C_f)$ على المجال $[-4;0]$.
+  \item احسب بدلالة $\alpha$ التكامل: $\dfrac12\displaystyle\int_\alpha^0f(x)\,dx$ ثم فسر النتيجة بيانيا.
+\end{questions}
+\begin{solution}
+  $\lim\limits_{-\infty}g=-\infty$ (لأن $\e^{2x+1}\to0$) \pts{0.25}
+  $g'(x)=2-2\e^{2x+1}$ تنعدم عند $-\frac12$: $g$ متزايدة على $\left]-\infty;-\frac12\right]$ ومتناقصة على $\left[-\frac12;0\right]$ ؛ $g\left(-\frac12\right)=4$ و $g(0)=6-\e\approx3{,}28$. \pts{0.75}
+  على $\left[-\frac12;0\right]$: $g\ge6-\e>0$ ؛ وعلى $\left]-\infty;-\frac12\right]$: $g$ مستمرة ومتزايدة تماماً من $-\infty$ إلى $4$ ، $g(-3)\approx-0{,}007$ و $g(-2{,}9)\approx0{,}19$. \pts{0.75}
+  $g(x)<0$ على $]-\infty;\alpha[$ و $g(x)>0$ على $]\alpha;0]$. \pts{0.25}
+  $f'(x)=-4x-12+2\e^{2x+1}=-2\left(2x+6-\e^{2x+1}\right)=-2g(x)$ \pts{0.75}
+  $f$ متزايدة على $]-\infty;\alpha]$ ومتناقصة على $[\alpha;0]$. \pts{0.5}
+  $\lim\limits_{-\infty}f=-\infty$ ؛ $f(0)=\e$. \pts{0.75}
+  $\e^{2\alpha+1}=2\alpha+6$ ومنه $f(\alpha)=-2\alpha^2-10\alpha+6=-2\alpha(\alpha+5)+6$ ؛ الدالة $t\mapsto-2t^2-10t$ متزايدة قرب $-3$: $18<f(\alpha)<18{,}18$. \pts{0.75}
+  \begin{figltr}
+  \begin{tikzpicture}[xscale=0.9,yscale=0.18]
+    \draw[gray!30,xstep=1,ystep=2] (-4,-2) grid (0.5,20);
+    \draw[->] (-4,0)--(0.6,0); \draw[->] (0,-2)--(0,20.5);
+    \foreach \t in {-4,...,-1} \node[below,font=\tiny] at (\t,0){$\t$};
+    \foreach \t in {4,8,...,20} \node[right,font=\tiny] at (0,\t){$\t$};
+    \draw[bx curve,domain=-4:0,samples=100] plot (\x,{-2*\x*\x-12*\x+exp(2*\x+1)});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1}
+  $\displaystyle\int_\alpha^0f=\left[-\frac23x^3-6x^2+\frac12\e^{2x+1}\right]_\alpha^0=\frac\e2+\frac23\alpha^3+6\alpha^2-\alpha-3$ (باستعمال $\e^{2\alpha+1}=2\alpha+6$) ، ومنه
+  $\dfrac12\displaystyle\int_\alpha^0f=\dfrac\e4+\dfrac13\alpha^3+3\alpha^2-\dfrac\alpha2-\dfrac32$ ؛ $f>0$ على $[\alpha;0]$ ، وهو مساحة الحيز المحدد بـ $(C_f)$ ومحور الفواصل والمستقيمين $x=\alpha$ و $x=0$ بالسنتيمتر المربع (وحدة المساحة $1\times0{,}5=0{,}5\,\mathrm{cm}^2$). \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\finsujetbac[]{الثاني}
+\end{document}

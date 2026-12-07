@@ -1,0 +1,96 @@
+%% =====================================================================
+%%  مكتبة البيان للمواضيع — اختبار تجريبي للسنة الأولى ثانوي (الفصل الثاني)
+%%  المصدر: كتاب «البيان» للسنة الأولى ثانوي — الفصل الثاني، الموضوع التجريبي 1
+%%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+%%  غيّر اسم المؤسسة واسمك أدناه؛ والتصميم من خيارات \documentclass:
+%%    classique | couleur | cadre | colonnes | bac   (و \theme{HEX} للون)
+%% =====================================================================
+%% الحل المفصّل (بيئة hall) يظهر في التصحيح فقط، وكذلك علامات \nuqta.
+\documentclass[classique]{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{جذع مشترك علوم وتكنولوجيا}
+\duree{ساعتان}
+\titre{الاختبار التجريبي الأول — الفصل الثاني}
+
+\begin{document}
+\entete
+
+\begin{exercice}[6][الحساب الشعاعي والمعلم]
+المعلم $(O;\vi,\vj)$. $A\xy21$ و $B\xy53$ و $C\xy15$.
+\begin{enumerate}
+\item احسب إحداثيي $\vect{AB}$ و $\vect{AC}$. \nuqta{1}
+\item عيّن إحداثيي $D$ بحيث يكون $ABDC$ متوازي أضلاع. \nuqta{1.5}
+\item عيّن إحداثيي $I$ منتصف $[AD]$، وتحقق أنه منتصف $[BC]$. \nuqta{1.5}
+\item عيّن $x$ لتكون $A$ و $B$ و $E\xy{x}{9}$ على استقامة واحدة. \nuqta{2}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[6][معادلة مستقيم وجملة]
+$(d_1):\ y=2x-1$ و $(d_2):\ x+y-5=0$.
+\begin{enumerate}
+\item عيّن معامل توجيه كل مستقيم وشعاع توجيه له. \nuqta{1.5}
+\item بيّن أن المستقيمين متقاطعان وعيّن نقطة تقاطعهما بحل جملة. \nuqta{2}
+\item اكتب معادلة المستقيم $(\Delta)$ المار بـ $P\xy04$ والموازي لـ $(d_1)$. \nuqta{1.5}
+\item هل $Q\xy35$ تنتمي إلى $(d_1)$؟ \nuqta{1}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[8][الدوال المرجعية والمعادلات]
+$f(x)=x^2-4x+3$ و $(C_f)$ تمثيلها في معلم متعامد ومتجانس.
+\begin{enumerate}
+\item اكتب $f(x)$ على الشكل النموذجي. \nuqta{1.5}
+\item حلّل $f(x)$ ثم حل $f(x)=0$. \nuqta{1.5}
+\item شكّل جدول تغيرات $f$ وعيّن قيمتها الحدّية. \nuqta{2}
+\item بيّن كيف يُنشأ $(C_f)$ من منحنى $y=x^2$ ثم ارسمه. \nuqta{2}
+\item حل بيانياً ثم جبرياً $f(x)\le3$. \nuqta{1}
+\end{enumerate}
+\end{exercice}
+
+\finsujet
+
+\begin{hall}[الحل المفصل للموضوع التجريبي الأول]
+\khatwa{التمرين الأول (06 نقاط):}
+\begin{enumerate}
+\item $\vect{AB}\xy32$ و $\vect{AC}\xy{-1}4$. \radarnuqta{1}
+\item $ABDC$ متوازي أضلاع يعني $\vect{AB}=\vect{CD}$: $D\xy{1+3}{5+2}=\xy47$. \radarnuqta{1.5}
+\item $I\xy{\frac{2+4}2}{\frac{1+7}2}=\xy34$، ومنتصف $[BC]$: $\xy{\frac{5+1}2}{\frac{3+5}2}=\xy34$ $\checkmark$. \radarnuqta{1.5}
+\item $\vect{AE}\xy{x-2}8$: $3\times8-2(x-2)=0$ فـ $28-2x=0$ و $x=14$. \radarnuqta{2}
+\end{enumerate}
+\begin{masyada}
+في (2) الترتيب $ABDC$ يعطي $\vect{AB}=\vect{CD}$ (لا $\vect{DC}$). من يكتب $ABCD$ يجد نقطة أخرى ويفقد نقاط السؤالين 2 و3.
+\end{masyada}
+
+\khatwa{التمرين الثاني (06 نقاط):}
+\begin{enumerate}
+\item $(d_1)$: $m_1=2$ وشعاع $\xy12$. $(d_2)$: $y=-x+5$ فـ $m_2=-1$ وشعاع $\xy{-1}1$. \radarnuqta{1.5}
+\item $2\neq-1$: متقاطعان. \radarnuqta{0.5} $\begin{cases}y=2x-1\\x+y=5\end{cases}$: $3x-1=5$ فـ $x=2$ و $y=3$. نقطة التقاطع $\xy23$. \radarnuqta{1.5}
+\item $(\Delta):\ y=2x+p$ و $4=0+p$: $y=2x+4$. \radarnuqta{1.5}
+\item $2\times3-1=5$: نعم $Q\in(d_1)$. \radarnuqta{1}
+\end{enumerate}
+
+\khatwa{التمرين الثالث (08 نقاط):}
+\begin{enumerate}
+\item $\alpha=2$ و $\beta=f(2)=-1$: $f(x)=(x-2)^2-1$. \radarnuqta{1.5}
+\item $f(x)=(x-2-1)(x-2+1)=(x-3)(x-1)$؛ $f(x)=0\iff x=1$ أو $x=3$. \radarnuqta{1.5}
+\item $a=1>0$: متناقصة على $]-\infty;2]$ ومتزايدة على $[2;+\infty[$، القيمة الصغرى $-1$ عند $x=2$. \radarnuqta{2}
+\begin{center}\begin{shakl}\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=2.6]{$x$/1,$f(x)$/1.5}{$-\infty$,$2$,$+\infty$}
+\tkzTabVar{+/ $+\infty$, -/ $-1$, +/ $+\infty$}
+\end{tikzpicture}\end{shakl}\end{center}
+\item $(C_f)$ صورة $y=x^2$ بالانسحاب $2\vi-\vj$: رأسه $\xy2{-1}$، ويقطع المحورين في $\xy03$ و $\xy10$ و $\xy30$. \radarnuqta{2}
+\begin{center}\begin{shakl}\begin{tikzpicture}[scale=0.55,font=\small]
+\draw[gray!30,very thin] (-1,-2) grid (5,6);
+\draw[->,ramiGray] (-1,0)--(5.4,0) node[right] {$x$}; \draw[->,ramiGray] (0,-2)--(0,6.4) node[above] {$y$};
+\draw[dashed,ramiOrange] (-1,3)--(5,3) node[right] {$y=3$};
+\begin{scope}\clip (-1,-2) rectangle (5,6);
+\draw[line width=1.6pt,ramiTeal,domain=-0.5:4.5,samples=60,smooth] plot (\x,{\x*\x-4*\x+3});\end{scope}
+\fill[ramiRed] (2,-1) circle (3pt); \fill[ramiNavy] (0,3) circle (3pt); \fill[ramiNavy] (4,3) circle (3pt);
+\draw[line width=3pt,ramiRed,opacity=0.5] (0,0)--(4,0);
+\end{tikzpicture}\end{shakl}\end{center}
+\item بيانياً: $(C_f)$ تحت المستقيم $y=3$ أو عليه بين النقطتين $\xy03$ و $\xy43$. جبرياً: $x^2-4x\le0\iff x(x-4)\le0\iff x\in[0;4]$. \radarnuqta{1}
+\end{enumerate}
+\end{hall}
+\end{document}

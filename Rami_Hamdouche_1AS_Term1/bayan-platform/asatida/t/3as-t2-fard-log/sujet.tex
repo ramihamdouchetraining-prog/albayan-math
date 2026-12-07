@@ -1,0 +1,56 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[cadre]{bayan-exam}
+\theme[5E35B1]{1B263B}
+
+\etablissement{..............................}
+\enseignant{أستاذ المادة}
+\anneescolaire{2027/2026}
+\niveau{السنة الثالثة ثانوي — علوم تجريبية / رياضيات / تقني رياضي}
+\duree{ساعة واحدة}
+\titre{فرض الفصل الثاني: الدالة اللوغاريتمية النيبيرية}
+
+\begin{document}
+\entete
+
+\begin{exercice}[8][خواص اللوغاريتم والمعادلات]
+\begin{questions}
+  \item بسّط العدد: $A=\ln\left(e^3\right)-\ln\sqrt e+\ln\dfrac{1}{e^2}$.
+  \item حل في $\mathbb{R}$ المعادلة: $\ln(x-1)+\ln(x+1)=\ln3$.
+  \item حل في $]0\,;\,+\infty[$ المعادلة: $(\ln x)^2-\ln x-2=0$.
+  \item حل في $\mathbb{R}$ المتراجحة: $\ln(2x+1)<0$.
+\end{questions}
+\begin{solution}
+  $A=3-\dfrac12-2=\dfrac12$ \pts{2}\\
+  الشرط $x>1$؛ $\ln\left(x^2-1\right)=\ln3$ أي $x^2=4$، والحل المقبول $x=2$. \pts{2}\\
+  نضع $X=\ln x$: $X^2-X-2=(X-2)(X+1)=0$، ومنه $x=e^2$ أو $x=e^{-1}$. \pts{2}\\
+  $0<2x+1<1$ ومنه $-\dfrac12<x<0$. \pts{2}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[12][دراسة دالة لوغاريتمية]
+$f$ الدالة المعرّفة على $]0\,;\,+\infty[$ بـ: $f(x)=\dfrac{1+\ln x}{x}$، و $(C_f)$ منحناها في معلم متعامد ومتجانس.
+\begin{questions}
+  \item احسب نهايتي $f$ عند $0$ و $+\infty$، وفسّرهما بيانياً.
+  \item بيّن أن $f'(x)=\dfrac{-\ln x}{x^2}$، ثم شكّل جدول تغيرات $f$.
+  \item عيّن نقطة تقاطع $(C_f)$ مع محور الفواصل.
+  \item اكتب معادلة المماس $(T)$ للمنحنى $(C_f)$ عند هذه النقطة.
+  \item ادرس إشارة $f(x)$ على $]0\,;\,+\infty[$.
+\end{questions}
+\begin{solution}
+  \khatwa{النهايات:}
+  $\lim\limits_{x\to0^+}(1+\ln x)=-\infty$ و $\dfrac1x\to+\infty$، إذن $\lim\limits_{x\to0^+}f(x)=-\infty$: محور التراتيب مقارب عمودي. \pts{1.25}\\
+  $f(x)=\dfrac1x+\dfrac{\ln x}{x}\xrightarrow[x\to+\infty]{}0$: محور الفواصل مقارب أفقي. \pts{1.25}
+  \khatwa{التغيرات:}
+  $f'(x)=\dfrac{\frac1x\cdot x-(1+\ln x)}{x^2}=\dfrac{-\ln x}{x^2}$ \pts{1.5}؛ $f$ متزايدة على $]0;1]$ ومتناقصة على $[1;+\infty[$، و $f(1)=1$. \pts{1.5}
+  \khatwa{التقاطع مع محور الفواصل:}
+  $1+\ln x=0$ يعني $x=e^{-1}$: النقطة $\left(\dfrac1e\,;\,0\right)$. \pts{1.5}
+  \khatwa{المماس:}
+  $f'\!\left(\dfrac1e\right)=\dfrac{1}{1/e^2}=e^2$، إذن $(T):\ y=e^2\left(x-\dfrac1e\right)=e^2x-e$. \pts{2.5}
+  \khatwa{الإشارة:}
+  إشارة $f(x)$ هي إشارة $1+\ln x$: سالبة على $\left]0;\dfrac1e\right[$ وموجبة على $\left]\dfrac1e;+\infty\right[$. \pts{2.5}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

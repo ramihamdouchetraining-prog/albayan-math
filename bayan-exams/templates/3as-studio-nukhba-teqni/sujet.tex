@@ -1,0 +1,722 @@
+% !TeX program = xelatex
+\documentclass[10.5pt, a4paper]{article}
+
+% لتفعيل التصحيح النموذجي المفصّل وسلّم التنقيط، أزل علامة التعليق من السطر التالي أو مرّر \def\BayanSol{} عند التجميع:
+%\def\BayanSol{}
+
+% ======================================================================
+% 1. الحزم الأساسية (تُحمَّل جميعها قبل polyglossia)
+% ======================================================================
+\usepackage[left=1.45cm, right=1.45cm, top=1.18cm, bottom=1.30cm, headheight=14pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta, decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\usepackage{eso-pic}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+
+% ======================================================================
+% 2. اللغة العربية والخط (وفق العقد التقني لـ XeLaTeX / TeX Live 2026)
+% ======================================================================
+\providecommand\UseMathForPositioningText{}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\setmainfont[Script=Arabic]{Amiri}
+\newfontfamily\arabicfont[Script=Arabic, Scale=1.08]{Amiri}
+\newfontfamily\arabicfontsf[Script=Arabic, Scale=1.02]{Amiri}
+\newfontfamily\arabicfonttt[Script=Arabic, Scale=0.98]{Amiri}
+
+% ======================================================================
+% 3. الهوية البصرية: «مخطّطُ الهندسةِ التّقنيّةِ القياسيّ» (ISO Engineering Blueprint)
+%    — عمود واحد خالص (لا multicols ولا minipage متجاورة ولا جدول للتخطيط) —
+%    — تباين طباعي عالٍ مقروء بوضوح تامّ عند الطباعة بالأبيض والأسود —
+%    (جميع الألوان والأوامر المخصّصة تُستعمل حصراً خارج علامتي الاستخراج)
+% ======================================================================
+\definecolor{bpnavy}{RGB}{18, 44, 78}        % أزرق هندسي داكن للواجهات
+\definecolor{bpsteel}{RGB}{32, 92, 114}      % فولاذي تقني للخطوط والمؤشرات
+\definecolor{bpcopper}{RGB}{158, 52, 36}     % نحاسي-قرميدي للتنقيط والتحذيرات
+\definecolor{bpsol}{RGB}{22, 102, 70}        % أخضر فحص قياسي للتصحيح
+\definecolor{bppaper}{RGB}{249, 251, 253}    % خلفية رسم هندسي خفيفة جدّاً
+\definecolor{bpgrid}{RGB}{156, 168, 180}     % خطوط أبعاد وإحداثيات ISO
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.8pt}
+\setlist[enumerate]{leftmargin=*, itemsep=2.4pt, topsep=2.4pt, parsep=0pt}
+\setlist[itemize]{leftmargin=*, itemsep=1.5pt, topsep=1.6pt, parsep=0pt}
+
+\AtBeginDocument{%
+    \setlength{\abovedisplayskip}{3.8pt}%
+    \setlength{\belowdisplayskip}{3.8pt}%
+    \setlength{\abovedisplayshortskip}{2pt}%
+    \setlength{\belowdisplayshortskip}{2pt}%
+}
+
+% ======================================================================
+% 4. خلفية ورقة الرّسم الهندسيّ القياسيّة (إطار ISO بحقول إحداثيات هامشيّة فقط)
+% ======================================================================
+\AddToShipoutPictureBG{%
+    \LRE{%
+    \begin{tikzpicture}[remember picture, overlay]
+        % إطار مزدوج قياسيّ لورقة الرّسم الهندسيّ (ISO 5457)
+        \draw[bpnavy!90, line width=1.0pt]
+            ([xshift=0.52cm, yshift=0.52cm]current page.south west)
+            rectangle
+            ([xshift=-0.52cm, yshift=-0.52cm]current page.north east);
+        \draw[bpnavy!70, line width=0.55pt]
+            ([xshift=0.86cm, yshift=0.86cm]current page.south west)
+            rectangle
+            ([xshift=-0.86cm, yshift=-0.86cm]current page.north east);
+
+        % تقسيمات المناطق الأفقية (1 إلى 4) في الشريطين العلوي والسفلي
+        \foreach \k/\xpos in {1/3.0, 2/8.0, 3/13.0, 4/18.0} {
+            \node[bpnavy!80, font=\tiny\bfseries] at ([xshift=\xpos cm, yshift=-0.69cm]current page.north west) {\k};
+            \node[bpnavy!80, font=\tiny\bfseries] at ([xshift=\xpos cm, yshift=0.69cm]current page.south west) {\k};
+        }
+        \foreach \xdiv in {5.5, 10.5, 15.5} {
+            \draw[bpnavy!65, line width=0.5pt]
+                ([xshift=\xdiv cm, yshift=-0.52cm]current page.north west) --
+                ([xshift=\xdiv cm, yshift=-0.86cm]current page.north west);
+            \draw[bpnavy!65, line width=0.5pt]
+                ([xshift=\xdiv cm, yshift=0.52cm]current page.south west) --
+                ([xshift=\xdiv cm, yshift=0.86cm]current page.south west);
+        }
+
+        % تقسيمات المناطق العمودية (A إلى E) في الشريطين الأيمن والأيسر
+        \foreach \lbl/\ypos in {A/3.5, B/9.2, C/14.85, D/20.5, E/26.2} {
+            \node[bpnavy!80, font=\tiny\bfseries] at ([xshift=0.69cm, yshift=-\ypos cm]current page.north west) {\lbl};
+            \node[bpnavy!80, font=\tiny\bfseries] at ([xshift=-0.69cm, yshift=-\ypos cm]current page.north east) {\lbl};
+        }
+        \foreach \ydiv in {6.35, 12.0, 17.7, 23.35} {
+            \draw[bpnavy!65, line width=0.5pt]
+                ([xshift=0.52cm, yshift=-\ydiv cm]current page.north west) --
+                ([xshift=0.86cm, yshift=-\ydiv cm]current page.north west);
+            \draw[bpnavy!65, line width=0.5pt]
+                ([xshift=-0.52cm, yshift=-\ydiv cm]current page.north east) --
+                ([xshift=-0.86cm, yshift=-\ydiv cm]current page.north east);
+        }
+
+        % علامات التوسيط الهندسيّة (Centering Marks) عند منتصفات الأضلاع الأربعة
+        \draw[bpcopper, line width=0.85pt]
+            ([yshift=-0.52cm]current page.north) -- ([yshift=-1.00cm]current page.north);
+        \draw[bpcopper, line width=0.85pt]
+            ([yshift=0.52cm]current page.south) -- ([yshift=1.00cm]current page.south);
+        \draw[bpcopper, line width=0.85pt]
+            ([xshift=0.52cm]current page.west) -- ([xshift=1.00cm]current page.west);
+        \draw[bpcopper, line width=0.85pt]
+            ([xshift=-0.52cm]current page.east) -- ([xshift=-1.00cm]current page.east);
+    \end{tikzpicture}%
+    }%
+}
+
+% التذييل التقني
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{%
+    \footnotesize\textcolor{bpnavy}{\textbf{موضوعُ النّخبة — 3 ثانوي تقنيّ رياضيّ — إعداد الأستاذ حمدوش رامي}}%
+    \quad\textcolor{bpcopper}{\textbf{|}}\quad%
+    \footnotesize\textcolor{bpnavy}{\textbf{اللّوحة \thepage}}%
+}
+
+% ======================================================================
+% 5. شارات التمارين وخطوط الأبعاد التّقنيّة وأطر التّصحيح (عمود واحد، خارج العلامات)
+% ======================================================================
+% شارة بداية تمرين مع رمز ترس هندسي مصغّر بـ TikZ وخطّ وصف تقنيّ
+\newcommand{\IsoExoHeader}[4]{%
+    \par\vspace{0.20cm}\noindent%
+    \begin{tcolorbox}[enhanced, colback=bppaper, colframe=bpnavy, boxrule=0.9pt, sharp corners,
+                      left=7pt, right=7pt, top=3.8pt, bottom=3.8pt,
+                      before=\par\noindent, after=\par\vspace{0.08cm}]
+        \raisebox{-2.2pt}{%
+            \LRE{%
+            \begin{tikzpicture}[x=1cm, y=1cm]
+                \foreach \a in {0,45,...,315} {
+                    \fill[bpnavy] (\a-11:0.15) -- (\a-8:0.20) -- (\a+8:0.20) -- (\a+11:0.15) -- cycle;
+                }
+                \fill[bpnavy] (0,0) circle (0.15);
+                \fill[white] (0,0) circle (0.065);
+                \draw[bpcopper, thin] (0,0) circle (0.095);
+            \end{tikzpicture}%
+            }%
+        }\;\;%
+        \colorbox{bpnavy}{\textbf{\footnotesize\textcolor{white}{\;التّمرين #1\;}}}%
+        \;\;\textbf{\textcolor{bpnavy}{#2}}%
+        \hfill%
+        \colorbox{bpcopper}{\textbf{\footnotesize\textcolor{white}{\; #3 نقاط \;}}}\\[2pt]
+        {\scriptsize\textcolor{bpsteel}{\faIcon{drafting-compass}\;\; #4}}
+    \end{tcolorbox}%
+}
+
+% فاصل هندسي على شكل خطّ بُعد تقنيّ (|<------>|) بين التمارين
+\newcommand{\IsoDimDivider}[1]{%
+    \par\vspace{0.08cm}\noindent%
+    \begin{center}
+    \begin{LTR}
+    \begin{tikzpicture}[x=1cm, y=1cm]
+        \draw[bpnavy!70, thick] (-6.6, -0.10) -- (-6.6, 0.10);
+        \draw[bpnavy!70, thick] (6.6, -0.10) -- (6.6, 0.10);
+        \draw[{Latex[length=1.8mm]}-{Latex[length=1.8mm]}, bpgrid, thick] (-6.56, 0) -- (6.56, 0);
+        \node[fill=white, inner xsep=5pt, font=\scriptsize\bfseries, text=bpsteel] at (0, 0) {\RL{#1}};
+    \end{tikzpicture}
+    \end{LTR}
+    \end{center}
+    \vspace{-0.08cm}%
+}
+
+% ترويسة ونهاية التصحيح المفصّل لكل تمرين (تظهر فقط عند تفعيل \BayanSol)
+\newcommand{\IsoSolStart}[3]{%
+    \par\vspace{0.14cm}\noindent%
+    \begin{tcolorbox}[enhanced, colback=bpsol!7, colframe=bpsol, boxrule=0.85pt, sharp corners,
+                      left=7pt, right=7pt, top=3.5pt, bottom=3.5pt,
+                      before=\par\noindent, after=\par\vspace{0.08cm}]
+        \colorbox{bpsol}{\textbf{\footnotesize\textcolor{white}{\;\faIcon{check-double}\; محضرُ التّصحيح المفصّل — التّمرين #1\;}}}%
+        \;\;\textbf{\small\textcolor{bpsol}{#2}}%
+        \hfill%
+        {\footnotesize\textbf{\textcolor{bpnavy}{المجموع: #3 نقاط}}}%
+    \end{tcolorbox}%
+}
+\newcommand{\IsoSolEnd}{%
+    \par\vspace{0.08cm}\noindent{\color{bpsol!65}\rule{\textwidth}{0.75pt}}\par\vspace{0.16cm}%
+}
+
+% ======================================================================
+% بداية الوثيقة — عمود واحد خالص
+% ======================================================================
+\begin{document}
+
+% ----------------------------------------------------------------------
+% الترويسة الهندسيّة القياسيّة (عمود واحد، بلا minipage، وبلا overlay يحجب النص)
+% ----------------------------------------------------------------------
+\begin{tcolorbox}[enhanced, colback=white, colframe=bpnavy, boxrule=1.15pt, sharp corners,
+                  left=0pt, right=0pt, top=0pt, bottom=0pt, before=\noindent, after=\par\vspace{0.12cm}]
+    % الشريط العلوي الداكن (كل النصوص بيضاء صريحة)
+    \begin{tcolorbox}[colback=bpnavy, colframe=bpnavy, boxrule=0pt, sharp corners,
+                      left=10pt, right=10pt, top=6pt, bottom=6pt, before=\noindent, after=\par]
+        \centering
+        {\scriptsize\textcolor{bppaper!85!bpgrid}{\textbf{من إعداد الأستاذ حمدوش رامي \;\textbullet\; اختبارُ الفصلِ الأوّلِ في مادّةِ الرّياضيّات}}}\\[2pt]
+        {\LARGE\bfseries\textcolor{white}{موضوعُ النّخبةِ — التّحليلُ التّقنيّ والنّمذجةُ الرّياضيّةُ}}\\[3pt]
+        {\footnotesize\textcolor{white}{\faIcon{cogs}\; \textbf{المستوى:} السّنة الثّالثة ثانوي \;\textcolor{bpgrid}{|}\; \textbf{الشّعبة:} تقنيّ رياضيّ \;\textcolor{bpgrid}{|}\; \textbf{المدّة:} 4 ساعات \;\textcolor{bpgrid}{|}\; \textbf{المجموع:} 20 نقطة}}
+    \end{tcolorbox}
+
+    % شريط بيانات التلميذ وسلّم التنقيط الهندسي (خطّ أبعاد ISO مقسّم لـ 4 تمارين)
+    \begin{tcolorbox}[colback=bppaper, colframe=bpnavy, boxrule=0pt, sharp corners,
+                      left=9pt, right=9pt, top=5pt, bottom=5pt, before=\noindent, after=\par]
+        \footnotesize
+        \textbf{\textcolor{bpnavy}{الاسم واللّقب:}} \makebox[6.8cm]{\dotfill}
+        \quad\textbf{\textcolor{bpnavy}{القسم:}} \makebox[2.4cm]{\dotfill}
+        \hfill
+        \colorbox{white}{\textbf{\textcolor{bpnavy}{\;العلامة:\;\; \makebox[1.4cm]{\dotfill} / 20\;}}}
+
+        \vspace{4.5pt}
+        \begin{center}
+        \begin{LTR}
+        \begin{tikzpicture}[x=1cm, y=1cm]
+            % خط أبعاد هندسي مقسّم نسبياً حسب الأوزان: 4 + 4 + 5 + 7 = 20
+            \draw[bpnavy, thick] (0,0) rectangle (17.0, 0.44);
+            \fill[bpnavy!14] (0,0) rectangle (5.95, 0.44);
+            \fill[bpsteel!12] (5.95,0) rectangle (10.20, 0.44);
+            \fill[bppaper] (10.20,0) rectangle (13.60, 0.44);
+            \fill[white] (13.60,0) rectangle (17.0, 0.44);
+            \draw[bpnavy, thick] (5.95,0) -- (5.95,0.44);
+            \draw[bpnavy, thick] (10.20,0) -- (10.20,0.44);
+            \draw[bpnavy, thick] (13.60,0) -- (13.60,0.44);
+            \node[bpnavy, font=\scriptsize\bfseries] at (15.30, 0.22) {\RL{ت1: دارة RL ($04$ ن)}};
+            \node[bpnavy, font=\scriptsize\bfseries] at (11.90, 0.22) {\RL{ت2: نقد واستحالة ($04$ ن)}};
+            \node[bpnavy, font=\scriptsize\bfseries] at (8.07, 0.22) {\RL{ت3: خزّان ووهم ($05$ ن)}};
+            \node[bpnavy, font=\scriptsize\bfseries] at (2.97, 0.22) {\RL{ت4: المسألة وعائلة $f_k$ ($07$ ن)}};
+        \end{tikzpicture}
+        \end{LTR}
+        \end{center}
+    \end{tcolorbox}
+\end{tcolorbox}
+
+% ======================================================================
+% التمرين الأوّل (04 نقاط)
+% ======================================================================
+\IsoExoHeader{الأوّل}{دارةٌ كهربائيّةٌ ذاتُ وشيعةٍ حقيقيةٍ: إعادةُ البناءِ والقدرةُ المغناطيسيّةُ العظمى}{04}{المحور: المعادلة التفاضلية $y'=ay+b$، إعادة بناء الثوابت من البيان، م.ق.م وحساب قيم لحظية دون لوغاريتم}
+%%EXO points=04 title="دارة كهربائية بوشيعة حقيقية وإعادة البناء والقدرة العظمى" idea="استخلاص ثوابت دارة RL حقيقية من مماس ومقارب غير معدوم ثم إيجاد المشتقة عند لحظة تساوي التوترين والقدرة المغناطيسية العظمى المضبوطة دون لوغاريتم"
+تتكوّن دارة كهربائية على التسلسل من مولّد مثاليّ قوّته المحرّكة $E > 0$ (بالفولط $\text{V}$)، وناقل أوميّ مقاومته $R_0 = 15\,\Omega$، ووشيعة حقيقية ذاتيتها $L > 0$ (بالملي هنري $\text{mH}$) ومقاومتها الداخلية $r > 0$ (بالأوم $\Omega$).
+
+عند اللحظة $t = 0$ نغلق القاطعة فيسري تيار شدّته $i(t)$ (بالأمبير $\text{A}$، حيث الزمن $t \ge 0$ بالملي ثانية $\text{ms}$) يحقّق $i(0) = 0$ والمعادلة التفاضلية:
+$$L\,i'(t) + (R_0 + r)\,i(t) = E.$$
+نرمز بـ $u_{R_0}(t) = R_0\,i(t)$ للتوتّر بين طرفي الناقل الأوميّ، وبـ $u_b(t) = E - u_{R_0}(t)$ للتوتّر بين طرفي الوشيعة.
+
+يعرض راسم الإشارة أسفله التمثيل البياني $(C_{u_b})$ للتوتّر $u_b(t)$، ومستقيمه المقارب الأفقيّ $(\Delta)$ بجوار $+\infty$، والمماس $(T_0)$ عند نقطة الانطلاق $A$ الذي يقطع $(\Delta)$ في النقطة $B(2\,;3)$.
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=11.6cm, height=4.45cm,
+    axis lines=left,
+    axis line style={->, thick, black},
+    xlabel={$t\;(\text{ms})$}, ylabel={$u_b\;(\text{V})$},
+    xmin=0, xmax=9.4, ymin=0, ymax=13.5,
+    xtick={0,2,4,6,8},
+    ytick={0,3,6,9,12},
+    grid=both,
+    grid style={gray!30, thin},
+    tick label style={font=\scriptsize}
+]
+    % المقارب الأفقي (Delta): y = 3
+    \draw[dashed, thick, red] (axis cs:0,3) -- (axis cs:9.2,3);
+    % المماس (T0) عند A(0;12) المار بـ B(2;3): y = -4.5t + 12
+    \addplot[teal, thick, dashed, domain=0:2.67, samples=2] {-4.5*x + 12};
+    % منحنى التوتر u_b(t) = 3 + 9*exp(-0.5*t)
+    \addplot[blue, very thick, domain=0:9.1, samples=90] {3 + 9*exp(-0.5*x)};
+    % الإسقاط العمودي للنقطة B
+    \draw[dotted, gray, thick] (axis cs:2,0) -- (axis cs:2,3);
+    % النقطتان A و B
+    \filldraw[black] (axis cs:0,12) circle (2pt);
+    \filldraw[red] (axis cs:2,3) circle (2.2pt);
+    % التسميات في مساحات خالية تماماً
+    \node[black, font=\scriptsize\bfseries] at (axis cs:0.42, 12.6) {$A$};
+    \node[red, font=\scriptsize\bfseries] at (axis cs:2.42, 2.05) {$B$};
+    \node[teal, font=\scriptsize\bfseries] at (axis cs:0.75, 5.95) {$(T_0)$};
+    \node[blue, font=\scriptsize\bfseries] at (axis cs:5.85, 4.65) {$(C_{u_b})$};
+    \node[red, font=\scriptsize\bfseries] at (axis cs:8.35, 2.05) {$(\Delta)$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\textit{(تُعطى القيم المقرّبة عند الحاجة: $\sqrt{e} \approx 1{,}65$، $e \approx 2{,}72$، و$e^{1{,}2} \approx 3{,}32$.)}
+
+\begin{enumerate}
+    \item \textbf{($0{,}75$ ن)} بحلّ المعادلة التفاضلية للتيار، أثبت أنّه من أجل كلّ $t \ge 0$:
+    $$i(t) = \frac{E}{R_0 + r}\left(1 - e^{-\frac{t}{\tau}}\right) \qquad \text{حيث } \tau = \frac{L}{R_0 + r}$$
+    ثم استنتج عبارة $u_b(t)$ بدلالة $E$ و$R_0$ و$r$ و$\tau$.
+    \item \textbf{($1{,}00$ ن)} أثبت أنّ المماس $(T_0)$ للمنحنى $(C_{u_b})$ عند $t = 0$ يقطع المستقيم المقارب $(\Delta)$ في النقطة ذات الفاصلة $t = \tau$ (وليس عند تقاطعه مع محور الأزمنة).\\
+    اقرأ من شاشة الرسم القيم اللازمة لاستنتاج المقادير الفيزيائية $E$ (بـ $\text{V}$)، و$r$ (بـ $\Omega$)، و$L$ (بـ $\text{mH}$)، ثم تحقّق أنّ $u_b(t) = 3 + 9 e^{-0{,}5t}$ و$i(t) = 0{,}6(1 - e^{-0{,}5t})$.
+    \item \textbf{($0{,}75$ ن)} أثبت أنّ الدالّة $u_b$ تحقّق على $[0\,;+\infty[$ المعادلة التفاضلية $2u_b'(t) + u_b(t) = 3$، وبيّن أنّها متناقصة تماماً على $[0\,;+\infty[$.
+    \item \textbf{($0{,}75$ ن)} أثبت أنّه توجد لحظة وحيدة $t_0 > 0$ يتساوى عندها التوتّران $u_b(t_0) = u_{R_0}(t_0)$، وتحقّق أنّ $2 < t_0 < 2{,}4$، ثم احسب \textbf{دون تعيين قيمة $t_0$} القيمة المضبوطة لمعدّل تغيّر التوتّر $u_b'(t_0)$ (بـ $\text{V/ms}$).
+    \item \textbf{($0{,}75$ ن)} تُعطى القدرة المغناطيسية اللحظية المخزّنة في الوشيعة (بالواط $\text{W}$) بالعبارة $P_L(t) = L\,i(t)\,i'(t)$ ($t \ge 0$).\\
+    تحقّق أنّ $P_L(t) = 7{,}2(e^{-0{,}5t} - e^{-t})$، ثم أثبت أنّ $P_L$ تبلغ قيمة عظمى وحيدة $P_{\max}$ عند لحظة وحيدة $t_1 \in ]1\,;2[$، واحسب \textbf{دون تعيين $t_1$} القيمتين المضبوطتين لـ $P_{\max}$ وللتوتّر $u_{R_0}(t_1)$.
+\end{enumerate}
+%%ENDEXO
+\IsoDimDivider{نهاية التمرين الأوّل — 04 نقاط}
+
+\ifdefined\BayanSol
+\IsoSolStart{الأوّل}{دارةٌ كهربائيّةٌ ذاتُ وشيعةٍ حقيقيةٍ وإعادةُ البناء}{04}
+%%SOL
+\begin{enumerate}
+    \item \textbf{حلّ المعادلة التفاضلية وعبارة $u_b(t)$ ($0{,}75$ ن):}
+    المعادلة تكافئ $i'(t) = -\dfrac{1}{\tau}i(t) + \dfrac{E}{L}$ مع $\tau = \dfrac{L}{R_0 + r}$، فحلّها العامّ على $\mathbb{R}$ هو $i(t) = C e^{-\frac{t}{\tau}} + \dfrac{E}{R_0 + r}$. الشرط $i(0) = 0$ يعطي $C = -\dfrac{E}{R_0 + r}$، ومنه $i(t) = \dfrac{E}{R_0 + r}\left(1 - e^{-\frac{t}{\tau}}\right)$ \textbf{($0{,}45$ ن)}.\\
+    بتعويض $i(t)$ في $u_b(t) = E - R_0 i(t)$:
+    $$u_b(t) = E - \frac{E R_0}{R_0 + r}\left(1 - e^{-\frac{t}{\tau}}\right) = \frac{E r}{R_0 + r} + \frac{E R_0}{R_0 + r}e^{-\frac{t}{\tau}}. \qquad \textbf{($0{,}30$ ن)}$$
+
+    \item \textbf{المماس $(T_0)$ وإعادة بناء $(E\,;r\,;L)$ ($1{,}00$ ن):}
+    لدينا $u_b(0) = E$، و$\lim\limits_{t\to +\infty} u_b(t) = \dfrac{E r}{R_0 + r}$ (معادلة $(\Delta)$)، و$u_b'(0) = -\dfrac{E R_0}{\tau(R_0 + r)}$. معادلة $(T_0)$ هي $y = -\dfrac{E R_0}{\tau(R_0 + r)}t + E$. تقاطع $(T_0)$ مع $(\Delta)$:
+    $$-\frac{E R_0}{\tau(R_0 + r)}t + E = \frac{E r}{R_0 + r} \iff \frac{E R_0}{\tau(R_0 + r)}t = \frac{E R_0}{R_0 + r} \iff t = \tau. \qquad \textbf{($0{,}35$ ن)}$$
+    (بينما تقاطع $(T_0)$ مع $y=0$ يعطي $t = \dfrac{R_0+r}{R_0}\tau \neq \tau$ لأنّ $r > 0$.)\\
+    من الرسم نقرأ $u_b(0) = 12\text{ V} \implies E = 12\text{ V}$؛ ومعادلة $(\Delta)$ هي $y = 3\text{ V} \implies \dfrac{12r}{15 + r} = 3 \implies 9r = 45 \implies r = 5\,\Omega$؛ وفاصلة $B(2\,;3)$ تعطي $\tau = 2\text{ ms} \implies L = \tau(R_0 + r) = 2 \times 20 = 40\text{ mH}$ \textbf{($0{,}45$ ن)}.\\
+    بالتعويض نجد $u_b(t) = 3 + 9 e^{-0{,}5t}$ و$i(t) = \dfrac{12}{20}(1 - e^{-0{,}5t}) = 0{,}6(1 - e^{-0{,}5t})$ \textbf{($0{,}20$ ن)}.
+
+    \item \textbf{المعادلة التفاضلية والرتابة ($0{,}75$ ن):}
+    لدينا $u_b'(t) = -4{,}5 e^{-0{,}5t} < 0$ لكلّ $t \ge 0$، إذن $u_b$ متناقصة تماماً على $[0\,;+\infty[$ \textbf{($0{,}35$ ن)}.\\
+    ونحسب $2 u_b'(t) + u_b(t) = -9 e^{-0{,}5t} + (3 + 9 e^{-0{,}5t}) = 3$ لكلّ $t \ge 0$ \textbf{($0{,}40$ ن)}.
+
+    \item \textbf{لحظة التساوي $t_0$ وحساب $u_b'(t_0)$ ($0{,}75$ ن):}
+    لدينا $u_{R_0}(t) = 12 - u_b(t) = 9(1 - e^{-0{,}5t})$. إذن:
+    $$u_b(t) = u_{R_0}(t) \iff 3 + 9e^{-0{,}5t} = 9 - 9e^{-0{,}5t} \iff 18e^{-0{,}5t} = 6 \iff e^{0{,}5t} = 3.$$
+    الدالّة $t \mapsto e^{0{,}5t}$ مستمرّة ومتزايدة تماماً على $[0\,;+\infty[$ وصورته $[1\,;+\infty[$ الذي يشمل $3$؛ فبم.ق.م يوجد حلّ وحيد $t_0 > 0$. ولأنّ $e^{0{,}5(2)} = e \approx 2{,}72 < 3 < 3{,}32 \approx e^{0{,}5(2{,}4)}$ نستنتج $2 < t_0 < 2{,}4$ \textbf{($0{,}45$ ن)}.\\
+    عند $t_0$ لدينا $u_b(t_0) = \dfrac{E}{2} = 6\text{ V}$، ومن المعادلة $2u_b'(t_0) + u_b(t_0) = 3$ نجد $u_b'(t_0) = \dfrac{3 - 6}{2} = -1{,}5\text{ V/ms}$ \textbf{($0{,}30$ ن)}.
+
+    \item \textbf{القدرة المغناطيسية العظمى ($0{,}75$ ن):}
+    لدينا $i'(t) = 0{,}3 e^{-0{,}5t}$ (بـ $\text{A/ms}$)، ومنه $P_L(t) = 40 \times 0{,}6(1 - e^{-0{,}5t}) \times 0{,}3 e^{-0{,}5t} = 7{,}2(e^{-0{,}5t} - e^{-t})$ \textbf{($0{,}20$ ن)}.\\
+    باشتقاق $P_L$: $P_L'(t) = 7{,}2(-0{,}5 e^{-0{,}5t} + e^{-t}) = 3{,}6 e^{-t}(2 - e^{0{,}5t})$. تنعدم $P_L'$ وحيداً عند $t_1 > 0$ حيث $e^{0{,}5t_1} = 2$ (ولأنّ $e^{0{,}5} = \sqrt{e} \approx 1{,}65 < 2 < 2{,}72 \approx e^1$ فإنّ $1 < t_1 < 2$). تغيّر $P_L'$ إشارتها من $(+)$ إلى $(-)$ عند $t_1$؛ فهي قيمة عظمى وحيدة \textbf{($0{,}30$ ن)}.\\
+    بالتعويض بـ $e^{-0{,}5t_1} = \dfrac{1}{2}$ نجد $P_{\max} = 7{,}2\left(\dfrac{1}{2} - \dfrac{1}{4}\right) = 1{,}8\text{ W}$ و$u_{R_0}(t_1) = 9\left(1 - \dfrac{1}{2}\right) = 4{,}5\text{ V}$ \textbf{($0{,}25$ ن)}.
+\end{enumerate}
+\textbf{مفتاح الفكرة:} استغلال المعادلة التفاضلية $2u_b'+u_b=3$ والكتابة بدلالة $X = e^{-0{,}5t}$ يتيحان استخراج $u_b'(t_0)$ و$P_{\max}$ و$u_{R_0}(t_1)$ بدقّة تامّة دون الحاجة إلى حساب $t_0$ أو $t_1$ باللوغاريتم.\\
+\textbf{الفخّ المقصود:} قراءة $\tau$ عند تقاطع المماس $(T_0)$ مع محور الأزمنة ($t \approx 2{,}67$) بدل تقاطعه مع المقارب الأفقي $y = 3$ ($t = 2$) نتيجة إهمال المقاومة الداخلية $r$ للوشيعة.\\
+\textbf{طريقٌ ثانٍ (للسؤال 5 دون اشتقاق):} بوضع $X = e^{-0{,}5t} \in ]0\,;1]$ نكتب $P_L(t) = 7{,}2(X - X^2) = 7{,}2\left[\dfrac{1}{4} - \left(X - \dfrac{1}{2}\right)^2\right] \le 1{,}8$، مع التساوي حصراً عند $X = \dfrac{1}{2}$ أي $e^{0{,}5t_1} = 2$.
+%%ENDSOL
+\IsoSolEnd
+\fi
+
+% ======================================================================
+% التمرين الثاني (04 نقاط)
+% ======================================================================
+\IsoExoHeader{الثاني}{نقدُ برهانٍ في الاشتقاقيّة ومسألةُ «ابنِ مثالاً أو برهن الاستحالة»}{04}{المحور: اشتقاقيّة جداء دالّتين عند طرف مجال جذريّ، التّفسير الهندسيّ الدقيق، والاستدلال العكسيّ}
+%%EXO points=04 title="نقد برهان في الاشتقاقية ومسألة بناء مثال أو برهان استحالة" idea="كشف خلل مزدوج في برهان عدم قابلية اشتقاق جداء دالتين عند طرف مجال جذري ثم التمييز الدقيق بين شرطي p(0)=0 و q(0)=1 في اشتقاقية المربع"
+\textbf{الجزء الأوّل:} من أجل كلّ عدد حقيقي $m \in \mathbb{R}$، نعتبر الدالّة العددية $f_m$ المعرّفة على المجال $[0\,;+\infty[$ بالعبارة:
+$$f_m(x) = (x^2 - 2x + m)\sqrt{x}.$$
+\begin{enumerate}
+    \item \textbf{($0{,}75$ ن)} \textbf{(كشف خلل في برهان):} طُلب من تلميذ دراسة قابلية اشتقاق الدالّة $f_m$ على يمين $0$ وتفسير النتيجة هندسياً حسب قيم $m \in \mathbb{R}$، فكتب:
+    \begin{quote}
+    \textit{«لدينا $f_m = u_m \cdot v$ حيث $u_m(x) = x^2 - 2x + m$ و$v(x) = \sqrt{x}$. بما أنّ الدالّة $v$ غير قابلة للاشتقاق على يمين $0$ (لأنّ $\lim_{x\to 0^+}\frac{\sqrt{x}}{x} = +\infty$)، فإنّ الجداء $f_m$ غير قابل للاشتقاق على يمين $0$ مهما كان $m \in \mathbb{R}$، ويقبل منحناه $(C_{f_m})$ عند المبدأ $O(0\,;0)$ نصف مماس عمودي موجّه نحو الأعلى.»}
+    \end{quote}
+    اكشف بدقّة الخللين الواردين في هذا البرهان (متعلّقين بـ $m = 0$ وبإشارة $m$).
+    \item \textbf{($0{,}75$ ن)} أصلح الدراسة بحساب نسبة التزايد $\dfrac{f_m(x) - f_m(0)}{x - 0}$ لكلّ $x > 0$ ومناقشة نهايتها عند $0^+$ حسب قيم الوسيط الحقيقي $m$، مع إعطاء التفسير الهندسي الدقيق للمنحنى $(C_{f_m})$ عند $O(0\,;0)$ في كلّ حالة.
+    \item \textbf{($0{,}75$ ن)} من أجل $m = 0$، بيّن أنّ $f_0'(x) = \dfrac{\sqrt{x}(5x - 6)}{2}$ لكلّ $x > 0$، ثم شكّل جدول تغيّرات الدالّة $f_0$ على $[0\,;+\infty[$ وتحقّق أنّ $\lim\limits_{x\to 0^+} f_0'(x) = f_0'(0)$.
+\end{enumerate}
+
+\textbf{الجزء الثاني — ابنِ مثالاً أو برهن الاستحالة:}
+\begin{enumerate}
+    \setcounter{enumi}{3}
+    \item \textbf{($1{,}75$ ن)} في كلّ حالة من الحالتين التاليتين، إمّا أن تبني مثالاً صريحاً لدالّة تحقّق المطلوب (مع التبرير الكامل)، وإمّا أن تبرهن استحالة وجودها:
+    \begin{enumerate}
+        \item \textit{($0{,}75$ ن)} توجد دالّة عددية $p$ معرّفة ومستمرّة على $\mathbb{R}$، \textbf{غير قابلة للاشتقاق} عند $0$، بحيث تكون الدالّة $p^2$ (المعرّفة بـ $x \mapsto \big(p(x)\big)^2$) \textbf{قابلة للاشتقاق} عند $0$.
+        \item \textit{($1{,}00$ ن)} توجد دالّة عددية $q$ معرّفة ومستمرّة على $\mathbb{R}$ تحقّق $\mathbf{q(0) = 1}$، و\textbf{غير قابلة للاشتقاق} عند $0$، بحيث تكون الدالّة $q^2$ \textbf{قابلة للاشتقاق} عند $0$.
+    \end{enumerate}
+\end{enumerate}
+%%ENDEXO
+\IsoDimDivider{نهاية التمرين الثاني — 04 نقاط}
+
+\ifdefined\BayanSol
+\IsoSolStart{الثاني}{نقدُ برهانٍ في الاشتقاقيّة ومسألةُ «ابنِ مثالاً أو برهن الاستحالة»}{04}
+%%SOL
+\begin{enumerate}
+    \item \textbf{كشف الخللين في البرهان ($0{,}75$ ن):}
+    \begin{itemize}
+        \item \textbf{الخلل الأوّل:} جداء دالّة قابلة للاشتقاق بدالّة غير قابلة للاشتقاق ليس بالضرورة غير قابل للاشتقاق (عندما تنعدم الدالّة الأولى عند $0$، أي $m = 0$، قد تُلغي عدم قابلية الاشتقاق) \textbf{($0{,}40$ ن)}.
+        \item \textbf{الخلل الثاني:} حتى في حالة عدم قابلية الاشتقاق ($m \neq 0$)، لا يكون نصف المماس العمودي موجّهاً نحو الأعلى دائماً؛ إذ يتعلّق اتجاهه بإشارة الحدّ $m$ (من أجل $m < 0$ يكون موجّهاً نحو الأسفل) \textbf{($0{,}35$ ن)}.
+    \end{itemize}
+
+    \item \textbf{الدراسة الصحيحة والتفسير الهندسي ($0{,}75$ ن):}
+    لدينا $f_m(0) = 0$. من أجل كلّ $x > 0$:
+    $$\frac{f_m(x) - f_m(0)}{x - 0} = \frac{(x^2 - 2x + m)\sqrt{x}}{x} = \frac{x^2 - 2x + m}{\sqrt{x}}.$$
+    \begin{itemize}
+        \item \textbf{إذا كان $m = 0$:} $\dfrac{f_0(x) - f_0(0)}{x} = (x - 2)\sqrt{x} \xrightarrow[x\to 0^+]{} 0 \in \mathbb{R}$. إذن $f_0$ \textbf{قابلة للاشتقاق} على يمين $0$ مع $f_0'(0) = 0$، ويقبل $(C_{f_0})$ عند $O$ \textbf{نصف مماس أفقيّ} معادلته $y = 0$ ($x \ge 0$) \textbf{($0{,}25$ ن)}.
+        \item \textbf{إذا كان $m > 0$:} البسط يؤول إلى $m > 0$ والمقام إلى $0^+$، فالنهاية $+\infty$: غير قابلة للاشتقاق عند $0^+$، و$(C_{f_m})$ يقبل عند $O$ \textbf{نصف مماس عموديّ موجّه نحو الأعلى} ($x = 0$ و$y \ge 0$) \textbf{($0{,}25$ ن)}.
+        \item \textbf{إذا كان $m < 0$:} البسط يؤول إلى $m < 0$ والمقام إلى $0^+$، فالنهاية $-\infty$: غير قابلة للاشتقاق عند $0^+$، و$(C_{f_m})$ يقبل عند $O$ \textbf{نصف مماس عموديّ موجّه نحو الأسفل} ($x = 0$ و$y \le 0$) \textbf{($0{,}25$ ن)}.
+    \end{itemize}
+
+    \item \textbf{تغيّرات الدالّة $f_0$ ($0{,}75$ ن):}
+    لكلّ $x > 0$: $f_0'(x) = (2x - 2)\sqrt{x} + \dfrac{x^2 - 2x}{2\sqrt{x}} = \dfrac{4x^2 - 4x + x^2 - 2x}{2\sqrt{x}} = \dfrac{\sqrt{x}(5x - 6)}{2}$ \textbf{($0{,}35$ ن)}.\\
+    تنعدم $f_0'$ عند $x = \dfrac{6}{5} = 1{,}2$، وتغيّر إشارتها من $(-)$ إلى $(+)$؛ فـ $f_0$ متناقصة تماماً على $[0\,;1{,}2]$ (من $0$ إلى $-0{,}96\sqrt{1{,}2}$) ومتزايدة تماماً على $[1{,}2\,;+\infty[$ نحو $+\infty$. ونلاحظ $\lim\limits_{x\to 0^+} f_0'(x) = 0 = f_0'(0)$ \textbf{($0{,}40$ ن)}.
+
+    \item \textbf{ابنِ مثالاً أو برهن الاستحالة ($1{,}75$ ن):}
+    \begin{enumerate}
+        \item \textbf{مثال موجود ($0{,}75$ ن):} نأخذ الدالّة $p(x) = |x|$ على $\mathbb{R}$. هي مستمرّة على $\mathbb{R}$ وغير قابلة للاشتقاق عند $0$ (لأنّ $p_d'(0) = 1 \neq -1 = p_g'(0)$)، بينما مربّعها $p^2(x) = |x|^2 = x^2$ دالّة كثير حدود قابلة للاشتقاق عند $0$ (مع $(p^2)'(0) = 0$).
+        \item \textbf{الاستحالة ($1{,}00$ ن):} نفرض وجود دالّة $q$ مستمرّة على $\mathbb{R}$ مع $q(0) = 1$ بحيث $q^2$ قابلة للاشتقاق عند $0$.
+        بما أنّ $q$ مستمرّة عند $0$ و$q(0) = 1$، فإنّ $\lim\limits_{x\to 0}\big(q(x) + 1\big) = 2 > 0$؛ إذن يوجد مجال مفتوح $I$ يشمل $0$ يكون عليه $q(x) + 1 > 0$ (فهو غير معدوم) \textbf{($0{,}40$ ن)}.\\
+        من أجل كلّ $x \in I\setminus\{0\}$، نكتب باستعمال $q^2(x) - 1 = (q(x) - 1)(q(x) + 1)$:
+        $$\frac{q(x) - q(0)}{x - 0} = \frac{1}{q(x) + 1} \cdot \frac{q^2(x) - q^2(0)}{x - 0}.$$
+        بما أنّ $q^2$ قابلة للاشتقاق عند $0$ فإنّ النسبة الثانية تؤول إلى $(q^2)'(0) \in \mathbb{R}$، ومنه:
+        $$\lim_{x\to 0}\frac{q(x) - q(0)}{x - 0} = \frac{(q^2)'(0)}{2} \in \mathbb{R}.$$
+        إذن $q$ \textbf{قابلة للاشتقاق حتماً} عند $0$، وهو تناقض مع الفرض! ومنه يستحيل وجود مثل هذه الدالّة \textbf{($0{,}60$ ن)}.
+    \end{enumerate}
+\end{enumerate}
+\textbf{مفتاح الفكرة:} في 4-ب، عدم انعدام $q(0) = 1$ يسمح بتعكيس الهوية $q^2 - q(0)^2 = (q - q(0))(q + q(0))$ بالقسمة على $q(x) + 1 \to 2 \neq 0$، بينما في 4-أ ينهار هذا الجسر لأنّ $p(0) = 0$.\\
+\textbf{الفخّ المقصود:} الاعتقاد بأنّ $q(x) = 1 + |x|$ مثال صالح في 4-ب؛ بينما $q^2(x) = 1 + 2|x| + x^2$ غير قابلة للاشتقاق عند $0$ (مشتقها اليميني $+2$ واليساري $-2$)!\\
+\textbf{طريقٌ ثانٍ (للسؤال 4-ب):} بما أنّ $q$ مستمرّة عند $0$ و$q(0) = 1 > 0$، فإنّ $q(x) > 0$ على مجال مفتوح $I$ يشمل $0$، فنكتب على $I$: $q(x) = \sqrt{q^2(x)}$. بما أنّ $q^2$ قابلة للاشتقاق عند $0$ و$q^2(0) = 1 > 0$، فبمشتقة دالّة مركّبة تكون $q = \sqrt{q^2}$ قابلة للاشتقاق عند $0$!
+%%ENDSOL
+\IsoSolEnd
+\fi
+
+% ======================================================================
+% التمرين الثالث (05 نقاط)
+% ======================================================================
+\IsoExoHeader{الثالث}{تحسينُ خزّانٍ صناعيّ معدنيّ: الجذرُ التّكعيبيّ، الوهمُ البصريّ والوسيطُ $k$}{05}{المحور: تحسين قطعة صناعية، الجذر التكعيبي، نقض وهم تماس بالمرافق التكعيبي، ومناقشة نسبة السّمك $k$}
+%%EXO points=05 title="تحسين خزان صناعي والجذر التكعيبي والوهم البصري" idea="تحسين تكلفة خزان أسطواني مفتوح بقاعدة مضاعفة السمك وإثبات خطأ إيحاء بصري لتماس المستقيم y=7.56 عند x=1.6 ثم تقدير فارق التكلفة بالمرافق التكعيبي"
+تصنع ورشة ميكانيكية خزّانات معدنية أسطوانية مفتوحة من الأعلى، سعتها الداخلية ثابتة ومساوية لـ $V = 8\pi\text{ dm}^3$. نرمز بـ $x > 0$ لنصف قطر القاعدة الدائرية وبـ $h > 0$ لارتفاع الخزّان (مقدّرين بـ $\text{dm}$).
+
+تُصنَع القاعدة الدائرية من صفيحة معدنية \textbf{مضاعفة السّمك} مقارنةً بالجدار الجانبي (أي إنّ تكلفة الوحدة المساحية للقاعدة تساوي ضعف تكلفة الوحدة المساحية للجدار الجانبي).
+
+\begin{enumerate}
+    \item \textbf{($0{,}75$ ن)} عبّر عن الارتفاع $h$ بدلالة $x$، ثم بيّن أنّ التكلفة الإجمالية للمعدن المستعمل في الخزّان متناسبة طرداً مع الدالّة $f$ المعرّفة على $]0\,;+\infty[$ بالعبارة:
+    $$f(x) = x^2 + \frac{8}{x}.$$
+    \item \textbf{($1{,}00$ ن)} احسب $\lim\limits_{x\to 0^+} f(x)$ و$\lim\limits_{x\to +\infty} f(x)$، ثم ادرس اتجاه تغيّر الدالّة $f$ على $]0\,;+\infty[$ وشكّل جدول تغيّراتها. استنتج نصف القطر الأمثل $x_0$ والارتفاع الأمثل $h_0$ اللذين يُدنّيان تكلفة المعدن، وأثبت أنّ $h_0 = 2x_0$ وأنّ $f(x_0) = 6\sqrt[3]{2}$.
+\end{enumerate}
+
+يمثّل الشكل الموالي المنحنى $(C_f)$ على المجال $[0{,}8\,;2{,}6]$ والمستقيم الأفقي $(D)$ ذا المعادلة $y = 7{,}56$ المارّ بالنقطة $M(1{,}6\,;7{,}56)$:
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=11.6cm, height=4.40cm,
+    axis lines=left,
+    axis line style={->, thick, black},
+    xlabel={$x\;(\text{dm})$}, ylabel={$f(x)$},
+    xmin=0.75, xmax=2.65, ymin=7.25, ymax=10.85,
+    xtick={0.8,1.2,1.6,2.0,2.4},
+    xticklabels={$0{,}8$,$1{,}2$,$1{,}6$,$2{,}0$,$2{,}4$},
+    ytick={7.56,8.5,9.5,10.5},
+    yticklabels={$7{,}56$,$8{,}5$,$9{,}5$,$10{,}5$},
+    grid=both,
+    grid style={gray!30, thin},
+    tick label style={font=\scriptsize}
+]
+    % المستقيم الأفقي (D): y = 7.56
+    \draw[dashed, thick, red] (axis cs:0.75,7.56) -- (axis cs:2.62,7.56);
+    % منحنى f(x) = x^2 + 8/x
+    \addplot[blue, very thick, domain=0.80:2.55, samples=120] {x^2 + 8/x};
+    % النقطة M(1.6 ; 7.56)
+    \filldraw[red] (axis cs:1.6,7.56) circle (2pt);
+    % تسميات نظيفة
+    \node[red, font=\scriptsize\bfseries] at (axis cs:1.60, 7.98) {$M$};
+    \node[red, font=\scriptsize\bfseries] at (axis cs:2.42, 7.82) {$(D)$};
+    \node[blue, font=\scriptsize\bfseries] at (axis cs:2.18, 9.55) {$(C_f)$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{enumerate}
+    \setcounter{enumi}{2}
+    \item \textbf{($1{,}00$ ن)} \textbf{(حسم الوهم البصريّ دون حاسبة):} يوحي الرسم أعلاه بأنّ المستقيم $(D): y = 7{,}56$ مماسّ للمنحنى $(C_f)$ عند $M(1{,}6\,;7{,}56)$، وأنّ $1{,}6\text{ dm}$ هو نصف القطر الأمثل.
+    \begin{enumerate}
+        \item احسب $f(1{,}6)$ و$f'(1{,}6)$، وتحقّق يدوياً من أنّ $(1{,}26)^3 = 2{,}000376 > 2$.
+        \item استنتج أنّ المستقيم $(D)$ يقطع $(C_f)$ في \textbf{نقطتين متمايزتين} على $]0\,;+\infty[$، وأنّ الفاصلة الثانية $x_2$ تحقّق $1{,}5 < x_2 < x_0$ (دون حاسبة).
+    \end{enumerate}
+    \item \textbf{($1{,}25$ ن)} تريد الورشة اعتماد نصف القطر المعياري $1{,}6\text{ dm}$ بدل $x_0 = \sqrt[3]{4}\text{ dm}$ لتسهيل القصّ. باستعمال \textbf{المرافق التكعيبي} للعبارة $1{,}26 - \sqrt[3]{2}$، أثبت دون آلة حاسبة أنّ الفارق في دالّة التكلفة يحقّق:
+    $$0 < f(1{,}6) - f(x_0) < 10^{-3}$$
+    وقدّم قراراً هندسياً معلّلاً حول جدوى اعتماد $1{,}6\text{ dm}$.
+    \item \textbf{($1{,}00$ ن)} نُعمّم التصميم بفرض أنّ تكلفة الوحدة المساحية للقاعدة تساوي $k$ مرّة ($k > 0$) تكلفة الجدار الجانبي، فتصبح دالّة التكلفة متناسبة مع $C_k(x) = k x^2 + \dfrac{16}{x}$ على $]0\,;+\infty[$.\\
+    عيّن بدلالة $k$ نصف القطر الأمثل $x_k$ والارتفاع الأمثل $h_k$، وأثبت أنّ النسبة $\dfrac{h_k}{x_k}$ تساوي $k$ تماماً، ثم عيّن القيمة المضبوطة للوسيط $k > 0$ التي تجعل الارتفاع الأمثل يساوي $4\text{ dm}$.
+\end{enumerate}
+%%ENDEXO
+\IsoDimDivider{نهاية التمرين الثالث — 05 نقاط}
+
+\ifdefined\BayanSol
+\IsoSolStart{الثالث}{تحسينُ خزّانٍ صناعيّ معدنيّ: الجذرُ التّكعيبيّ والوهمُ البصريّ}{05}
+%%SOL
+\begin{enumerate}
+    \item \textbf{نمذجة الخزّان ($0{,}75$ ن):}
+    حجم الأسطوانة هو $V = \pi x^2 h = 8\pi$، ومنه $h = \dfrac{8}{x^2}$ \textbf{($0{,}25$ ن)}.\\
+    مساحة القاعدة $\pi x^2$ (بسعر نسبيّ $2$) والمساحة الجانبية $2\pi x h = \dfrac{16\pi}{x}$ (بسعر نسبيّ $1$)، إذن التكلفة الإجمالية متناسبة مع:
+    $$2(\pi x^2) + 1\left(\frac{16\pi}{x}\right) = 2\pi\left(x^2 + \frac{8}{x}\right) = 2\pi f(x). \qquad \textbf{($0{,}50$ ن)}$$
+
+    \item \textbf{النّهايتان والتّغيّرات والأبعاد المثلى ($1{,}00$ ن):}
+    لدينا $\lim\limits_{x\to 0^+} f(x) = +\infty$ (مقارب عمودي $x=0$) و$\lim\limits_{x\to +\infty} f(x) = +\infty$ \textbf{($0{,}25$ ن)}.\\
+    لكلّ $x > 0$: $f'(x) = 2x - \dfrac{8}{x^2} = \dfrac{2(x^3 - 4)}{x^2}$. تنعدم $f'$ وحيداً عند $x_0 = \sqrt[3]{4}$ وتغيّر إشارتها من $(-)$ إلى $(+)$؛ فـ $f$ متناقصة تماماً على $]0\,;\sqrt[3]{4}]$ ومتزايدة تماماً على $[\sqrt[3]{4}\,;+\infty[$ \textbf{($0{,}35$ ن)}.\\
+    إذن نصف القطر الأمثل $x_0 = \sqrt[3]{4}\text{ dm}$، والارتفاع الأمثل:
+    $$h_0 = \frac{8}{(\sqrt[3]{4})^2} = \frac{8}{\sqrt[3]{16}} = \frac{8}{2\sqrt[3]{2}} = \frac{4}{\sqrt[3]{2}} = \frac{4\sqrt[3]{4}}{2} = 2\sqrt[3]{4} = 2x_0. \qquad \textbf{($0{,}20$ ن)}$$
+    وقيمة $f(x_0)$ هي $f(\sqrt[3]{4}) = \sqrt[3]{16} + \dfrac{8}{\sqrt[3]{4}} = 2\sqrt[3]{2} + 4\sqrt[3]{2} = 6\sqrt[3]{2}$ \textbf{($0{,}20$ ن)}.
+
+    \item \textbf{حسم الوهم البصريّ دون حاسبة ($1{,}00$ ن):}
+    \begin{enumerate}
+        \item $f(1{,}6) = (1{,}6)^2 + \dfrac{8}{1{,}6} = 2{,}56 + 5 = 7{,}56$؛ و$f'(1{,}6) = 3{,}2 - \dfrac{8}{2{,}56} = 3{,}2 - 3{,}125 = 0{,}075 \neq 0$ (فـ $(D)$ ليس مماساً عند $M$!). وبالمتطابقة $(1{,}26)^2 = 1{,}5876$ ثم $1{,}5876 \times 1{,}26 = 2{,}000376 > 2$ \textbf{($0{,}50$ ن)}.
+        \item من $(1{,}26)^3 > 2$ وبأخذ الجذر التكعيبي نجد $\sqrt[3]{2} < 1{,}26 \implies f(x_0) = 6\sqrt[3]{2} < 7{,}56$.
+        بما أنّ $f$ مستمرّة وتتناقص تماماً على $]0\,;x_0]$ من $+\infty$ إلى $f(x_0) < 7{,}56$ وتتزايد تماماً على $[x_0\,;+\infty[$ نحو $+\infty$، فالمعادلة $f(x) = 7{,}56$ تقبل \textbf{حلّين متمايزين}: $x_1 = 1{,}6 > x_0$ وحلّ ثانٍ $x_2 \in ]0\,;x_0[$. ولأنّ $f(1{,}5) = 2{,}25 + \dfrac{16}{3} = \dfrac{91}{12} = 7{,}583\dots > 7{,}56$، فإنّ $1{,}5 < x_2 < x_0$ \textbf{($0{,}50$ ن)}.
+    \end{enumerate}
+
+    \item \textbf{تقدير الفارق بالمرافق التكعيبي والقرار الهندسي ($1{,}25$ ن):}
+    نكتب $f(1{,}6) - f(x_0) = 6(1{,}26 - \sqrt[3]{2})$، وبضرب البسط والمقام في المرافق التكعيبي $(1{,}26)^2 + 1{,}26\sqrt[3]{2} + (\sqrt[3]{2})^2$:
+    $$f(1{,}6) - f(x_0) = \frac{6\big((1{,}26)^3 - 2\big)}{(1{,}26)^2 + 1{,}26\sqrt[3]{2} + \sqrt[3]{4}} = \frac{6 \times 0{,}000376}{(1{,}26)^2 + 1{,}26\sqrt[3]{2} + \sqrt[3]{4}}. \qquad \textbf{($0{,}60$ ن)}$$
+    بما أنّ $1{,}26 > 1$ و$\sqrt[3]{2} > 1$، فإنّ المقام أكبر تماماً من $1 + 1 + 1 = 3$، ومنه:
+    $$0 < f(1{,}6) - f(x_0) < \frac{6 \times 0{,}000376}{3} = 0{,}000752 < 10^{-3}. \qquad \textbf{($0{,}40$ ن)}$$
+    \textbf{القرار الهندسي:} الزيادة النسبية في تكلفة المعدن أصغر من $\dfrac{10^{-3}}{7{,}5} < 0{,}014\%$ وهي مهملة صناعياً؛ إذن اعتماد نصف القطر المعياري $1{,}6\text{ dm}$ قرار هندسيّ سليم ومبرّر تماماً \textbf{($0{,}25$ ن)}.
+
+    \item \textbf{تعميم الوسيط $k > 0$ ($1{,}00$ ن):}
+    لكلّ $x > 0$: $C_k'(x) = 2kx - \dfrac{16}{x^2} = \dfrac{2(kx^3 - 8)}{x^2}$. تنعدم $C_k'$ وحيداً وتغيّر إشارتها ($-\to +$) عند $x_k = \dfrac{2}{\sqrt[3]{k}}$ \textbf{($0{,}35$ ن)}.\\
+    الارتفاع الأمثل الموافق هو $h_k = \dfrac{8}{x_k^2} = \dfrac{8}{4/(\sqrt[3]{k})^2} = 2\sqrt[3]{k^2}$، ومنه $\dfrac{h_k}{x_k} = \dfrac{2\sqrt[3]{k^2}}{2/\sqrt[3]{k}} = \sqrt[3]{k^3} = k$ \textbf{($0{,}35$ ن)}.\\
+    شرط $h_k = 4\text{ dm}$ يكافئ $2\sqrt[3]{k^2} = 4 \iff \sqrt[3]{k^2} = 2 \iff k^2 = 8$؛ ولأنّ $k > 0$ نجد $k = 2\sqrt{2}$ \textbf{($0{,}30$ ن)}.
+\end{enumerate}
+\textbf{مفتاح الفكرة:} مقارنة $(1{,}26)^3 = 2{,}000376$ بالعدد $2$ تحوّل مسألة حسّاسة بدقّة $10^{-4}$ إلى حساب يدويّ محض، ثم يحصر المرافق التكعيبي الفارق تحت $10^{-3}$ دون آلة حاسبة.\\
+\textbf{الفخّ المقصود:} الوقوع في الوهم البصريّ للرسم والظنّ أنّ $M(1{,}6\,;7{,}56)$ هي الذروة الصغرى لأنّ التفاوت $0{,}00047$ غير مرئيّ بالعين؛ وكذلك أخذ $k = \pm 2\sqrt{2}$ في السؤال 5 مع نسيان الشرط الفيزيائي $k > 0$.\\
+\textbf{طريقٌ ثانٍ (للتحقّق من $x_2$ في السؤال 3-ب):} بما أنّ $1{,}6$ جذر لكثير الحدود $x^3 - 7{,}56x + 8$، نقسمه على $(x - 1{,}6)$ فنجد $(x - 1{,}6)(x^2 + 1{,}6x - 5) = 0$؛ وحلّه الموجب الثاني هو $x_2 = -0{,}8 + \sqrt{5{,}64} \approx 1{,}575 \in ]1{,}5\,;\sqrt[3]{4}[$.
+%%ENDSOL
+\IsoSolEnd
+\fi
+
+% ======================================================================
+% التمرين الرابع — المسألة الشاملة (07 نقاط)
+% ======================================================================
+\IsoExoHeader{الرابع (المسألة)}{الدّالّةُ الأسّيّةُ الكسريّةُ، المماسّ الموازي للمقاربِ وعائلةُ $f_k$}{07}{المحور: دالّة مساعدة $g$، مقاربان متقاطعان، تبسيط $f(\alpha)$ و$f(\beta)$، مناقشة مائلة، والعتبة الحرجة $k > \frac{1}{e}$}
+%%EXO points=07 title="المسألة: دالة أسية كسرية ومماس مواز للمقارب وعائلة fk" idea="دراسة دالة أسية كسرية ذات مقاربين أفقي ومائل يتقاطعان على المنحنى مع تبسيط مذهل لـ f(alpha)=alpha+1 و f(beta)=4 ومناقشة مائلة ثم إثبات اصطفاف ذرى عائلة fk على مستقيم واحد وتعيين عتبة الموجبية"
+\textbf{الجزء الأوّل (الدّالّة المساعدة):} نعتبر الدالّة العددية $g$ المعرّفة على $\mathbb{R}$ بالعبارة:
+$$g(x) = e^x + x - 2.$$
+\begin{enumerate}
+    \item \textbf{($0{,}75$ ن)} احسب $\lim\limits_{x\to -\infty} g(x)$ و$\lim\limits_{x\to +\infty} g(x)$، ثم ادرس اتجاه تغيّر $g$ على $\mathbb{R}$ وأثبت أنّ المعادلة $g(x) = 0$ تقبل حلاً وحيداً $\alpha$ في $\mathbb{R}$ يحقّق $0{,}4 < \alpha < 0{,}5$، واستنتج إشارة $g(x)$ على $\mathbb{R}$.\\
+    \textit{(تُعطى القيم المقرّبة: $e^{0{,}4} \approx 1{,}49$، $e^{0{,}5} \approx 1{,}65$، و$e^{4{,}1} \approx 60{,}3$.)}
+\end{enumerate}
+
+\textbf{الجزء الثاني (دراسة الدّالّة $f$):} نعتبر الدالّة العددية $f$ المعرّفة على $\mathbb{R}$ بالعبارة:
+$$f(x) = \frac{x e^x + 3}{e^x + 1}$$
+ونسمّي $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد والمتجانس $(O\,;\vec{i},\vec{j})$ حيث $\|\vec{i}\| = \|\vec{j}\| = 1\text{ cm}$.
+\begin{enumerate}
+    \setcounter{enumi}{1}
+    \item \textbf{($0{,}75$ ن)} تحقّق أنّه من أجل كلّ $x \in \mathbb{R}$:
+    $$f(x) = x + \frac{3 - x}{e^x + 1} = 3 + \frac{(x - 3)e^x}{e^x + 1}.$$
+    \item \textbf{($1{,}00$ ن)} احسب $\lim\limits_{x\to -\infty} f(x)$ و$\lim\limits_{x\to +\infty} f(x)$، ثم أثبت أنّ $(C_f)$ يقبل مستقيمين مقاربين: أفقيّاً $(\Delta_1)$ بجوار $-\infty$ ومائلاً $(\Delta_2)$ بجوار $+\infty$ يُطلب تعيين معادلتيهما. ادرس الوضع النسبي لـ $(C_f)$ بالنسبة إلى كلّ من $(\Delta_1)$ و$(\Delta_2)$، وبيّن أنّ المستقيمين $(\Delta_1)$ و$(\Delta_2)$ والمنحنى $(C_f)$ تتقاطع جميعها في نقطة وحيدة $A$ يُطلب تعيين إحداثييها.
+    \item \textbf{($1{,}00$ ن)}
+    \begin{enumerate}
+        \item بيّن أنّه من أجل كلّ $x \in \mathbb{R}$: $f'(x) = \dfrac{e^x g(x)}{(e^x + 1)^2}$، ثم استنتج اتجاه تغيّر $f$ وشكّل جدول تغيّراتها على $\mathbb{R}$.
+        \item أثبت أنّ $f(\alpha) = \alpha + 1$، ثم استنتج حصراً للعدد $f(\alpha)$.
+    \end{enumerate}
+    \item \textbf{($1{,}00$ ن)}
+    \begin{enumerate}
+        \item بيّن أنّ المعادلة $f'(x) = 1$ تكافئ على $\mathbb{R}$ المعادلة $(x - 4)e^x = 1$.
+        \item بدراسة تغيّرات الدالّة $\psi(x) = (x - 4)e^x - 1$ على $[4\,;+\infty[$ (وفحص إشارتها على $]-\infty\,;4]$)، أثبت أنّ المنحنى $(C_f)$ يقبل مماساً \textbf{وحيداً} $(T_\beta)$ يوازي المقارب المائل $(\Delta_2)$ عند فاصلة $\beta \in ]4\,;4{,}1[$.
+        \item أثبت أنّ الترتيب المضبوط لنقطة التماس هو $\mathbf{f(\beta) = 4}$، واستنتج معادلة المماس $(T_\beta)$ بدلالة $\beta$.
+    \end{enumerate}
+    \item \textbf{($0{,}75$ ن)} احسب $f(0)$ و$f'(0)$، ثم أنشئ في المعلم $(O\,;\vec{i},\vec{j})$ كلاً من $(\Delta_1)$ و$(\Delta_2)$ و$(T_\beta)$ والمنحنى $(C_f)$ (بإظهار الذروة الصغرى والنقطة $A$).
+    \item \textbf{($0{,}75$ ن)} ناقش بيانياً (مع التبرير من دراسة الفرق $f(x) - x$)، حسب قيم الوسيط الحقيقي $m \in \mathbb{R}$، عدد حلول المعادلة $f(x) = x + m$ في $\mathbb{R}$، محدّداً موقع الحلول بالنسبة إلى العدد $3$.
+\end{enumerate}
+
+\textbf{الجزء الثالث (عائلة الدّوالّ $f_k$ والمحلّ الهندسيّ للذّرى):}
+\begin{enumerate}
+    \setcounter{enumi}{7}
+    \item \textbf{($1{,}00$ ن)} من أجل كلّ عدد حقيقي $k \in \mathbb{R}$، نعتبر الدالّة $f_k$ المعرّفة على $\mathbb{R}$ بالعبارة:
+    $$f_k(x) = \frac{x e^x + k}{e^x + 1}.$$
+    \begin{enumerate}
+        \item احسب $f_k'(x)$ وأثبت أنّ $f_k$ تقبل قيمة صغرى وحيدة عند عدد حقيقي وحيد $\alpha_k$، ثم أثبت أنّ جميع نقاط الذروة الصغرى $S_k(\alpha_k\,;f_k(\alpha_k))$ (لما يمسح $k$ المجموعة $\mathbb{R}$) تنتمي إلى مستقيم ثابت يُطلب تعيين معادلته.
+        \item عيّن بدقّة مجموعة جميع قيم الوسيط الحقيقي $k \in \mathbb{R}$ التي يكون من أجلها $f_k(x) > 0$ لكلّ $x \in \mathbb{R}$ (افحص بدقّة القيمة الحدّية $k = \dfrac{1}{e}$).
+    \end{enumerate}
+\end{enumerate}
+%%ENDEXO
+
+% شريط ختامي قياسي (يظهر أسفل الصفحة الثالثة عند الطباعة دون حلول)
+\ifdefined\BayanSol
+\else
+\vspace{0.12cm}
+\begin{tcolorbox}[enhanced, colback=bppaper, colframe=bpnavy, boxrule=0.9pt, sharp corners,
+                  left=8pt, right=8pt, top=4pt, bottom=4pt, before=\noindent, after=\par]
+    \footnotesize\textbf{\textcolor{bpnavy}{\faIcon{drafting-compass}\;\; انتهى موضوعُ الاختبار}}
+    \;\textcolor{bpgrid}{|}\;
+    \textcolor{bpnavy}{يُراعى وضوحُ البرهان، دقّةُ شروط المبرهنات، والتمييزُ الصّارم بين الحالات الطّرفيّة.}
+    \hfill
+    \colorbox{bpnavy}{\textbf{\scriptsize\textcolor{white}{\;المجموع: 20 / 20\;}}}
+\end{tcolorbox}
+\fi
+
+\ifdefined\BayanSol
+\IsoSolStart{الرابع (المسألة)}{الدّالّةُ الأسّيّةُ الكسريّةُ، المماسّ الموازي وعائلةُ $f_k$}{07}
+%%SOL
+\textbf{الجزء الأوّل:}
+\begin{enumerate}
+    \item \textbf{دراسة الدالّة المساعدة $g$ ($0{,}75$ ن):}
+    $\lim\limits_{x\to -\infty} g(x) = 0 + (-\infty) - 2 = -\infty$ و$\lim\limits_{x\to +\infty} g(x) = +\infty$. مشتقتها $g'(x) = e^x + 1 > 0$ لكلّ $x \in \mathbb{R}$؛ إذن $g$ مستمرّة ومتزايدة تماماً على $\mathbb{R}$ وصورة $\mathbb{R}$ هي $]-\infty\,;+\infty[$ الذي يشمل $0$، فبم.ق.م تقبل $g(x) = 0$ حلاً وحيداً $\alpha \in \mathbb{R}$ \textbf{($0{,}35$ ن)}.\\
+    لدينا $g(0{,}4) \approx 1{,}49 + 0{,}4 - 2 = -0{,}11 < 0$ و$g(0{,}5) \approx 1{,}65 + 0{,}5 - 2 = 0{,}15 > 0$، ومنه $0{,}4 < \alpha < 0{,}5$. إشارة $g(x)$: سالبة على $]-\infty\,;\alpha[$، معدومة عند $\alpha$، وموجبة على $]\alpha\,;+\infty[$ \textbf{($0{,}40$ ن)}.
+
+    \textbf{الجزء الثاني:}
+    \item \textbf{الشكلان المكافئان ($0{,}75$ ن):}
+    بتوحيد المقامين لكلّ $x \in \mathbb{R}$:
+    \begin{align*}
+        x + \frac{3 - x}{e^x + 1} &= \frac{x e^x + x + 3 - x}{e^x + 1} = \frac{x e^x + 3}{e^x + 1} = f(x) \\
+        3 + \frac{(x - 3)e^x}{e^x + 1} &= \frac{3e^x + 3 + x e^x - 3e^x}{e^x + 1} = \frac{x e^x + 3}{e^x + 1} = f(x).
+    \end{align*}
+
+    \item \textbf{النهايتان، المقاربان، الوضع النسبي والتقاطع $A$ ($1{,}00$ ن):}
+    \begin{itemize}
+        \item عند $-\infty$: بالتزايد المقارن $\lim\limits_{x\to -\infty} x e^x = 0$ و$e^x \to 0$، ومنه $\lim\limits_{x\to -\infty} f(x) = 3$: المستقيم $(\Delta_1): y = 3$ \textbf{مقارب أفقيّ} بجوار $-\infty$ \textbf{($0{,}25$ ن)}.
+        \item عند $+\infty$: $f(x) - x = \dfrac{3 - x}{e^x + 1} = \dfrac{3e^{-x} - x e^{-x}}{1 + e^{-x}} \xrightarrow[x\to +\infty]{} 0$ (بالتزايد المقارن)، ومنه $\lim\limits_{x\to +\infty} f(x) = +\infty$ والمستقيم $(\Delta_2): y = x$ \textbf{مقارب مائل} بجوار $+\infty$ \textbf{($0{,}25$ ن)}.
+        \item الوضع النسبي: $f(x) - 3 = \dfrac{(x - 3)e^x}{e^x + 1}$ (تحت $(\Delta_1)$ على $]-\infty\,;3[$، فوقه على $]3\,;+\infty[$)؛ و$f(x) - x = \dfrac{3 - x}{e^x + 1}$ (فوق $(\Delta_2)$ على $]-\infty\,;3[$، تحته على $]3\,;+\infty[$). تقاطع $(\Delta_1)$ و$(\Delta_2)$ هو $A(3\,;3)$، وبالتعويض نجد $f(3) = 3$؛ إذن تتقاطع الثلاثة في النقطة الوحيدة $A(3\,;3)$ \textbf{($0{,}50$ ن)}.
+    \end{itemize}
+
+    \item \textbf{المشتقة، جدول التغيّرات، وعبارة $f(\alpha)$ ($1{,}00$ ن):}
+    \begin{enumerate}
+        \item لكلّ $x \in \mathbb{R}$:
+        $$f'(x) = \frac{(e^x + x e^x)(e^x + 1) - (x e^x + 3)e^x}{(e^x + 1)^2} = \frac{e^x(e^x + x - 2)}{(e^x + 1)^2} = \frac{e^x g(x)}{(e^x + 1)^2}. \quad \textbf{($0{,}30$ ن)}$$
+        إشارة $f'(x)$ من إشارة $g(x)$: متناقصة تماماً على $]-\infty\,;\alpha]$ ومتزايدة تماماً على $[\alpha\,;+\infty[$.
+        \begin{center}
+        \begin{LTR}
+        \begin{tikzpicture}[x=1cm, y=1cm]
+            \draw[thick, black] (0,0) rectangle (9.6, 2.15);
+            \draw[thick, black] (0,1.62) -- (9.6,1.62);
+            \draw[gray] (0,1.08) -- (9.6,1.08);
+            \draw[thick, black] (1.45,0) -- (1.45,2.15);
+            \node[font=\footnotesize\bfseries] at (0.72, 1.88) {$x$};
+            \node[font=\footnotesize\bfseries] at (0.72, 1.35) {$f'(x)$};
+            \node[font=\footnotesize\bfseries, blue] at (0.72, 0.54) {$f(x)$};
+            \node[font=\footnotesize] at (2.05, 1.88) {$-\infty$};
+            \node[font=\footnotesize\bfseries, red] at (5.50, 1.88) {$\alpha$};
+            \node[font=\footnotesize] at (9.05, 1.88) {$+\infty$};
+            \node[font=\footnotesize\bfseries, red] at (3.75, 1.35) {$-$};
+            \node[font=\footnotesize\bfseries] at (5.50, 1.35) {$0$};
+            \node[font=\footnotesize\bfseries, teal] at (7.25, 1.35) {$+$};
+            \node[font=\footnotesize] (q1) at (2.05, 0.86) {$3$};
+            \node[font=\footnotesize\bfseries, blue] (q2) at (5.50, 0.24) {$\alpha + 1$};
+            \node[font=\footnotesize] (q3) at (9.00, 0.86) {$+\infty$};
+            \draw[->, thick, blue] (q1) -- (q2);
+            \draw[->, thick, blue] (q2) -- (q3);
+        \end{tikzpicture}
+        \end{LTR}
+        \end{center}
+        تشكيل جدول تغيّرات الدالّة $f$ الصحيح على $\mathbb{R}$ \textbf{($0{,}30$ ن)}.
+        \item من $g(\alpha) = 0$ نجد $e^\alpha = 2 - \alpha$ (ونعلم $3 - \alpha = e^\alpha + 1 > 0$)، وبالتعويض:
+        $$f(\alpha) = \frac{\alpha(2 - \alpha) + 3}{(2 - \alpha) + 1} = \frac{-\alpha^2 + 2\alpha + 3}{3 - \alpha} = \frac{(3 - \alpha)(\alpha + 1)}{3 - \alpha} = \alpha + 1.$$
+        من $0{,}4 < \alpha < 0{,}5$ نستنتج $1{,}4 < f(\alpha) < 1{,}5$ \textbf{($0{,}40$ ن)}.
+    \end{enumerate}
+
+    \item \textbf{المماس الموازي للمقارب المائل $(T_\beta)$ ($1{,}00$ ن):}
+    \begin{enumerate}
+        \item $f'(x) = 1 \iff e^{2x} + (x - 2)e^x = e^{2x} + 2e^x + 1 \iff (x - 4)e^x = 1$ \textbf{($0{,}25$ ن)}.
+        \item على $]-\infty\,;4]$ لدينا $(x - 4)e^x \le 0$ ومنه $\psi(x) \le -1 < 0$ (لا حلول). على $[4\,;+\infty[$: $\psi'(x) = (x - 3)e^x > 0$، فـ $\psi$ مستمرّة ومتزايدة تماماً من $\psi(4) = -1$ إلى $+\infty$؛ إذن يوجد حلّ وحيد $\beta \in ]4\,;+\infty[$. وبما أنّ $\psi(4{,}1) \approx 0{,}1(60{,}3) - 1 = 5{,}03 > 0$، فإنّ $4 < \beta < 4{,}1$ \textbf{($0{,}40$ ن)}.
+        \item من $(\beta - 4)e^\beta = 1$ نجد $\beta e^\beta = 4e^\beta + 1$، وبالتعويض:
+        $$f(\beta) = \frac{(4e^\beta + 1) + 3}{e^\beta + 1} = \frac{4(e^\beta + 1)}{e^\beta + 1} = 4.$$
+        إذن معادلة المماس الوحيد هي $(T_\beta): y = 1(x - \beta) + 4 = x + (4 - \beta)$ \textbf{($0{,}35$ ن)}.
+    \end{enumerate}
+
+    \item \textbf{القيم عند $0$ والإنشاء البياني ($0{,}75$ ن):}
+    لدينا $f(0) = \dfrac{3}{2} = 1{,}5$ و$f'(0) = -\dfrac{1}{4}$، مع $S(\alpha\,;\alpha+1) \approx (0{,}44\,;1{,}44)$ و$A(3\,;3)$ ونقطة التماس $(\beta\,;4) \approx (4{,}02\,;4)$.
+    \begin{center}
+    \begin{LTR}
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=11.0cm, height=5.8cm,
+        axis lines=middle,
+        axis line style={->, thick, black},
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-3.2, xmax=5.8, ymin=-0.4, ymax=5.8,
+        xtick={-3,-2,-1,1,2,3,4,5},
+        ytick={1,2,3,4,5},
+        grid=both,
+        grid style={gray!30, thin},
+        tick label style={font=\scriptsize}
+    ]
+        % المقارب الأفقي (Delta1): y = 3
+        \draw[orange, thick, dashed] (axis cs:-3.1,3) -- (axis cs:5.6,3);
+        % المقارب المائل (Delta2): y = x
+        \addplot[orange, thick, dashed, domain=-0.3:5.5, samples=2] {x};
+        % المماس الموازي (T_beta): y = x - 0.018 (يُبرز قريباً من المقارب تحت A)
+        \addplot[teal, thick, dotted, domain=2.4:5.5, samples=2] {x - 0.018};
+        % المنحنى (Cf)
+        \addplot[blue, very thick, domain=-3.1:5.5, samples=110] {(x*exp(x) + 3)/(exp(x) + 1)};
+        % مماس أفقي عند الذروة الصغرى S(0.443 ; 1.443)
+        \draw[red, very thick] (axis cs:-0.15,1.443) -- (axis cs:1.05,1.443);
+        % النقاط المميزة
+        \filldraw[red] (axis cs:0.443,1.443) circle (1.9pt);
+        \filldraw[black] (axis cs:3,3) circle (2pt);
+        \filldraw[teal] (axis cs:4.018,4) circle (1.9pt);
+        % التسميات دون أي تداخل
+        \node[orange, font=\scriptsize\bfseries] at (axis cs:-2.35, 3.35) {$(\Delta_1)$};
+        \node[orange, font=\scriptsize\bfseries] at (axis cs:1.35, 0.72) {$(\Delta_2)$};
+        \node[red, font=\scriptsize\bfseries] at (axis cs:0.48, 0.96) {$S$};
+        \node[black, font=\scriptsize\bfseries] at (axis cs:2.65, 3.38) {$A$};
+        \node[teal, font=\scriptsize\bfseries] at (axis cs:4.45, 3.68) {$(\beta\,;4)$};
+        \node[blue, font=\scriptsize\bfseries] at (axis cs:-2.15, 2.32) {$(C_f)$};
+    \end{axis}
+    \end{tikzpicture}
+    \end{LTR}
+    \end{center}
+
+    \item \textbf{المناقشة البيانية لـ $f(x) = x + m$ ($0{,}75$ ن):}
+    نضع $\delta(x) = f(x) - x = \dfrac{3 - x}{e^x + 1}$. مشتقتها $\delta'(x) = f'(x) - 1 = \dfrac{\psi(x)}{(e^x + 1)^2}$: تتناقص $\delta$ تماماً على $]-\infty\,;\beta]$ من $+\infty$ إلى $\delta(\beta) = 4 - \beta < 0$ (مارّة بـ $\delta(3) = 0$)، ثم تتزايد تماماً على $[\beta\,;+\infty[$ نحو $0$. منه عدد حلول $f(x) = x + m \iff \delta(x) = m$:
+    \begin{itemize}
+        \item إذا $m < 4 - \beta$: \textbf{لا يوجد أيّ حلّ}؛
+        \item إذا $m = 4 - \beta$: \textbf{حلّ وحيد مضاعف} هو $x = \beta$ (أكبر تماماً من $3$)؛
+        \item إذا $4 - \beta < m < 0$: \textbf{حلّان متمايزان} كلاهما \textbf{أكبر تماماً من $3$} (في $]3\,;\beta[$ و$]\beta\,;+\infty[$)؛
+        \item إذا $m = 0$: \textbf{حلّ وحيد} هو $x = 3$؛ وإذا $m > 0$: \textbf{حلّ وحيد أصغر تماماً من $3$}.
+    \end{itemize}
+
+    \textbf{الجزء الثالث:}
+    \item \textbf{عائلة الدوالّ $f_k$ وعتبة الموجبية ($1{,}00$ ن):}
+    \begin{enumerate}
+        \item لكلّ $x \in \mathbb{R}$: $f_k'(x) = \dfrac{e^x(e^x + x + 1 - k)}{(e^x + 1)^2}$. الدالّة $g_k(x) = e^x + x + 1 - k$ مستمرّة ومتزايدة تماماً من $-\infty$ إلى $+\infty$، فتنعدم وحيداً عند $\alpha_k \in \mathbb{R}$ وتغيّر إشارتها ($-\to +$)؛ إذن تقبل $f_k$ قيمة صغرى وحيدة عند $\alpha_k$ حيث $e^{\alpha_k} = k - 1 - \alpha_k$.
+        نلاحظ أنّ $k - \alpha_k = e^{\alpha_k} + 1 > 1 > 0$ دوماً، ومنه:
+        $$f_k(\alpha_k) = \frac{\alpha_k(k - 1 - \alpha_k) + k}{k - \alpha_k} = \frac{(k - \alpha_k)(\alpha_k + 1)}{k - \alpha_k} = \alpha_k + 1.$$
+        إذن جميع نقاط الذروة الصغرى $S_k$ تنتمي إلى المستقيم الثابت ذي المعادلة $y = x + 1$ \textbf{($0{,}50$ ن)}.
+        \item تكون $f_k(x) > 0$ لكلّ $x \in \mathbb{R}$ إذا وفقط إذا كانت قيمتها الصغرى موجبة تماماً، أي $\alpha_k + 1 > 0 \iff \alpha_k > -1$. وبما أنّ $g_k$ متزايدة تماماً وتنعدم عند $\alpha_k$:
+        $$\alpha_k > -1 \iff g_k(-1) < 0 \iff e^{-1} - 1 + 1 - k < 0 \iff k > \frac{1}{e}.$$
+        \textbf{فحص القيمة الحدّية $k = \dfrac{1}{e}$:} عند $k = \dfrac{1}{e}$ نجد $\alpha_k = -1$ و$f_{1/e}(-1) = 0$ (ليست موجبة تماماً عند $-1$، بل موجبة أو معدومة). ومنه المجموعة المطلوبة هي $k \in \left]\dfrac{1}{e}\,;+\infty\right[$ \textbf{($0{,}50$ ن)}.
+    \end{enumerate}
+\end{enumerate}
+\textbf{مفتاح الفكرة:} استبدال $e^{\alpha_k}$ من معادلة انعدام المشتقة يُنتج اختزالاً جبرياً تاماً يعطي $f_k(\alpha_k) = \alpha_k + 1$ وكذلك $f(\beta) = 4$ كعدد صحيح مضبوط رغم كون $\beta$ غير ناطق!\\
+\textbf{الفخّ المقصود:} إدراج القيمة الحدّية $k = \dfrac{1}{e}$ في السؤال 8-ب ضمن المجال المغلق، أو نسيان أنّ $(T_\beta)$ يقع تحت $(\Delta_2)$ بمسافة ضئيلة جدّاً ($0 < \beta - 4 < 0{,}02$) ممّا يجعل المجال $]4 - \beta\,;0[$ يغيب عن النظر لو لم يُستعمل جدول تغيّرات $\delta(x)$.\\
+\textbf{طريقٌ ثانٍ (للسؤال 8-ب دون المرور بـ $\alpha_k$):} بما أنّ $e^x + 1 > 0$، فإنّ $f_k(x) > 0$ لكلّ $x \in \mathbb{R} \iff x e^x + k > 0 \iff k > -x e^x$ لكلّ $x \in \mathbb{R}$. وبما أنّ الدالّة $x \mapsto -x e^x$ تبلغ قيمتها العظمى الوحيدة عند $x = -1$ وتساوي $\dfrac{1}{e}$، نستنتج فوراً $k > \dfrac{1}{e}$!
+%%ENDSOL
+\IsoSolEnd
+\fi
+
+\end{document}

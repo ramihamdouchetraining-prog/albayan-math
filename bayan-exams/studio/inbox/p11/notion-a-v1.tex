@@ -1,0 +1,400 @@
+%%EXO points=04 title="اختيار من متعدد" idea="فحص نهاية ومماس وعدد حلول ومعادلة تفاضلية"
+في كل حالة من الحالات الآتية، اختر الإجابة الصحيحة من بين
+الإجابات الثلاث المقترحة، مع تبرير الاختيار.
+
+\begin{enumerate}
+  \item قيمة النهاية
+  \(\displaystyle\lim_{x\to+\infty}\dfrac{\mathrm e^{2x}-1}
+  {\mathrm e^x+1}\) هي:
+
+  \(0\qquad 1\qquad +\infty\)
+
+  \item معادلة المماس عند الفاصلة \(0\) لمنحنى الدالة
+  \(p(x)=(x+1)\mathrm e^x\) هي:
+
+  \(y=x+1\qquad y=2x+1\qquad y=2x-1\)
+
+  \item عدد حلول المعادلة \(x^3+x-1=0\) في \(\mathbb{R}\) هو:
+
+  \(0\qquad 1\qquad 2\)
+
+  \item حل المعادلة التفاضلية \(y'=2y-4\) الذي يحقق
+  \(y(0)=3\) هو:
+
+  \(y=2+\mathrm e^{2x}\qquad
+    y=2+\mathrm e^{-2x}\qquad
+    y=3\mathrm e^{2x}\)
+\end{enumerate}
+%%ENDEXO
+%%SOL
+\begin{enumerate}
+  \item \bacq{1} الإجابة الصحيحة هي \(+\infty\).
+  \bacmark{0,25}\par
+  بتفكيك فرق مربعين،
+  \(\dfrac{\mathrm e^{2x}-1}{\mathrm e^x+1}=\mathrm e^x-1\)،
+  ونهايته \(+\infty\). \bacmark{0,75}
+
+  \item \bacq{1} الإجابة الصحيحة هي \(y=2x+1\).
+  \bacmark{0,25}\par
+  \(p(0)=1\) و\(p'(x)=(x+2)\mathrm e^x\)، ومنه
+  \(p'(0)=2\). \bacmark{0,75}
+
+  \item \bacq{1} الإجابة الصحيحة هي \(1\). \bacmark{0,25}\par
+  الدالة \(x\mapsto x^3+x-1\) مستمرة ومتزايدة تماماً،
+  وقيمتاها عند \(0\) و\(1\) مختلفتا الإشارة. إذن تقبل
+  صفراً وحيداً. \bacmark{0,75}
+
+  \item \bacq{1} الإجابة الصحيحة هي \(y=2+\mathrm e^{2x}\).
+  \bacmark{0,25}\par
+  الحلول هي \(y=2+C\mathrm e^{2x}\)، حيث \(C\in\mathbb{R}\).
+  الشرط \(y(0)=3\) يعطي \(C=1\). \bacmark{0,75}
+\end{enumerate}
+%%ENDSOL
+
+%%EXO points=04 title="درجة حرارة فرن" idea="تحديد نموذجين تفاضليين ودراسة الوصل عند الإطفاء"
+يُشغَّل فرن خزف عند اللحظة \(t=0\)، ثم يُطفأ عند
+\(t=1\). يمثل \(t\) الزمن بالساعات و\(T(t)\) درجة الحرارة
+بالدرجة المئوية.
+
+أثناء التسخين تحقق درجة الحرارة المعادلة
+\(T'=\theta-T\)، حيث \(\theta\) ثابت. وأثناء التبريد تحقق
+المعادلة \(T'=20-T\). يُقصد بالمشتقات عند طرفي كل مرحلة
+المشتقات من جهة المرحلة المعنية.
+
+يمثل الشكل تغير درجة الحرارة. النقطتان المعلَّمتان تقعان
+على عقد الشبكة، وتستعمل قيمتهما طرفين لصيغتي المرحلتين.
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=0.85cm,y=0.55cm]
+  \draw[gray!45,dotted,step=1] (0,0) grid (4,6);
+  \draw[->,black] (0,0) -- (4.35,0) node[right] {\(t\)};
+  \draw[->,black] (0,0) -- (0,6.35) node[above] {\(T\)};
+
+  \foreach \n in {1,2,3,4}{
+    \draw (\n,-0.07) -- (\n,0.07);
+    \node[below] at (\n,-0.10) {\(\n\)};
+  }
+  \foreach \y/\lab in {1/20,2/40,3/60,4/80,5/100,6/120}{
+    \draw (-0.07,\y) -- (0.07,\y);
+    \node[left] at (-0.10,\y) {\(\lab\)};
+  }
+  \node[below left] at (0,0) {\(0\)};
+
+  \draw[black,line width=1pt,domain=0:1,samples=100]
+    plot (\x,{1+4*(1-exp(-\x))/(1-exp(-1))});
+  \draw[black,line width=1pt,domain=1:4,samples=140]
+    plot (\x,{1+4*exp(1-\x)});
+
+  \fill[black] (0,1) circle (1.7pt);
+  \fill[black] (1,5) circle (1.7pt);
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+يمكن استعمال \(\mathrm e^{-1}\simeq0{,}368\).
+
+\begin{enumerate}
+  \item اقرأ من الشكل \(T(0)\) و\(T(1)\).
+
+  \item حل معادلة التسخين، ثم عيّن \(\theta\) وعبّر عن
+  \(T(t)\) من أجل \(0\leq t\leq1\).
+
+  \item حل معادلة التبريد، واستنتج عبارة \(T(t)\) من أجل
+  \(t>1\).
+
+  \item ادرس استمرارية \(T\) وقابليتها للاشتقاق عند \(t=1\).
+
+  \item حدّد اتجاه تغير درجة الحرارة في كل مرحلة، واحسب
+  قيمة تقريبية لـ\(T(2)\).
+\end{enumerate}
+%%ENDEXO
+%%SOL
+\begin{enumerate}
+  \item \bacq{0,5}
+  من الشكل \(T(0)=20\). \bacmark{0,25}\par
+  \(T(1)=100\). \bacmark{0,25}
+
+  \item \bacq{1}
+  حلول معادلة التسخين هي \(T(t)=\theta+C\mathrm e^{-t}\).
+  من \(T(0)=20\) نجد \(C=20-\theta\). \bacmark{0,5}\par
+  من \(T(1)=100\) نستنتج
+  \(\theta=20+\dfrac{80}{1-\mathrm e^{-1}}\)، ومنه
+  \(T(t)=20+80\dfrac{1-\mathrm e^{-t}}{1-\mathrm e^{-1}}\)
+  على \([0\,;1]\). \bacmark{0,5}
+
+  \item \bacq{1}
+  حلول معادلة التبريد هي \(T(t)=20+C\mathrm e^{-t}\).
+  \bacmark{0,5}\par
+  باستعمال القيمة عند \(t=1\) نجد \(C=80\mathrm e\)،
+  ومنه \(T(t)=20+80\mathrm e^{1-t}\) عندما \(t>1\).
+  \bacmark{0,5}
+
+  \item \bacq{1}
+  نهايتا \(T\) من اليسار ومن اليمين عند \(1\) تساويان
+  \(100=T(1)\)، فهي مستمرة عند \(1\). \bacmark{0,25}\par
+  مشتقها على اليسار هو \(T'_-(1)=80/(\mathrm e-1)\).
+  \bacmark{0,25}\par
+  مشتقها على اليمين هو \(T'_+(1)=-80\). \bacmark{0,25}\par
+  المشتقان مختلفان، إذن \(T\) غير قابلة للاشتقاق عند \(1\).
+  \bacmark{0,25}
+
+  \item \bacq{0,5}
+  \(T\) متزايدة تماماً أثناء التسخين ومتناقصة تماماً
+  أثناء التبريد. \bacmark{0,25}\par
+  \(T(2)=20+80\mathrm e^{-1}\simeq49{,}44\). \bacmark{0,25}
+\end{enumerate}
+%%ENDSOL
+
+%%EXO points=05 title="دالة جذرية" idea="نصف مماس ومقارب ومناقشة مستقيمات تمر بالمبدأ"
+نعتبر الدالة \(f\) المعرفة على جزء من \([0\,;+\infty[\) بـ:
+\[
+  f(x)=x+\sqrt{x^2-1}.
+\]
+و\((C_f)\) تمثيلها البياني في المستوي المنسوب إلى المعلم
+المتعامد والمتجانس \((O\,;\vec{i},\vec{j})\).
+
+\begin{enumerate}
+  \item عيّن مجموعة تعريف \(f\).
+
+  \item
+  \begin{enumerate}
+    \item احسب \(f'(x)\) على \(]1\,;+\infty[\)، واستنتج
+    اتجاه تغير \(f\).
+    \item ادرس قابلية اشتقاق \(f\) عند \(1\)، وفسّر النتيجة
+    هندسياً.
+  \end{enumerate}
+
+  \item أثبت أن المستقيم \((\Delta):y=2x\) مقارب لـ\((C_f)\)
+  عند \(+\infty\)، وادرس الوضع النسبي لـ\((C_f)\) و\((\Delta)\).
+
+  \item عيّن إحداثيي نقط تقاطع \((C_f)\) والمستقيم
+  \((D):y=3x-2\).
+
+  \item
+  \begin{enumerate}
+    \item ارسم \((\Delta)\) و\((D)\)، ثم ارسم \((C_f)\).
+    \item ناقش بيانياً، حسب قيم الوسيط الحقيقي \(m\)، عدد
+    حلول المعادلة \(f(x)=mx\).
+  \end{enumerate}
+\end{enumerate}
+%%ENDEXO
+%%SOL
+\begin{enumerate}
+  \item \bacq{0,5}
+  على \([0\,;+\infty[\)، يكون \(x^2-1\geq0\) إذا وفقط إذا
+  \(x\geq1\). إذن مجموعة التعريف هي \([1\,;+\infty[\).
+  \bacmark{0,5}
+
+  \item \bacq{1,25}
+  لكل \(x>1\)،
+  \(f'(x)=1+\dfrac{x}{\sqrt{x^2-1}}>0\). \bacmark{0,5}\par
+  إذن \(f\) متزايدة تماماً على \([1\,;+\infty[\).
+  \bacmark{0,25}\par
+  عندما \(h\to0^+\)، فإن
+  \(\dfrac{f(1+h)-f(1)}h
+  =1+\sqrt{\dfrac{2+h}{h}}\to+\infty\).
+  لذا \(f\) غير قابلة للاشتقاق عند \(1\)، ولمنحناها نصف
+  مماس عمودي معادلته \(x=1\). \bacmark{0,5}
+
+  \item \bacq{1}
+  \(f(x)-2x=\sqrt{x^2-1}-x
+  =-\dfrac1{\sqrt{x^2-1}+x}\). \bacmark{0,5}\par
+  هذه الكمية سالبة لكل \(x\geq1\). \bacmark{0,25}\par
+  نهايتها \(0\) عند \(+\infty\)، إذن \((\Delta)\) مقارب
+  و\((C_f)\) تحته. \bacmark{0,25}
+
+  \item \bacq{1}
+  المعادلة تكافئ \(\sqrt{x^2-1}=2x-2\)، مع \(x\geq1\).
+  \bacmark{0,25}\par
+  بعد التربيع نحصل على
+  \((x-1)(3x-5)=0\). \bacmark{0,5}\par
+  القيمتان تحققان المعادلة الأصلية. نقطتا التقاطع هما
+  \((1;1)\) و\((5/3;3)\). \bacmark{0,25}
+
+  \item \bacq{1,25}
+  يُرسم \((C_f)\) متزايداً من \((1;1)\)، بنصف مماس
+  عمودي، وتحت المقارب \(y=2x\). \bacmark{0,5}\par
+  على \([1\,;+\infty[\)، النسبة
+  \(f(x)/x=1+\sqrt{1-1/x^2}\) متزايدة تماماً، وصورتها
+  \([1\,;2[\). \bacmark{0,5}\par
+  يوجد حل وحيد إذا \(1\leq m<2\)، ولا يوجد حل في الحالات
+  الأخرى. \bacmark{0,25}
+
+  في الرسم، المقارب متقطع والمستقيم \((D)\) منقّط.
+
+  \begin{center}
+  \begin{LTR}
+  \begin{tikzpicture}[x=0.7cm,y=0.7cm]
+    \draw[gray!40,dotted,step=1] (0,0) grid (3,7);
+    \draw[->,black] (0,0) -- (3.6,0) node[right] {\(x\)};
+    \draw[->,black] (0,0) -- (0,7.3) node[above] {\(y\)};
+    \foreach \n in {1,2,3}{
+      \draw (\n,-0.05) -- (\n,0.05);
+      \node[below] at (\n,-0.08) {\(\n\)};
+    }
+    \foreach \n in {1,2,3,4,5,6,7}{
+      \draw (-0.05,\n) -- (0.05,\n);
+      \node[left] at (-0.08,\n) {\(\n\)};
+    }
+
+    \draw[gray,dashed,line width=0.8pt] (1,2) -- (3.45,6.9);
+    \draw[black,dotted,line width=0.8pt] (1,1) -- (3,7);
+    \draw[black,line width=1pt,domain=1:3.3,samples=160]
+      plot (\x,{\x+sqrt(\x*\x-1)});
+    \fill[black] (1,1) circle (1.5pt);
+    \fill[black] (1.666667,3) circle (1.5pt);
+  \end{tikzpicture}
+  \end{LTR}
+  \end{center}
+\end{enumerate}
+%%ENDSOL
+
+%%EXO points=07 title="دالة أسية ومناقشة" idea="دالة مساعدة ومقارب مائل ومماس ومناقشة مستقيمات موازية"
+\textbf{I)}
+
+لتكن الدالة \(g\) المعرفة على \(\mathbb{R}\) بـ:
+\[
+  g(x)=\mathrm e^x-x.
+\]
+
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item احسب نهايتي \(g\) عند \(-\infty\) و\(+\infty\)،
+    ثم ادرس اتجاه تغيرها.
+    \item استنتج إشارة \(g(x)\) على \(\mathbb{R}\).
+  \end{enumerate}
+\end{enumerate}
+
+\textbf{II)}
+
+لتكن الدالة العددية \(f\) المعرفة على \(\mathbb{R}\) بـ:
+\[
+  f(x)=x+(x+1)\mathrm e^{-x}.
+\]
+و\((C_f)\) تمثيلها البياني في المستوي المنسوب إلى المعلم
+المتعامد والمتجانس \((O\,;\vec{i},\vec{j})\).
+
+يمكن استعمال الحصرين:
+\[
+  1{,}82<\mathrm e^{0{,}6}<1{,}83,\qquad
+  2{,}01<\mathrm e^{0{,}7}<2{,}02.
+\]
+
+\begin{enumerate}
+  \setcounter{enumi}{1}
+  \item
+  \begin{enumerate}
+    \item احسب نهايتي \(f\) عند \(-\infty\) و\(+\infty\).
+    أثبت أن \((C_f)\) يقبل مقارباً مائلاً عند \(+\infty\)،
+    وعيّن معادلته.
+    \item ادرس الوضع النسبي لـ\((C_f)\) وهذا المقارب.
+  \end{enumerate}
+
+  \item
+  \begin{enumerate}
+    \item احسب \(f'(x)\) بدلالة \(g(x)\)، ثم شكّل جدول
+    تغيرات \(f\).
+    \item أثبت أن المعادلة \(f(x)=0\) تقبل حلاً وحيداً
+    \(\alpha\)، وأن \(-0{,}7<\alpha<-0{,}6\).
+  \end{enumerate}
+
+  \item
+  \begin{enumerate}
+    \item عيّن معادلة المماس لـ\((C_f)\) عند الفاصلة \(0\)،
+    وتحقّق أنه يمر بالنقطة \(A(-1;0)\).
+    \item ارسم المقارب والمماس، ثم ارسم \((C_f)\).
+  \end{enumerate}
+
+  \item ناقش بيانياً، حسب قيم الوسيط الحقيقي \(m\)، عدد
+  حلول المعادلة \(f(x)=x+m\). ميّز حالة المستقيم المقارب.
+\end{enumerate}
+%%ENDEXO
+%%SOL
+\begin{enumerate}
+  \item \bacq{1,5}
+  \(g'(x)=\mathrm e^x-1\). \bacmark{0,25}\par
+  \(\displaystyle\lim_{x\to-\infty}g(x)=+\infty\) و
+  \(\displaystyle\lim_{x\to+\infty}g(x)=+\infty\).
+  \bacmark{0,25}\par
+  \(g\) متناقصة على \(]-\infty\,;0]\) ومتزايدة على
+  \([0\,;+\infty[\). \bacmark{0,5}\par
+  قيمتها الصغرى هي \(g(0)=1\)، ومنه \(g(x)>0\) لكل
+  \(x\in\mathbb{R}\). \bacmark{0,5}
+
+  \item \bacq{1,5}
+  \(\displaystyle\lim_{x\to-\infty}f(x)=-\infty\) و
+  \(\displaystyle\lim_{x\to+\infty}f(x)=+\infty\).
+  \bacmark{0,5}\par
+  \(f(x)-x=(x+1)\mathrm e^{-x}\to0\) عند \(+\infty\)،
+  فالمقارب المائل هو \(y=x\). \bacmark{0,5}\par
+  \((C_f)\) تحت المقارب إذا \(x<-1\)، وفوقه إذا \(x>-1\)،
+  ويلتقيان عند \((-1;-1)\). \bacmark{0,5}
+
+  \item \bacq{1,5}
+  \(f'(x)=1-x\mathrm e^{-x}=\mathrm e^{-x}g(x)>0\).
+  \bacmark{0,5}\par
+  إذن \(f\) متزايدة تماماً على \(\mathbb{R}\)، من
+  \(-\infty\) إلى \(+\infty\). \bacmark{0,25}\par
+  باستمراريتها ومبرهنة القيم المتوسطة، للمعادلة \(f(x)=0\)
+  حل وحيد \(\alpha\). \bacmark{0,25}\par
+  باستعمال القيم المعطاة:
+  \(f(-0{,}7)<-0{,}7+0{,}3\times2{,}02<0\)، و
+  \(f(-0{,}6)>-0{,}6+0{,}4\times1{,}82>0\).
+  إذن \(-0{,}7<\alpha<-0{,}6\). \bacmark{0,5}
+
+  \item \bacq{1}
+  \(f(0)=1\) و\(f'(0)=1\)، فمعادلة المماس هي \(y=x+1\).
+  عند \(x=-1\) يعطي هذا المستقيم \(y=0\)، فهو يمر بـ\(A\).
+  \bacmark{0,5}\par
+  يُرسم \((C_f)\) متزايداً، مارّاً بـ\((-1;-1)\) و\((0;1)\)،
+  ومقترباً من \(y=x\) عند \(+\infty\). \bacmark{0,5}
+
+  في الرسم، المقارب متقطع والمماس منقّط.
+
+  \begin{center}
+  \begin{LTR}
+  \begin{tikzpicture}[x=0.62cm,y=0.62cm]
+    \draw[gray!40,dotted,step=1] (-2,-4) grid (4,5);
+    \draw[->,black] (-2.3,0) -- (4.35,0) node[right] {\(x\)};
+    \draw[->,black] (0,-4.3) -- (0,5.3) node[above] {\(y\)};
+
+    \foreach \n in {-2,-1,1,2,3,4}{
+      \draw (\n,-0.06) -- (\n,0.06);
+      \node[below,font=\footnotesize] at (\n,-0.08) {\(\n\)};
+    }
+    \foreach \n in {-4,-2,1,2,4}{
+      \draw (-0.06,\n) -- (0.06,\n);
+      \node[left,font=\footnotesize] at (-0.08,\n) {\(\n\)};
+    }
+
+    \draw[gray,dashed,line width=0.8pt] (-2,-2) -- (4,4);
+    \draw[black,dotted,line width=0.8pt] (-2,-1) -- (4,5);
+    \begin{scope}
+      \clip (-2.1,-4.1) rectangle (4.1,5.1);
+      \draw[black,line width=1pt,domain=-1.55:4,samples=160]
+        plot (\x,{\x+(\x+1)*exp(-\x)});
+    \end{scope}
+    \fill[black] (-1,0) circle (1.5pt);
+    \fill[black] (0,1) circle (1.5pt);
+    \node[above left] at (-1,0.05) {\(A\)};
+  \end{tikzpicture}
+  \end{LTR}
+  \end{center}
+
+  \item \bacq{1,5}
+  نضع \(d(x)=f(x)-x=(x+1)\mathrm e^{-x}\). عندئذ
+  \(d'(x)=-x\mathrm e^{-x}\). \bacmark{0,25}\par
+  نهايتا \(d\) عند \(-\infty\) و\(+\infty\) هما على
+  الترتيب \(-\infty\) و\(0\). \bacmark{0,25}\par
+  \(d\) متزايدة إلى القيمة العظمى \(d(0)=1\)، ثم متناقصة
+  نحو \(0\) من الأعلى. \bacmark{0,25}\par
+  إذا \(m\leq0\)، يوجد حل وحيد. وعند \(m=0\) يكون
+  المستقيم \(y=x\) هو المقارب، ويقطع \((C_f)\) عند
+  \(x=-1\). \bacmark{0,25}\par
+  إذا \(0<m<1\)، يوجد حلان. \bacmark{0,25}\par
+  إذا \(m=1\)، يوجد حل وحيد، وإذا \(m>1\)، فلا حل.
+  \bacmark{0,25}
+\end{enumerate}
+%%ENDSOL

@@ -1,0 +1,643 @@
+% =====================================================================
+% مكتبة البيان للمواضيع — أرشيف الشهادات
+% بكالوريا 2018، شعبة علوم تجريبية: نص الموضوع الرسمي (الديوان الوطني للامتحانات والمسابقات)
+% مرقوناً بـ LaTeX، مع حل مفصّل وسلّم تنقيط من إعداد البيان (ليس التصحيح الرسمي).
+% صرّف بـ XeLaTeX. الحل: صرّف corrige.tex
+% =====================================================================
+\documentclass[bac]{bayan-exam}
+
+\session{2018}
+\niveau{علوم تجريبية}
+\duree{03 سا و30 د}
+\titre{اختبار في مادة: الرياضيات}
+
+% ترويسة الموضوع الرسمي (بدل ترويسة «البكالوريا التجريبية» في الصنف)
+\makeatletter
+\def\bx@entete@bac{%
+  {\centering\large\bfseries\bx@republique\par\bx@ministere\par الديوان الوطني للامتحانات والمسابقات\par}\vspace{3pt}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries امتحان بكالوريا التعليم الثانوي}{\bfseries الدورة: \bx@session}
+  \bx@bacline{\bfseries الشعبة: \bx@niveau}{}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries\bx@titre}{\bfseries\bx@lblduree: \bx@duree}
+  \hrule height 1.2pt\vspace{3pt}
+  {\centering\small نص الموضوع الرسمي مرقوناً%
+    \ifbx@sol\ — \textbf{الحل وسلّم التنقيط من إعداد منصة البيان، وليسا التصحيح الرسمي}\fi\par}
+  \vspace{4pt}
+  {\centering\bfseries على المترشح أن يختار أحد الموضوعين الآتيين:\par}\vspace{4pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\bx@titre\ / الشعبة: \bx@niveau\ / بكالوريا \bx@session\fi}
+\makeatother
+
+\begin{document}
+\entete
+
+%% =================================================================== الموضوع الأول
+\sujetbac{الأول}
+
+\begin{exercice}[4]
+$(u_n)$ متتالية عددية معرفة بحدها الأول $u_0$ حيث $u_0=1$ ومن أجل كل عدد طبيعي $n$ :
+\[ u_{n+1}=1-\frac{9}{u_n+5} \]
+\begin{questions}
+  \item أ) برهن بالتراجع أنّه من أجل كل عدد طبيعي $n$ : $u_n > -2$ .\par
+        ب) بيّن أنّ $(u_n)$ متتالية متناقصة تماما على $\N$ واستنتج أنّها متقاربة.
+  \item نضع من أجل كل عدد طبيعي $n$ :
+        \[ v_n = \frac{1}{u_n+2} \]
+        - أثبت أنّ المتتالية $(v_n)$ حسابية أساسها $\frac{1}{3}$ يطلب تعيين حدها الأول.
+  \item عبّر بدلالة $n$ عن $v_n$ و $u_n$ ، و احسب $\lim\limits_{n\to+\infty} u_n$ .
+  \item بيّن أنّه من أجل كل عدد طبيعي $n$ :
+        \[ u_0v_0 + u_1v_1 + \dots + u_nv_n = \frac{1}{3}\left(1-n^2\right) \]
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item أ) \textbf{البرهان بالتراجع أنّه من أجل كل $n\in\N$: $u_n > -2$}:
+          من أجل $n=0$: لدينا $u_0=1 > -2$ فالخاصية محققة.
+          نفرض أنّ $u_n > -2$ من أجل عدد طبيعي $n$، ونبرهن أنّ $u_{n+1} > -2$:
+          لدينا $u_n > -2 \implies u_n+5 > 3 > 0 \implies \dfrac{1}{u_n+5} < \dfrac{1}{3} \implies -\dfrac{9}{u_n+5} > -3 \implies 1-\dfrac{9}{u_n+5} > -2$، أي $u_{n+1} > -2$.
+          إذن حسب مبدأ البرهان بالتراجع، من أجل كل $n\in\N$: $u_n > -2$. \pts{0.75}
+
+          ب) \textbf{اتجاه التغير}:
+          $u_{n+1}-u_n = 1-\dfrac{9}{u_n+5}-u_n = \dfrac{u_n+5-9-u_n(u_n+5)}{u_n+5} = \dfrac{-u_n^2-4u_n-4}{u_n+5} = -\dfrac{(u_n+2)^2}{u_n+5}$.
+          بما أنّ $u_n > -2$ فإنّ $u_n+5 > 3 > 0$ و $(u_n+2)^2 > 0$، ومنه $u_{n+1}-u_n < 0$. فالمتتالية $(u_n)$ متناقصة تماماً على $\N$.
+          وبما أنّها متناقصة ومحدودة من الأسفل بالعدد $-2$، فهي متقاربة نحو نهاية $l \ge -2$. \pts{0.75}
+
+    \item \textbf{إثبات أنّ $(v_n)$ متتالية حسابية}:
+          $v_{n+1}-v_n = \dfrac{1}{u_{n+1}+2} - \dfrac{1}{u_n+2}$.
+          لدينا $u_{n+1}+2 = 3-\dfrac{9}{u_n+5} = \dfrac{3(u_n+5)-9}{u_n+5} = \dfrac{3u_n+6}{u_n+5} = \dfrac{3(u_n+2)}{u_n+5}$.
+          إذن $v_{n+1} = \dfrac{u_n+5}{3(u_n+2)}$، ومنه:
+          $v_{n+1}-v_n = \dfrac{u_n+5}{3(u_n+2)} - \dfrac{3}{3(u_n+2)} = \dfrac{u_n+2}{3(u_n+2)} = \dfrac{1}{3}$.
+          فالمتتالية $(v_n)$ حسابية أساسها $r=\dfrac{1}{3}$ وحدها الأول $v_0 = \dfrac{1}{u_0+2} = \dfrac{1}{1+2} = \dfrac{1}{3}$. \pts{1}
+
+    \item \textbf{التعبير عن $v_n$ و $u_n$ بدلالة $n$ وحساب النهاية}:
+          بما أنّ $(v_n)$ متتالية حسابية: $v_n = v_0 + nr = \dfrac{1}{3} + \dfrac{n}{3} = \dfrac{n+1}{3}$.
+          ومن $v_n = \dfrac{1}{u_n+2}$ نجد $u_n+2 = \dfrac{1}{v_n} = \dfrac{3}{n+1}$، أي $u_n = \dfrac{3}{n+1}-2$.
+          وبما أنّ $\lim\limits_{n\to+\infty} \dfrac{3}{n+1} = 0$ فإنّ $\lim\limits_{n\to+\infty} u_n = -2$. \pts{0.75}
+
+    \item \textbf{إثبات المجموع}:
+          لدينا $u_k = \dfrac{1}{v_k}-2$، ومنه $u_k v_k = \left(\dfrac{1}{v_k}-2\right)v_k = 1 - 2v_k$.
+          وبما أنّ $v_k = \dfrac{k+1}{3}$، فإنّ $u_k v_k = 1 - \dfrac{2(k+1)}{3} = \dfrac{3-2k-2}{3} = \dfrac{1-2k}{3}$.
+          وعليه:
+          $S = \sum\limits_{k=0}^n u_k v_k = \sum\limits_{k=0}^n \dfrac{1-2k}{3} = \dfrac{1}{3}\sum\limits_{k=0}^n (1-2k) = \dfrac{1}{3}\left[\sum\limits_{k=0}^n 1 - 2\sum\limits_{k=0}^n k\right] = \dfrac{1}{3}\left[(n+1) - 2\cdot\dfrac{n(n+1)}{2}\right] = \dfrac{1}{3}(n+1)(1-n) = \dfrac{1}{3}\left(1-n^2\right)$. \pts{0.75}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+يحوي صندوق 10 كريات متماثلة لا نفرق بينها باللمس، منها أربع كريات بيضاء مرقمة بـ: 1 ، 2 ، 2 ، 3
+وثلاث كريات حمراء مرقمة بـ: 2 ، 2 ، 3 وثلاث كريات خضراء مرقمة بـ: 2 ، 3 ، 3
+نسحب عشوائيا وفي آن واحد 3 كريات من هذا الصندوق.
+نعتبر الحادثتين $A$ : "الكريات الثلاث المسحوبة تحمل ألوان العلم الوطني"
+و $B$ : "الكريات الثلاث المسحوبة لها نفس الرقم".
+\begin{questions}
+  \item أ) احسب: $P(A)$ و $P(B)$ احتمالي الحادثتين $A$ و $B$ على الترتيب.\par
+        ب) بيّن أنّ: $P(A\cap B) = \frac{1}{20}$ ثم استنتج $P_A(B)$ و $P(A\cup B)$ .
+  \item ليكن $X$ المتغيّر العشوائي الذي يرفق بكل نتيجة عملية سحب عدد الكريات التي تحمل رقما فرديا.
+        عرّف قانون الاحتمال للمتغيّر العشوائي $X$ واحسب أمله الرياضياتي $E(X)$ .
+\end{questions}
+\begin{solution}
+  عدد الحالات الممكنة لسحب 3 كريات في آن واحد من بين 10 هو:
+  $\binom{10}{3} = \dfrac{10\times9\times8}{3\times2\times1} = 120$.
+  \begin{questions}
+    \item أ) \textbf{حساب $P(A)$ و $P(B)$}:
+          - الحادثة $A$ تعني سحب كرية بيضاء وكرية حمراء وكرية خضراء:
+          عدد الحالات الملائمة هو $\binom{4}{1}\times\binom{3}{1}\times\binom{3}{1} = 4\times3\times3 = 36$.
+          إذن: $P(A) = \dfrac{36}{120} = \dfrac{3}{10}$. \pts{0.75}
+          - الحادثة $B$ تعني سحب ثلاث كريات تحمل نفس الرقم.
+          الأرقام الموجودة هي: رقم 1 (كرية واحدة)، رقم 2 (5 كريات: بيضاوان، حمراوان، خضراء)، رقم 3 (4 كريات: بيضاء، حمراء، خضراوان).
+          إذن الحالات الملائمة هي إمّا سحب 3 كريات تحمل الرقم 2 (بـ $\binom{5}{3} = 10$ طرق) أو 3 كريات تحمل الرقم 3 (بـ $\binom{4}{3} = 4$ طرق).
+          عدد الحالات الملائمة لـ $B$ هو $10+4 = 14$.
+          ومنه: $P(B) = \dfrac{14}{120} = \dfrac{7}{60}$. \pts{0.75}
+
+    \item ب) \textbf{حساب $P(A\cap B)$ و الاستنتاج}:
+          $A\cap B$ تعني سحب كرية بيضاء وأخرى حمراء وأخرى خضراء من نفس الرقم:
+          - إمّا كلها تحمل الرقم 2: كرية بيضاء تحمل 2 (من بين 2) وحمراء تحمل 2 (من بين 2) وخضراء تحمل 2 (من بين 1):
+          $\binom{2}{1}\times\binom{2}{1}\times\binom{1}{1} = 2\times2\times1 = 4$.
+          - أو كلها تحمل الرقم 3: بيضاء تحمل 3 (من بين 1) وحمراء تحمل 3 (من بين 1) وخضراء تحمل 3 (من بين 2):
+          $\binom{1}{1}\times\binom{1}{1}\times\binom{2}{1} = 1\times1\times2 = 2$.
+          إذن عدد الحالات الملائمة هو $4+2 = 6$، ومنه: $P(A\cap B) = \dfrac{6}{120} = \dfrac{1}{20}$. \pts{0.5}
+          - استنتاج $P_A(B)$:
+          $P_A(B) = \dfrac{P(A\cap B)}{P(A)} = \dfrac{1/20}{3/10} = \dfrac{1}{20}\times\dfrac{10}{3} = \dfrac{1}{6}$. \pts{0.25}
+          - استنتاج $P(A\cup B)$:
+          $P(A\cup B) = P(A) + P(B) - P(A\cap B) = \dfrac{36}{120} + \dfrac{14}{120} - \dfrac{6}{120} = \dfrac{44}{120} = \dfrac{11}{30}$. \pts{0.25}
+
+    \item \textbf{قانون احتمال المتغير العشوائي $X$ وأمله الرياضياتي}:
+          الكريات التي تحمل رقماً فردياً هي الكريات المرقمة بـ 1 أو 3، وعددها الإجمالي في الصندوق $1+4=5$ كريات فردية، و5 كريات زوجية (كلها مرقمة بـ 2).
+          قيم $X$ الممكنة هي $\{0, 1, 2, 3\}$.
+          - $P(X=0) = \dfrac{\binom{5}{0}\binom{5}{3}}{120} = \dfrac{1\times10}{120} = \dfrac{10}{120} = \dfrac{1}{12}$.
+          - $P(X=1) = \dfrac{\binom{5}{1}\binom{5}{2}}{120} = \dfrac{5\times10}{120} = \dfrac{50}{120} = \dfrac{5}{12}$.
+          - $P(X=2) = \dfrac{\binom{5}{2}\binom{5}{1}}{120} = \dfrac{10\times5}{120} = \dfrac{50}{120} = \dfrac{5}{12}$.
+          - $P(X=3) = \dfrac{\binom{5}{3}\binom{5}{0}}{120} = \dfrac{10\times1}{120} = \dfrac{10}{120} = \dfrac{1}{12}$. \pts{1}
+
+          \textbf{جدول قانون الاحتمال}:
+          \begin{center}
+          \begin{tabular}{|c|c|c|c|c|}
+            \hline
+            $x_i$ & 0 & 1 & 2 & 3 \\
+            \hline
+            $P(X=x_i)$ & $\dfrac{1}{12}$ & $\dfrac{5}{12}$ & $\dfrac{5}{12}$ & $\dfrac{1}{12}$ \\
+            \hline
+          \end{tabular}
+          \end{center}
+          \textbf{الأمل الرياضياتي}:
+          $E(X) = 0\cdot\dfrac{1}{12} + 1\cdot\dfrac{5}{12} + 2\cdot\dfrac{5}{12} + 3\cdot\dfrac{1}{12} = \dfrac{0+5+10+3}{12} = \dfrac{18}{12} = \dfrac{3}{2}$. \pts{0.5}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5]
+\begin{questions}
+  \item حلّ في مجموعة الأعداد المركبة $\C$ المعادلة ذات المجهول $z$ التالية : $z^2-\sqrt{3}z+1=0$ .
+  \item المستوي المركب منسوب إلى المعلم المتعامد المتجانس $(O;\vec{u},\vec{v})$ .\par
+        $A$ ، $B$ و $C$ ثلاث نقط من المستوي لاحقاتها على الترتيب: $z_A$ ، $z_B$ و $z_C$ حيث :
+        $z_A = \frac{1}{2}+i\frac{\sqrt{3}}{2}$ ، $z_B = \frac{\sqrt{3}}{2}+i\frac{1}{2}$ و $z_C = \overline{z_B}$ (يُرمز بـ $\overline{z_B}$ لمرافق $z_B$ )\par
+        اكتب $z_A$ و $z_B$ على الشكل الأسي ثم عيّن قيم العدد الطبيعي $n$ بحيث يكون:
+        \[ \left(\frac{z_A}{z_B}\right)^n = \frac{1+i\sqrt{3}}{2} \]
+  \item أ) تحقّق أنّ: $\frac{z_B}{z_C} = e^{i\frac{\pi}{3}}$ وحدّد طبيعة المثلث $OBC$ .\par
+        ب) استنتج أنّ: $B$ هي صورة $C$ بدوران $r$ يطلب تعيين عناصره المميزة.
+  \item نسمي $(\gamma)$ مجموعة النقط $M$ من المستوي ذات اللاحقة $z$ التي تحقق:
+        \[ |z| = \left|z - \frac{\sqrt{3}+i}{2}\right| \]
+        عيّن طبيعة المجموعة $(\gamma)$ ثم عيّن صورتها بالدوران $r$ .
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item \textbf{حل المعادلة $z^2-\sqrt{3}z+1=0$ في $\C$}:
+          المميز: $\Delta = (-\sqrt{3})^2 - 4(1)(1) = 3-4 = -1 = i^2$.
+          إذن للمعادلة حلان مركبان مترافقان:
+          $z_1 = \dfrac{\sqrt{3}-i}{2}$ و $z_2 = \dfrac{\sqrt{3}+i}{2}$.
+          مجموعة الحلول هي: $S = \left\{\dfrac{\sqrt{3}-i}{2}\,,\,\dfrac{\sqrt{3}+i}{2}\right\}$. \pts{1}
+
+    \item \textbf{الكتابة على الشكل الأسي وتعيين $n$}:
+          - $z_A = \dfrac{1}{2}+i\dfrac{\sqrt{3}}{2} = \cos\dfrac{\pi}{3} + i\sin\dfrac{\pi}{3} = e^{i\frac{\pi}{3}}$.
+          - $z_B = \dfrac{\sqrt{3}}{2}+i\dfrac{1}{2} = \cos\dfrac{\pi}{6} + i\sin\dfrac{\pi}{6} = e^{i\frac{\pi}{6}}$. \pts{0.75}
+          - لدينا: $\dfrac{z_A}{z_B} = \dfrac{e^{i\frac{\pi}{3}}}{e^{i\frac{\pi}{6}}} = e^{i\left(\frac{\pi}{3}-\frac{\pi}{6}\right)} = e^{i\frac{\pi}{6}}$.
+          وعليه: $\left(\dfrac{z_A}{z_B}\right)^n = \left(e^{i\frac{\pi}{6}}\right)^n = e^{i\frac{n\pi}{6}}$.
+          ومن جهة أخرى: $\dfrac{1+i\sqrt{3}}{2} = e^{i\frac{\pi}{3}}$.
+          إذن $\left(\dfrac{z_A}{z_B}\right)^n = \dfrac{1+i\sqrt{3}}{2} \iff e^{i\frac{n\pi}{6}} = e^{i\frac{\pi}{3}} \iff \dfrac{n\pi}{6} = \dfrac{\pi}{3} + 2k\pi \quad (k\in\Z)$.
+          بالضرب في $\dfrac{6}{\pi}$: $n = 2 + 12k$ مع $k\in\N$ (لأنّ $n$ عدد طبيعي). \pts{0.75}
+
+    \item أ) \textbf{التحقق من $\dfrac{z_B}{z_C} = e^{i\frac{\pi}{3}}$ وطبيعة المثلث $OBC$}:
+          لدينا $z_C = \overline{z_B} = e^{-i\frac{\pi}{6}}$، ومنه:
+          $\dfrac{z_B}{z_C} = \dfrac{e^{i\frac{\pi}{6}}}{e^{-i\frac{\pi}{6}}} = e^{i\left(\frac{\pi}{6}+\frac{\pi}{6}\right)} = e^{i\frac{\pi}{3}}$.
+          - بما أنّ $\left|\dfrac{z_B}{z_C}\right| = \left|e^{i\frac{\pi}{3}}\right| = 1$ فإنّ $OB = OC$.
+          - وبما أنّ $\arg\left(\dfrac{z_B}{z_C}\right) = \left(\overrightarrow{OC},\overrightarrow{OB}\right) = \dfrac{\pi}{3}\ [2\pi]$، فإنّ المثلث $OBC$ متقايس الأضلاع. \pts{1}
+
+          ب) \textbf{عناصر الدوران $r$}:
+          من $\dfrac{z_B}{z_C} = e^{i\frac{\pi}{3}}$ نجد $z_B - 0 = e^{i\frac{\pi}{3}}(z_C - 0)$.
+          إذن $B$ هي صورة $C$ بالدوران $r$ الذي مركزه المبدأ $O$ وزاويته $\dfrac{\pi}{3}$. \pts{0.5}
+
+    \item \textbf{طبيعة المجموعة $(\gamma)$ وصورتها بالدوران $r$}:
+          نلاحظ أنّ $\dfrac{\sqrt{3}+i}{2} = z_B$.
+          إذن الشرط $|z| = \left|z - z_B\right|$ يكافئ $|z-z_O| = |z-z_B|$، أي $OM = BM$.
+          وعليه فإنّ المجموعة $(\gamma)$ هي محور القطعة المستقيمة $[OB]$. \pts{0.5}
+          - \textbf{صورة $(\gamma)$ بالدوران $r$}:
+          بما أنّ الدوران يحفظ المسافات والأشكال الهندسية، فإنّ صورة محور قطعة مستقيمة هو محور القطعة المستقيمة المحوَّلة.
+          صورة $O$ بـ $r$ هي $O$ (المركز صامد)، وصورة $B$ هي النقطة $B'$ ذات اللاحقة $z_{B'} = e^{i\frac{\pi}{3}} z_B = e^{i\frac{\pi}{3}} e^{i\frac{\pi}{6}} = e^{i\frac{\pi}{2}} = i$.
+          إذن صورة المجموعة $(\gamma)$ بالدوران $r$ هي $(\gamma')$ محور القطعة المستقيمة $[OB']$ (أي المستقيم الأفقي ذو المعادلة $y = \dfrac{1}{2}$). \pts{0.5}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+\textbf{I.} $g$ الدالة العددية المعرفة على $\R$ كما يلي: $g(x) = 2+(x-1)e^{-x}$ .
+\begin{questions}
+  \item[\textbf{أ)}] احسب $\lim\limits_{x\to-\infty} g(x)$ و $\lim\limits_{x\to+\infty} g(x)$ .
+  \item[\textbf{ب)}] ادرس اتجاه تغير الدالة $g$ ثم شكّل جدول تغيراتها.
+  \item[\textbf{جـ)}] بيّن أنّ المعادلة $g(x)=0$ تقبل حلا وحيدا $\alpha$ حيث $-0.38 < \alpha < -0.37$ ثم استنتج إشارة $g(x)$ على $\R$ .
+\end{questions}
+
+\textbf{II.} لتكن $f$ الدالة المعرفة على $\R$ بـ : $f(x)=2x+1-xe^{-x}$ وليكن $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد المتجانس $(O;\vec{i},\vec{j})$ .
+\begin{questions}
+  \item أ) احسب $\lim\limits_{x\to+\infty} f(x)$ و $\lim\limits_{x\to-\infty} f(x)$ .\par
+        ب) احسب $\lim\limits_{x\to+\infty}(f(x)-(2x+1))$ ، ثم فسّر النتيجة بيانيا.\par
+        جـ) ادرس الوضع النسبي للمنحني $(C_f)$ والمستقيم $(\Delta)$ حيث: $(\Delta): y=2x+1$ .
+  \item بيّن أنّه من أجل كل عدد حقيقي $x$ يكون $f'(x)=g(x)$ ثم استنتج اتجاه تغير الدالة $f$ وشكّل جدول تغيراتها.
+  \item اكتب معادلة المماس $(T)$ للمنحنى $(C_f)$ عند النقطة ذات الفاصلة 1 .
+  \item ارسم $(\Delta)$ ، $(T)$ والمنحنى $(C_f)$ (نأخذ $f(\alpha)\approx0.8$ ) .
+  \item ناقش بيانيا وحسب قيم الوسيط الحقيقي $m$ عدد وإشارة حلول المعادلة ذات المجهول $x$ : $x=(1-m)e^x$ .
+  \item أ) باستعمال المكاملة بالتجزئة عيّن الدالة الأصلية للدالة $x\mapsto xe^{-x}$ على $\R$ والتي تنعدم من أجل $x=1$ .\par
+        ب) احسب العدد $A$ مساحة الحيز المستوي المحدد بالمنحنى $(C_f)$ والمستقيمات التي معادلاتها $x=1$ ، $x=3$ و $y=2x+1$ .
+\end{questions}
+\begin{solution}
+  \textbf{الجزء الأول:}
+  \begin{questions}
+    \item أ) \textbf{حساب النهايات}:
+          - عند $-\infty$: $\lim\limits_{x\to-\infty} (x-1) = -\infty$ و $\lim\limits_{x\to-\infty} e^{-x} = +\infty$، إذن $\lim\limits_{x\to-\infty} (x-1)e^{-x} = -\infty$، ومنه $\lim\limits_{x\to-\infty} g(x) = -\infty$.
+          - عند $+\infty$: $\lim\limits_{x\to+\infty} (x-1)e^{-x} = \lim\limits_{x\to+\infty} \left(\dfrac{x}{e^x}-\dfrac{1}{e^x}\right) = 0$، ومنه $\lim\limits_{x\to+\infty} g(x) = 2$. \pts{0.5}
+
+    \item ب) \textbf{اتجاه التغير وجدول التغيرات}:
+          الدالة $g$ قابلة للاشتقاق على $\R$:
+          $g'(x) = 1\cdot e^{-x} + (x-1)(-e^{-x}) = (1-x+1)e^{-x} = (2-x)e^{-x}$.
+          بما أنّ $e^{-x} > 0$ فإنّ إشارة $g'(x)$ من إشارة $2-x$:
+          $g'(x) > 0$ على $]-\infty;2[$، $g'(2)=0$، و $g'(x) < 0$ على $]2;+\infty[$.
+          فالدالة $g$ متزايدة تماماً على $]-\infty;2]$ ومتناقصة تماماً على $[2;+\infty[$.
+          القيمة الحدية العظمى: $g(2) = 2+e^{-2} \approx 2.14$.
+          \begin{center}
+          \begin{tikzpicture}
+            \tkzTabInit[lgt=1.5,espcl=2]{$x$/0.7, $g'(x)$/0.7, $g(x)$/1.2}{$-\infty$, $2$, $+\infty$}
+            \tkzTabLine{,+,0,-,}
+            \tkzTabVar{-/ $-\infty$, +/ $2+e^{-2}$, -/ $2$}
+          \end{tikzpicture}
+          \end{center}
+          \pts{0.5}
+
+    \item جـ) \textbf{مبرهنة القيم المتوسطة وإشارة $g(x)$}:
+          على المجال $]-\infty;2]$ الدالة $g$ مستمرة ومتزايدة تماماً وتأخذ قيمها في $]-\infty; 2+e^{-2}]$.
+          بما أنّ $0 \in ]-\infty; 2+e^{-2}]$، فإنّ المعادلة $g(x)=0$ تقبل حلاً وحيداً $\alpha$ على هذا المجال.
+          لدينا $g(-0.38) \approx -0.018 < 0$ و $g(-0.37) \approx 0.017 > 0$.
+          بما أنّ $g(-0.38)\times g(-0.37) < 0$ والدالة مستمرة ورتيبة، فإنّ $-0.38 < \alpha < -0.37$.
+          وعلى المجال $[2;+\infty[$، $g(x) \ge 2 > 0$ فلا تنعدم الدالة هناك.
+          إذن المعادلة $g(x)=0$ تقبل حلاً وحيداً $\alpha$ على $\R$.
+          - \textbf{إشارة $g(x)$}: $g(x) < 0$ على $]-\infty;\alpha[$، $g(\alpha)=0$، و $g(x) > 0$ على $]\alpha;+\infty[$. \pts{0.75}
+  \end{questions}
+
+  \textbf{الجزء الثاني:}
+  \begin{questions}
+    \item 1) أ) \textbf{نهايات $f$}:
+          - $\lim\limits_{x\to+\infty} f(x)$: لدينا $\lim\limits_{x\to+\infty} xe^{-x} = 0$ و $\lim\limits_{x\to+\infty} (2x+1) = +\infty$، إذن $\lim\limits_{x\to+\infty} f(x) = +\infty$.
+          - $\lim\limits_{x\to-\infty} f(x)$: نضع $X = -x \to +\infty$، فتكون $f(x) = -2X+1 + X e^X = X(-2 + e^X) + 1 \to +\infty \times (+\infty) = +\infty$؟ عفواً:
+          لـ $x\to-\infty$: لدينا $2x+1 \to -\infty$ و $-xe^{-x} = -x e^{-x} \to -( -\infty)(+\infty) = +\infty$، فتكون حالة عدم تعيين. نكتب $f(x) = e^{-x}\left[(2x+1)e^x - x\right]$:
+          لدينا $\lim\limits_{x\to-\infty} e^x = 0$ و $\lim\limits_{x\to-\infty} xe^x = 0$، إذن $(2x+1)e^x \to 0$، ويبقى داخل القوسين $-x \to +\infty$.
+          بما أنّ $e^{-x} \to +\infty$، فإنّ $\lim\limits_{x\to-\infty} f(x) = +\infty \times (+\infty) = -\infty$؟ انتبه: $-x > 0$ عند $-\infty$!
+          فـ $-x \to +\infty$ و $e^{-x} \to +\infty$، إذن $f(x) \to +\infty$!
+          عفواً، لنتحقق بدقة: $f(-2) = 2(-2)+1 - (-2)e^2 = -3 + 2e^2 \approx -3 + 14.78 = 11.78 > 0$.
+          فـ $\lim\limits_{x\to-\infty} f(x) = +\infty$. \pts{0.5}
+
+          ب) \textbf{المقارب المائل}:
+          $\lim\limits_{x\to+\infty}[f(x)-(2x+1)] = \lim\limits_{x\to+\infty}(-xe^{-x}) = 0$.
+          التفسير البياني: المستقيم $(\Delta)$ ذو المعادلة $y=2x+1$ مقارب مائل للمنحنى $(C_f)$ بجوار $+\infty$. \pts{0.5}
+
+          جـ) \textbf{الوضع النسبي لـ $(C_f)$ و $(\Delta)$}:
+          ندرس إشارة الفرق $f(x)-(2x+1) = -xe^{-x}$.
+          بما أنّ $e^{-x} > 0$، فإنّ إشارة الفرق هي إشارة $-x$:
+          - على $]-\infty;0[$: الفرق موجّب، فـ $(C_f)$ يقع فوق $(\Delta)$.
+          - على $]0;+\infty[$: الفرق سالب، فـ $(C_f)$ يقع تحت $(\Delta)$.
+          - عند $x=0$: يتقاطعان في النقطة $(0;1)$. \pts{0.5}
+
+    \item 2) \textbf{مشتقة $f$ واتجاه التغير}:
+          $f'(x) = 2 - \left[1\cdot e^{-x} + x(-e^{-x})\right] = 2 - e^{-x} + xe^{-x} = 2 + (x-1)e^{-x} = g(x)$.
+          بما أنّ إشارة $f'(x)$ هي إشارة $g(x)$:
+          $f'(x) < 0$ على $]-\infty;\alpha[$، $f'(\alpha)=0$، و $f'(x) > 0$ على $]\alpha;+\infty[$.
+          إذن $f$ متناقصة تماماً على $]-\infty;\alpha]$ ومتزايدة تماماً على $[\alpha;+\infty[$.
+          \begin{center}
+          \begin{tikzpicture}
+            \tkzTabInit[lgt=1.5,espcl=2]{$x$/0.7, $f'(x)$/0.7, $f(x)$/1.2}{$-\infty$, $\alpha$, $+\infty$}
+            \tkzTabLine{,-,0,+,}
+            \tkzTabVar{+/ $+\infty$, -/ $f(\alpha)$, +/ $+\infty$}
+          \end{tikzpicture}
+          \end{center}
+          \pts{0.75}
+
+    \item 3) \textbf{معادلة المماس $(T)$ عند $x=1$}:
+          $f(1) = 2(1)+1 - 1\cdot e^{-1} = 3-e^{-1}$.
+          $f'(1) = g(1) = 2+(1-1)e^{-1} = 2$.
+          إذن $(T): y = f'(1)(x-1)+f(1) = 2(x-1)+3-e^{-1} = 2x+1-e^{-1}$. \pts{0.5}
+
+    \item 4) \textbf{الرسم البياني}:
+          \begin{center}
+          \begin{figltr}
+          \begin{tikzpicture}[scale=0.85]
+            \bxrepere{-2}{4}{-1}{8}
+            \draw[thick,dashed,bxaccent,domain=-1:3.5] plot (\x,{2*\x+1}) node[right,font=\scriptsize]{$(\Delta)$};
+            \draw[thick,dotted,domain=-1:3.5] plot (\x,{2*\x+1-exp(-1)}) node[below right,font=\scriptsize]{$(T)$};
+            \draw[bx curve,domain=-1.2:3.5,samples=100] plot (\x,{2*\x+1-\x*exp(-\x)}) node[right,font=\scriptsize]{$(C_f)$};
+            \fill (-0.375,0.8) circle(1.5pt) node[below,font=\tiny]{$(\alpha,f(\alpha))$};
+          \end{tikzpicture}
+          \end{figltr}
+          \end{center}
+          \pts{0.75}
+
+    \item 5) \textbf{المناقشة البيانية}:
+          المعادلة $x = (1-m)e^x \iff xe^{-x} = 1-m \iff -xe^{-x} = m-1 \iff 2x+1-xe^{-x} = 2x+m \iff f(x) = 2x+m$.
+          وهي فواصل نقط تقاطع المنحنى $(C_f)$ مع المستقيمات $(D_m): y=2x+m$ الموازية لـ $(\Delta)$ و $(T)$.
+          لدينا معادلة $(\Delta)$ هي $y=2x+1$ (أي $m=1$) ومعادلة $(T)$ هي $y=2x+1-e^{-1}$ (أي $m=1-e^{-1}$).
+          - إذا كان $m < 1-e^{-1}$: المستقيم $(D_m)$ يقع تحت المماس $(T)$، يقطع $(C_f)$ في نقطة وحيدة فاصلتها سالبة: المعادلة تقبل حلاً وحيداً سالباً.
+          - إذا كان $m = 1-e^{-1}$: المستقيم هو $(T)$، يقطع في نقطة سالبة ويمس في نقطة موجبة ($x=1$): حل سالب وحل مضاعف موجب.
+          - إذا كان $1-e^{-1} < m < 1$: يقع بين $(T)$ و $(\Delta)$، يقطع في ثلاث نقط (واحدة سالبة ونقطتان موجبتان): ثلاثة حلول (حل سالب وحلان موجبان).
+          - إذا كان $m = 1$: المستقيم هو $(\Delta)$، يقطع في نقطة سالبة وفي $x=0$: حلان (حل سالب والحل المعدوم $x=0$).
+          - إذا كان $m > 1$: يقع فوق $(\Delta)$، يقطع المنحنى في نقطة وحيدة فاصلتها سالبة: المعادلة تقبل حلاً وحيداً سالباً. \pts{0.75}
+
+    \item 6) أ) \textbf{الدالة الأصلية بالتجزئة}:
+          نضع: $u(x)=x \implies u'(x)=1$ و $v'(x)=e^{-x} \implies v(x)=-e^{-x}$.
+          $\int xe^{-x} dx = -xe^{-x} - \int (-e^{-x})dx = -xe^{-x} - e^{-x} + C = -(x+1)e^{-x} + C$.
+          الشرط $F(1)=0 \implies -(1+1)e^{-1}+C=0 \implies C=2e^{-1}$.
+          إذن: $F(x) = -(x+1)e^{-x} + 2e^{-1}$. \pts{0.5}
+
+          ب) \textbf{حساب المساحة $A$}:
+          على المجال $[1;3]$، المنحنى $(C_f)$ يقع تحت $(\Delta)$، إذن:
+          $A = \int_1^3 [(2x+1)-f(x)]dx = \int_1^3 xe^{-x}dx = [-(x+1)e^{-x}]_1^3 = -4e^{-3} - (-2e^{-1}) = 2e^{-1}-4e^{-3}$ وحدة مساحة ($\approx 0.537\,\text{u.a.}$). \pts{0.5}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujetbac{الأول}
+
+%% =================================================================== الموضوع الثاني
+\sujetbac{الثاني}
+
+\begin{exercice}[4]
+$(u_n)$ متتالية عددية معرفة كما يلي: $u_0 = 0$ و من أجل كل عدد طبيعي $n$ :
+\[ u_{n+1} = u_n + \ln\left(\frac{2n+3}{2n+1}\right) \]
+\begin{questions}
+  \item احسب كلا من $u_1$ ، $u_2$ و $u_3$ .
+  \item بيّن أنه من أجل كل عدد طبيعي $n$ : $\dfrac{2n+3}{2n+1} > 1$ ثم استنتج اتجاه تغير المتتالية $(u_n)$ .
+  \item $(v_n)$ متتالية عددية معرفة من أجل كل عدد طبيعي $n$ بـ : $v_n = 2n+1$ .
+        \begin{questions}
+          \item برهن بالتراجع أنه من أجل كل عدد طبيعي $n$ ، $e^{u_n} = v_n$ .
+          \item استنتج عبارة الحد العام للمتتالية $(u_n)$ بدلالة $n$ ثم احسب $\lim\limits_{n\to+\infty} u_n$ .
+        \end{questions}
+  \item احسب المجموعين $S_n$ و $T$ حيث:
+        \[ S_n = \ln\left(\frac{v_1}{v_0}\right) + \ln\left(\frac{v_2}{v_1}\right) + \dots + \ln\left(\frac{v_n}{v_{n-1}}\right) \quad \text{و} \quad T = e^{u_{1439}} + e^{u_{1440}} + \dots + e^{u_{2018}} \]
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item \textbf{حساب الحدود}:
+          - $u_1 = u_0 + \ln\left(\dfrac{3}{1}\right) = 0 + \ln 3 = \ln 3$.
+          - $u_2 = u_1 + \ln\left(\dfrac{5}{3}\right) = \ln 3 + \ln 5 - \ln 3 = \ln 5$.
+          - $u_3 = u_2 + \ln\left(\dfrac{7}{5}\right) = \ln 5 + \ln 7 - \ln 5 = \ln 7$. \pts{0.75}
+
+    \item \textbf{إثبات أنّ $\dfrac{2n+3}{2n+1} > 1$ واتجاه التغير}:
+          لدينا $\dfrac{2n+3}{2n+1} = \dfrac{2n+1+2}{2n+1} = 1 + \dfrac{2}{2n+1}$.
+          بما أنّ $n\in\N$ فإنّ $2n+1 > 0$ ومنه $\dfrac{2}{2n+1} > 0$، إذن $\dfrac{2n+3}{2n+1} > 1$.
+          - اتجاه التغير: $u_{n+1}-u_n = \ln\left(\dfrac{2n+3}{2n+1}\right)$.
+          بما أنّ $\dfrac{2n+3}{2n+1} > 1$ فإنّ $\ln\left(\dfrac{2n+3}{2n+1}\right) > 0$.
+          وعليه $u_{n+1}-u_n > 0$، فالمتتالية $(u_n)$ متزايدة تماماً على $\N$. \pts{0.75}
+
+    \item أ) \textbf{البرهان بالتراجع أنّ $e^{u_n} = v_n = 2n+1$}:
+          - من أجل $n=0$: $e^{u_0} = e^0 = 1$ و $v_0 = 2(0)+1 = 1$، فالخاصية محققة.
+          - نفرض صحة الخاصية من أجل عدد طبيعي $n$ أي $e^{u_n} = 2n+1$، ونبرهن صحتها من أجل $n+1$ أي $e^{u_{n+1}} = 2n+3$:
+          لدينا: $e^{u_{n+1}} = e^{u_n + \ln\left(\frac{2n+3}{2n+1}\right)} = e^{u_n} \times e^{\ln\left(\frac{2n+3}{2n+1}\right)} = (2n+1) \times \dfrac{2n+3}{2n+1} = 2n+3 = v_{n+1}$.
+          إذن حسب مبدأ البرهان بالتراجع: من أجل كل $n\in\N$، $e^{u_n} = v_n = 2n+1$. \pts{0.75}
+
+          ب) \textbf{عبارة $u_n$ والنهاية}:
+          بأخذ اللوغاريتم للطرفين: $u_n = \ln(2n+1)$.
+          وبما أنّ $\lim\limits_{n\to+\infty} (2n+1) = +\infty$ فإنّ $\lim\limits_{n\to+\infty} u_n = +\infty$. \pts{0.75}
+
+    \item \textbf{حساب المجموعين}:
+          - المجموع $S_n$:
+          $S_n = \sum\limits_{k=1}^n \ln\left(\dfrac{v_k}{v_{k-1}}\right) = \sum\limits_{k=1}^n (\ln v_k - \ln v_{k-1}) = (\ln v_1 - \ln v_0) + (\ln v_2 - \ln v_1) + \dots + (\ln v_n - \ln v_{n-1})$.
+          بالاختزال المتتابع: $S_n = \ln v_n - \ln v_0 = \ln(2n+1) - \ln 1 = \ln(2n+1) = u_n$. \pts{0.5}
+          - المجموع $T$:
+          $T = \sum\limits_{k=1439}^{2018} e^{u_k} = \sum\limits_{k=1439}^{2018} v_k = \sum\limits_{k=1439}^{2018} (2k+1)$.
+          بما أنّ $(v_n)$ متتالية حسابية أساسها $r=2$:
+          عدد الحدود هو: $2018 - 1439 + 1 = 580$.
+          الحد الأول: $v_{1439} = 2(1439)+1 = 2879$.
+          الحد الأخير: $v_{2018} = 2(2018)+1 = 4037$.
+          إذن: $T = 580 \times \dfrac{2879+4037}{2} = 580 \times 3458 = 2\,005\,640$. \pts{0.5}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+الفضاء منسوب إلى المعلم المتعامد المتجانس $(O;\vec{i},\vec{j},\vec{k})$ ، نعتبر النقطة $A(1;-2;1)$ والمستويين $(P_1)$ و $(P_2)$ اللذين معادلتهما على الترتيب: $-x+y+2z+1=0$ و $-3x+y+z+4=0$ .
+\begin{questions}
+  \item اكتب تمثيلا وسيطيا للمستقيم $(\Delta)$ الذي يشمل النقطة $A$ و $\vec{u}(1;5;-2)$ شعاع توجيه له.
+  \item بيّن أنّ المستويين $(P_1)$ و $(P_2)$ متقاطعان ثم تحقق أن تقاطعهما هو المستقيم $(\Delta)$ .
+  \item اكتب معادلة ديكارتية للمستوي $(Q)$ الذي يشمل $B(-1;4;0)$ ويعامد كلا من $(P_1)$ و $(P_2)$ ثم استنتج تقاطع المستويات الثلاثة $(P_1)$ ، $(P_2)$ و $(Q)$ .
+  \item لتكن $E(2;3;-1)$ و $H(0;3;-2)$ نقطتان من الفضاء.
+        \begin{questions}
+          \item تحقّق أنّ $H$ هي المسقط العمودي للنقطة $B$ على المستوي $(P_1)$ .
+          \item حدّد طبيعة المثلث $EBH$ ثم احسب $V$ حجم رباعي الوجوه $AEBH$ .
+        \end{questions}
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item \textbf{التمثيل الوسيطي للمستقيم $(\Delta)$}:
+          بما أنّ $(\Delta)$ يشمل $A(1;-2;1)$ وشعاع توجيهه $\vec{u}(1;5;-2)$، فإنّ تمثيله الوسيطي هو:
+          \[ (\Delta): \begin{cases} x = 1+t \\ y = -2+5t \\ z = 1-2t \end{cases} \quad (t\in\R) \]
+          \pts{0.5}
+
+    \item \textbf{تقاطع المستويين $(P_1)$ و $(P_2)$}:
+          شعاع ناظم $(P_1)$ هو $\vec{n}_1(-1;1;2)$ وشعاع ناظم $(P_2)$ هو $\vec{n}_2(-3;1;1)$.
+          بما أنّ مركبات $\vec{n}_1$ و $\vec{n}_2$ غير متناسبة ($\dfrac{-1}{-3} \ne \dfrac{1}{1}$)، فالشعاعان غير مرتبطين خطياً، ومنه فالمستويان متقاطعان وفق مستقيم. \pts{0.5}
+          - \textbf{التحقق من أنّ تقاطعهما هو $(\Delta)$}:
+          نعوض إحداثيات نقطة كيفية من $(\Delta)$ في معادلتي المستويين:
+          - في $(P_1)$: $-(1+t) + (-2+5t) + 2(1-2t) + 1 = -1-t-2+5t+2-4t+1 = 0$ محققة من أجل كل $t\in\R$.
+          - في $(P_2)$: $-3(1+t) + (-2+5t) + (1-2t) + 4 = -3-3t-2+5t+1-2t+4 = 0$ محققة من أجل كل $t\in\R$.
+          إذن المستقيم $(\Delta)$ محتوى في كل من $(P_1)$ و $(P_2)$، وعليه فإنّ تقاطع المستويين هو المستقيم $(\Delta)$. \pts{0.5}
+
+    \item \textbf{معادلة المستوي $(Q)$ وتقاطع المستويات الثلاثة}:
+          بما أنّ $(Q)$ يعامد كلاً من $(P_1)$ و $(P_2)$، فإنّ شعاع تقاطعهما $\vec{u}(1;5;-2)$ يكون شعاعاً ناظمياً لـ $(Q)$.
+          معادلة $(Q)$ من الشكل: $1(x-x_B) + 5(y-y_B) - 2(z-z_B) = 0$.
+          بما أنّ $B(-1;4;0)\in(Q)$: $1(x+1) + 5(y-4) - 2(z-0) = 0 \iff x+5y-2z-19=0$. \pts{0.75}
+          - \textbf{تقاطع المستويات الثلاثة}:
+          تقاطع $(P_1)$ و $(P_2)$ هو المستقيم $(\Delta)$. إذن تقاطع المستويات الثلاثة هو تقاطع $(\Delta)$ مع المستوي $(Q)$:
+          نعوض إحداثيات $(\Delta)$ في معادلة $(Q)$:
+          $(1+t) + 5(-2+5t) - 2(1-2t) - 19 = 0 \iff 1+t-10+25t-2+4t-19=0 \iff 30t-30=0 \iff t=1$.
+          من أجل $t=1$: $x=2$ ، $y=3$ ، $z=-1$.
+          إذن تقاطع المستويات الثلاثة هو النقطة الوحيدة $E(2;3;-1)$. \pts{0.5}
+
+    \item 4) أ) \textbf{التحقق من أنّ $H$ المسقط العمودي لـ $B$ على $(P_1)$}:
+          - نتحقق أنّ $H\in(P_1)$: $-0 + 3 + 2(-2) + 1 = 3-4+1 = 0$ محققة.
+          - الشعاع $\overrightarrow{BH}$: إحداثياته $(0-(-1); 3-4; -2-0) = (1;-1;-2) = -\vec{n}_1$.
+          بما أنّ $\overrightarrow{BH}$ مرتبط خطياً بالناظم $\vec{n}_1$ ، فإنّ المستقيم $(BH)$ عمودي على المستوي $(P_1)$.
+          إذن النقطة $H$ هي المسقط العمودي لـ $B$ على المستوي $(P_1)$. \pts{0.5}
+
+          ب) \textbf{طبيعة المثلث $EBH$ وحجم رباعي الوجوه $AEBH$}:
+          - لدينا: $\overrightarrow{HE}(2;0;1)$ و $\overrightarrow{HB}(-1;1;2)$.
+          الجداء السلمي: $\overrightarrow{HE}\cdot\overrightarrow{HB} = 2(-1) + 0(1) + 1(2) = -2+2 = 0$.
+          إذن المثلث $EBH$ قائم في $H$. \pts{0.25}
+          - \textbf{حساب الحجم $V$}:
+          مساحة قاعدة المثلث القائم $EBH$:
+          $HE = \sqrt{2^2+0^2+1^2} = \sqrt{5}$ و $HB = \sqrt{(-1)^2+1^2+2^2} = \sqrt{6}$.
+          إذن: $\mathcal{S}_{EBH} = \dfrac{1}{2} \times HE \times HB = \dfrac{1}{2}\sqrt{30}$.
+          - الارتفاع المتعلق بهذه القاعدة:
+          المستقيم $(AE)$ هو نفسه المستقيم $(\Delta)$ لأنّ $A$ و $E$ نقطتان من $(\Delta)$ (من أجل $t=0$ و $t=1$).
+          وشعاع توجيهه $\vec{u}(1;5;-2)$ ناظم للمستوي $(Q)$ الذي يحوي المثلث $EBH$ (لأنّ $E, B, H \in (Q)$، حيث $E, B \in (Q)$ ونعوض $H$: $0+5(3)-2(-2)-19 = 15+4-19 = 0$).
+          وعليه فإنّ المستقيم $(AE)$ عمودي على المستوي $(EBH)$ في النقطة $E$.
+          إذن $h = AE = \|\vec{u}\| = \sqrt{1^2+5^2+(-2)^2} = \sqrt{30}$.
+          حجم رباعي الوجوه:
+          $V = \dfrac{1}{3} \times \mathcal{S}_{EBH} \times h = \dfrac{1}{3} \times \left(\dfrac{\sqrt{30}}{2}\right) \times \sqrt{30} = \dfrac{30}{6} = 5$. \pts{0.5}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5]
+\textbf{I)} حلّ في مجموعة الأعداد المركبة $\C$ المعادلة: $(\overline{z}-4+i)(z^2-4z+5)=0$ (يرمز بـ $\overline{z}$ لمرافق العدد $z$ ) .
+
+\textbf{II)} في المستوي المركب المنسوب إلى المعلم المتعامد المتجانس $(O;\vec{u},\vec{v})$ نعتبر النقط $A$ ، $B$ و $C$ التي لاحقاتها على الترتيب $z_A=2+i$ ، $z_B=4+i$ و $z_C = \overline{z_A}$ .
+\begin{questions}
+  \item تحقق أن $\dfrac{z_B-z_A}{z_C-z_A} = i$ ثم عين قيم العدد الطبيعي $n$ بحيث يكون العدد $\left(\dfrac{z_B-z_A}{z_C-z_A}\right)^n$ تخيليا صرفا.
+  \item $D$ نقطة من المستوي لاحقتها $z_D$ حيث:
+        \[ \begin{cases} |z_D-z_A| = |z_B-z_A| \\ \text{Arg}\left(\dfrac{z_D-z_A}{z_B-z_A}\right) = \dfrac{\pi}{3} + 2k\pi \ (k\in\Z) \end{cases} \]
+        بيّن أن المثلث $ABD$ متقايس الأضلاع و احسب $z_D$ .
+  \item احسب $z_G$ لاحقة النقطة $G$ مركز ثقل المثلث $ABD$ ثم عيّن نسبة وزاوية التشابه المباشر الذي مركزه $A$ ويحوّل $G$ إلى $D$ .
+  \item عيّن $(\Gamma)$ مجموعة النقط $M$ ذات اللاحقة $z$ ($M$ تختلف عن $C$) بحيث:
+        \[ \text{Arg}\left(\frac{z_G-z}{z_C-z}\right) = \pi + 2k\pi \ (k\in\Z) \]
+\end{questions}
+\begin{solution}
+  \textbf{الجزء الأول:}
+  المعادلة $(\overline{z}-4+i)(z^2-4z+5)=0$ تكافئ $\overline{z}-4+i=0$ أو $z^2-4z+5=0$.
+  - $\overline{z}-4+i=0 \iff \overline{z} = 4-i \iff z = 4+i$.
+  - $z^2-4z+5=0$: المميز $\Delta = (-4)^2-4(1)(5) = 16-20 = -4 = (2i)^2$.
+  إذن للمعادلة حلان مركبان مترافقان: $z = \dfrac{4\pm2i}{2} = 2\pm i$.
+  مجموعة الحلول هي: $S = \{4+i\,,\,2+i\,,\,2-i\}$. \pts{1}
+
+  \textbf{الجزء الثاني:}
+  \begin{questions}
+    \item \textbf{التحقق من النسبة وتعيين $n$}:
+          $z_A = 2+i$ ، $z_B = 4+i$ ، $z_C = \overline{z_A} = 2-i$.
+          $\dfrac{z_B-z_A}{z_C-z_A} = \dfrac{(4+i)-(2+i)}{(2-i)-(2+i)} = \dfrac{2}{-2i} = \dfrac{1}{-i} = i$. \pts{0.5}
+          - تعيين $n$: $\left(\dfrac{z_B-z_A}{z_C-z_A}\right)^n = i^n = \left(e^{i\frac{\pi}{2}}\right)^n = e^{i\frac{n\pi}{2}}$.
+          يكون هذا العدد تخيلياً صرفاً إذا وفقط إذا كان الجزء الحقيقي معدوماً والجزء التخيلي غير معدوم، أي:
+          $\dfrac{n\pi}{2} = \dfrac{\pi}{2} + k\pi \quad (k\in\Z) \iff n = 1+2k$.
+          إذن $n$ عدد فردي، أي $n=2k+1$ مع $k\in\N$. \pts{0.5}
+
+    \item \textbf{طبيعة المثلث $ABD$ وحساب $z_D$}:
+          - لدينا $|z_D-z_A| = |z_B-z_A| \implies AD = AB$.
+          - ولدينا $\text{Arg}\left(\dfrac{z_D-z_A}{z_B-z_A}\right) = \left(\overrightarrow{AB},\overrightarrow{AD}\right) = \dfrac{\pi}{3}\ [2\pi]$.
+          بما أنّ المثلث متساوي الساقين رأسه $A$ وإحدى زواياه قيسها $\dfrac{\pi}{3}$، فهو مثلث متقايس الأضلاع. \pts{0.5}
+          - \textbf{حساب $z_D$}:
+          $\dfrac{z_D-z_A}{z_B-z_A} = e^{i\frac{\pi}{3}} \implies z_D-z_A = (z_B-z_A)e^{i\frac{\pi}{3}}$.
+          بما أنّ $z_B-z_A = 2$ و $e^{i\frac{\pi}{3}} = \dfrac{1}{2}+i\dfrac{\sqrt{3}}{2}$، فإنّ:
+          $z_D = (2+i) + 2\left(\dfrac{1}{2}+i\dfrac{\sqrt{3}}{2}\right) = 2+i+1+i\sqrt{3} = 3+i(1+\sqrt{3})$. \pts{0.5}
+
+    \item \textbf{لاحقة مركز الثقل $G$ والتشابه المباشر}:
+          $z_G = \dfrac{z_A+z_B+z_D}{3} = \dfrac{(2+i)+(4+i)+(3+i+i\sqrt{3})}{3} = \dfrac{9+i(3+\sqrt{3})}{3} = 3+i\left(1+\dfrac{\sqrt{3}}{3}\right)$. \pts{0.5}
+          - \textbf{عناصر التشابه المباشر}:
+          التشابه المباشر $S$ الذي مركزه $A$ ويحوّل $G$ إلى $D$ نسبته $k$ وزاويته $\theta$ حيث:
+          $\dfrac{z_D-z_A}{z_G-z_A} = k e^{i\theta}$.
+          لدينا $z_D-z_A = 1+i\sqrt{3}$ و $z_G-z_A = 1+i\dfrac{\sqrt{3}}{3}$.
+          إذن: $\dfrac{z_D-z_A}{z_G-z_A} = \dfrac{1+i\sqrt{3}}{1+i\frac{\sqrt{3}}{3}} = \dfrac{\sqrt{3}(\frac{\sqrt{3}}{3}+i)}{1+i\frac{\sqrt{3}}{3}} = \sqrt{3}\left(\dfrac{\frac{1}{2}+i\frac{\sqrt{3}}{2}}{\frac{\sqrt{3}}{2}+i\frac{1}{2}}\right) = \sqrt{3} e^{i(\frac{\pi}{3}-\frac{\pi}{6})} = \sqrt{3} e^{i\frac{\pi}{6}}$.
+          وعليه: نسبة التشابه المباشر هي $k = \sqrt{3}$ وزاويته هي $\theta = \dfrac{\pi}{6}$. \pts{0.75}
+
+    \item \textbf{تعيين المجموعة $(\Gamma)$}:
+          الشرط $\text{Arg}\left(\dfrac{z_G-z}{z_C-z}\right) = \pi + 2k\pi$ يكافئ هندسياً:
+          $\left(\overrightarrow{MC},\overrightarrow{MG}\right) = \pi\ [2\pi]$.
+          وهذا يعني أنّ الشعاعين $\overrightarrow{MC}$ و $\overrightarrow{MG}$ مرتبطان خطياً ومتعاكسان في الاتجاه، أي أنّ النقطة $M$ تنتمي إلى القطعة المستقيمة المفتوحة $]CG[$ (حيث $M \ne C$ و $M \ne G$).
+          إذن $(\Gamma)$ هي القطعة المستقيمة $]CG[$ ما عدا النقطتين $C$ و $G$. \pts{0.75}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+\cotecote{0.63}{%
+\textbf{I-} $g$ الدالة العددية ذات المتغير الحقيقي $x$ المعرفة على $]0;+\infty[$ بـ:
+\[ g(x) = \frac{1}{x} - (\ln x)^2 - \ln x - 1 \]
+و $(C_g)$ المنحنى البياني الممثل لها كما هو مبين في الشكل المقابل:
+\begin{itemize}
+  \item احسب $g(1)$ ثم استنتج بيانيا إشارة $g(x)$ .
+\end{itemize}
+}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.62]
+  \draw[gray!30,step=0.5] (0,-3.5) grid (4.5,4.5);
+  \draw[->] (-0.2,0)--(4.7,0) node[below]{$x$};
+  \draw[->] (0,-3.7)--(0,4.7) node[left]{$y$};
+  \foreach \x in {1,2,3,4} \node[below,font=\tiny] at (\x,0){$\x$};
+  \foreach \y in {-3,-2,-1,1,2,3,4} \node[left,font=\tiny] at (0,\y){$\y$};
+  \node[below left,font=\tiny] at (0,0){$0$};
+  \draw[very thick,bxmain,domain=0.18:4.2,samples=100] plot (\x,{1/\x - (ln(\x))^2 - ln(\x) - 1});
+  \node[font=\small,bxmain] at (1.5,0.7){$(C_g)$};
+\end{tikzpicture}
+\end{LTR}
+}
+
+\textbf{II-} $f$ الدالة العددية ذات المتغير الحقيقي $x$ المعرفة على $]0;+\infty[$ بـ:
+\[ f(x) = \frac{1+\ln x}{1+x\ln x} \]
+$(C_f)$ تمثيلها البياني في مستو منسوب إلى المعلم المتعامد المتجانس $(O;\vec{i},\vec{j})$ .
+\begin{questions}
+  \item احسب $\lim\limits_{x\to0^+} f(x)$ وبيّن أنّ $\lim\limits_{x\to+\infty} f(x) = 0$ ثم فسّر النتيجتين بيانيا.
+  \item أ) بيّن أنّه من أجل كل $x$ من $]0;+\infty[$ :
+        \[ f'(x) = \frac{g(x)}{(1+x\ln x)^2} \]
+        ب) استنتج اتجاه تغير الدالة $f$ و شكل جدول تغيراتها.
+  \item بيّن أنّ $y = \left(\dfrac{e^2}{e-1}\right)x - \dfrac{e}{e-1}$ هي معادلة لـ $(T)$ مماس المنحنى $(C_f)$ في نقطة تقاطعه مع حامل محور الفواصل، ثم ارسم المماس $(T)$ و المنحنى $(C_f)$ .
+  \item عيّن بيانيا قيم الوسيط الحقيقي $m$ بحيث تقبل المعادلة $(e-1)f(x) = e^2x - me$ حلّين متمايزين.
+\end{questions}
+
+\textbf{III-} $n$ عدد طبيعي حيث $n>1$ ، $I_n$ مساحة الحيز من المستوي المحدد بحامل محور الفواصل و المنحنى $(C_f)$ والمستقيمين اللذين معادلتهما $x=1$ و $x=n$ .
+\begin{questions}
+  \item بيّن أنّه من أجل كل عدد طبيعي $n$ حيث $n>1$ : $I_n = \ln(1+n\ln n)$ .
+  \item ادرس اتجاه تغير المتتالية $(I_n)$ .
+\end{questions}
+\begin{solution}
+  \textbf{الجزء الأول:}
+  $g(1) = \dfrac{1}{1} - (\ln 1)^2 - \ln 1 - 1 = 1 - 0 - 0 - 1 = 0$. \pts{0.25}
+  - \textbf{استنتاج إشارة $g(x)$ بيانيا}:
+  من التمثيل البياني للمنحنى $(C_g)$:
+  - على المجال $]0;1[$: المنحنى $(C_g)$ يقع فوق محور الفواصل، إذن $g(x) > 0$.
+  - عند $x=1$: المنحنى يقطع محور الفواصل، إذن $g(1)=0$.
+  - على المجال $]1;+\infty[$: المنحنى $(C_g)$ يقع تحت محور الفواصل، إذن $g(x) < 0$. \pts{0.5}
+
+  \textbf{الجزء الثاني:}
+  \begin{questions}
+    \item 1) \textbf{النهايات والتفسير البياني}:
+          - عند $0^+$: $\lim\limits_{x\to0^+} \ln x = -\infty$ و $\lim\limits_{x\to0^+} x\ln x = 0$.
+          إذن البسط يؤول إلى $-\infty$ والمقام يؤول إلى $1+0=1$، ومنه: $\lim\limits_{x\to0^+} f(x) = -\infty$.
+          التفسير البياني: المستقيم ذو المعادلة $x=0$ (محور التراتيب) مقارب عمودي للمنحنى $(C_f)$.
+          - عند $+\infty$: نكتب $f(x) = \dfrac{\ln x\left(\frac{1}{\ln x}+1\right)}{x\ln x\left(\frac{1}{x\ln x}+1\right)} = \dfrac{\frac{1}{\ln x}+1}{x\left(\frac{1}{x\ln x}+1\right)}$.
+          بما أنّ $\lim\limits_{x\to+\infty} \dfrac{1}{\ln x} = 0$ و $\lim\limits_{x\to+\infty} \dfrac{1}{x\ln x} = 0$، فإنّ البسط يؤول إلى 1 والمقام إلى $+\infty$، إذن: $\lim\limits_{x\to+\infty} f(x) = 0$.
+          التفسير البياني: المستقيم ذو المعادلة $y=0$ (محور الفواصل) مقارب أفقي لـ $(C_f)$ بجوار $+\infty$. \pts{0.75}
+
+    \item 2) أ) \textbf{حساب المشتقة}:
+          الدالة $f$ قابلة للاشتقاق على $]0;+\infty[$:
+          مشتقة البسط: $u'(x) = \dfrac{1}{x}$.
+          مشتقة المقام: $v'(x) = 0 + 1\cdot\ln x + x\cdot\dfrac{1}{x} = 1+\ln x$.
+          إذن:
+          $f'(x) = \dfrac{u'(x)v(x)-u(x)v'(x)}{[v(x)]^2} = \dfrac{\frac{1}{x}(1+x\ln x) - (1+\ln x)(1+\ln x)}{(1+x\ln x)^2} = \dfrac{\frac{1}{x}+\ln x - (1+2\ln x+(\ln x)^2)}{(1+x\ln x)^2} = \dfrac{\frac{1}{x}-(\ln x)^2-\ln x-1}{(1+x\ln x)^2} = \dfrac{g(x)}{(1+x\ln x)^2}$. \pts{0.75}
+
+          ب) \textbf{اتجاه التغير وجدول التغيرات}:
+          بما أنّ المقام مربع غير معدوم، فإنّ إشارة $f'(x)$ من إشارة $g(x)$:
+          - $f'(x) > 0$ على $]0;1[$، فالدالة $f$ متزايدة تماماً على $]0;1]$.
+          - $f'(1) = 0$.
+          - $f'(x) < 0$ على $]1;+\infty[$، فالدالة $f$ متناقصة تماماً على $[1;+\infty[$.
+          القيمة الحدية العظمى: $f(1) = \dfrac{1+\ln 1}{1+1\ln 1} = \dfrac{1}{1} = 1$.
+          \begin{center}
+          \begin{tikzpicture}
+            \tkzTabInit[lgt=1.5,espcl=2]{$x$/0.7, $f'(x)$/0.7, $f(x)$/1.2}{$0$, $1$, $+\infty$}
+            \tkzTabLine{d,+,0,-,}
+            \tkzTabVar{D-/ $-\infty$, +/ $1$, -/ $0$}
+          \end{tikzpicture}
+          \end{center}
+          \pts{0.75}
+
+    \item 3) \textbf{معادلة المماس $(T)$ والرسم البياني}:
+          نقطة تقاطع $(C_f)$ مع محور الفواصل: $f(x)=0 \iff 1+\ln x = 0 \iff \ln x = -1 \iff x = e^{-1} = \dfrac{1}{e}$.
+          معادلة المماس عند $x_0 = \dfrac{1}{e}$:
+          $f'\left(\dfrac{1}{e}\right) = \dfrac{g(1/e)}{(1+(1/e)\ln(1/e))^2} = \dfrac{e - (-1)^2 - (-1) - 1}{(1 - 1/e)^2} = \dfrac{e - 1}{\left(\frac{e-1}{e}\right)^2} = \dfrac{e-1}{\frac{(e-1)^2}{e^2}} = \dfrac{e^2}{e-1}$.
+          بما أنّ $f(1/e) = 0$:
+          $(T): y = f'\left(\dfrac{1}{e}\right)\left(x-\dfrac{1}{e}\right) + 0 = \left(\dfrac{e^2}{e-1}\right)x - \left(\dfrac{e^2}{e-1}\right)\dfrac{1}{e} = \left(\dfrac{e^2}{e-1}\right)x - \dfrac{e}{e-1}$. \pts{0.75}
+
+          \textbf{الرسم البياني}:
+          \begin{center}
+          \begin{figltr}
+          \begin{tikzpicture}[scale=0.85]
+            \bxrepere{0}{6}{-3}{2}
+            \draw[thick,dotted,domain=0.1:0.8] plot (\x,{4.3003*\x - 1.582}) node[above right,font=\scriptsize]{$(T)$};
+            \draw[bx curve,domain=0.08:5.5,samples=120] plot (\x,{(1+ln(\x))/(1+\x*ln(\x))}) node[right,font=\scriptsize]{$(C_f)$};
+            \fill (0.368,0) circle(1.5pt) node[below right,font=\tiny]{$(\frac{1}{e},0)$};
+            \fill (1,1) circle(1.5pt) node[above,font=\tiny]{$(1,1)$};
+          \end{tikzpicture}
+          \end{figltr}
+          \end{center}
+          \pts{1}
+
+    \item 4) \textbf{المناقشة البيانية}:
+          المعادلة $(e-1)f(x) = e^2x - me \iff f(x) = \left(\dfrac{e^2}{e-1}\right)x - \dfrac{me}{e-1}$.
+          وهي فواصل نقط تقاطع $(C_f)$ مع المستقيمات $(D_m)$ الموازية للمماس $(T)$.
+          معادلة المماس $(T)$ تقابل $m=1$ (حيث يمس المنحنى عند النقطة $(\frac{1}{e};0)$).
+          المنحنى $(C_f)$ يقع تحت المماس $(T)$.
+          بما أنّ $\lim\limits_{x\to0^+} f(x) = -\infty$ و $\lim\limits_{x\to+\infty} f(x) = 0$، فإنّ أي مستقيم موازٍ لـ $(T)$ ويقع تحته تماماً (أي ترتيب مبدئه أصغر من ترتيب مبدأ $(T)$) يقطع المنحنى $(C_f)$ في نقطتين متمايزتين.
+          ترتيب مبدأ $(D_m)$ هو $-\dfrac{me}{e-1}$.
+          الشرط: $-\dfrac{me}{e-1} < -\dfrac{e}{e-1} \iff -me < -e \iff m > 1$.
+          إذن تقبل المعادلة حلين متمايزين إذا وفقط إذا كان $m \in ]1;+\infty[$. \pts{0.75}
+  \end{questions}
+
+  \textbf{الجزء الثالث:}
+  \begin{questions}
+    \item 1) \textbf{إثبات عبارة المساحة $I_n$}:
+          على المجال $[1;n]$ حيث $n>1$، لدينا $x \ge 1 \implies \ln x \ge 0 \implies f(x) \ge 0$.
+          إذن المساحة هي: $I_n = \int_1^n f(x)dx = \int_1^n \dfrac{1+\ln x}{1+x\ln x}dx$.
+          نلاحظ أنّ الدالة في التكامل من الشكل $\dfrac{u'(x)}{u(x)}$ حيث $u(x) = 1+x\ln x$ و $u'(x) = 1+\ln x$.
+          بما أنّ $u(x) > 0$ على $[1;n]$:
+          $I_n = [\ln(1+x\ln x)]_1^n = \ln(1+n\ln n) - \ln(1+1\ln 1) = \ln(1+n\ln n) - \ln 1 = \ln(1+n\ln n)$. \pts{0.75}
+
+    \item 2) \textbf{اتجاه تغير المتتالية $(I_n)$}:
+          لدينا من أجل كل عدد طبيعي $n>1$:
+          $I_{n+1}-I_n = \int_1^{n+1} f(x)dx - \int_1^n f(x)dx = \int_n^{n+1} f(x)dx$.
+          بما أنّ $f(x) > 0$ على المجال $[n;n+1]$ (حيث $n \ge 2$)، فإنّ $\int_n^{n+1} f(x)dx > 0$.
+          وعليه $I_{n+1}-I_n > 0$، فالمتتالية $(I_n)$ متزايدة تماماً على $\{n\in\N \mid n>1\}$. \pts{0.75}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujetbac[]{الثاني}
+\end{document}

@@ -1,0 +1,157 @@
+% مكتبة البيان للمواضيع — بحث — صرّف بـ XeLaTeX
+\documentclass[livret]{bayan-exam}
+\theme[E9A93B]{0B5563}
+
+\etablissement{ثانوية ....................................}
+\enseignant{إعداد: .............................}
+\anneescolaire{2026/2025}
+\niveau{السنة الثانية ثانوي — كل الشعب}
+\axe{بحث في المتتاليات العددية: من مسألة الأرانب إلى زهرة عباد الشمس}
+\titre{متتالية فيبوناتشي والعدد الذهبي}
+
+% مربعات فيبوناتشي والحلزون الذهبي
+\newcommand\fibospiral[1]{%
+  \begin{scope}[scale=#1]
+    \foreach \a/\b/\c/\d/\n/\col in {0/0/1/1/1/10,1/0/2/1/1/16,0/1/2/3/2/22,-3/0/0/3/3/28,
+        -3/-5/2/0/5/34,2/-5/10/3/8/40,-3/3/10/16/13/46}{
+      \fill[bxmain!\col] (\a,\b) rectangle (\c,\d);
+      \draw[white,line width=1pt] (\a,\b) rectangle (\c,\d);
+      \node[font=\scriptsize\bfseries,text=bxmain!80!black] at ({(\a+\c)/2},{(\b+\d)/2}) {\n};}
+    \draw[bxaccent,line width=2pt]
+      (1,0) arc[start angle=-90,end angle=-180,radius=1]
+      (2,1) arc[start angle=0,end angle=-90,radius=1]
+      (0,3) arc[start angle=90,end angle=0,radius=2]
+      (-3,0) arc[start angle=180,end angle=90,radius=3]
+      (2,-5) arc[start angle=-90,end angle=-180,radius=5]
+      (10,3) arc[start angle=0,end angle=-90,radius=8]
+      (10,3) arc[start angle=0,end angle=90,radius=13];
+  \end{scope}}
+
+\begin{document}
+\couverture[{\fibospiral{0.3}}]
+
+\sommaire
+
+\partie{مسألة الأرانب (1202م)}
+في كتابه «\LR{Liber Abaci}» طرح الإيطالي ليوناردو البيزي، المعروف بفيبوناتشي، المسألة التالية:
+\begin{encadre}
+نضع زوجاً من الأرانب حديثي الولادة في حقل. كل زوج يبلغ بعد شهر، ثم يلد في كل شهر زوجاً جديداً.
+بافتراض أن الأرانب لا تموت، كم زوجاً يكون في الحقل بعد سنة؟
+\end{encadre}
+\begin{figltr}
+\begin{tikzpicture}[x=1.7cm,y=0.75cm]
+  % \lapins{الشهر}{بالغ}{صغير}{المجموع}
+  \newcommand\lapins[4]{%
+    \node[font=\scriptsize\bfseries] at (#1,0.8) {#1};
+    \ifnum#2>0 \foreach \i in {1,...,#2}{\fill[bxmain] (#1-0.42+0.17*\i,0) circle (0.13);}\fi
+    \ifnum#3>0 \foreach \i in {1,...,#3}{\fill[bxaccent] (#1-0.42+0.17*\i,-0.8) circle (0.13);}\fi
+    \node[font=\scriptsize] at (#1,-1.8) {$#4$};}
+  \lapins{1}{0}{1}{1}\lapins{2}{1}{0}{1}\lapins{3}{1}{1}{2}
+  \lapins{4}{2}{1}{3}\lapins{5}{3}{2}{5}\lapins{6}{5}{3}{8}
+  \node[font=\scriptsize,anchor=east] at (0.4,0.8) {الشهر};
+  \node[font=\scriptsize,anchor=east] at (0.4,0) {أزواج بالغة};
+  \node[font=\scriptsize,anchor=east] at (0.4,-0.8) {أزواج صغيرة};
+  \node[font=\scriptsize,anchor=east] at (0.4,-1.8) {المجموع};
+\end{tikzpicture}
+\end{figltr}
+عدد الأزواج في الشهر $n+2$ يساوي عددها في الشهر $n+1$ مضافاً إليه المواليد الجدد،
+وهم بعدد الأزواج البالغة، أي بعدد الأزواج الموجودة في الشهر $n$.
+
+\partie{التعريف والحدود الأولى}
+\begin{definition}[متتالية فيبوناتشي]
+هي المتتالية $(F_n)_{n\geqslant1}$ المعرّفة بـ: \quad $F_1=F_2=1$ \quad و \quad $F_{n+2}=F_{n+1}+F_n$ من أجل كل $n\geqslant1$.
+\end{definition}
+\begin{center}
+\renewcommand\arraystretch{1.3}\small
+\begin{tabular}{|c|*{12}{c|}}\hline
+\rowcolor{bxmain!12}$n$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12\\\hline
+$F_n$ & 1 & 1 & 2 & 3 & 5 & 8 & 13 & 21 & 34 & 55 & 89 & 144\\\hline
+\end{tabular}
+\end{center}
+جواب فيبوناتشي: بعد سنة يكون في الحقل $F_{13}=233$ زوجاً (إذا عددنا الزوج الأول في الشهر الأول).
+
+\partie{التمثيل الهندسي: المستطيلات والحلزون}
+\cotecote{0.5}{%
+نرصف مربعات أطوال أضلاعها $1$ ، $1$ ، $2$ ، $3$ ، $5$ ، $8$ ، $13$ … كل مربع جديد يُلصق بأطول ضلع للمستطيل السابق،
+فنحصل دائماً على مستطيل بُعداه حدّان متتابعان $F_n\times F_{n+1}$.
+\begin{propriete}[مجموع المربعات]
+$F_1^2+F_2^2+\dots+F_n^2=F_n\times F_{n+1}$
+\end{propriete}
+البرهان بالشكل: مساحة المستطيل تساوي مجموع مساحات المربعات المكوّنة له.
+وبوصل أرباع دوائر داخل المربعات نحصل على \textbf{الحلزون الذهبي}.}{%
+\begin{LTR}\begin{tikzpicture}\fibospiral{0.3}\end{tikzpicture}\end{LTR}}
+
+\partie{النسبة الذهبية}
+نحسب النسب $q_n=\dfrac{F_{n+1}}{F_n}$ فنلاحظ أنها تقترب من عدد قريب من $1{,}618$:
+\begin{figltr}
+\begin{tikzpicture}[x=0.85cm,y=3.2cm]
+  \draw[bx grid,ystep=0.25] (0.5,0.9) grid (11.5,2.1);
+  \draw[bx axes] (0.5,0.9)--(11.8,0.9) node[below left,font=\scriptsize]{$n$};
+  \draw[bx axes] (0.5,0.9)--(0.5,2.2) node[left,font=\scriptsize]{$q_n$};
+  \foreach \y in {1,1.25,1.5,1.75,2}\node[left,font=\tiny] at (0.5,\y){$\y$};
+  \draw[bxaccent,thick,dashed] (0.5,1.618)--(11.5,1.618) node[right,font=\scriptsize]{$\varphi$};
+  \draw[bxmain,thick] plot coordinates {(1,1) (2,2) (3,1.5) (4,1.6667) (5,1.6) (6,1.625) (7,1.6154) (8,1.619) (9,1.6176) (10,1.6182) (11,1.618)};
+  \foreach \n/\q in {1/1,2/2,3/1.5,4/1.6667,5/1.6,6/1.625,7/1.6154,8/1.619,9/1.6176,10/1.6182,11/1.618}{
+    \fill[bxmain] (\n,\q) circle (2pt); \node[below,font=\tiny] at (\n,0.9){$\n$};}
+\end{tikzpicture}
+\end{figltr}
+\begin{theoreme}[العدد الذهبي]
+المتتالية $(q_n)$ متقاربة ونهايتها $\varphi=\dfrac{1+\sqrt5}{2}\approx1{,}618$، وهو الحل الموجب للمعادلة $x^2=x+1$.
+\end{theoreme}
+\textbf{فكرة البرهان:} $q_{n+1}=\dfrac{F_{n+2}}{F_{n+1}}=1+\dfrac{F_n}{F_{n+1}}=1+\dfrac1{q_n}$.
+إذا كانت $\ell$ نهاية $(q_n)$ فإن $\ell=1+\dfrac1\ell$، أي $\ell^2=\ell+1$، ومنه $\ell=\varphi$ لأن $\ell>0$.
+
+\partie{صيغة بينيه}
+\begin{theoreme}[Binet، 1843]
+نضع $\varphi=\dfrac{1+\sqrt5}{2}$ و $\psi=\dfrac{1-\sqrt5}{2}$. من أجل كل $n\geqslant1$: \quad
+$F_n=\dfrac{\varphi^n-\psi^n}{\sqrt5}$.
+\end{theoreme}
+\begin{methode}[البرهان بالتراجع]
+$\varphi$ و $\psi$ جذرا $x^2=x+1$، إذن $\varphi^{n+2}=\varphi^{n+1}+\varphi^n$ و $\psi^{n+2}=\psi^{n+1}+\psi^n$.
+المتتالية $G_n=\dfrac{\varphi^n-\psi^n}{\sqrt5}$ تحقق إذن نفس العلاقة التراجعية، و $G_1=\dfrac{\sqrt5}{\sqrt5}=1$،
+$G_2=\dfrac{\varphi^2-\psi^2}{\sqrt5}=\dfrac{(\varphi-\psi)(\varphi+\psi)}{\sqrt5}=1$. ومنه $G_n=F_n$ لكل $n$.
+\end{methode}
+\begin{remarque}
+$|\psi|<1$ إذن $\psi^n\to0$: الحد $F_n$ هو العدد الطبيعي الأقرب إلى $\dfrac{\varphi^n}{\sqrt5}$. مثلاً $\dfrac{\varphi^{12}}{\sqrt5}\approx144{,}001$.
+\end{remarque}
+
+\partie{خواص أخرى}
+\begin{propriete}[مجموع الحدود]
+$F_1+F_2+\dots+F_n=F_{n+2}-1$ \quad (مثال: $1+1+2+3+5=12=F_7-1$).
+\end{propriete}
+\begin{propriete}[متطابقة كاسيني]
+$F_{n+1}F_{n-1}-F_n^2=(-1)^n$ \quad (مثال: $13\times5-8^2=1$ و $21\times8-13^2=-1$).
+\end{propriete}
+
+\partie{فيبوناتشي في الطبيعة}
+\cotecote{0.55}{%
+تترتّب بذور زهرة عباد الشمس وفق «الزاوية الذهبية» $\theta=360^\circ\left(1-\dfrac1\varphi\right)\approx137{,}5^\circ$:
+البذرة رقم $k$ توضع على بعد $\sqrt k$ من المركز وبزاوية $k\theta$. فتظهر حلزونات عددها حدّان متتابعان من فيبوناتشي
+(عادة $34$ و $55$، أو $55$ و $89$).\par\smallskip
+الشكل المقابل مرسوم بـ TikZ بهذه القاعدة وحدها، لـ $500$ بذرة.}{%
+\begin{LTR}
+\begin{tikzpicture}
+  \foreach \k in {1,...,500}{
+    \pgfmathsetmacro\r{0.115*sqrt(\k)}
+    \pgfmathsetmacro\t{360*mod(\k*0.381966,1)}% الزاوية الذهبية دون تجاوز حدود pgf
+    \pgfmathtruncatemacro\c{30+0.14*\k}
+    \fill[bxaccent!\c!bxmain] (\t:\r) circle ({0.03+0.00007*\k});}
+\end{tikzpicture}
+\end{LTR}}
+
+\partie{أنشطة مقترحة للتلميذ}
+\begin{questions}
+  \item احسب $F_{13}$ ، $F_{14}$ و $F_{15}$، ثم تحقق من متطابقة كاسيني من أجل $n=14$.
+  \item برهن بالتراجع أن $F_1+F_2+\dots+F_n=F_{n+2}-1$.
+  \item بيّن أن $\varphi^2=\varphi+1$، ثم استنتج أن $\varphi^3=2\varphi+1$ و $\varphi^4=3\varphi+2$. ماذا تلاحظ بالنسبة إلى المعاملات؟
+  \item باستعمال الحاسبة، تحقق أن $F_{20}$ هو العدد الطبيعي الأقرب إلى $\dfrac{\varphi^{20}}{\sqrt5}$.
+\end{questions}
+
+\begin{references}
+  \item \LR{Leonardo Pisano (Fibonacci), \textit{Liber Abaci}, 1202.}
+  \item \LR{D. E. Knuth, \textit{The Art of Computer Programming}, Vol. 1, §1.2.8.}
+  \item \LR{H. Vogel, "A better way to construct the sunflower head", \textit{Mathematical Biosciences}, 1979.}
+\end{references}
+
+\finsujet
+\end{document}

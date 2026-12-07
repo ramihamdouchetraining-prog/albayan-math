@@ -1,0 +1,208 @@
+\documentclass[cadre]{bayan-exam}
+\theme[2563EB]{334155}
+\etablissement{ثانوية .........................}
+\enseignant{الأستاذ(ة) .........................}
+\anneescolaire{2026/2025}
+\niveau{3 علوم تجريبية}
+\duree{ساعتان}
+\titre{اختبار الفصل الأول في الرياضيات — النموذج 15}
+
+\begin{document}
+\newgeometry{top=1.65cm,bottom=1.65cm,left=1.45cm,right=1.45cm,footskip=0.6cm,headheight=14pt,headsep=8pt}
+\makeatletter
+\AddToHook{shipout/background}{\put(0,0){\begin{tikzpicture}[remember picture,overlay]
+  \draw[bxmain,line width=0.8pt] ([xshift=0.95cm,yshift=-0.65cm]current page.north west)
+    rectangle ([xshift=-0.95cm,yshift=0.55cm]current page.south east);
+  \draw[bxaccent,dashed,line width=0.45pt] ([xshift=1.1cm,yshift=-0.78cm]current page.north west)
+    rectangle ([xshift=-1.1cm,yshift=0.68cm]current page.south east);
+\end{tikzpicture}}}
+\def\bx@entete@cadre{%
+  \begin{tcolorbox}[enhanced,sharp corners,colback=bxmain!4,colframe=bxmain,boxrule=1pt,left=2mm,right=2mm,top=1.2mm,bottom=1.2mm]
+    {\footnotesize\centering\bfseries\color{bxmain}\bx@republique\ — \bx@ministere\par}\vspace{2pt}
+    \renewcommand\arraystretch{1.22}\small
+    \begin{tabularx}{\linewidth}{|>{\hsize=1.25\hsize}X|X|>{\hsize=.75\hsize}X|}\hline\bx@inforows{\hline}\end{tabularx}\par\vspace{3pt}
+    {\centering\large\bfseries\color{bxmain}\bx@fulltitle\par}
+  \end{tcolorbox}\vspace{2pt}}
+\tcbset{bx@exo cadre/.style={enhanced,breakable,colback=white,boxrule=0pt,frame hidden,
+    borderline={0.7pt}{0pt}{bxmain},sharp corners,
+    left=3mm,right=3mm,top=4.2mm,bottom=2mm,before skip=9pt,after skip=4pt,
+    attach boxed title to top \bx@side={xshift=-3mm,yshift=-2.5mm},
+    boxed title style={colback=bxmain,boxrule=0pt,frame hidden,sharp corners,left=2.5mm,right=2.5mm,top=0.5mm,bottom=0.5mm},
+    coltitle=white,fonttitle=\bfseries}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\color{bxmain}\bx@titre\ — \bx@niveau\fi}
+\renewcommand\headrule{\ifnum\value{page}>1 {\color{bxaccent}\hrule height 0.5pt}\fi}
+\makeatother
+\entete
+
+\begin{exercice}[4][متتالية تراجعية تناظرية وتقاربها]
+تُعطى المتتالية $(u_n)_{n\in\N}$ بحدّها الأوّل $u_0=1$، وبالعلاقة التراجعية \ $u_{n+1}=\dfrac{3u_n+8}{u_n+5}$ لكلّ عدد طبيعي $n$.
+\begin{questions}
+  \item أوجد قيمتي الحدّين $u_1$ و $u_2$ على شكل كسر غير قابل للاختزال.
+  \item أثبت بالاستدلال بالتراجع صحّة الحصر \ $1 \leqslant u_n < 2$ لكلّ $n\in\N$.
+  \item تحقّق من رتابة المتتالية $(u_n)$ وحدّد نوعها على $\N$.
+  \item نعرّف المتتالية $(v_n)_{n\in\N}$ بالعلاقة \ $v_n=\dfrac{u_n-2}{u_n+4}$.
+    \begin{harfs}
+      \item برهن أنّ $(v_n)$ هندسية يُطلب تحديد أساسها $q=\dfrac{1}{7}$ وحدّها الأوّل $v_0$، ثمّ عبّر عن $v_n$ بدلالة $n$.
+      \item استخلص عبارة الحدّ العام $u_n$ بدلالة $n$، وحدّد نهاية $(u_n)$ عند $+\infty$.
+    \end{harfs}
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $u_1=\dfrac{3(1)+8}{1+5}=\dfrac{11}{6}$، و $u_2=\dfrac{3\cdot\frac{11}{6}+8}{\frac{11}{6}+5}=\dfrac{81}{41}$. \pts{0.5}
+    \item من أجل $n=0$: $1 \leqslant u_0=1 < 2$ محقّقة. نفرض $1 \leqslant u_n < 2$.\\
+    لدينا $u_{n+1}=3-\dfrac{7}{u_n+5}$. بما أنّ $6 \leqslant u_n+5 < 7$ فإنّ $1 < \dfrac{7}{u_n+5} \leqslant \dfrac{7}{6}$، ومنه $\dfrac{11}{6} \leqslant u_{n+1} < 2$، أي $1 \leqslant u_{n+1} < 2$. \pts{0.75}
+    \item من أجل كل $n\in\N$:
+    \[
+      \begin{aligned}
+        u_{n+1}-u_n &= \dfrac{3u_n+8}{u_n+5}-u_n \\
+        &= \dfrac{-u_n^2-2u_n+8}{u_n+5}=\dfrac{(2-u_n)(u_n+4)}{u_n+5} > 0
+      \end{aligned}
+    \]
+    لأنّ $1 \leqslant u_n < 2$. المتتالية $(u_n)$ متزايدة تماماً على $\N$. \pts{0.75}
+    \item
+      \begin{harfs}
+        \item من أجل كل $n\in\N$:
+        \[
+          v_{n+1}=\dfrac{\frac{3u_n+8}{u_n+5}-2}{\frac{3u_n+8}{u_n+5}+4}=\dfrac{u_n-2}{7u_n+28}=\dfrac{1}{7}v_n
+        \]
+        حدّها الأوّل $v_0=\dfrac{1-2}{1+4}=-\dfrac{1}{5}$، ومنه $v_n=-\dfrac{1}{5}\left(\dfrac{1}{7}\right)^n$. \pts{1.25}
+        \item من $v_n=\dfrac{u_n-2}{u_n+4}$ نجد $u_n=\dfrac{2+4v_n}{1-v_n}=\dfrac{10-4\left(\frac{1}{7}\right)^n}{5+\left(\frac{1}{7}\right)^n}$. وبما أنّ $\lim\limits_{n\to+\infty}\left(\dfrac{1}{7}\right)^n=0$ فإنّ $\lim\limits_{n\to+\infty}u_n=2$. \pts{0.75}
+      \end{harfs}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4][تعيين ثوابت دالة أسية بقراءة بيانية]
+لتكن $k$ الدالة المعرّفة على $\R$ بـ: \ $k(x)=ax+b+c\e^{-x}$ حيث $a$ و $b$ و $c$ أعداد حقيقية. يمثّل الشكل المقابل منحنى $(C_k)$ والمستقيم $(\Delta)$ المقارب المائل لـ $(C_k)$ بجوار $+\infty$، والمارّ بالنقطتين $(0\,;\,-1)$ و $(1\,;\,1)$، مع مماس أفقي للمنحنى عند النقطة $A(0\,;\,1)$.
+\begin{figltr}
+\begin{tikzpicture}
+  \begin{axis}[
+    width=8.5cm, height=4.3cm,
+    axis lines=middle,
+    axis line style={->, thick},
+    xlabel={$x$}, ylabel={$y$},
+    xmin=-1.8, xmax=2.5, ymin=-1.5, ymax=4.5,
+    xtick={-1,0,1,2}, ytick={-1,0,1,2,3,4},
+    grid=both, grid style={gray!20, thin},
+    tick label style={font=\scriptsize}
+  ]
+    \addplot[bxaccent, thick, dashed, domain=-0.3:2.5, samples=2] {2*x-1};
+    \node[bxaccent, below right, font=\scriptsize] at (axis cs:1.5,2.0) {$(\Delta)$};
+    \addplot[bxmain, very thick, domain=-1.35:2.4, samples=75] {2*x-1+2*exp(-x)};
+    \draw[darkgray, thick, <->] (axis cs:-0.6,1) -- (axis cs:0.6,1);
+    \filldraw[bxmain] (axis cs:0,1) circle (1.7pt);
+    \node[bxmain, above right, font=\scriptsize] at (axis cs:0.1,1.15) {$A$};
+    \node[bxmain, left, font=\scriptsize] at (axis cs:-0.9,2.4) {$(C_k)$};
+  \end{axis}
+\end{tikzpicture}
+\end{figltr}
+\begin{questions}
+  \item بقراءة بيانية، عيّن معادلة المستقيم $(\Delta)$، وقيمتي $k(0)$ و $k'(0)$.
+  \item استنتج قيم الأعداد الحقيقية $a$ و $b$ و $c$.
+  \item احسب $\lim\limits_{x\to -\infty} k(x)$ وادرس اتجاه تغيّر الدالة $k$ على $\R$.
+  \item حدّد الوضع النسبي للمنحنى $(C_k)$ بالنسبة إلى $(\Delta)$، ثم استنتج إشارة $k(x)$ على $\R$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item المستقيم $(\Delta)$ يشمل $(0\,;\,-1)$ و $(1\,;\,1)$، فمعادلته $y=2x-1$. ومن المماس الأفقي عند $A(0\,;\,1)$ نجد $k(0)=1$ و $k'(0)=0$. \pts{1.25}
+    \item بما أنّ $\lim\limits_{x\to+\infty}c\e^{-x}=0$، فإنّ $\lim\limits_{x\to+\infty}[k(x)-(ax+b)]=0$، وبالمطابقة مع $(\Delta):\ y=2x-1$ نجد $a=2$ و $b=-1$. ولدينا $k(0)=b+c=1 \implies c=2$ (ونتحقق أنّ $k'(0)=a-c=0$). \pts{1.25}
+    \item $k(x)=2x-1+2\e^{-x}=\e^{-x}\big[(2x-1)\e^x+2\big]\xrightarrow[x\to-\infty]{}+\infty$. والمشتقة $k'(x)=2(1-\e^{-x})$ سالبة على $]-\infty\,;\,0[$ وموجبة على $]0\,;\,+\infty[$، فـ $k$ متناقصة تماماً على $]-\infty\,;\,0]$ ومتزايدة تماماً على $[0\,;\,+\infty[$. \pts{1}
+    \item $k(x)-(2x-1)=2\e^{-x}>0$ دوماً، فـ $(C_k)$ فوق $(\Delta)$ على $\R$. وقيمتها الصغرى $k(0)=1>0$، ومنه $k(x)>0$ على $\R$. \pts{0.5}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4][استمرارية واشتقاقية دالة أسية مجزّأة]
+نعتبر الدالة $m$ المعرّفة على $[0\,;\,+\infty[$ بـ: \ $m(x)=x\e^{-\frac{1}{x}}$ إذا كان $x > 0$، و $m(0)=0$.
+\begin{questions}
+  \item ادرس استمرارية الدالة $m$ عند $0$ من اليمين.
+  \item ادرس قابلية اشتقاق الدالة $m$ عند $0$ من اليمين، ثم فسّر النتيجة هندسياً.
+  \item احسب $m'(x)$ من أجل كل $x>0$، ثم شكّل جدول تغيّرات الدالة $m$ على $[0\,;\,+\infty[$.
+  \item بوضع $t=-\dfrac{1}{x}$، احسب $\lim\limits_{x\to +\infty}\big[m(x)-x\big]$، ثم استنتج معادلة المستقيم المقارب المائل للمنحنى $(C_m)$ بجوار $+\infty$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item لما $x\to 0^+$ لدينا $-\dfrac{1}{x}\to -\infty$، ومنه $\lim\limits_{x\to 0^+}\e^{-\frac{1}{x}}=0$، إذن $\lim\limits_{x\to 0^+}m(x)=0=m(0)$؛ الدالة $m$ مستمرة عند $0$ من اليمين. \pts{0.75}
+    \item $\lim\limits_{x\to 0^+}\dfrac{m(x)-m(0)}{x-0}=\lim\limits_{x\to 0^+}\e^{-\frac{1}{x}}=0=m'_d(0)$؛ فـ $m$ قابلة للاشتقاق عند $0$ من اليمين، ويقبل $(C_m)$ نصف مماس أفقي معادلته $y=0$ ($x\geqslant 0$) عند المبدأ $O$. \pts{1}
+    \item من أجل $x>0$: $m'(x)=\e^{-\frac{1}{x}}+x\cdot\dfrac{1}{x^2}\e^{-\frac{1}{x}}=\left(1+\dfrac{1}{x}\right)\e^{-\frac{1}{x}}>0$، و $\lim\limits_{x\to+\infty}m(x)=+\infty$. إذن $m$ متزايدة تماماً على $[0\,;\,+\infty[$ من $0$ إلى $+\infty$. \pts{1}
+    \item $m(x)-x=x\left(\e^{-\frac{1}{x}}-1\right)=-\dfrac{\e^t-1}{t}$ مع $t=-\dfrac{1}{x}\xrightarrow[x\to+\infty]{}0^-$. وبما أنّ $\lim\limits_{t\to 0}\dfrac{\e^t-1}{t}=1$ فإنّ $\lim\limits_{x\to+\infty}[m(x)-x]=-1$، أي $\lim\limits_{x\to+\infty}[m(x)-(x-1)]=0$. ومنه المستقيم $y=x-1$ مقارب مائل لـ $(C_m)$ بجوار $+\infty$. \pts{1.25}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[8][دالة مساعدة ودالة أسية ومقارب مائل]
+\textbf{الجزء الأول:} نعتبر الدالة $g$ المعرّفة على $\R$ بـ: \ $g(x)=1+(2x-1)\e^{-x}$.
+\begin{questions}
+  \item احسب $\lim\limits_{x\to -\infty}g(x)$ و $\lim\limits_{x\to +\infty}g(x)$، ثم ادرس اتجاه تغيّر الدالة $g$.
+  \item احسب $g(0)$، ثم استنتج إشارة $g(x)$ على $\R$.
+\end{questions}
+\par\smallskip\noindent\textbf{الجزء الثاني:} نعتبر الدالة $f$ المعرّفة على $\R$ بـ: \ $f(x)=x+3-(2x+1)\e^{-x}$، وليكن $(C_f)$ منحناها البياني في معلم متعامد ومتجانس $\repere$.
+\begin{questions}
+  \item احسب $\lim\limits_{x\to -\infty}f(x)$ و $\lim\limits_{x\to +\infty}f(x)$.
+  \item
+    \begin{harfs}
+      \item بيّن أنّه من أجل كل $x\in\R$: \ $f'(x)=g(x)$.
+      \item استنتج اتجاه تغيّر الدالة $f$ وشكّل جدول تغيّراتها.
+    \end{harfs}
+  \item بيّن أنّ المستقيم $(\Delta):\ y=x+3$ مقارب مائل لـ $(C_f)$ بجوار $+\infty$، وادرس الوضعية النسبية لـ $(C_f)$ بالنسبة إلى $(\Delta)$.
+  \item عيّن نقطة الانعطاف $I$ للمنحنى $(C_f)$، ثم اكتب معادلة المماس $(T)$ الموازي للمستقيم $(\Delta)$.
+  \item ارسم $(\Delta)$ و $(T)$ و $(C_f)$ في المعلم $\repere$.
+\end{questions}
+\begin{solution}
+  \textbf{الجزء الأول:}
+  \begin{questions}
+    \item $\lim\limits_{x\to -\infty}g(x)=-\infty$، و $\lim\limits_{x\to +\infty}g(x)=1$ (لأنّ $\lim\limits_{+\infty}(2x-1)\e^{-x}=0$).\\
+    $g'(x)=2\e^{-x}-(2x-1)\e^{-x}=(3-2x)\e^{-x}$؛ موجبة على $]-\infty\,;\,\frac{3}{2}[$ وسالبة على $]\frac{3}{2}\,;\,+\infty[$. فـ $g$ متزايدة تماماً على $]-\infty\,;\,\frac{3}{2}]$ ومتناقصة تماماً على $[\frac{3}{2}\,;\,+\infty[$، مع $g\left(\frac{3}{2}\right)=1+2\e^{-3/2}>1$. \pts{1.25}
+    \item $g(0)=1+(-1)\e^0=0$. بما أنّ $g$ متزايدة على $]-\infty\,;\,\frac{3}{2}]$ وقيمها على $[\frac{3}{2}\,;\,+\infty[$ أكبر من $1$، فإنّ $g(x)<0$ على $]-\infty\,;\,0[$ و $g(x)>0$ على $]0\,;\,+\infty[$. \pts{0.75}
+  \end{questions}
+  \par\noindent\textbf{الجزء الثاني:}
+  \begin{questions}
+    \item عند $-\infty$: $f(x)=\e^{-x}\big[(x+3)\e^x-(2x+1)\big]\xrightarrow[x\to-\infty]{}+\infty$. وعند $+\infty$: $\lim\limits_{x\to+\infty}f(x)=+\infty$ لأنّ $\lim\limits_{+\infty}(2x+1)\e^{-x}=0$. \pts{0.75}
+    \item
+      \begin{harfs}
+        \item $f'(x)=1-\big[2\e^{-x}-(2x+1)\e^{-x}\big]=1+(2x-1)\e^{-x}=g(x)$. \pts{0.75}
+        \item إشارة $f'(x)$ من إشارة $g(x)$: سالبة على $]-\infty\,;\,0[$ وموجبة على $]0\,;\,+\infty[$. $f(0)=2$.
+        \begin{figltr}
+        \begin{tikzpicture}[scale=0.76,font=\scriptsize]
+          \tkzTabInit[lgt=1.1,espcl=1.55]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.5}{$-\infty$,$0$,$+\infty$}
+          \tkzTabLine{,-,z,+,}
+          \tkzTabVar{+/$+\infty$,-/$2$,+/$+\infty$}
+        \end{tikzpicture}
+        \end{figltr}
+        \pts{1}
+      \end{harfs}
+    \item $\lim\limits_{x\to +\infty}[f(x)-(x+3)]=\lim\limits_{x\to +\infty}[-(2x+1)\e^{-x}]=0$، فالمستقيم $(\Delta):\ y=x+3$ مقارب مائل. إشارة الفرق عكس إشارة $2x+1$: $(C_f)$ فوق $(\Delta)$ على $]-\infty\,;\,-\frac{1}{2}[$، يقطعه في $\left(-\frac{1}{2}\,;\,\frac{5}{2}\right)$، وتحته على $]-\frac{1}{2}\,;\,+\infty[$. \pts{1.25}
+    \item $f''(x)=g'(x)=(3-2x)\e^{-x}$ تنعدم مغيّرة إشارتها عند $x=\dfrac{3}{2}$، فنقطة الانعطاف هي $I\left(\dfrac{3}{2}\,;\,\dfrac{9}{2}-4\e^{-3/2}\right)$.\\
+    للمماس الموازي لـ $(\Delta)$: $f'(x)=1 \iff (2x-1)\e^{-x}=0 \iff x=\dfrac{1}{2}$، ومنه $(T):\ y=x+3-2\e^{-1/2}$. \pts{1}
+    \item التمثيل البياني:
+    \begin{figltr}
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=8.8cm, height=4.8cm,
+        axis lines=middle,
+        axis line style={->, thick},
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-1.6, xmax=4.4, ymin=-0.5, ymax=7.6,
+        xtick={-1,0,1,2,3,4}, ytick={0,1,2,3,4,5,6,7},
+        grid=both, grid style={gray!22, thin},
+        tick label style={font=\scriptsize}
+      ]
+        \addplot[bxaccent, thick, dashed, domain=-1.5:4.2, samples=2] {x+3};
+        \node[bxaccent, above left, font=\scriptsize] at (axis cs:3.6,6.6) {$(\Delta)$};
+        \addplot[darkgray, thick, dotted, domain=-1.2:4.2, samples=2] {x+3-2*exp(-0.5)};
+        \node[darkgray, below right, font=\scriptsize] at (axis cs:2.5,4.2) {$(T)$};
+        \addplot[bxmain, very thick, domain=-1.25:4.2, samples=85] {x+3-(2*x+1)*exp(-x)};
+        \node[bxmain, left, font=\scriptsize] at (axis cs:1.8,4.0) {$(C_f)$};
+        \filldraw[bxmain] (axis cs:0,2) circle (1.6pt);
+        \filldraw[bxpts] (axis cs:-0.5,2.5) circle (1.6pt);
+        \filldraw[bxaccent] (axis cs:0.5,2.29) circle (1.6pt);
+      \end{axis}
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{1.25}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

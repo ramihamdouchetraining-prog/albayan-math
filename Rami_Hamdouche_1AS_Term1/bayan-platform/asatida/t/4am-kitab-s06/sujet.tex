@@ -1,0 +1,665 @@
+% مكتبة البيان للمواضيع — سلسلة تمارين — صرّف بـ XeLaTeX
+\documentclass[serie,colonnes]{bayan-exam}
+\theme[C8892B]{14365D}
+
+\etablissement{متوسطة ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{السنة الرابعة متوسط}
+\axe{المعادلات والمتراجحات وترييض مشكلة}
+\titre{السلسلة 06: المعادلات والمتراجحات وترييض مشكلة}
+
+\begin{document}
+\entete
+
+\souspartie{أولاً: التمارين}
+
+\begin{exercice}[][حلّ 11 معادلة متنوّعة]
+حلّ المعادلات:
+\begin{gather*}
+2 + 3x = \frac{1}{2} \quad\text{؛}\quad 11x + 10 = 0\\
+(x - 8)(2x + 5) = 0 \quad\text{؛}\quad \frac{2x + 1}{4} = \frac{3x - 2}{2}\\
+x^2 + 8x + 16 = 0 \quad\text{؛}\quad x^2 - \sqrt{3}\,x = 0\\
+4x^2 - 9 = 0\\
+(x + 2)(2x + 3) + 7(x + 2) = 0\\
+x^2 - 2x + 1 = 0 \quad\text{؛}\quad x + 6 = 3x - 4\\
+\sqrt{2}\,x = 1
+\end{gather*}
+\begin{solution}
+\begin{enumerate}
+\item $2 + 3x = \dfrac{1}{2} \implies 3x = -\dfrac{3}{2}$؛ أي $x = -\dfrac{1}{2}$.
+\item $11x + 10 = 0 \implies 11x = -10$؛ أي $x = -\dfrac{10}{11}$.
+\item $(x - 8)(2x + 5) = 0$: إمّا $x - 8 = 0$ أو $2x + 5 = 0$؛ أي $x = 8$ أو $x = -\dfrac{5}{2}$.
+\item $\dfrac{2x + 1}{4} = \dfrac{3x - 2}{2} \xrightarrow{\times 4} 2x + 1 = 6x - 4$؛ أي $-4x = -5$ ومنه $x = \dfrac{5}{4}$.
+\item $x^2 + 8x + 16 = 0 \implies (x + 4)^2 = 0$؛ أي $x = -4$.
+\item $x^2 - \sqrt{3}\,x = 0 \implies x(x - \sqrt{3}) = 0$؛ أي $x = 0$ أو $x = \sqrt{3}$.
+\item $4x^2 - 9 = 0 \implies (2x - 3)(2x + 3) = 0$؛ أي $x = \dfrac{3}{2}$ أو $x = -\dfrac{3}{2}$.
+\item $(x + 2)(2x + 3) + 7(x + 2) = 0$، ومنه $(x + 2)(2x + 10) = 0$؛ أي $x = -2$ أو $x = -5$.
+\item $x^2 - 2x + 1 = 0 \implies (x - 1)^2 = 0$؛ أي $x = 1$.
+\item $x + 6 = 3x - 4 \implies -2x = -10$؛ أي $x = 5$.
+\item $\sqrt{2}\,x = 1 \implies x = \dfrac{1}{\sqrt{2}} = \dfrac{\sqrt{2}}{2}$.
+\end{enumerate}
+\fakh{في المعادلة (6) $x^2 - \sqrt{3}\,x = 0$ لا تقسم الطرفين على $x$ لأنّك ستضيّع الحلّ $x = 0$؛ استعمل التحليل باستخراج $x$ عاملاً مشتركاً!}
+\tariqaukhra{في المعادلة (7): $4x^2 = 9 \implies x^2 = \dfrac{9}{4} > 0 \implies x = \dfrac{3}{2}$ أو $x = -\dfrac{3}{2}$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][ثلاثة أعداد طبيعية متتالية]
+أوجد ثلاثة أعداد طبيعية متتالية بحيث يكون مجموعها يساوي $24$.
+\begin{solution}
+نفرض العدد الأصغر $n$ ($n \in \N$)، فيكون العددان التاليان هما $n + 1$ و $n + 2$.
+\begin{align*}
+n + (n + 1) + (n + 2) &= 24 \implies 3n + 3 = 24\\
+\implies 3n &= 21 \implies n = 7
+\end{align*}
+إذن الأعداد الثلاثة المتتالية هي: $7$، $8$، $9$ ($7 + 8 + 9 = 24$).
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][عددان أحدهما ضعف الآخر]
+أوجد عددين طبيعيين بحيث يكون أحدهما ضعف الآخر ومجموعهما $27$.
+\begin{solution}
+نفرض العدد الأصغر $x$ ($x \in \N$) فيكون الآخر $2x$:
+\[
+x + 2x = 27 \implies 3x = 27 \implies x = 9
+\]
+إذن العددان الطبيعيان هما: $9$ و $18$ ($9 + 18 = 27$ و $18 = 2\times 9$).
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][بُعدا مستطيل بمعلومية محيطه]
+مستطيل عرضه هو $\dfrac{1}{3}$ طوله ومحيطه $160\text{ cm}$. أوجد طول وعرض المستطيل.
+\begin{solution}
+نفرض طول المستطيل $x$ ($x > 0$) فيكون عرضه $\dfrac{1}{3}x$.
+\begin{align*}
+2\left(x + \frac{1}{3}x\right) &= 160 \implies \frac{8}{3}x = 160\\
+\implies x &= 160 \times \frac{3}{8} = 60\text{ cm}
+\end{align*}
+العرض هو $\dfrac{1}{3}\times 60 = 20\text{ cm}$. إذن طول المستطيل $60\text{ cm}$ وعرضه $20\text{ cm}$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][حلّ معادلتين وبُعدا حقل مستطيل]
+\begin{questions}
+\item حلّ المعادلتين: $2x - 1 = 5x$ \quad و \quad $x^2 - 9 = (x - 1)^2$.
+\item حقل مستطيل الشكل مساحته $250\text{ m}^2$ وعرضه خُمْسي طوله.
+\begin{itemize}
+\item أوجد بُعدي هذا المستطيل.
+\end{itemize}
+\end{questions}
+\begin{solution}
+\khatwa{1. حلّ المعادلتين}
+\begin{itemize}
+\item $2x - 1 = 5x \implies -3x = 1$؛ أي $x = -\dfrac{1}{3}$.
+\item $x^2 - 9 = x^2 - 2x + 1 \implies 2x = 10$؛ أي $x = 5$.
+\end{itemize}
+\khatwa{2. إيجاد بُعدي الحقل المستطيل}
+نفرض طول الحقل $x$ ($x > 0$) فيكون عرضه $\dfrac{2}{5}x$. المساحة تساوي $250\text{ m}^2$:
+\begin{align*}
+x \times \frac{2}{5}x &= 250 \implies \frac{2}{5}x^2 = 250\\
+\implies x^2 &= 250 \times \frac{5}{2} = 625
+\end{align*}
+بما أنّ $x > 0$: $x = \sqrt{625} = 25\text{ m}$، والعرض هو $\dfrac{2}{5}\times 25 = 10\text{ m}$.\par
+إذن بُعدا الحقل هما: الطول $25\text{ m}$ والعرض $10\text{ m}$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تعداد متوسطة (ترييض مشكلة)]
+تستقبل متوسطة $528$ شخصاً (تلاميذ وتلميذات وأساتذة)؛ إذا كان عدد التلميذات $\dfrac{2}{3}$ من عدد التلاميذ وعدد الأساتذة $\dfrac{1}{6}$ من عدد التلاميذ، أوجد عدد التلاميذ وعدد التلميذات وعدد الأساتذة؟
+\begin{solution}
+نفرض عدد التلاميذ الذكور $x$: فيكون عدد التلميذات $\dfrac{2}{3}x$ وعدد الأساتذة $\dfrac{1}{6}x$.
+\begin{align*}
+x + \frac{2}{3}x + \frac{1}{6}x &= 528 \implies \frac{11}{6}x = 528\\
+\implies x &= \frac{528 \times 6}{11} = 48 \times 6 = 288
+\end{align*}
+\begin{itemize}
+\item عدد التلاميذ: $288$
+\item عدد التلميذات: $\dfrac{2}{3}\times 288 = 192$
+\item عدد الأساتذة: $\dfrac{1}{6}\times 288 = 48$
+\end{itemize}
+\tahaqquq{$288 + 192 + 48 = 528$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][التحقّق والمعادلة في مثلث قائم]
+\begin{questions}
+\item بيّن أنّ: $2(x - 6)(x + 8) = 2x^2 + 4x - 96$.
+\item مثلث أطوال أضلاعه: $10$ ؛ $x + 2$ ؛ $x$.
+\begin{itemize}
+\item عيّن العدد $x$ علماً أنّ المثلث قائم ووتره $10\text{ cm}$.
+\end{itemize}
+\end{questions}
+\begin{solution}
+\khatwa{1. التحقّق بالنشر}
+\begin{align*}
+2(x - 6)(x + 8) &= 2(x^2 + 2x - 48)\\
+                &= 2x^2 + 4x - 96
+\end{align*}
+\khatwa{2. تعيين العدد $x$ بخاصية فيثاغورس}
+بما أنّ الوتر هو $10\text{ cm}$، فحسب خاصية فيثاغورس:
+\begin{align*}
+x^2 + (x + 2)^2 &= 10^2\\
+2x^2 + 4x + 4 &= 100 \implies 2x^2 + 4x - 96 = 0
+\end{align*}
+بتعويض نتيجة السؤال (1):
+\begin{gather*}
+2(x - 6)(x + 8) = 0\\
+x - 6 = 0 \text{ أو } x + 8 = 0 \implies x = 6 \text{ أو } x = -8
+\end{gather*}
+بما أنّ $x$ طول ضلع ($x > 0$) نرفض $-8$، إذن: $x = 6\text{ cm}$.
+\tahaqquq{أطوال المثلث هي $6\text{ cm}$ و $8\text{ cm}$ و $10\text{ cm}$، وفعلاً $6^2 + 8^2 = 36 + 64 = 100 = 10^2$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][مسألة الأعمار]
+يبلغ عمر أب $43$ سنة وعمرا ابنيه $4$ و $7$ سنوات، بعد كم سنة يكون عمر الأب ضعف مجموع عمري ابنيه؟
+\begin{solution}
+\fakh{بعد مرور $x$ سنة، يزداد عمر الأب بـ $x$ ويزداد عمر \textbf{كلّ واحد} من الابنين بـ $x$ أيضاً (أي المجموع يزداد بـ $2x$ وليس $x$)!}
+نفرض $x$ عدد السنوات المطلوبة ($x > 0$):
+\[
+43 + x = 2[(4 + x) + (7 + x)]
+\]
+\begin{align*}
+43 + x &= 2(11 + 2x) = 22 + 4x\\
+43 - 22 &= 4x - x \implies 21 = 3x\\
+\implies x = 7\text{ سنوات}
+\end{align*}
+\tahaqquq{بعد $7$ سنوات يصبح عمر الأب $50$ سنة، وعمرا ابنيه $11$ و $14$ سنة ومجموعهما $25$ سنة؛ وفعلاً $50 = 2 \times 25$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][حلّ متراجحات وتمثيلها بيانياً]
+حلّ المتراجحات الآتية ومثّل حلول كلّ منها بيانياً:
+\begin{gather*}
+5x + 4 \le x - 1 \quad\text{؛}\quad \frac{x + 1}{2} \le \frac{5x + 1}{3}\\
+6x + \sqrt{3} > x + 2 \quad\text{؛}\quad -3x - 1 > x + 8
+\end{gather*}
+\begin{solution}
+\khatwa{1. المتراجحة الأولى: $5x + 4 \le x - 1$}
+\[
+5x - x \le -1 - 4 \implies 4x \le -5 \implies x \le -\dfrac{5}{4}
+\]
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.72,line cap=round]
+  \draw[<-,ramiRed,line width=1.9pt] (-3.6,0)--(-1.25,0);
+  \draw[ramiNavy!75,line width=1.1pt] (-1.25,0)--(2.6,0);
+  \foreach \x in {-3,-2,-1,0,1,2} {\draw[ramiGray] (\x,0.1)--(\x,-0.1) node[below,font=\scriptsize] {$\x$};}
+  \draw[ramiRed,line width=1.6pt] (-1.40,0.22)--(-1.25,0.22)--(-1.25,-0.22)--(-1.40,-0.22);
+  \draw[ramiRed,densely dashed,thin] (-1.25,-0.22)--(-1.25,-0.55);
+  \node[below,font=\scriptsize\bfseries,ramiRed] at (-1.25,-0.52) {$-\frac{5}{4}$};
+  \node[above,font=\scriptsize\bfseries,ramiRed] at (-2.4,0.22) {\RL{الحلول}};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+
+\khatwa{2. المتراجحة الثانية: $\dfrac{x + 1}{2} \le \dfrac{5x + 1}{3}$}
+نضرب الطرفين في $6 > 0$ (نحافظ على الاتجاه):
+\begin{align*}
+3(x + 1) &\le 2(5x + 1) \implies 3x + 3 \le 10x + 2\\
+-7x &\le -1 \implies x \ge \dfrac{1}{7}
+\end{align*}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.72,line cap=round]
+  \draw[ramiNavy!75,line width=1.1pt] (-2.6,0)--(0.143,0);
+  \draw[->,ramiRed,line width=1.9pt] (0.143,0)--(3.6,0);
+  \foreach \x in {-2,-1,0,1,2,3} {\draw[ramiGray] (\x,0.1)--(\x,-0.1) node[below,font=\scriptsize] {$\x$};}
+  \draw[ramiRed,line width=1.6pt] (0.293,0.22)--(0.143,0.22)--(0.143,-0.22)--(0.293,-0.22);
+  \draw[ramiRed,densely dashed,thin] (0.143,-0.22)--(0.38,-0.55);
+  \node[below,font=\scriptsize\bfseries,ramiRed] at (0.45,-0.52) {$\frac{1}{7}$};
+  \node[above,font=\scriptsize\bfseries,ramiRed] at (1.9,0.22) {\RL{الحلول}};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+
+\khatwa{3. المتراجحة الثالثة: $6x + \sqrt{3} > x + 2$}
+\begin{align*}
+6x - x &> 2 - \sqrt{3} \implies 5x > 2 - \sqrt{3}\\
+&\implies x > \dfrac{2 - \sqrt{3}}{5}
+\end{align*}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.72,line cap=round]
+  \draw[ramiNavy!75,line width=1.1pt] (-2.6,0)--(0.054,0);
+  \draw[->,ramiRed,line width=1.9pt] (0.054,0)--(3.6,0);
+  \foreach \x in {-2,-1,0,1,2,3} {\draw[ramiGray] (\x,0.1)--(\x,-0.1) node[below,font=\scriptsize] {$\x$};}
+  \draw[ramiNavy,line width=1.5pt] (-0.096,0.22)--(0.054,0.22)--(0.054,-0.22)--(-0.096,-0.22);
+  \draw[ramiNavy,densely dashed,thin] (0.054,-0.22)--(0.45,-0.55);
+  \node[below,font=\scriptsize\bfseries,ramiNavy] at (0.55,-0.52) {$\frac{2-\sqrt{3}}{5}$};
+  \node[above,font=\scriptsize\bfseries,ramiRed] at (1.9,0.22) {\RL{الحلول}};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+
+\khatwa{4. المتراجحة الرابعة: $-3x - 1 > x + 8$}
+\[
+-3x - x > 8 + 1 \implies -4x > 9 \implies x < -\dfrac{9}{4}
+\]
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.72,line cap=round]
+  \draw[<-,ramiRed,line width=1.9pt] (-4.5,0)--(-2.25,0);
+  \draw[ramiNavy!75,line width=1.1pt] (-2.25,0)--(1.6,0);
+  \foreach \x in {-4,-3,-2,-1,0,1} {\draw[ramiGray] (\x,0.1)--(\x,-0.1) node[below,font=\scriptsize] {$\x$};}
+  \draw[ramiNavy,line width=1.5pt] (-2.10,0.22)--(-2.25,0.22)--(-2.25,-0.22)--(-2.10,-0.22);
+  \draw[ramiNavy,densely dashed,thin] (-2.25,-0.22)--(-2.25,-0.55);
+  \node[below,font=\scriptsize\bfseries,ramiNavy] at (-2.25,-0.52) {$-\frac{9}{4}$};
+  \node[above,font=\scriptsize\bfseries,ramiRed] at (-3.4,0.22) {\RL{الحلول}};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][اختبار حلول متراجحة بالتعويض]
+تحقّق من أنّ الأعداد $5$ ؛ $-1$ ؛ $0$ هي حلول للمتراجحات التالية:
+\[
+2x - 1 \le 3x + 5 \qquad\text{؛}\qquad 4(2x + 7) \ge x
+\]
+\begin{solution}
+\begin{itemize}
+\item \textbf{المتراجحة $2x - 1 \le 3x + 5$:}
+\begin{itemize}
+\item من أجل $x = 0$: $2(0)-1 = -1$ و $3(0)+5 = 5$؛ وبما أنّ $-1 \le 5$ فـ $0$ حلّ للمتراجحة.
+\item من أجل $x = -1$: $2(-1)-1 = -3$ و $3(-1)+5 = 2$؛ وبما أنّ $-3 \le 2$ فـ $-1$ حلّ للمتراجحة.
+\item من أجل $x = 5$: $2(5)-1 = 9$ و $3(5)+5 = 20$؛ وبما أنّ $9 \le 20$ فـ $5$ حلّ للمتراجحة.
+\end{itemize}
+\item \textbf{المتراجحة $4(2x + 7) \ge x$:}
+\begin{itemize}
+\item من أجل $x = 0$: $4(0 + 7) = 28 \ge 0$ $\implies$ $0$ حلّ للمتراجحة.
+\item من أجل $x = -1$: $4(-2 + 7) = 20 \ge -1$ $\implies$ $-1$ حلّ للمتراجحة.
+\item من أجل $x = 5$: $4(10 + 7) = 68 \ge 5$ $\implies$ $5$ حلّ للمتراجحة.
+\end{itemize}
+\end{itemize}
+إذن الأعداد $0$ و $-1$ و $5$ حلول لكلتا المتراجحتين.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][ترييض متراجحة (محيط مستطيل)]
+مستطيل بعداه $7\text{ cm}$ و $16\text{ cm}$. ما هو العدد $x$ المعبَّر عنه بالسنتيمتر الذي يمكن إضافته إلى طوله وعرضه بحيث لا يتجاوز محيطه $86\text{ cm}$؟
+\begin{solution}
+بعد إضافة $x$ ($x > 0$ أو $x \ge 0$)، يصبح البعدان $(7 + x)$ و $(16 + x)$. الشرط «لا يتجاوز $86$» يُترجم بالرمز $\le$:
+\begin{align*}
+2[(7 + x) + (16 + x)] &\le 86\\
+2(2x + 23) &\le 86 \implies 4x + 46 \le 86\\
+4x &\le 40 \implies x \le 10
+\end{align*}
+إذن يمكن إضافة أي عدد $x$ يحقّق: $0 < x \le 10\text{ cm}$ (أو $x \le 10\text{ cm}$ مع $x \ge 0$).
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][حصر طول ضلع بحصر المساحة]
+$ABC$ مثلث قائم في $A$ بحيث $AB = 16\text{ cm}$.
+\begin{itemize}
+\item عيّن حصراً لطول الضلع $[AC]$ بحيث تكون مساحته تساوي على الأكثر $72\text{ cm}^2$ وعلى الأقلّ $48\text{ cm}^2$.
+\end{itemize}
+\begin{solution}
+مساحة المثلث القائم $ABC$ هي $S = \dfrac{AB \times AC}{2} = \dfrac{16 \times AC}{2} = 8\,AC$.\par
+«على الأقلّ $48$ وعلى الأكثر $72$» يعني $48 \le S \le 72$:
+\[
+48 \le 8\,AC \le 72 \xrightarrow{\div 8} 6\text{ cm} \le AC \le 9\text{ cm}
+\]
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][متراجحة تؤول إلى الدرجة الأولى]
+لتكن العبارة $A$ حيث: $A = (2x - 1)^2 - 4$.
+\begin{itemize}
+\item حلّ المتراجحة $A \ge 4x^2$ ومثّل الحلول بيانياً.
+\end{itemize}
+\begin{solution}
+ننشر $A$ أوّلاً: $A = (4x^2 - 4x + 1) - 4 = 4x^2 - 4x - 3$.\par
+نحلّ المتراجحة:
+\begin{align*}
+4x^2 - 4x - 3 &\ge 4x^2 \implies -4x - 3 \ge 0\\
+-4x &\ge 3 \implies x \le -\dfrac{3}{4}
+\end{align*}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.72,line cap=round]
+  \draw[<-,ramiRed,line width=1.9pt] (-3.6,0)--(-0.75,0);
+  \draw[ramiNavy!75,line width=1.1pt] (-0.75,0)--(2.6,0);
+  \foreach \x in {-3,-2,-1,0,1,2} {\draw[ramiGray] (\x,0.1)--(\x,-0.1) node[below,font=\scriptsize] {$\x$};}
+  \draw[ramiRed,line width=1.6pt] (-0.90,0.22)--(-0.75,0.22)--(-0.75,-0.22)--(-0.90,-0.22);
+  \draw[ramiRed,densely dashed,thin] (-0.75,-0.22)--(-0.55,-0.55);
+  \node[below,font=\scriptsize\bfseries,ramiRed] at (-0.50,-0.52) {$-\frac{3}{4}$};
+  \node[above,font=\scriptsize\bfseries,ramiRed] at (-2.2,0.22) {\RL{الحلول}};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][التحليل والمعادلة والمتراجحة]
+لتكن العبارة $E$ حيث: $E = (9x^2 - 1) + 6x^2 + 7x - 3$.
+\begin{questions}
+\item تحقّق أنّ: $(3x - 1)(2x + 3) = 6x^2 + 7x - 3$.
+\item حلّل العبارة $9x^2 - 1$.
+\item حلّل العبارة $E$ إلى جداء عاملين من الدرجة الأولى.
+\item حلّ المعادلة: $E = 0$.
+\item حلّ المتراجحة: $E \ge 3(5x^2 + 1)$، ثمّ مثّل مجموعة حلولها بيانياً.
+\end{questions}
+\begin{solution}
+\khatwa{1. التحقّق بالنشر}
+\begin{align*}
+(3x - 1)(2x + 3) &= 6x^2 + 9x - 2x - 3\\
+                 &= 6x^2 + 7x - 3
+\end{align*}
+\khatwa{2. تحليل $9x^2 - 1$}
+\[
+9x^2 - 1 = (3x)^2 - 1^2 = (3x - 1)(3x + 1)
+\]
+\khatwa{3. تحليل العبارة $E$}
+\begin{align*}
+E &= (3x - 1)(3x + 1) + (3x - 1)(2x + 3)\\
+  &= (3x - 1)[(3x + 1) + (2x + 3)]\\
+  &= (3x - 1)(5x + 4)
+\end{align*}
+\khatwa{4. حلّ المعادلة $E = 0$}
+\begin{gather*}
+(3x - 1)(5x + 4) = 0\\
+3x - 1 = 0 \text{ أو } 5x + 4 = 0\\
+\implies x = \dfrac{1}{3} \text{ أو } x = -\dfrac{4}{5}
+\end{gather*}
+\khatwa{5. حلّ المتراجحة $E \ge 3(5x^2 + 1)$ والتمثيل البياني}
+ننشر $E = 15x^2 + 7x - 4$:
+\begin{align*}
+15x^2 + 7x - 4 &\ge 15x^2 + 3 \implies 7x \ge 7\\
+&\implies x \ge 1
+\end{align*}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.72,line cap=round]
+  \draw[ramiNavy!75,line width=1.1pt] (-2.6,0)--(1,0);
+  \draw[->,ramiRed,line width=1.9pt] (1,0)--(4.6,0);
+  \foreach \x in {-2,-1,0,2,3,4} {\draw[ramiGray] (\x,0.1)--(\x,-0.1) node[below,font=\scriptsize] {$\x$};}
+  \draw[ramiRed,line width=1.6pt] (1.15,0.22)--(1,0.22)--(1,-0.22)--(1.15,-0.22);
+  \node[below,font=\scriptsize\bfseries,ramiRed] at (1,-0.12) {$1$};
+  \node[above,font=\scriptsize\bfseries,ramiRed] at (2.8,0.22) {\RL{الحلول}};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][التقريب والمتراجحة والتحليل (BEM 2013)]
+\begin{questions}
+\item لتكن العبارة: $A = 3x - 5$ حيث $x$ عدد حقيقي.
+\begin{harfs}
+\item احسب القيمة المقرّبة إلى $10^{-2}$ بالنقصان للعدد $A$ من أجل $x = \sqrt{2}$.
+\item حلّ المتراجحة $A \ge 0$، ثمّ مثّل مجموعة حلولها بيانياً.
+\end{harfs}
+\item \begin{harfs}
+\item انشر ثمّ بسّط العبارة $B$ حيث: $B = (3x - 5)^2 + 9x^2 - 25$.
+\item استنتج أنّ: $B = 6x(3x - 5)$.
+\item حلّ المعادلة: $B = 0$.
+\end{harfs}
+\end{questions}
+\begin{solution}
+\khatwa{1. أ) القيمة المقرّبة إلى $10^{-2}$ بالنقصان}
+من أجل $x = \sqrt{2} \approx 1{,}41421$:
+\begin{align*}
+A &= 3\sqrt{2} - 5 \approx 3 \times 1{,}41421 - 5\\
+  &= 4{,}24264 - 5 = -0{,}75736\dots
+\end{align*}
+إذن القيمة المقرّبة إلى $10^{-2}$ بالنقصان للعدد $A$ هي: $-0{,}76$.
+\begin{masyada}[تقريب عدد سالب بالنقصان!]
+لأنّ العدد سالب، فإنّ $-0{,}76 < -0{,}75736 < -0{,}75$! لذلك فالقيمة $-0{,}75$ هي تقريب \textbf{بالزيادة} وليس بالنقصان، أمّا التقريب الصحيح \textbf{بالنقصان} إلى $10^{-2}$ فهو $-0{,}76$.
+\end{masyada}
+\khatwa{1. ب) حلّ المتراجحة $A \ge 0$ والتمثيل البياني}
+\[
+3x - 5 \ge 0 \implies 3x \ge 5 \implies x \ge \dfrac{5}{3}
+\]
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.72,line cap=round]
+  \draw[ramiNavy!75,line width=1.1pt] (-1.6,0)--(1.667,0);
+  \draw[->,ramiRed,line width=1.9pt] (1.667,0)--(4.6,0);
+  \foreach \x in {-1,0,1,2,3,4} {\draw[ramiGray] (\x,0.1)--(\x,-0.1) node[below,font=\scriptsize] {$\x$};}
+  \draw[ramiRed,line width=1.6pt] (1.817,0.22)--(1.667,0.22)--(1.667,-0.22)--(1.817,-0.22);
+  \draw[ramiRed,densely dashed,thin] (1.667,-0.22)--(1.667,-0.55);
+  \node[below,font=\scriptsize\bfseries,ramiRed] at (1.667,-0.52) {$\frac{5}{3}$};
+  \node[above,font=\scriptsize\bfseries,ramiRed] at (3.2,0.22) {\RL{الحلول}};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\khatwa{2. أ) نشر وتبسيط $B$}
+\[
+B = (9x^2 - 30x + 25) + 9x^2 - 25 = 18x^2 - 30x
+\]
+\khatwa{2. ب) استنتاج أنّ $B = 6x(3x - 5)$}
+باستخراج العامل المشترك $6x$: $B = 6x(3x) - 6x(5) = 6x(3x - 5)$.
+\khatwa{2. ج) حلّ المعادلة $B = 0$}
+\begin{gather*}
+6x(3x - 5) = 0 \implies 6x = 0 \text{ أو } 3x - 5 = 0\\
+\implies x = 0 \text{ أو } x = \dfrac{5}{3}
+\end{gather*}
+\end{solution}
+\end{exercice}
+
+\souspartie{ثانياً: الوضعيات الإدماجية}
+
+\begin{exercice}[][تسييج وتقسيم شبه منحرف]
+\textbf{الجزء الأول:}\par
+تملك عائلة قطعة أرض على شكل شبه منحرف كما هو مبيّن في الشكل:
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.82,line cap=round,line join=round]
+  \coordinate (D) at (0,0);
+  \coordinate (H) at (3.0,0);
+  \coordinate (C) at (4.8,0);
+  \coordinate (A) at (0,3.6);
+  \coordinate (B) at (3.0,3.6);
+  \fill[ramiGold!32] (A)--(B)--(H)--(D)--cycle;
+  \fill[ramiBlue!24] (B)--(C)--(H)--cycle;
+  \draw[ramiNavy,thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[ramiNavy,thick] (B)--(H);
+  \rRight{B}{A}{D} \rRight{A}{D}{H} \rRight{B}{H}{D} \rRight{B}{H}{C}
+  \node[above left,font=\footnotesize\bfseries] at (A) {$A$};
+  \node[above right,font=\footnotesize\bfseries] at (B) {$B$};
+  \node[below right,font=\footnotesize\bfseries] at (C) {$C$};
+  \node[below left,font=\footnotesize\bfseries] at (D) {$D$};
+  \node[below,font=\footnotesize\bfseries] at (H) {$H$};
+  \node[circle,draw=ramiNavy,fill=white,inner sep=1.1pt,font=\scriptsize\bfseries,text=ramiNavy] at (1.5,1.8) {1};
+  \node[circle,draw=ramiNavy,fill=white,inner sep=1.1pt,font=\scriptsize\bfseries,text=ramiNavy] at (3.65,1.15) {2};
+  \draw[ramiRed,<->,thick] (-0.55,0)--(-0.55,3.6) node[midway,left,font=\scriptsize\bfseries] {$20\text{ m}$};
+  \draw[ramiRed,<->,thick] (0,4.05)--(3.0,4.05) node[midway,above,font=\scriptsize\bfseries] {$15\text{ m}$};
+  \draw[ramiRed,<->,thick] (0,-0.5)--(4.8,-0.5) node[midway,below,font=\scriptsize\bfseries] {$24\text{ m}$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{questions}
+\item بيّن أنّ مساحة القطعة تساوي $390\text{ m}^2$.
+\item احسب الطول $BC$ (بالتدوير إلى الوحدة).
+\end{questions}
+\textbf{الجزء الثاني:}\par
+لدى هذه العائلة $80\text{ m}$ من السلك لتسييج هذه القطعة.
+\begin{questions}
+\item هل هذا السلك كافٍ لتسييجها؟ علّل.
+\item لو تركت العائلة باباً عرضه $1\text{ m}$ فهل يكفي السلك؟
+\item إذا كان $AB = x$: احسب مساحة القطعة \textbf{(1)} و \textbf{(2)} بدلالة $x$.
+\item عيّن العدد $x$ لكي تكون المساحتان متساويتين.
+\item عيّن قيم $x$ التي يكون من أجلها سُبع مساحة القطعة $ABHD$ أقلّ من مساحة $BCH$.
+\end{questions}
+\begin{solution}
+\khatwa{الجزء الأول}
+\begin{enumerate}
+\item \textbf{مساحة شبه المنحرف $ABCD$:}
+\begin{align*}
+S_{ABCD} &= \frac{(AB + DC) \times AD}{2}\\
+         &= \frac{(15 + 24) \times 20}{2} = 390\text{ m}^2
+\end{align*}
+\item \textbf{حساب الطول $BC$:} لدينا $ABHD$ مستطيل، إذن $DH = AB = 15\text{ m}$ و $BH = AD = 20\text{ m}$، ومنه:
+\[
+HC = DC - DH = 24 - 15 = 9\text{ m}
+\]
+في المثلث $BHC$ القائم في $H$، حسب خاصية فيثاغورس:
+\begin{align*}
+BC^2 &= BH^2 + HC^2 = 20^2 + 9^2 = 481\\
+BC &= \sqrt{481} \approx 21{,}93\text{ m} \approx 22\text{ m}
+\end{align*}
+\end{enumerate}
+\khatwa{الجزء الثاني}
+\begin{enumerate}
+\item \textbf{كفاية السلك:} محيط القطعة $P = 15 + 22 + 24 + 20 = 81\text{ m}$ (وبدون تدوير $80{,}93\text{ m}$).\par
+بما أنّ $81 > 80$، فإنّ \colorbox{bxsol!15}{\textbf{السلك غير كافٍ}}.
+\item \textbf{بترك باب عرضه $1\text{ m}$:} طول السلك اللازم يصبح $81 - 1 = 80\text{ m}$ (أو $79{,}93\text{ m}$).\par
+بما أنّ $80 \le 80$، فإنّ \colorbox{bxsol!15}{\textbf{السلك يكفي}} عندئذٍ.
+\item \textbf{المساحتان بدلالة $x$ ($0 < x < 24$):}
+\begin{itemize}
+\item مساحة المستطيل \textbf{(1)}: $S_1 = AB \times AD$، ومنه $S_1 = 20x$.
+\item مساحة المثلث \textbf{(2)} ($HC = 24 - x$): $S_2 = \dfrac{20(24 - x)}{2} = 10(24 - x)$؛ أي $240 - 10x$.
+\end{itemize}
+\item \textbf{تساوي المساحتين:}
+\begin{align*}
+S_1 &= S_2 \implies 20x = 240 - 10x\\
+30x &= 240 \implies x = 8\text{ m}
+\end{align*}
+\item \textbf{حلّ المتراجحة $\dfrac{1}{7}S_1 < S_2$:}
+\begin{align*}
+\frac{20}{7}x &< 240 - 10x \implies 20x < 1680 - 70x\\
+90x &< 1680 \implies x < \frac{56}{3} \approx 18{,}67\text{ m}
+\end{align*}
+مع شرط الطول $x > 0$، تكون القيم المقبولة هي: $0 < x < \dfrac{56}{3}\text{ m}$.
+\end{enumerate}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][التمدّد الحراري لصفيحة مربّعة]
+صفيحة مربّعة الشكل تعرّضت للحرارة، فتمدّدت طولاً بمقدار $3\text{ cm}$ وعرضاً بمقدار $1\text{ cm}$، ونتيجة لذلك زادت مساحتها بمقدار $23\text{ cm}^2$.
+\begin{itemize}
+\item أوجد بُعدي الصفيحة قبل هذا التغيير وبعده.
+\end{itemize}
+\begin{solution}
+نفرض أنّ طول ضلع الصفيحة المربّعة قبل التمدّد هو $x$ ($x > 0$ بالسنتيمتر).
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.78,line cap=round]
+  \fill[ramiBlue!14] (0,0) rectangle (2.2,2.2);
+  \fill[ramiOrange!18] (2.2,0) rectangle (3.9,2.2) (0,2.2) rectangle (3.9,2.85);
+  \draw[ramiNavy,thick] (0,0) rectangle (2.2,2.2);
+  \draw[ramiRed,dashed,thick] (0,0) rectangle (3.9,2.85);
+  \node[font=\scriptsize\bfseries,ramiNavy] at (1.1,1.1) {$x^2$};
+  \node[below,font=\scriptsize\bfseries] at (1.1,0) {$x$};
+  \node[below,font=\scriptsize\bfseries,ramiRed] at (3.05,0) {$3$};
+  \node[left,font=\scriptsize\bfseries] at (0,1.1) {$x$};
+  \node[left,font=\scriptsize\bfseries,ramiRed] at (0,2.52) {$1$};
+  \node[font=\scriptsize\bfseries,ramiOrange!85!black] at (3.05,1.1) {$+23\text{ cm}^2$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+المساحة قبل التمدّد هي $x^2$، وبعد التمدّد تصبح مستطيلاً بُعداه $(x + 3)$ و $(x + 1)$، ومنه:
+\[
+(x + 3)(x + 1) = x^2 + 23
+\]
+\begin{align*}
+x^2 + 4x + 3 &= x^2 + 23 \implies 4x + 3 = 23\\
+4x &= 20 \implies x = 5\text{ cm}
+\end{align*}
+\begin{itemize}
+\item \textbf{قبل التغيير:} مربّع طول ضلعه $5\text{ cm}$.
+\item \textbf{بعد التغيير:} مستطيل طوله $5 + 3 = 8\text{ cm}$ وعرضه $5 + 1 = 6\text{ cm}$.
+\end{itemize}
+\tahaqquq{$8 \times 6 - 5^2 = 48 - 25 = 23\text{ cm}^2$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][حصر عرض قطعة أرض مستطيلة]
+يملك أمجد أرضاً، يريد أن يستغلّ قطعة منها مستطيلة الشكل للزراعة حيث يكون طولها $300\text{ m}$ وعرضها لم يقرّره بعد.\par
+يودّ أمجد أن يكون محيط هذه القطعة أقلّ من $1000\text{ m}$ وأن تزيد مساحتها عن $9000\text{ m}^2$.
+\begin{questions}
+\item عبّر عن ذلك بمتراجحتين.
+\item حلّ المتراجحتين.
+\item استنتج حصراً لعرض القطعة.
+\end{questions}
+\begin{solution}
+نفرض عرض القطعة المستطيلة $x$ (بالمتر، حيث $x > 0$).
+\khatwa{1. التعبير بمتراجحتين}
+\[
+2(300 + x) < 1000 \qquad\text{و}\qquad 300x > 9000
+\]
+\khatwa{2. حلّ المتراجحتين}
+\begin{itemize}
+\item $2(300 + x) < 1000 \implies 2x < 400$؛ أي $x < 200$.
+\item $300x > 9000 \implies x > \dfrac{9000}{300}$؛ أي $x > 30$.
+\end{itemize}
+\khatwa{3. حصر عرض القطعة}
+بالربط بين الحلّين: $30\text{ m} < x < 200\text{ m}$ (وكلّ قيمة في هذا المجال أصغر فعلاً من الطول $300\text{ m}$).
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تبليط أرضية قاعة حفلات (BEM 2010)]
+يمثّل الشكل أرضية قاعة حفلات مكوّنة من مربّع ومستطيل ونصف قرص.\par
+طول قطر المستطيل يزيد عن طول قطر المربّع بـ $2\text{ m}$ ومجموع طوليهما $28\text{ m}$.\par
+يريد صاحبها تبليطها ببلاط سعر المتر المربّع الواحد $800$ دينار.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.68,line cap=round,line join=round]
+  % نصف القرص السفلي
+  \fill[ramiBlue!28] (0,0) -- (4,0) arc (0:-180:2) -- cycle;
+  \draw[ramiNavy,thick] (0,0) -- (4,0) arc (0:-180:2) -- cycle;
+  % المستطيل الأوسط
+  \fill[ramiGold!36] (0,0) rectangle (4,3);
+  \draw[ramiNavy,thick] (0,0) rectangle (4,3);
+  \draw[ramiNavy,thick] (0,0) -- (4,3);
+  \coordinate (rrP1_1) at (0,0); \coordinate (rrP1_2) at (4,0); \coordinate (rrP1_3) at (4,3); \rRight{rrP1_1}{rrP1_2}{rrP1_3}
+  \draw[ramiRed,thick] (0,0) ++(0:0.75) arc (0:36.87:0.75);
+  \node[font=\scriptsize\bfseries,ramiRed] at (1.0,0.34) {$\alpha$};
+  \draw[ramiRed,line width=0.9pt] ($ (0,0)!0.5!(0,3)!0.12cm!90:(0,3) $) -- ($ (0,0)!0.5!(0,3)!0.12cm!-90:(0,3) $); \draw[ramiRed,line width=0.9pt] ($ (4,0)!0.5!(4,3)!0.12cm!90:(4,3) $) -- ($ (4,0)!0.5!(4,3)!0.12cm!-90:(4,3) $);
+  % المربع العلوي
+  \fill[ramiGreen!28] (0.75,3) rectangle (3.25,5.5);
+  \draw[ramiNavy,thick] (0.75,3) rectangle (3.25,5.5);
+  \draw[ramiNavy,thick] (0.75,3) -- (3.25,5.5);
+  \coordinate (rrP2_1) at (0.75,3); \coordinate (rrP2_2) at (3.25,3); \coordinate (rrP2_3) at (3.25,5.5); \rRight{rrP2_1}{rrP2_2}{rrP2_3}
+  \draw[ramiRed,line width=0.8pt] (0.63,4.2)--(0.87,4.2) (0.63,4.3)--(0.87,4.3);
+  \draw[ramiRed,line width=0.8pt] (3.13,4.2)--(3.37,4.2) (3.13,4.3)--(3.37,4.3);
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{questions}
+\item احسب طول قطر المربّع.
+\item احسب طول وعرض المستطيل علماً أنّ: $\cos\alpha = 0{,}8$.
+\item احسب السعر الإجمالي للبلاط.
+\end{questions}
+\begin{solution}
+\begin{nasiha}[منهجية الوضعية المركّبة]
+قسّم الشكل المركّب إلى أشكاله البسيطة الثلاثة (مربّع + مستطيل + نصف قرص)، واكتب الوحدة عند كلّ نتيجة نهائية ($\text{m}$ للأطوال، $\text{m}^2$ للمساحات، $\text{DA}$ للتكلفة).
+\end{nasiha}
+\khatwa{1. حساب طول قطر المربّع}
+نفرض طول قطر المربّع $d$ ($d > 0$)، فيكون طول قطر المستطيل $d + 2$:
+\[
+d + (d + 2) = 28 \implies 2d = 26 \implies d = 13\text{ m}
+\]
+ومنه طول قطر المستطيل هو $13 + 2 = 15\text{ m}$.
+\khatwa{2. حساب طول المستطيل $L$ وعرضه $\ell$}
+في المثلث القائم الذي وتره قطر المستطيل ($15\text{ m}$) وضلعه المجاور للزاوية $\alpha$ هو الطول $L$:
+\[
+\cos\alpha = \frac{L}{15} \implies L = 15 \times 0{,}8 = 12\text{ m}
+\]
+بتطبيق خاصية فيثاغورس في نفس المثلث القائم:
+\[
+\ell^2 = 15^2 - 12^2 = 81 \implies \ell = \sqrt{81} = 9\text{ m}
+\]
+\khatwa{3. حساب المساحة الكلّية والسعر الإجمالي للبلاط}
+\limadha{لإيجاد مساحة المربّع من قطره $d = 13\text{ m}$ دون جذور تقريبية، نطبّق فيثاغورس $c^2 + c^2 = d^2 \implies S_1 = c^2 = \frac{d^2}{2}$ مباشرةً!}
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item \textbf{مساحة المربّع:} $2c^2 = 13^2 = 169$، إذن $S_1 = \frac{169}{2} = 84{,}5\,\mathrm{m}^2$.
+\item \textbf{مساحة المستطيل:} $S_2 = L \times \ell = 12 \times 9 = 108\,\mathrm{m}^2$.
+\item \textbf{مساحة نصف القرص:} قطره $12\text{ m}$ فنصف قطره $R = 6\text{ m}$، وبأخذ $\pi \approx 3{,}14$:
+\[
+S_3 = \frac{\pi R^2}{2} \approx \frac{3{,}14 \times 36}{2} = 56{,}52\,\mathrm{m}^2
+\]
+\end{itemize}
+\begin{masyada}[مساحة نصف القرص!]
+انتبه لأمرين: (1) استعمل نصف القطر $R = 6\text{ m}$ وليس القطر $12\text{ m}$، (2) لا تنسَ القسمة على $2$ لأنّ الشكل \textbf{نصف} قرص!
+\end{masyada}
+\begin{itemize}[itemsep=1pt,topsep=1pt]
+\item \textbf{المساحة الكلّية:} $S = 84{,}5 + 108 + 56{,}52$؛ أي $249{,}02\,\mathrm{m}^2$.
+\item \textbf{السعر الإجمالي:} $249{,}02 \times 800 = 199\,216\text{ DA}$.
+\end{itemize}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

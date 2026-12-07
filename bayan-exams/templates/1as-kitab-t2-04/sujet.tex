@@ -1,0 +1,100 @@
+%% =====================================================================
+%%  مكتبة البيان للمواضيع — اختبار تجريبي للسنة الأولى ثانوي (الفصل الثاني)
+%%  المصدر: كتاب «البيان» للسنة الأولى ثانوي — الفصل الثاني، الموضوع التجريبي 4
+%%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+%%  غيّر اسم المؤسسة واسمك أدناه؛ والتصميم من خيارات \documentclass:
+%%    classique | couleur | cadre | colonnes | bac   (و \theme{HEX} للون)
+%% =====================================================================
+%% الحل المفصّل (بيئة hall) يظهر في التصحيح فقط، وكذلك علامات \nuqta.
+\documentclass[couleur]{bayan-exam}
+\theme[E9A93B]{2E7D4F}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{جذع مشترك علوم وتكنولوجيا}
+\duree{ساعتان}
+\titre{الاختبار التجريبي الرابع — الفصل الثاني}
+
+\begin{document}
+\entete
+
+\begin{exercice}[4][صحيح أم خطأ مع التعليل]
+أجب بصحيح أو خطأ مع التعليل:
+\begin{enumerate}
+\item من أجل كل عدد حقيقي $x$: $x^2-4x+5>0$. \nuqta{1}
+\item إذا كان $\cos x=\frac12$ فإن $x=\frac\pi3$. \nuqta{1}
+\item المستقيمان $y=3x+1$ و $6x-2y+5=0$ متوازيان تماماً. \nuqta{1}
+\item الشعاعان $\vec u\xy2{-3}$ و $\vec v\xy{-4}6$ غير مرتبطين خطياً. \nuqta{1}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[9][الأشعة والمستقيمات]
+المعلم متعامد ومتجانس. $A\xy{-1}1$ و $B\xy32$ و $C\xy15$.
+\begin{enumerate}
+\item احسب إحداثيي $\vect{AB}$ و $\vect{AC}$ والأطوال $AB$ و $AC$ و $BC$. هل المثلث قائم؟ \nuqta{1.5}
+\item عيّن إحداثيي مركز الثقل $G$ للمثلث $ABC$. \nuqta{1.5}
+\item ليكن $I$ منتصف $[BC]$. اكتب معادلة المتوسط $(AI)$ وتحقق أن $G$ ينتمي إليه. \nuqta{3}
+\item $D$ نقطة تحقق $\vect{AD}=\vect{AB}+\vect{AC}$. عيّن إحداثياتها وبيّن أن $A$ و $G$ و $D$ على استقامة واحدة. \nuqta{2}
+\item عيّن إحداثيي $A$ في المعلم $(G;\vi,\vj)$. \nuqta{1}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[7][المتراجحات والحل البياني]
+$g(x)=x^2-x-2$ و $h(x)=x-3$.
+\begin{enumerate}
+\item حلّل $g(x)$. \nuqta{1}
+\item ادرس إشارة $\dfrac{g(x)}{h(x)}$ ثم حل $\dfrac{g(x)}{h(x)}\ge0$. \nuqta{3}
+\item حل $g(x)=4$. \nuqta{1.5}
+\item استنتج حلول $g(x)\le4$ وفسّرها بيانياً. \nuqta{1.5}
+\end{enumerate}
+\end{exercice}
+
+\finsujet
+
+\begin{hall}[الحل المفصل للموضوع التجريبي الرابع]
+\khatwa{التمرين الأول (04 نقاط):}
+\begin{enumerate}
+\item \textbf{صحيح:} $x^2-4x+5=(x-2)^2+1\ge1>0$. \radarnuqta{1}
+\item \textbf{خطأ:} $x=-\frac\pi3$ يحقق $\cos x=\frac12$ أيضاً (مثال مضاد). \radarnuqta{1}
+\item \textbf{صحيح:} الثاني $y=3x+\frac52$: المعامل نفسه $3$ وترتيبتان مختلفتان. \radarnuqta{1}
+\item \textbf{خطأ:} $2\times6-(-4)(-3)=12-12=0$: مرتبطان ($\vec v=-2\vec u$). \radarnuqta{1}
+\end{enumerate}
+\khatwa{التمرين الثاني (09 نقاط):}
+\begin{enumerate}
+\item $\vect{AB}\xy41$ و $\vect{AC}\xy24$؛ $AB^2=17$ و $AC^2=20$ و $BC^2=4+9=13$. أطول الأضلاع $AC$ و $17+13=30\neq20$: ليس قائماً. \radarnuqta{1.5}
+\item $G\xy{\frac{-1+3+1}3}{\frac{1+2+5}3}=\xy1{\frac83}$. \radarnuqta{1.5}
+\item $I\xy2{\frac72}$. $m=\frac{\frac72-1}{2+1}=\frac56$ و $1=-\frac56+p$ فـ $p=\frac{11}6$: $(AI):\ y=\frac56x+\frac{11}6$. \radarnuqta{2} و $\frac56+\frac{11}6=\frac{16}6=\frac83$ فـ $G\in(AI)$. \radarnuqta{1}
+\item $D\xy{-1+4+2}{1+1+4}=\xy56$. $\vect{AG}\xy2{\frac53}$ و $\vect{AD}\xy65$: $2\times5-6\times\frac53=0$، فالنقط على استقامة واحدة. \radarnuqta{2}
+\item $X=-1-1=-2$ و $Y=1-\frac83=-\frac53$: $A\xy{-2}{-\frac53}$. \radarnuqta{1}
+\end{enumerate}
+\begin{masyada}
+في (1) نقارن مربع \emph{أطول} ضلع ($AC^2=20$) بمجموع الآخرين؛ ومقارنة غير ذلك لا تنال النقطة ولو كانت النتيجة صحيحة.
+\end{masyada}
+\khatwa{التمرين الثالث (07 نقاط):}
+% FIG:e04g
+\begin{center}\begin{LTR}\begin{tikzpicture}[font=\small,scale=0.5]
+  \rAxes{-3}{4}{-3}{6}
+  \draw[rline,ramiOrange] (-3,4)--(4,4); \draw[line width=4pt,ramiRed,opacity=0.5] (-2,0)--(3,0);
+  \begin{scope}\clip (-3,-3) rectangle (4,6);
+  \draw[rcurve,ramiNavy,domain=-2.6:3.6] plot (\x,{\x*\x-\x-2});
+  \end{scope}
+  \rPt[ramiRed]{-2,4}{above left}{} \rPt[ramiRed]{3,4}{above right}{}
+  \node[ramiNavy,rlabel] at (3.7,2.2) {$C_g$}; \node[ramiOrange,rlabel] at (-2.6,4.5) {$y=4$};
+\end{tikzpicture}\end{LTR}\end{center}
+\begin{enumerate}
+\item $g(x)=(x-2)(x+1)$. \radarnuqta{1}
+\item الأصفار $-1$ و $2$ والممنوعة $3$.
+\begin{center}\begin{shakl}\begin{tikzpicture}
+\tkzTabInit[lgt=2.6,espcl=1.9]{$x$/1,$x+1$/0.8,$x-2$/0.8,$x-3$/0.8,$\frac{g(x)}{h(x)}$/1.2}{$-\infty$,$-1$,$2$,$3$,$+\infty$}
+\tkzTabLine{, -, z, +, t, +, t, +, }
+\tkzTabLine{, -, t, -, z, +, t, +, }
+\tkzTabLine{, -, t, -, t, -, z, +, }
+\tkzTabLine{, -, z, +, z, -, d, +, }
+\end{tikzpicture}\end{shakl}\end{center}
+\radarnuqta{2} $S=[-1;2]\,\cup\,]3;+\infty[$. \radarnuqta{1}
+\item $x^2-x-6=0\iff(x-3)(x+2)=0\iff x=3$ أو $x=-2$. \radarnuqta{1.5}
+\item $g(x)\le4\iff(x-3)(x+2)\le0\iff x\in[-2;3]$: القطع المكافئ $(C_g)$ تحت المستقيم $y=4$ أو عليه بين فاصلتي التقاطع $-2$ و $3$. \radarnuqta{1.5}
+\end{enumerate}
+\end{hall}
+\end{document}

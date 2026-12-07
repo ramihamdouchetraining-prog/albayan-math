@@ -1,0 +1,551 @@
+%% =====================================================================
+%%  مكتبة البيان للمواضيع — اختبار تجريبي للسنة الأولى ثانوي (الفصل الأول)
+%%  المصدر: كتاب «البيان» للسنة الأولى ثانوي — الفصل الأول، الموضوع التجريبي 5
+%%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+%%  غيّر اسم المؤسسة واسمك أدناه؛ والتصميم من خيارات \documentclass:
+%%    classique | couleur | cadre | colonnes | bac   (و \theme{HEX} للون)
+%% =====================================================================
+%% الحل المفصّل (بيئة hall) يظهر في التصحيح فقط، وكذلك علامات \nuqta.
+\documentclass[classique]{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{جذع مشترك علوم وتكنولوجيا}
+\duree{ساعتان}
+\titre{الاختبار التجريبي الخامس — الفصل الأول}
+
+\begin{document}
+\entete
+
+\begin{exercice}[6][الأعداد والحساب]
+ليكن العددان الطبيعيان: $A = 1260$ و $B = 882$.
+\begin{enumerate}
+\item حلل كلاً من العددين $A$ و $B$ إلى جداء عوامل أولية. \nuqta{1.50}
+\item 
+\begin{enumerate}
+\item احسب القاسم المشترك الأكبر $\PGCD(A, B)$ والمضاعف المشترك الأصغر $\PPCM(A, B)$. \nuqta{0.75}
+\item اكتب الكسر $\dfrac{A}{B}$ على شكل كسر غير قابل للاختزال، ثم بيّن مع التعليل هل الكسر المقلوب $\dfrac{B}{A}$ عدد عشري. \nuqta{0.75}
+\end{enumerate}
+\item عيّن أصغر عدد طبيعي غير معدوم $k$ بحيث يكون الجداء $k \times A$ مربعًا تامًا لعدد طبيعي، ثم احسب $\sqrt{k \times A}$. \nuqta{1.50}
+\item عيّن أصغر عدد طبيعي غير معدوم $m$ بحيث يكون الحاصل $\dfrac{B}{m}$ مكعبًا تامًا لعدد طبيعي. \nuqta{1.50}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[6][الترتيب والمجالات والقيمة المطلقة]
+\begin{enumerate}
+\item نعتبر المجالين: $I = [-3, 5[$ و $J = ]1, 8]$.
+\begin{enumerate}
+\item مثّل كلاً من المجالين $I$ و $J$ بلونين مختلفين على نفس المستقيم العددي المدرج. \nuqta{0.75}
+\item استنتج كلاً من التقاطع $I \cap J$ والاتحاد $I \cup J$ على شكل مجالات. \nuqta{0.75}
+\end{enumerate}
+\item حل في $\R$ جملة المتراجحتين الآتية:
+\[
+\begin{cases}
+|x - 1| \le 3 \\
+|x + 2| > 2
+\end{cases}
+\]
+ثم اكتب مجموعة الحلول $S$ على شكل مجال أو اتحاد مجالات. \nuqta{2.00}
+\item انقل ثم أكمل الجدول الآتي الذي يربط بين مختلف الكتابات لحصر الأعداد الحقيقية: \nuqta{2.50}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\rowcolor{ramiNavy!10}
+\textbf{المجال} & \textbf{الحصر} & \textbf{المسافة} & \textbf{القيمة المطلقة} \\ \hline
+$x \in [-1, 5]$ & \dots & \dots & \dots \\ \hline
+\dots & \dots & \dots & $|x + 3| < 2$ \\ \hline
+\dots & \dots & $d(x, 0) \le 4$ & \dots \\ \hline
+\dots & $2 < x < 6$ & \dots & \dots \\ \hline
+$x \in [-4, 2]$ & \dots & \dots & \dots \\ \hline
+\end{tabular}
+\end{center}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[8][عموميات على الدوال]
+يحتوي خزان مائي ذكي على صمام تحكم إلكتروني ينظم تدفق المياه. يُنمذج حجم الماء المتبقي في الخزان (بالمتر المكعب $\text{m}^3$) خلال فترة مراقبة مدتها 6 ساعات بالدالة $f$ المعرفة على المجال $[0, 6]$ بـ:
+\[
+f(x) = 2(x - 3)^2 + 4
+\]
+حيث $x$ يمثل الزمن المقاس بالساعات ($x \in [0, 6]$).
+\begin{enumerate}
+\item احسب الحجم الابتدائي للماء $f(0)$، والحجم عند منتصف المدة $f(3)$، والحجم النهائي $f(6)$. \nuqta{1.00}
+\item ادرس اتجاه تغير الدالة $f$ بالتفصيل على المجال $[0, 3]$، ثم على المجال $[3, 6]$. \nuqta{2.50}
+\item شكّل جدول تغيرات الدالة $f$ على المجال $[0, 6]$، ثم عيّن القيمة الحدية الصغرى لحجم الماء والساعة التي تُبلغ فيها. \nuqta{1.00}
+\item لتكن الدالة المرجعية $g$ المعرفة على $\R$ بـ $g(x) = 2x^2$. بيّن كيف يمكن إنشاء المنحنى البياني $(C_f)$ للدالة $f$ انطلاقًا من منحنى الدالة $g$ بواسطة انسحاب يُطلب تعيين شعاعه $\vec{v}$. \nuqta{1.50}
+\item يُطلق نظام الأمان إنذارًا صوتيًا متواصلاً عندما ينخفض حجم الماء في الخزان إلى ما دون أو يساوي $12\text{ m}^3$ (أي $f(x) \le 12$):
+\begin{enumerate}
+\item حل جبريًا في المجال $[0, 6]$ المتراجحة: $f(x) \le 12$. \nuqta{1.25}
+\item فسّر النتيجة بيانيًا، ثم استنتج المدة الزمنية الكلية (بالساعات) التي يظل فيها نظام الإنذار نشطًا. \nuqta{0.75}
+\end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\finsujet
+
+\begin{hall}[الحل المفصل للموضوع التجريبي الخامس]
+\khatwa{حل التمرين الأول (06 نقاط):}
+\begin{enumerate}
+\item \textbf{التحليل إلى جداء عوامل أولية:}
+\tadhkir{تحليل عدد طبيعي إلى جداء عوامل أولية يتم بالقسمة المتتابعة على الأعداد الأولية التصاعدية $2, 3, 5, 7, 11, \dots$}
+\begin{itemize}
+\item لتحليل $A = 1260$:
+\begin{align*}
+1260 \div 2 &= 630 \\
+630 \div 2 &= 315 \\
+315 \div 3 &= 105 \\
+105 \div 3 &= 35 \\
+35 \div 5 &= 7 \\
+7 \div 7 &= 1
+\end{align*}
+إذن: $A = 2^2 \times 3^2 \times 5^1 \times 7^1$. \radarnuqta{0.75}
+\item لتحليل $B = 882$:
+\begin{align*}
+882 \div 2 &= 441 \\
+441 \div 3 &= 147 \\
+147 \div 3 &= 49 \\
+49 \div 7 &= 7 \\
+7 \div 7 &= 1
+\end{align*}
+إذن: $B = 2^1 \times 3^2 \times 7^2$. \radarnuqta{0.75}
+\end{itemize}
+
+\item 
+\begin{enumerate}
+\item \textbf{حساب $\PGCD(A, B)$ و $\PPCM(A, B)$:}
+\limadha{لحساب $\PGCD$ نأخذ العوامل الأولية المشتركة فقط بأصغر أس، ولحساب $\PPCM$ نأخذ العوامل الأولية المشتركة وغير المشتركة بأكبر أس.}
+\begin{itemize}
+\item $\PGCD(A, B) = 2^1 \times 3^2 \times 7^1 = 2 \times 9 \times 7 = 126$. \radarnuqta{0.40}
+\item $\PPCM(A, B) = 2^2 \times 3^2 \times 5^1 \times 7^2 = 4 \times 9 \times 5 \times 49 = 8820$. \radarnuqta{0.35}
+\end{itemize}
+\tahaqquq{$\PGCD(A, B) \times \PPCM(A, B) = 126 \times 8820 = 1111320$ و $A \times B = 1260 \times 882 = 1111320$.}
+
+\item \textbf{كتابة $\dfrac{A}{B}$ على شكل غير قابل للاختزال، ودراسة طبيعة مقلوبه:}
+\begin{itemize}
+\item بقسمة كل من البسط والمقام على $\PGCD(A, B) = 126$:
+\[
+\dfrac{A}{B} = \dfrac{1260 \div 126}{882 \div 126} = \dfrac{10}{7} \quad \radarnuqta{0.35}
+\]
+\item الكسر المقلوب هو $\dfrac{B}{A} = \dfrac{7}{10} = \dfrac{7}{2^1 \times 5^1}$.
+بما أن مقام الكسر المختزل مكتوب على الشكل $2^\alpha \times 5^\beta$ (حيث $\alpha=1$ و $\beta=1$)، فإن الكسر $\dfrac{B}{A} = 0.7$ هو \textbf{عدد عشري}، أي $\dfrac{B}{A} \in \D$. \radarnuqta{0.40}
+\end{itemize}
+
+\begin{center}
+\begin{shakl}
+\begin{LTR}
+\begin{tikzpicture}[scale=1.1, every node/.style={font=\small}]
+  % محور الأعداد
+  \draw[->, >=stealth, line width=1.1pt, ramiNavy] (-4.0, 0) -- (4.2, 0) node[below=2pt, font=\footnotesize] {$\Delta_1$};
+  \foreach \x in {0, 1, 2, 3} {
+    \draw[line width=0.8pt, ramiNavy] (\x, 0.1) -- (\x, -0.1);
+  }
+  \node[below=4pt, font=\small\bfseries, ramiNavy] at (0,0) {$O(0)$};
+  \node[below=4pt, font=\small\bfseries, ramiNavy] at (1,0) {$I(1)$};
+  \node[below=4pt, font=\small\bfseries, ramiNavy] at (2,0) {$J(2)$};
+  \node[below=4pt, font=\footnotesize, ramiGray] at (3,0) {$3$};
+
+  % نصف مستقيم مساعد من I(1) بزاوية 32 درجة لتجزئة [1, 2] إلى 7 أجزاء متساوية
+  \draw[->, >=stealth, line width=1pt, ramiTeal] (1, 0) -- ++(32:4.5) node[above right, font=\footnotesize] {$\Delta_2$};
+
+  \foreach \k in {1, ..., 7} {
+    \coordinate (D\k) at ($ (1,0) + (32:{\k * 0.55}) $);
+    \fill[ramiTeal] (D\k) circle (1.5pt);
+    \node[above left=1pt, font=\tiny, ramiTeal] at (D\k) {$D_{\k}$};
+  }
+
+  % وصل D_7 بالنقطة J(2)
+  \draw[line width=0.9pt, ramiOrange, dashed] (D7) -- (2, 0);
+
+  % رسم الموازي من D_3 لتحديد النقطة 1 + 3/7 = 10/7
+  \coordinate (Qpt) at ({1 + 3/7}, 0);
+  \draw[line width=1.2pt, ramiOrange!90!black] (D3) -- (Qpt);
+
+  \fill[ramiRed] (Qpt) circle (2.2pt);
+  \draw[line width=0.6pt, ramiRed] ({1 + 3/7}, 0) -- ({1 + 3/7}, -0.6);
+  \node[below=1pt, font=\scriptsize\bfseries, ramiRed] at ({1 + 3/7}, -0.6) {$M\left(\frac{10}{7}\right)$};
+
+  % بطاقة التوضيح في المساحة الشاغرة يسار الرسم دون أي حجب للخطوط
+  \node[draw=ramiNavy!40, fill=white, rounded corners=4pt, line width=0.8pt, font=\scriptsize, text=ramiNavy, align=center] at (-1.6, 1.8)
+    {\RL{\textbf{الإنشاء الهندسي للكسر الناطق $\frac{10}{7} = 1 + \frac{3}{7}$ بطريقة طالس:}}\\[2pt]
+     $\dfrac{IM}{IJ} = \dfrac{ID_3}{ID_7} = \dfrac{3}{7} \implies IM = \dfrac{3}{7} \implies x_M = 1 + \dfrac{3}{7} = \dfrac{10}{7} \approx 1.43$};
+\end{tikzpicture}
+\end{LTR}
+\end{shakl}
+\end{center}
+\end{enumerate}
+
+\item \textbf{تعيين أصغر عدد طبيعي غير معدوم $k$ بحيث $k \times A$ مربع تام:}
+\begin{masyada}[شروط المربع والمكعب التام عبر الأسس الأولية]
+يقع الكثير من التلاميذ في فخين منهجيين عند التعامل مع الجداءات والقواسم:
+\begin{enumerate}
+\item \textbf{في المربع التام:} لكي يكون الجداء $k \times A$ مربعاً تاماً، يجب أن تكون \textbf{جميع أسس العوامل الأولية أعداداً زوجية} ($2, 4, 6, \dots$). لذلك نضرب فقط في العوامل ذات الأس الفردي لرفع أسها إلى أقرب عدد زوجي (هنا ضربنا في $5^1 \times 7^1$ ليصبحا $5^2$ و $7^2$)، ولا نلمس العوامل التي تملك أسّاً زوجياً أصلاً ($2^2$ و $3^2$) لأن ضربها يُفقدنا شرط «أصغر قيمة لـ $k$»!
+\item \textbf{في المكعب التام بالقسمة:} لكي يكون الحاصل $\dfrac{B}{m}$ مكعباً تاماً، يجب أن تكون جميع الأسس المتبقية من مضاعفات 3 ($0, 3, 6, \dots$). فإذا كانت جميع أسس التحليل أصغر من 3 (في $B$ لدينا $2^1, 3^2, 7^2$)، يستحيل أن نرفع الأس بالقسمة! بل السبيل الوحيد هو التخلص من جميع العوامل حتى يتبقى $1 = 1^3$، أي اختيار $m = B = 882$.
+\end{enumerate}
+\end{masyada}
+لدينا: $A = 2^2 \times 3^2 \times 5^1 \times 7^1$.
+نلاحظ أن أس العاملين 2 و 3 زوجي ($2$)، بينما أس العاملين 5 و 7 فردي ($1$).
+إذن لكي تصبح جميع الأسس زوجية بأصغر قيمة ممكنة لـ $k \in \N^*$، يجب أن يكون:
+\[
+k = 5^1 \times 7^1 = 35 \quad \radarnuqta{0.75}
+\]
+عندئذ:
+\[
+k \times A = 35 \times 1260 = 44100 = 2^2 \times 3^2 \times 5^2 \times 7^2 = (2 \times 3 \times 5 \times 7)^2 = 210^2
+\]
+ومنه:
+\[
+\sqrt{k \times A} = \sqrt{210^2} = 210 \quad \radarnuqta{0.75}
+\]
+
+\item \textbf{تعيين أصغر عدد طبيعي غير معدوم $m$ بحيث $\dfrac{B}{m}$ مكعب تام:}
+لدينا التحليل: $B = 2^1 \times 3^2 \times 7^2$.
+لكي يكون العدد الناتج مكعبًا تامًا لعدد طبيعي، يجب أن تكون جميع أسس عوامله الأولية مضاعفات للعدد 3 (أي 0، 3، 6، \dots).
+بما أن جميع أسس العوامل الأولية للعدد $B$ هي $1$ و $2$ (وهي أصغر تمامًا من 3)، فإن القاسم المكعب الوحيد للعدد $B$ هو $1^3 = 1$.
+إذن للحصول على مكعب تام بالقسمة، يجب أن نختزل جميع العوامل الأولية، أي نجعل:
+\[
+\dfrac{B}{m} = 1 \implies m = B = 882 \quad \radarnuqta{0.75}
+\]
+وحينئذ يكون: $\dfrac{882}{882} = 1 = 1^3$. \radarnuqta{0.75}
+\end{enumerate}
+
+\khatwa{حل التمرين الثاني (06 نقاط):}
+\begin{enumerate}
+\item 
+\begin{enumerate}
+\item \textbf{تمثيل المجالين $I$ و $J$ على المستقيم العددي:}
+المجال $I = [-3, 5[$ يمتد من $-3$ (مغلق) إلى $5$ (مفتوح).
+المجال $J = ]1, 8]$ يمتد من $1$ (مفتوح) إلى $8$ (مغلق). \radarnuqta{0.75}
+
+\begin{masyada}[التعامل مع الأطراف المفتوحة في تقاطع واتحاد المجالات]
+فخ شائع جداً في اختبارات الفصل الأول يقع فيه كثير من التلاميذ:
+\begin{itemize}
+\item \textbf{في التقاطع ($I \cap J$):} لكي ينتمي عدد إلى التقاطع، يجب أن ينتمي إلى \textbf{كلا المجالين معاً}.
+العدد 1 مفتوح في $J$ ($1 \notin J$)، إذن $1 \notin (I \cap J)$ ويبقى الطرف مفتوحاً: $]1, \dots$.
+وكذلك العدد 5 مفتوح في $I$ ($5 \notin I$)، إذن $5 \notin (I \cap J)$ ويبقى مفتوحاً: $\dots, 5[$.
+وعليه: $I \cap J = ]1, 5[$. يخطئ البعض بإغلاق المجال عند 1 أو 5!
+\item \textbf{في الاتحاد ($I \cup J$):} يكفي أن ينتمي العدد إلى \textbf{أحد المجالين على الأقل}.
+الطرف $-3 \in I$ (مغلق)، والطرف $8 \in J$ (مغلق)، والمجالان يتداخلان دون فجوة ($1 < 5$)، إذن: $I \cup J = [-3, 8]$.
+\end{itemize}
+\end{masyada}
+
+\item \textbf{الاستنتاج على شكل مجالات:}
+\begin{itemize}
+\item التقاطع $I \cap J$ هو مجموعة الأعداد الحقيقية المشتركة بين المجالين:
+\[
+I \cap J = ]1, 5[ \quad \radarnuqta{0.40}
+\]
+\item الاتحاد $I \cup J$ هو مجموعة الأعداد التي تنتمي إلى أحدهما أو كليهما:
+\[
+I \cup J = [-3, 8] \quad \radarnuqta{0.35}
+\]
+\end{itemize}
+
+\begin{center}
+\begin{shakl}
+\begin{LTR}
+\begin{tikzpicture}[xscale=0.95, yscale=0.8, every node/.style={font=\small}]
+  % محور مدرج رئيسي
+  \draw[->, >=stealth, line width=1.1pt, ramiNavy] (-4.5, 0) -- (9.2, 0) node[right, font=\footnotesize] {$x$};
+  \foreach \x in {-4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9} {
+    \draw[ramiGray!70] (\x, 0.12) -- (\x, -0.12);
+    \node[below, font=\tiny] at (\x, -0.15) {$\x$};
+  }
+
+  % طبقة المجال I = [-3, 5[ باللون ramiTeal
+  \draw[line width=4pt, ramiTeal, opacity=0.85] (-3, 1.4) -- (5, 1.4);
+  \fill[ramiTeal] (-3, 1.4) circle (3pt) node[above=2pt, font=\scriptsize\bfseries] {$[-3$};
+  \draw[ramiTeal, line width=1.5pt, fill=white] (5, 1.4) circle (3pt) node[above=2pt, font=\scriptsize\bfseries] {$5[$};
+  \node[anchor=east, font=\footnotesize\bfseries, text=ramiTeal] at (-3.2, 1.4) {$I = [-3, 5[$};
+
+  % طبقة المجال J = ]1, 8] باللون ramiOrange
+  \draw[line width=4pt, ramiOrange, opacity=0.85] (1, 0.8) -- (8, 0.8);
+  \draw[ramiOrange, line width=1.5pt, fill=white] (1, 0.8) circle (3pt) node[above=2pt, font=\scriptsize\bfseries] {$]1$};
+  \fill[ramiOrange] (8, 0.8) circle (3pt) node[above=2pt, font=\scriptsize\bfseries] {$8]$};
+  \node[anchor=west, font=\footnotesize\bfseries, text=ramiOrange] at (8.2, 0.8) {$J = ]1, 8]$};
+
+  % إسقاط التقاطع I \cap J = ]1, 5[
+  \draw[dashed, ramiNavy, line width=0.8pt] (1, 0.8) -- (1, -1.0);
+  \draw[dashed, ramiNavy, line width=0.8pt] (5, 1.4) -- (5, -1.0);
+  \draw[line width=5pt, ramiGold!95!black] (1, -1.0) -- (5, -1.0);
+  \draw[ramiNavy, line width=1.2pt, fill=white] (1, -1.0) circle (3pt) node[below=2pt, font=\scriptsize\bfseries] {$1$};
+  \draw[ramiNavy, line width=1.2pt, fill=white] (5, -1.0) circle (3pt) node[below=2pt, font=\scriptsize\bfseries] {$5$};
+  \node[anchor=east, font=\small\bfseries, color=ramiNavy] at (0.7, -1.0) {\RL{التقاطع: $I \cap J = ]1, 5[$}};
+
+  % شريط الاتحاد I \cup J = [-3, 8]
+  \draw[line width=3.5pt, ramiGreen!80!black, opacity=0.9] (-3, -2.0) -- (8, -2.0);
+  \fill[ramiGreen!80!black] (-3, -2.0) circle (3.5pt) node[below=2pt, font=\scriptsize\bfseries] {$-3$};
+  \fill[ramiGreen!80!black] (8, -2.0) circle (3.5pt) node[below=2pt, font=\scriptsize\bfseries] {$8$};
+  \node[anchor=east, font=\small\bfseries, color=ramiGreen!80!black] at (-3.3, -2.0) {\RL{الاتحاد: $I \cup J = [-3, 8]$}};
+\end{tikzpicture}
+\end{LTR}
+\end{shakl}
+\end{center}
+\end{enumerate}
+
+\item \textbf{حل جملة المتراجحتين في $\R$:}
+\begin{itemize}
+\item المتراجحة الأولى: $|x - 1| \le 3$.
+\tadhkir{$|x - c| \le r \iff c - r \le x \le c + r \iff -r \le x - c \le r$}
+تكافئ:
+\[
+-3 \le x - 1 \le 3 \iff -3 + 1 \le x \le 3 + 1 \iff -2 \le x \le 4
+\]
+إذن مجموعة حلول المتراجحة الأولى هي: $S_1 = [-2, 4]$. \radarnuqta{0.75}
+\item المتراجحة الثانية: $|x + 2| > 2$.
+تكافئ:
+\[
+x + 2 > 2 \quad \text{أو} \quad x + 2 < -2
+\]
+ومنه:
+\[
+x > 0 \quad \text{أو} \quad x < -4
+\]
+إذن مجموعة حلول المتراجحة الثانية هي: $S_2 = ]-\infty, -4[ \cup ]0, +\infty[$. \radarnuqta{0.75}
+\item حل الجملة هو تقاطع المجموعتين $S = S_1 \cap S_2$:
+\[
+S = [-2, 4] \cap (]-\infty, -4[ \cup ]0, +\infty[)
+\]
+بما أن $[-2, 4] \cap ]-\infty, -4[ = \emptyset$، فإن:
+\[
+S = ]0, 4] \quad \radarnuqta{0.50}
+\]
+\end{itemize}
+
+\begin{center}
+\begin{shakl}
+\begin{LTR}
+\begin{tikzpicture}[xscale=1.0, yscale=0.8, every node/.style={font=\small}]
+  \draw[->, >=stealth, line width=1.1pt, ramiNavy] (-6, 0) -- (6, 0) node[right, font=\footnotesize] {$x$};
+  \foreach \x in {-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5} {
+    \draw[ramiGray!70] (\x, 0.1) -- (\x, -0.1);
+    \node[below, font=\tiny] at (\x, -0.12) {$\x$};
+  }
+
+  % طبقة S_1 = [-2, 4]
+  \draw[line width=3.5pt, ramiTeal, opacity=0.85] (-2, 1.2) -- (4, 1.2);
+  \fill[ramiTeal] (-2, 1.2) circle (3pt) node[above=2pt, font=\scriptsize\bfseries] {$[-2$};
+  \fill[ramiTeal] (4, 1.2) circle (3pt) node[above=2pt, font=\scriptsize\bfseries] {$4]$};
+  \node[anchor=east, font=\footnotesize\bfseries, text=ramiTeal] at (-2.2, 1.2) {$S_1 = [-2, 4]$};
+
+  % طبقة S_2 = ]-infty, -4[ U ]0, +infty[
+  \draw[line width=3.5pt, ramiOrange, opacity=0.85, <-] (-5.5, 0.6) -- (-4, 0.6);
+  \draw[ramiOrange, line width=1.5pt, fill=white] (-4, 0.6) circle (3pt) node[above=2pt, font=\scriptsize\bfseries] {$-4[$};
+  \draw[line width=3.5pt, ramiOrange, opacity=0.85, ->] (0, 0.6) -- (5.5, 0.6);
+  \draw[ramiOrange, line width=1.5pt, fill=white] (0, 0.6) circle (3pt) node[above=2pt, font=\scriptsize\bfseries] {$]0$};
+  \node[anchor=west, font=\footnotesize\bfseries, text=ramiOrange] at (5.5, 0.6) {$S_2$};
+
+  % حل الجملة S = S_1 \cap S_2 = ]0, 4]
+  \draw[dashed, ramiNavy, line width=0.8pt] (0, 0.6) -- (0, -0.9);
+  \draw[dashed, ramiNavy, line width=0.8pt] (4, 1.2) -- (4, -0.9);
+  \draw[line width=4.5pt, ramiGreen!80!black] (0, -0.9) -- (4, -0.9);
+  \draw[ramiNavy, line width=1.2pt, fill=white] (0, -0.9) circle (3pt) node[below=2pt, font=\scriptsize\bfseries] {$0$};
+  \fill[ramiGreen!80!black] (4, -0.9) circle (3pt) node[below=2pt, font=\scriptsize\bfseries] {$4$};
+  \node[anchor=east, font=\small\bfseries, color=ramiGreen!80!black] at (-0.3, -0.9) {\RL{حل الجملة: $S = ]0, 4]$}};
+\end{tikzpicture}
+\end{LTR}
+\end{shakl}
+\end{center}
+
+\item \textbf{إكمال جدول الربط بين الحصر، المجال، المسافة والقيمة المطلقة:}
+\limadha{لحساب المركز $c$ ونصف القطر $r$ لمجال $[a, b]$، نطبق القاعدتين: $c = \dfrac{a + b}{2}$ و $r = \dfrac{b - a}{2}$.}
+\begin{itemize}
+\item السطر الأول: $x \in [-1, 5] \implies c = \dfrac{-1 + 5}{2} = 2$ و $r = \dfrac{5 - (-1)}{2} = 3$.
+الحصر: $-1 \le x \le 5$، المسافة: $d(x, 2) \le 3$، القيمة المطلقة: $|x - 2| \le 3$. \radarnuqta{0.50}
+\item السطر الثاني: $|x + 3| < 2 \iff |x - (-3)| < 2 \implies c = -3$ و $r = 2$.
+المجال: $]-3 - 2, -3 + 2[ = ]-5, -1[$، الحصر: $-5 < x < -1$، المسافة: $d(x, -3) < 2$. \radarnuqta{0.50}
+\item السطر الثالث: $d(x, 0) \le 4 \implies c = 0$ و $r = 4$.
+المجال: $[-4, 4]$، الحصر: $-4 \le x \le 4$، القيمة المطلقة: $|x| \le 4$. \radarnuqta{0.50}
+\item السطر الرابع: $2 < x < 6 \implies c = \dfrac{2 + 6}{2} = 4$ و $r = \dfrac{6 - 2}{2} = 2$.
+المجال: $]2, 6[$، المسافة: $d(x, 4) < 2$، القيمة المطلقة: $|x - 4| < 2$. \radarnuqta{0.50}
+\item السطر الخامس: $x \in [-4, 2] \implies c = \dfrac{-4 + 2}{2} = -1$ و $r = \dfrac{2 - (-4)}{2} = 3$.
+الحصر: $-4 \le x \le 2$، المسافة: $d(x, -1) \le 3$، القيمة المطلقة: $|x + 1| \le 3$. \radarnuqta{0.50}
+\end{itemize}
+\end{enumerate}
+
+\khatwa{حل التمرين الثالث (08 نقاط):}
+\begin{enumerate}
+\item \textbf{حساب القيم العددية:}
+\begin{itemize}
+\item الحجم الابتدائي ($x = 0$):
+\[
+f(0) = 2(0 - 3)^2 + 4 = 2(9) + 4 = 18 + 4 = 22\text{ m}^3 \quad \radarnuqta{0.35}
+\]
+\item الحجم عند منتصف المدة ($x = 3$):
+\[
+f(3) = 2(3 - 3)^2 + 4 = 2(0) + 4 = 4\text{ m}^3 \quad \radarnuqta{0.35}
+\]
+\item الحجم النهائي ($x = 6$):
+\[
+f(6) = 2(6 - 3)^2 + 4 = 2(3)^2 + 4 = 18 + 4 = 22\text{ m}^3 \quad \radarnuqta{0.30}
+\]
+\end{itemize}
+
+\item \textbf{دراسة اتجاه تغير الدالة $f$ بالتفصيل:}
+\begin{itemize}
+\item \textbf{على المجال $[0, 3]$:}
+ليكن $x_1$ و $x_2$ عددين من $[0, 3]$ بحيث: $x_1 < x_2 \le 3$.
+بطرح 3 من الأطراف:
+\[
+x_1 - 3 < x_2 - 3 \le 0
+\]
+العددان $(x_1 - 3)$ و $(x_2 - 3)$ سالبان، وبما أن دالة المربع متناقصة تمامًا على الأعداد السالبة (أو بتربيع طرفين سالبين ينقلب اتجاه المتباينة):
+\[
+(x_1 - 3)^2 > (x_2 - 3)^2 \ge 0
+\]
+بالضرب في العدد الموجب تمامًا 2:
+\[
+2(x_1 - 3)^2 > 2(x_2 - 3)^2
+\]
+بإضافة 4 إلى الطرفين:
+\[
+2(x_1 - 3)^2 + 4 > 2(x_2 - 3)^2 + 4 \implies f(x_1) > f(x_2)
+\]
+بما أن الترتيب انقلب، فإن الدالة $f$ \textbf{متناقصة تمامًا} على المجال $[0, 3]$. \radarnuqta{1.25}
+
+\item \textbf{على المجال $[3, 6]$:}
+ليكن $x_1$ و $x_2$ عددين من $[3, 6]$ بحيث: $3 \le x_1 < x_2$.
+بطرح 3 من الأطراف:
+\[
+0 \le x_1 - 3 < x_2 - 3
+\]
+العددان موجبان، ودالة المربع متزايدة تمامًا على الأعداد الموجبة:
+\[
+(x_1 - 3)^2 < (x_2 - 3)^2
+\]
+بالضرب في العدد الموجب تمامًا 2:
+\[
+2(x_1 - 3)^2 < 2(x_2 - 3)^2
+\]
+بإضافة 4 إلى الطرفين:
+\[
+2(x_1 - 3)^2 + 4 < 2(x_2 - 3)^2 + 4 \implies f(x_1) < f(x_2)
+\]
+بما أن الترتيب حوفظ عليه، فإن الدالة $f$ \textbf{متزايدة تمامًا} على المجال $[3, 6]$. \radarnuqta{1.25}
+\end{itemize}
+
+\item \textbf{جدول تغيرات الدالة $f$ والقيمة الحدية الصغرى:}
+\begin{masyada}[الخلط بين السابقة والصورة في استخراج القيم الحدية]
+يخلط العديد من التلاميذ بين \textbf{القيمة الحدية} (التي تمثل صورة $y = f(x)$ على محور التراتيب) و\textbf{مكان بلوغها} (الذي يمثل السابقة $x$ على محور الفواصل):
+\begin{itemize}
+\item \textbf{القيمة الحدية الصغرى هي:} $4\text{ m}^3$ (أدنى حجم للماء في الخزان، وهي الصورة $f(3)$).
+\item \textbf{الساعة التي تُبلغ فيها هي:} عند $x = 3\text{ h}$ (الساعة الثالثة بعد انطلاق المراقبة، وهي السابقة).
+\end{itemize}
+كتابة «القيمة الحدية هي 3» خطأ فادح يسلب نصف العلامة! تذكر دائماً: القيمة الحدية تقرأ على محور التراتيب أو في سطر $f(x)$ في جدول التغيرات.
+\end{masyada}
+\begin{center}
+\begin{shakl}
+\begin{tikzpicture}
+  \tkzTabInit[lgt=3,espcl=2.2]{$x$/1, $f(x)$/2}{$0$, $3$, $6$}
+  \tkzTabVar{+/ $22$, -/ $4$, +/ $22$}
+\end{tikzpicture}
+\end{shakl}
+\end{center}
+\radarnuqta{0.50}
+\begin{itemize}
+\item بما أن $(x - 3)^2 \ge 0$ لجميع $x \in [0, 6]$، فإن $2(x - 3)^2 \ge 0$ ومنه $f(x) \ge 4$.
+تبلغ الدالة هذه القيمة عند $x = 3$ حيث $f(3) = 4$.
+إذن القيمة الحدية الصغرى لحجم الماء هي $4\text{ m}^3$ وتُسجل عند الساعة الثالثة ($x = 3\text{ h}$). \radarnuqta{0.50}
+\end{itemize}
+
+\item \textbf{الربط بالدالة المرجعية والتحويل الهندسي:}
+لدينا $g(x) = 2x^2$.
+نلاحظ أن:
+\[
+f(x) = g(x - 3) + 4
+\]
+\tadhkir{منحنى الدالة $x \mapsto g(x - a) + b$ هو صورة منحنى الدالة $g$ بالانسحاب الذي شعاعه $\vec{v}(a, b) = a\vec{i} + b\vec{j}$.}
+إذن، المنحنى البياني $(C_f)$ للدالة $f$ هو صورة منحنى الدالة المرجعية $g$ بواسطة الانسحاب الذي شعاعه:
+\[
+\vec{v}(3, 4) = 3\vec{i} + 4\vec{j} \quad \radarnuqta{1.50}
+\]
+وذروة القطع المكافئ تنتقل من النقطة $(0, 0)$ إلى النقطة $S(3, 4)$.
+
+\item \textbf{حل المتراجحة والتفسير الفيزيائي:}
+\begin{enumerate}
+\item \textbf{الحل الجبري للمتراجحة $f(x) \le 12$ على $[0, 6]$:}
+\[
+f(x) \le 12 \iff 2(x - 3)^2 + 4 \le 12
+\]
+بطرح 4 من الطرفين:
+\[
+2(x - 3)^2 \le 8
+\]
+بقسمة الطرفين على 2:
+\[
+(x - 3)^2 \le 4
+\]
+بأخذ الجذر التربيعي للطرفين (مع تذكر أن $\sqrt{X^2} = |X|$):
+\[
+|x - 3| \le 2 \iff -2 \le x - 3 \le 2 \quad \radarnuqta{0.50}
+\]
+\[
+\iff 1 \le x \le 5
+\]
+بما أن المجال $[1, 5]$ محتوى بالكامل في مجموعة التعريف $[0, 6]$، فإن مجموعة حلول المتراجحة هي:
+\[
+S = [1, 5] \quad \radarnuqta{0.75}
+\]
+\item \textbf{التفسير البياني وحساب مدة الإنذار:}
+\begin{itemize}
+\item بيانيًا، حلول المتراجحة $f(x) \le 12$ تمثل فواصل نقاط المنحنى $(C_f)$ الواقعة تحت أو على المستقيم الأفقي ذي المعادلة $y = 12$. \radarnuqta{0.35}
+\item يظل نظام الإنذار شغالاً طيلة الفترة الممتدة من الساعة الأولى $x = 1$ إلى غاية الساعة الخامسة $x = 5$.
+وعليه، فإن المدة الزمنية الكلية لنشاط جهاز الإنذار هي:
+\[
+\Delta t = 5 - 1 = 4\text{ ساعات} \quad \radarnuqta{0.40}
+\]
+\end{itemize}
+
+\begin{center}
+\begin{shakl}
+\begin{LTR}
+\begin{tikzpicture}[xscale=1.1, yscale=0.22, every node/.style={font=\small}]
+  % شبكة ومحاور
+  \draw[very thin, gray!25] (-1, 0) grid (7, 26);
+  \draw[->, thick, ramiNavy] (-0.8, 0) -- (7.2, 0) node[below] {$x\text{ (h)}$};
+  \draw[->, thick, ramiNavy] (0, -1) -- (0, 26) node[left] {$V\text{ (m}^3\text{)}$};
+  \node[below left] at (0,0) {$O$};
+
+  \foreach \x in {1, 2, 3, 4, 5, 6} \draw[ramiGray] (\x, 0.4) -- (\x, -0.4) node[below, font=\scriptsize] {$\x$};
+  \foreach \y in {4, 8, 12, 16, 20, 24} \draw[ramiGray] (0.1, \y) -- (-0.1, \y) node[left, font=\scriptsize] {$\y$};
+
+  % عتبة الإنذار الأفقي y = 12
+  \draw[dashed, line width=1pt, ramiRed] (0, 12) -- (6.5, 12) node[pos=0.95, above, font=\scriptsize\bfseries] {\RL{عتبة الإنذار: $y=12$}};
+
+  % تظليل منطقة اشتغال الإنذار f(x) <= 12
+  \fill[ramiRed!15, opacity=0.7] (1, 12) -- plot[domain=1:5] (\x, {2*(\x - 3)*(\x - 3) + 4}) -- (5, 12) -- cycle;
+
+  % المنحنى المرجعي y = 2x^2 (منقط)
+  \draw[dashed, ramiGray!60, line width=0.8pt, domain=-1:3.2] plot (\x, {2*\x*\x}) node[above, font=\tiny] {$y=2x^2$};
+
+  % منحنى الدالة f(x) = 2(x-3)^2 + 4
+  \draw[ramiBlue, line width=1.4pt, domain=0:6, samples=60] plot (\x, {2*(\x - 3)*(\x - 3) + 4}) node[above right, font=\footnotesize] {$(\mathcal{C}_f)$};
+
+  % شعاع الانسحاب v(3, 4)
+  \draw[->, >=stealth, line width=1.4pt, ramiOrange] (0, 0) -- (3, 4) node[midway, above left, font=\scriptsize\bfseries] {$\vec{v}(3, 4)$};
+
+  % الذروة والنقاط المفتاحية
+  \fill[ramiOrange] (3, 4) circle (2.5pt) node[below=3pt, font=\scriptsize\bfseries] {$S(3, 4)$};
+  \draw[dotted, line width=0.9pt, ramiNavy] (3, 0) -- (3, 24) node[above, font=\tiny\bfseries] {$x=3$};
+
+  \fill[ramiGreen!70!black] (0, 22) circle (2.2pt) node[right, font=\scriptsize] {$(0, 22)$};
+  \fill[ramiGreen!70!black] (6, 22) circle (2.2pt) node[left, font=\scriptsize] {$(6, 22)$};
+
+  % نقاط تقاطع الإنذار
+  \fill[ramiRed] (1, 12) circle (2.5pt) node[above left, font=\scriptsize\bfseries] {$(1, 12)$};
+  \fill[ramiRed] (5, 12) circle (2.5pt) node[above right, font=\scriptsize\bfseries] {$(5, 12)$};
+
+  % شريط مدة الإنذار على محور الفواصل
+  \draw[line width=3.5pt, ramiRed] (1, 0) -- (5, 0);
+  \node[font=\bfseries, text=ramiRed] at (1, 0) {$[$};
+  \node[font=\bfseries, text=ramiRed] at (5, 0) {$]$};
+  \draw[<->, >=stealth, line width=1pt, ramiRed] (1, -2.8) -- node[below, font=\scriptsize\bfseries] {$\Delta t = 5 - 1 = 4\text{ h}$} (5, -2.8);
+\end{tikzpicture}
+\end{LTR}
+\end{shakl}
+\end{center}
+\end{enumerate}
+\end{enumerate}
+\end{hall}
+\end{document}

@@ -1,0 +1,75 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[colonnes]{bayan-exam}
+\theme{4E342E}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{3 تسيير واقتصاد}
+\duree{ساعتان}
+\titre{الفرض الأول للفصل الثاني في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{exercice}[6][تناقص الإنتاج]
+ينتج مصنع $2000$ وحدة سنة 2025، ويتناقص إنتاجه بـ $5\%$ كل سنة. $u_n$ الإنتاج سنة $2025+n$.
+\begin{questions}
+  \item بيّن أن $(u_n)$ هندسية واكتب $u_n$ بدلالة $n$.
+  \item ابتداءً من أي سنة يصبح الإنتاج أقل من $1500$ وحدة؟
+\end{questions}
+\begin{solution}
+  $u_{n+1}=0{,}95\,u_n$ ؛ $u_n=2000\times0{,}95^n$ \pts{3}\\
+  $0{,}95^n<0{,}75\iff n>\dfrac{\ln0{,}75}{\ln0{,}95}\approx5{,}61$: ابتداءً من 2031. \pts{3}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7][الربح الأعظمي]
+ربح مؤسسة (بآلاف الدنانير) عند بيع $x$ مئة وحدة: \ $B(x)=-x^2+40x-50$ ، $x\in[0;40]$.
+\begin{questions}
+  \item احسب $B'(x)$ وشكّل جدول تغيّرات $B$.
+  \item ما الكمية التي تحقق أكبر ربح؟ وما قيمته؟
+  \item حلّ $B(x)\geqslant0$ وفسّر النتيجة.
+\end{questions}
+\begin{solution}
+  $B'(x)=-2x+40$: متزايدة على $[0;20]$ ومتناقصة على $[20;40]$. \pts{2.5}\\
+  $x=20$ (أي $2000$ وحدة) و $B(20)=350$ ألف دج \pts{2}\\
+  جذرا $B$: $20\pm5\sqrt{14}$، أي $x\in\left[20-5\sqrt{14};20+5\sqrt{14}\right]\approx[1{,}29;38{,}71]$:
+  المؤسسة رابحة بين حوالي $129$ و $3871$ وحدة. \pts{2.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7][سلسلة إحصائية بمتغيرين]
+تطوّر رقم الأعمال $y$ (بالملايين) حسب الرتبة $x$ للسنة:
+\begin{center}\small
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+  \rowcolor{bxmain!12}$x_i$ & $1$ & $2$ & $3$ & $4$ & $5$\\\hline
+  $y_i$ & $12$ & $15$ & $19$ & $22$ & $26$\\\hline
+\end{tabular}
+\end{center}
+\begin{questions}
+  \item مثّل سحابة النقط وعيّن النقطة المتوسطة $G$.
+  \item عيّن معادلة مستقيم الانحدار بالمربعات الدنيا $y=ax+b$.
+  \item قدّر رقم الأعمال في السنة السابعة.
+\end{questions}
+\begin{solution}
+  $G(3;18{,}8)$
+  \begin{figltr}
+  \begin{tikzpicture}[x=0.9cm,y=0.11cm]
+    \draw[bx grid,ystep=5] (0,10) grid (6,30);
+    \draw[bx axes] (0,10)--(6.3,10); \draw[bx axes] (0,10)--(0,31);
+    \foreach \y in {10,15,...,30}\node[left,font=\tiny] at (0,\y){$\y$};
+    \foreach \x/\y in {1/12,2/15,3/19,4/22,5/26}{\fill[bxmain] (\x,\y) circle (2pt); \node[below,font=\tiny] at (\x,10){$\x$};}
+    \draw[thick,bxaccent] (0.5,10.05)--(6,29.3);
+    \fill[red] (3,18.8) circle (2.3pt) node[above left,font=\tiny]{$G$};
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{2}\\
+  $\mathrm{cov}(x,y)=7$ ، $V(x)=2$: $a=3{,}5$ ، $b=18{,}8-3{,}5\times3=8{,}3$ \pts{3}\\
+  $y\approx3{,}5\times7+8{,}3=32{,}8$ مليون \pts{2}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

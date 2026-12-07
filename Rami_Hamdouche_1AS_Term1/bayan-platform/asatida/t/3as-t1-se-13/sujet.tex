@@ -1,0 +1,197 @@
+\documentclass[moderne]{bayan-exam}
+\theme[059669]{7C2D12}
+\etablissement{ثانوية .........................}
+\enseignant{الأستاذ(ة) .........................}
+\anneescolaire{2026/2025}
+\niveau{3 علوم تجريبية}
+\duree{ساعتان}
+\titre{اختبار الفصل الأول في الرياضيات — النموذج 13}
+
+\begin{document}
+\newgeometry{top=1.65cm,bottom=1.5cm,left=1.35cm,right=1.35cm,footskip=0.75cm,headheight=14pt,headsep=8pt}
+\makeatletter
+\AddToHook{shipout/background}{\put(0,0){\begin{tikzpicture}[remember picture,overlay]
+  \ifnum\value{page}=1 \fill[bxmain] (current page.north west) rectangle ([yshift=-3mm]current page.north east);
+  \fill[bxaccent] ([yshift=-3mm]current page.north west) rectangle ([yshift=-3.7mm]current page.north east);\fi
+\end{tikzpicture}}}
+\def\bx@entete@moderne{%
+  \begin{tcolorbox}[enhanced,colback=white,colframe=bxmain,boxrule=0.6pt,arc=1.5mm,
+      left=2mm,right=2mm,top=1.4mm,bottom=1.4mm,borderline west={4pt}{0pt}{bxaccent}]
+    {\footnotesize\color{bxmain}\bx@republique\hfill\bx@ministere}\par\vspace{2pt}
+    {\centering\Large\bfseries\color{bxmain}\bx@fulltitle\par}\vspace{3pt}
+    \renewcommand\arraystretch{1.2}\small
+    \begin{tabularx}{\linewidth}{>{\hsize=1.25\hsize}XX>{\hsize=.75\hsize}X}\bx@inforows{}\end{tabularx}
+  \end{tcolorbox}\vspace{2pt}}
+\def\bx@modtitle#1#2{%
+  \leavevmode
+  \tikz[baseline=(c.base)]\node[circle,fill=bxmain,text=white,minimum size=6mm,inner sep=1pt,font=\small\bfseries](c){\bx@ordinal{\value{bxexo}}};%
+  \ {\color{bxmain}\bfseries\bx@lblexo}%
+  \IfValueT{#1}{\IfStrEq{#1}{}{}{\ \tikz[baseline=(p.base)]\node[fill=bxaccent,text=white,rounded corners=1mm,
+    inner xsep=4.5pt,inner ysep=1.8pt,font=\footnotesize\bfseries](p){\bx@RL{\bx@pts{#1}}};}}%
+  \IfValueT{#2}{\ {\color{bxmain!85}\bfseries — #2}}%
+  \par\nopagebreak\vspace{1.5pt}{\color{bxmain!25}\hrule height 1pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \tikz[baseline=(h.base)]\node[fill=bxmain!10,draw=bxaccent,rounded corners=1mm,
+  inner xsep=6pt,inner ysep=1.5pt,font=\small\bfseries,text=bxmain](h){\bx@RL{\bx@titre\ — \bx@niveau}};\fi}
+\renewcommand\headrule{}
+\makeatother
+\entete
+
+\begin{exercice}[4][متتالية عددية تراجعية وتقاربها]
+يُعرَّف حدّ المتتالية $(u_n)$ انطلاقاً من $u_0=1$ بالعلاقة التراجعية التالية: \ $u_{n+1}=\dfrac{5u_n+8}{u_n+3}$ ($\forall n\in\N$).
+\begin{questions}
+  \item احسب $u_1$ و $u_2$، واكتب $u_{n+1}$ على الشكل \ $5-\dfrac{7}{u_n+3}$.
+  \item تحقّق بالتراجع أنّه لكلّ عدد طبيعي $n$: \ $1 \leqslant u_n < 4$.
+  \item بيّن أنّ المتتالية $(u_n)$ متزايدة تماماً على $\N$.
+  \item لتكن $(v_n)$ متتالية عددية حدّها العام \ $v_n=\dfrac{u_n-4}{u_n+2}$ ($n\in\N$).
+    \begin{harfs}
+      \item أثبت أنّ $(v_n)$ متتالية هندسية يطلب تعيين أساسها وحدّها الأوّل، ثم استنتج عبارة $v_n$ بدلالة $n$.
+      \item أوجد عبارة $u_n$ بدلالة $n$، ثم استنتج نهاية المتتالية $(u_n)$.
+    \end{harfs}
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $u_1=\dfrac{5(1)+8}{1+3}=\dfrac{13}{4}$، و $u_2=\dfrac{5\cdot\frac{13}{4}+8}{\frac{13}{4}+3}=\dfrac{97}{25}$، و $5-\dfrac{7}{u_n+3}=\dfrac{5u_n+15-7}{u_n+3}=u_{n+1}$. \pts{0.5}
+    \item من أجل $n=0$: $1 \leqslant u_0=1 < 4$ محقّقة. نفرض أنّه من أجل $n\in\N$: $1 \leqslant u_n < 4$.\\
+    لدينا $u_{n+1}=5-\dfrac{7}{u_n+3}$. بما أنّ $4 \leqslant u_n+3 < 7$ فإنّ $1 < \dfrac{7}{u_n+3} \leqslant \dfrac{7}{4}$، ومنه $\dfrac{13}{4} \leqslant u_{n+1} < 4$، أي $1 \leqslant u_{n+1} < 4$. إذن الخاصية صحيحة لكل $n\in\N$. \pts{0.75}
+    \item من أجل كل $n\in\N$:
+    \[
+      u_{n+1}-u_n=\dfrac{5u_n+8}{u_n+3}-u_n=\dfrac{(4-u_n)(u_n+2)}{u_n+3} > 0
+    \]
+    لأنّ $1 \leqslant u_n < 4$. المتتالية $(u_n)$ متزايدة تماماً على $\N$. \pts{0.75}
+    \item
+      \begin{harfs}
+        \item من أجل كل $n\in\N$:
+        \[
+          v_{n+1}=\dfrac{\frac{5u_n+8}{u_n+3}-4}{\frac{5u_n+8}{u_n+3}+2}=\dfrac{u_n-4}{7u_n+14}=\dfrac{1}{7}v_n
+        \]
+        حدّها الأوّل $v_0=\dfrac{1-4}{1+2}=-1$، ومنه $v_n=-\left(\dfrac{1}{7}\right)^n$. \pts{1.25}
+        \item من $v_n=\dfrac{u_n-4}{u_n+2}$ نجد $u_n=\dfrac{4+2v_n}{1-v_n}=\dfrac{4-2\left(\frac{1}{7}\right)^n}{1+\left(\frac{1}{7}\right)^n}$. وبما أنّ $\lim\limits_{n\to+\infty}\left(\dfrac{1}{7}\right)^n=0$ فإنّ $\lim\limits_{n\to+\infty}u_n=4$. \pts{0.75}
+      \end{harfs}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][جبر الدالة الأسية وحساب النهايات]
+\begin{questions}
+  \item حلّ في $\R$ المعادلة: \ $\e^{2x+1}-(\e^2+1)\e^x+\e=0$، ثم استنتج حلول المتراجحة $\e^{2x+1}-(\e^2+1)\e^x+\e \leqslant 0$.
+  \item حلّ في $\R$ المعادلة: \ $\e^{x^2-3x}=\e^4$.
+  \item احسب النهايات التالية:
+    \begin{harfs}
+      \item $\lim\limits_{x\to 0}\dfrac{\e^{3x}-1}{x}$
+      \item $\lim\limits_{x\to +\infty}\dfrac{\e^{2x}+1}{\e^x-2}$
+      \item $\lim\limits_{x\to -\infty}\left(x^2\e^x+2\right)$
+    \end{harfs}
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item نضع $X=\e^x>0$، فتصبح المعادلة $\e X^2-(\e^2+1)X+\e=0$، أي $(\e X-1)(X-\e)=0$.\\
+    إذن $X=\e^{-1}$ أو $X=\e$، ومنه $x=-1$ أو $x=1$، أي $S=\{-1\,;\,1\}$.\\
+    للمتراجحة: $(\e^{x+1}-1)(\e^x-\e)\leqslant 0 \iff -1 \leqslant x \leqslant 1$، أي $S'=[-1\,;\,1]$. \pts{1}
+    \item $\e^{x^2-3x}=\e^4 \iff x^2-3x-4=0 \iff (x-4)(x+1)=0$، ومنه $S=\{-1\,;\,4\}$. \pts{0.5}
+    \item
+      \begin{harfs}
+        \item $\lim\limits_{x\to 0}\dfrac{\e^{3x}-1}{x}=3\lim\limits_{t\to 0}\dfrac{\e^t-1}{t}=3$. \pts{0.5}
+        \item $\lim\limits_{x\to +\infty}\dfrac{\e^{2x}+1}{\e^x-2}=\lim\limits_{x\to +\infty}\dfrac{\e^x+\e^{-x}}{1-2\e^{-x}}=+\infty$. \pts{0.5}
+        \item بالتزايد المقارن $\lim\limits_{x\to -\infty}x^2\e^x=0$، ومنه $\lim\limits_{x\to -\infty}\left(x^2\e^x+2\right)=2$. \pts{0.5}
+      \end{harfs}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4][صحيح أم خاطئ في النهايات والأسية]
+أجب بـ \textbf{صحيح} أو \textbf{خطأ} مع التعليل في كل حالة:
+\begin{questions}
+  \item $\lim\limits_{x\to -\infty}\dfrac{x+\e^x}{x-1}=1$.
+  \item الدالة $h$ المعرّفة بـ $h(x)=\dfrac{\e^x}{x}$ مستمرة على $\R$.
+  \item المعادلة $x^5+2x-1=0$ تقبل حلاً وحيداً في المجال $[0\,;\,1]$.
+  \item من أجل كل عدد حقيقي $x$: \ $\e^x \geqslant x+1$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item \textbf{صحيح:} بقسمة البسط والمقام على $x$ ($x\neq 0$): $\dfrac{x+\e^x}{x-1}=\dfrac{1+\frac{\e^x}{x}}{1-\frac{1}{x}}\xrightarrow[x\to -\infty]{}\dfrac{1+0}{1-0}=1$ لأنّ $\lim\limits_{x\to-\infty}\e^x=0$. \pts{1}
+    \item \textbf{خطأ:} الدالة $h$ غير معرّفة أصلاً عند $x=0$؛ فهي مستمرة على $\R^*$ لا على $\R$. \pts{1}
+    \item \textbf{صحيح:} الدالة $p(x)=x^5+2x-1$ مستمرة ومتزايدة تماماً على $[0\,;\,1]$ لأنّ $p'(x)=5x^4+2>0$، و $p(0)=-1<0$ و $p(1)=2>0$؛ فالحل وحيد بمبرهنة القيم المتوسطة. \pts{1}
+    \item \textbf{صحيح:} نضع $u(x)=\e^x-x-1$، لدينا $u'(x)=\e^x-1$ تنعدم عند $0$ (سالبة قبله وموجبة بعده)، فتقبل $u$ قيمة حدية صغرى هي $u(0)=0$، أي $\e^x \geqslant x+1$. \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[9][دالة مساعدة ودالة أسية بمقارب مائل]
+\textbf{I.} لتكن $g$ الدالة العددية المعرّفة على $\R$ بالعبارة: \ $g(x)=(x+2)\e^x-2$.
+\begin{questions}
+  \item حدّد نهايتي $g$ عند $-\infty$ وعند $+\infty$، ثم احسب المشتقة $g'(x)$ وأنجز جدول تغيّرات $g$.
+  \item تحقّق أنّ $g(0)=0$، ثم استنتج إشارة $g(x)$ على المجالين $]-\infty\,;\,0]$ و $[0\,;\,+\infty[$.
+\end{questions}
+\par\smallskip\noindent\textbf{II.} نعرّف الدالة العددية $f$ على $\R$ بـ: \ $f(x)=(x+1)\e^x-2x$، ونرمز بـ $(C_f)$ لمنحناها البياني في المستوي المنسوب إلى معلم متعامد ومتجانس $\repere$.
+\begin{questions}
+  \item أوجد $\lim\limits_{x\to -\infty}f(x)$ و $\lim\limits_{x\to +\infty}f(x)$.
+  \item
+    \begin{harfs}
+      \item أثبت أنّه لكل عدد حقيقي $x$: \ $f'(x)=g(x)$.
+      \item استنتج تغيّرات الدالة $f$ وشكّل جدول تغيّراتها.
+    \end{harfs}
+  \item تحقّق أنّ المستقيم $(\Delta):\ y=-2x$ مقارب مائل لـ $(C_f)$ بجوار $-\infty$، ثم حدّد وضعيته بالنسبة إلى $(C_f)$.
+  \item عيّن إحداثيي نقطة الانعطاف $I$ للمنحنى $(C_f)$، ثم أوجد معادلة المماس $(T)$ الذي معامل توجيهه يساوي $(-2)$.
+  \item مثّل بيانياً كلاً من $(\Delta)$ و $(T)$ والمنحنى $(C_f)$ في المعلم $\repere$.
+  \item ناقش بيانياً حسب قيم الوسيط الحقيقي $m$ عدد حلول المعادلة: \ $f(x)+2x=m$.
+\end{questions}
+\begin{solution}
+  \textbf{I.}
+  \begin{questions}
+    \item $\lim\limits_{x\to -\infty}g(x)=-2$ (لأنّ $\lim\limits_{-\infty}(x+2)\e^x=0$) و $\lim\limits_{x\to +\infty}g(x)=+\infty$.\\
+    $g'(x)=(x+3)\e^x$، تنعدم عند $x=-3$: سالبة على $]-\infty\,;\,-3[$ وموجبة على $]-3\,;\,+\infty[$. ومنه $g$ متناقصة تماماً على $]-\infty\,;\,-3]$ ومتزايدة تماماً على $[-3\,;\,+\infty[$، مع $g(-3)=-\e^{-3}-2<0$. \pts{1.25}
+    \item $g(0)=2\e^0-2=0$. وبما أنّ $g(x)\leqslant -2<0$ على $]-\infty\,;\,-3]$ و $g$ متزايدة تماماً على $[-3\,;\,+\infty[$، فإنّ $g(x)<0$ على $]-\infty\,;\,0[$ و $g(x)>0$ على $]0\,;\,+\infty[$. \pts{1}
+  \end{questions}
+  \par\noindent\textbf{II.}
+  \begin{questions}
+    \item $\lim\limits_{x\to -\infty}f(x)=+\infty$ لأنّ $\lim\limits_{-\infty}(x+1)\e^x=0$ و $\lim\limits_{-\infty}(-2x)=+\infty$.\\
+    وعند $+\infty$: $f(x)=x(\e^x-2)+\e^x\xrightarrow[x\to+\infty]{}+\infty$. \pts{1}
+    \item
+      \begin{harfs}
+        \item $f'(x)=\e^x+(x+1)\e^x-2=(x+2)\e^x-2=g(x)$. \pts{0.75}
+        \item إشارة $f'(x)$ من إشارة $g(x)$: سالبة على $]-\infty\,;\,0[$ وموجبة على $]0\,;\,+\infty[$. $f(0)=1$.
+        \begin{figltr}
+        \begin{tikzpicture}[scale=0.76,font=\scriptsize]
+          \tkzTabInit[lgt=1.1,espcl=1.55]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.5}{$-\infty$,$0$,$+\infty$}
+          \tkzTabLine{,-,z,+,}
+          \tkzTabVar{+/$+\infty$,-/$1$,+/$+\infty$}
+        \end{tikzpicture}
+        \end{figltr}
+        \pts{1}
+      \end{harfs}
+    \item $\lim\limits_{x\to -\infty}[f(x)-(-2x)]=\lim\limits_{x\to -\infty}(x+1)\e^x=0$، فالمستقيم $(\Delta):\ y=-2x$ مقارب مائل لـ $(C_f)$ بجوار $-\infty$. إشارة الفرق من إشارة $(x+1)$: $(C_f)$ تحت $(\Delta)$ على $]-\infty\,;\,-1[$، يقطعه في $(-1\,;\,2)$، وفوقه على $]-1\,;\,+\infty[$. \pts{1.25}
+    \item $f''(x)=g'(x)=(x+3)\e^x$ تنعدم مغيّرة إشارتها عند $x=-3$، فنقطة الانعطاف هي $I(-3\,;\,6-2\e^{-3})$.\\
+    للمماس الموازي لـ $(\Delta)$: $f'(x)=-2 \iff (x+2)\e^x=0 \iff x=-2$. ولدينا $f(-2)=4-\e^{-2}$، ومنه $(T):\ y=-2x-\e^{-2}$. \pts{1}
+    \item التمثيل البياني:
+    \begin{figltr}
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=8.4cm, height=3.6cm,
+        axis lines=middle,
+        axis line style={->, thick},
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-4.2, xmax=1.8, ymin=-0.5, ymax=8.2,
+        xtick={-4,-3,-2,-1,0,1}, ytick={0,1,2,4,6,8},
+        grid=both, grid style={gray!22, thin},
+        tick label style={font=\scriptsize}
+      ]
+        \addplot[bxaccent, thick, dashed, domain=-4.0:0.2, samples=2] {-2*x};
+        \node[bxaccent, above right, font=\scriptsize] at (axis cs:-3.3,6.6) {$(\Delta)$};
+        \addplot[darkgray, thick, dotted, domain=-4.0:0.2, samples=2] {-2*x-exp(-2)};
+        \node[darkgray, left, font=\scriptsize] at (axis cs:-1.7,3.1) {$(T)$};
+        \addplot[bxmain, very thick, domain=-3.9:1.4, samples=85] {(x+1)*exp(x)-2*x};
+        \node[bxmain, right, font=\scriptsize] at (axis cs:0.9,3.2) {$(C_f)$};
+        \filldraw[bxmain] (axis cs:0,1) circle (1.6pt);
+        \filldraw[bxpts] (axis cs:-1,2) circle (1.6pt);
+        \filldraw[bxaccent] (axis cs:-2,3.86) circle (1.6pt);
+      \end{axis}
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{1}
+    \item المناقشة بالمستقيمات $(\Delta_m):\ y=-2x+m$ الموازية لـ $(\Delta)$: إذا كان $m<-\e^{-2}$: لا توجد حلول؛ إذا كان $m=-\e^{-2}$ أو $m \geqslant 0$: حل وحيد؛ إذا كان $-\e^{-2}<m<0$: حلّان. \pts{0.75}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

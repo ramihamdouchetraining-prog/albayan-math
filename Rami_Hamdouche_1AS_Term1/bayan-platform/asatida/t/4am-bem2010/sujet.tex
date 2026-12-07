@@ -1,0 +1,182 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[cadre]{bayan-exam}
+
+\etablissement{الديوان الوطني للامتحانات والمسابقات}
+\enseignant{شهادة التعليم المتوسط — موضوع رسمي}
+\anneescolaire{2010/2009}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعتان}
+\titre{شهادة التعليم المتوسط — دورة جوان 2010 — مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{center}\bfseries\large الجزء الأول (12 نقطة)\end{center}
+
+\begin{exercice}[3][المعادلات من الدرجة الأولى]
+لحساب المعدّل الفصلي $m$ لمادّة التربية المدنية نطبّق القانون الآتي:
+\[
+m = \frac{2a + 3b}{5}
+\]
+حيث $a$ هي علامة التقويم المستمر و $b$ علامة الاختبار.\\
+أوجد علامة التقويم المستمر $a$ إذا علمت أنّ علامة الاختبار $b = 12$ والمعدّل الفصلي $m = 14$.
+\begin{solution}
+  \khatwa{1. تعويض المعطيات في القانون:}
+  بتعويض $m = 14$ و $b = 12$: $14 = \dfrac{2a + 3 \times 12}{5} \implies 14 = \dfrac{2a + 36}{5}$. \pts{1.0}\\
+  \khatwa{2. حلّ المعادلة خطوة بخطوة:}
+  نضرب الطرفين في $5$: $2a + 36 = 70$. \pts{1.0}\\
+  ومنه: $2a = 70 - 36 = 34 \implies a = \dfrac{34}{2} = 17$. إذن علامة التقويم المستمر هي $a = 17$. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][القاسم المشترك الأكبر: تجزئة صفيحة زجاجية]
+\begin{questions}
+  \item احسب القاسم المشترك الأكبر للعددين $140$ و $220$.
+  \item صفيحة زجاجية مستطيلة الشكل بعداها $1{,}40\,\mathrm{m}$ و $2{,}20\,\mathrm{m}$، جُزّئت إلى مربّعات متساوية بأكبر ضلع دون ضياع.
+        \begin{harfs}
+          \item ما هو طول ضلع كلّ مربّع؟
+          \item ما هو عدد المربّعات الناتجة؟
+        \end{harfs}
+\end{questions}
+\begin{solution}
+  \khatwa{1. حساب $\PGCD(220\,;\,140)$:}
+  $220 = 140 \times 1 + 80$ ؛ \ $140 = 80 \times 1 + 60$ ؛ \ $80 = 60 \times 1 + 20$ ؛ \ $60 = 20 \times 3 + 0$.\\
+  إذن: $\PGCD(220\,;\,140) = 20$. \pts{1.0}\\
+  \khatwa{2. أ) طول ضلع كلّ مربّع:}
+  نحوّل البعدين إلى السنتيمتر: $1{,}40\,\mathrm{m} = 140\,\mathrm{cm}$ و $2{,}20\,\mathrm{m} = 220\,\mathrm{cm}$.\\
+  أكبر طول ضلع ممكن دون ضياع هو $\PGCD(220\,;\,140) = 20\,\mathrm{cm}$ (أي $0{,}20\,\mathrm{m}$). \pts{1.0}\\
+  \khatwa{2. ب) عدد المربّعات الناتجة:}
+  في الطول: $220 \div 20 = 11$، وفي العرض: $140 \div 20 = 7$.\\
+  إذن عدد المربّعات الناتجة هو: $11 \times 7 = 77$ مربّعاً. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][المعلم والدوران وطبيعة مثلث ورباعي]
+$(O\,;\,\vec{i},\vec{j})$ معلم متعامد ومتجانس للمستوي.
+\begin{questions}
+  \item علّم النقط: $A(0\,;\,2)$، $B(1\,;\,0)$، $C(-1\,;\,0)$.
+  \item ما نوع المثلث $ABC$؟ علّل.
+  \item عيّن إحداثيّتَي النقطة $D$ صورة النقطة $A$ بالدوران الذي مركزه $O$ وزاويته $180^\circ$، ثمّ استنتج نوع الرباعي $ABDC$.
+\end{questions}
+\begin{solution}
+  \khatwa{1. تعليم النقط في المعلم:}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.5,line cap=round]
+    \rAxes{-1.8}{1.8}{-2.5}{2.5}
+    \coordinate (A) at (0,2);
+    \coordinate (O) at (0,0);
+    \coordinate (B) at (1,0);
+    \draw[bxmain,thick] (0,2)--(1,0)--(0,-2)--(-1,0)--cycle;
+    \rRight{A}{O}{B}
+    \rPt[bxmain]{0,2}{above right}{A}
+    \rPt[bxmain]{1,0}{below right}{B}
+    \rPt[bxmain]{-1,0}{below left}{C}
+    \rPt[bxpts]{0,-2}{below right}{D}
+  \end{tikzpicture}
+  \end{figltr}
+  تعليم النقط $A(0\,;\,2)$، $B(1\,;\,0)$، $C(-1\,;\,0)$. \pts{0.75}\\
+  \khatwa{2. نوع المثلث $ABC$:}
+  $AB = \sqrt{1^2 + (-2)^2} = \sqrt{5}$ و $AC = \sqrt{(-1)^2 + (-2)^2} = \sqrt{5}$.\\
+  بما أنّ $AB = AC = \sqrt{5}$، فالمثلث $ABC$ متساوي الساقين رأسه الأساسي $A$. \pts{1.0}\\
+  \khatwa{3. إحداثيتا $D$ ونوع الرباعي $ABDC$:}
+  الدوران $(O, 180^\circ)$ يحوّل $(x\,;\,y)$ إلى $(-x\,;\,-y)$، إذن صورة $A(0\,;\,2)$ هي $D(0\,;\,-2)$. \pts{0.5}\\
+  في الرباعي $ABDC$، القطران $[AD]$ و $[BC]$ متناصفان في $O$ ومتعامدان (محورا المعلم) وفيه $AB = AC$، فهو معيّن. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][خاصية طالس]
+\cotecote{0.58}{%
+في الشكل المقابل $(EF) \parallel (BC)$.
+\begin{questions}
+  \item احسب الطولين $EF$ ؛ $FC$.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.82,line cap=round]
+  \coordinate (B) at (1.5,2.7);
+  \coordinate (C) at (0,0);
+  \coordinate (A) at (3.6,0);
+  \coordinate (E) at ($(A)!0.4!(B)$);
+  \coordinate (F) at ($(A)!0.4!(C)$);
+  \draw[bxmain,thick] (A)--(B)--(C)--cycle;
+  \draw[bxpts,thick] (E)--(F);
+  \node[above,font=\footnotesize\bfseries] at (B) {$B$};
+  \node[below left,font=\footnotesize\bfseries] at (C) {$C$};
+  \node[below right,font=\footnotesize\bfseries] at (A) {$A$};
+  \node[above right,font=\footnotesize\bfseries] at (E) {$E$};
+  \node[below,font=\footnotesize\bfseries] at (F) {$F$};
+  \node[above left,font=\scriptsize,bxmain] at (0.7,1.4) {$7$};
+  \node[above right,font=\scriptsize,bxmain] at ($(B)!0.5!(E)$) {$3$};
+  \node[above right,font=\scriptsize,bxmain] at ($(E)!0.5!(A)$) {$2$};
+  \node[below,font=\scriptsize,bxmain] at ($(A)!0.5!(F)$) {$4$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  \khatwa{1. تطبيق خاصية طالس:}
+  في المثلث $ABC$، لدينا $E \in [AB]$ و $F \in [AC]$ و $(EF) \parallel (BC)$، مع $AB = AE + EB = 2 + 3 = 5$.\\
+  حسب خاصية طالس: $\dfrac{AE}{AB} = \dfrac{AF}{AC} = \dfrac{EF}{BC} \implies \dfrac{2}{5} = \dfrac{4}{AC} = \dfrac{EF}{7}$. \pts{1.0}\\
+  \khatwa{2. حساب $EF$ و $FC$:}
+  $EF = \dfrac{2 \times 7}{5} = \dfrac{14}{5} = 2{,}8$. \pts{1.0}\\
+  $AC = \dfrac{4 \times 5}{2} = 10$، ومنه $FC = AC - AF = 10 - 4 = 6$. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{center}\bfseries\large الجزء الثاني: الوضعية الإدماجية (08 نقاط)\end{center}
+
+\begin{exercice}[8][النسب المثلثية والمساحات: قاعة حفلات]
+\cotecote{0.62}{%
+يمثّل الشكل المقابل أرضية قاعة حفلات مكوّنة من مربّع ومستطيل ونصف قرص.\\
+طول قطر المستطيل يزيد عن طول قطر المربّع بـ $2\,\mathrm{m}$ ومجموع طوليهما $28\,\mathrm{m}$.\\
+يريد صاحبها تبليطها ببلاط سعر المتر المربّع الواحد $800\,\mathrm{DA}$.
+\begin{questions}
+  \item احسب طول قطر المربّع.
+  \item احسب طول وعرض المستطيل علماً أنّ: $\cos\alpha = 0{,}8$.
+  \item احسب السعر الإجمالي للبلاط.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.62,line cap=round,line join=round]
+  \coordinate (R0) at (0,0);
+  \coordinate (R1) at (4,0);
+  \coordinate (R2) at (4,3);
+  \coordinate (R3) at (0,3);
+  \coordinate (S0) at (0.75,3);
+  \coordinate (S1) at (3.25,3);
+  \coordinate (S2) at (3.25,5.5);
+  \coordinate (S3) at (0.75,5.5);
+  \fill[bxmain!14] (R0) -- (R1) arc (0:-180:2) -- cycle;
+  \draw[bxmain,thick] (R0) -- (R1) arc (0:-180:2) -- cycle;
+  \fill[bxaccent!20] (R0) rectangle (R2);
+  \draw[bxmain,thick] (R0) rectangle (R2);
+  \draw[bxmain,thick] (R0) -- (R2);
+  \rRight{R0}{R1}{R2}
+  \draw[bxpts,thick] (R0) ++(0:0.75) arc (0:36.87:0.75);
+  \node[font=\scriptsize\bfseries,bxpts] at (1.05,0.34) {$\alpha$};
+  \draw[bxpts,line width=0.8pt] (-0.12,1.5)--(0.12,1.5) (3.88,1.5)--(4.12,1.5);
+  \fill[bxsol!16] (S0) rectangle (S2);
+  \draw[bxmain,thick] (S0) rectangle (S2);
+  \draw[bxmain,thick] (S0) -- (S2);
+  \rRight{S0}{S1}{S2}
+  \draw[bxpts,line width=0.8pt] (0.63,4.2)--(0.87,4.2) (0.63,4.3)--(0.87,4.3);
+  \draw[bxpts,line width=0.8pt] (3.13,4.2)--(3.37,4.2) (3.13,4.3)--(3.37,4.3);
+  \draw[bxpts,line width=0.8pt] (1.95,5.38)--(1.95,5.62) (2.05,5.38)--(2.05,5.62);
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  \khatwa{1. حساب طول قطر المربّع:}
+  نفرض طول قطر المربّع $d$ ($d > 0$)، فيكون طول قطر المستطيل $d + 2$:\\
+  $d + (d + 2) = 28 \implies 2d = 26 \implies d = 13\,\mathrm{m}$ (وقطر المستطيل $15\,\mathrm{m}$). \pts{1.0}\\
+  \khatwa{2. حساب طول المستطيل $L$ وعرضه $\ell$:}
+  في المثلث القائم الذي وتره $15\,\mathrm{m}$: $\cos\alpha = \dfrac{L}{15} \implies L = 15 \times 0{,}8 = 12\,\mathrm{m}$. \pts{1.0}\\
+  بتطبيق خاصية فيثاغورس: $\ell^2 = 15^2 - 12^2 = 225 - 144 = 81 \implies \ell = 9\,\mathrm{m}$. \pts{1.0}\\
+  \khatwa{3. حساب المساحة الكلّية والسعر الإجمالي للبلاط:}
+  مساحة المربّع: $2c^2 = d^2 = 13^2 = 169 \implies S_1 = \dfrac{169}{2} = 84{,}5\,\mathrm{m}^2$.\\
+  مساحة المستطيل: $S_2 = 12 \times 9 = 108\,\mathrm{m}^2$.\\
+  مساحة نصف القرص ($R = 12 \div 2 = 6\,\mathrm{m}$ وبأخذ $\pi \approx 3{,}14$): $S_3 = \dfrac{3{,}14 \times 6^2}{2} = 56{,}52\,\mathrm{m}^2$.\\
+  المساحة الكلّية: $S = 84{,}5 + 108 + 56{,}52 = 249{,}02\,\mathrm{m}^2$. \pts{1.5}\\
+  السعر الإجمالي للبلاط: $249{,}02 \times 800 = 199\,216\,\mathrm{DA}$. \pts{1.5}\\
+  انسجام الإجابة ($1{,}5$) وتنظيم وتقديم الورقة ($0{,}5$). \pts{2.0}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

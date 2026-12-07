@@ -1,0 +1,133 @@
+% مكتبة البيان للمواضيع — سلسلة تمارين — صرّف بـ XeLaTeX
+% لإظهار عناصر الحل: صرّف الملف corrige.tex
+\documentclass[serie,couleur]{bayan-exam}
+\theme[F2B134]{2E7D4F}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{1 ج م علوم وتكنولوجيا}
+\axe{الدوال المرجعية والقراءة البيانية}
+\titre{سلسلة التمارين رقم 4}
+
+\begin{document}
+\entete
+
+\begin{encadre}
+\textbf{أهداف السلسلة:} قراءة جدول تغيّرات ومنحنى، مقارنة صور باستعمال اتجاه التغيّر،
+الدالتان مربع ومقلوب، القيمة المطلقة، ونمذجة مسألة بدالة من الدرجة الثانية.
+\end{encadre}
+
+%% ===================================================================
+\begin{exercice}[][جدول تغيّرات]
+$f$ دالة معرّفة على المجال $[-3;5]$ وجدول تغيّراتها كما يلي:
+\begin{figltr}
+\begin{tikzpicture}[scale=0.8]
+  \tkzTabInit[lgt=1.4,espcl=2.3]{$x$/0.7,$f(x)$/1.5}{$-3$,$0$,$3$,$5$}
+  \tkzTabVar{+/$2$,-/$-1$,+/$4$,-/$1$}
+\end{tikzpicture}
+\end{figltr}
+\begin{questions}
+  \item قارن، إن أمكن، بين: \ $f(-2)$ و $f(-1)$ ؛ \ $f(1)$ و $f(2)$ ؛ \ $f(-1)$ و $f(4)$.
+  \item عيّن القيمتين الحديتين العظمى والصغرى للدالة $f$ على $[-3;5]$.
+  \item ما عدد حلول كل من المعادلتين: \ $f(x)=0$ \ و \ $f(x)=3$؟
+  \item ارسم منحنياً ممكناً للدالة $f$.
+\end{questions}
+\begin{solution}
+  $f$ متناقصة على $[-3;0]$: $f(-2)>f(-1)$ ؛ متزايدة على $[0;3]$: $f(1)<f(2)$.\\
+  $f(-1)\in]-1;2[$ و $f(4)\in]1;4[$: المجالان متداخلان، فلا يمكن المقارنة.\\
+  العظمى $4$ (عند $3$) والصغرى $-1$ (عند $0$).\\
+  $f(x)=0$: حلان (واحد في $]-3;0[$ وآخر في $]0;3[$) ؛ \ $f(x)=3$: حلان (في $]0;3[$ وفي $]3;5[$).
+\end{solution}
+\end{exercice}
+
+%% ===================================================================
+\begin{exercice}[][الدالة مربع]
+\begin{questions}
+  \item دون حساب، قارن بين: \ $(-2{,}3)^2$ و $(-1{,}7)^2$ ؛ \ $(\sqrt2)^2$ و $(1{,}5)^2$.
+  \item عيّن حصراً لـ $x^2$ في كل حالة: \ $-3\leqslant x\leqslant-1$ ؛ \ $-2\leqslant x\leqslant3$.
+  \item حلّ في $\R$: \ $x^2\leqslant4$ \ ؛ \ $x^2>9$ \ ؛ \ $x^2=-1$.
+\end{questions}
+\begin{solution}
+  الدالة مربع متناقصة على $]-\infty;0]$: $(-2{,}3)^2>(-1{,}7)^2$ ؛ متزايدة على $[0;+\infty[$: $(\sqrt2)^2<(1{,}5)^2$.\\
+  $1\leqslant x^2\leqslant9$ ؛ \ في الحالة الثانية المجال يحتوي $0$: $0\leqslant x^2\leqslant9$.\\
+  $[-2;2]$ ؛ \ $]-\infty;-3[\,\cup\,]3;+\infty[$ ؛ \ لا توجد حلول.
+\end{solution}
+\end{exercice}
+
+%% ===================================================================
+\begin{exercice}[][الدالة مقلوب]
+\begin{questions}
+  \item إذا كان $2\leqslant x\leqslant5$، عيّن حصراً لـ $\dfrac1x$ ثم لـ $3-\dfrac2x$.
+  \item حلّ في $\R^*$ المتراجحتين: \ $\dfrac1x<2$ \ و \ $\dfrac1x\geqslant-1$.
+\end{questions}
+\begin{solution}
+  الدالة مقلوب متناقصة على $]0;+\infty[$: $\dfrac15\leqslant\dfrac1x\leqslant\dfrac12$، ومنه $-1\leqslant-\dfrac2x\leqslant-\dfrac25$ أي $2\leqslant3-\dfrac2x\leqslant\dfrac{13}5$.\\
+  $\dfrac1x<2$: \ $]-\infty;0[\,\cup\,\left]\frac12;+\infty\right[$ ؛ \ $\dfrac1x\geqslant-1$: \ $]-\infty;-1]\,\cup\,]0;+\infty[$.
+\end{solution}
+\end{exercice}
+
+%% ===================================================================
+\begin{exercice}[][منحنى ومستقيم]
+\cotecote{0.5}{%
+في الشكل المقابل: $(C_f)$ منحنى الدالة $f:\ x\mapsto x^2-2x-3$ و $(D)$ المستقيم ذو المعادلة $y=x-3$.
+\begin{questions}
+  \item بقراءة بيانية: حلّ المعادلة $f(x)=0$ والمتراجحة $f(x)>0$.
+  \item عيّن بيانياً حلول المتراجحة $f(x)\leqslant x-3$، ثم تحقّق جبرياً.
+  \item بيّن أن $f(x)=(x-1)^2-4$، واستنتج القيمة الحدية الصغرى لـ $f$.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.45]
+  \bxrepere{-3}{5}{-5}{5}
+  \draw[bx curve,domain=-2:4,samples=80] plot (\x,{\x*\x-2*\x-3});
+  \draw[bx curve2,domain=-2:5] plot (\x,{\x-3}) node[above,font=\scriptsize]{$(D)$};
+  \node[bxmain,font=\scriptsize] at (-2.4,3.6){$(C_f)$};
+  \fill (0,-3) circle (4pt) (3,0) circle (4pt);
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  $f(x)=0$: $x=-1$ أو $x=3$ ؛ \ $f(x)>0$: $]-\infty;-1[\,\cup\,]3;+\infty[$.\\
+  $(C_f)$ تحت $(D)$ بين نقطتي التقاطع: $S=[0;3]$. جبرياً: $x^2-2x-3\leqslant x-3\iff x(x-3)\leqslant0$.\\
+  $(x-1)^2-4=x^2-2x+1-4=f(x)$ ؛ \ $f(x)\geqslant-4$ و $f(1)=-4$: القيمة الصغرى $-4$.
+\end{solution}
+\end{exercice}
+
+%% ===================================================================
+\begin{exercice}[][القيمة المطلقة]
+$h$ الدالة المعرّفة على $\R$ بـ: \ $h(x)=|x-1|$.
+\begin{questions}
+  \item اكتب $h(x)$ دون رمز القيمة المطلقة، ثم ارسم منحنى $h$.
+  \item حلّ بيانياً ثم جبرياً: \ $h(x)=2$ \ و \ $h(x)<2$.
+\end{questions}
+\begin{solution}
+  $h(x)=x-1$ إذا كان $x\geqslant1$، و $h(x)=-x+1$ إذا كان $x\leqslant1$ (منحنى على شكل حرف V رأسه $(1;0)$).\\
+  $h(x)=2$: $x=-1$ أو $x=3$ ؛ \ $h(x)<2$: $]-1;3[$.
+\end{solution}
+\end{exercice}
+
+%% ===================================================================
+\begin{exercice}[][مسألة: أكبر مساحة]
+\cotecote{0.62}{%
+بسياج طوله $20\,\mathrm m$ نريد إحاطة حقل مستطيل الشكل. نسمي $x$ طول أحد بعديه (بالمتر).
+\begin{questions}
+  \item ما هي القيم الممكنة لـ $x$؟ عبّر عن البعد الآخر بدلالة $x$.
+  \item بيّن أن مساحة الحقل هي $A(x)=-(x-5)^2+25$.
+  \item ما هي أبعاد الحقل الذي له أكبر مساحة؟ ما طبيعته؟
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.55]
+  \fill[green!25] (0,0) rectangle (5.5,3);
+  \draw[very thick,bxmain] (0,0) rectangle (5.5,3);
+  \node[below,font=\small] at (2.75,0){$x$};
+  \node[right,font=\small] at (5.5,1.5){$10-x$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  نصف المحيط $10$: $x\in]0;10[$ والبعد الآخر $10-x$.\\
+  $A(x)=x(10-x)=-x^2+10x=-(x^2-10x+25)+25=-(x-5)^2+25$.\\
+  $A(x)\leqslant25$ والمساواة عند $x=5$: الحقل مربع ضلعه $5\,\mathrm m$ ومساحته $25\,\mathrm m^2$.
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

@@ -1,0 +1,85 @@
+%% =====================================================================
+%%  مكتبة البيان للمواضيع — اختبار تجريبي للسنة الأولى ثانوي (الفصل الثاني)
+%%  المصدر: كتاب «البيان» للسنة الأولى ثانوي — الفصل الثاني، الموضوع التجريبي 5
+%%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+%%  غيّر اسم المؤسسة واسمك أدناه؛ والتصميم من خيارات \documentclass:
+%%    classique | couleur | cadre | colonnes | bac   (و \theme{HEX} للون)
+%% =====================================================================
+%% الحل المفصّل (بيئة hall) يظهر في التصحيح فقط، وكذلك علامات \nuqta.
+\documentclass[cadre]{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{جذع مشترك علوم وتكنولوجيا}
+\duree{ساعتان}
+\titre{الاختبار التجريبي الخامس — الفصل الثاني}
+
+\begin{document}
+\entete
+
+\begin{exercice}[5][الدائرة المثلثية]
+\begin{enumerate}
+\item احسب $A=\sin\frac\pi6+\cos\frac\pi3+\tan\frac\pi4$. \nuqta{1}
+\item احسب $\sin\frac{17\pi}4$. \nuqta{1}
+\item $\cos x=\frac13$ و $x\in\left[-\frac\pi2;0\right]$: احسب $\sin x$ و $\tan x$. \nuqta{1.5}
+\item بيّن أنه لكل $x$: $(\sin x+\cos x)^2+(\sin x-\cos x)^2=2$. \nuqta{1.5}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[6][ترييض بجمل معادلتين]
+\begin{enumerate}
+\item في مزرعة دجاج وخرفان: $50$ رأساً و $140$ رجلاً. كم دجاجة وكم خروفاً؟ \nuqta{3}
+\item يبيع تاجر صنفين $A$ و $B$. ثمن $4$ من $A$ و $3$ من $B$ هو $2600$ دج، وثمن $3$ من $A$ و $5$ من $B$ هو $2500$ دج. عيّن ثمن الوحدة من كل صنف. \nuqta{3}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[9][دالة من الدرجة الثانية]
+$f(x)=-2x^2+8x-6$.
+\begin{enumerate}
+\item اكتب $f(x)$ على الشكل النموذجي. \nuqta{1.5}
+\item حلّل $f(x)$. \nuqta{1.5}
+\item شكّل جدول تغيرات $f$ وعيّن قيمتها الحدّية. \nuqta{1.5}
+\item حل $f(x)=0$ ثم $f(x)\ge0$. \nuqta{2}
+\item حل $f(x)=-6$. \nuqta{1}
+\item ارسم $(C_f)$ في معلم متعامد ومتجانس. \nuqta{1.5}
+\end{enumerate}
+\end{exercice}
+
+\finsujet
+
+\begin{hall}[الحل المفصل للموضوع التجريبي الخامس]
+\khatwa{التمرين الأول (05 نقاط):}
+\begin{enumerate}
+\item $A=\frac12+\frac12+1=2$. \radarnuqta{1}
+\item $\frac{17\pi}4=4\pi+\frac\pi4$ فـ $\sin\frac{17\pi}4=\frac{\sqrt2}2$. \radarnuqta{1}
+\item $\sin^2x=1-\frac19=\frac89$ والربع الرابع فـ $\sin x=-\frac{2\sqrt2}3$ و $\tan x=\frac{-2\sqrt2/3}{1/3}=-2\sqrt2$. \radarnuqta{1.5}
+\item بالنشر: $\sin^2x+2\sin x\cos x+\cos^2x+\sin^2x-2\sin x\cos x+\cos^2x=2(\sin^2x+\cos^2x)=2$. \radarnuqta{1.5}
+\end{enumerate}
+\khatwa{التمرين الثاني (06 نقاط):}
+\begin{enumerate}
+\item $x$ الدجاج و $y$ الخرفان: $x+y=50$ و $2x+4y=140$. \radarnuqta{1} من الأولى $x=50-y$: $100+2y=140$ فـ $y=20$ و $x=30$. \radarnuqta{1.5} \textbf{الجواب:} $30$ دجاجة و $20$ خروفاً. \radarnuqta{0.5}
+\item $\begin{cases}4a+3b=2600\\3a+5b=2500\end{cases}$. \radarnuqta{1} بضرب الأولى في $3$ والثانية في $4$ والطرح: $9b-20b=7800-10000$ فـ $b=200$، ثم $a=500$. \radarnuqta{1.5} التحقق $1500+1000=2500$. \radarnuqta{0.5}
+\end{enumerate}
+\khatwa{التمرين الثالث (09 نقاط):}
+\begin{enumerate}
+\item $\alpha=-\frac{8}{-4}=2$ و $\beta=f(2)=-8+16-6=2$: $f(x)=-2(x-2)^2+2$. \radarnuqta{1.5}
+\item $f(x)=-2(x^2-4x+3)=-2(x-1)(x-3)$. \radarnuqta{1.5}
+\item $a<0$: متزايدة على $]-\infty;2]$، متناقصة على $[2;+\infty[$، القيمة العظمى $2$ عند $x=2$. \radarnuqta{1.5}
+\item $f(x)=0\iff x=1$ أو $x=3$. \radarnuqta{0.5} و $-2(x-1)(x-3)\ge0\iff(x-1)(x-3)\le0\iff x\in[1;3]$. \radarnuqta{1.5}
+\item $-2x^2+8x=0\iff-2x(x-4)=0\iff x=0$ أو $x=4$. \radarnuqta{1}
+\item نقط الرسم: الرأس $\xy22$، $\xy10$ و $\xy30$، $\xy0{-6}$ و $\xy4{-6}$. \radarnuqta{1.5}
+\begin{center}\begin{shakl}\begin{tikzpicture}[scale=0.5,font=\small]
+\draw[gray!30,very thin] (-1,-7) grid (5,3);
+\draw[->,ramiGray] (-1,0)--(5.4,0) node[right] {$x$}; \draw[->,ramiGray] (0,-7)--(0,3.4) node[above] {$y$};
+\begin{scope}\clip (-1,-7) rectangle (5,3);
+\draw[line width=1.6pt,ramiTeal,domain=-0.2:4.2,samples=60,smooth] plot (\x,{-2*\x*\x+8*\x-6});\end{scope}
+\fill[ramiRed] (2,2) circle (3pt); \fill[ramiRed] (1,0) circle (3pt); \fill[ramiRed] (3,0) circle (3pt);
+\fill[ramiRed] (0,-6) circle (3pt); \fill[ramiRed] (4,-6) circle (3pt);
+\end{tikzpicture}\end{shakl}\end{center}
+\end{enumerate}
+\begin{masyada}
+في (4) بعد التحليل يجب الانتباه إلى العامل $-2$: قسمة المتراجحة عليه تعكس الاتجاه. من ينسى ذلك يجد $]-\infty;1]\cup[3;+\infty[$ وهو عكس الجواب.
+\end{masyada}
+\end{hall}
+\end{document}

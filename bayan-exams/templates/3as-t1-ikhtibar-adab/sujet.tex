@@ -1,0 +1,91 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[cadre]{bayan-exam}
+\theme[EF5350]{4A148C}
+
+\etablissement{..............................}
+\enseignant{أستاذ المادة}
+\anneescolaire{2027/2026}
+\niveau{السنة الثالثة ثانوي — آداب وفلسفة / لغات أجنبية}
+\duree{ساعتان ونصف}
+\titre{اختبار الفصل الأول في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{exercice}[5][بواقي قسمة قوى العدد 2 على 7]
+\begin{questions}
+  \item عيّن بواقي القسمة الإقليدية للأعداد $2^0$ ، $2^1$ ، $2^2$ ، $2^3$ على $7$. ماذا تلاحظ؟
+  \item استنتج باقي القسمة الإقليدية للعدد $2^{2026}$ على $7$.
+  \item بيّن أنه من أجل كل عدد طبيعي $n$: $2^{3n}-1$ يقبل القسمة على $7$.
+  \item عيّن باقي قسمة العدد $2^{2027}$ على $7$.
+\end{questions}
+\begin{solution}
+  \khatwa{البواقي:}
+  $2^0\equiv1$ ، $2^1\equiv2$ ، $2^2\equiv4$ ، $2^3\equiv1\ [7]$: البواقي تتكرر بدور $3$. \pts{1.5}
+  \khatwa{باقي $2^{2026}$:}
+  $2026=3\times675+1$، إذن $2^{2026}=\left(2^3\right)^{675}\times2\equiv1\times2=2\ [7]$. \pts{1.5}
+  \khatwa{قابلية القسمة:}
+  $2^3\equiv1\ [7]$ إذن $2^{3n}=\left(2^3\right)^n\equiv1\ [7]$ ومنه $2^{3n}-1\equiv0\ [7]$. \pts{1}
+  \khatwa{باقي $2^{2027}$:}
+  $2027=3\times675+2$، إذن $2^{2027}\equiv2^2=4\ [7]$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5][الموافقات في الحياة اليومية]
+\begin{questions}
+  \item اليوم يوم الاثنين. ما هو اليوم بعد $100$ يوم؟ علّل باستعمال الموافقات.
+  \item $n$ عدد طبيعي حيث $n\equiv3\ [5]$. عيّن باقي قسمة $2n+1$ على $5$.
+  \item عيّن باقي قسمة العدد $3^{2}+4^{2}$ على $5$.
+  \item عيّن الأعداد الطبيعية $x$ التي تحقق: $3x\equiv2\ [5]$.
+\end{questions}
+\begin{solution}
+  \khatwa{اليوم:}
+  $100=7\times14+2$، إذن $100\equiv2\ [7]$: بعد يومين من الاثنين، أي يوم الأربعاء. \pts{1.5}
+  \khatwa{باقي $2n+1$:}
+  $2n+1\equiv2\times3+1=7\equiv2\ [5]$ \pts{1}
+  \khatwa{باقي $3^2+4^2$:}
+  $9+16=25\equiv0\ [5]$ \pts{1}
+  \khatwa{المعادلة:}
+  نجرب البواقي $0,1,2,3,4$: $3\times4=12\equiv2\ [5]$ فقط، إذن $x\equiv4\ [5]$ أي $x=5k+4$ مع $k\in\mathbb{N}$. \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5][متتالية حسابية]
+$(u_n)$ متتالية حسابية حدّها الأول $u_0=-2$ وأساسها $r=3$.
+\begin{questions}
+  \item احسب $u_1$ و $u_2$.
+  \item اكتب $u_n$ بدلالة $n$.
+  \item احسب $u_{10}$.
+  \item هل العدد $100$ حدّ من حدود المتتالية؟ إذا كان كذلك فما رتبته؟
+  \item احسب المجموع $S=u_0+u_1+\dots+u_{10}$.
+\end{questions}
+\begin{solution}
+  $u_1=1$ ، $u_2=4$ \pts{1}\\
+  $u_n=u_0+nr=3n-2$ \pts{1}\\
+  $u_{10}=28$ \pts{0.5}\\
+  $3n-2=100$ يعني $n=34$، إذن $100=u_{34}$. \pts{1}\\
+  $S=\dfrac{11\left(u_0+u_{10}\right)}{2}=\dfrac{11\times26}{2}=143$ \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5][متتالية هندسية]
+$(v_n)$ متتالية هندسية حدّها الأول $v_0=5$ وأساسها $q=2$.
+\begin{questions}
+  \item احسب $v_1$ و $v_2$.
+  \item اكتب $v_n$ بدلالة $n$، ثم احسب $v_5$.
+  \item ادرس اتجاه تغير المتتالية $(v_n)$.
+  \item هل العدد $640$ حدّ من حدودها؟ علّل.
+  \item احسب المجموع $T=v_0+v_1+\dots+v_5$.
+\end{questions}
+\begin{solution}
+  $v_1=10$ ، $v_2=20$ \pts{1}\\
+  $v_n=5\times2^n$ \pts{0.5} و $v_5=160$ \pts{0.5}\\
+  $v_0>0$ و $q>1$، إذن $(v_n)$ متزايدة تماماً. \pts{1}\\
+  $5\times2^n=640$ يعني $2^n=128=2^7$، إذن $640=v_7$. \pts{1}\\
+  $T=v_0\times\dfrac{q^6-1}{q-1}=5\times63=315$ \pts{1}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

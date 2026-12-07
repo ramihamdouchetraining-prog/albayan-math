@@ -1,0 +1,504 @@
+%% =====================================================================
+%%  مكتبة البيان للمواضيع — اختبار تجريبي للسنة الأولى ثانوي (الفصل الأول)
+%%  المصدر: كتاب «البيان» للسنة الأولى ثانوي — الفصل الأول، الموضوع التجريبي 3
+%%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+%%  غيّر اسم المؤسسة واسمك أدناه؛ والتصميم من خيارات \documentclass:
+%%    classique | couleur | cadre | colonnes | bac   (و \theme{HEX} للون)
+%% =====================================================================
+%% الحل المفصّل (بيئة hall) يظهر في التصحيح فقط، وكذلك علامات \nuqta.
+\documentclass[cadre]{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{جذع مشترك علوم وتكنولوجيا}
+\duree{ساعتان}
+\titre{الاختبار التجريبي الثالث — الفصل الأول}
+
+\begin{document}
+\entete
+
+\begin{exercice}[6][الأعداد والحساب]
+\begin{enumerate}
+\item نعتبر العددين الناطقين الآتيين بكتابتيهما العشريتين الدوريتين:
+\[
+x = 1.363636\dots = 1.\overline{36} \quad \text{و} \quad y = 0.2777\dots = 0.2\overline{7}
+\]
+\begin{enumerate}
+\item أثبت باستعمال الطريقة الجبرية النموذجية أن $x = \dfrac{15}{11}$. \nuqta{1.5}
+\item أثبت باستعمال الطريقة الجبرية النموذجية أن $y = \dfrac{5}{18}$. \nuqta{1.5}
+\end{enumerate}
+\item ليكن العددان الطبيعيان: $A = 150$ و $B = 360$.
+\begin{enumerate}
+\item حلل كلاً من العددين $A$ و $B$ إلى جداء عوامل أولية. \nuqta{1.5}
+\item احسب $\PGCD(A, B)$ و $\PPCM(A, B)$، ثم تحقق من صحة العلاقة:
+\[
+\PGCD(A, B) \times \PPCM(A, B) = A \times B
+\]
+\nuqta{1.5}
+\end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[6][الترتيب، المجالات والحصر]
+\begin{enumerate}
+\item حل في $\R$ المعادلة: $|x + 2| = 3$.
+فسّر النتيجة هندسيًا على مستقيم مدرج باستعمال المسافة $d(x, -2)$. \nuqta{1.5}
+\item نعتبر على مستقيم مدرج مزود بنقطة مبدأ $O$ النقطتين $A$ و $B$ فاصلتاهما على الترتيب $1$ و $5$.
+\begin{enumerate}
+\item عبّر عن المسافتين $MA$ و $MB$ باستعمال القيمة المطلقة حيث $M$ نقطة كيفية فاصلتها $x$. \nuqta{0.5}
+\item حل هندسيًا على المستقيم المدرج المتراجحة $|x - 1| \le |x - 5|$، واكتب مجموعة الحلول على شكل مجال. \nuqta{1.0}
+\end{enumerate}
+\item أنقل الجدول الآتي وأكمله (جدول التطابق الرباعي بين الحصر، المجالات، المسافة والقيمة المطلقة): \nuqta{3.0}
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{المجال} & \textbf{الحصر} & \textbf{المسافة} & \textbf{القيمة المطلقة} \\
+\hline
+$x \in [-1, 5]$ & \dots & \dots & \dots \\
+\hline
+\dots & $-2 \le x \le 4$ & \dots & \dots \\
+\hline
+\dots & \dots & $d(x, 3) < 2$ & \dots \\
+\hline
+\dots & \dots & \dots & $|x - 1| \le 4$ \\
+\hline
+\end{tabular}
+\end{center}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[8][عموميات على الدوال]
+لتكن الدالة العددية $g$ المعرفة بـ: $g(x) = \sqrt{x + 3} - 2$.
+وليكن $(C_g)$ تمثيلها البياني في معلم متعامد ومتجانس $(O; \vec{i}, \vec{j})$.
+\begin{enumerate}
+\item عيّن $D_g$ مجموعة تعريف الدالة $g$. \nuqta{1.0}
+\item ادرس اتجاه تغير الدالة $g$ على المجال $[-3, +\infty[$ بالاعتماد على اتجاه تغير الدالة المرجعية «الجذر التربيعي»، ثم شكّل جدول تغيراتها. \nuqta{2.0}
+\item احسب إحداثيات نقطتي تقاطع المنحنى $(C_g)$ مع حاملي محوري الإحداثيات (الفواصل والتراتيب). \nuqta{1.5}
+\item 
+\begin{enumerate}
+\item اشرح كيف يتم إنشاء المنحنى $(C_g)$ انطلاقًا من منحنى الدالة المرجعية الجذر التربيعي $h(x) = \sqrt{x}$، موضحًا شعاع الانسحاب. \nuqta{1.0}
+\item ارسم المنحنى $(C_g)$ في المعلم $(O; \vec{i}, \vec{j})$ مع توضيح النقط المساعدة. \nuqta{1.0}
+\end{enumerate}
+\item حل بيانيًا وجبريًا في المجال $[-3, +\infty[$ المتراجحة $g(x) \ge 0$، ثم استنتج إشارة $g(x)$ حسب قيم $x$. \nuqta{1.5}
+\end{enumerate}
+\end{exercice}
+
+\finsujet
+
+\begin{hall}[الحل المفصل للموضوع التجريبي الثالث]
+\khatwa{حل التمرين الأول (06 نقاط):}
+\begin{enumerate}
+\item \textbf{التحويل إلى كسور غير قابلة للاختزال:}
+\begin{enumerate}
+\item \textbf{تحويل $x = 1.363636\dots = 1.\overline{36}$:}
+\tadhkir{كل عدد ناطق يتميز بكتابة عشرية دورية، والعكس صحيح: كل عدد ذي كتابة عشرية دورية هو عدد ناطق يمكن كتابته على شكل كسر غير قابل للاختزال $\frac{p}{q}$ حيث $p \in \Z$ و $q \in \N^*$.}
+\begin{itemize}
+\item نكتب $x = 1 + 0.\overline{36}$.
+\item نضع $z = 0.\overline{36} = 0.363636\dots$
+\item بما أن الدور مكوّن من رقمين (36)، نضرب في $10^2 = 100$:
+\[
+100z = 36.363636\dots = 36 + z \radarnuqta{0.50}
+\]
+\item نطرح $z$ من الطرفين:
+\[
+100z - z = 36 \iff 99z = 36 \iff z = \frac{36}{99}
+\]
+\item بالاختزال بالقسمة على $\PGCD(36, 99) = 9$:
+\[
+z = \frac{36 \div 9}{99 \div 9} = \frac{4}{11} \radarnuqta{0.50}
+\]
+\item ومنه:
+\[
+x = 1 + \frac{4}{11} = \frac{11 + 4}{11} = \frac{15}{11}
+\]
+\item بما أن $\PGCD(15, 11) = 1$، فإن الكسر $\dfrac{15}{11}$ غير قابل للاختزال. \radarnuqta{0.50}
+\end{itemize}
+
+\begin{center}
+\begin{shakl}
+\begin{LTR}
+\begin{tikzpicture}[scale=1.1, every node/.style={font=\small}]
+  % محور الأعداد
+  \draw[->, >=stealth, line width=1.1pt, ramiNavy] (-4.2, 0) -- (4.2, 0) node[below=2pt, font=\footnotesize] {$\Delta_1$};
+  \foreach \x in {0, 1, 2, 3} {
+    \draw[line width=0.8pt, ramiNavy] (\x, 0.1) -- (\x, -0.1);
+  }
+  \node[below=4pt, font=\small\bfseries, ramiNavy] at (0,0) {$O(0)$};
+  \node[below=4pt, font=\small\bfseries, ramiNavy] at (1,0) {$I(1)$};
+  \node[below=4pt, font=\small\bfseries, ramiNavy] at (2,0) {$J(2)$};
+  \node[below=4pt, font=\footnotesize, ramiGray] at (3,0) {$3$};
+
+  % نصف مستقيم مساعد مائل من I(1) بزاوية 32 درجة لتجزئة القطعة [1, 2] إلى 11 جزءاً
+  \draw[->, >=stealth, line width=1pt, ramiTeal] (1, 0) -- ++(32:4.5) node[above right, font=\footnotesize] {$\Delta_2$};
+
+  % تعيين 11 تدريجة متساوية
+  \foreach \k in {1, ..., 11} {
+    \coordinate (B\k) at ($ (1,0) + (32:{\k * 0.35}) $);
+    \fill[ramiTeal] (B\k) circle (1.4pt);
+  }
+  \node[above left=1pt, font=\tiny, ramiTeal] at (B4) {$B_4$};
+  \node[above left=1pt, font=\tiny, ramiTeal] at (B11) {$B_{11}$};
+
+  % وصل B_11 بالنقطة J(2)
+  \draw[line width=0.9pt, ramiOrange, dashed] (B11) -- (2, 0);
+
+  % رسم الموازي من B_4 لتحديد النقطة 1 + 4/11 = 15/11
+  \coordinate (P) at ({1 + 4/11}, 0);
+  \draw[line width=1.2pt, ramiOrange!90!black] (B4) -- (P);
+
+  \fill[ramiRed] (P) circle (2.2pt);
+  \draw[line width=0.6pt, ramiRed] ({1 + 4/11}, 0) -- ({1 + 4/11}, -0.6);
+  \node[below=1pt, font=\scriptsize\bfseries, ramiRed] at ({1 + 4/11}, -0.6) {$P\left(\frac{15}{11}\right)$};
+
+  % بطاقة التوضيح في المساحة الشاغرة يسار الرسم دون أي حجب للخطوط
+  \node[draw=ramiNavy!40, fill=white, rounded corners=4pt, line width=0.8pt, font=\scriptsize, text=ramiNavy, align=center] at (-1.8, 1.8)
+    {\RL{\textbf{الإنشاء الهندسي للكسر الناطق $\frac{15}{11} = 1 + \frac{4}{11}$ بطريقة طالس:}}\\[2pt]
+     $\dfrac{IP}{IJ} = \dfrac{IB_4}{IB_{11}} = \dfrac{4}{11} \implies IP = \dfrac{4}{11} \implies x_P = 1 + \dfrac{4}{11} = \dfrac{15}{11}$};
+\end{tikzpicture}
+\end{LTR}
+\end{shakl}
+\end{center}
+
+\item \textbf{تحويل $y = 0.2777\dots = 0.2\overline{7}$:}
+\begin{masyada}[تفكيك العدد العشري الدوري ذي الجزء غير الدوري]
+عند تحويل عدد عشري دوري يحوي جزءًا غير دوري مثل $y = 0.2\overline{7}$، يخطئ التلميذ بضرب العدد مباشرة في 10 أو 100 دون عزل الرقم غير الدوري (2). الطريقة الصحيحة: نضرب أولاً في $10^1$ لنقل الفاصلة بعد الجزء غير الدوري ($10y = 2.\overline{7} = 2 + w$)، ثم نتعامل مع الجزء الدوري الخالص $w = 0.\overline{7}$ وضربه في 10 ($10w = 7 + w \implies w = \frac{7}{9}$)، لنستنتج $10y = 2 + \frac{7}{9} = \frac{25}{9} \implies y = \frac{25}{90} = \frac{5}{18}$.
+\end{masyada}
+\begin{itemize}
+\item نضرب في 10 لعزل الجزء غير الدوري:
+\[
+10y = 2.777\dots = 2 + 0.\overline{7} \radarnuqta{0.50}
+\]
+\item نضع $w = 0.\overline{7} = 0.777\dots$
+\item طول الدور هو 1 (الرقم 7)، إذن نضرب في 10:
+\[
+10w = 7.777\dots = 7 + w \iff 9w = 7 \iff w = \frac{7}{9} \radarnuqta{0.50}
+\]
+\item نعوض في العبارة:
+\[
+10y = 2 + \frac{7}{9} = \frac{18 + 7}{9} = \frac{25}{9}
+\]
+\item بالقسمة على 10:
+\[
+y = \frac{25}{90}
+\]
+\item بالاختزال بالقسمة على 5 ($\PGCD(25, 90) = 5$):
+\[
+y = \frac{25 \div 5}{90 \div 5} = \frac{5}{18} \radarnuqta{0.50}
+\]
+\item بما أن $\PGCD(5, 18) = 1$، فإن الكسر $\dfrac{5}{18}$ غير قابل للاختزال.
+\end{itemize}
+\end{enumerate}
+
+\item \textbf{تحليل $A$ و $B$، وحساب $\PGCD$ و $\PPCM$:}
+\begin{enumerate}
+\item \textbf{التحليل إلى جداء عوامل أولية:}
+\begin{itemize}
+\item تحليل $A = 150$:
+\[
+150 = 15 \times 10 = (3 \times 5) \times (2 \times 5) = 2 \times 3 \times 5^2 \radarnuqta{0.75}
+\]
+\item تحليل $B = 360$:
+\[
+360 = 36 \times 10 = (4 \times 9) \times (2 \times 5) = 2^3 \times 3^2 \times 5 \radarnuqta{0.75}
+\]
+\end{itemize}
+
+\item \textbf{حساب $\PGCD(A, B)$ و $\PPCM(A, B)$ والتحقق:}
+\begin{itemize}
+\item $\PGCD(150, 360)$: جداء العوامل الأولية المشتركة مأخوذة بأصغر أس:
+\[
+\PGCD(150, 360) = 2^1 \times 3^1 \times 5^1 = 30 \radarnuqta{0.50}
+\]
+\item $\PPCM(150, 360)$: جداء العوامل الأولية المشتركة وغير المشتركة مأخوذة بأكبر أس:
+\[
+\PPCM(150, 360) = 2^3 \times 3^2 \times 5^2 = 8 \times 9 \times 25 = 1800 \radarnuqta{0.50}
+\]
+\item \textbf{التحقق من صحة العلاقة:}
+\[
+\PGCD(A, B) \times \PPCM(A, B) = 30 \times 1800 = 54000
+\]
+\[
+A \times B = 150 \times 360 = 54000 \radarnuqta{0.50}
+\]
+نلاحظ أن الطرفين متساويان تمامًا ($54000 = 54000$).
+\tahaqquq{نتحقق بالآلة الحاسبة: بالقسمة نجد $15 \div 11 = 1.363636\dots$ و $5 \div 18 = 0.277777\dots$، وجداء $\PGCD(A, B) \times \PPCM(A, B) = A \times B$ صحيح دائمًا لأي عددين طبيعيين.}
+\end{itemize}
+\end{enumerate}
+\end{enumerate}
+
+\khatwa{حل التمرين الثاني (06 نقاط):}
+\begin{enumerate}
+\item \textbf{حل المعادلة $|x + 2| = 3$ وتفسيرها هندسيًا:}
+\begin{itemize}
+\item \textbf{جبريًا:}
+\[
+|x + 2| = 3 \iff x + 2 = 3 \quad \text{أو} \quad x + 2 = -3
+\]
+\[
+x = 3 - 2 = 1 \quad \text{أو} \quad x = -3 - 2 = -5
+\]
+إذن مجموعة الحلول هي: $S = \{-5, 1\}$. \radarnuqta{0.75}
+\item \textbf{هندسيًا:}
+نكتب المعادلة بدلالة المسافة: $|x - (-2)| = d(x, -2) = 3$.
+لتكن النقطة $C(-2)$ على المستقيم المدرج. الحلول هي فواصل النقط $M(x)$ التي تبعد عن النقطة $C$ بمسافة قدرها 3 وحدات:
+\[
+x_1 = -2 + 3 = 1 \quad \text{و} \quad x_2 = -2 - 3 = -5
+\]
+ومنه مجموعة الحلول هي: $S = \{-5, 1\}$.
+
+\begin{center}
+\begin{shakl}
+\begin{LTR}
+\begin{tikzpicture}[xscale=1.05, every node/.style={font=\small}]
+  \draw[->, >=stealth, line width=1.1pt, ramiNavy] (-7, 0) -- (3, 0) node[right, font=\footnotesize] {$x$};
+  \foreach \x in {-6, -5, -4, -3, -2, -1, 0, 1, 2} {
+    \draw[line width=0.6pt, ramiGray] (\x, 0.1) -- (\x, -0.1);
+    \node[below=3pt, font=\tiny, ramiGray] at (\x, 0) {$\x$};
+  }
+
+  % المركز C(-2)
+  \fill[ramiRed] (-2, 0) circle (3pt);
+  \node[above=4pt, font=\footnotesize\bfseries, ramiRed] at (-2, 0) {\RL{المركز $C(-2)$}};
+
+  % النقطتان M_1 و M_2
+  \fill[ramiTeal] (-5, 0) circle (3.2pt);
+  \node[above=4pt, font=\footnotesize\bfseries, ramiTeal] at (-5, 0) {$M_2(-5)$};
+  \fill[ramiTeal] (1, 0) circle (3.2pt);
+  \node[above=4pt, font=\footnotesize\bfseries, ramiTeal] at (1, 0) {$M_1(1)$};
+
+  \draw[<->, >=stealth, line width=1pt, ramiOrange] (-5, -0.6) -- node[below, font=\scriptsize\bfseries] {$d = 3$} (-2, -0.6);
+  \draw[<->, >=stealth, line width=1pt, ramiOrange] (-2, -0.6) -- node[below, font=\scriptsize\bfseries] {$d = 3$} (1, -0.6);
+
+  \node[draw=ramiNavy!40, fill=white, rounded corners=3pt, font=\scriptsize, text=ramiNavy] at (-2, 1.35)
+    {\RL{التفسير الهندسي: $|x - (-2)| = 3 \iff d(x, -2) = 3 \implies S = \{-5, 1\}$}};
+\end{tikzpicture}
+\end{LTR}
+\end{shakl}
+\end{center}
+\hfill \radarnuqta{0.75}
+\end{itemize}
+
+\item \textbf{حل المتراجحة $|x - 1| \le |x - 5|$ هندسيًا:}
+\begin{enumerate}
+\item \textbf{التعبير بالمسافة:}
+بما أن فاصلة $A$ هي 1، فاصلة $B$ هي 5، وفاصلة $M$ هي $x$، فإن:
+\[
+MA = |x - 1| \quad \text{و} \quad MB = |x - 5| \radarnuqta{0.50}
+\]
+\item \textbf{الحل الهندسي ومجموعة الحلول:}
+\begin{masyada}[المتراجحات المزدوجة بالتربيع بدل المسافة]
+محاولة حل المتراجحة $|x - 1| \le |x - 5|$ بتربيع الطرفين تؤدي إلى معادلات من الدرجة الثانية وحسابات معقدة قد يخطئ التلميذ في إشاراتها. بينما التفسير الهندسي فوري وبديهي: $|x - 1| \le |x - 5| \iff MA \le MB$، أي النقطة $M$ أقرب إلى $A(1)$ منها إلى $B(5)$. منتصف $[AB]$ هو $I(3)$، وبما أن $A$ على يسار $B$، فإن الحل هو نصف المستقيم الأيسر $x \le 3$ أي $S = ]-\infty, 3]$.
+\end{masyada}
+المتراجحة $|x - 1| \le |x - 5|$ تكافئ $MA \le MB$.
+هندسيًا، يعني هذا أن النقطة $M$ أقرب إلى النقطة $A$ منها إلى النقطة $B$ (أو على مسافة متساوية منهما).
+النقطة المتساوية البعد عن $A$ و $B$ هي منتصف القطعة $[AB]$، ولتكن $I$:
+\[
+x_I = \frac{1 + 5}{2} = 3
+\]
+بما أن $A$ تقع على يسار $B$ ($1 < 5$)، فإن النقط الأقرب إلى $A$ تقع على يسار النقطة $I$ (أو تنطبق عليها)، أي $x \le 3$. \radarnuqta{0.50}
+إذن مجموعة الحلول هي المجال غير المحدود: $S = ]-\infty, 3]$.
+
+\begin{center}
+\begin{shakl}
+\begin{LTR}
+\begin{tikzpicture}[xscale=1.1, every node/.style={font=\small}]
+  \draw[->, >=stealth, line width=1.1pt, ramiNavy] (-2, 0) -- (7, 0) node[right, font=\footnotesize] {$x$};
+  \foreach \x in {-1, 0, 1, 2, 3, 4, 5, 6} {
+    \draw[line width=0.6pt, ramiGray] (\x, 0.1) -- (\x, -0.1);
+    \node[below=3pt, font=\tiny, ramiGray] at (\x, 0) {$\x$};
+  }
+
+  % النقطتان A(1) و B(5)
+  \fill[ramiNavy] (1, 0) circle (3pt) node[above=4pt, font=\footnotesize\bfseries] {$A(1)$};
+  \fill[ramiNavy] (5, 0) circle (3pt) node[above=4pt, font=\footnotesize\bfseries] {$B(5)$};
+
+  % منتصف القطعة I(3) ومحور القطعة
+  \fill[ramiRed] (3, 0) circle (3.2pt) node[above=4pt, font=\footnotesize\bfseries, text=ramiRed] {$I(3)$};
+  \draw[dashed, line width=0.8pt, ramiRed] (3, -0.8) -- (3, 1.2) node[above, font=\tiny\bfseries] {\RL{المحور}};
+
+  % تظليل نصف المستقيم ]-infty, 3]
+  \draw[line width=4pt, ramiGreen!80!black, opacity=0.8, <-, >=stealth] (-1.8, 0) -- (3, 0);
+  \node[font=\bfseries\normalsize, text=ramiNavy] at (3, 0.05) {$]$};
+
+  % بطاقة التوضيح في المساحة الشاغرة يسار محور التناظر
+  \node[draw=ramiNavy!40, fill=white, rounded corners=3pt, font=\scriptsize, text=ramiNavy, align=center] at (-0.5, 1.45)
+    {\RL{$MA \le MB \iff M \text{ أقرب إلى } A \text{ أو تنطبق على } I$}\\[2pt]
+     \RL{مجموعة الحلول: $S = ]-\infty, 3]$}};
+\end{tikzpicture}
+\end{LTR}
+\end{shakl}
+\end{center}
+\hfill \radarnuqta{0.50}
+\end{enumerate}
+
+\item \textbf{إكمال جدول التطابق الرباعي الشامل:}
+\limadha{لماذا تفيد هذه المطابقة الرباعية؟ لأنها توضح أن كتابة مجال أو حصر أو متراجحة تتضمن قيمة مطلقة أو مسافة هي في الواقع أربعة تعبيرات متكافئة رياضيًا تصف نفس المجموعة من الأعداد الحقيقية على المستقيم المدرج.}
+\begin{itemize}
+\item \textbf{السطر الأول (المعطى $x \in [-1, 5]$):}
+المركز: $c = \dfrac{-1 + 5}{2} = 2$. نصف القطر: $r = \dfrac{5 - (-1)}{2} = 3$.
+الحصر: $-1 \le x \le 5$. المسافة: $d(x, 2) \le 3$. القيمة المطلقة: $|x - 2| \le 3$. \radarnuqta{0.75}
+\item \textbf{السطر الثاني (المعطى $-2 \le x \le 4$):}
+المركز: $c = \dfrac{-2 + 4}{2} = 1$. نصف القطر: $r = \dfrac{4 - (-2)}{2} = 3$.
+المجال: $x \in [-2, 4]$. المسافة: $d(x, 1) \le 3$. القيمة المطلقة: $|x - 1| \le 3$. \radarnuqta{0.75}
+\item \textbf{السطر الثالث (المعطى $d(x, 3) < 2$):}
+المجال مفتوح لأن المتباينة تمامًا:
+المركز: $c = 3$. نصف القطر: $r = 2$.
+طرفا المجال: $3 - 2 = 1$ و $3 + 2 = 5$.
+المجال: $x \in ]1, 5[$. الحصر: $1 < x < 5$. القيمة المطلقة: $|x - 3| < 2$. \radarnuqta{0.75}
+\item \textbf{السطر الرابع (المعطى $|x - 1| \le 4$):}
+المركز: $c = 1$. نصف القطر: $r = 4$.
+طرفا المجال: $1 - 4 = -3$ و $1 + 4 = 5$.
+المجال: $x \in [-3, 5]$. الحصر: $-3 \le x \le 5$. المسافة: $d(x, 1) \le 4$. \radarnuqta{0.75}
+\end{itemize}
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{المجال} & \textbf{الحصر} & \textbf{المسافة} & \textbf{القيمة المطلقة} \\
+\hline
+$x \in [-1, 5]$ & $-1 \le x \le 5$ & $d(x, 2) \le 3$ & $|x - 2| \le 3$ \\
+\hline
+$x \in [-2, 4]$ & $-2 \le x \le 4$ & $d(x, 1) \le 3$ & $|x - 1| \le 3$ \\
+\hline
+$x \in ]1, 5[$ & $1 < x < 5$ & $d(x, 3) < 2$ & $|x - 3| < 2$ \\
+\hline
+$x \in [-3, 5]$ & $-3 \le x \le 5$ & $d(x, 1) \le 4$ & $|x - 1| \le 4$ \\
+\hline
+\end{tabular}
+\end{center}
+\end{enumerate}
+
+\khatwa{حل التمرين الثالث (08 نقاط):}
+\begin{enumerate}
+\item \textbf{مجموعة تعريف الدالة $g$:}
+\begin{masyada}[شرط مجموعة تعريف دالة الجذر التربيعي]
+الخلط الشائع هو اشتراط $g(x) \ge 0$ بدلاً من اشتراط ما تحت رمز الجذر موجبًا أو معدومًا ($x + 3 \ge 0$). الشرط $g(x) \ge 0$ هو متراجحة لإشارة الدالة وليس لمجموعة تعريفها! الصواب لمجموعة التعريف هو: ما بداخل الجذر $x + 3 \ge 0 \iff x \ge -3$، وعليه $D_g = [-3, +\infty[$.
+\end{masyada}
+الدالة $g(x) = \sqrt{x + 3} - 2$ معرفة إذا وفقط إذا كان ما تحت الجذر موجبًا أو معدومًا:
+\[
+x + 3 \ge 0 \iff x \ge -3 \radarnuqta{0.50}
+\]
+إذن: $D_g = [-3, +\infty[$. \radarnuqta{0.50}
+
+\item \textbf{دراسة اتجاه التغير وجدول التغيرات:}
+\begin{itemize}
+\item \textbf{اتجاه التغير:}
+ليكن $a$ و $b$ عددين من المجال $[-3, +\infty[$ بحيث $-3 \le a < b$.
+بإضافة 3 لجميع الأطراف:
+\[
+0 \le a + 3 < b + 3
+\]
+بما أن دالة الجذر التربيعي متزايدة تمامًا على المجال $[0, +\infty[$، فإن:
+\[
+\sqrt{a + 3} < \sqrt{b + 3}
+\]
+بطرح 2 من الطرفين (طرح عدد حقيقي يحافظ على اتجاه الترتيب):
+\[
+\sqrt{a + 3} - 2 < \sqrt{b + 3} - 2 \implies g(a) < g(b)
+\]
+إذن الدالة $g$ متزايدة تمامًا على المجال $[-3, +\infty[$. \radarnuqta{1.00}
+\item \textbf{جدول التغيرات:}
+صورة $-3$ هي: $g(-3) = \sqrt{-3 + 3} - 2 = 0 - 2 = -2$.
+\begin{center}
+\begin{shakl}
+\begin{tikzpicture}
+  \tkzTabInit[lgt=3,espcl=2.2]{$x$/1, $g(x)$/2}{$-3$, $+\infty$}
+  \tkzTabVar{-/ $-2$, +/ $+\infty$}
+\end{tikzpicture}
+\end{shakl}
+\end{center}
+\hfill \radarnuqta{1.00}
+\end{itemize}
+
+\item \textbf{نقطتا تقاطع المنحنى $(C_g)$ مع حاملي محوري الإحداثيات:}
+\begin{itemize}
+\item \textbf{مع محور الفواصل ($g(x) = 0$):}
+\[
+\sqrt{x + 3} - 2 = 0 \iff \sqrt{x + 3} = 2
+\]
+بما أن الطرفين موجبان تمامًا، نربع الطرفين:
+\[
+x + 3 = 2^2 = 4 \iff x = 4 - 3 = 1
+\]
+بما أن $1 \in D_g$، فإن نقطة التقاطع هي $E(1, 0)$. \radarnuqta{0.75}
+\item \textbf{مع محور التراتيب ($x = 0$):}
+\[
+g(0) = \sqrt{0 + 3} - 2 = \sqrt{3} - 2 \approx -0.27
+\]
+إذن نقطة التقاطع هي $F(0, \sqrt{3} - 2)$. \radarnuqta{0.75}
+\end{itemize}
+
+\item \textbf{إنشاء المنحنى $(C_g)$:}
+\begin{enumerate}
+\item \textbf{طريقة الإنشاء:}
+نلاحظ أن $g(x) = \sqrt{x - (-3)} + (-2) = h(x - x_0) + y_0$ حيث $h(x) = \sqrt{x}$.
+إذن المنحنى $(C_g)$ هو صورة منحنى الدالة المرجعية الجذر التربيعي بالانسحاب الذي شعاعه:
+\[
+\vec{v}(-3, -2) = -3\vec{i} - 2\vec{j}
+\]
+مبدأ المنحنى المرجعي $O(0, 0)$ يُحوّل بالانسحاب إلى النقطة $S(-3, -2)$ التي تمثل نقطة انطلاق نصف القطع المكافئ الأفقي. \radarnuqta{1.00}
+\item \textbf{الرسم البياني:}
+\begin{center}
+\begin{shakl}
+\begin{LTR}
+\begin{tikzpicture}[scale=0.9]
+  \draw[very thin, gray!25] (-4.5,-3.5) grid (6.5,4.5);
+  \draw[->, thick, ramiNavy] (-4.5,0) -- (6.5,0) node[below] {$x$};
+  \draw[->, thick, ramiNavy] (0,-3.5) -- (0,4.5) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+
+  \foreach \x in {-4,-3,-2,-1,1,2,3,4,5,6} \draw[ramiGray] (\x, 0.08) -- (\x, -0.08) node[below, font=\tiny] {$\x$};
+  \foreach \y in {-3,-2,-1,1,2,3,4} \draw[ramiGray] (0.08, \y) -- (-0.08, \y) node[left, font=\tiny] {$\y$};
+  
+  % المنحنى المرجعي y = sqrt(x)
+  \draw[dashed, ramiGray!60, line width=0.8pt, smooth, samples=60, domain=0:6] 
+    plot (\x, {sqrt(\x)}) node[right, font=\tiny] {$(\Gamma): y=\sqrt{x}$};
+    
+  % تظليل منطقة حل المتراجحة g(x) >= 0 على محور الفواصل وعلى المنحنى
+  \draw[line width=3.5pt, ramiGreen!80!black, opacity=0.85] (1, 0) -- (6.2, 0);
+  \node[font=\bfseries, text=ramiNavy] at (1, 0.05) {$[$};
+  \node[above, font=\scriptsize\bfseries, text=ramiGreen!80!black] at (3.5, 0.1) {\RL{منطقة $g(x) \ge 0$}};
+
+  % منحنى الدالة g(x) = sqrt(x + 3) - 2
+  \draw[ramiBlue, line width=1.3pt, smooth, samples=80, domain=-3:1] 
+    plot (\x, {sqrt(\x + 3) - 2});
+  \draw[ramiGreen!70!black, line width=1.6pt, smooth, samples=80, domain=1:6] 
+    plot (\x, {sqrt(\x + 3) - 2}) node[above right, font=\footnotesize] {$(\mathcal{C}_g)$};
+    
+  % شعاع الانسحاب v(-3, -2)
+  \draw[->, >=stealth, line width=1.4pt, ramiOrange] (0,0) -- (-3,-2) node[midway, below left, font=\scriptsize\bfseries] {$\vec{v}(-3,-2)$};
+  
+  \fill[ramiOrange] (-3,-2) circle (2.4pt) node[below left, font=\footnotesize\bfseries] {$S(-3,-2)$};
+  \fill[ramiGreen!70!black] (1,0) circle (2.2pt) node[above left, font=\footnotesize\bfseries] {$E(1,0)$};
+  \fill[ramiBlue] (0,-0.268) circle (2pt) node[below right, font=\tiny] {$F(0,\sqrt{3}-2)$};
+\end{tikzpicture}
+\end{LTR}
+\end{shakl}
+\end{center}
+\hfill \radarnuqta{1.00}
+\end{enumerate}
+
+\item \textbf{حل المتراجحة $g(x) \ge 0$ واستنتاج الإشارة:}
+\begin{itemize}
+\item \textbf{جبريًا:}
+\[
+g(x) \ge 0 \iff \sqrt{x + 3} - 2 \ge 0 \iff \sqrt{x + 3} \ge 2
+\]
+بتربيع الطرفين الموجبين:
+\[
+x + 3 \ge 4 \iff x \ge 1
+\]
+مجموعة الحلول هي المجال المغلق: $S = [1, +\infty[$. \radarnuqta{0.50}
+\item \textbf{بيانيًا:}
+حلول المتراجحة $g(x) \ge 0$ هي فواصل النقط من المنحنى $(C_g)$ الواقعة فوق حامل محور الفواصل أو عليه. بالنظر إلى المنحنى البياني، نجد أن المنحنى يقطع محور الفواصل في النقطة ذات الفاصلة 1، ويقع فوقه تمامًا من أجل كل $x \ge 1$. إذن $S = [1, +\infty[$. \radarnuqta{0.50}
+\item \textbf{إشارة $g(x)$ على المجال $[-3, +\infty[$:}
+\begin{itemize}
+\item من أجل كل $x \in [-3, 1[$: $g(x) < 0$ (سالبة تمامًا).
+\item من أجل $x = 1$: $g(x) = 0$ (تنعدم).
+\item من أجل كل $x \in ]1, +\infty[$: $g(x) > 0$ (موجبة تمامًا).
+\end{itemize}
+\radarnuqta{0.50}
+\end{itemize}
+\end{enumerate}
+\end{hall}
+\end{document}

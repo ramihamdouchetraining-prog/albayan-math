@@ -1,0 +1,161 @@
+\documentclass[moderne]{bayan-exam}
+\theme[0EA5E9]{1E293B}
+\etablissement{ثانوية .........................}
+\enseignant{الأستاذ(ة) .........................}
+\anneescolaire{2026/2025}
+\niveau{3 علوم تجريبية}
+\duree{ساعة واحدة}
+\titre{الفرض المحروس الثاني للفصل الأول في مادة الرياضيات}
+
+\begin{document}
+\newgeometry{top=1.65cm,bottom=1.5cm,left=1.35cm,right=1.35cm,footskip=0.75cm,headheight=14pt,headsep=8pt}
+\makeatletter
+\AddToHook{shipout/background}{\put(0,0){\begin{tikzpicture}[remember picture,overlay]
+  \draw[bxaccent,line width=1.1pt] ([xshift=0.9cm,yshift=-1.5cm]current page.north west) --
+    ([xshift=0.9cm,yshift=-0.9cm]current page.north west) -- ([xshift=1.5cm,yshift=-0.9cm]current page.north west);
+  \draw[bxaccent,line width=1.1pt] ([xshift=-0.9cm,yshift=1.5cm]current page.south east) --
+    ([xshift=-0.9cm,yshift=0.9cm]current page.south east) -- ([xshift=-1.5cm,yshift=0.9cm]current page.south east);
+  \draw[bxmain!30,line width=0.5pt] ([xshift=0.9cm,yshift=-0.9cm]current page.north east) -- ([xshift=-0.9cm,yshift=-0.9cm]current page.north east);
+\end{tikzpicture}}}
+\def\bx@entete@moderne{%
+  \begin{tcolorbox}[enhanced,colback=bxmain!4,frame hidden,boxrule=0pt,sharp corners,
+      left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,borderline north={2.5pt}{0pt}{bxmain},borderline south={1pt}{0pt}{bxaccent}]
+    \begin{minipage}[c]{\dimexpr\linewidth-1.9cm\relax}
+      {\footnotesize\color{bxmain!80}\bx@republique\ — \bx@ministere}\par\vspace{2pt}
+      {\Large\bfseries\color{bxmain}\bx@fulltitle\par}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{1.6cm}\centering
+      \tikz\node[circle,draw=bxaccent,line width=1.2pt,fill=bxmain,text=white,minimum size=1.15cm,font=\bfseries\small]{\bx@RL{3AS}};
+    \end{minipage}\par\vspace{3pt}
+    \renewcommand\arraystretch{1.18}\small
+    \begin{tabularx}{\linewidth}{>{\hsize=1.25\hsize}XX>{\hsize=.75\hsize}X}\bx@inforows{}\end{tabularx}
+  \end{tcolorbox}\vspace{2pt}}
+\def\bx@modtitle#1#2{%
+  \leavevmode
+  \tikz[baseline=(t.base)]\node[draw=bxaccent,line width=0.9pt,fill=bxmain,text=white,rounded corners=0.6mm,
+    inner xsep=6pt,inner ysep=2.3pt,font=\bfseries](t){\bx@RL{\bx@lblexo\ \bx@ordinal{\value{bxexo}}}};%
+  \IfValueT{#1}{\IfStrEq{#1}{}{}{\ \tikz[baseline=(p.base)]\node[draw=bxaccent,line width=0.9pt,fill=bxaccent!10,
+    text=bxmain,rounded corners=1.2mm,inner xsep=5pt,inner ysep=2pt,font=\small\bfseries](p){\bx@RL{\bx@pts{#1}}};}}%
+  \IfValueT{#2}{\ {\color{bxmain}\bfseries #2}}%
+  \ {\color{bxaccent!55}\leaders\hrule height 0.9pt\hfill\kern0pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\color{bxmain}\bx@titre\ — \bx@niveau\fi}
+\renewcommand\headrule{\ifnum\value{page}>1 {\color{bxmain!40}\hrule height 0.5pt}\fi}
+\makeatother
+\entete
+
+\begin{exercice}[8][دالة مساعدة كثير حدود وحصر جذر]
+نعتبر الدالة $h$ المعرّفة على $\R$ بـ: \ $h(x)=x^3+3x^2+3x-5$.
+\begin{questions}
+  \item احسب $\lim\limits_{x\to -\infty} h(x)$ و $\lim\limits_{x\to +\infty} h(x)$.
+  \item بيّن أن $h'(x)=3(x+1)^2$، وشكّل جدول تغيّرات $h$، ثم بيّن أن النقطة $I(-1;-6)$ نقطة انعطاف للمنحنى $(C_h)$.
+  \item بيّن أن المعادلة $h(x)=0$ تقبل حلاً وحيداً $\alpha$ في $\R$، وتحقّق أن $0{,}8<\alpha<0{,}9$.
+  \item استنتج إشارة $h(x)$ على $\R$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $\lim\limits_{x\to -\infty} h(x)=-\infty$ و $\lim\limits_{x\to +\infty} h(x)=+\infty$. \pts{1}
+    \item $h'(x)=3x^2+6x+3=3(x+1)^2\geqslant 0$ ولا تنعدم إلا عند $x=-1$؛ إذن $h$ متزايدة تماماً على $\R$.\\
+    كما أن $h''(x)=6(x+1)$ تنعدم عند $-1$ وتغيّر إشارتها، إذن $I(-1;-6)$ نقطة انعطاف لـ $(C_h)$.
+    \begin{figltr}
+    \begin{tikzpicture}[scale=0.75]
+      \tkzTabInit[lgt=1.5,espcl=2.1]{$x$/0.7,$h'(x)$/0.7,$h(x)$/1.5}{$-\infty$,$-1$,$\alpha$,$+\infty$}
+      \tkzTabLine{,+,z,+,t,+,}
+      \tkzTabVar{-/$-\infty$,R/,R/,+/$+\infty$}
+      \tkzTabVal{1}{4}{0.3333}{}{$-6$}
+      \tkzTabVal[draw]{1}{4}{0.6667}{}{$0$}
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{2.5}
+    \item الدالة $h$ مستمرة ومتزايدة تماماً على $\R$ وصورتها هي $\R$، إذن تقبل المعادلة $h(x)=0$ حلاً وحيداً $\alpha$ في $\R$.\\
+    نلاحظ أن $h(x)=(x+1)^3-6$، ومنه:
+    \[
+      \begin{aligned}
+        h(0{,}8) &= 1{,}8^3-6=-0{,}168<0, \\
+        h(0{,}9) &= 1{,}9^3-6=0{,}859>0,
+      \end{aligned}
+    \]
+    ومنه $0{,}8<\alpha<0{,}9$. \pts{2.5}
+    \item إشارة $h(x)$:
+    \[
+      \begin{aligned}
+        &h(x)<0 \text{ على } ]-\infty;\alpha[,\qquad h(\alpha)=0, \\
+        &h(x)>0 \text{ على } ]\alpha;+\infty[.
+      \end{aligned}
+    \]
+    \pts{2}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[12][دراسة دالة بمشتقة مرتبطة بدالة مساعدة]
+نعتبر الدالة $f$ المعرّفة على $\R\setminus\{-1\}$ بـ: \ $f(x)=x+2+\dfrac{3}{(x+1)^2}$، وليكن $(C_f)$ تمثيلها البياني في معلم متعامد ومتجانس $\repere$.
+\begin{questions}
+  \item احسب نهايات $f$ عند أطراف مجموعة التعريف، وفسّر النتيجة عند $-1$ بيانياً.
+  \item بيّن أنّه من أجل كل $x\neq -1$: \ $f'(x)=\dfrac{h(x)}{(x+1)^3}$، ثم ادرس إشارة $f'(x)$ وشكّل جدول تغيّرات $f$.
+  \item بيّن أن $f(\alpha)=\dfrac{3}{2}\alpha+\dfrac{5}{2}$، ثم استنتج حصراً للعدد $f(\alpha)$.
+  \item بيّن أن المستقيم $(\Delta):\ y=x+2$ مقارب مائل لـ $(C_f)$، وحدّد وضعية $(C_f)$ بالنسبة إلى $(\Delta)$.
+  \item ارسم $(\Delta)$ والمقارب العمودي والمنحنى $(C_f)$ (نأخذ $\alpha\approx 0{,}82$ و $f(\alpha)\approx 3{,}73$).
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $\lim\limits_{x\to -\infty} f(x)=-\infty$، $\lim\limits_{x\to +\infty} f(x)=+\infty$، و $\lim\limits_{x\to -1} f(x)=+\infty$ لأن $(x+1)^2\to 0^+$. المستقيم $x=-1$ مقارب عمودي لـ $(C_f)$. \pts{2}
+    \item من أجل كل $x\neq -1$:
+    \[
+      \begin{aligned}
+        f'(x) &= 1-\frac{6}{(x+1)^3}=\frac{(x+1)^3-6}{(x+1)^3} \\
+        &= \frac{x^3+3x^2+3x-5}{(x+1)^3}=\frac{h(x)}{(x+1)^3}.
+      \end{aligned}
+    \]
+    بدمج إشارة $h(x)$ وإشارة $(x+1)^3$ (موجب على $]-1;+\infty[$ وسالب على $]-\infty;-1[$):
+    $f'(x)>0$ على $]-\infty;-1[\cup]\alpha;+\infty[$ و $f'(x)<0$ على $]-1;\alpha[$.
+    \begin{figltr}
+    \begin{tikzpicture}[scale=0.72]
+      \tkzTabInit[lgt=1.5,espcl=2.0]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.6}{$-\infty$,$-1$,$\alpha$,$+\infty$}
+      \tkzTabLine{,+,d,-,z,+,}
+      \tkzTabVar{-/$-\infty$,+D+/$+\infty$/$+\infty$,-/$f(\alpha)$,+/$+\infty$}
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{3.5}
+    \item بما أن $h(\alpha)=0$ فإن $(\alpha+1)^3=6$، ومنه $\dfrac{3}{(\alpha+1)^2}=\dfrac{3(\alpha+1)}{(\alpha+1)^3}=\dfrac{\alpha+1}{2}$. نعوّض في $f(\alpha)$:
+    \[
+      f(\alpha)=\alpha+2+\frac{\alpha+1}{2}=\frac{3}{2}\alpha+\frac{5}{2}.
+    \]
+    بما أن $0{,}8<\alpha<0{,}9$ فإن $\dfrac{3}{2}(0{,}8)+\dfrac{5}{2}<f(\alpha)<\dfrac{3}{2}(0{,}9)+\dfrac{5}{2}$، أي $3{,}7<f(\alpha)<3{,}85$. \pts{2}
+    \item $\lim\limits_{x\to\pm\infty}\big[f(x)-(x+2)\big]=\lim\limits_{x\to\pm\infty}\dfrac{3}{(x+1)^2}=0$، إذن $(\Delta):\ y=x+2$ مقارب مائل لـ $(C_f)$ بجوار $\pm\infty$.\\
+    الفرق $\dfrac{3}{(x+1)^2}>0$ دوماً، فـ $(C_f)$ يقع تماماً فوق $(\Delta)$ على $\R\setminus\{-1\}$. \pts{2}
+    \item التمثيل البياني:
+    \begin{figltr}
+    \begin{tikzpicture}
+    \begin{axis}[
+      width=10.5cm, height=6.6cm,
+      axis lines=middle,
+      xmin=-5.5, xmax=4.5,
+      ymin=-3.5, ymax=8.5,
+      grid=both,
+      grid style={bxgrid!50, dashed},
+      tick label style={font=\scriptsize},
+      xlabel={$x$}, ylabel={$y$},
+      xlabel style={at={(ticklabel* cs:1)}, anchor=north west},
+      ylabel style={at={(ticklabel* cs:1)}, anchor=south west},
+      xtick={-5,-4,-3,-2,-1,0,1,2,3,4},
+      ytick={-3,-2,-1,0,1,2,3,4,5,6,7,8},
+      restrict y to domain=-4:9.5
+    ]
+      \addplot[dashed, thick, bxaccent, domain=-5.5:4.5] {x+2};
+      \node[bxaccent, font=\scriptsize] at (axis cs:3.6,5.1) {$(\Delta)$};
+      \draw[dashed, thick, gray] (axis cs:-1,-3.5) -- (axis cs:-1,8.5);
+      \addplot[very thick, bxmain, domain=-5.5:-1.62, samples=100] {x+2+3/((x+1)^2)};
+      \addplot[very thick, bxmain, domain=-0.35:4.5, samples=100] {x+2+3/((x+1)^2)};
+      \addplot[only marks, mark=*, mark size=1.8pt, bxpts] coordinates {(0.8171,3.7257)};
+      \node[below right, font=\scriptsize] at (axis cs:0.82,3.73) {$(\alpha;f(\alpha))$};
+      \node[bxmain, font=\small\bfseries] at (axis cs:-3.4,1.0) {$(C_f)$};
+    \end{axis}
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{2.5}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

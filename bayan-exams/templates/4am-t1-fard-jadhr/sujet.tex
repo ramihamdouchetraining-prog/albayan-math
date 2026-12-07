@@ -1,0 +1,63 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass{bayan-exam}
+
+\etablissement{متوسطة ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعة واحدة}
+\titre{الفرض الأول للفصل الأول في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{exercice}[6]
+\begin{questions}
+  \item باستعمال خوارزمية إقليدس، احسب $\operatorname{PGCD}(1890;1386)$.
+  \item اكتب الكسر $\dfrac{1386}{1890}$ على شكل كسر غير قابل للاختزال.
+  \item يريد صاحب محل توزيع $1386$ قطعة حلوى و $1890$ قطعة شوكولاطة على أكبر عدد ممكن من العلب المتماثلة،
+        بحيث تُستعمل كل القطع. ما عدد العلب؟ وما محتوى كل علبة؟
+\end{questions}
+\begin{solution}
+  $1890=1\times1386+504$ ؛ $1386=2\times504+378$ ؛ $504=1\times378+126$ ؛ $378=3\times126+0$ \pts{1.5}\\
+  آخر باقٍ غير معدوم: $\operatorname{PGCD}(1890;1386)=126$ \pts{0.5}\\
+  $\dfrac{1386}{1890}=\dfrac{1386\div126}{1890\div126}=\dfrac{11}{15}$ \pts{1.5}\\
+  عدد العلب هو $\operatorname{PGCD}=126$ علبة، \pts{1.5}\\
+  في كل علبة $11$ قطعة حلوى و $15$ قطعة شوكولاطة. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[6]
+\begin{questions}
+  \item اكتب على الشكل $a\sqrt2$ العدد: \ $A=3\sqrt{50}-2\sqrt{18}+\sqrt8$.
+  \item بيّن أن العدد $B=\left(\sqrt3+1\right)^2-\left(\sqrt3-1\right)^2$ يكتب على الشكل $b\sqrt3$.
+  \item اكتب $C=\dfrac{2}{\sqrt3}$ بمقام ناطق.
+  \item احسب: \ $D=\dfrac{2^3\times2^{-5}}{2^{-4}}$ \ ثم اكتب كتابة علمية: \ $E=\dfrac{0{,}0006\times15\times10^{3}}{3\times10^{-2}}$.
+\end{questions}
+\begin{solution}
+  $A=15\sqrt2-6\sqrt2+2\sqrt2=11\sqrt2$ \pts{1.5}\\
+  $B=\left(3+2\sqrt3+1\right)-\left(3-2\sqrt3+1\right)=4\sqrt3$ \pts{1.5}\\
+  $C=\dfrac{2\sqrt3}{3}$ \pts{1}\\
+  $D=2^{3-5+4}=2^2=4$ \ ؛ \ $E=\dfrac{9}{3\times10^{-2}}=3\times10^{2}$ \pts{2}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[8]
+نعتبر العبارة: \quad $F=(2x-3)^2-(x+1)^2$.
+\begin{questions}
+  \item انشر ثم بسّط العبارة $F$.
+  \item حلّل العبارة $F$ إلى جداء عاملين من الدرجة الأولى.
+  \item حلّ المعادلة $F=0$.
+  \item احسب قيمة $F$ من أجل $x=\sqrt2$ (اكتب النتيجة على الشكل $a+b\sqrt2$).
+\end{questions}
+\begin{solution}
+  $F=4x^2-12x+9-\left(x^2+2x+1\right)=3x^2-14x+8$ \pts{2}\\
+  $F=\left[(2x-3)-(x+1)\right]\left[(2x-3)+(x+1)\right]=(x-4)(3x-2)$ \pts{2.5}\\
+  $(x-4)(3x-2)=0$ معناه $x=4$ أو $x=\dfrac23$. \pts{2}\\
+  $F=3\times2-14\sqrt2+8=14-14\sqrt2$ \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

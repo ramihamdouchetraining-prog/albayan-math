@@ -1,0 +1,447 @@
+%% =====================================================================
+%%  مكتبة البيان للمواضيع — اختبار تجريبي للسنة الأولى ثانوي (الفصل الأول)
+%%  المصدر: كتاب «البيان» للسنة الأولى ثانوي — الفصل الأول، الموضوع التجريبي 7
+%%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+%%  غيّر اسم المؤسسة واسمك أدناه؛ والتصميم من خيارات \documentclass:
+%%    classique | couleur | cadre | colonnes | bac   (و \theme{HEX} للون)
+%% =====================================================================
+%% الحل المفصّل (بيئة hall) يظهر في التصحيح فقط، وكذلك علامات \nuqta.
+\documentclass[classique]{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{جذع مشترك علوم وتكنولوجيا}
+\duree{ساعتان}
+\titre{الاختبار التجريبي السابع — الفصل الأول}
+
+\begin{document}
+\entete
+
+\begin{exercice}[6][الأعداد والحساب]
+\begin{enumerate}
+\item نعتبر العدد الحقيقي $X$ المعطى بالعبارة:
+\[
+X = \dfrac{3^5 \times 2^4 - 3^4 \times 2^5}{6^3}
+\]
+\begin{enumerate}
+\item بسط العبارة $X$ بتحليل البسط إلى جداء عوامل مشتركة مع إبراز خطوات الحساب. \nuqta{1.50}
+\item عيّن أصغر مجموعة عددية ($\N, \Z, \D, \Q, \R$) ينتمي إليها العدد $X$ مع التعليل. \nuqta{1.00}
+\end{enumerate}
+\item نعتبر العددين الناطقين: $Y = \dfrac{13}{250}$ و $Z = \dfrac{7}{75}$.
+\begin{enumerate}
+\item حلل مقامي العددين $Y$ و $Z$ إلى جداء عوامل أولية. \nuqta{0.75}
+\item بيّن مع التعليل الدقيق أيّ من العددين $Y$ و $Z$ ينتمي إلى مجموعة الأعداد العشرية $\D$. \nuqta{0.75}
+\end{enumerate}
+\item من أجل كل عدد طبيعي $n \in \N$ نضع:
+\[
+E_n = 5^{n+2} - 5^n
+\]
+\begin{enumerate}
+\item بيّن أن $E_n = 24 \times 5^n$، واستنتج أن $E_n$ يقبل القسمة على 24 من أجل كل $n \in \N$. \nuqta{1.00}
+\item أثبت أنه مهما كان $n \in \N$ فإن العدد $\dfrac{E_n}{24}$ هو عدد طبيعي. \nuqta{1.00}
+\end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[6][الترتيب، المجالات والحصر]
+\begin{enumerate}
+\item ليكن $a$ و $b$ عددين حقيقيين موجبين تمامًا بحيث: $0 < a < b$.
+\begin{enumerate}
+\item قارن بين العددين $\sqrt{a} + 1$ و $\sqrt{b} + 1$ بالاعتماد على اتجاه تغير دالة الجذر التربيعي. \nuqta{1.00}
+\item استنتج مقارنة بين مقلوبيهما $\dfrac{1}{\sqrt{a} + 1}$ و $\dfrac{1}{\sqrt{b} + 1}$ مبررًا إجابتك. \nuqta{1.50}
+\end{enumerate}
+\item من أجل كل عدد حقيقي $x \ge 1$، نضع:
+\[
+A = \sqrt{x+1} - \sqrt{x} \quad \text{و} \quad B = \sqrt{x} - \sqrt{x-1}
+\]
+\begin{enumerate}
+\item اضرب كلاً من $A$ و $B$ في مرافقه لتكتبهما على شكل كسر بسطه عدد ناطق. \nuqta{1.50}
+\item قارن بين المقامين $\sqrt{x+1} + \sqrt{x}$ و $\sqrt{x} + \sqrt{x-1}$. \nuqta{1.00}
+\item استنتج مقارنة دقيقة بين العددين $A$ و $B$. \nuqta{1.00}
+\end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[8][عموميات على الدوال]
+يُقذف جسم صلب عموديًا نحو الأعلى من منصة إطلاق. يُعطى ارتفاع الجسم عن سطح الأرض بالأمتار ($\text{m}$) بدلالة الزمن $t$ المقاس بالثواني ($\text{s}$) خلال المجال الزمني $[0, 5]$ بالدالة $h$ المعرفة بـ:
+\[
+h(t) = -5t^2 + 20t + 25
+\]
+\begin{enumerate}
+\item 
+\begin{enumerate}
+\item أثبت أن الشكل النموذجي للعبارة $h(t)$ من أجل كل $t \in [0, 5]$ هو:
+\[
+h(t) = -5(t - 2)^2 + 45
+\]
+\nuqta{1.50}
+\item حلل $h(t)$ إلى جداء عاملين من الدرجة الأولى بالاعتماد على الشكل النموذجي. \nuqta{1.00}
+\end{enumerate}
+\item ادرس اتجاه تغير الدالة $h$ بالتفصيل على المجال $[0, 2]$ ثم على المجال $[2, 5]$. \nuqta{2.00}
+\item شكّل جدول تغيرات الدالة $h$ على المجال $[0, 5]$. \nuqta{1.00}
+\item اعتمادًا على النتائج السابقة، أجب عن الأسئلة الفيزيائية الآتية:
+\begin{enumerate}
+\item ما هو الارتفاع الابتدائي الذي انطلق منه الجسم عند اللحظة $t = 0$؟ \nuqta{0.50}
+\item ما هو أقصى ارتفاع يبلغه الجسم عن سطح الأرض؟ وفي أي لحظة زمنية يصل إلى هذه الذروة؟ \nuqta{0.50}
+\item في أي لحظة زمنية يرتطم الجسم بسطح الأرض (أي $h(t) = 0$)؟ \nuqta{0.50}
+\end{enumerate}
+\item لتكن الدالة المرجعية $g(t) = -5t^2$. اشرح كيف يُستنتج المنحنى البياني $(C_h)$ للدالة $h$ انطلاقًا من منحنى الدالة $g$ بواسطة انسحاب يطلب تعيين شعاعه $\vec{v}$، ثم أنشئ المنحنى $(C_h)$ على المجال $[0, 5]$. \nuqta{1.00}
+\end{enumerate}
+\end{exercice}
+
+\finsujet
+
+\begin{hall}[الحل المفصل للموضوع التجريبي السابع]
+\khatwa{حل التمرين الأول (06 نقاط):}
+\begin{enumerate}
+\item 
+\begin{enumerate}
+\item \textbf{تبسيط العبارة $X$ بتحليل البسط:}
+\tadhkir{خواص القوى: $a^{m+n} = a^m \times a^n$ و $(a \times b)^n = a^n \times b^n$.}
+لدينا في البسط:
+\[
+3^5 \times 2^4 - 3^4 \times 2^5
+\]
+نلاحظ العامل المشترك $3^4 \times 2^4$:
+\[
+3^5 \times 2^4 - 3^4 \times 2^5 = 3^4 \times 2^4 \times (3 - 2) = (3 \times 2)^4 \times 1 = 6^4
+\]
+نعوض في الكسر $X$:
+\[
+X = \dfrac{6^4}{6^3} = 6^{4-3} = 6^1 = 6 \radarnuqta{1.50}
+\]
+
+\item \textbf{أصغر مجموعة عددية ينتمي إليها $X$:}
+بما أن $X = 6$ وهو عدد صحيح موجب، فإن أصغر مجموعة عددية ينتمي إليها هي مجموعة \textbf{الأعداد الطبيعية} $\N$.
+\[
+X \in \N \radarnuqta{1.00}
+\]
+(وهو ينتمي بالضرورة إلى المجموعات الأكبر: $\N \subset \Z \subset \D \subset \Q \subset \R$).
+\end{enumerate}
+
+\item 
+\begin{enumerate}
+\item \textbf{تحليل مقامي $Y$ و $Z$ إلى جداء عوامل أولية:}
+\begin{itemize}
+\item مقام $Y$ هو $250$:
+\[
+250 = 2 \times 125 = 2^1 \times 5^3 \radarnuqta{0.50}
+\]
+\item مقام $Z$ هو $75$:
+\[
+75 = 3 \times 25 = 3^1 \times 5^2 \radarnuqta{0.25}
+\]
+\end{itemize}
+
+\item \textbf{طبيعة العددين $Y$ و $Z$ وتبرير الانتماء إلى $\D$:}
+\tadhkir{يكون الكسر غير القابل للاختزال $\dfrac{a}{b}$ عددًا عشريًا إذا وفقط إذا كان تحليله لمقامه $b$ لا يحتوي إلا على العوامل الأولية 2 و 5، أي $b = 2^\alpha \times 5^\beta$ حيث $\alpha, \beta \in \N$.}
+\begin{itemize}
+\item بالنسبة لـ $Y = \dfrac{13}{250}$:
+الكسر غير قابل للاختزال لأن $\PGCD(13, 250) = 1$.
+تحليل المقام هو $250 = 2^1 \times 5^3$ ولا يشتمل إلا على العاملين 2 و 5.
+إذن $Y$ هو \textbf{عدد عشري}:
+\[
+Y \in \D \quad \left(\text{حيث } Y = \dfrac{13 \times 4}{250 \times 4} = \dfrac{52}{1000} = 0.052\right) \radarnuqta{0.50}
+\]
+\item بالنسبة لـ $Z = \dfrac{7}{75}$:
+الكسر غير قابل للاختزال لأن $\PGCD(7, 75) = 1$.
+تحليل المقام هو $75 = 3^1 \times 5^2$، ويحتوي على العامل الأولي 3 الذي يختلف عن 2 و 5.
+إذن $Z$ \textbf{ليس عددًا عشريًا}:
+\[
+Z \notin \D \quad (Z \in \Q \setminus \D) \radarnuqta{0.25}
+\]
+\end{itemize}
+
+\begin{center}
+\begin{shakl}
+\begin{LTR}
+\begin{tikzpicture}[scale=0.9, >=stealth]
+  % مخطط فن لمجموعات الأعداد المتداخلة N \subset D \subset Q
+  \draw[line width=1.2pt, ramiNavy, fill=ramiNavy!8] (0, 0) ellipse (4.2cm and 2.2cm);
+  \node[above=2pt, font=\small\bfseries, ramiNavy] at (0, 1.8) {$\mathbb{Q}$};
+  \node[font=\footnotesize\bfseries, ramiNavy] at (-2.6, 0.8) {$Z = \dfrac{7}{75} \in \mathbb{Q} \setminus \mathbb{D}$};
+
+  \draw[line width=1.1pt, ramiTeal, fill=ramiTeal!12] (0.5, -0.2) ellipse (2.8cm and 1.5cm);
+  \node[above=2pt, font=\small\bfseries, ramiTeal] at (0.5, 1.0) {$\mathbb{D}$};
+  \node[font=\footnotesize\bfseries, ramiTeal] at (-0.9, -0.4) {$Y = \dfrac{13}{250} \in \mathbb{D}$};
+
+  \draw[line width=1pt, ramiGreen!70!black, fill=ramiGreen!15] (1.6, -0.3) ellipse (1.4cm and 0.9cm);
+  \node[above=1pt, font=\small\bfseries, ramiGreen!70!black] at (1.6, 0.3) {$\mathbb{N}$};
+  \node[font=\footnotesize\bfseries, ramiGreen!70!black] at (1.6, -0.4) {$X = 6 \in \mathbb{N}$};
+\end{tikzpicture}
+\end{LTR}
+\end{shakl}
+\end{center}
+\end{enumerate}
+
+\item 
+\begin{enumerate}
+\item \textbf{إثبات أن $E_n = 24 \times 5^n$ وقابليتها للقسمة على 24:}
+\begin{masyada}[إخراج العامل المشترك للقوى المتتالية]
+في تبسيط عبارات القوى المتتالية مثل $E_n = 5^{n+2} - 5^n$، يقع بعض التلاميذ في خطأ فادح بطرح الأسس أو طرح الأساسات ($5 - 5 = 0$!).
+الصواب المنهجي هو تفكيك القوة الأكبر باستعمال خواص القوى:
+\[
+5^{n+2} = 5^n \times 5^2 = 25 \times 5^n
+\]
+ثم إخراج $5^n$ كعامل مشترك: $E_n = 5^n(25 - 1) = 24 \times 5^n$.
+\end{masyada}
+لدينا:
+\[
+E_n = 5^{n+2} - 5^n = 5^n \times 5^2 - 5^n = 5^n(5^2 - 1)
+\]
+بما أن $5^2 - 1 = 25 - 1 = 24$، فإن:
+\[
+E_n = 24 \times 5^n \radarnuqta{0.50}
+\]
+بما أن $n \in \N$ فإن $5^n \in \N$، ومنه فإن $E_n$ مكتوب على شكل $24 \times k$ (حيث $k = 5^n \in \N$).
+وبالتالي $E_n$ مضاعف للعدد 24، أي يقبل القسمة على 24 من أجل كل $n \in \N$. \radarnuqta{0.50}
+
+\item \textbf{إثبات أن $\dfrac{E_n}{24}$ عدد طبيعي:}
+\[
+\dfrac{E_n}{24} = \dfrac{24 \times 5^n}{24} = 5^n
+\]
+وحيث إن الأساس 5 عدد طبيعي والأس $n$ عدد طبيعي، فإن القوة $5^n$ هي بالضرورة عدد طبيعي.
+إذن:
+\[
+\dfrac{E_n}{24} \in \N \radarnuqta{1.00}
+\]
+\end{enumerate}
+\end{enumerate}
+
+\khatwa{حل التمرين الثاني (06 نقاط):}
+\begin{enumerate}
+\item 
+\begin{enumerate}
+\item \textbf{المقارنة بين $\sqrt{a} + 1$ و $\sqrt{b} + 1$:}
+لدينا $0 < a < b$.
+\tadhkir{دالة الجذر التربيعي $x \mapsto \sqrt{x}$ متزايدة تمامًا على المجال $[0, +\infty[$.}
+بما أن الدالة جذر تربيعي متزايدة تمامًا على $[0, +\infty[$، فإن:
+\[
+\sqrt{a} < \sqrt{b}
+\]
+بإضافة العدد 1 إلى الطرفين:
+\[
+\sqrt{a} + 1 < \sqrt{b} + 1 \radarnuqta{1.00}
+\]
+
+\item \textbf{استنتاج المقارنة بين المقلوبين:}
+\tadhkir{دالة المقلوب $x \mapsto \dfrac{1}{x}$ متناقصة تمامًا على المجال $]0, +\infty[$، لذا فإن أخذ المقلوب لعددين موجبين يقلب اتجاه المتباينة.}
+بما أن $\sqrt{a} + 1$ و $\sqrt{b} + 1$ عددان موجبان تمامًا ($> 0$) وبما أن دالة المقلوب متناقصة تمامًا على الأعداد الموجبة تمامًا، فإن:
+\[
+\dfrac{1}{\sqrt{a} + 1} > \dfrac{1}{\sqrt{b} + 1} \radarnuqta{1.50}
+\]
+\end{enumerate}
+
+\item 
+\begin{enumerate}
+\item \textbf{كتابة $A$ و $B$ باستعمال المرافق:}
+\limadha{ضرب عبارة الفرق بين جذرين في مرافقها ينقل الجذور من البسط إلى المقام عبر المتطابقة الشهيرة الثالثة: $(\sqrt{u} - \sqrt{v})(\sqrt{u} + \sqrt{v}) = u - v$.}
+\begin{itemize}
+\item بالنسبة للعدد $A$:
+\begin{align*}
+A &= \dfrac{(\sqrt{x+1} - \sqrt{x})(\sqrt{x+1} + \sqrt{x})}{\sqrt{x+1} + \sqrt{x}} \\
+  &= \dfrac{(x+1) - x}{\sqrt{x+1} + \sqrt{x}} = \dfrac{1}{\sqrt{x+1} + \sqrt{x}} \radarnuqta{0.75}
+\end{align*}
+\item بالنسبة للعدد $B$:
+\begin{align*}
+B &= \dfrac{(\sqrt{x} - \sqrt{x-1})(\sqrt{x} + \sqrt{x-1})}{\sqrt{x} + \sqrt{x-1}} \\
+  &= \dfrac{x - (x-1)}{\sqrt{x} + \sqrt{x-1}} = \dfrac{1}{\sqrt{x} + \sqrt{x-1}} \radarnuqta{0.75}
+\end{align*}
+\begin{masyada}[انعكاس الترتيب عند الانتقال إلى المقلوب وتوزيع السالب]
+تذكر قاعدتين مفصليتين يكثر الخطأ فيهما:
+\begin{enumerate}
+\item \textbf{انعكاس الترتيب في المقلوب:} دالة المقلوب متناقصة تماماً على المجال $]0, +\infty[$؛ لذا فإن أخذ المقلوب لمقدارين موجبين تماماً يعكس اتجاه المتباينة حتماً ($u > v > 0 \implies \frac{1}{u} < \frac{1}{v}$).
+\item \textbf{توزيع السالب عند حساب المرافق:} في بسط الكسر $B$، احذر عند حساب $x - (x - 1)$؛ إشارة السالب تسبق القوس وتوزع على كل حد: $-(x - 1) = -x + 1$، ومنه $x - x + 1 = 1$. نسيان القوس يجعله $x - x - 1 = -1$ وهو خطأ كارثي يقلب المقارنة بالكامل!
+\end{enumerate}
+\end{masyada}
+\end{itemize}
+
+\item \textbf{المقارنة بين المقامين:}
+لدينا من أجل $x \ge 1$:
+\[
+x + 1 > x > x - 1 \ge 0
+\]
+بتطبيق دالة الجذر التربيعي المتزايدة تمامًا:
+\[
+\sqrt{x+1} > \sqrt{x} \quad \text{و} \quad \sqrt{x} > \sqrt{x-1}
+\]
+بجمع المتباينتين طرفًا لطرف:
+\[
+\sqrt{x+1} + \sqrt{x} > \sqrt{x} + \sqrt{x-1} > 0 \radarnuqta{1.00}
+\]
+
+\item \textbf{استنتاج المقارنة بين $A$ و $B$:}
+المقامان موجبان تمامًا والمقام الأول أكبر تمامًا من المقام الثاني.
+بتطبيق دالة المقلوب المتناقصة تمامًا على المجال $]0, +\infty[$:
+\[
+\dfrac{1}{\sqrt{x+1} + \sqrt{x}} < \dfrac{1}{\sqrt{x} + \sqrt{x-1}}
+\]
+وعليه، نستنتج أن:
+\[
+A < B \radarnuqta{1.00}
+\]
+\end{enumerate}
+\end{enumerate}
+
+\khatwa{حل التمرين الثالث (08 نقاط):}
+\begin{enumerate}
+\item 
+\begin{enumerate}
+\item \textbf{إثبات الشكل النموذجي:}
+لدينا العبارة المنشورة: $h(t) = -5t^2 + 20t + 25$.
+نستخرج المعامل $-5$ كعامل مشترك من الحدين الأولين:
+\[
+h(t) = -5(t^2 - 4t) + 25
+\]
+نلاحظ أن $t^2 - 4t = (t - 2)^2 - 4$.
+نعوض داخل القوسين:
+\[
+h(t) = -5\left[(t - 2)^2 - 4\right] + 25 = -5(t - 2)^2 + 20 + 25 = -5(t - 2)^2 + 45
+\]
+وهو الشكل النموذجي المطلوب. \radarnuqta{1.50}
+
+\item \textbf{تحليل العبارة $h(t)$ إلى جداء عاملين:}
+\[
+h(t) = -5\left[(t - 2)^2 - 9\right] = -5\left[(t - 2)^2 - 3^2\right]
+\]
+بتطبيق المتطابقة الشهيرة $a^2 - b^2 = (a - b)(a + b)$:
+\[
+h(t) = -5\left[(t - 2) - 3\right]\left[(t - 2) + 3\right] = -5(t - 5)(t + 1) \radarnuqta{1.00}
+\]
+\tahaqquq{للتحقق من صحة التحليل، ننشر الجداء الناتج: $-5(t - 5)(t + 1) = -5(t^2 - 4t - 5) = -5t^2 + 20t + 25 = h(t)$. النشر يعيدنا تمامًا إلى العبارة الأصلية المنشورة.}
+\end{enumerate}
+
+\item \textbf{دراسة اتجاه تغير الدالة $h$ بالتفصيل:}
+\begin{itemize}
+\item \textbf{على المجال $[0, 2]$:}
+ليكن $t_1$ و $t_2$ عددين من $[0, 2]$ بحيث: $0 \le t_1 < t_2 \le 2$.
+بطرح 2 من الأطراف:
+\[
+-2 \le t_1 - 2 < t_2 - 2 \le 0
+\]
+العددان سالبان، ودالة المربع متناقصة تمامًا على الأعداد السالبة:
+\[
+(t_1 - 2)^2 > (t_2 - 2)^2 \ge 0
+\]
+بالضرب في العدد السالب $-5 < 0$ (ينقلب اتجاه المتباينة):
+\[
+-5(t_1 - 2)^2 < -5(t_2 - 2)^2
+\]
+بإضافة 45 إلى الطرفين:
+\[
+-5(t_1 - 2)^2 + 45 < -5(t_2 - 2)^2 + 45 \implies h(t_1) < h(t_2)
+\]
+بما أن الترتيب حوفظ عليه، فإن الدالة $h$ \textbf{متزايدة تمامًا} على المجال $[0, 2]$. \radarnuqta{1.00}
+
+\item \textbf{على المجال $[2, 5]$:}
+ليكن $t_1$ و $t_2$ عددين من $[2, 5]$ بحيث: $2 \le t_1 < t_2 \le 5$.
+بطرح 2 من الأطراف:
+\[
+0 \le t_1 - 2 < t_2 - 2 \le 3
+\]
+العددان موجبان، ودالة المربع متزايدة تمامًا على الأعداد الموجبة:
+\[
+(t_1 - 2)^2 < (t_2 - 2)^2
+\]
+بالضرب في العدد السالب $-5 < 0$ (ينقلب اتجاه المتباينة):
+\[
+-5(t_1 - 2)^2 > -5(t_2 - 2)^2
+\]
+بإضافة 45 إلى الطرفين:
+\[
+-5(t_1 - 2)^2 + 45 > -5(t_2 - 2)^2 + 45 \implies h(t_1) > h(t_2)
+\]
+بما أن الترتيب انقلب، فإن الدالة $h$ \textbf{متناقصة تمامًا} على المجال $[2, 5]$. \radarnuqta{1.00}
+\end{itemize}
+
+\item \textbf{جدول تغيرات الدالة $h$ على $[0, 5]$:}
+نحسب الصور عند النقاط الرئيسية:
+\begin{align*}
+h(0) &= -5(0 - 2)^2 + 45 = -5(4) + 45 = 25 \\
+h(2) &= -5(2 - 2)^2 + 45 = 45 \\
+h(5) &= -5(5 - 2)^2 + 45 = -5(9) + 45 = 0
+\end{align*}
+\begin{center}
+\begin{shakl}
+\begin{tikzpicture}
+  \tkzTabInit[lgt=3,espcl=2.2]{$t$/1, $h(t)$/2}{$0$, $2$, $5$}
+  \tkzTabVar{-/ $25$, +/ $45$, -/ $0$}
+\end{tikzpicture}
+\end{shakl}
+\end{center}
+\radarnuqta{1.00}
+
+\item \textbf{التفسيرات الفيزيائية للمسألة:}
+\begin{masyada}[التمييز بين لحظة الذروة ولحظة الارتطام]
+في المسائل الفيزيائية لحركة المقذوفات بالدوال، يجب التمييز الدقيق بين مفهومين:
+\begin{itemize}
+\item \textbf{لحظة الذروة (أقصى ارتفاع):} توافق القيمة الحدية العظمى للدالة (قمة المنحنى البياني)، وتحدث عند $t = 2\text{ s}$ حيث يبلغ الارتفاع ذروته $h(2) = 45\text{ m}$.
+\item \textbf{لحظة الارتطام بالأرض:} توافق انعدام الارتفاع تماماً ($h(t) = 0$)، وتحدث عند تقاطع المنحنى مع محور الفواصل (هنا عند $t = 5\text{ s}$).
+\end{itemize}
+الخطأ الشائع هو البحث عن الذروة بحل $h(t)=0$، أو اعتبار لحظة الارتطام هي لحظة توقف الصعود!
+\end{masyada}
+\begin{enumerate}
+\item \textbf{الارتفاع الابتدائي ($t = 0$):}
+يبلغ الارتفاع الابتدائي $h(0) = 25\text{ m}$ (أي أُطلق الجسم من منصة تعلو الأرض بـ 25 مترًا). \radarnuqta{0.50}
+\item \textbf{أقصى ارتفاع ولحظة بلوغه:}
+بما أن $-5(t - 2)^2 \le 0$ فإن $h(t) \le 45$.
+إذن أقصى ارتفاع يبلغه الجسم هو $45\text{ m}$ ويصل إليه عند اللحظة $t = 2\text{ s}$. \radarnuqta{0.50}
+\item \textbf{لحظة الارتطام بالأرض ($h(t) = 0$):}
+\[
+h(t) = 0 \iff -5(t - 5)(t + 1) = 0 \iff t = 5 \quad \text{أو} \quad t = -1
+\]
+بما أن الزمن مقدار فيزيائي موجب ($t \in [0, 5]$)، فإن الحل المقبول هو $t = 5\text{ s}$.
+إذن يرتطم الجسم بالأرض عند اللحظة $t = 5\text{ ثوانٍ}$. \radarnuqta{0.50}
+\end{enumerate}
+
+\item \textbf{استنتاج المنحنى من الدالة المرجعية والرسم:}
+لدينا $g(t) = -5t^2$.
+نلاحظ أن:
+\[
+h(t) = g(t - 2) + 45
+\]
+\tadhkir{منحنى الدالة $t \mapsto g(t - \alpha) + \beta$ هو صورة منحنى الدالة $g$ بالانسحاب ذي الشعاع $\vec{v}(\alpha, \beta) = \alpha\vec{i} + \beta\vec{j}$.}
+إذن، المنحنى البياني $(C_h)$ هو صورة قطع مكافئ للدالة المرجعية $g$ بالانسحاب الذي شعاعه:
+\[
+\vec{v}(2, 45) = 2\vec{i} + 45\vec{j} \radarnuqta{0.50}
+\]
+وذروته هي النقطة $S(2, 45)$.
+الرسم البياني على المجال $[0, 5]$:
+\begin{center}
+\begin{shakl}
+\begin{LTR}
+\begin{tikzpicture}[xscale=1.5, yscale=0.08, >=stealth]
+  \draw[step=1cm, gray!20, very thin] (-2.0, -10) grid (5.8, 52);
+  \draw[->, line width=1pt, ramiNavy] (-2.0, 0) -- (6.0, 0) node[below=2pt] {$t\text{ (s)}$};
+  \draw[->, line width=1pt, ramiNavy] (0, -10) -- (0, 54) node[left=2pt] {$h\text{ (m)}$};
+  \node[below left=2pt] at (0,0) {$0$};
+
+  % المنحنى المرجعي g(t) = -5t^2 (متقطع)
+  \draw[dashed, line width=1pt, ramiTeal, domain=-1.5:1.5, samples=40] plot (\x, {-5*\x*\x});
+  \node[left, font=\scriptsize, ramiTeal] at (-0.8, -8) {$(\mathcal{P}_0): g(t) = -5t^2$};
+  \fill[ramiTeal] (0,0) circle (1.5pt);
+
+  % شعاع الانسحاب v = 2i + 45j
+  \draw[->, line width=1.6pt, ramiGold!90!black] (0,0) -- node[midway, left=4pt, font=\scriptsize\bfseries] {$\vec{v} = 2\vec{i} + 45\vec{j}$} (2, 45);
+
+  % محور التناظر t = 2
+  \draw[dotted, line width=1pt, ramiGray] (2, -8) -- (2, 50) node[above, font=\tiny\bfseries] {\RL{محور التناظر: $t=2$}};
+
+  % منحنى الدالة h
+  \draw[ramiNavy, very thick, domain=0:5, samples=60] plot (\x, {-5*(\x-2)*(\x-2) + 45});
+  \node[above right, ramiNavy, font=\bfseries] at (3.5, 30) {$(\mathcal{C}_h)$};
+
+  % النقاط المميزة
+  \fill[ramiRed] (2,45) circle (1.8pt) node[above=2pt, font=\footnotesize\bfseries] {$S(2, 45)$};
+  \draw[dashed, gray] (2,0) -- (2,45) -- (0,45);
+  \fill[ramiNavy] (0,25) circle (1.6pt) node[left=2pt, font=\footnotesize] {$25$};
+  \fill[ramiGreen!70!black] (5,0) circle (1.6pt) node[below=2pt, font=\footnotesize] {$5$};
+\end{tikzpicture}
+\end{LTR}
+\end{shakl}
+\end{center}
+\radarnuqta{0.50}
+\end{enumerate}
+\end{hall}
+\end{document}

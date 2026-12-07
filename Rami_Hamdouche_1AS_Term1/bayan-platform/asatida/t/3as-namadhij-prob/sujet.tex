@@ -1,0 +1,731 @@
+%% =====================================================================
+%%  مكتبة البيان للمواضيع — سلسلة نماذج البكالوريا — الاحتمالات
+%%  المصدر: كتاب «البيان في رياضيات البكالوريا»، قسم النماذج المعيارية
+%%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+%%  غيّر اسم المؤسسة واسمك أدناه؛ والتصميم من خيارات \documentclass:
+%%    classique | couleur | cadre | colonnes | bac   (و \theme{HEX} للون)
+%% =====================================================================
+%% كل تمرين: نص بكالوريا سابقة (مذكور مصدره) + حل مفصّل يظهر في corrige.pdf فقط.
+\documentclass[serie,couleur]{bayan-exam}
+\theme[E9A93B]{0E7C86}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{3 ثانوي — علوم تجريبية / رياضيات / تقني رياضي}
+\duree{}
+\axe{الاحتمالات}
+\titre{سلسلة نماذج البكالوريا: الاحتمالات}
+
+\begin{document}
+\entete
+
+%% ---------------------------------------------------------- bac26s1e1
+\begin{exercice}[][سحب متزامن وشجرة الاحتمالات والمتغير العشوائي]
+{\small\color{ramiGray}\textbf{المصدر:} علوم تجريبية · بكالوريا تجريبية 2026 · م1 — نص التمرين الأول (04 نقاط)}\par\smallskip
+\textbf{الجزء الأول:}\ يحتوي كيس على 9 كريات متماثلة لا نفرّق بينها باللمس: كريتان تحملان الرقم 1، وأربع كريات تحمل الرقم 2، وثلاث كريات تحمل الرقم 3. نسحب عشوائيًا ثلاث كريات في آن واحد، ونعتبر الحوادث:
+\par $A$: «سحب ثلاث كريات تحمل الرقم نفسه»، \quad $B$: «سحب ثلاث كريات أرقامها مختلفة مثنى مثنى»، \quad $C$: «سحب ثلاث كريات مجموع أرقامها عدد زوجي».
+\begin{enumerate}
+\item أ) احسب $P(A)$ و $P(B)$ و $P(C)$. \quad \par
+ب) بيّن أن $P(A\cap C)=\frac{1}{21}$، ثم استنتج $P_A(C)$.
+\item $X$ المتغير العشوائي الذي يرفق بكل عملية سحب عدد الكريات التي تحمل الرقم 2. \par
+عيّن قانون احتمال $X$، ثم احسب أمله الرياضياتي $E(X)$.
+\end{enumerate}
+\par
+\textbf{الجزء الثاني:}\ نضيف إلى محتوى الكيس السابق $n$ كرية تحمل الرقم $1$، ثم نسحب منه كريتين على التوالي دون إرجاع.
+\par
+عيّن قيمة $n$ حتى يكون احتمال الحصول على كريتين لا تحمل أيٌّ منهما الرقم 1 مساويًا $\frac15$.
+\begin{solution}
+\tadhkir{قواعد الحساب التوافقي ونمذجة السحب:
+1. السحب في آن واحد لا يراعي الترتيب ولا يسمح بالتكرار؛ نستخدم التوفيقات:
+\[\Cnp{n}{p} = \frac{n!}{p!(n-p)!}.\]
+2. مجموع ثلاثة أعداد يكون زوجيًا إذا وفقط إذا كان عدد الحدود الفردية فيه زوجيًا (إما 0 فردي أو 2 فردي).
+3. السحب على التوالي دون إرجاع يراعي الترتيب؛ نستخدم الترتيبات $\Anp{n}{p} = \frac{n!}{(n-p)!}$.}
+
+\khatwa{الجزء الأول — 1) أ) حساب الاحتمالات $P(A)$ و $P(B)$ و $P(C)$}
+عدد الكريات الكلي هو $9$ كريات:
+\begin{itemize}
+\item كريتان تحملان الرقم $1$ (فردي).
+\item $4$ كريات تحمل الرقم $2$ (زوجي).
+\item $3$ كريات تحمل الرقم $3$ (فردي).
+\end{itemize}
+عدد الحالات الممكنة لسحب $3$ كريات في آن واحد من $9$ هو:
+\[\text{card}(\Omega) = \Cnp{9}{3} = \frac{9 \times 8 \times 7}{3 \times 2 \times 1} = 84.\]
+
+\par\textbf{حساب $P(A)$ (ثلاث كريات تحمل الرقم نفسه):}
+لا يمكن سحب ثلاث كريات بالرقم $1$ (لأن الكيس يحتوي على اثنتين فقط). إذن إما $3$ كريات بالرقم $2$ أو $3$ كريات بالرقم $3$:
+\[P(A) = \frac{\Cnp{4}{3} + \Cnp{3}{3}}{\Cnp{9}{3}} = \frac{4 + 1}{84} = \frac{5}{84}.\]
+
+\par\textbf{حساب $P(B)$ (ثلاث كريات أرقامها مختلفة مثنى مثنى):}
+يعني سحب كرية واحدة تحمل الرقم $1$ وكرية واحدة بالرقم $2$ وكرية واحدة بالرقم $3$:
+\[P(B) = \frac{\Cnp{2}{1} \times \Cnp{4}{1} \times \Cnp{3}{1}}{84} = \frac{2 \times 4 \times 3}{84} = \frac{24}{84} = \frac{2}{7}.\]
+
+\par\textbf{حساب $P(C)$ (مجموع الأرقام زوجي):}
+نصنف الكريات التسع حسب شفعيتها (الزوجية والفردية):
+\begin{itemize}
+\item أعداد زوجية: $4$ كريات (تحمل الرقم $2$).
+\item أعداد فردية: $2 + 3 = 5$ كريات (تحمل الرقمين $1$ و $3$).
+\end{itemize}
+يكون مجموع ثلاثة أعداد زوجيًا في حالتين منفصلتين:
+\begin{enumerate}
+\item \textbf{الحالة 1:} سحب $3$ كريات زوجية (0 فردي): عدد الحالات $\Cnp{4}{3} = 4$.
+\item \textbf{الحالة 2:} سحب كريتين فرديتين وكرية واحدة زوجية: عدد الحالات $\Cnp{5}{2} \times \Cnp{4}{1} = 10 \times 4 = 40$.
+\end{enumerate}
+عدد الحالات الملائمة للحادثة $C$ هو $4 + 40 = 44$. إذن:
+\[P(C) = \frac{44}{84} = \frac{11}{21}.\]
+
+\khatwa{ب) حساب $P(A\cap C)$ ثم استنتاج $P_A(C)$}
+الحادثة $A \cap C$ تعني: سحب $3$ كريات تحمل الرقم نفسه ومجموعها زوجي.
+\begin{itemize}
+\item ثلاث كريات بالرقم $2$: مجموعها $2 + 2 + 2 = 6$ (زوجي $\implies$ محققة).
+\item ثلاث كريات بالرقم $3$: مجموعها $3 + 3 + 3 = 9$ (فردي $\implies$ غير محققة).
+\end{itemize}
+إذن الحالات الملائمة هي سحب $3$ كريات تحمل الرقم $2$ فقط:
+\[P(A \cap C) = \frac{\Cnp{4}{3}}{84} = \frac{4}{84} = \frac{1}{21}. \quad \checkmark\]
+\par\textbf{استنتاج الاحتمال الشرطي $P_A(C)$:}
+بتطبيق تعريف الاحتمال الشرطي:
+\[P_A(C) = \frac{P(A \cap C)}{P(A)} = \frac{1/21}{5/84} = \frac{4/84}{5/84} = \frac{4}{5}.\]
+
+\khatwa{2) قانون احتمال المتغير العشوائي $X$ وحساب أمله $E(X)$}
+المتغير العشوائي $X$ يمثل عدد الكريات التي تحمل الرقم $2$ بين الكريات الثلاث المسحوبة.
+بما أن الكيس يحتوي على $4$ كريات تحمل الرقم $2$ و $5$ كريات لا تحمله، فإن القيم الممكنة لـ $X$ هي:
+\[X(\Omega) = \{0, 1, 2, 3\}.\]
+نحسب الاحتمالات الموافقة لكل قيمة:
+\begin{align*}
+P(X = 0) &= \frac{\Cnp{4}{0} \times \Cnp{5}{3}}{\Cnp{9}{3}} = \frac{1 \times 10}{84} = \frac{10}{84} = \frac{5}{42}, \\
+P(X = 1) &= \frac{\Cnp{4}{1} \times \Cnp{5}{2}}{\Cnp{9}{3}} = \frac{4 \times 10}{84} = \frac{40}{84} = \frac{20}{42}, \\
+P(X = 2) &= \frac{\Cnp{4}{2} \times \Cnp{5}{1}}{\Cnp{9}{3}} = \frac{6 \times 5}{84} = \frac{30}{84} = \frac{15}{42}, \\
+P(X = 3) &= \frac{\Cnp{4}{3} \times \Cnp{5}{0}}{\Cnp{9}{3}} = \frac{4 \times 1}{84} = \frac{4}{84} = \frac{2}{42}.
+\end{align*}
+نلخص قانون الاحتمال في الجدول التالي:
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{$x_i$} & $0$ & $1$ & $2$ & $3$ \\
+\hline
+\textbf{$P(X = x_i)$} & $\dfrac{5}{42}$ & $\dfrac{20}{42}$ & $\dfrac{15}{42}$ & $\dfrac{2}{42}$ \\
+\hline
+\end{tabular}
+\end{center}
+\par\textbf{حساب الأمل الرياضياتي $E(X)$:}
+\[E(X) = \sum_{i} x_i P(X = x_i) = 0\left(\frac{5}{42}\right) + 1\left(\frac{20}{42}\right) + 2\left(\frac{15}{42}\right) + 3\left(\frac{2}{42}\right) = \frac{0 + 20 + 30 + 6}{42} = \frac{56}{42} = \frac{4}{3}.\]
+إذن:
+\[E(X) = \frac{4}{3} \approx 1.33.\]
+
+\khatwa{الجزء الثاني: تعيين قيمة $n$}
+نضيف إلى الكيس $n$ كرية تحمل الرقم $1$.
+العدد الإجمالي الجديد للكريات يصبح: $N = 9 + n$.
+عدد الكريات التي \textbf{لا تحمل الرقم $1$} هو: $4 + 3 = 7$ كريات (وهذا العدد ثابت لم يتغير).
+نسحب كريتين على التوالي دون إرجاع، فعدد الحالات الممكنة هو $\Anp{n+9}{2}$.
+عدد الحالات الملائمة لسحب كريتين لا تحمل أي منهما الرقم $1$ هو $\Anp{7}{2}$.
+احتمال هذا الحدث هو:
+\[P = \frac{\Anp{7}{2}}{\Anp{n+9}{2}} = \frac{7 \times 6}{(n+9)(n+8)} = \frac{42}{(n+9)(n+8)}.\]
+الشرط المعطى: $P = \frac{1}{5}$؛ إذن:
+\[\frac{42}{(n+9)(n+8)} = \frac{1}{5} \iff (n+9)(n+8) = 210.\]
+نلاحظ أن $210 = 15 \times 14$، وهو جداء عددين طبيعيين متتاليين.
+بالمطابقة: $n + 9 = 15 \implies \boxed{n = 6}$.
+(أو بحل معادلة الدرجة الثانية: $n^2 + 17n + 72 - 210 = 0 \iff n^2 + 17n - 138 = 0$؛ المميز $\Delta = 289 + 552 = 841 = 29^2$؛ والحل الموجب الوحيد هو $n = \frac{-17 + 29}{2} = 6$).
+
+\khatwa{التمثيل البياني والتخطيطي لمحتوى الصندوق والتوزيع}
+\begin{shakl}
+\begin{tikzpicture}[x=1cm, y=1cm, >=Stealth]
+% جسم الصندوق
+\draw[ramiNavy, line width=1.5pt, fill=ramiNavy!5, rounded corners=8pt] (-5.4,-1.8) rectangle (-1.2,1.8);
+\draw[ramiNavy, line width=1.5pt, fill=ramiNavy!15] (-5.6,1.8) -- (-1.0,1.8) -- (-1.2,1.6) -- (-5.4,1.6) -- cycle;
+\node[ramiNavy, font=\footnotesize\bfseries] at (-3.3,2.15) {\RL{الصندوق الابتدائي (9 كريات)}};
+
+% الكريات الثلاثية الأبعاد
+\foreach \pos/\lbl in {(-4.6, 1.0)/1, (-4.6, 0.0)/1} {
+  \shade[ball color=ramiTeal] \pos circle (0.33cm);
+  \node[white, font=\footnotesize\bfseries] at \pos {\lbl};
+}
+\foreach \pos/\lbl in {(-3.3, 1.0)/2, (-3.3, 0.0)/2, (-3.3, -1.0)/2, (-2.0, 1.0)/2} {
+  \shade[ball color=ramiBlue] \pos circle (0.33cm);
+  \node[white, font=\footnotesize\bfseries] at \pos {\lbl};
+}
+\foreach \pos/\lbl in {(-2.0, 0.0)/3, (-2.0, -1.0)/3, (-4.6, -1.0)/3} {
+  \shade[ball color=ramiOrange] \pos circle (0.33cm);
+  \node[white, font=\footnotesize\bfseries] at \pos {\lbl};
+}
+
+% تفاعل الجزء الثاني: إضافة n=6 كريات تحمل الرقم 1
+\draw[->, line width=1.2pt, ramiRed, dashed] (-3.3, 3.1) -- (-3.3, 2.4);
+\node[ramiRed, font=\scriptsize\bfseries, align=center] at (-3.3, 3.5) {\RL{إضافة $+n$ كرية بالرقم 1}\\\RL{$(n=6)$}};
+
+% تفاعل السحب: سحب كريتين دون إرجاع
+\draw[->, line width=1.2pt, ramiTeal] (-1.2, -0.5) to[bend left=20] (0.0, -0.5);
+\node[ramiNavy, font=\tiny\bfseries, align=center] at (-0.6, -0.1) {\RL{سحب كريتين}\\\RL{دون إرجاع}\\\scriptsize$A_{15}^2 = 210$};
+
+% مدرج التوزيع
+\draw[->, line width=1.1pt, ramiNavy] (0.8,-1.5) -- (5.4,-1.5) node[right, font=\scriptsize\bfseries] {$k$};
+\draw[->, line width=1.1pt, ramiNavy] (0.8,-1.5) -- (0.8,2.0) node[above, font=\scriptsize\bfseries] {$P(X=k)$};
+
+\filldraw[fill=ramiNavy!40, draw=ramiNavy, line width=1pt] (1.3,-1.5) rectangle (1.9,-0.9);
+\node[above, font=\tiny\bfseries, ramiNavy] at (1.6,-0.9) {$\frac{5}{42}$};
+\node[below, font=\scriptsize\bfseries] at (1.6,-1.5) {$0$};
+
+\filldraw[fill=ramiBlue!60, draw=ramiBlue, line width=1pt] (2.2,-1.5) rectangle (2.8,0.5);
+\node[above, font=\tiny\bfseries, ramiBlue] at (2.5,0.5) {$\frac{20}{42}$};
+\node[below, font=\scriptsize\bfseries] at (2.5,-1.5) {$1$};
+
+\filldraw[fill=ramiTeal!60, draw=ramiTeal, line width=1pt] (3.1,-1.5) rectangle (3.7,0.0);
+\node[above, font=\tiny\bfseries, ramiTeal] at (3.4,0.0) {$\frac{15}{42}$};
+\node[below, font=\scriptsize\bfseries] at (3.4,-1.5) {$2$};
+
+\filldraw[fill=ramiOrange!60, draw=ramiOrange, line width=1pt] (4.0,-1.5) rectangle (4.6,-1.25);
+\node[above, font=\tiny\bfseries, ramiOrange] at (4.3,-1.25) {$\frac{2}{42}$};
+\node[below, font=\scriptsize\bfseries] at (4.3,-1.5) {$3$};
+
+\draw[ramiRed, line width=1.3pt, dashed] (2.83,-1.5) -- (2.83,1.7);
+\node[ramiRed, above, font=\scriptsize\bfseries] at (2.83,1.7) {$E(X) = \frac{4}{3}$};
+\end{tikzpicture}
+\end{shakl}
+
+\limadha{لماذا صنفنا الكريات حسب الزوجية لحساب $P(C)$؟ لأن عدّ كل التركيبات الثلاثية الممكنة للأرقام يتطلب دراسة حالات كثيرة معقدة قد تؤدي إلى السهو والخطأ، بينما تصنيف الأرقام إلى زوجية وفردية يختزل المسألة في حالتين بسيطتين فقط: إما 3 أرقام زوجية أو رقمان فرديان مع رقم زوجي.}
+\fakh{في الجزء الثاني، الكريات المضافة تحمل الرقم 1 فقط، فلا تغير عدد الكريات غير الحاملة للرقم 1 (التي تبقى 7 دائماً)، بينما يزيد عدد الكريات الكلي إلى $n+9$.}
+\tahaqquq{مجموع احتمالات قانون المتغير العشوائي:
+\[\sum P(X=x_i) = \frac{5 + 20 + 15 + 2}{42} = \frac{42}{42} = 1. \quad \checkmark\]
+كما أن القيمة المتوسطة $E(X) = \frac{4}{3} = 3 \times \frac{4}{9}$ تتفق بدقة مع قانون التوزيع فائق الهندسي!}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- bac26s2e1
+\begin{exercice}[][حساب الاحتمالات والاستقلال والمتغير العشوائي]
+{\small\color{ramiGray}\textbf{المصدر:} علوم تجريبية · بكالوريا تجريبية 2026 · م2 — نص التمرين الأول (04 نقاط)}\par\smallskip
+\textbf{الجزء الأول:}\ يحتوي كيس على 10 كريات متماثلة لا نفرّق بينها باللمس، ألوانها الأخضر والأحمر والأبيض. نسحب من الكيس كرية واحدة عشوائيًا.
+إذا علمت أن احتمال الحصول على كرية خضراء هو $\frac{1}{10}$، واحتمال الحصول على كرية حمراء هو $a$، واحتمال الحصول على كرية بيضاء هو $2a$ (حيث $a$ عدد حقيقي):
+\begin{enumerate}
+\item عيّن قيمة $a$، ثم استنتج عدد الكريات من كل لون في الكيس.
+\end{enumerate}
+\par
+\textbf{الجزء الثاني:}\ نعتبر محتوى الكيس السابق (10 كريات)، ونسحب منه عشوائيًا وفي آن واحد ثلاث كريات.
+\begin{enumerate}
+\item نعتبر الحوادث التالية:
+\begin{itemize}
+\item $A$: «الحصول على كرية واحدة حمراء بالضبط».
+\item $B$: «الحصول على كريتين بالضبط من اللون نفسه وكرية من لون آخر».
+\item $C$: «الكريات الثلاث المسحوبة ليست كلها من اللون نفسه».
+\end{itemize}
+\begin{enumerate}
+\item احسب $P(A)$ و $P(B)$ و $P(C)$.
+\item علمًا أننا لم نحصل على أي كرية خضراء، احسب احتمال الحصول على كريتين بيضاوين بالضبط.
+\end{enumerate}
+\item $X$ المتغير العشوائي الذي يرفق بكل سحب عدد الألوان التي تحملها الكريات الثلاث المسحوبة.
+\begin{enumerate}
+\item حدّد قيم المتغير العشوائي $X$.
+\item بيّن أن $P(X = 2) = \frac{27}{40}$، ثم عيّن قانون احتمال $X$.
+\item احسب الأمل الرياضياتي $E(X)$.
+\end{enumerate}
+\end{enumerate}
+\begin{solution}
+\tadhkir{مبادئ الاحتمالات وتوزيع الألوان:
+1. مجموع احتمالات جميع الحوادث الأولية في فضاء منتهٍ يساوي دائمًا $1$: $\sum P(E_i) = 1$.
+2. السحب في آن واحد لـ $p$ عناصر من أصل $n$ يعتمد على التوفيقات $\Cnp{n}{p}$.
+3. الحادثة العكسية لـ «ليست كلها من اللون نفسه» هي «كلها من اللون نفسه»: $P(C) = 1 - P(\overline{C})$.
+4. في الاحتمال الشرطي: $P_V(E) = \frac{P(E \cap V)}{P(V)}$، أو بتقليص فضاء العينة مباشرة.}
+
+\khatwa{الجزء الأول: تعيين قيمة $a$ وعدد الكريات من كل لون}
+بما أن الألوان الممكنة هي الأخضر والأحمر والأبيض، ومجموع الاحتمالات يساوي $1$:
+\[P(\text{أخضر}) + P(\text{أحمر}) + P(\text{أبيض}) = 1 \iff \frac{1}{10} + a + 2a = 1.\]
+\[3a = 1 - \frac{1}{10} = \frac{9}{10} \implies a = \frac{9}{30} = \frac{3}{10}.\]
+إذن $a = \frac{3}{10}$.
+\par\textbf{استنتاج عدد الكريات من كل لون (العدد الكلي 10):}
+\begin{itemize}
+\item عدد الكريات الخضراء $(V)$: $10 \times \frac{1}{10} = 1$ كرية خضراء.
+\item عدد الكريات الحمراء $(R)$: $10 \times a = 10 \times \frac{3}{10} = 3$ كريات حمراء.
+\item عدد الكريات البيضاء $(B)$: $10 \times 2a = 10 \times \frac{6}{10} = 6$ كريات بيضاء.
+\end{itemize}
+التحقق: $1 + 3 + 6 = 10$ كريات متماثلة. \checkmark
+
+\khatwa{الجزء الثاني — 1) أ) حساب احتمالات الحوادث $A$ و $B$ و $C$}
+السحب في آن واحد لـ $3$ كريات من أصل $10$، فعدد الحالات الممكنة هو:
+\[\text{card}(\Omega) = \Cnp{10}{3} = \frac{10 \times 9 \times 8}{3 \times 2 \times 1} = 120.\]
+
+\par\textbf{حساب $P(A)$ (كرية حمراء واحدة بالضبط):}
+نسحب كرية واحدة من الـ 3 الحمراء، وكريتين من الـ 7 غير الحمراء ($1$ خضراء $+ 6$ بيضاء):
+\[P(A) = \frac{\Cnp{3}{1} \times \Cnp{7}{2}}{\Cnp{10}{3}} = \frac{3 \times 21}{120} = \frac{63}{120} = \frac{21}{40}.\]
+
+\par\textbf{حساب $P(B)$ (كريتان بالضبط من اللون نفسه والثالثة من لون آخر):}
+لا يمكن سحب كريتين خضراوين لأن الكيس يحتوي على كرية خضراء واحدة فقط. إذن توجد حالتان:
+\begin{enumerate}
+\item كريتان حمراوان (من 3) وكرية من غير الحمراء (من 7): عدد الحالات $\Cnp{3}{2} \times \Cnp{7}{1} = 3 \times 7 = 21$.
+\item كريتان بيضاوان (من 6) وكرية من غير البيضاء (من 4): عدد الحالات $\Cnp{6}{2} \times \Cnp{4}{1} = 15 \times 4 = 60$.
+\end{enumerate}
+عدد الحالات الملائمة للحادثة $B$ هو $21 + 60 = 81$. إذن:
+\[P(B) = \frac{81}{120} = \frac{27}{40}.\]
+
+\par\textbf{حساب $P(C)$ (الكريات الثلاث ليست كلها من اللون نفسه):}
+الحادثة العكسية $\overline{C}$ هي «الكريات الثلاث كلها من اللون نفسه».
+يمكن سحب 3 كريات من اللون نفسه فقط إذا كانت بيضاء (من 6) أو حمراء (من 3):
+\[P(\overline{C}) = \frac{\Cnp{6}{3} + \Cnp{3}{3}}{\Cnp{10}{3}} = \frac{20 + 1}{120} = \frac{21}{120} = \frac{7}{40}.\]
+وبالتالي:
+\[P(C) = 1 - P(\overline{C}) = 1 - \frac{7}{40} = \frac{33}{40}.\]
+
+\khatwa{ب) حساب الاحتمال الشرطي}
+لتكن الحادثتان:
+\begin{itemize}
+\item $V_0$: «عدم الحصول على أي كرية خضراء».
+\item $E$: «الحصول على كريتين بيضاوين بالضبط».
+\end{itemize}
+المطلوب هو حساب الاحتمال الشرطي $P_{V_0}(E) = \frac{P(E \cap V_0)}{P(V_0)}$.
+\begin{itemize}
+\item $V_0$ يعني سحب الكريات الثلاث من الكريات التسع غير الخضراء (3 حمراء + 6 بيضاء):
+\[P(V_0) = \frac{\Cnp{9}{3}}{\Cnp{10}{3}} = \frac{84}{120}.\]
+\item $E \cap V_0$ يعني سحب كريتين بيضاوين بالضبط مع عدم سحب خضراء؛ أي: كريتان بيضاوان (من 6) وكرية حمراء واحدة (من 3):
+\[P(E \cap V_0) = \frac{\Cnp{6}{2} \times \Cnp{3}{1}}{\Cnp{10}{3}} = \frac{15 \times 3}{120} = \frac{45}{120}.\]
+\end{itemize}
+إذن:
+\[P_{V_0}(E) = \frac{45/120}{84/120} = \frac{45}{84} = \frac{15}{28}.\]
+
+\khatwa{2) قانون احتمال المتغير العشوائي $X$ وحساب أمله}
+\textbf{أ) تحديد قيم $X$:}
+بما أننا نسحب 3 كريات والألوان المتاحة هي ثلاثة (أخضر، أحمر، أبيض)، فإن عدد الألوان الممكنة هو:
+\[X(\Omega) = \{1, 2, 3\}.\]
+
+\par\textbf{ب) تبرير $P(X=2)$ وتعيين قانون الاحتمال:}
+\begin{itemize}
+\item $X = 1$ يعني ظهور لون واحد فقط بين الكريات الثلاث، وهي الحادثة $\overline{C}$ بالضبط:
+\[P(X = 1) = P(\overline{C}) = \frac{7}{40}.\]
+\item $X = 2$ يعني ظهور لونين بالضبط، أي كريتان من لون وواحدة من لون آخر، وهي الحادثة $B$ بالتمام:
+\[P(X = 2) = P(B) = \frac{27}{40}. \quad \checkmark\]
+\item $X = 3$ يعني ظهور الألوان الثلاثة معًا (كرية خضراء واحدة وكرية حمراء واحدة وكرية بيضاء واحدة):
+\[P(X = 3) = \frac{\Cnp{1}{1} \times \Cnp{3}{1} \times \Cnp{6}{1}}{120} = \frac{1 \times 3 \times 6}{120} = \frac{18}{120} = \frac{6}{40}.\]
+\end{itemize}
+نلخص قانون احتمال $X$ في الجدول التالي:
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{$x_i$} & $1$ & $2$ & $3$ \\
+\hline
+\textbf{$P(X = x_i)$} & $\dfrac{7}{40}$ & $\dfrac{27}{40}$ & $\dfrac{6}{40}$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\par\textbf{جـ) حساب الأمل الرياضياتي $E(X)$:}
+\[E(X) = \sum_{i} x_i P(X = x_i) = 1\left(\frac{7}{40}\right) + 2\left(\frac{27}{40}\right) + 3\left(\frac{6}{40}\right) = \frac{7 + 54 + 18}{40} = \frac{79}{40} = 1.975.\]
+إذن:
+\[E(X) = \frac{79}{40} = 1.975.\]
+
+\khatwa{التمثيل البياني لتوزيع الكريات وقانون المتغير العشوائي}
+\begin{shakl}
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+% الصندوق الزجاجي الأنيق
+\draw[ramiNavy, line width=1.5pt, fill=ramiNavy!5, rounded corners=8pt] (-5.4,-2.0) rectangle (-1.2,1.8);
+\draw[ramiNavy, line width=1.5pt, fill=ramiNavy!15] (-5.6,1.8) -- (-1.0,1.8) -- (-1.2,1.6) -- (-5.4,1.6) -- cycle;
+\node[ramiNavy, font=\footnotesize\bfseries] at (-3.3,2.15) {\RL{محتوى الصندوق (10 كريات)}};
+
+% كرية خضراء واحدة (V)
+\shade[ball color=ramiTeal] (-4.5, 1.0) circle (0.33cm);
+\node[white, font=\bfseries\footnotesize] at (-4.5, 1.0) {V};
+
+% 3 كريات حمراء (R)
+\foreach \pos in {(-3.3, 1.0), (-2.1, 1.0), (-4.5, 0.0)} {
+  \shade[ball color=ramiRed] \pos circle (0.33cm);
+  \node[white, font=\bfseries\footnotesize] at \pos {R};
+}
+
+% 6 كريات بيضاء (B)
+\foreach \pos in {(-3.3, 0.0), (-2.1, 0.0), (-4.5, -1.0), (-3.3, -1.0), (-2.1, -1.0), (-3.3, -1.7)} {
+  \shade[ball color=ramiNavy!20] \pos circle (0.31cm);
+  \draw[ramiNavy, line width=0.8pt] \pos circle (0.31cm);
+  \node[ramiNavy, font=\bfseries\footnotesize] at \pos {B};
+}
+
+% التفكيك التوافقي لقيم المتغير العشوائي X (عدد الألوان)
+\node[ramiNavy, font=\small\bfseries] at (3.0, 2.15) {\RL{تفكيك أنماط المتغير $X$ (عدد الألوان)}};
+
+% X = 1 (أحادي اللون)
+\draw[ramiOrange, line width=1.1pt, fill=ramiOrange!8, rounded corners=4pt] (0.2, 0.8) rectangle (5.8, 1.7);
+\node[right, font=\scriptsize\bfseries, ramiOrange!90!black] at (0.3, 1.25) {\RL{$X=1$ (لون واحد):}};
+\node[left, font=\scriptsize\bfseries, ramiNavy] at (5.7, 1.25) {$3R \text{ \RL{أو} } 3B \implies P = \frac{7}{40}$};
+
+% X = 2 (ثنائي اللون)
+\draw[ramiBlue, line width=1.1pt, fill=ramiBlue!8, rounded corners=4pt] (0.2, -0.3) rectangle (5.8, 0.6);
+\node[right, font=\scriptsize\bfseries, ramiBlue] at (0.3, 0.15) {\RL{$X=2$ (لونان):}};
+\node[left, font=\scriptsize\bfseries, ramiNavy] at (5.7, 0.15) {$2\text{\RL{نفس اللون}} + 1\text{\RL{آخر}} \implies P = \frac{27}{40}$};
+
+% X = 3 (ثلاثي الألوان)
+\draw[ramiTeal, line width=1.1pt, fill=ramiTeal!8, rounded corners=4pt] (0.2, -1.4) rectangle (5.8, -0.5);
+\node[right, font=\scriptsize\bfseries, ramiTeal!90!black] at (0.3, -0.95) {\RL{$X=3$ (ثلاثة ألوان):}};
+\node[left, font=\scriptsize\bfseries, ramiNavy] at (5.7, -0.95) {$1V + 1R + 1B \implies P = \frac{6}{40}$};
+
+% خلاصة الأمل الرياضياتي
+\node[draw=ramiRed, fill=ramiRed!10, rounded corners=3pt, font=\scriptsize\bfseries, ramiRed] at (3.0, -1.8) {$E(X) = 1\left(\frac{7}{40}\right) + 2\left(\frac{27}{40}\right) + 3\left(\frac{6}{40}\right) = \frac{79}{40} = 1.975$};
+\end{tikzpicture}
+\end{shakl}
+
+\limadha{لماذا استعنّا بالحادثة العكسية لحساب $P(C)$؟ لأن حساب «ليست كلها من اللون نفسه» بالطريقة المباشرة يتطلب جمع احتمالات ظهور لونين أو ثلاثة ألوان مختلفة، بينما حساب «كلها من اللون نفسه» يقتصر على إمكانية واحدة للون الأحمر وأخرى للأبيض، مما يختزل العمل الحسابي ويضمن الدقة.}
+\fakh{في حساب $P(B)$ لا تضرب $\Cnp{3}{2}$ في $\Cnp{8}{1}$: الكرية الثالثة يجب ألا تكون حمراء حتى لا نحصل على ثلاث حمراوات، وكلمة «بالضبط» تقصي هذه الحالة.}
+\tahaqquq{مجموع الاحتمالات:
+\[P(X=1) + P(X=2) + P(X=3) = \frac{7 + 27 + 6}{40} = \frac{40}{40} = 1. \quad \checkmark\]
+والأمل الرياضياتي $E(X) = 1.975$ يقع بشكل طبيعي بين $1$ و $3$ وقريب جدًا من القيمة $2$ التي تمثل النمط الأرجح للظهور!}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- DZM11
+\begin{exercice}[][ثلاث كريات وألوان ومجموع الأرقام]
+{\small\color{ramiGray}\textbf{الامتحان:} بكالوريا الجزائر 2023 — شعبة الرياضيات — الموضوع الأول؛ التمرين الأول}\par\smallskip
+يحتوي كيس على $10$ كريات متماثلة لا نفرّق بينها باللمس، موزعة حسب اللون والرقم كالتالي:
+\begin{itemize}
+\item كريتان حمراوان تحملان الرقمين: $2, -3$.
+\item خمس كريات بيضاء تحمل الأرقام: $0, 1, 1, 2, -2$.
+\item ثلاث كريات خضراء تحمل الأرقام: $0, 1, 2$.
+\end{itemize}
+نسحب عشوائيًا وفي آن واحد ثلاث كريات من الكيس.
+نعتبر الحوادث:
+\begin{itemize}
+\item $A$: «الحصول على ثلاث كريات من اللون نفسه».
+\item $B$: «الحصول على كريات تحمل الألوان الثلاثة».
+\item $C$: «مجموع الأرقام المسجلة على الكريات المسحوبة معدوم».
+\end{itemize}
+\begin{enumerate}
+\item أ) احسب الاحتمالين $P(A)$ و $P(B)$، ثم بيّن أن $P(C) = \frac{3}{20}$.
+\par
+ب) احسب $P(A \cap C)$، ثم استنتج الاحتمال الشرطي $P_C(A)$.
+\item يرفق المتغير العشوائي $X$ بكل عملية سحب عدد الألوان المحصل عليها.
+\par
+عيّن قانون احتمال $X$، ثم احسب أمله الرياضياتي $E(X)$.
+\item نسحب الآن من الكيس ثلاث كريات على التوالي مع إرجاع الكرية المسحوبة قبل السحب الموالي.
+\par
+احسب احتمال أن يكون جداء الأرقام الثلاثة المحصل عليها معدومًا.
+\end{enumerate}
+\begin{solution}
+\tadhkir{الحساب التوافقي المزدوج (اللون والعدد):
+1. السحب المتزامن لثلاث كريات من أصل 10 لا يراعي الترتيب: $\text{card}(\Omega) = \Cnp{10}{3} = 120$.
+2. لتحديد الحالات التي يكون فيها مجموع الأعداد معدومًا، نفكك الصفر إلى مجاميع ممكنة من ثلاثة أعداد مأخوذة من المجموعة المتاحة، مع مراعاة تكرار الأرقام المتماثلة في الكيس.
+3. في السحب المتتالي مع الإرجاع، تكون السحبات مستقلة؛ وأسهل طريقة لحساب احتمال انعدام الجداء هي الانتقال إلى الحادثة العكسية: «غياب الرقم صفر في جميع السحبات».}
+
+\khatwa{1 — أ) حساب الاحتمالات $P(A)$ و $P(B)$ وإثبات أن $P(C) = \frac{3}{20}$}
+عدد الحالات الممكنة لسحب $3$ كريات في آن واحد من أصل $10$ هو:
+\[\text{card}(\Omega) = \Cnp{10}{3} = \frac{10 \times 9 \times 8}{3 \times 2 \times 1} = 120.\]
+
+\par\textbf{حساب $P(A)$ (ثلاث كريات من اللون نفسه):}
+توزيع الكريات حسب اللون: $2$ حمراء $(R)$، $5$ بيضاء $(B)$، $3$ خضراء $(V)$.
+لا يمكن سحب ثلاث كريات حمراء (لأن عددها 2 فقط)، إذن إما ثلاث بيضاء أو ثلاث خضراء:
+\[P(A) = \frac{\Cnp{5}{3} + \Cnp{3}{3}}{\Cnp{10}{3}} = \frac{10 + 1}{120} = \frac{11}{120}.\]
+
+\par\textbf{حساب $P(B)$ (الحصول على الألوان الثلاثة):}
+يعني سحب كرية واحدة من كل لون (واحدة حمراء من 2، واحدة بيضاء من 5، واحدة خضراء من 3):
+\[P(B) = \frac{\Cnp{2}{1} \times \Cnp{5}{1} \times \Cnp{3}{1}}{\Cnp{10}{3}} = \frac{2 \times 5 \times 3}{120} = \frac{30}{120} = \frac{1}{4}.\]
+
+\par\textbf{إثبات أن $P(C) = \frac{3}{20}$ (مجموع الأرقام معدوم):}
+نحصي الأرقام المسجلة على الكريات العشر:
+\[\{-3\, (1), \quad -2\, (1), \quad 0\, (2), \quad 1\, (3), \quad 2\, (3)\}.\]
+نبحث عن الثلاثيات $\{x, y, z\}$ التي تحقق $x + y + z = 0$:
+\begin{enumerate}
+\item \textbf{النمط 1: $\{1, 1, -2\}$:}
+المجموع: $1 + 1 + (-2) = 0$.
+عدد الحالات: نختار كريتين تحملان الرقم $1$ (من أصل 3) وكرية تحمل الرقم $-2$ (من أصل 1):
+\[\Cnp{3}{2} \times \Cnp{1}{1} = 3 \times 1 = 3 \text{ حالات}.\]
+\item \textbf{النمط 2: $\{2, 0, -2\}$:}
+المجموع: $2 + 0 + (-2) = 0$.
+عدد الحالات: نختار كرية بالرقم $2$ (من 3) وكرية بالرقم $0$ (من 2) وكرية بالرقم $-2$ (من 1):
+\[\Cnp{3}{1} \times \Cnp{2}{1} \times \Cnp{1}{1} = 3 \times 2 \times 1 = 6 \text{ حالات}.\]
+\item \textbf{النمط 3: $\{2, 1, -3\}$:}
+المجموع: $2 + 1 + (-3) = 0$.
+عدد الحالات: نختار كرية بالرقم $2$ (من 3) وكرية بالرقم $1$ (من 3) وكرية بالرقم $-3$ (من 1):
+\[\Cnp{3}{1} \times \Cnp{3}{1} \times \Cnp{1}{1} = 3 \times 3 \times 1 = 9 \text{ حالات}.\]
+\end{enumerate}
+(لا توجد ثلاثيات أخرى ممكنة، فالرقم 0 مكرر مرتين فقط فلا يمكن الحصول على $\{0,0,0\}$).
+العدد الإجمالي للحالات الملائمة للحادثة $C$ هو:
+\[3 + 6 + 9 = 18 \text{ حالة}.\]
+وعليه فإن الاحتمال هو:
+\[P(C) = \frac{18}{120} = \frac{3}{20}. \quad \checkmark\]
+
+\khatwa{ب) حساب $P(A\cap C)$ واستنتاج $P_C(A)$}
+الحادثة $A \cap C$ تعني: سحب $3$ كريات من اللون نفسه ومجموع أرقامها معدوم.
+\begin{itemize}
+\item الكريات الخضراء تحمل الأرقام $\{0, 1, 2\}$؛ مجموعها $0 + 1 + 2 = 3 \ne 0$.
+\item الكريات الحمراء عددها 2 فقط، فلا يمكن سحب ثلاث حمراء.
+\item الكريات البيضاء تحمل الأرقام $\{0, 1, 1, 2, -2\}$. نفحص الثلاثيات من الكريات البيضاء فقط:
+\begin{itemize}
+\item النمط $\{1, 1, -2\}$ من البيضاء: الكريات البيضاء تملك كريتين بالرقم 1 وواحدة بالرقم $-2$:
+\[\Cnp{2}{2} \times \Cnp{1}{1} = 1 \times 1 = 1 \text{ حالة}.\]
+\item النمط $\{2, 0, -2\}$ من البيضاء: تملك كرية واحدة بالرقم 2 وواحدة بالرقم 0 وواحدة بالرقم $-2$:
+\[\Cnp{1}{1} \times \Cnp{1}{1} \times \Cnp{1}{1} = 1 \times 1 \times 1 = 1 \text{ حالة}.\]
+\item النمط $\{2, 1, -3\}$ مستحيل بالبيضاء لعدم وجود الرقم $-3$ بينها.
+\end{itemize}
+\end{itemize}
+إذن عدد الحالات الملائمة لـ $A \cap C$ هو $1 + 1 = 2$ حالات بيضاء فقط:
+\[P(A \cap C) = \frac{2}{120} = \frac{1}{60}.\]
+\par\textbf{استنتاج الاحتمال الشرطي $P_C(A)$:}
+\[P_C(A) = \frac{P(A \cap C)}{P(C)} = \frac{2/120}{18/120} = \frac{2}{18} = \frac{1}{9}.\]
+
+\khatwa{2) قانون احتمال $X$ وحساب أمله $E(X)$}
+المتغير العشوائي $X$ يمثل عدد الألوان المحصل عليها بين الكريات الثلاث المسحوبة:
+\[X(\Omega) = \{1, 2, 3\}.\]
+\begin{itemize}
+\item $X = 1$: سحب كريات من لون واحد فقط، وهي الحادثة $A$:
+\[P(X = 1) = P(A) = \frac{11}{120}.\]
+\item $X = 3$: سحب كرية من كل لون (ثلاثة ألوان)، وهي الحادثة $B$:
+\[P(X = 3) = P(B) = \frac{30}{120}.\]
+\item $X = 2$: سحب كريات من لونين بالضبط (المتمم):
+\[P(X = 2) = 1 - \big(P(X=1) + P(X=3)\big) = 1 - \left(\frac{11}{120} + \frac{30}{120}\right) = 1 - \frac{41}{120} = \frac{79}{120}.\]
+\end{itemize}
+جدول قانون الاحتمال:
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{$x_i$} & $1$ & $2$ & $3$ \\
+\hline
+\textbf{$P(X = x_i)$} & $\dfrac{11}{120}$ & $\dfrac{79}{120}$ & $\dfrac{30}{120}$ \\
+\hline
+\end{tabular}
+\end{center}
+\par\textbf{حساب الأمل الرياضياتي $E(X)$:}
+\[E(X) = 1\left(\frac{11}{120}\right) + 2\left(\frac{79}{120}\right) + 3\left(\frac{30}{120}\right) = \frac{11 + 158 + 90}{120} = \frac{259}{120} \approx 2.158.\]
+
+\khatwa{3) السحب مع الإرجاع واحتمال الجداء المعدوم}
+نسحب $3$ كريات على التوالي مع الإرجاع.
+يكون جداء الأرقام معدومًا إذا وفقط إذا ظهر الرقم $0$ مرة واحدة على الأقل بين السحبات الثلاث.
+الحادثة المعاكسة هي: «عدم الحصول على الرقم $0$ في أي سحبة من السحبات الثلاث».
+يحتوي الكيس على $10$ كريات، منها كريتان تحملهما الرقم $0$ و $8$ كريات لا تحمله.
+في كل سحب فردي مستقل، احتمال سحب كرية لا تحمل الرقم $0$ هو:
+\[p = \frac{8}{10} = \frac{4}{5}.\]
+وبما أن السحبات مستقلة (مع الإرجاع):
+\[P(\text{لا يظهر أي صفر}) = \left(\frac{4}{5}\right)^3 = \frac{64}{125}.\]
+إذن احتمال أن يكون الجداء معدومًا هو:
+\[P(\text{الجداء معدوم}) = 1 - \frac{64}{125} = \frac{125 - 64}{125} = \frac{61}{125} = 0.488.\]
+
+\khatwa{التوزيع المشترك للكريات وشبكة التفكيك التوافقي}
+\begin{shakl}
+\begin{tikzpicture}[scale=1.05]
+% شبكة الكريات حسب اللون والرقم
+\draw[ramiGray!30, line width=0.8pt, dashed] (-5,-1.8) grid (0,1.8);
+
+% المحاور التوضيحية
+\node[ramiNavy, font=\scriptsize\bfseries] at (-5.4, 1.2) {\RL{أحمر}};
+\node[ramiNavy, font=\scriptsize\bfseries] at (-5.4, 0.0) {\RL{أبيض}};
+\node[ramiNavy, font=\scriptsize\bfseries] at (-5.4,-1.2) {\RL{أخضر}};
+
+% تصنيف الأعمدة بالأرقام
+\node[ramiGray!80!black, font=\tiny\bfseries] at (-4.5, 2.0) {$-3$};
+\node[ramiGray!80!black, font=\tiny\bfseries] at (-3.7, 2.0) {$-2$};
+\node[ramiGray!80!black, font=\tiny\bfseries] at (-2.9, 2.0) {$-1$};
+\node[ramiGray!80!black, font=\tiny\bfseries] at (-2.1, 2.0) {$0$};
+\node[ramiGray!80!black, font=\tiny\bfseries] at (-1.3, 2.0) {$1$};
+\node[ramiGray!80!black, font=\tiny\bfseries] at (-0.5, 2.0) {$2$};
+
+% الكريات الحمراء
+\filldraw[ramiRed!30, draw=ramiRed, line width=1pt] (-4.5, 1.2) circle (0.24cm) node[font=\tiny\bfseries] {$-3$};
+\filldraw[ramiRed!30, draw=ramiRed, line width=1pt] (-0.5, 1.2) circle (0.24cm) node[font=\tiny\bfseries] {$2$};
+
+% الكريات البيضاء
+\filldraw[ramiNavy!15, draw=ramiNavy, line width=1pt] (-3.7, 0.0) circle (0.24cm) node[font=\tiny\bfseries] {$-2$};
+\filldraw[ramiNavy!15, draw=ramiNavy, line width=1pt] (-2.1, 0.0) circle (0.24cm) node[font=\tiny\bfseries] {$0$};
+\filldraw[ramiNavy!15, draw=ramiNavy, line width=1pt] (-1.5, 0.2) circle (0.24cm) node[font=\tiny\bfseries] {$1$};
+\filldraw[ramiNavy!15, draw=ramiNavy, line width=1pt] (-1.1,-0.2) circle (0.24cm) node[font=\tiny\bfseries] {$1$};
+\filldraw[ramiNavy!15, draw=ramiNavy, line width=1pt] (-0.5, 0.0) circle (0.24cm) node[font=\tiny\bfseries] {$2$};
+
+% الكريات الخضراء
+\filldraw[ramiTeal!30, draw=ramiTeal, line width=1pt] (-2.1,-1.2) circle (0.24cm) node[font=\tiny\bfseries] {$0$};
+\filldraw[ramiTeal!30, draw=ramiTeal, line width=1pt] (-1.3,-1.2) circle (0.24cm) node[font=\tiny\bfseries] {$1$};
+\filldraw[ramiTeal!30, draw=ramiTeal, line width=1pt] (-0.5,-1.2) circle (0.24cm) node[font=\tiny\bfseries] {$2$};
+
+% مخطط أعمدة التوزيع X
+\draw[-{Stealth}, line width=1.1pt] (1.0,-1.5) -- (5.5,-1.5) node[right, font=\scriptsize\bfseries] {$X$};
+\draw[-{Stealth}, line width=1.1pt] (1.0,-1.5) -- (1.0,1.8) node[above, font=\scriptsize\bfseries] {$P(X=x)$};
+
+% x=1: 11/120 ~ 0.09 -> ارتفاع 0.35
+\fill[ramiOrange!40, draw=ramiOrange, line width=1pt] (1.6,-1.5) rectangle (2.4,-1.15) node[midway, above, font=\tiny\bfseries] {$\frac{11}{120}$};
+\node[below, font=\scriptsize\bfseries] at (2.0,-1.5) {$1$};
+
+% x=2: 79/120 ~ 0.66 -> ارتفاع 2.2
+\fill[ramiBlue!40, draw=ramiBlue, line width=1pt] (2.8,-1.5) rectangle (3.6,0.9) node[midway, above, font=\tiny\bfseries] {$\frac{79}{120}$};
+\node[below, font=\scriptsize\bfseries] at (3.2,-1.5) {$2$};
+
+% x=3: 30/120 ~ 0.25 -> ارتفاع 1.0
+\fill[ramiTeal!40, draw=ramiTeal, line width=1pt] (4.0,-1.5) rectangle (4.8,-0.5) node[midway, above, font=\tiny\bfseries] {$\frac{30}{120}$};
+\node[below, font=\scriptsize\bfseries] at (4.4,-1.5) {$3$};
+
+% الأمل الرياضي
+\draw[ramiRed, line width=1.2pt, dashed] (3.42,-1.5) -- (3.42,1.6) node[above, font=\scriptsize\bfseries] {$E(X) = \frac{259}{120}$};
+\end{tikzpicture}
+\end{shakl}
+
+\limadha{لماذا ميزنا بدقة بين السحب بالإرجاع ودون إرجاع في السؤال الأخير؟ لأن السحب دون إرجاع يغير فضاء العينة عند كل سحبة، فتكون الأحداث مرتبطة ومشروطة؛ أما السحب مع الإرجاع فيحافظ على ثبات تركيب الصندوق وتكون السحبات المتتالية مستقلة تمامًا، مما يتيح رفع الاحتمال إلى الأس 3 مباشرة.}
+\fakh{لا تعامل الكريات التي تحمل الرقم نفسه كعنصر واحد في التوافيق: وجود كرية بيضاء تحمل الرقم 1 وأخرى خضراء تحمله يعني أنهما كريتان متمايزتان فيزيائيًا، وتكرار الرقم لا يلغي عدّ كل سحبة كحالة ملائمة مستقلة.}
+\tahaqquq{التحقق من المجموع الكلي لحالات $X$:
+\[11 + 79 + 30 = 120 = \Cnp{10}{3}. \quad \checkmark\]
+كما أن الاحتمال الشرطي $P_C(A) = \frac{1}{9}$ أصغر من $1$ ويتوافق تمامًا مع النسبة بين حالتي اللون الأبيض والحالات الإجمالية الـ 18!}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- DZM14
+\begin{exercice}[][اختيار صندوق وشجرة الاحتمالات وقانون الكريات الحمراء]
+{\small\color{ramiGray}\textbf{الامتحان:} بكالوريا الجزائر 2023 — شعبة الرياضيات — الموضوع الثاني؛ التمرين الأول}\par\smallskip
+الصندوق $U$ يحتوي على كريتين حمراوين وكريتين خضراوين، والصندوق $V$ يحتوي على كريتين حمراوين وثلاث كريات خضراء. كل الكريات متماثلة ولا نفرّق بينها باللمس.
+نسحب بطاقة عشوائيًا من بين عشر بطاقات مرقمة من $1$ إلى $10$:
+\begin{itemize}
+\item إذا كان الرقم المسجل على البطاقة عددًا أوليًا، نسحب كريتين في آن واحد من الصندوق $U$.
+\item إذا لم يكن الرقم أوليًا، نسحب كريتين في آن واحد من الصندوق $V$.
+\end{itemize}
+\begin{enumerate}
+\item نعتبر الحوادث:
+\begin{itemize}
+\item $A$: «الحصول على كريتين حمراوين».
+\item $B$: «الحصول على كريتين خضراوين».
+\item $C$: «الحصول على كريتين من لونين مختلفين».
+\end{itemize}
+\begin{enumerate}
+\item أنجز شجرة احتمالات متوازنة تُمثّل التجربة العشوائية.
+\item بيّن أن $P(A) = \frac{19}{150}$ و $P(B) = \frac{37}{150}$، ثم استنتج الاحتمال $P(C)$.
+\end{enumerate}
+\item المتغير العشوائي $X$ يرفق بكل عملية سحب عدد الكريات الحمراء المسحوبة.
+\begin{enumerate}
+\item عيّن قانون احتمال المتغير العشوائي $X$، ثم احسب أمله الرياضياتي $E(X)$.
+\item احسب احتمال الحدث «$\ln X \le 1$».
+\end{enumerate}
+\end{enumerate}
+\begin{solution}
+\tadhkir{قوانين الاحتمال الكلي وشجرة الاحتمالات:
+1. احتمال مسار في شجرة الاحتمالات هو جداء احتمالات فروعه المتتابعة: $P(U \cap A) = P(U) \times P_U(A)$.
+2. صيغة الاحتمال الكلي: إذا كانت الحوادث تجزئة لفضاء العينة، فإن:
+\[P(A) = P(U)P_U(A) + P(V)P_V(A).\]
+3. العدد $1$ ليس عددًا أوليًا؛ الأعداد الأولية بين $1$ و $10$ هي: $\{2, 3, 5, 7\}$.
+4. دالة اللوغاريتم النيبيري معرّفة فقط على الأعداد الحقيقية الموجبة تمامًا $(X > 0)$.}
+
+\khatwa{1 — أ) إنجاز شجرة الاحتمالات للتجربة}
+الأعداد الطبيعية بين $1$ و $10$ هي $\{1, 2, 3, 4, 5, 6, 7, 8, 9, 10\}$.
+الأعداد الأولية من بينها هي: $\{2, 3, 5, 7\}$ (عددها $4$).
+الأعداد غير الأولية هي: $\{1, 4, 6, 8, 9, 10\}$ (عددها $6$).
+إذن احتمال اختيار الصندوقين:
+\[P(U) = \frac{4}{10} = \frac{2}{5}, \qquad P(V) = \frac{6}{10} = \frac{3}{5}.\]
+
+\par\textbf{الاحتمالات الشرطية في الصندوق $U$ (4 كريات: 2 حمراء، 2 خضراء):}
+عدد الحالات الممكنة لسحب كريتين في آن واحد: $\Cnp{4}{2} = 6$.
+\begin{align*}
+P_U(A) &= \frac{\Cnp{2}{2}}{\Cnp{4}{2}} = \frac{1}{6}, \\
+P_U(B) &= \frac{\Cnp{2}{2}}{\Cnp{4}{2}} = \frac{1}{6}, \\
+P_U(C) &= \frac{\Cnp{2}{1} \times \Cnp{2}{1}}{\Cnp{4}{2}} = \frac{2 \times 2}{6} = \frac{4}{6} = \frac{2}{3}.
+\end{align*}
+التحقق: $\frac{1}{6} + \frac{1}{6} + \frac{4}{6} = 1$. \checkmark
+
+\par\textbf{الاحتمالات الشرطية في الصندوق $V$ (5 كريات: 2 حمراء، 3 خضراء):}
+عدد الحالات الممكنة لسحب كريتين في آن واحد: $\Cnp{5}{2} = 10$.
+\begin{align*}
+P_V(A) &= \frac{\Cnp{2}{2}}{\Cnp{5}{2}} = \frac{1}{10}, \\
+P_V(B) &= \frac{\Cnp{3}{2}}{\Cnp{5}{2}} = \frac{3}{10}, \\
+P_V(C) &= \frac{\Cnp{2}{1} \times \Cnp{3}{1}}{\Cnp{5}{2}} = \frac{2 \times 3}{10} = \frac{6}{10} = \frac{3}{5}.
+\end{align*}
+التحقق: $\frac{1}{10} + \frac{3}{10} + \frac{6}{10} = 1$. \checkmark
+
+\khatwa{ب) حساب $P(A)$ و $P(B)$ واستنتاج $P(C)$}
+بتطبيق دستور الاحتمال الكلي على الحادثة $A$:
+\[P(A) = P(U) \times P_U(A) + P(V) \times P_V(A) = \frac{2}{5} \times \frac{1}{6} + \frac{3}{5} \times \frac{1}{10} = \frac{2}{30} + \frac{3}{50} = \frac{10}{150} + \frac{9}{150} = \frac{19}{150}. \quad \checkmark\]
+
+بتطبيق دستور الاحتمال الكلي على الحادثة $B$:
+\[P(B) = P(U) \times P_U(B) + P(V) \times P_V(B) = \frac{2}{5} \times \frac{1}{6} + \frac{3}{5} \times \frac{3}{10} = \frac{2}{30} + \frac{9}{50} = \frac{10}{150} + \frac{27}{150} = \frac{37}{150}. \quad \checkmark\]
+
+\par\textbf{استنتاج $P(C)$:}
+بما أن الحوادث $A$ (حمراوان) و $B$ (خضراوان) و $C$ (مختلفتا اللون) تشكل تجزئة لفضاء النتائج الممكنة، فإن:
+\[P(A) + P(B) + P(C) = 1 \implies P(C) = 1 - \big(P(A) + P(B)\big).\]
+\[P(C) = 1 - \left(\frac{19}{150} + \frac{37}{150}\right) = 1 - \frac{56}{150} = \frac{150 - 56}{150} = \frac{94}{150} = \frac{47}{75}.\]
+إذن:
+\[P(C) = \frac{94}{150} = \frac{47}{75} \approx 0.627.\]
+
+\khatwa{2 — أ) قانون احتمال $X$ وحساب أمله $E(X)$}
+المتغير العشوائي $X$ يمثل عدد الكريات الحمراء المسحوبة عند سحب كريتين.
+القيم الممكنة لـ $X$ هي:
+\[X(\Omega) = \{0, 1, 2\}.\]
+ربط القيم بالحوادث المحسوبة:
+\begin{itemize}
+\item $X = 0$: عدم سحب أي كرية حمراء، أي سحب كريتين خضراوين، وهي الحادثة $B$:
+\[P(X = 0) = P(B) = \frac{37}{150}.\]
+\item $X = 1$: سحب كرية حمراء واحدة وأخرى خضراء، وهي الحادثة $C$:
+\[P(X = 1) = P(C) = \frac{94}{150}.\]
+\item $X = 2$: سحب كريتين حمراوين، وهي الحادثة $A$:
+\[P(X = 2) = P(A) = \frac{19}{150}.\]
+\end{itemize}
+نلخص قانون الاحتمال في الجدول:
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{$x_i$} & $0$ & $1$ & $2$ \\
+\hline
+\textbf{$P(X = x_i)$} & $\dfrac{37}{150}$ & $\dfrac{94}{150}$ & $\dfrac{19}{150}$ \\
+\hline
+\end{tabular}
+\end{center}
+\par\textbf{حساب الأمل الرياضياتي $E(X)$:}
+\[E(X) = 0\left(\frac{37}{150}\right) + 1\left(\frac{94}{150}\right) + 2\left(\frac{19}{150}\right) = \frac{0 + 94 + 38}{150} = \frac{132}{150} = \frac{22}{25} = 0.88.\]
+إذن:
+\[E(X) = \frac{22}{25} = 0.88.\]
+
+\khatwa{ب) حساب احتمال الحدث «$\ln X \le 1$»}
+دالة اللوغاريتم النيبيري $\ln(x)$ معرّفة فقط على $]0, +\infty[$.
+لذلك تكون العبارة «$\ln X$» معرفة فقط عندما $X > 0$؛ وبالتالي فإن القيمة $X = 0$ مستبعدة حتمًا من مجموعة إمكانيات هذا الحدث.
+\par ندرس القيم المتبقية من $X(\Omega)$:
+\begin{itemize}
+\item بالنسبة لـ $X = 1$: $\ln(1) = 0 \le 1$ (محققة).
+\item بالنسبة لـ $X = 2$: $\ln(2) \approx 0.693 \le 1$ (محققة لأن $2 < \e \approx 2.718$).
+\end{itemize}
+إذن الحدث «$\ln X \le 1$» يكافئ منطقيًا: $X \in \{1, 2\}$؛ واحتماله هو:
+\[P(\ln X \le 1) = P(X = 1) + P(X = 2) = \frac{94}{150} + \frac{19}{150} = \frac{113}{150}.\]
+إذن:
+\[P(\ln X \le 1) = \frac{113}{150} \approx 0.753.\]
+
+\khatwa{شجرة الاحتمالات الموزونة وتخطيط الصناديق}
+\begin{shakl}
+\begin{tikzpicture}[x=1cm, y=1cm, >=Stealth]
+% اللوحة اليسرى: فلتر البطاقات العشر والصندوقان
+\draw[ramiTeal, line width=1.1pt, fill=ramiTeal!5, rounded corners=4pt] (-5.6, 0.8) rectangle (-3.0, 2.5);
+\node[ramiTeal, font=\scriptsize\bfseries] at (-4.3, 2.25) {\RL{الصندوق $U$ (أولي: $\{2,3,5,7\}$)}};
+\shade[ball color=ramiRed] (-5.0, 1.4) circle (0.22cm) node[white, font=\tiny\bfseries] {R};
+\shade[ball color=ramiRed] (-4.3, 1.4) circle (0.22cm) node[white, font=\tiny\bfseries] {R};
+\shade[ball color=ramiTeal] (-3.6, 1.4) circle (0.22cm) node[white, font=\tiny\bfseries] {V};
+\shade[ball color=ramiTeal] (-4.3, 0.95) circle (0.22cm) node[white, font=\tiny\bfseries] {V};
+
+\draw[ramiNavy, line width=1.1pt, fill=ramiNavy!5, rounded corners=4pt] (-5.6, -2.5) rectangle (-3.0, -0.8);
+\node[ramiNavy, font=\scriptsize\bfseries] at (-4.3, -1.05) {\RL{الصندوق $V$ (غير أولي: 6 بطاقات)}};
+\shade[ball color=ramiRed] (-5.0, -1.8) circle (0.22cm) node[white, font=\tiny\bfseries] {R};
+\shade[ball color=ramiRed] (-4.3, -1.8) circle (0.22cm) node[white, font=\tiny\bfseries] {R};
+\shade[ball color=ramiTeal] (-3.6, -1.8) circle (0.22cm) node[white, font=\tiny\bfseries] {V};
+\shade[ball color=ramiTeal] (-4.65, -2.25) circle (0.22cm) node[white, font=\tiny\bfseries] {V};
+\shade[ball color=ramiTeal] (-3.95, -2.25) circle (0.22cm) node[white, font=\tiny\bfseries] {V};
+
+% اللوحة اليمنى: شجرة الاحتمالات السليمة تماماً
+\node[draw, circle, ramiNavy, line width=1.2pt, inner sep=3pt, font=\small\bfseries] (root) at (-2.0, 0) {$\Omega$};
+
+\node[draw, circle, ramiTeal, line width=1.2pt, inner sep=3pt, font=\small\bfseries] (nodeU) at (0.2, 1.6) {$U$};
+\node[draw, circle, ramiNavy, line width=1.2pt, inner sep=3pt, font=\small\bfseries] (nodeV) at (0.2, -1.6) {$V$};
+
+\draw[line width=1.1pt, ramiTeal] (root.north east) -- (nodeU.west) node[midway, above left, font=\scriptsize\bfseries] {$\frac{2}{5}$};
+\draw[line width=1.1pt, ramiNavy] (root.south east) -- (nodeV.west) node[midway, below left, font=\scriptsize\bfseries] {$\frac{3}{5}$};
+
+% فروع U
+\node[draw, rounded corners=2pt, fill=ramiRed!15, font=\tiny\bfseries] (uA) at (3.6, 2.3) {$A\ (X=2)\ [\ln 2 \le 1]$};
+\node[draw, rounded corners=2pt, fill=ramiOrange!15, font=\tiny\bfseries] (uC) at (3.6, 1.6) {$C\ (X=1)\ [\ln 1 \le 1]$};
+\node[draw, rounded corners=2pt, fill=ramiTeal!15, font=\tiny\bfseries] (uB) at (3.6, 0.9) {$B\ (X=0)\ [\text{\RL{مرفوض}}]$};
+
+\draw[line width=0.8pt] (nodeU.east) -- (uA.west) node[midway, above, font=\tiny\bfseries] {$\frac{1}{6}$};
+\draw[line width=0.8pt] (nodeU.east) -- (uC.west) node[midway, above, font=\tiny\bfseries] {$\frac{4}{6}$};
+\draw[line width=0.8pt] (nodeU.east) -- (uB.west) node[midway, below, font=\tiny\bfseries] {$\frac{1}{6}$};
+
+% فروع V
+\node[draw, rounded corners=2pt, fill=ramiRed!15, font=\tiny\bfseries] (vA) at (3.6, -0.9) {$A\ (X=2)\ [\ln 2 \le 1]$};
+\node[draw, rounded corners=2pt, fill=ramiOrange!15, font=\tiny\bfseries] (vC) at (3.6, -1.6) {$C\ (X=1)\ [\ln 1 \le 1]$};
+\node[draw, rounded corners=2pt, fill=ramiTeal!15, font=\tiny\bfseries] (vB) at (3.6, -2.3) {$B\ (X=0)\ [\text{\RL{مرفوض}}]$};
+
+\draw[line width=0.8pt] (nodeV.east) -- (vA.west) node[midway, above, font=\tiny\bfseries] {$\frac{1}{10}$};
+\draw[line width=0.8pt] (nodeV.east) -- (vC.west) node[midway, above, font=\tiny\bfseries] {$\frac{6}{10}$};
+\draw[line width=0.8pt] (nodeV.east) -- (vB.west) node[midway, below, font=\tiny\bfseries] {$\frac{3}{10}$};
+\end{tikzpicture}
+\end{shakl}
+
+\limadha{لماذا طبقنا قانون الاحتمال الكلي ولم ندمج كريات الصندوقين معًا؟ لأن التجربة تمر بمرحلتين مشروطتين: اختيار الصندوق يخضع لخاصية أولية الرقم، ثم السحب يتم من الصندوق المختار وحده دون خلط؛ لذا تتغير أوزان السحب بتغير الصندوق ويصبح الاحتمال الكلي هو الأسلوب الرياضي الصحيح حصرًا.}
+\fakh{الفخ الأكبر في السؤال الأخير هو اعتبار $X=0$ حلاً للمتراجحة بزعم أن $\ln(0) = -\infty \le 1$! في الرياضيات، $\ln(0)$ غير معرّف أصلًا كعدد حقيقي، والمتغيرات العشوائية الحقيقية تخضع لمجالات تعريف الدوال الرياضية بدقة.}
+\tahaqquq{التحقق من الأمل الرياضياتي باستعمال الأمل الشرطي:
+\[E(X|U) = 2 \times \frac{2}{4} = 1, \qquad E(X|V) = 2 \times \frac{2}{5} = \frac{4}{5}.\]
+\[E(X) = P(U)E(X|U) + P(V)E(X|V) = \frac{2}{5}(1) + \frac{3}{5}\left(\frac{4}{5}\right) = \frac{2}{5} + \frac{12}{25} = \frac{10 + 12}{25} = \frac{22}{25}. \quad \checkmark\]
+تطابق تام ومطلق مع النتيجة المحسوبة!}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

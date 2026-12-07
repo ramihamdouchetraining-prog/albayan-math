@@ -1,0 +1,88 @@
+% مكتبة البيان للمواضيع — سلسلة تمارين — صرّف بـ XeLaTeX
+\documentclass[serie,cadre]{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{3 رياضيات / تقني رياضي}
+\axe{الأعداد المركبة والتحويلات النقطية}
+\titre{سلسلة التمارين رقم 11}
+
+\begin{document}
+\entete
+
+\begin{exercice}[][الشكل الجبري]
+اكتب على الشكل الجبري: \ $(2+3\im)(1-\im)$ ؛ $\dfrac{1+\im}{1-\im}$ ؛ $\dfrac{1}{1+2\im}$.
+\begin{solution}
+$5+\im$ ؛ $\dfrac{(1+\im)^2}{2}=\im$ ؛ $\dfrac{1-2\im}{5}$
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الطويلة والعمدة]
+$z_1=-1+\im\sqrt3$ و $z_2=\sqrt3-\im$. اكتبهما على الشكل الأسي، ثم احسب $z_1z_2$ بطريقتين.
+\begin{solution}
+$z_1=2\e^{\im\frac{2\pi}3}$ ، $z_2=2\e^{-\im\frac\pi6}$ ؛ $z_1z_2=4\e^{\im\frac\pi2}=4\im$ ، وجبرياً $-\sqrt3+\im+3\im+\sqrt3=4\im$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][معادلة من الدرجة الثانية]
+حلّ في $\C$: \ $z^2+2z+5=0$.
+\begin{solution}
+$\Delta=-16=(4\im)^2$: \ $z=-1\pm2\im$
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][مجموعات نقط]
+\cotecote{0.55}{%
+عيّن وأنشئ مجموعة النقط $M(z)$ في كل حالة:
+\begin{questions}
+  \item $|z-1|=|z-\im|$.
+  \item $|z-2\im|=1$.
+\end{questions}}{%
+\begin{LTR}\begin{tikzpicture}[scale=0.62]
+  \bxrepere{-2}{3}{-1}{4}
+  \draw[very thick,bxmain] (-1.5,-1.5)--(3.5,3.5);
+  \draw[very thick,bxaccent] (0,2) circle (1);
+  \fill (1,0) circle (2.5pt) node[below right,font=\tiny]{$A$} (0,1) circle (2.5pt) node[left,font=\tiny]{$B$} (0,2) circle (2pt);
+\end{tikzpicture}\end{LTR}}
+\begin{solution}
+$MA=MB$ مع $A(1)$ ، $B(\im)$: محور $[AB]$، أي المستقيم $y=x$. \quad الدائرة التي مركزها $(0;2)$ ونصف قطرها $1$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][التحويل $z'=\im z+1-\im$]
+بيّن أن هذا التحويل دوران يُطلب تعيين مركزه وزاويته.
+\begin{solution}
+$|\im|=1$ و $\arg\im=\frac\pi2$ ؛ المركز $\omega$: $\omega=\im\omega+1-\im$ ومنه $\omega(1-\im)=1-\im$، أي $\omega=1$: دوران مركزه $\Omega(1)$ وزاويته $\frac\pi2$.
+\end{solution}
+\end{exercice}
+
+%% ------------------------------------------------------------------ تمارين أُضيفت لإثراء السلسلة
+\begin{exercice}[][كثير حدود من الدرجة الثالثة]
+$P(z)=z^3-3z^2+4z-2$.
+\begin{questions}
+  \item تحقّق أن $1$ جذر لـ $P$.
+  \item عيّن الأعداد $a$ ، $b$ حيث: $P(z)=(z-1)\left(z^2+az+b\right)$.
+  \item حلّ في $\C$ المعادلة $P(z)=0$، واكتب الحلول على الشكل الأسي.
+\end{questions}
+\begin{solution}
+  $P(1)=1-3+4-2=0$ ؛ بالمطابقة $a=-2$ ، $b=2$.\\
+  $z^2-2z+2=0$: $\Delta=-4$، $z=1\pm\im$ ؛ الحلول: $1$ ، $\sqrt2\,\e^{\im\frac\pi4}$ ، $\sqrt2\,\e^{-\im\frac\pi4}$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][مربع في المستوي المركب]
+$A$ ، $B$ ، $C$ صور الأعداد $z_A=1+\im$ ، $z_B=-1+\im$ ، $z_C=-1-\im$.
+\begin{questions}
+  \item احسب $\dfrac{z_C-z_B}{z_A-z_B}$. ما طبيعة المثلث $ABC$؟
+  \item عيّن لاحقة $D$ حتى يكون $ABCD$ مربعاً.
+  \item عيّن مركز المربع ونصف قطر الدائرة المحيطة به.
+\end{questions}
+\begin{solution}
+  $\dfrac{-2\im}{2}=-\im=\e^{-\im\frac\pi2}$: $BA=BC$ والزاوية قائمة: قائم ومتساوي الساقين في $B$.\\
+  $z_D=z_A+z_C-z_B=1-\im$ ؛ المركز $O$ (منتصف $[AC]$) ونصف القطر $|z_A|=\sqrt2$.
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

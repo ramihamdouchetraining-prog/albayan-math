@@ -1,0 +1,110 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[couleur]{bayan-exam}
+\theme[E9A93B]{A4462A}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{3 علوم تجريبية}
+\duree{ساعة واحدة}
+\titre{الفرض الأول للفصل الثالث في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+%% ===================================================================
+\begin{exercice}[10]
+يحتوي كيس على خمس كريات لا نفرّق بينها عند اللمس: ثلاث كريات حمراء تحمل الأرقام $1$~،~$1$~،~$2$
+وكريتان خضراوان تحملان الرقمين $1$~،~$2$.
+نسحب عشوائياً وفي آن واحد كريتين من الكيس.
+\begin{questions}
+  \item احسب احتمال كل من الحوادث التالية:
+  \begin{itemize}[leftmargin=*,nosep]
+    \item $A$: «الكريتان المسحوبتان من نفس اللون».
+    \item $B$: «الكريتان المسحوبتان تحملان نفس الرقم».
+    \item $A\cap B$ \ ثم \ $A\cup B$.
+  \end{itemize}
+  \begin{solution}
+    عدد الحالات الممكنة: $\binom52=10$. \pts{0.5}\\
+    $P(A)=\dfrac{\binom32+\binom22}{10}=\dfrac{3+1}{10}=\dfrac25$ \pts{1}\\
+    ثلاث كريات تحمل الرقم $1$ وكريتان تحملان الرقم $2$: \ $P(B)=\dfrac{\binom32+\binom22}{10}=\dfrac25$ \pts{1.5}\\
+    $A\cap B$: نفس اللون ونفس الرقم، لا تتحقق إلا بالكريتين الحمراوين $1$ و $1$: \ $P(A\cap B)=\dfrac1{10}$ \pts{1}\\
+    $P(A\cup B)=P(A)+P(B)-P(A\cap B)=\dfrac25+\dfrac25-\dfrac1{10}=\dfrac7{10}$ \pts{1}
+  \end{solution}
+  \item ليكن $X$ المتغير العشوائي الذي يرفق بكل سحب مجموع الرقمين المسجّلين على الكريتين.
+  \begin{questions}
+    \item عيّن قيم $X$، ثم عرّف قانون احتماله.
+    \item احسب الأمل الرياضياتي $E(X)$ والتباين $V(X)$ ثم الانحراف المعياري $\sigma(X)$.
+  \end{questions}
+  \begin{solution}
+    قيم $X$: $2$ ، $3$ ، $4$. \pts{0.5}\\
+    $P(X=2)=\dfrac{\binom32}{10}=\dfrac3{10}$ \ ، \ $P(X=3)=\dfrac{3\times2}{10}=\dfrac6{10}$ \ ، \ $P(X=4)=\dfrac{\binom22}{10}=\dfrac1{10}$ \pts{2.5}\\
+    $E(X)=\dfrac{2\times3+3\times6+4\times1}{10}=\dfrac{28}{10}=2{,}8$ \pts{1}\\
+    $V(X)=\dfrac{4\times3+9\times6+16\times1}{10}-2{,}8^2=8{,}2-7{,}84=0{,}36$ \ و \ $\sigma(X)=\sqrt{0{,}36}=0{,}6$ \pts{1}
+  \end{solution}
+\end{questions}
+\end{exercice}
+
+%% ===================================================================
+\begin{exercice}[10]
+في ثانوية، $60\%$ من التلاميذ إناث. نعلم أن $30\%$ من الإناث و $20\%$ من الذكور يرتدون نظارات طبية.
+نختار عشوائياً تلميذاً من هذه الثانوية، ونسمي الحادثتين:
+$F$: «التلميذ المختار أنثى» \ و \ $L$: «التلميذ المختار يرتدي نظارات».
+\begin{questions}
+  \item انقل ثم أكمل شجرة الاحتمالات المقابلة.
+  \begin{figltr}
+  \begin{tikzpicture}[grow=right,level distance=2.4cm,
+      level 1/.style={sibling distance=2.2cm},level 2/.style={sibling distance=1.1cm},font=\small]
+    \node {}
+      child {node {$\overline F$}
+        child {node {$\overline L$} edge from parent node[below]{\footnotesize$\dots$}}
+        child {node {$L$} edge from parent node[above]{\footnotesize$\dots$}}
+        edge from parent node[below]{\footnotesize$\dots$}}
+      child {node {$F$}
+        child {node {$\overline L$} edge from parent node[below]{\footnotesize$\dots$}}
+        child {node {$L$} edge from parent node[above]{\footnotesize$0{,}3$}}
+        edge from parent node[above]{\footnotesize$0{,}6$}};
+  \end{tikzpicture}
+  \end{figltr}
+  \begin{solution}
+    \begin{figltr}
+    \begin{tikzpicture}[grow=right,level distance=2.4cm,
+        level 1/.style={sibling distance=2.2cm},level 2/.style={sibling distance=1.1cm},font=\small]
+      \node {}
+        child {node {$\overline F$}
+          child {node {$\overline L$} edge from parent node[below]{\footnotesize$0{,}8$}}
+          child {node {$L$} edge from parent node[above]{\footnotesize$0{,}2$}}
+          edge from parent node[below]{\footnotesize$0{,}4$}}
+        child {node {$F$}
+          child {node {$\overline L$} edge from parent node[below]{\footnotesize$0{,}7$}}
+          child {node {$L$} edge from parent node[above]{\footnotesize$0{,}3$}}
+          edge from parent node[above]{\footnotesize$0{,}6$}};
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{2}
+  \end{solution}
+  \item احسب احتمال أن يكون التلميذ المختار أنثى وترتدي نظارات.
+  \begin{solution}
+    $P(F\cap L)=P(F)\times P_F(L)=0{,}6\times0{,}3=0{,}18$ \pts{1.5}
+  \end{solution}
+  \item بيّن أن $P(L)=0{,}26$.
+  \begin{solution}
+    حسب دستور الاحتمالات الكلية: $P(L)=P(F\cap L)+P(\overline F\cap L)=0{,}18+0{,}4\times0{,}2=0{,}26$ \pts{2}
+  \end{solution}
+  \item التلميذ المختار يرتدي نظارات، ما احتمال أن يكون أنثى؟
+  \begin{solution}
+    $P_L(F)=\dfrac{P(F\cap L)}{P(L)}=\dfrac{0{,}18}{0{,}26}=\dfrac9{13}\approx0{,}692$ \pts{2}
+  \end{solution}
+  \item نختار عشوائياً $3$ تلاميذ (عدد التلاميذ كبير بحيث نعتبر الاختيارات مستقلة).
+        احسب احتمال أن يرتدي تلميذ واحد فقط منهم نظارات، ثم احتمال أن يرتدي واحد منهم على الأقل نظارات.
+  \begin{solution}
+    تجربة مكررة $3$ مرات باحتمال نجاح $p=0{,}26$:\\
+    $P(\text{واحد فقط})=\binom31\times0{,}26\times0{,}74^2\approx0{,}427$ \pts{1.5}\\
+    $P(\text{واحد على الأقل})=1-0{,}74^3\approx0{,}595$ \pts{1}
+  \end{solution}
+\end{questions}
+\end{exercice}
+
+\finsujet
+\end{document}

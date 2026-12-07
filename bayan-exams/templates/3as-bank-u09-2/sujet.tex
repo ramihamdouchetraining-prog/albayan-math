@@ -1,0 +1,399 @@
+%% =====================================================================
+%%  مكتبة البيان للمواضيع — سلسلة من بنك تمارين البكالوريا — الوحدة 9: الأعداد المركبة — الجزء الثاني
+%%  المصدر: كتاب «البيان في رياضيات البكالوريا»، بنك التمارين المحلولة
+%%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+%%  غيّر اسم المؤسسة واسمك أدناه؛ والتصميم من خيارات \documentclass:
+%%    classique | couleur | cadre | colonnes | bac   (و \theme{HEX} للون)
+%% =====================================================================
+%% كل تمرين: المصدر + النص، والحل المفصّل (مع التذكير والفخاخ) يظهر في corrige.pdf فقط.
+\documentclass[serie,couleur]{bayan-exam}
+\theme[E9A93B]{37474F}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{3 ثانوي — علوم تجريبية / رياضيات / تقني رياضي}
+\duree{}
+\axe{الوحدة 9: الأعداد المركبة}
+\titre{بنك تمارين البكالوريا: الأعداد المركبة — الجزء الثاني}
+
+\begin{document}
+\entete
+
+%% ---------------------------------------------------------- DZSE02
+\begin{exercice}[][تحويل كسري ودائرة الصور]
+{\small\color{ramiGray}\textbf{الامتحان:} بكالوريا الجزائر، دورة جوان 2012، الموضوع 1؛ 2012؛ التمرين 2}\par\smallskip
+\begin{enumerate}
+\item حل في $\CC$ المعادلة $z=\dfrac{3i(z+2i)}{z-2+3i}$ حيث $z\ne2-3i$.
+\item في معلم متعامد ومتجانس، لاحقتا $A,B$ هما $z_A=1+i\sqrt5$ و$z_B=1-i\sqrt5$. \par
+تحقق أنهما تنتميان إلى دائرة مركزها $O$، وعين نصف قطرها.
+\item لكل نقطة $M(z)$، حيث $z\ne2-3i$، نعرف $M'(z')$ بالعلاقة $z'=\dfrac{3i(z+2i)}{z-2+3i}$. لتكن $C,D,E$ ذات اللواحق $-2i,2-3i,3i$ على الترتيب، و$(\Delta)$ محور القطعة $[CD]$.
+\begin{enumerate}
+\item عبّر عن $OM'$ بدلالة $CM,DM$.
+\item استنتج أن صورة كل $M\in(\Delta)$ تنتمي إلى دائرة $(\gamma)$، عين مركزها ونصف قطرها. \par
+تحقق أن $E\in(\gamma)$.
+\end{enumerate}
+\end{enumerate}
+\begin{solution}
+\tadhkir{المسافة بين نقطتين هي معيار فرق لاحقتيهما؛ ومحور قطعة هو مجموعة النقط المتساوية البعد عن طرفيها.}
+\begin{enumerate}
+\item نضرب في المقام غير المعدوم: $z(z-2+3i)=3iz-6$، ومنه $z^2-2z+6=0$. المميز $-20$، فالحلان $1\pm i\sqrt5$، وكلاهما مختلف عن $2-3i$.
+\item $|z_A|^2=|z_B|^2=1+5=6$؛ الدائرة مركزها $O$ ونصف قطرها $\sqrt6$.
+\item لدينا $z'=3i\dfrac{z-z_C}{z-z_D}$؛ بأخذ المعايير نحصل على $OM'=3\dfrac{CM}{DM}$. إذا $M\in(\Delta)$ فإن $CM=DM$، وبالتالي $OM'=3$. الدائرة $(\gamma)$ مركزها $O$ ونصف قطرها $3$. كذلك $OE=|3i|=3$، إذن $E\in(\gamma)$.
+\end{enumerate}
+\limadha{صياغة التحويل باستعمال فروق اللواحق تحول الكسر الجبري مباشرة إلى نسبة مسافتين.}
+\tariqaukhra{للمعادلة الأولى نكتب $(z-1)^2=-5$، فنقرأ الجذرين دون حساب المميز.}
+\fakh{لا يجوز إدخال $D$ في مجال التحويل؛ ووجود $E$ على الدائرة لا يعني أنه صورة نقطة من المحور. بالفعل المعادلة $z'=3i$ لا تقبل حلًا هنا.}
+\tahaqquq{عند منتصف $[CD]$، أي $z=1-\frac52i$، المسافتان متساويتان فيكون $|z'|=3$.}
+
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- DZSE18
+\begin{exercice}[][تشابه مباشر ومساحة ومحل هندسي]
+{\small\color{ramiGray}\textbf{الامتحان:} بكالوريا الجزائر، دورة جوان 2014، الموضوع 2؛ 2014؛ التمرين 3}\par\smallskip
+\begin{enumerate}
+\item حل $(z-i)(z^2-2z+5)=0$ في $\CC$.
+\item نعتبر $A,B,C$ ذات اللواحق $z_A=i,z_B=1+2i,z_C=1-2i$ في معلم متعامد ومتجانس وحدة طوله $1\,\mathrm{cm}$.
+\begin{enumerate}
+\item أنشئ $A,B,C$.
+\item احسب لاحقة المسقط العمودي $H$ لـ$A$ على $(BC)$.
+\item احسب مساحة المثلث $ABC$.
+\end{enumerate}
+\item $S$ تشابه مباشر مركزه $A$ ونسبته $1/2$ وزاويته $\pi/2$. \par
+عين كتابته المركبة وبين أن مساحة صورة $ABC$ تساوي $1/2\,\mathrm{cm}^2$.
+\item عين مجموعة النقط $M(z)$ التي تحقق $|z|=|iz+1+2i|$.
+\end{enumerate}
+\begin{solution}
+\tadhkir{التشابه بنسبة $k$ يضرب المساحات في $k^2$؛ ومساواة مسافتين تعطي محور القطعة الواصلة بين المركزين.}
+\begin{enumerate}
+\item إما $z=i$، أو $(z-1)^2=-4$، ومنه الحلول $i,1+2i,1-2i$.
+\item النقط $A(0,1)$ و$B(1,2)$ و$C(1,-2)$، تُنشأ على المحورين. المستقيم $(BC)$ معادلته $x=1$، فمسقط $A$ هو $H(1,1)$ ولاحقته $1+i$. طول $BC=4$ و$AH=1$، لذا المساحة $4\cdot1/2=2\,\mathrm{cm}^2$.
+\item $z'-i=(i/2)(z-i)$، أي $z'=\frac i2z+\frac12+i$. مساحة الصورة $(1/2)^2\cdot2=1/2\,\mathrm{cm}^2$.
+\item لأن $iz+1+2i=i(z+2-i)$ ومعيار $i$ يساوي $1$، يصبح الشرط $|z|=|z-(-2+i)|$. إذن المحل محور القطعة بين $O(0,0)$ و$K(-2,1)$. بكتابة $z=x+iy$ والتربيع: $x^2+y^2=(x+2)^2+(y-1)^2$، فتكون المعادلة $4x-2y+5=0$.
+\end{enumerate}
+\limadha{استخراج العامل $i$ يجعل المعيار مسافة إلى نقطة ثابتة؛ هذا أقصر من توسيع العبارة المركبة مباشرة.}
+\tariqaukhra{المحور يمر بمنتصف $OK=(-1,1/2)$ وله ناظم $(-2,1)$، فنستنتج $4x-2y+5=0$ هندسيًا.}
+\fakh{المساحة لا تُضرب في $1/2$ بل في مربع النسبة $1/4$.}
+\tahaqquq{عند منتصف القطعة $z=-1+i/2$ تتساوى المسافتان، ومعادلة المحور تعطي $-4-1+5=0$.}
+
+إنشاء المثلث ومسقطه:
+\begin{shakl}
+\begin{tikzpicture}[scale=1.2]
+\draw[->](-1,0)--(7,0)node[right]{$x$};
+\draw[->](0,-4)--(0,5)node[above]{$y$};
+\coordinate (A) at (0.00000000,1.00000000);\fill (A) circle (2pt) node[above right]{$A$};
+\coordinate (B) at (1.00000000,2.00000000);\fill (B) circle (2pt) node[above right]{$B$};
+\coordinate (C) at (1.00000000,-2.00000000);\fill (C) circle (2pt) node[above right]{$C$};
+\coordinate (H) at (1.00000000,1.00000000);\fill (H) circle (2pt) node[above right]{$H$};
+\draw[ramiBlue] (A)--(B)--(C)--(A);
+\draw[ramiBlue] (A)--(H);
+\end{tikzpicture}
+\end{shakl}
+
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- bac26s1e2
+\begin{exercice}[][التمرين الثاني: الأعداد المركبة]
+{\small\color{ramiGray}\textbf{المصدر:} علوم تجريبية — نص التمرين الثاني (04 نقاط)}\par\smallskip
+\textbf{الجزء الأول:}\ حلّ في المجموعة $\CC$ المعادلة ذات المجهول $z$: \ $(\ii z+4)(z^2-4z+16)=0$.
+\par\textbf{الجزء الثاني:}\ المستوي المركب منسوب إلى المعلم المتعامد والمتجانس $(O;\vec u,\vec v)$. النقط $A$ و $B$ و $C$ و $D$ لواحقها على الترتيب $z_A=4$ ، $z_B=\ii z_A$ ، $z_C=2-2\ii\sqrt3$ و $z_D=-\ii z_C$.
+\begin{enumerate}
+\item أ) اكتب كلًّا من $z_B$ و $z_C$ و $z_D$ على الشكل المثلثي. \quad \par
+ب) علّم النقط $A$ و $B$ و $C$ و $D$، ثم تحقّق أنها تنتمي إلى دائرة واحدة يُطلب تعيين مركزها ونصف قطرها.
+\item أ) برّر أن: $z_D-z_B=\sqrt3\,(z_C-z_A)$، ثم استنتج أن المستقيمين $(BD)$ و $(AC)$ متوازيان. \quad \par
+ب) بيّن أن: $\abs{z_B-z_A}=\abs{z_D-z_C}$.
+\par جـ) استنتج طبيعة الرباعي $ABDC$، ثم عيّن لاحقة النقطة $G$ مركز ثقله.
+\item تحقّق أن: $z_D-z_A=\ii\,(z_B-z_C)$، ثم عيّن الأعداد الطبيعية $n$ حتى يكون $\left(\dfrac{z_D-z_A}{z_B-z_C}\right)^{n}$ عددًا حقيقيًا.
+\end{enumerate}
+\begin{solution}
+\khatwa{الجزء الأول: حلّ المعادلة}\nuqta{0.25\times 4}
+\tadhkir{الجداء معدوم إذا وفقط إذا انعدم أحد عوامله. وإذا كان $\Delta<0$ فللمعادلة $az^2+bz+c=0$ حلّان مترافقان: $z=\frac{-b\pm\ii\sqrt{-\Delta}}{2a}$.}
+\begin{itemize}
+\item $\ii z+4=0$ معناه $z=\frac{-4}{\ii}=-4\times(-\ii)=4\ii$ \ (لأن $\frac1{\ii}=-\ii$).
+\item $z^2-4z+16=0$: \ $\Delta=16-64=-48=\left(4\ii\sqrt3\right)^2$، ومنه $z=\frac{4\pm4\ii\sqrt3}{2}=2\pm2\ii\sqrt3$.
+\end{itemize}
+$S=\{4\ii\ ;\ 2-2\ii\sqrt3\ ;\ 2+2\ii\sqrt3\}$.
+\fakh{من الأخطاء الشائعة كتابة $\frac{-4}{\ii}=-4\ii$. للتحقق عوّض: $\ii(4\ii)+4=-4+4=0$.}
+
+\khatwa{الجزء الثاني — 1) أ) الأشكال المثلثية}\nuqta{0.25\times 3}
+\begin{itemize}
+\item $z_B=\ii\times4=4\ii=4\left(\cos\frac\pi2+\ii\sin\frac\pi2\right)$.
+\item $z_C=2-2\ii\sqrt3$: \ $\abs{z_C}=\sqrt{4+12}=4$، و $\cos\theta=\frac24=\frac12$ و $\sin\theta=\frac{-2\sqrt3}{4}=-\frac{\sqrt3}2$، فـ $\theta=-\frac\pi3$: \ $z_C=4\left(\cos(-\frac\pi3)+\ii\sin(-\frac\pi3)\right)$.
+\item $z_D=-\ii z_C$. لكن $-\ii=\cos(-\frac\pi2)+\ii\sin(-\frac\pi2)$، وعمدة الجداء مجموع العمدتين: $\arg z_D=-\frac\pi3-\frac\pi2=-\frac{5\pi}6$، وهي تساوي $\frac{7\pi}6$ بترديد $2\pi$:
+\ $z_D=4\left(\cos\frac{7\pi}6+\ii\sin\frac{7\pi}6\right)$.
+\end{itemize}
+\limadha{لم نحسب $z_D$ جبريًا قبل كتابة شكله المثلثي، لأن ضرب الشكلين المثلثيين أسرع: الطويلة جداء الطويلتين، والعمدة مجموع العمدتين. وسنحتاج الشكل الجبري لاحقًا: $z_D=-\ii(2-2\ii\sqrt3)=-2\ii+2\ii^2\sqrt3=-2\sqrt3-2\ii$.}
+
+\khatwa{ب) التعليم والدائرة}\nuqta{0.25+0.25}
+\begin{minipage}[c]{0.55\linewidth}
+$\abs{z_A}=\abs{z_B}=\abs{z_C}=\abs{z_D}=4$، أي $OA=OB=OC=OD=4$: النقط الأربع تنتمي إلى الدائرة التي مركزها $O$ ونصف قطرها $4$.
+\par\smallskip\textbf{نصيحة للتعليم:} علّم $C$ بتقاطع الدائرة مع المستقيم $x=2$ (لأن $\Re(z_C)=2$)، و $D$ بتقاطعها مع المستقيم $y=-2$، فتكون الدقة أكبر بلا حاجة إلى قيم تقريبية.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.4\linewidth}
+\begin{shakl}
+\begin{tikzpicture}[scale=0.48]
+\draw[ramiGray!30,step=1] (-4.6,-4.6) grid (4.6,4.6);
+\draw[->] (-4.8,0)--(4.9,0) node[below] {\scriptsize$x$};
+\draw[->] (0,-4.8)--(0,4.9) node[left] {\scriptsize$y$};
+\draw[ramiTeal,line width=1pt] (0,0) circle (4);
+\coordinate (A) at (4,0); \coordinate (B) at (0,4); \coordinate (C) at (2,-3.464); \coordinate (D) at (-3.464,-2);
+\draw[ramiNavy,line width=1.1pt,fill=ramiGold!15] (A)--(B)--(D)--(C)--cycle;
+\draw[ramiRed,dashed] (A)--(D); \draw[ramiRed,dashed] (B)--(C);
+\foreach \p/\n/\pos in {A/A/right,B/B/above right,C/C/below right,D/D/left}{\fill (\p) circle (3pt) node[\pos] {$\n$};}
+\fill (0.634,-0.366) circle (2.5pt) node[below] {\scriptsize$G$};
+\node[below left] at (0,0) {\scriptsize$O$};
+\end{tikzpicture}
+\end{shakl}
+\end{minipage}
+
+\khatwa{2 — أ) $z_D-z_B=\sqrt3(z_C-z_A)$ والتوازي}\nuqta{0.25+0.25}
+$z_D-z_B=-2\sqrt3-2\ii-4\ii=-2\sqrt3-6\ii$، \quad و \quad $\sqrt3(z_C-z_A)=\sqrt3(-2-2\ii\sqrt3)=-2\sqrt3-6\ii$. \ \checkmark
+\par إذن $\vect{BD}=\sqrt3\,\vect{AC}$: الشعاعان مرتبطان خطيًا، فالمستقيمان $(BD)$ و $(AC)$ متوازيان.
+\tadhkir{$\vect{MN}$ لاحقته $z_N-z_M$. وإذا كان $z_{\vect{w}}=k\,z_{\vect{w'}}$ مع $k\in\R^*$ فالشعاعان مرتبطان خطيًا.}
+
+\khatwa{ب) $\abs{z_B-z_A}=\abs{z_D-z_C}$}\nuqta{0.25}
+$\abs{z_B-z_A}=\abs{-4+4\ii}=\sqrt{32}=4\sqrt2$، \quad و \quad $z_D-z_C=(-2\sqrt3-2)+\ii(2\sqrt3-2)$، ومنه:
+\[\abs{z_D-z_C}^2=(2\sqrt3+2)^2+(2\sqrt3-2)^2=2\left[(2\sqrt3)^2+2^2\right]=32,\quad\text{أي}\quad \abs{z_D-z_C}=4\sqrt2.\]
+\limadha{استعملنا المتطابقة $(a+b)^2+(a-b)^2=2(a^2+b^2)$ لتجنّب نشر مربعين فيهما جذور.}
+
+\khatwa{جـ) طبيعة الرباعي $ABDC$ ولاحقة $G$}\nuqta{0.25+0.25}
+$(BD)\parallel(AC)$ مع $BD=\sqrt3\,AC\ne AC$، فالرباعي $ABDC$ شبه منحرف قاعدتاه $[AC]$ و $[BD]$ وليس متوازي أضلاع. وساقاه متساويتان: $AB=CD=4\sqrt2$. إذن \textbf{$ABDC$ شبه منحرف متساوي الساقين}.
+\par لاحقة $G$، مرجح الجملة $\{(A,1),(B,1),(D,1),(C,1)\}$:
+\[z_G=\frac{z_A+z_B+z_C+z_D}{4}=\frac{(4+2-2\sqrt3)+\ii(4-2\sqrt3-2)}{4}=\frac{3-\sqrt3}{2}+\ii\,\frac{1-\sqrt3}{2}.\]
+\tariqaukhra{لإثبات تساوي الساقين دون حساب: شبه المنحرف المحاط بدائرة (رؤوسه الأربعة على دائرة واحدة، كما بيّنا في 1 ب) يكون دائمًا متساوي الساقين.}
+\fakh{في الفيزياء، مركز ثقل صفيحة شبه منحرفة لا يطابق دائمًا مرجح رؤوسها الأربعة. لكن سلّم التنقيط الرسمي يقبل صراحةً «لاحقة مرجح الجملة بمعاملات متساوية»، وهو المقصود في الباك.}
+
+\khatwa{3) $z_D-z_A=\ii(z_B-z_C)$ وقيم $n$}\nuqta{0.25+0.25}
+$z_D-z_A=-4-2\sqrt3-2\ii$، \quad و \quad $\ii(z_B-z_C)=\ii\left(-2+(4+2\sqrt3)\ii\right)=-(4+2\sqrt3)-2\ii$. \ \checkmark
+\par إذن $\dfrac{z_D-z_A}{z_B-z_C}=\ii$، ومنه $\left(\dfrac{z_D-z_A}{z_B-z_C}\right)^n=\ii^n=\cos\frac{n\pi}2+\ii\sin\frac{n\pi}2$.
+\par هذا العدد حقيقي إذا وفقط إذا كان $\sin\frac{n\pi}{2}=0$، أي $\frac{n\pi}{2}=k\pi$، أي $\boxed{n=2k\ ,\ k\in\N}$: الأعداد الطبيعية الزوجية.
+\tadhkir{قوى $\ii$ دورية بدور 4: \ $\ii^0=1$ ، $\ii^1=\ii$ ، $\ii^2=-1$ ، $\ii^3=-\ii$. فالقوى الزوجية حقيقية $(\pm1)$، والفردية تخيلية صرفة $(\pm\ii)$.}
+\tahaqquq{التفسير الهندسي: $\frac{z_D-z_A}{z_B-z_C}=\ii$ يعني $AD=CB$ و $(AD)\perp(CB)$: قطرا شبه المنحرف متساويان (وهذه خاصية كل شبه منحرف متساوي الساقين)، وهما هنا متعامدان أيضًا. وهذا ظاهر في الشكل.}
+
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- bac26s2e2
+\begin{exercice}[][التمرين الثاني: الأعداد المركبة]
+{\small\color{ramiGray}\textbf{المصدر:} علوم تجريبية — نص التمرين الثاني (04 نقاط)}\par\smallskip
+1) نعتبر في المجموعة $\CC$ المعادلة ذات المجهول $z$: \ $(E):\ z^2+\alpha z+4=0$، حيث $\alpha$ عدد حقيقي.
+\par أ) احسب $\left(-1+\ii\sqrt3\right)^2$، ثم استنتج الجذرين التربيعيين للعدد $-2-2\ii\sqrt3$.
+\par ب) عيّن $\alpha$ حتى يكون العدد المركب $-1+\ii\sqrt3$ حلًّا للمعادلة $(E)$، ثم استنتج حلّها الآخر.
+\par 2) نعتبر الأعداد المركبة: $z_1=-1+\ii\sqrt3$ ، $z_2=-1-\ii\sqrt3$ و $z_3=\sqrt2\,(1-\ii)$.
+\par أ) اكتب كلًّا من $z_1$ و $z_2$ و $z_3$ على الشكل المثلثي. \quad \par
+ب) استنتج الشكل المثلثي للعدد المركب $L=\dfrac{z_1\times z_3}{z_2}$.
+\par جـ) اكتب $L$ على الشكل الجبري، ثم استنتج القيمة المضبوطة لكلٍّ من $\cos\frac{13\pi}{12}$ و $\sin\frac{13\pi}{12}$.
+\begin{solution}
+\khatwa{1 — أ) المربع والجذران التربيعيان}\nuqta{0.25+0.25\times 2}
+$\left(-1+\ii\sqrt3\right)^2=1-2\ii\sqrt3+\ii^2\times3=-2-2\ii\sqrt3$.
+\par إذن الجذران التربيعيان للعدد $-2-2\ii\sqrt3$ هما $-1+\ii\sqrt3$ و $1-\ii\sqrt3$.
+\tadhkir{إذا كان $w^2=Z$ فإن للعدد $Z\neq0$ جذرين تربيعيين بالضبط، هما $w$ و $-w$.}
+
+\khatwa{ب) قيمة $\alpha$ والحل الآخر}\nuqta{0.25\times 2}
+نعوّض $z=-1+\ii\sqrt3$ في $(E)$ مستعملين نتيجة السؤال أ:
+\[(-2-2\ii\sqrt3)+\alpha(-1+\ii\sqrt3)+4=0\iff(2-\alpha)+\ii\sqrt3\,(\alpha-2)=0.\]
+عدد مركب معدوم معناه أن جزأيه الحقيقي والتخيلي معدومان، ومنه $\boxed{\alpha=2}$.
+\par للمعادلة $z^2+2z+4=0$ معاملات حقيقية، فحلّاها مترافقان: الحل الآخر هو $\overline{-1+\ii\sqrt3}=-1-\ii\sqrt3$.
+\tariqaukhra{جداء الحلين $z'z''=\frac ca=4$، ومنه $z''=\frac{4}{-1+\ii\sqrt3}=\frac{4(-1-\ii\sqrt3)}{1+3}=-1-\ii\sqrt3$. أو بالمجموع: $z'+z''=-\frac ba=-2$.}
+\limadha{السؤال ينصّ على «استنتج»، أي أن الحل الآخر يُستخرج من الأول دون حلّ المعادلة من جديد. أسرع الطرق: المرافق، أو الجداء، أو المجموع.}
+
+\khatwa{2 — أ) الأشكال المثلثية}\nuqta{0.5+0.25+0.5}
+\begin{itemize}
+\item $\abs{z_1}=\sqrt{1+3}=2$، و $\cos\theta_1=-\frac12$ و $\sin\theta_1=\frac{\sqrt3}2$، فـ $\theta_1=\frac{2\pi}3$: \ $z_1=2\left(\cos\frac{2\pi}3+\ii\sin\frac{2\pi}3\right)$.
+\item $z_2=\overline{z_1}$، ومنه: \ $z_2=2\left(\cos(-\frac{2\pi}3)+\ii\sin(-\frac{2\pi}3)\right)$.
+\item $\abs{z_3}=\sqrt2\times\sqrt2=2$، و $\arg(1-\ii)=-\frac\pi4$: \ $z_3=2\left(\cos(-\frac\pi4)+\ii\sin(-\frac\pi4)\right)$.
+\end{itemize}
+
+\khatwa{ب) الشكل المثلثي لـ $L$}\nuqta{0.5}
+\[\abs L=\frac{2\times2}{2}=2,\qquad \arg L=\frac{2\pi}3-\frac\pi4-\left(-\frac{2\pi}3\right)=\frac{4\pi}{3}-\frac\pi4=\frac{16\pi-3\pi}{12}=\frac{13\pi}{12}.\]
+إذن $L=2\left(\cos\frac{13\pi}{12}+\ii\sin\frac{13\pi}{12}\right)$.
+\tadhkir{$\arg(z\,z')=\arg z+\arg z'$ و $\arg\frac{z}{z'}=\arg z-\arg z'$ (بترديد $2\pi$)، ومنه $\arg\frac{z_1z_3}{z_2}=\arg z_1+\arg z_3-\arg z_2$.}
+
+\khatwa{جـ) الشكل الجبري والقيم المضبوطة}\nuqta{0.5+0.25\times 2}
+$z_1z_3=\sqrt2(-1+\ii\sqrt3)(1-\ii)=\sqrt2\left[(\sqrt3-1)+\ii(\sqrt3+1)\right]$. نضرب البسط والمقام في $\overline{z_2}=-1+\ii\sqrt3$، مع $\abs{z_2}^2=4$:
+\[\begin{aligned}
+L&=\frac{\sqrt2\left[(\sqrt3-1)+\ii(\sqrt3+1)\right](-1+\ii\sqrt3)}{4}\\
+&=\frac{\sqrt2\left[(-2-2\sqrt3)+\ii(2-2\sqrt3)\right]}{4}
+=\frac{-\sqrt2-\sqrt6}{2}+\ii\,\frac{\sqrt2-\sqrt6}{2}.
+\end{aligned}\]
+بالمطابقة مع الشكل المثلثي $(\abs L=2)$:\ 
+\[\cos\frac{13\pi}{12}=\frac{-\sqrt2-\sqrt6}{4}\ ,\qquad \sin\frac{13\pi}{12}=\frac{\sqrt2-\sqrt6}{4}.\]
+\tahaqquq{$\frac{13\pi}{12}=\pi+\frac\pi{12}$ زاوية في الربع الثالث، فجيبها وجيب تمامها سالبان. وفعلًا: $\frac{-\sqrt2-\sqrt6}4\approx-0.966$ و $\frac{\sqrt2-\sqrt6}4\approx-0.259$. \checkmark}
+\tariqaukhra{يمكن تجنّب القسمة بملاحظة أن $\frac{z_1}{z_2}=\frac{z_1}{\overline{z_1}}=\frac{z_1^2}{\abs{z_1}^2}=\frac{-2-2\ii\sqrt3}{4}$ (من السؤال 1 أ)، ثم ضربه في $z_3$ مباشرةً.}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- DZSE09
+\begin{exercice}[][معادلة مركبة وسيطية ومرجح وتشابه]
+{\small\color{ramiGray}\textbf{الامتحان:} بكالوريا الجزائر، دورة جوان 2013، الموضوع 1؛ 2013؛ التمرين 3}\par\smallskip
+\begin{enumerate}
+\item حل في $\CC$ المعادلة $z^2-4(\cos\alpha)z+4=0$ حيث $\alpha\in\R$.
+\item عند $\alpha=\pi/3$ نرمز للحلين بـ$z_1,z_2$؛ \par
+بين أن $(z_1/z_2)^{2013}=1$.
+\item نعتبر $A,B,C$ ذات اللواحق $z_A=1+i\sqrt3,z_B=1-i\sqrt3,z_C=4+i\sqrt3$.
+\begin{enumerate}
+\item أنشئ النقط الثلاث.
+\item اكتب $(z_C-z_A)/(z_B-z_A)$ بالشكل الجبري، واستنتج أن $C$ صورة $B$ بتشابه مباشر مركزه $A$، وحدد نسبته وزاويته.
+\item عين لاحقة مرجح $G$ للجملة $\{(A;1),(B;-1),(C;2)\}$ ثم أنشئه.
+\item احسب لاحقة $D$ بحيث $ABDG$ متوازي أضلاع.
+\end{enumerate}
+\end{enumerate}
+\begin{solution}
+\tadhkir{لاحقة المرجح هي مجموع اللواحق الموزونة على مجموع الأوزان؛ وترتيب رؤوس متوازي الأضلاع يحدد القطريْن.}
+\begin{enumerate}
+\item نحلل $z^2-4\cos\alpha\,z+4=(z-2e^{i\alpha})(z-2e^{-i\alpha})$. الحلان $2e^{i\alpha},2e^{-i\alpha}$، وقد يتطابقان إذا $\sin\alpha=0$.
+\item باختيار $z_1=2e^{i\pi/3},z_2=2e^{-i\pi/3}$ يكون الخارج $e^{2i\pi/3}$، وقوته $e^{1342i\pi}=1$ لأن $2013$ مضاعف لـ$3$. تبديل الحلين لا يغير النتيجة.
+\item النقط إحداثياتها $A(1,\sqrt3)$ و$B(1,-\sqrt3)$ و$C(4,\sqrt3)$، فتحدد بالقراءة على المحورين.
+ثم
+\[
+\frac{z_C-z_A}{z_B-z_A}=\frac3{-2i\sqrt3}=i\frac{\sqrt3}2.
+\]
+نسبة التشابه $\sqrt3/2$ وزاويته $\pi/2$ بترديد $2\pi$.
+مجموع الأوزان $2$، ومنه $z_G=(z_A-z_B+2z_C)/2=4+2i\sqrt3$؛ نضع $G$ عند $(4,2\sqrt3)$.
+في الرباعي المرتب $A,B,D,G$ يتساوى منتصفا القطرين $[AD],[BG]$، لذا $z_A+z_D=z_B+z_G$، فيكون $z_D=4$.
+\end{enumerate}
+\limadha{التحليل الأسي يعالج جميع قيم الوسيط مرة واحدة؛ نسبة اللواحق تعطي معامل التشابه مباشرة.}
+\tariqaukhra{بالمميز $\Delta=-16\sin^2\alpha$ نجد $z=2\cos\alpha\pm2i\sin\alpha$ كمجموعة حلول.}
+\fakh{الأوزان السالبة مقبولة ما دام مجموعها غير معدوم. ولا تستعمل صيغة متوازي الأضلاع دون مراعاة ترتيب $ABDG$.}
+\tahaqquq{$z_A+z_D=5+i\sqrt3=z_B+z_G$، فيتطابق منتصفا القطرين.}
+
+إنشاء النقط والمرجح من الإحداثيات المحسوبة:
+\begin{shakl}
+\begin{tikzpicture}[scale=0.7]
+\draw[->](-1,0)--(7,0)node[right]{$x$};
+\draw[->](0,-4)--(0,5)node[above]{$y$};
+\coordinate (A) at (1.00000000,1.73205081);\fill (A) circle (2pt) node[above right]{$A$};
+\coordinate (B) at (1.00000000,-1.73205081);\fill (B) circle (2pt) node[above right]{$B$};
+\coordinate (C) at (4.00000000,1.73205081);\fill (C) circle (2pt) node[above right]{$C$};
+\coordinate (G) at (4.00000000,3.46410162);\fill (G) circle (2pt) node[above right]{$G$};
+\coordinate (D) at (4.00000000,0.00000000);\fill (D) circle (2pt) node[above right]{$D$};
+\draw[ramiBlue] (A)--(B);
+\draw[ramiBlue] (A)--(C);
+\draw[ramiBlue] (A)--(B)--(D)--(G)--(A);
+\end{tikzpicture}
+\end{shakl}
+
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- DZM15
+\begin{exercice}[][معادلة مركبة وقيم مثلثية دقيقة]
+{\small\color{ramiGray}\textbf{الامتحان:} بكالوريا الجزائر 2023 — الموضوع الثاني؛ 2023؛ التمرين 2}\par\smallskip
+\begin{enumerate}
+\item حل في $\CC$ المعادلة $(\overline z-1+i\sqrt3)(z^2-2\sqrt2z+4)=0$.
+\item في المستوى المركب المنسوب إلى معلم متعامد متجانس نعتبر $z_A=\sqrt2(1+i),z_B=\overline{z_A},z_C=1+i\sqrt3$.
+\par
+أ) اكتبها على الشكل المثلثي.
+\par
+ب) استنتج أن $A,B,C$ على دائرة واحدة، وعين مركزها ونصف قطرها.
+\item نضع $K=\frac{z_C}{2z_A}$.
+\par
+أ) احسب طويلته وعمدة له ثم اكتب شكله الجبري.
+\par
+ب) استنتج القيم المضبوطة لـ$\cos(\pi/12),\sin(\pi/12)$.
+\item لكل $n\in\N$ نضع $L_n=z_A^n+z_B^n$. \par
+أثبت أن $L_n$ حقيقي.
+\end{enumerate}
+\begin{solution}
+\tadhkir{في جداء مركبين معدوم أحد العاملين معدوم. عمدة خارج القسمة فرق العمدتين، وطويلته خارج الطويلتين.}
+\limadha{الأشكال المثلثية تجعل القسمة سهلة؛ ومقارنتها بالشكل الجبري تعطي قيما مثلثية دون تقريب.}
+\par\smallskip
+\textbf{1)} العامل الأول يساوي صفرا عندما $\overline z=1-i\sqrt3$، أي $z=1+i\sqrt3$.
+للعامل الثاني $\Delta=(2\sqrt2)^2-16=-8=(2i\sqrt2)^2$، فتكون جذراه
+\[z=\frac{2\sqrt2\pm2i\sqrt2}{2}=\sqrt2(1\pm i).\]
+إذن مجموعة الحلول $\{1+i\sqrt3,\sqrt2(1+i),\sqrt2(1-i)\}$.
+\par\textbf{2 أ)} الطويلات جميعها $2$، والعمد حسب إشارات الإحداثيات:
+\[z_A=2(\cos\tfrac\pi4+i\sin\tfrac\pi4),\quad
+z_B=2(\cos(-\tfrac\pi4)+i\sin(-\tfrac\pi4)),\quad
+z_C=2(\cos\tfrac\pi3+i\sin\tfrac\pi3).\]
+\textbf{2 ب)} $OA=OB=OC=2$؛ الدائرة مركزها $O$ ونصف قطرها $2$.
+\par\textbf{3 أ)} $|K|=2/(2\times2)=1/2$، وعمدة له $\pi/3-\pi/4=\pi/12$.
+بضرب البسط والمقام في $1-i$:
+\[K=\frac{(1+i\sqrt3)(1-i)}{4\sqrt2}
+=\frac{1+\sqrt3}{4\sqrt2}+i\frac{\sqrt3-1}{4\sqrt2}
+=\frac{\sqrt6+\sqrt2}{8}+i\frac{\sqrt6-\sqrt2}{8}.\]
+\textbf{3 ب)} من $K=\frac12(\cos\frac\pi{12}+i\sin\frac\pi{12})$ ومساواة الجزأين:
+\[\cos\frac\pi{12}=\frac{\sqrt6+\sqrt2}{4},\qquad
+\sin\frac\pi{12}=\frac{\sqrt6-\sqrt2}{4}.\]
+\par\textbf{4)} بما أن $z_B=\overline{z_A}$ فإن $z_B^n=\overline{z_A^n}$، لذلك
+$L_n=z_A^n+\overline{z_A^n}=2\operatorname{Re}(z_A^n)\in\R$ لكل $n$.
+\tariqaukhra{بصيغة ديموافر $L_n=2^n(e^{in\pi/4}+e^{-in\pi/4})=2^{n+1}\cos(n\pi/4)$، وهي صيغة حقيقية تعطي أيضا الحد العام. وللقيم المثلثية يمكن استعمال فرق الزاويتين $\pi/3-\pi/4$.}
+\fakh{معادلة العامل الأول تحتوي $\overline z$ لا $z$، لذا يجب أخذ المرافق في النهاية. وفي $K$ يوجد العامل الحقيقي $2$ في المقام فينصف الطويلة.}
+\tahaqquq{مجموع مربعي القيم المثلثية يساوي $1$؛ $L_0=2$ و$L_1=2\sqrt2$، كما أن $|K|^2=((\sqrt6+\sqrt2)^2+(\sqrt6-\sqrt2)^2)/64=1/4$.}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- DZ95C2
+\begin{exercice}[][الجزائر 1995: كثير حدود ومثلث قائم]
+{\small\color{ramiGray}\textbf{النوع:} بكالوريا جزائرية · جوان 1995 · ت2}\par\smallskip
+نعتبر
+\[t(z)=z^3-(3+\ii)z^2+(4+\ii)z+2\ii-4.\]
+\begin{enumerate}
+\item احسب $t(2)$ وأوجد كثير الحدود $P$ الذي يحقق $t(z)=(z-2)P(z)$.
+\item حل $t(z)=0$ في $\CC$.
+\item في مستوٍ متعامد ومتجانس، لتكن $A,B,C$ صور الحلول. ما طبيعة المثلث $ABC$؟
+\end{enumerate}
+\begin{solution}
+\vstep{تذكير ولماذا نبدأ بـ $2$؟}
+إذا كان $t(a)=0$، فإن $(z-a)$ عامل في $t$. السؤال الأول يوجّهنا إلى جذر يختزل معادلة الدرجة الثالثة إلى الثانية.
+\vstep{1) التحليل}
+\[t(2)=8-4(3+\ii)+2(4+\ii)+2\ii-4=0.\]
+بقسمة كثير الحدود أو بالمطابقة نجد:
+\[P(z)=z^2-(1+\ii)z+2-\ii.\]
+\vstep{2) جذرا المعادلة الثانية}
+\[\Delta=(1+\ii)^2-4(2-\ii)=-8+6\ii=(1+3\ii)^2.\]
+إذن:
+\[z=\frac{1+\ii\pm(1+3\ii)}2\quad\Longrightarrow\quad z=1+2\ii\ \text{أو}\ z=-\ii.\]
+مجموعة حلول المعادلة الأصلية هي $\{2,1+2\ii,-\ii\}$، ونأخذ $z_A=2$، $z_B=1+2\ii$، $z_C=-\ii$.
+\vstep{3) الأطوال والزاوية القائمة}
+\[AB=|-1+2\ii|=\sqrt5,\quad AC=|-2-\ii|=\sqrt5,\quad BC=|-1-3\ii|=\sqrt{10}.\]
+لدينا $AB=AC$ و$AB^2+AC^2=BC^2$، لذلك المثلث قائم ومتساوي الساقين عند $A$.
+\vstep{بديلان مفيدان للتحقّق الهندسي}
+بالإحداثيات، $\vect{AB}=(-1,2)$ و$\vect{AC}=(-2,-1)$؛ جداؤهما السلمي $2-2=0$.
+وبالأعداد المركبة:
+\[\frac{z_B-z_A}{z_C-z_A}=\frac{-1+2\ii}{-2-\ii}=-\ii.\]
+النسبة ذات طويلة $1$ وعمدة $-\pi/2$، فتثبت تساوي الطولين وتعامد الاتجاهين.
+\fakh{لا نقول $\sqrt{-8+6\ii}=\sqrt{-8}+\sqrt{6\ii}$. الجذران التربيعيان متقابلان، وقد تحققنا بالتربيع من $\pm(1+3\ii)$.}
+\vstep{تحقّق}
+$(z-2)(z-(1+2\ii))(z+\ii)$ يعيد كثير الحدود المعطى. تسمية صور الجذور لا تغيّر طبيعة المثلث، لكنها تغيّر اسم الرأس القائم.
+
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- DZSE19
+\begin{exercice}[][الجزائر 1996: زاوية خمسة أجزاء من اثني عشر وقوى حقيقية]
+{\small\color{ramiGray}\textbf{الامتحان:} بكالوريا الجزائر، دورة جوان 1996، علوم الطبيعة والحياة (نظام قديم)؛ 1996؛ التمرين 1}\par\smallskip
+ليكن $z=\dfrac{\sqrt3+i}{1-i}$.
+\begin{enumerate}
+\item احسب معيار $z$ وحجة له.
+\item اكتب $z$ بالشكل الجبري.
+\item استنتج $\cos\frac{5\pi}{12}$ و$\sin\frac{5\pi}{12}$.
+\item عين الأعداد الطبيعية $n$ حتى يكون $(z/\sqrt2)^n$ عددًا حقيقيًا.
+\end{enumerate}
+\begin{solution}
+\tadhkir{معيار خارج عددين مركبين هو خارج المعيارين، وحجته فرق الحجتين بترديد $2\pi$. عدد معياره $1$ يكون حقيقيًا إذا كانت حجته مضاعفًا صحيحًا لـ$\pi$.}
+\begin{enumerate}
+\item $|\sqrt3+i|=2$ و$|1-i|=\sqrt2$، فيكون $|z|=\sqrt2$. حجة البسط $\pi/6$ وحجة المقام $-\pi/4$؛ لذا حجة $z$ هي $\pi/6+\pi/4=5\pi/12$ بترديد $2\pi$. إذن $z=\sqrt2e^{5i\pi/12}$.
+\item نضرب البسط والمقام في $1+i$:
+\[
+z=\frac{(\sqrt3+i)(1+i)}{(1-i)(1+i)}=\frac{\sqrt3-1}{2}+i\frac{\sqrt3+1}{2}.
+\]
+\item بمطابقة الجزأين الحقيقي والتخيلي مع الشكل المثلثي:
+\[
+\cos\frac{5\pi}{12}=\frac{\sqrt3-1}{2\sqrt2}=\frac{\sqrt6-\sqrt2}{4},\qquad
+\sin\frac{5\pi}{12}=\frac{\sqrt3+1}{2\sqrt2}=\frac{\sqrt6+\sqrt2}{4}.
+\]
+\item $z/\sqrt2=e^{5i\pi/12}$، وقوته $e^{5ni\pi/12}$ حقيقية إذا وفقط إذا $5n\pi/12=k\pi$ لعدد $k\in\Z$. أي $12\mid5n$. لأن $\gcd(5,12)=1$، فإن $12\mid n$؛ والحلول $n=12m$ حيث $m\in\N$، ومنها $0$. ولـ$n=12m$ قيمة القوة $(-1)^m$، فيجوز أن تكون موجبة أو سالبة.
+\end{enumerate}
+\limadha{المعيار والحجة أبسط قبل التوسيع، أما الشكل الجبري فيكشف القيم المثلثية المطلوبة بدقة.}
+\tariqaukhra{يمكن الحصول على القيم المثلثية من صيغ جمع الزاويتين $\pi/4+\pi/6$ ثم استعمال صيغة دو موافر للقوى.}
+\fakh{«عدد حقيقي» لا يعني «حقيقي موجب»: نطلب الحجة مضاعفًا لـ$\pi$ لا لـ$2\pi$، وإلا لفقدنا $n=12$ مثلًا. لا توجد هنا قوى ناطقة لقواعد سالبة؛ الأسس أعداد طبيعية صحيحة.}
+\tahaqquq{مربع المعيار الجبري هو $[(\sqrt3-1)^2+(\sqrt3+1)^2]/4=2$؛ وعند $n=12$ تكون القوة $e^{5i\pi}=-1$.}
+
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

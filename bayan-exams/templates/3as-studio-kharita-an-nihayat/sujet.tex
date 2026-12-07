@@ -1,0 +1,536 @@
+\documentclass[10pt,a4paper,landscape]{article}
+
+\usepackage[landscape,margin=0.6cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[most]{tcolorbox}
+
+\providecommand\UseMathForPositioningText{}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\setotherlanguage{english}
+\setmainfont{Amiri}
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.00]{Amiri}
+
+\definecolor{ink}{HTML}{112A42}
+\definecolor{lineA}{HTML}{17649A}
+\definecolor{lineB}{HTML}{A44C23}
+\definecolor{lineC}{HTML}{20785A}
+\definecolor{lineD}{HTML}{713F94}
+\definecolor{lineE}{HTML}{A63D63}
+\definecolor{lineF}{HTML}{2B7080}
+\definecolor{lightA}{HTML}{EAF4FB}
+\definecolor{lightB}{HTML}{FFF0E5}
+\definecolor{lightC}{HTML}{E9F6EF}
+\definecolor{lightD}{HTML}{F3ECF9}
+\definecolor{lightE}{HTML}{FCECF2}
+\definecolor{lightF}{HTML}{E8F4F5}
+\definecolor{sun}{HTML}{FFE08A}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\fboxsep}{5pt}
+
+\newif\ifpractice
+\practicefalse
+
+% الفراغات لها عرض ثابت في نسختي الخريطة.
+\newcommand{\Slot}[3]{%
+  \makebox[#2][c]{%
+    \ifpractice
+      \underline{\makebox[#2][c]{\textbf{#1}\ \ldots}}%
+    \else
+      #3%
+    \fi
+  }%
+}
+
+\newcommand{\MSlot}[3]{%
+  \text{\Slot{#1}{#2}{\ensuremath{#3}}}%
+}
+
+% سطر رياضي مستقل ومتوسط داخل عقدة الخريطة.
+\newcommand{\MathLine}[1]{%
+  \par\noindent
+  \hbox to \linewidth{\hfil$\displaystyle #1$\hfil}%
+  \par
+}
+
+% خريطة واحدة تُستعمل مرتين؛ تتغير محتويات الفراغات فقط.
+\newcommand{\MindMap}{%
+\begin{tikzpicture}[
+  x=1cm,
+  y=1cm,
+  >=Stealth,
+  line cap=round,
+  line join=round
+]
+  \path[use as bounding box] (0,0) rectangle (28.4,14.10);
+
+  % المسارات من المركز إلى الفروع.
+  \draw[lineA,line width=1.15pt,->] (9.70,7.44) -- (9.25,7.70);
+  \draw[lineB,line width=1.15pt,->] (14.20,7.56) -- (14.20,7.70);
+  \draw[lineC,line width=1.15pt,->] (18.70,7.44) -- (19.15,7.70);
+
+  \draw[lineD,line width=1.15pt,->] (9.70,7.16) -- (9.25,6.90);
+  \draw[lineE,line width=1.15pt,->] (14.20,7.04) -- (14.20,6.90);
+  \draw[lineF,line width=1.15pt,->] (18.70,7.16) -- (19.15,6.90);
+
+  % رابطان متقطعان في المساحتين الفارغتين بين الصفين.
+  \draw[lineD,dashed,line width=0.8pt,->] (4.25,7.70) -- (4.25,6.90);
+  \node[
+    anchor=west,fill=white,inner sep=2pt,
+    font=\small,text=lineD
+  ] at (4.45,7.30) {\RL{النهاية تحدّد المقارب}};
+
+  \draw[lineF,dashed,line width=0.8pt,->] (24.10,7.70) -- (24.10,6.90);
+  \node[
+    anchor=east,fill=white,inner sep=2pt,
+    font=\small,text=lineF
+  ] at (23.90,7.30) {\RL{الحصر يضبط الخطأ}};
+
+  % المركز.
+  \path[fill=ink,rounded corners=3pt]
+    (9.70,7.04) rectangle (18.70,7.56);
+  \node[
+    text=white,font=\small\bfseries,inner sep=0pt
+  ] at (14.20,7.30)
+    {\RL{من أين أبدأ؟ حدّد المجال، عوّض، اختر الأداة.}};
+
+  % ==========================================================
+  % 01: المرجعيات والعمليات والتركيب.
+  % ==========================================================
+  \path[fill=lightA,draw=lineA,line width=0.7pt,rounded corners=2pt]
+    (0.10,7.70) rectangle (9.25,13.95);
+  \path[fill=lineA]
+    (0.10,13.20) rectangle (9.25,13.95);
+
+  \node[
+    anchor=east,text=white,font=\small\bfseries,inner sep=0pt
+  ] at (8.98,13.57)
+    {\RL{01 \quad مرجعيات وعمليات وتركيب}};
+
+  % أيقونة: منحنى مرجعي متزايد.
+  \draw[white,opacity=0.75,line width=0.5pt]
+    (0.36,13.32) -- (1.65,13.32);
+  \draw[white,opacity=0.75,line width=0.5pt]
+    (0.40,13.28) -- (0.40,13.80);
+  \draw[white,line width=1pt]
+    (0.42,13.35)
+    .. controls (0.85,13.35) and (1.25,13.42) ..
+    (1.60,13.80);
+
+  \node[anchor=north east,inner sep=0pt]
+    at (8.98,13.05) {%
+    \begin{minipage}[t]{8.62cm}
+    \setRTL
+    \small
+    \setlength{\parskip}{0pt}
+
+    \RL{عند $x\to a$، ضمن مجال التعريف، من المرجعيات:}\par
+    \MathLine{x^n\to a^n,\qquad \sqrt{x}\to\sqrt a\quad(a\geq0)}
+    \RL{وعند اللانهاية نستعمل مثلاً:}\par
+    \MathLine{\lim_{x\to\pm\infty}\frac{1}{x}
+      =\MSlot{1}{0.75cm}{0}}
+    \RL{كذلك $e^x\to0$ عند $x\to-\infty$، و$e^x\to+\infty$ عند $x\to+\infty$.}\par
+    \RL{للنهايات المنتهية: نجمع ونضرب؛ ونقسم إذا كانت نهاية المقام غير صفرية.}\par
+    \RL{للتركيب، مع سلامة تعريف العبارات:}\par
+    \MathLine{g(x)\to\ell,\quad f(t)\to L\ (t\to\ell)
+      \ \Longrightarrow\ f(g(x))\to L}
+    \RL{إذا كانت $\ell$ حقيقية، يكفي قرب موضع الاقتراب:}\par
+    \MathLine{\MSlot{2}{1.75cm}{g(x)\ne\ell}
+      \quad\text{\RL{أو}}\quad f(\ell)=L}
+
+    \end{minipage}%
+  };
+
+  % ==========================================================
+  % 02: أشكال عدم التعيين.
+  % ==========================================================
+  \path[fill=lightB,draw=lineB,line width=0.7pt,rounded corners=2pt]
+    (9.62,7.70) rectangle (18.77,13.95);
+  \path[fill=lineB]
+    (9.62,13.20) rectangle (18.77,13.95);
+
+  \node[
+    anchor=east,text=white,font=\small\bfseries,inner sep=0pt
+  ] at (18.50,13.57)
+    {\RL{02 \quad ظهر شكل غير معيّن}};
+
+  % أيقونة: ثقب عند نقطة التقاء.
+  \draw[white,opacity=0.7,line width=0.5pt]
+    (9.90,13.32) -- (11.15,13.32);
+  \draw[white,line width=0.9pt]
+    (9.95,13.37) -- (11.08,13.77);
+  \draw[white,line width=0.9pt]
+    (9.95,13.76) -- (11.08,13.38);
+  \fill[lineB] (10.51,13.57) circle (2.2pt);
+  \draw[white,line width=0.8pt] (10.51,13.57) circle (2.2pt);
+
+  \node[anchor=north east,inner sep=0pt]
+    at (18.50,13.05) {%
+    \begin{minipage}[t]{8.62cm}
+    \setRTL
+    \small
+    \setlength{\parskip}{0pt}
+
+    \RL{إذا ظهر $0/0$: حلّل، ثم اختزل عاملاً غير منعدم قرب النقطة.}\par
+    \RL{في كسر كثيرَي حدود على شكل $\infty/\infty$، أبرز أعلى قوة.}\par
+    \RL{إذا ظهر $\infty-\infty$، جرّب توحيد المقام أو المرافق.}\par
+    \RL{إذا ظهر $0\cdot\infty$، جرّب كسرًا إذا كان المقلوب معرّفاً.}\par
+    \RL{مع جذر، مثال على الضرب في المرافق:}\par
+    \MathLine{
+      \frac{\sqrt{1+x}-1}{x}
+      =\MSlot{3}{3.05cm}{1/(\sqrt{1+x}+1)}
+    }
+    \RL{تُستعمل المساواة من أجل $x\geq-1$ و$x\ne0$.}\par
+    \RL{بعد إزالة الشكل غير المعيّن، أعد حساب النهاية.}\par
+
+    \end{minipage}%
+  };
+
+  % ==========================================================
+  % 03: الحصر والمقارنة.
+  % ==========================================================
+  \path[fill=lightC,draw=lineC,line width=0.7pt,rounded corners=2pt]
+    (19.15,7.70) rectangle (28.30,13.95);
+  \path[fill=lineC]
+    (19.15,13.20) rectangle (28.30,13.95);
+
+  \node[
+    anchor=east,text=white,font=\small\bfseries,inner sep=0pt
+  ] at (28.03,13.57)
+    {\RL{03 \quad حصر أو مقارنة}};
+
+  % أيقونة: حدّان يضيقان حول منحنى.
+  \draw[white,line width=0.8pt]
+    (19.43,13.77) -- (20.65,13.57);
+  \draw[white,line width=0.8pt]
+    (19.43,13.37) -- (20.65,13.57);
+  \draw[white,dashed,line width=0.8pt]
+    (19.43,13.57) -- (20.65,13.57);
+
+  \node[anchor=north east,inner sep=0pt]
+    at (28.03,13.05) {%
+    \begin{minipage}[t]{8.62cm}
+    \setRTL
+    \small
+    \setlength{\parskip}{0pt}
+
+    \RL{تحقّق أولاً من المتراجحات قرب موضع الاقتراب.}\par
+    \RL{إذا كانت $u\leq f\leq v$ والنهايتان متساويتين ومنتهيتين:}\par
+    \MathLine{\lim u=\lim v=L
+      \quad\Longrightarrow\quad
+      \lim f=\MSlot{4}{0.75cm}{L}}
+    \RL{لإثبات نهاية لا نهائية بالمقارنة:}\par
+    \MathLine{
+      f\geq u,\quad \lim u=+\infty
+      \quad\Longrightarrow\quad
+      \lim f=\MSlot{5}{0.90cm}{+\infty}
+    }
+    \MathLine{
+      f\leq v,\quad \lim v=-\infty
+      \quad\Longrightarrow\quad
+      \lim f=-\infty
+    }
+    \RL{يمكن أن تكون المقارنة أنسب من محاولة تبسيط العبارة.}\par
+
+    \end{minipage}%
+  };
+
+  % ==========================================================
+  % 04: المقاربات والوضع النسبي.
+  % ==========================================================
+  \path[fill=lightD,draw=lineD,line width=0.7pt,rounded corners=2pt]
+    (0.10,0.65) rectangle (9.25,6.90);
+  \path[fill=lineD]
+    (0.10,6.15) rectangle (9.25,6.90);
+
+  \node[
+    anchor=east,text=white,font=\small\bfseries,inner sep=0pt
+  ] at (8.98,6.52)
+    {\RL{04 \quad المقاربات والوضع النسبي}};
+
+  % أيقونة: منحنى يقترب من مستقيم متقطع.
+  \draw[white,dashed,line width=0.8pt]
+    (0.38,6.72) -- (1.65,6.72);
+  \draw[white,line width=1pt]
+    (0.40,6.25)
+    .. controls (0.70,6.38) and (1.05,6.62) ..
+    (1.60,6.67);
+
+  \node[anchor=north east,inner sep=0pt]
+    at (8.98,6.00) {%
+    \begin{minipage}[t]{8.62cm}
+    \setRTL
+    \small
+    \setlength{\parskip}{0pt}
+
+    \RL{إذا كانت إحدى النهايتين الجانبيتين عند $a$ لا نهائية، فالمقارب العمودي:}\par
+    \MathLine{\MSlot{6}{1.30cm}{x=a}}
+    \RL{إذا $f(x)\to L$ عند إحدى اللانهايتين و$L$ حقيقي، فالمقارب الأفقي:}\par
+    \MathLine{\MSlot{7}{1.30cm}{y=L}}
+    \RL{عند إحدى اللانهايتين، إذا كان $m,p$ حقيقيين و$m\ne0$:}\par
+    \MathLine{
+      f(x)-(mx+p)\to\MSlot{8}{0.75cm}{0}
+      \quad\Longrightarrow\quad y=mx+p
+    }
+    \RL{يمكن حساب $m=\lim f(x)/x$ ثم $p=\lim(f(x)-mx)$ إن وُجدتا منتهيتين.}\par
+    \RL{إذا $f(x)-(mx+p)>0$ فالمنحنى \Slot{9}{1.15cm}{فوق} المستقيم؛ وإذا كان الفرق سالباً فهو تحته.}\par
+
+    \end{minipage}%
+  };
+
+  % ==========================================================
+  % 05: الاستمرارية والقيم المتوسطة.
+  % ==========================================================
+  \path[fill=lightE,draw=lineE,line width=0.7pt,rounded corners=2pt]
+    (9.62,0.65) rectangle (18.77,6.90);
+  \path[fill=lineE]
+    (9.62,6.15) rectangle (18.77,6.90);
+
+  \node[
+    anchor=east,text=white,font=\small\bfseries,inner sep=0pt
+  ] at (18.50,6.52)
+    {\RL{05 \quad الاستمرارية ووجود حل}};
+
+  % أيقونة: منحنى مستمر يقطع مستوى أفقياً.
+  \draw[white,dashed,line width=0.8pt]
+    (9.90,6.48) -- (11.18,6.48);
+  \draw[white,line width=1pt]
+    (9.93,6.25)
+    .. controls (10.35,6.25) and (10.65,6.78) ..
+    (11.12,6.80);
+  \fill[white] (10.52,6.48) circle (1.5pt);
+
+  \node[anchor=north east,inner sep=0pt]
+    at (18.50,6.00) {%
+    \begin{minipage}[t]{8.62cm}
+    \setRTL
+    \small
+    \setlength{\parskip}{0pt}
+
+    \RL{الاستمرارية في $a$ تعني، ضمن مجال الدالة:}\par
+    \MathLine{
+      \lim_{x\to a}f(x)=\MSlot{10}{1.20cm}{f(a)}
+    }
+    \RL{عند طرف المجال نأخذ النهاية من الجهة المناسبة.}\par
+    \RL{إذا كانت $f$ \Slot{11}{1.45cm}{مستمرة} على $[a,b]$، وكان $k$ بين $f(a)$ و$f(b)$، فإن:}\par
+    \MathLine{
+      \exists\,\alpha\in[a,b]\quad\text{\RL{بحيث}}\quad f(\alpha)=k
+    }
+    \RL{هذه مبرهنة القيم المتوسطة: تثبت وجود حل.}\par
+    \RL{إذا كانت $f$ رتيبة \Slot{12}{1.10cm}{تماماً} على المجال، فالحل وحيد.}\par
+    \RL{الاستمرارية وحدها لا تضمن وحدانية الحل.}\par
+
+    \end{minipage}%
+  };
+
+  % ==========================================================
+  % 06: التنصيف.
+  % ==========================================================
+  \path[fill=lightF,draw=lineF,line width=0.7pt,rounded corners=2pt]
+    (19.15,0.65) rectangle (28.30,6.90);
+  \path[fill=lineF]
+    (19.15,6.15) rectangle (28.30,6.90);
+
+  \node[
+    anchor=east,text=white,font=\small\bfseries,inner sep=0pt
+  ] at (28.03,6.52)
+    {\RL{06 \quad أحصر الحل بالتنصيف}};
+
+  % أيقونة: مجال ومنتصفه.
+  \draw[white,line width=1pt] (19.45,6.50) -- (20.68,6.50);
+  \draw[white,line width=0.8pt] (19.45,6.38) -- (19.45,6.62);
+  \draw[white,line width=0.8pt] (20.06,6.34) -- (20.06,6.66);
+  \draw[white,line width=0.8pt] (20.68,6.38) -- (20.68,6.62);
+  \draw[white,line width=1.8pt] (19.45,6.31) -- (20.06,6.31);
+
+  \node[anchor=north east,inner sep=0pt]
+    at (28.03,6.00) {%
+    \begin{minipage}[t]{8.62cm}
+    \setRTL
+    \small
+    \setlength{\parskip}{0pt}
+
+    \RL{ضع $F=f-k$، وافترض استمراريتها على $[a,b]$.}\par
+    \RL{إذا انعدم أحد الطرفين فهو حل؛ وإلا نبدأ بشرط:}\par
+    \MathLine{F(a)F(b)<0}
+    \RL{احسب المنتصف:}\par
+    \MathLine{m=\MSlot{13}{1.80cm}{(a+b)/2}}
+    \RL{إذا $F(m)=0$ توقّف؛ وإلا احتفظ بنصف المجال ذي الإشارتين المتعاكستين.}\par
+    \RL{بعد $n$ خطوات، طول المجال المحفوظ:}\par
+    \MathLine{\MSlot{14}{2.10cm}{(b-a)/2^n}}
+    \RL{خطأ استعمال منتصفه تقريباً لأحد الحلول لا يتجاوز:}\par
+    \MathLine{\MSlot{15}{2.20cm}{(b-a)/2^{n+1}}}
+
+    \end{minipage}%
+  };
+
+\end{tikzpicture}%
+}
+
+\begin{document}
+
+% ============================================================
+% الصفحة الأولى.
+% ============================================================
+
+\noindent
+\colorbox{ink}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \color{white}
+    {\large\bfseries مترو النهايات}
+    \quad
+    {\color{sun}\bfseries ستة مسارات من شكل السؤال إلى الأداة}
+    \hfill
+    {\small الثالثة ثانوي \quad | \quad علوم تجريبية}
+  }%
+}
+
+\vspace{2pt}
+
+\begin{LTR}
+\begin{center}
+\MindMap
+\end{center}
+\end{LTR}
+
+\vspace{1pt}
+
+\noindent
+\begin{minipage}[t]{0.325\linewidth}
+\vspace{0pt}
+\begin{tcolorbox}[
+  colback=lightB,colframe=lineB,boxrule=0.6pt,arc=0pt,
+  left=5pt,right=5pt,top=4pt,bottom=4pt
+]
+\small
+{\bfseries\color{lineB} مسار 02 \(\rightarrow\) 05}
+
+لـ\(x>0\)، إذا
+\[
+g(x)=\frac{\sqrt{1+x}-1}{x},
+\]
+فإن المرافق يعطي \(g(x)=1/(\sqrt{1+x}+1)\). لذا نعرّف \(g(0)=\frac12\) للحصول على استمرارية من اليمين.
+\end{tcolorbox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.325\linewidth}
+\vspace{0pt}
+\begin{tcolorbox}[
+  colback=lightD,colframe=lineD,boxrule=0.6pt,arc=0pt,
+  left=5pt,right=5pt,top=4pt,bottom=4pt
+]
+\small
+{\bfseries\color{lineD} مسار 01 \(\rightarrow\) 04}
+
+إذا \(f(x)=x+1+1/x\)، فإن
+\[
+f(x)-(x+1)=1/x\to0
+\]
+عند \(x\to+\infty\). المقارب \(y=x+1\)، والمنحنى فوقه عندما \(x>0\).
+\end{tcolorbox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.325\linewidth}
+\vspace{0pt}
+\begin{tcolorbox}[
+  colback=lightF,colframe=lineF,boxrule=0.6pt,arc=0pt,
+  left=5pt,right=5pt,top=4pt,bottom=4pt
+]
+\small
+{\bfseries\color{lineF} مسار 05 \(\rightarrow\) 06}
+
+للمعادلة \(x^2=2\) حل وحيد في \([1,2]\). المنتصف \(\frac32\)، و
+\[
+\left(\frac32\right)^2-2>0.
+\]
+إذن يبقى الحل في \([1,\frac32]\).
+\end{tcolorbox}
+\end{minipage}
+
+\clearpage
+
+% ============================================================
+% الصفحة الثانية.
+% ============================================================
+
+\practicetrue
+
+\noindent
+\colorbox{ink}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \color{white}
+    {\large\bfseries مترو النهايات \quad / \quad استدعاء من الذاكرة}
+    \hfill
+    {\color{sun}\bfseries املأ الفراغات المرقّمة}
+  }%
+}
+
+\vspace{2pt}
+
+\begin{LTR}
+\begin{center}
+\MindMap
+\end{center}
+\end{LTR}
+
+\vspace{1pt}
+
+\noindent\begin{minipage}[t]{0.42\linewidth}\vspace{0pt}
+\begin{tcolorbox}[
+  colback=lightE,colframe=lineE,boxrule=0.55pt,arc=0pt,
+  left=5pt,right=5pt,top=3pt,bottom=3pt,
+  before skip=1pt,after skip=2pt
+]
+\small
+{\bfseries\color{lineE} اربط بين فرعين}
+
+1. إذا \(g(x)=(\sqrt{1+x}-1)/x\) من أجل \(x>0\)، فكيف تربط المرافق بالاستمرارية من اليمين عند \(0\)؟
+
+2. للمعادلة \(x^2=2\) على \([1,2]\)، كيف تربط القيم المتوسطة بالتنصيف؟ ما المجال بعد خطوة واحدة؟
+
+3. إذا \(x\geq1\) و\(\left|f(x)-(2x+1)\right|\leq1/x^2\)، فما المقارب المائل؟ هل تُعرف إشارة الفرق؟
+\end{tcolorbox}
+\end{minipage}\hfill\begin{minipage}[t]{0.565\linewidth}\vspace{0pt}
+\begin{tcolorbox}[
+  colback=lightC,colframe=lineC,boxrule=0.55pt,arc=0pt,
+  left=5pt,right=5pt,top=3pt,bottom=3pt,
+  before skip=1pt,after skip=0pt
+]
+\small
+{\bfseries\color{lineC} مفتاح الفراغات}
+
+1: \(0\)؛
+2: \(g(x)\ne\ell\)؛
+3: \(1/(\sqrt{1+x}+1)\)؛
+4: \(L\)؛
+5: \(+\infty\)؛
+6: \(x=a\)؛
+7: \(y=L\)؛
+8: \(0\).
+
+9: فوق؛
+10: \(f(a)\)؛
+11: مستمرة؛
+12: تماماً؛
+13: \((a+b)/2\)؛
+14: \((b-a)/2^n\)؛
+15: \((b-a)/2^{n+1}\).
+
+{\bfseries\color{lineC} أجوبة الربط}
+
+1. بالمرافق، النهاية من اليمين هي \(\frac12\)؛ نعرّف \(g(0)=\frac12\).
+
+2. الاستمرارية وتعاكس الإشارتين يثبتان الوجود، والرتابة التامة تثبت الوحدانية. بعد خطوة يبقى الحل في \([1,\frac32]\).
+
+3. بالحصر، الفرق يقترب من الصفر، فالمقارب هو \(y=2x+1\). لا تكفي المعطيات لتحديد إشارة الفرق.
+\end{tcolorbox}
+\end{minipage}
+
+\end{document}

@@ -1,0 +1,65 @@
+% مكتبة البيان للمواضيع — ملخص درس — صرّف بـ XeLaTeX
+\documentclass[fiche]{bayan-exam}
+\theme[FFB300]{1565C0}
+
+\enseignant{.............................}
+\niveau{السنة الرابعة متوسط}
+\axe{جيب التمام، الجيب والظل في مثلث قائم}
+\titre{حساب المثلثات}
+
+\begin{document}
+\entete
+
+\cotecote{0.55}{%
+\begin{definition}[النسب المثلثية]
+في مثلث $ABC$ قائم في $B$، من أجل الزاوية الحادة $\widehat{A}$:\\[2pt]
+$\cos\widehat A=\dfrac{\text{المجاور}}{\text{الوتر}}=\dfrac{AB}{AC}$ ،\quad
+$\sin\widehat A=\dfrac{\text{المقابل}}{\text{الوتر}}=\dfrac{BC}{AC}$ ،\\[2pt]
+$\tan\widehat A=\dfrac{\text{المقابل}}{\text{المجاور}}=\dfrac{BC}{AB}$.
+\end{definition}}{%
+\begin{LTR}\begin{tikzpicture}[scale=0.8]
+  \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (4,3);
+  \fill[bxmain!8] (A)--(B)--(C)--cycle;
+  \draw[thick] (A)--(B)--(C)--cycle; \draw (3.7,0)--(3.7,0.3)--(4,0.3);
+  \draw (0.8,0) arc (0:36.87:0.8);
+  \node[left] at (A){$A$}; \node[right] at (B){$B$}; \node[right] at (C){$C$};
+  \node[below,font=\scriptsize,bxmain] at (2,0){المجاور};
+  \node[right,font=\scriptsize,bxaccent!80!black] at (4,1.5){المقابل};
+  \node[above left,font=\scriptsize] at (2,1.5){الوتر};
+\end{tikzpicture}\end{LTR}}
+
+\begin{propriete}[علاقات أساسية]
+من أجل كل زاوية حادة $x$: \quad $0<\cos x<1$ ، $0<\sin x<1$ ، \quad
+$\cos^2x+\sin^2x=1$ \quad و \quad $\tan x=\dfrac{\sin x}{\cos x}$.
+\end{propriete}
+
+\begin{center}
+\renewcommand\arraystretch{1.6}
+\begin{tabular}{|c|c|c|c|}\hline
+\rowcolor{bxmain!12} الزاوية & $30^\circ$ & $45^\circ$ & $60^\circ$\\\hline
+$\cos$ & $\frac{\sqrt3}2$ & $\frac{\sqrt2}2$ & $\frac12$\\\hline
+$\sin$ & $\frac12$ & $\frac{\sqrt2}2$ & $\frac{\sqrt3}2$\\\hline
+$\tan$ & $\frac{\sqrt3}3$ & $1$ & $\sqrt3$\\\hline
+\end{tabular}
+\end{center}
+
+\begin{methode}[حساب طول]
+نحدّد الطول المعلوم والمطلوب بالنسبة إلى الزاوية (مجاور، مقابل، وتر)، ثم نختار النسبة التي تربطهما.
+\end{methode}
+\begin{exemple}
+$\widehat A=35^\circ$ و $AC=8$: \ $BC=AC\sin35^\circ\approx8\times0{,}574\approx4{,}59$.
+\end{exemple}
+
+\begin{methode}[حساب زاوية]
+نحسب نسبة مثلثية من طولين معلومين، ثم نستعمل الحاسبة: $\cos^{-1}$ ، $\sin^{-1}$ أو $\tan^{-1}$ (الوضع: الدرجات).
+\end{methode}
+\begin{exemple}
+$AB=4$ و $AC=5$: \ $\cos\widehat A=0{,}8$ ومنه $\widehat A\approx36{,}87^\circ$.
+\end{exemple}
+
+\begin{remarque}
+النسب المثلثية لا تتعلق إلا بالزاوية، لا بحجم المثلث. وجيب تمام زاوية يساوي جيب الزاوية المتممة لها: $\cos x=\sin(90^\circ-x)$.
+\end{remarque}
+
+\finsujet
+\end{document}

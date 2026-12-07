@@ -1,0 +1,168 @@
+\documentclass[classique]{bayan-exam}
+\theme[DC2626]{312E81}
+\etablissement{ثانوية .........................}
+\enseignant{الأستاذ(ة) .........................}
+\anneescolaire{2026/2025}
+\niveau{3 علوم تجريبية}
+\duree{ساعة واحدة}
+\titre{الفرض الثاني في الرياضيات — الأسية والدوال الصماء}
+
+\begin{document}
+\newgeometry{top=1.55cm,bottom=1.65cm,left=1.35cm,right=1.35cm,footskip=0.6cm,headheight=14pt,headsep=8pt}
+\makeatletter
+\AddToHook{shipout/background}{\put(0,0){\begin{tikzpicture}[remember picture,overlay]
+  \fill[bxmain] ([xshift=1.1cm,yshift=-0.55cm]current page.north west) rectangle ([xshift=-1.1cm,yshift=-0.68cm]current page.north east);
+  \fill[bxaccent] ([xshift=1.1cm,yshift=0.50cm]current page.south west) rectangle ([xshift=-1.1cm,yshift=0.58cm]current page.south east);
+\end{tikzpicture}}}
+\def\bx@entete@classique{%
+  \begin{center}
+    {\bfseries\color{bxmain}\bx@republique}\\[1pt]{\small\bx@ministere}
+  \end{center}\vspace{-6pt}
+  \renewcommand\arraystretch{1.28}%
+  \begin{tabularx}{\linewidth}{|>{\hsize=1.25\hsize}X|X|>{\hsize=.75\hsize}X|}\hline
+    \rowcolor{bxmain!6}\bx@inforows{\hline}
+  \end{tabularx}\par\vspace{4pt}
+  {\centering\color{bxmain}\large\bfseries\bx@fulltitle\par}
+  \vspace{2pt}{\color{bxmain}\hrule height 1.2pt}\vspace{1.2pt}{\color{bxaccent}\hrule height 0.5pt}\par\vspace{3pt}}
+\RenewDocumentEnvironment{exercice}{oo}{%
+  \stepcounter{bxexo}\def\bx@tt{\bx@exotitle{#1}{#2}}%
+  \bx@exogap{7pt}\needspace{3\baselineskip}\noindent
+  \leavevmode\tikz[baseline=(s.base)]\node[fill=bxmain,text=white,inner sep=2.5pt,minimum size=5mm,font=\small\bfseries](s){\bx@ordinal{\value{bxexo}}};%
+  \ {\color{bxmain}\bfseries\bx@tt}\par\nopagebreak\vspace{1.5pt}{\color{bxaccent}\hrule height 0.7pt}\par\nobreak\vspace{2pt}}{\par}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\color{bxmain}\bx@titre\ — \bx@niveau\fi}
+\renewcommand\headrule{\ifnum\value{page}>1 {\color{bxaccent}\hrule height 0.5pt}\fi}
+\makeatother
+\entete
+
+\begin{exercice}[8][دراسة دالة صماء على مجال]
+نعتبر الدالة $g$ المعرّفة على المجال $]-2\,;\,+\infty[$ بـ: \ $g(x)=\dfrac{x+3}{\sqrt{x+2}}$، وليكن $(C_g)$ تمثيلها البياني في معلم متعامد ومتجانس $\repere$.
+\begin{questions}
+  \item احسب $\lim\limits_{x\to -2^+} g(x)$ و $\lim\limits_{x\to +\infty} g(x)$، ثم فسّر النتيجة الأولى هندسياً.
+  \item
+    \begin{harfs}
+      \item بيّن أنه من أجل كل $x\in]-2\,;\,+\infty[$: \ $g'(x)=\dfrac{x+1}{2(x+2)\sqrt{x+2}}$.
+      \item ادرس إشارة $g'(x)$ وشكّل جدول تغيّرات الدالة $g$، ثم استنتج أنها تقبل قيمة حدية صغرى عند $x=-1$.
+    \end{harfs}
+  \item استنتج أن $(C_g)$ يقع دوماً فوق محور الفواصل، ثم ارسم $(C_g)$ والمقارب العمودي في المعلم $\repere$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $\lim\limits_{x\to -2^+}(x+3)=1$ و $\lim\limits_{x\to -2^+}\sqrt{x+2}=0^+$، إذن $\lim\limits_{x\to -2^+}g(x)=+\infty$، ومنه المستقيم ذو المعادلة $x=-2$ مقارب عمودي لـ $(C_g)$. عند $+\infty$: نكتب $g(x)=\sqrt{x+2}+\dfrac{1}{\sqrt{x+2}}$، فنجد $\lim\limits_{x\to +\infty}g(x)=+\infty$. \pts{2}
+    \item
+      \begin{harfs}
+        \item من أجل كل $x>-2$:
+        \[
+          \begin{aligned}
+            g'(x) &= \dfrac{\sqrt{x+2}-(x+3)\cdot\dfrac{1}{2\sqrt{x+2}}}{x+2} \\
+                  &= \dfrac{2(x+2)-(x+3)}{2(x+2)\sqrt{x+2}} \\
+                  &= \dfrac{x+1}{2(x+2)\sqrt{x+2}}.
+          \end{aligned}
+        \]
+        \pts{2}
+        \item بما أن $2(x+2)\sqrt{x+2}>0$ على $]-2\,;\,+\infty[$ فإن إشارة $g'(x)$ من إشارة $x+1$: سالبة على $]-2\,;\,-1[$ وموجبة على $]-1\,;\,+\infty[$. تقبل $g$ قيمة حدية صغرى عند $x=-1$ تساوي $g(-1)=2$.
+        \begin{figltr}
+        \begin{tikzpicture}[scale=0.66]
+          \tkzTabInit[lgt=1.5,espcl=2.2]{$x$/0.7,$g'(x)$/0.7,$g(x)$/1.5}{$-2$,$-1$,$+\infty$}
+          \tkzTabLine{d,-,z,+,}
+          \tkzTabVar{D+/$+\infty$,-/$2$,+/$+\infty$}
+        \end{tikzpicture}
+        \end{figltr}
+        \pts{2}
+      \end{harfs}
+    \item من أجل كل $x>-2$، لدينا $g(x) \geqslant g(-1) = 2 > 0$، إذن $(C_g)$ يقع دوماً فوق محور الفواصل.
+    \begin{figltr}
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=8.4cm, height=4.4cm,
+        axis lines=middle,
+        axis line style={->, thick},
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-2.8, xmax=5.2, ymin=-0.4, ymax=5.2,
+        xtick={-2,-1,0,1,2,3,4,5}, ytick={0,1,2,3,4,5},
+        grid=both, grid style={gray!22, thin},
+        tick label style={font=\scriptsize}
+      ]
+        \draw[dashed, thick, bxaccent] (axis cs:-2,-0.3) -- (axis cs:-2,5.0) node[right, font=\scriptsize]{$x=-2$};
+        \addplot[bxmain, very thick, domain=-1.92:5, samples=90] {(x+3)/sqrt(x+2)} node[pos=0.92, above left, font=\scriptsize]{$(C_g)$};
+        \filldraw[bxpts] (axis cs:-1,2) circle (1.8pt) node[below right, font=\scriptsize]{$(-1\,;\,2)$};
+      \end{axis}
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{2}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[12][دالة أسية وتزايد مقارن ومناقشة]
+نعتبر الدالة $f$ المعرّفة على $\R$ بـ: \ $f(x)=x^2\e^{-2x}+1$، وليكن $(C_f)$ تمثيلها البياني في معلم متعامد $\repere$.
+\begin{questions}
+  \item احسب $\lim\limits_{x\to -\infty} f(x)$ و $\lim\limits_{x\to +\infty} f(x)$ (يمكن وضع $u=2x$)، ثم فسّر النتيجة الثانية بيانياً.
+  \item
+    \begin{harfs}
+      \item بيّن أنه من أجل كل $x\in\R$: \ $f'(x)=2x(1-x)\e^{-2x}$.
+      \item ادرس اتجاه تغيّر الدالة $f$ وشكّل جدول تغيّراتها.
+    \end{harfs}
+  \item
+    \begin{harfs}
+      \item بيّن أنه من أجل كل $x\in\R$: \ $f''(x)=2(2x^2-4x+1)\e^{-2x}$.
+      \item استنتج أن $(C_f)$ يقبل نقطتي انعطاف $I_1$ و $I_2$ يُطلب تعيين فاصلتيهما.
+    \end{harfs}
+  \item اكتب معادلة المماس $(T)$ للمنحنى $(C_f)$ عند النقطة ذات الفاصلة $\dfrac{1}{2}$، وتحقّق أنه يمرّ من النقطة $(0\,;\,1)$.
+  \item ارسم المقارب الأفقي والمماس $(T)$ والمنحنى $(C_f)$ (يُؤخذ $\e^{-2}\approx 0{,}14$ و $\e^{-1}\approx 0{,}37$).
+  \item ناقش بيانياً حسب قيم الوسيط الحقيقي $m$ عدد حلول المعادلة: \ $f(x)=m$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $\lim\limits_{x\to -\infty}x^2=+\infty$ و $\lim\limits_{x\to -\infty}\e^{-2x}=+\infty$، ومنه $\lim\limits_{x\to -\infty}f(x)=+\infty$. عند $+\infty$: بوضع $u=2x\to +\infty$ نجد $x^2\e^{-2x}=\dfrac{u^2}{4\e^u}\to 0$ بالتزايد المقارن، ومنه $\lim\limits_{x\to +\infty}f(x)=1$. المستقيم ذو المعادلة $y=1$ مقارب أفقي لـ $(C_f)$ بجوار $+\infty$. \pts{2}
+    \item
+      \begin{harfs}
+        \item $f'(x)=2x\e^{-2x}+x^2(-2\e^{-2x})=2x(1-x)\e^{-2x}$. \pts{1.5}
+        \item بما أن $\e^{-2x}>0$ فإن إشارة $f'(x)$ من إشارة $x(1-x)$: موجبة على $]0\,;\,1[$ وسالبة على $]-\infty\,;\,0[\cup]1\,;\,+\infty[$. $f(0)=1$ و $f(1)=\e^{-2}+1\approx 1{,}14$.
+        \begin{figltr}
+        \begin{tikzpicture}[scale=0.66]
+          \tkzTabInit[lgt=1.5,espcl=2.2]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.5}{$-\infty$,$0$,$1$,$+\infty$}
+          \tkzTabLine{,-,z,+,z,-,}
+          \tkzTabVar{+/$+\infty$,-/$1$,+/$\e^{-2}+1$,-/$1$}
+        \end{tikzpicture}
+        \end{figltr}
+        \pts{2}
+      \end{harfs}
+    \item
+      \begin{harfs}
+        \item $f''(x)=(2-4x)\e^{-2x}-2(2x-2x^2)\e^{-2x}=2(2x^2-4x+1)\e^{-2x}$. \pts{1}
+        \item المعادلة $2x^2-4x+1=0$ مميّزها $\Delta'=4-2=2$، تقبل جذرين متمايزين $x_1=1-\dfrac{\sqrt{2}}{2}\approx 0{,}29$ و $x_2=1+\dfrac{\sqrt{2}}{2}\approx 1{,}71$ مع تغيّر الإشارة، ومنه نقطتا انعطاف فاصلتاهما $x_1$ و $x_2$. \pts{1.5}
+      \end{harfs}
+    \item $f\!\left(\dfrac{1}{2}\right)=\dfrac{1}{4\e}+1$ و $f'\!\left(\dfrac{1}{2}\right)=\dfrac{1}{2\e}$، ومنه $(T):\ y=\dfrac{1}{2\e}\!\left(x-\dfrac{1}{2}\right)+\dfrac{1}{4\e}+1=\dfrac{1}{2\e}x+1$. من أجل $x=0$ نجد $y=1$، إذن $(T)$ يمرّ من $(0\,;\,1)$. \pts{1}
+    \item التمثيل البياني:
+    \begin{figltr}
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=8.8cm, height=4.4cm,
+        axis lines=middle,
+        axis line style={->, thick},
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-0.6, xmax=3.2, ymin=0, ymax=1.55,
+        xtick={0,1,2,3}, ytick={0,0.5,1,1.5},
+        grid=both, grid style={gray!22, thin},
+        tick label style={font=\scriptsize}
+      ]
+        \addplot[bxaccent, thick, dashed, domain=-0.5:3.1, samples=2] {1};
+        \node[bxaccent, below, font=\scriptsize] at (axis cs:2.85,1.0) {$y=1$};
+        \addplot[darkgray, thick, dotted, domain=-0.5:2.5, samples=2] {0.1839*x+1};
+        \node[darkgray, below right, font=\scriptsize] at (axis cs:1.8,1.35) {$(T)$};
+        \addplot[bxmain, very thick, domain=-0.38:3.1, samples=90] {x^2*exp(-2*x)+1};
+        \node[bxmain, right, font=\scriptsize] at (axis cs:0.15,1.25) {$(C_f)$};
+        \filldraw[bxmain] (axis cs:0,1) circle (1.7pt);
+        \filldraw[bxpts] (axis cs:1,1.1353) circle (1.7pt);
+      \end{axis}
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{1.5}
+    \item حلول $f(x)=m$ هي فواصل نقط تقاطع $(C_f)$ مع المستقيم الأفقي $y=m$:
+    إذا كان $m<1$: لا توجد حلول؛ إذا كان $m=1$ أو $m>1+\e^{-2}$: حل وحيد؛ إذا كان $m=1+\e^{-2}$: حلان؛ إذا كان $1<m<1+\e^{-2}$: ثلاثة حلول. \pts{1.5}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

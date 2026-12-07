@@ -1,0 +1,55 @@
+% Bibliothèque Al-Bayan — compiler avec XeLaTeX
+% Pour afficher le corrigé et le barème : compiler corrige.tex
+\documentclass[fr,cadre]{bayan-exam}
+
+\etablissement{Lycée ....................................}
+\enseignant{.............................}
+\anneescolaire{2025/2026}
+\niveau{2\textsuperscript{e} AS — Sciences}
+\duree{1 h}
+\titre{Devoir surveillé — Dérivation}
+
+\begin{document}
+\entete
+
+\begin{exercice}[8][Calcul de dérivées]
+Calculer la dérivée $f'(x)$ dans chaque cas (en précisant l'ensemble de dérivabilité) :
+\begin{questions}
+  \item $f(x)=2x^3-5x^2+7$ sur $\R$.
+  \item $f(x)=\dfrac{3x-1}{x+2}$ sur $]-2;+\infty[$.
+  \item $f(x)=(x^2-1)\sqrt x$ sur $]0;+\infty[$.
+  \item $f(x)=\left(2x+1\right)^4$ sur $\R$.
+\end{questions}
+\begin{solution}
+$6x^2-10x$ \pts{1.5}\\
+$\dfrac{3(x+2)-(3x-1)}{(x+2)^2}=\dfrac{7}{(x+2)^2}$ \pts{2.5}\\
+$2x\sqrt x+\dfrac{x^2-1}{2\sqrt x}=\dfrac{5x^2-1}{2\sqrt x}$ \pts{2.5}\\
+$8(2x+1)^3$ \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[12][Étude d'une fonction]
+Soit $f$ définie sur $\R$ par $f(x)=-x^3+3x^2-4$.
+\begin{questions}
+  \item Calculer $f'(x)$ et étudier son signe.
+  \item Dresser le tableau de variations de $f$.
+  \item Déterminer une équation de la tangente $(T)$ au point d'abscisse $1$.
+  \item Vérifier que $f(x)=-(x+1)(x-2)^2$, puis en déduire le signe de $f(x)$.
+\end{questions}
+\begin{solution}
+$f'(x)=-3x^2+6x=-3x(x-2)$ : négative sur $]-\infty;0[\,\cup\,]2;+\infty[$, positive sur $]0;2[$. \pts{3}
+\begin{figltr}
+\begin{tikzpicture}[scale=0.8]
+  \tkzTabInit[lgt=1.5,espcl=2.3]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.5}{$-\infty$,$0$,$2$,$+\infty$}
+  \tkzTabLine{,-,z,+,z,-,}
+  \tkzTabVar{+/$+\infty$,-/$-4$,+/$0$,-/$-\infty$}
+\end{tikzpicture}
+\end{figltr}
+\pts{3}\\
+$f(1)=-2$, $f'(1)=3$ : \ $(T):\ y=3x-5$ \pts{2.5}\\
+$-(x+1)(x^2-4x+4)=-(x^3-3x^2+4)=f(x)$ ; $(x-2)^2\geqslant0$, donc $f(x)\geqslant0$ sur $]-\infty;-1]$ et $f(x)\leqslant0$ sur $[-1;+\infty[$. \pts{3.5}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

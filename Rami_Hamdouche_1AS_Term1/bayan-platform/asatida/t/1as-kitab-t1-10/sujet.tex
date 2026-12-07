@@ -1,0 +1,536 @@
+%% =====================================================================
+%%  مكتبة البيان للمواضيع — اختبار تجريبي للسنة الأولى ثانوي (الفصل الأول)
+%%  المصدر: كتاب «البيان» للسنة الأولى ثانوي — الفصل الأول، الموضوع التجريبي 10
+%%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+%%  غيّر اسم المؤسسة واسمك أدناه؛ والتصميم من خيارات \documentclass:
+%%    classique | couleur | cadre | colonnes | bac   (و \theme{HEX} للون)
+%% =====================================================================
+%% الحل المفصّل (بيئة hall) يظهر في التصحيح فقط، وكذلك علامات \nuqta.
+\documentclass[couleur]{bayan-exam}
+\theme[E9A93B]{37474F}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{جذع مشترك علوم وتكنولوجيا}
+\duree{ساعتان}
+\titre{الاختبار التجريبي العاشر — الفصل الأول}
+
+\begin{document}
+\entete
+
+\begin{exercice}[6][الأعداد والحساب: أسئلة متعددة الاختيارات مع التبرير المنهجي]
+اختر الإجابة الصحيحة الوحيدة في كل حالة من الحالات الأربع الآتية، مع تقديم التبرير الرياضي والتعليل المفصل (الإجابة دون تعليل لا تُمنح أي علامة):
+\begin{enumerate}
+\item العدد الحقيقي $\alpha = \sqrt{7 - 4\sqrt{3}} + \sqrt{7 + 4\sqrt{3}}$ هو: \nuqta{1.5}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}XXXX@{}}
+\textbf{أ)}\ عدد طبيعي & \textbf{ب)}\ عدد ناطق غير عشري & \textbf{ج)}\ عدد أصم & \textbf{د)}\ عدد سالب تمامًا
+\end{tabularx}
+\end{center}
+
+\item طبيعة العدد $B = \dfrac{63}{2^3 \times 5^2 \times 7}$ هي: \nuqta{1.5}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}XXXX@{}}
+\textbf{أ)}\ عدد صحيح نسبي & \textbf{ب)}\ عدد عشري ($B \in \D$) & \textbf{ج)}\ عدد غير عشري ($B \in \Q \setminus \D$) & \textbf{د)}\ عدد غير ناطق ($B \in \R \setminus \Q$)
+\end{tabularx}
+\end{center}
+
+\item العدد الطبيعي $C = 2^5 - 1$ هو: \nuqta{1.5}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}XXXX@{}}
+\textbf{أ)}\ عدد يقبل القسمة على 3 & \textbf{ب)}\ عدد أولي & \textbf{ج)}\ عدد يقبل القسمة على 7 & \textbf{د)}\ مربع تام لعدد طبيعي
+\end{tabularx}
+\end{center}
+
+\item إذا كان $a = 72$ و $b = 120$ وكان $\PGCD(a, b) = 24$، فإن المضاعف المشترك الأصغر $\PPCM(a, b)$ يُساوي: \nuqta{1.5}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}XXXX@{}}
+\textbf{أ)}\ $240$ & \textbf{ب)}\ $360$ & \textbf{ج)}\ $720$ & \textbf{د)}\ $8640$
+\end{tabularx}
+\end{center}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[6][الترتيب، المجالات والحصر: المسافة على المستقيم المدرج وحصر الكسور]
+المستوي منسوب إلى مستقيم مدرج $(D)$ مبدؤه النقطة $O$ ووحدة الطول فيه هي $1\text{ cm}$. نعتبر النقطتين الثابتتين $A(-3)$ و $B(5)$، ونقطة متغيرة $M$ فاصلتها عدد حقيقي $x$.
+\begin{enumerate}
+\item عبّر بدلالة $x$ وباستعمال القيمة المطلقة عن المسافتين $MA$ و $MB$. \nuqta{1.0}
+\item التفسير الهندسي وحل المعادلات:
+\begin{enumerate}
+\item احسب المسافة $AB$، ثم استنتج هندسيًا مجموعة الأعداد الحقيقية $x$ التي تُحقق المساواة: $MA + MB = 8$. \nuqta{1.5}
+\item حل في $\R$ المعادلة: $MA + MB = 10$. \nuqta{1.5}
+\end{enumerate}
+\item حصر المقادير الكسرية:
+ليكن $x$ عددًا حقيقيًا ينتمي إلى المجال $[1, 3]$ (أي: $1 \le x \le 3$).
+\begin{enumerate}
+\item اعط حصرًا لكل من البسط $2x - 1$ والمقام $x + 2$. \nuqta{1.0}
+\item تحقّق أنه من أجل كل $x \ne -2$:
+\[
+\dfrac{2x - 1}{x + 2} = 2 - \dfrac{5}{x + 2}
+\]
+ثم استنتج الحصر الأمثل (الأدق سعة) للكسر $\dfrac{2x - 1}{x + 2}$ على المجال $[1, 3]$. \nuqta{1.0}
+\end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[8][عموميات على الدوال: دراسة شاملة لدالة كثير حدود من الدرجة الثانية]
+نعتبر الدالة العددية $f$ المعرّفة على $\R$ بعبارتها المنشورة:
+\[
+f(x) = -x^2 + 6x - 5
+\]
+يُرمز لمنحناها البياني في معلم متعامد ومتجانس $(O; \vec{i}, \vec{j})$ بـ $(C_f)$.
+\begin{enumerate}
+\item الشكل النموذجي والتحليل:
+\begin{enumerate}
+\item بيّن أنه من أجل كل عدد حقيقي $x$: $f(x) = -(x - 3)^2 + 4$. \nuqta{1.0}
+\item استنتج تحليلاً للدالة $f(x)$ إلى جداء عاملين من الدرجة الأولى من الشكل: $f(x) = (5 - x)(x - 1)$. \nuqta{1.0}
+\end{enumerate}
+\item شفعية الدالة:
+احسب $f(-x)$ بدلالة $x$، ثم استنتج هل الدالة $f$ زوجية، فردية، أم لا زوجية ولا فردية؟ علل إجابتك. \nuqta{1.0}
+\item اتجاه التغير والجدول:
+\begin{enumerate}
+\item ادرس اتجاه تغير الدالة $f$ على كل من المجالين $]-\infty, 3]$ و $[3, +\infty[$. \nuqta{1.5}
+\item شكّل جدول تغيرات الدالة $f$ الكامل على $\R$، ثم عيّن القيمة الحدية العظمى للدالة $f$ والقيمة التي تبلغ عندها هذه الذروة. \nuqta{1.0}
+\end{enumerate}
+\item نقاط التقاطع والتمثيل البياني:
+\begin{enumerate}
+\item عيّن إحداثيات نقطتي تقاطع المنحنى $(C_f)$ مع محور الفواصل $(x'x)$، وإحداثيات نقطة تقاطعه مع محور التراتيب $(y'y)$. \nuqta{1.0}
+\item بيّن كيف يُمكن رسم القطع المكافئ $(C_f)$ انطلاقًا من منحنى الدالة المرجعية $g(x) = -x^2$ بواسطة انسحاب يُطلب تعيين شعاعه $\vec{v}$، ثم ارسم $(C_f)$ في المعلم على المجال $[-1, 7]$. \nuqta{1.0}
+\end{enumerate}
+\item التوظيف والحلول البيانية:
+\begin{enumerate}
+\item حل في $\R$ بيانيًا وجبريًا المتراجحة: $f(x) \ge 0$. \nuqta{0.25}
+\item حل في $\R$ بيانيًا وجبريًا المعادلة: $f(x) = 3$. \nuqta{0.25}
+\end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\finsujet
+
+\begin{hall}[الحل المفصل للموضوع التجريبي العاشر]
+\khatwa{حل التمرين الأول (06 نقاط):}
+\begin{enumerate}
+\item طبيعة العدد $\alpha = \sqrt{7 - 4\sqrt{3}} + \sqrt{7 + 4\sqrt{3}}$:
+\textbf{الإجابة الصحيحة هي: أ) عدد طبيعي.} \radarnuqta{1.50}
+
+\textbf{التبرير الرياضي:}
+\tadhkir{لتبسيط العبارات التي تحوي جذورًا مركبة من الشكل $\sqrt{A \pm \sqrt{B}}$، نبحث عن كتابة ما تحت الجذر على شكل مربع كامل للمتطابقات الشهيرة $(u \pm v)^2$.}
+نلاحظ أنّ:
+\[
+(2 - \sqrt{3})^2 = 2^2 - 2(2)(\sqrt{3}) + (\sqrt{3})^2 = 4 - 4\sqrt{3} + 3 = 7 - 4\sqrt{3}
+\]
+وبما أن $2 > \sqrt{3}$ (لأن $2 = \sqrt{4} > \sqrt{3}$)، فإن المقدار $2 - \sqrt{3}$ موجب تمامًا.
+إذن:
+\[
+\sqrt{7 - 4\sqrt{3}} = \sqrt{(2 - \sqrt{3})^2} = |2 - \sqrt{3}| = 2 - \sqrt{3}
+\]
+وبالمثل:
+\[
+(2 + \sqrt{3})^2 = 4 + 4\sqrt{3} + 3 = 7 + 4\sqrt{3} \implies \sqrt{7 + 4\sqrt{3}} = 2 + \sqrt{3}
+\]
+بالتعويض في عبارة $\alpha$:
+\[
+\alpha = (2 - \sqrt{3}) + (2 + \sqrt{3}) = 2 + 2 - \sqrt{3} + \sqrt{3} = 4
+\]
+وبما أن $4 \in \N$، فإن $\alpha$ عدد طبيعي.
+\tariqaukhra{يُمكن أيضًا حساب المربع:
+\[
+\alpha^2 = (7 - 4\sqrt{3}) + 2\sqrt{49 - 48} + (7 + 4\sqrt{3}) = 14 + 2(1) = 16 \implies \alpha = 4
+\]
+}
+\begin{masyada}[التربيع ثم استخراج الجذر والقيمة المطلقة]
+القاعدة الرياضية الصارمة هي:
+\[
+\sqrt{X^2} = |X|
+\]
+عند حساب $\sqrt{(2 - \sqrt{3})^2}$، لا تنزع رمز الجذر والمربع مباشرة دون التحقق من إشارة ما بين القوسين!
+هنا بما أن $2 = \sqrt{4} > \sqrt{3}$، فإن المقدار $2 - \sqrt{3}$ موجب تماماً، وعليه: $|2 - \sqrt{3}| = 2 - \sqrt{3}$.
+أما لو كانت العبارة مثلاً $\sqrt{(\sqrt{3} - 2)^2}$، فإن كتابة $\sqrt{3} - 2$ خطأ فادح لأن الجذر لا يعطي أبداً قيمة سالبة؛ والصواب هو: $|\sqrt{3} - 2| = -(\sqrt{3} - 2) = 2 - \sqrt{3}$.
+\end{masyada}
+
+\item طبيعة العدد $B = \dfrac{63}{2^3 \times 5^2 \times 7}$:
+\textbf{الإجابة الصحيحة هي: ب) عدد عشري ($B \in \D$).} \radarnuqta{1.50}
+
+\textbf{التبرير الرياضي:}
+\tadhkir{يكون الكسر غير القابل للاختزال $\dfrac{p}{q}$ عشريًا إذا وفقط إذا كان تحليله الأولي للمقام لا يشتمل إلا على القوى ذات الأساسين 2 و 5: $q = 2^n \times 5^m$.}
+نقوم أولاً باختزال الكسر بملاحظة أنّ البسط $63$ مضاعف لـ $7$ ($63 = 9 \times 7$):
+\[
+B = \dfrac{9 \times 7}{2^3 \times 5^2 \times 7} = \dfrac{9}{2^3 \times 5^2}
+\]
+الكسر $\dfrac{9}{2^3 \times 5^2}$ غير قابل للاختزال، ومقامه لا يحتوي إلا على العاملين الأوليين 2 و 5 فقط.
+عدديًا:
+\[
+B = \dfrac{9}{8 \times 25} = \dfrac{9}{200} = \dfrac{45}{1000} = 0.045
+\]
+له كتابة عشرية منتهية تنتهي بعد ثلاثة أرقام وراء الفاصلة، إذن $B \in \D$.
+
+\item طبيعة العدد $C = 2^5 - 1$:
+\textbf{الإجابة الصحيحة هي: ب) عدد أولي.} \radarnuqta{1.50}
+
+\textbf{التبرير الرياضي:}
+نحسب أولاً قيمة العدد:
+\[
+C = 2^5 - 1 = 32 - 1 = 31
+\]
+لاختبار أولية العدد 31:
+نحسب الجذر التربيعي: $\sqrt{31} \approx 5.568$.
+الأعداد الأولية الأصغر من أو تساوي $\sqrt{31}$ هي فقط: $2$ و $3$ و $5$.
+\begin{itemize}
+\item 31 لا يقبل القسمة على 2 لأن رقم آحاده 1 (فردي).
+\item 31 لا يقبل القسمة على 3 لأن مجموع أرقامه $3 + 1 = 4$ ليس من مضاعفات 3.
+\item 31 لا يقبل القسمة على 5 لأن رقم آحاده ليس 0 ولا 5.
+\end{itemize}
+بما أن 31 لا يقبل القسمة على أي عدد أولي أصغر من أو يساوي جذره التربيعي، فإنه عدد أولي حتمًا (وهو أحد أعداد ميرسين الأولية الشهيرة: $M_5 = 2^5 - 1$).
+
+\item حساب $\PPCM(72, 120)$:
+\textbf{الإجابة الصحيحة هي: ب) $360$.} \radarnuqta{1.50}
+
+\textbf{التبرير الرياضي:}
+\tadhkir{خاصية جداء القاسم المشترك الأكبر والمضاعف المشترك الأصغر: من أجل كل عددين طبيعيين غير معدومين $a$ و $b$ يكون: $\PGCD(a, b) \times \PPCM(a, b) = a \times b$.}
+لدينا المعطيات: $a = 72$، $b = 120$، و $\PGCD(72, 120) = 24$.
+بتطبيق الخاصية الأساسية:
+\[
+\PPCM(72, 120) = \dfrac{a \times b}{\PGCD(a, b)} = \dfrac{72 \times 120}{24} = \left(\dfrac{72}{24}\right) \times 120 = 3 \times 120 = 360
+\]
+\tahaqquq{بالتحليل الأولي: $72 = 2^3 \times 3^2$ و $120 = 2^3 \times 3 \times 5$. العوامل المشتركة وغير المشتركة بأكبر أس هي $2^3 \times 3^2 \times 5 = 8 \times 9 \times 5 = 360$.}
+\end{enumerate}
+
+\khatwa{حل التمرين الثاني (06 نقاط):}
+\begin{enumerate}
+\item التعبير عن المسافتين باستعمال القيمة المطلقة:
+نعلم أنّ المسافة بين نقطتين فاصلتاهما $x$ و $c$ على المستقيم المدرج هي: $d(x, c) = |x - c|$.
+\begin{itemize}
+\item المسافة $MA = d(x, -3) = |x - (-3)| = |x + 3|$. \radarnuqta{0.50}
+\item المسافة $MB = d(x, 5) = |x - 5|$. \radarnuqta{0.50}
+\end{itemize}
+
+\item التفسير الهندسي وحل المعادلات:
+\begin{enumerate}
+\item حل المعادلة $MA + MB = 8$:
+المسافة بين النقطتين الثابتتين $A$ و $B$ هي:
+\[
+AB = d(-3, 5) = |5 - (-3)| = |8| = 8
+\]
+المعادلة $MA + MB = 8$ تُكافئ هندسيًا: $MA + MB = AB$.
+بحسب المتباينة المثلثية الهندسية، يكون مجموع المسافتين $MA + MB$ أكبر من أو يساوي $AB$ دائمًا، ولا تتساوى المسافتان مع الطول $AB$ إلا إذا كانت النقطة $M$ واقعة على القطعة المستقيمة $[AB]$.
+إذن: $M \in [AB] \iff -3 \le x \le 5$.
+مجموعة حلول المعادلة هي المجال المغلق: $S_1 = [-3, 5]$. \radarnuqta{1.50}
+
+\item حل المعادلة $MA + MB = 10$:
+بما أن $10 > AB = 8$، فإن النقطة $M$ تقع بالضرورة خارج القطعة المستقيمة $[AB]$.
+منتصف القطعة $[AB]$ هو النقطة $I$ ذات الفاصلة $x_I = \dfrac{-3 + 5}{2} = 1$.
+ندرس الموضعين المحتملين لـ $M$:
+\begin{itemize}
+\item \textbf{إذا كانت $M$ على يمين $B$ ($x > 5$):}
+تكون $x + 3 > 0$ و $x - 5 > 0$.
+تصبح المعادلة:
+\[
+(x + 3) + (x - 5) = 10 \iff 2x - 2 = 10 \iff 2x = 12 \iff x = 6
+\]
+وهو حل مقبول لأنه يُحقق $6 > 5$.
+\item \textbf{إذا كانت $M$ على يسار $A$ ($x < -3$):}
+تكون $x + 3 < 0$ و $x - 5 < 0$.
+تصبح المعادلة:
+\[
+-(x + 3) - (x - 5) = 10 \iff -2x + 2 = 10 \iff -2x = 8 \iff x = -4
+\]
+وهو حل مقبول لأنه يُحقق $-4 < -3$.
+\end{itemize}
+إذن مجموعة حلول المعادلة هي: $S_2 = \{-4, 6\}$. \radarnuqta{1.50}
+
+\begin{center}
+\begin{shakl}
+\begin{LTR}
+\begin{tikzpicture}[scale=0.95, >=stealth]
+  % 1. المستقيم المدرج الرئيسي (D)
+  \draw[->, line width=1.1pt, ramiNavy] (-5.5, 0) -- (7.5, 0) node[below=2pt, font=\footnotesize] {$(D)$};
+  \foreach \x in {-5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 7} {
+    \draw[line width=0.8pt, ramiNavy] (\x, 0.1) -- (\x, -0.1);
+    \node[below=3pt, font=\tiny, ramiGray] at (\x, 0) {$\x$};
+  }
+  \draw[line width=0.8pt, ramiNavy] (0, 0.1) -- (0, -0.1);
+  \node[below=3pt, font=\scriptsize\bfseries, ramiNavy] at (0, 0) {$O(0)$};
+
+  % 2. النقطتان الثابتتان A(-3) و B(5)
+  \fill[ramiNavy] (-3, 0) circle (3pt);
+  \node[above=3pt, font=\small\bfseries, ramiNavy] at (-3, 0) {$A(-3)$};
+  \fill[ramiNavy] (5, 0) circle (3pt);
+  \node[above=3pt, font=\small\bfseries, ramiNavy] at (5, 0) {$B(5)$};
+  % منتصف القطعة I(1)
+  \fill[ramiGray] (1, 0) circle (2pt);
+  \node[above=3pt, font=\scriptsize, ramiGray] at (1, 0) {$I(1)$};
+
+  % 3. حل المعادلة الأولى: MA + MB = 8 (المجال المظلل المغلق [-3, 5])
+  \draw[line width=4pt, ramiTeal, opacity=0.85] (-3, 0) -- (5, 0);
+  \draw[<->, line width=1pt, ramiTeal] (-3, 0.75) -- node[above, font=\footnotesize\bfseries] {$AB = 8 \implies M \in [AB]$} (5, 0.75);
+  \node[above=1pt, font=\scriptsize\bfseries, ramiTeal!90!black] at (1, 1.25) {\RL{مجموعة حلول $MA+MB=8$ هي القطعة $[AB]$: $S_1 = [-3, 5]$}};
+
+  % 4. حل المعادلة الثانية: MA + MB = 10 (تسمية مقتضبة تمنع التداخل مع A و B)
+  \fill[ramiRed] (-4, 0) circle (3.2pt);
+  \node[above=4pt, font=\small\bfseries, ramiRed] at (-4, 0) {$M_1$};
+  \fill[ramiRed] (6, 0) circle (3.2pt);
+  \node[above=4pt, font=\small\bfseries, ramiRed] at (6, 0) {$M_2$};
+
+  % مسافات النقطة M2(6)
+  \draw[<->, line width=0.8pt, ramiRed, dashed] (5, -0.65) -- node[below, font=\tiny\bfseries] {$1$} (6, -0.65);
+  \draw[<->, line width=0.8pt, ramiRed, dashed] (-4, -0.65) -- node[below, font=\tiny\bfseries] {$1$} (-3, -0.65);
+  \node[draw=ramiNavy!40, fill=white, rounded corners=3pt, font=\scriptsize, text=ramiNavy, align=center] at (1, -1.55) 
+    {\RL{مجموعة حلول $MA+MB=10$ هي نقطتان خارجيتان: $S_2 = \{-4, 6\}$}};
+\end{tikzpicture}
+\end{LTR}
+\end{shakl}
+\end{center}
+\end{enumerate}
+
+\item حصر المقادير الكسرية:
+\begin{enumerate}
+\item حصر البسط والمقام عندما $x \in [1, 3]$:
+لدينا الحصر المعطى: $1 \le x \le 3$.
+\begin{itemize}
+\item حصر $2x - 1$:
+\[
+1 \le x \le 3 \implies 2 \le 2x \le 6 \implies 1 \le 2x - 1 \le 5
+\]
+\radarnuqta{0.50}
+\item حصر $x + 2$:
+\[
+1 \le x \le 3 \implies 1 + 2 \le x + 2 \le 3 + 2 \implies 3 \le x + 2 \le 5
+\]
+\radarnuqta{0.50}
+\end{itemize}
+
+\item التحقق والحصر الأمثل:
+التحقق من المساواة:
+\[
+2 - \dfrac{5}{x + 2} = \dfrac{2(x + 2) - 5}{x + 2} = \dfrac{2x + 4 - 5}{x + 2} = \dfrac{2x - 1}{x + 2}
+\]
+المساواة محققة من أجل كل $x \ne -2$.
+\limadha{كتابة الكسر على هذا النحو تجعل المتغير $x$ يظهر مرة واحدة فقط في المقام، مما يمنع التكرار ويضمن الحصول على حصر أمثل ومضبوط لا تتسع فيه السعة اصطناعيًا.}
+إجراء الحصر الدقيق:
+لدينا: $3 \le x + 2 \le 5$.
+بما أن الأطراف موجبة تمامًا، نأخذ المقلوب (مع عكس اتجاه المتراجحة):
+\[
+\dfrac{1}{5} \le \dfrac{1}{x + 2} \le \dfrac{1}{3}
+\]
+بالضرب في $5$:
+\[
+1 \le \dfrac{5}{x + 2} \le \dfrac{5}{3}
+\]
+بالضرب في $-1$ (يتغير اتجاه الترتيب):
+\[
+-\dfrac{5}{3} \le -\dfrac{5}{x + 2} \le -1
+\]
+بإضافة 2 إلى جميع الأطراف:
+\[
+2 - \dfrac{5}{3} \le 2 - \dfrac{5}{x + 2} \le 2 - 1 \implies \dfrac{6 - 5}{3} \le \dfrac{2x - 1}{x + 2} \le 1 \implies \dfrac{1}{3} \le \dfrac{2x - 1}{x + 2} \le 1
+\]
+\begin{masyada}[قسمة حصر الكسور وسعة المجال الأمثل]
+حذارِ من قسمة طرفي حصر البسط على طرفي حصر المقام لحصر كسر مثل $\dfrac{2x - 1}{x + 2}$!
+قسمة المتباينات طرفاً لطرف غير مسموحة رياضياً، ولو قمت بها لحصلت على:
+\[
+\dfrac{1}{5} \le \dfrac{2x - 1}{x + 2} \le \dfrac{5}{3} \quad (\text{سعة متسعة وخاطئة } l \approx 1.47)
+\]
+الصواب الرياضي المعتمد في التصحيح الرسمي هو تفكيك الكسر لعزل المتغير $x$ في المقام فقط:
+\[
+\dfrac{2x - 1}{x + 2} = 2 - \dfrac{5}{x + 2}
+\]
+ثم تطبيق حصر دالة المقلوب تدريجياً للوصول إلى الحصر الأمثل الأدق سعة: $\dfrac{1}{3} \le \dfrac{2x - 1}{x + 2} \le 1$ بسعة $l = \dfrac{2}{3} \approx 0.67$.
+\end{masyada}
+سعة الحصر الأمثل هي: $l = 1 - \dfrac{1}{3} = \dfrac{2}{3}$. \radarnuqta{1.00}
+\end{enumerate}
+\end{enumerate}
+
+\khatwa{حل التمرين الثالث (08 نقاط):}
+\begin{enumerate}
+\item الشكل النموذجي والتحليل:
+\begin{enumerate}
+\item إثبات الشكل النموذجي:
+ننطلق من العبارة المنشورة: $f(x) = -x^2 + 6x - 5 = -(x^2 - 6x) - 5$.
+نلاحظ أنّ: $x^2 - 6x = (x - 3)^2 - 3^2 = (x - 3)^2 - 9$.
+بالتعويض:
+\[
+f(x) = -\left[(x - 3)^2 - 9\right] - 5 = -(x - 3)^2 + 9 - 5 = -(x - 3)^2 + 4
+\]
+وهو الشكل النموذجي المطلوب. \radarnuqta{1.00}
+
+\item تحليل $f(x)$ إلى جداء عاملين:
+نستعمل المتطابقة الشهيرة الثالثة $A^2 - B^2 = (A - B)(A + B)$ على الشكل النموذجي:
+\[
+f(x) = 4 - (x - 3)^2 = 2^2 - (x - 3)^2 = \left[2 - (x - 3)\right]\left[2 + (x - 3)\right]
+\]
+بتبسيط ما بداخل القوسين:
+\[
+2 - (x - 3) = 2 - x + 3 = 5 - x \quad \text{و} \quad 2 + (x - 3) = 2 + x - 3 = x - 1
+\]
+إذن التحليل هو:
+\[
+f(x) = (5 - x)(x - 1)
+\]
+\radarnuqta{1.00}
+\end{enumerate}
+
+\item شفعية الدالة:
+مجموعة التعريف هي $\R$ وهي متناظرة بالنسبة إلى الصفر (من أجل كل $x \in \R$ فإن $-x \in \R$).
+\begin{masyada}[إغفال شرط تناظر مجموعة التعريف في الشفعية]
+قبل الشروع في حساب $f(-x)$ لاختبار شفعية الدالة، يجب التحقق أولاً من الشرط الأولي الضروري:
+\[
+\text{من أجل كل } x \in D_f \implies -x \in D_f
+\]
+أي أن مجموعة التعريف $D_f$ متناظرة بالنسبة إلى الصفر (المبدأ $O$).
+فإذا كانت مجموعة التعريف غير متناظرة (مثلاً المجال $[0, +\infty[$ أو $[-2, 4]$)، فإن الدالة تكون مباشرة غير زوجية وغير فردية دون الحاجة لأي حساب جبري. في هذه المسألة $D_f = \R$ وهي متناظرة، لذا كان لزاماً علينا حساب $f(-x)$ واستنتاج عدم التساوي مع $f(x)$ أو $-f(x)$.
+\end{masyada}
+نحسب $f(-x)$:
+\[
+f(-x) = -(-x)^2 + 6(-x) - 5 = -x^2 - 6x - 5
+\]
+نلاحظ أنّ:
+\begin{itemize}
+\item $f(-x) \ne f(x)$ لأن $-x^2 - 6x - 5 \ne -x^2 + 6x - 5$ (فالدالة ليست زوجية).
+\item $-f(x) = -(-x^2 + 6x - 5) = x^2 - 6x + 5 \ne f(-x)$ (فالدالة ليست فردية).
+\end{itemize}
+إذن الدالة $f$ ليست زوجية وليست فردية. \radarnuqta{1.00}
+
+\item اتجاه التغير والقيمة الحدية:
+\begin{enumerate}
+\item دراسة اتجاه التغير:
+\begin{itemize}
+\item \textbf{على المجال $]-\infty, 3]$:}
+ليكن $x_1, x_2 \in ]-\infty, 3]$ بحيث $x_1 < x_2 \le 3$.
+بطرح 3: $x_1 - 3 < x_2 - 3 \le 0$.
+العددان سالبان، ودالة المربع متناقصة تمامًا على الأعداد السالبة:
+\[
+(x_1 - 3)^2 > (x_2 - 3)^2
+\]
+بالضرب في $-1$ (يعكس الترتيب):
+\[
+-(x_1 - 3)^2 < -(x_2 - 3)^2
+\]
+بإضافة 4:
+\[
+-(x_1 - 3)^2 + 4 < -(x_2 - 3)^2 + 4 \implies f(x_1) < f(x_2)
+\]
+إذن الدالة $f$ متزايدة تمامًا على المجال $]-\infty, 3]$.
+
+\item \textbf{على المجال $[3, +\infty[$:}
+ليكن $x_1, x_2 \in [3, +\infty[$ بحيث $3 \le x_1 < x_2$.
+بطرح 3: $0 \le x_1 - 3 < x_2 - 3$.
+العددان موجبان، ودالة المربع متزايدة تمامًا على الأعداد الموجبة:
+\[
+(x_1 - 3)^2 < (x_2 - 3)^2
+\]
+بالضرب في $-1$:
+\[
+-(x_1 - 3)^2 > -(x_2 - 3)^2
+\]
+بإضافة 4:
+\[
+-(x_1 - 3)^2 + 4 > -(x_2 - 3)^2 + 4 \implies f(x_1) > f(x_2)
+\]
+إذن الدالة $f$ متناقصة تمامًا على المجال $[3, +\infty[$.
+\end{itemize}
+\radarnuqta{1.50}
+
+\item جدول التغيرات والقيمة الحدية العظمى:
+جدول التغيرات:
+\begin{LTR}
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2.5,espcl=3.5]{$x$ / 1, $f(x)$ / 2}{$-\infty$, $3$, $+\infty$}
+\tkzTabVar{-/ $-\infty$, +/ $4$, -/ $-\infty$}
+\end{tikzpicture}
+\end{center}
+\end{LTR}
+بما أن $f$ تتزايد حتى تبلغ 4 عند $x = 3$ ثم تتناقص، وبما أن $-(x - 3)^2 \le 0$ فإن $f(x) \le 4$ دائمًا.
+إذن القيمة الحدية العظمى للدالة $f$ هي $M = 4$ وتبلغها عند النقطة ذات الفاصلة $x = 3$ (ذروة القطع المكافئ هي النقطة $S(3, 4)$). \radarnuqta{1.00}
+\end{enumerate}
+
+\item نقاط التقاطع والرسم البياني:
+\begin{enumerate}
+\item إحداثيات نقاط التقاطع مع المحورين:
+\begin{itemize}
+\item \textbf{مع محور الفواصل $(x'x)$:} نضع $f(x) = 0$.
+باستعمال الشكل المحلل: $(5 - x)(x - 1) = 0 \iff 5 - x = 0$ أو $x - 1 = 0 \iff x = 5$ أو $x = 1$.
+إذن المنحنى يقطع محور الفواصل في النقطتين: $A(1, 0)$ و $B(5, 0)$.
+\item \textbf{مع محور التراتيب $(y'y)$:} نحسب صورة الصفر: $f(0) = -0^2 + 6(0) - 5 = -5$.
+إذن نقطة التقاطع مع محور التراتيب هي: $C(0, -5)$.
+\end{itemize}
+\radarnuqta{1.00}
+
+\item الاستنتاج الهندسي والرسم البياني:
+لدينا $f(x) = -(x - 3)^2 + 4$. المنحنى $(C_f)$ هو صورة منحنى الدالة المرجعية $g(x) = -x^2$ بالانسحاب الذي شعاعه:
+\[
+\vec{v} = 3\,\vec{i} + 4\,\vec{j} \quad \text{أي} \quad \vec{v}(3, 4)
+\]
+الرسم البياني:
+\begin{center}
+\begin{shakl}
+\begin{LTR}
+\begin{tikzpicture}[scale=0.85, >=stealth]
+  \draw[step=1cm, gray!25, very thin] (-2.5, -6.5) grid (8.5, 5.5);
+  \draw[->, line width=1pt, ramiNavy] (-2.5, 0) -- (8.7, 0) node[right=2pt] {$x$};
+  \draw[->, line width=1pt, ramiNavy] (0, -6.5) -- (0, 5.7) node[above=2pt] {$y$};
+  \node[below left=2pt] at (0,0) {$0$};
+  \foreach \x in {-2,-1,1,2,3,4,5,6,7,8} \draw (\x,0.08) -- (\x,-0.08) node[below, font=\tiny] {\x};
+  \foreach \y in {-6,-5,-4,-3,-2,-1,1,2,3,4,5} \draw (0.08,\y) -- (-0.08,\y) node[left, font=\tiny] {\y};
+
+  % المنحنى المرجعي g(x) = -x^2 (متقطع)
+  \draw[dashed, line width=1.1pt, ramiTeal, domain=-2.4:2.4, samples=40] plot (\x, {-\x*\x});
+  \node[left, font=\scriptsize, ramiTeal] at (-1.5, -3) {$(\mathcal{P}_0): y = -x^2$};
+  \fill[ramiTeal] (0,0) circle (2pt);
+
+  % شعاع الانسحاب v = 3i + 4j
+  \draw[->, line width=1.8pt, ramiGold!90!black] (0,0) -- node[midway, left=4pt, font=\scriptsize\bfseries] {$\vec{v} = 3\vec{i} + 4\vec{j}$} (3, 4);
+
+  % محور التناظر x = 3
+  \draw[dotted, line width=1pt, ramiGray] (3, -6.2) -- (3, 5.2) node[above, font=\tiny\bfseries] {\RL{محور التناظر: $x=3$}};
+
+  % المنحنى البياني f(x) = -(x-3)^2 + 4
+  \draw[domain=-0.25:6.25, smooth, samples=100, line width=1.5pt, ramiNavy] plot (\x, {-((\x-3)*(\x-3)) + 4});
+  \node[ramiNavy, right, font=\bfseries] at (5.5, 2.0) {$(\mathcal{C}_f)$};
+
+  % الذروة والنقاط المميزة
+  \fill[ramiRed] (3,4) circle (2.5pt) node[above=2pt, font=\footnotesize\bfseries] {$S(3, 4)$};
+  \draw[dashed, ramiRed, line width=0.7pt] (3,0) -- (3,4) -- (0,4);
+  \fill[ramiTeal] (1,0) circle (2.2pt) node[below left, font=\scriptsize\bfseries] {$A(1, 0)$};
+  \fill[ramiTeal] (5,0) circle (2.2pt) node[below right, font=\scriptsize\bfseries] {$B(5, 0)$};
+  \fill[ramiNavy] (0,-5) circle (2.2pt) node[left, font=\scriptsize\bfseries] {$C(0, -5)$};
+
+  % المستقيم y = 3
+  \draw[dashed, line width=0.9pt, ramiGold!90!black] (-1.5, 3) -- (7.5, 3) node[right, font=\scriptsize] {$y = 3$};
+  \fill[ramiGold!90!black] (2, 3) circle (2.2pt) node[above left, font=\tiny] {$(2, 3)$};
+  \fill[ramiGold!90!black] (4, 3) circle (2.2pt) node[above right, font=\tiny] {$(4, 3)$};
+
+  % إبراز مجال الحلول [1, 5] على محور الفواصل
+  \draw[line width=3.2pt, ramiGreen, opacity=0.8] (1,0) -- (5,0);
+  \node[below=4pt, font=\scriptsize\bfseries, ramiGreen!80!black] at (3,0) {$S = [1, 5]$};
+\end{tikzpicture}
+\end{LTR}
+\end{shakl}
+\end{center}
+\radarnuqta{1.00}
+\end{enumerate}
+
+\item التوظيف والحلول:
+\begin{enumerate}
+\item حل المتراجحة $f(x) \ge 0$:
+\begin{itemize}
+\item \textbf{بيانيًا:} نبحث عن فواصل النقاط من المنحنى $(C_f)$ الواقعة فوق أو على محور الفواصل $(x'x)$. نلاحظ أنّ المنحنى يقع فوق محور الفواصل تمامًا بين النقطتين $A(1, 0)$ و $B(5, 0)$.
+\item \textbf{جبريًا:} باستعمال جدول إشارة الجداء $(5 - x)(x - 1)$، يكون الجداء موجبًا أو معدومًا داخل مجال الجذرين $[1, 5]$.
+\end{itemize}
+إذن مجموعة حلول المتراجحة هي: $S = [1, 5]$. \radarnuqta{0.25}
+
+\item حل المعادلة $f(x) = 3$:
+\begin{itemize}
+\item \textbf{بيانيًا:} فواصل نقط تقاطع المنحنى $(C_f)$ مع المستقيم ذي المعادلة $y = 3$ هي الفاصلتان $x = 2$ و $x = 4$.
+\item \textbf{جبريًا:} باستعمال الشكل النموذجي:
+\[
+-(x - 3)^2 + 4 = 3 \iff (x - 3)^2 = 1 \iff x - 3 = 1 \ \text{أو} \ x - 3 = -1
+\]
+ومنه: $x = 4$ أو $x = 2$.
+\end{itemize}
+إذن مجموعة حلول المعادلة هي: $S' = \{2, 4\}$. \radarnuqta{0.25}
+\end{enumerate}
+\end{enumerate}
+\end{hall}
+\end{document}

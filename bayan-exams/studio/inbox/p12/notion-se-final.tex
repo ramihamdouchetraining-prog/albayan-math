@@ -1,0 +1,754 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+% تصميم «مرصد الدليل» — موضوع النخبة، علوم تجريبية. عمود واحد، مقروء بالأبيض والأسود.
+\usepackage[top=1.25cm,bottom=1.45cm,left=1.55cm,right=1.55cm,footskip=22pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage[most]{tcolorbox}
+\usepackage{eso-pic}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage{enumitem}
+\usepackage{fontspec}
+\providecommand\UseMathForPositioningText{}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\setmainfont[Script=Arabic]{Amiri}
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.06]{Amiri}
+\newfontfamily\arabicfontsf[Script=Arabic,Scale=1.0]{Amiri}
+\newfontfamily\arabicfonttt[Script=Arabic,Scale=0.96]{Amiri}
+
+\definecolor{deep}{RGB}{9,62,68}
+\definecolor{gold}{RGB}{171,128,47}
+\definecolor{mist}{RGB}{242,247,246}
+\definecolor{cream}{RGB}{253,250,243}
+\definecolor{solg}{RGB}{112,48,62}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*)},leftmargin=*,itemsep=4pt,topsep=3pt}
+\setlist[enumerate,2]{label=\alph*),leftmargin=*,itemsep=2pt,topsep=2pt}
+\setlist[itemize]{leftmargin=*,itemsep=1.5pt,topsep=2pt}
+
+% خلفية: شريط جانبي رفيع ومنحنى متقارب في أسفل الصفحة
+\AddToShipoutPictureBG{\LRE{\begin{tikzpicture}[remember picture,overlay]
+  \fill[deep] (current page.north east) rectangle ($(current page.south east)+(-0.42,0)$);
+  \draw[gold,line width=1.1pt] ($(current page.north east)+(-0.56,0)$) -- ($(current page.south east)+(-0.56,0)$);
+  \draw[gold,line width=0.7pt] ($(current page.south west)+(0.8,1.12)$) -- ($(current page.south east)+(-1.1,1.12)$);
+  \foreach \i in {0,...,6} \fill[gold] ($(current page.north east)+(-0.21,-1.4-0.42*\i)$) circle (0.045);
+\end{tikzpicture}}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\footnotesize\color{deep}\textbf{مرصد الدليل}\quad\textcolor{gold}{\textbullet}\quad من إعداد الأستاذ حمدوش رامي\quad\textcolor{gold}{\textbullet}\quad العلوم التجريبية\quad\textcolor{gold}{\textbullet}\quad الصفحة \thepage}
+
+\newcommand{\Masthead}{%
+\noindent\LRE{\begin{tikzpicture}[x=1cm,y=1cm]
+  \useasboundingbox (0,0) rectangle (17.7,4.25);
+  \fill[deep,rounded corners=7pt] (0,0) rectangle (17.7,4.25);
+  \draw[gold,line width=0.8pt,rounded corners=5pt] (0.13,0.13) rectangle (17.57,4.12);
+  % شعار: منحنى يقترب من مقاربه ثم عدسة
+  \begin{scope}[shift={(0.75,0.75)}]
+    \draw[white!45,line width=0.4pt,step=0.5] (0,0) grid (3.5,2.5);
+    \draw[gold,line width=1pt,dashed] (0,0.15) -- (3.5,2.25);
+    \draw[white,line width=1.5pt,domain=0:3.5,samples=80] plot (\x,{0.15+0.6*\x+1.7*exp(-1.7*\x)});
+    \draw[gold,line width=1.6pt] (2.65,1.74) circle (0.42);
+    \draw[gold,line width=2.4pt] (2.95,1.44) -- (3.38,1.01);
+  \end{scope}
+  \node[anchor=east,text=gold!60!white] at (17.05,3.62) {\RL{\small موضوع النخبة \textbullet\ اختبار الفصل الأول}};
+  \node[anchor=east,text=white] at (17.05,2.78) {\RL{\LARGE\bfseries مرصد الدليل: لا تصدّق العين، برهِن}};
+  \node[anchor=east,text=white] at (17.05,1.90) {\RL{السنة الثالثة ثانوي \textbullet\ شعبة العلوم التجريبية \textbullet\ الرياضيات}};
+  \node[anchor=east,text=white] at (17.05,1.22) {\RL{المدة: ثلاث ساعات ونصف \textbullet\ العلامة الكاملة: 20 نقطة}};
+  \node[anchor=east,text=gold!55!white] at (17.05,0.55) {\RL{\bfseries من إعداد الأستاذ حمدوش رامي}};
+\end{tikzpicture}}\par\vspace{5pt}
+\begin{tcolorbox}[enhanced,colback=cream,colframe=gold,boxrule=0.6pt,arc=3pt,top=3pt,bottom=3pt]
+\textbf{\color{deep}الاسم واللقب:}\ \makebox[8cm]{\dotfill}\quad\textbf{\color{deep}القسم:}\ \makebox[2.6cm]{\dotfill}\hfill\textbf{\color{deep}العلامة:}\ \makebox[1.1cm]{\dotfill}/20\par
+\small قاعدة الورقة: كل قراءة بيانية تخمينٌ حتى يُثبَت، وكل مبرهنة تُفحص شروطها قبل استعمالها.
+\end{tcolorbox}}
+
+% رأس تمرين: رقم · عنوان · نقاط · الفخ الذي ينتظرك
+\newcommand{\ExoHead}[4]{%
+\needspace{6\baselineskip}\par\vspace{5pt}
+\begin{tcolorbox}[enhanced,colback=mist,colframe=deep,boxrule=0pt,borderline south={1.2pt}{0pt}{gold},
+  arc=3pt,left=7pt,right=7pt,top=3pt,bottom=4pt,after=\par\vspace{3pt}]
+\tcbox[on line,colback=cream,colframe=gold,coltext=deep,arc=4pt,boxsep=0pt,left=6pt,right=6pt,top=2pt,bottom=2pt,boxrule=0.8pt]{\bfseries #3 نقاط}\hfill
+{\large\bfseries\color{deep}#2}\quad
+\tcbox[on line,colback=deep,colframe=deep,coltext=white,arc=9pt,boxsep=0pt,left=7pt,right=7pt,top=2pt,bottom=2pt]{\bfseries التمرين #1}\par
+\small\color{gold!75!black}رهان التمرين: #4
+\end{tcolorbox}}
+
+\newcommand{\SolHead}[2]{%
+\needspace{8\baselineskip}\par\vspace{7pt}
+\begin{tcolorbox}[enhanced,colback=solg!6,colframe=solg,boxrule=0.8pt,arc=3pt,left=7pt,right=7pt,top=3pt,bottom=3pt]
+{\bfseries\color{solg}الحل المفصل — التمرين #1}\hfill{\bfseries\color{solg}#2}
+\end{tcolorbox}}
+
+\newcommand{\EndPaper}{%
+\par\vspace{8pt}\begin{tcolorbox}[enhanced,colback=deep,colframe=gold,boxrule=0.9pt,arc=4pt,halign=center,coltext=white]
+\textbf{انتهى الموضوع.} راجع حالات الأطراف ونقاط الوصل قبل أن تسلّم ورقتك.
+\end{tcolorbox}}
+\begin{document}
+\Masthead
+\ExoHead{الأول}{قرائن لا تكفيها العين}{05}{قرائن واحدة ومنحنيان مختلفان.}
+%%EXO points=05 title="قرائن لا تكفيها العين" idea="إعادة بناء دالة من مقارب ومماس ثم بناء منحنى آخر يشاركها القرائن"
+يمثل الشكل منحنى الدالة \(f\)، والمستقيم المقارب \((\Delta)\) له
+عند \(+\infty\)، والمماس \((T)\) للمنحنى عند النقطة \(A\) ذات
+الفاصلة \(0\).
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=0.68cm,y=0.44cm,>=stealth]
+  \draw[gray!45,densely dotted,step=1]
+    (-1.5,-3) grid (5,6);
+  \draw[->] (-1.5,0)--(5.2,0) node[right] {\(x\)};
+  \draw[->] (0,-3)--(0,6.25) node[above] {\(y\)};
+
+  \foreach \x in {-1,1,2,3,4,5}
+    \draw (\x,0.08)--(\x,-0.08) node[below] {\(\x\)};
+  \foreach \y in {-3,-2,-1,1,2,3,4,5,6}
+    \draw (0.08,\y)--(-0.08,\y) node[left] {\(\y\)};
+
+  \begin{scope}
+    \clip (-1.5,-3) rectangle (5,6);
+    \draw[gray,dashed,line width=0.9pt]
+      (-1.5,-1.5)--(5,5);
+    \draw[gray,densely dotted,line width=1.2pt]
+      (-1.5,-0.5)--(5,6);
+    \draw[black,line width=1.3pt,domain=-1.5:5,samples=180]
+      plot (\x,{\x+(\x+1)*exp(-\x)});
+  \end{scope}
+
+  \fill (0,1) circle (2pt);
+  \node[anchor=south west] at (0.10,1.12) {\(A\)};
+
+  \draw[black,line width=1.3pt] (5.5,5.2)--(6.3,5.2);
+  \node[anchor=west] at (6.4,5.2) {\((C_f)\)};
+  \draw[gray,dashed,line width=0.9pt] (5.5,4.3)--(6.3,4.3);
+  \node[anchor=west] at (6.4,4.3) {\((\Delta)\)};
+  \draw[gray,densely dotted,line width=1.2pt]
+    (5.5,3.4)--(6.3,3.4);
+  \node[anchor=west] at (6.4,3.4) {\((T)\)};
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+نعلم أن \(f\) معرفة على \(\mathbb{R}\) بعبارة من الشكل:
+\[
+  f(x)=ax+b+(cx+d)\mathrm e^{-x},
+\]
+حيث \(a\) و\(b\) و\(c\) و\(d\) أعداد حقيقية.
+
+\begin{enumerate}
+  \item بالقراءة البيانية، عيّن معادلة \((\Delta)\)، وإحداثيي \(A\)،
+  ومعامل توجيه \((T)\).
+  \hfill \(1{,}25\) ن
+
+  \item باستعمال القرائن السابقة، عيّن الأعداد \(a\) و\(b\) و\(c\)
+  و\(d\).
+  \hfill \(1{,}25\) ن
+
+  يمكن استعمال العبارة
+  \(f(x)=x+(x+1)\mathrm e^{-x}\) فيما يلي.
+
+  \item يبدو المنحنى منطبقاً على مقاربه في يمين الشكل.
+  عيّن جميع نقاط تقاطعهما، ثم بيّن أن هذا الانطباق الظاهري
+  لا يتحقق عند أي فاصلة موجبة.
+  \hfill \(1\) ن
+
+  \item هل يمكن بناء دالة \(H\) من الشكل
+  \(H(x)=x+P(x)\mathrm e^{-x}\)، حيث \(P\) كثير حدود من الدرجة
+  الثانية، تحقق الشروط الثلاثة الآتية؟
+  \begin{itemize}
+    \item المستقيم \((\Delta)\) مقارب لمنحناها عند \(+\infty\).
+    \item يمر منحناها بـ \(A\) ويقبل عندها المماس \((T)\).
+    \item يقطع منحناها المستقيم \((\Delta)\) في نقطتين مختلفتين.
+  \end{itemize}
+  ابنِ مثالاً مع التبرير، أو برهن استحالة ذلك.
+  \hfill \(1{,}5\) ن
+\end{enumerate}
+%%ENDEXO
+\ifdefined\BayanSol
+\SolHead{الأول}{05 نقاط}
+%%SOL
+\begin{enumerate}
+  \item يمر \((\Delta)\) بالمبدأ وبالنقطة ذات الإحداثيين
+  \((1\,;1)\)، ومنه معادلته \(y=x\) \mbox{(\(0{,}5\) ن)}.
+
+  نقرأ \(A(0\,;1)\) \mbox{(\(0{,}25\) ن)}. والمماس \((T)\) يمر
+  بـ \(A\) وبالنقطة \((1\,;2)\)، فمعامل توجيهه هو \(1\)
+  \mbox{(\(0{,}5\) ن)}.
+
+  \item بما أن
+  \[
+    \lim_{x\to+\infty}(cx+d)\mathrm e^{-x}=0,
+  \]
+  فإن المستقيم \(y=ax+b\) مقارب للمنحنى عند \(+\infty\).
+  بمطابقته مع \((\Delta)\) نجد \(a=1\) و\(b=0\)
+  \mbox{(\(0{,}5\) ن)}.
+
+  من \(f(0)=1\) نستنتج \(b+d=1\)، ومنه \(d=1\)
+  \mbox{(\(0{,}25\) ن)}.
+
+  بالاشتقاق:
+  \[
+    f'(x)=a+(c-cx-d)\mathrm e^{-x}.
+  \]
+  وبما أن \(f'(0)=1\)، فإن \(a+c-d=1\)، ومنه \(c=1\)
+  \mbox{(\(0{,}5\) ن)}. إذن:
+  \[
+    f(x)=x+(x+1)\mathrm e^{-x}.
+  \]
+
+  \item تتحقق نقطة التقاطع عندما \(f(x)=x\)، أي عندما
+  \((x+1)\mathrm e^{-x}=0\). الأسية موجبة تماماً، ومنه
+  \(x=-1\). نقطة التقاطع الوحيدة هي \((-1\,;-1)\)
+  \mbox{(\(0{,}5\) ن)}.
+
+  لكل \(x\geq0\)، لدينا
+  \(f(x)-x=(x+1)\mathrm e^{-x}>0\)، فلا ينطبق المنحنى على
+  المقارب عند أي فاصلة موجبة \mbox{(\(0{,}25\) ن)}.
+  ومع ذلك يؤول الفرق إلى \(0\) عند \(+\infty\)، وهو ما يفسر
+  المظهر البياني \mbox{(\(0{,}25\) ن)}.
+
+  \item نختار
+  \[
+    P(x)=1+x-x^2
+    \qquad\text{و}\qquad
+    H(x)=x+(1+x-x^2)\mathrm e^{-x}.
+  \]
+  \mbox{(\(0{,}5\) ن)}
+
+  لدينا \(H(0)=1\)، فيمر المنحنى بـ \(A\) \mbox{(\(0{,}25\) ن)}.
+  كما أن
+  \[
+    H'(x)=1+\bigl(P'(x)-P(x)\bigr)\mathrm e^{-x},
+  \]
+  ومنه \(H'(0)=1+P'(0)-P(0)=1\).
+  إذن مماسه عند \(A\) هو \((T):y=x+1\) \mbox{(\(0{,}25\) ن)}.
+
+  وبالتزايد المقارن،
+  \(H(x)-x=P(x)\mathrm e^{-x}\to0\) عند \(+\infty\)،
+  فيكون \((\Delta)\) مقارباً \mbox{(\(0{,}25\) ن)}.
+
+  أخيراً، \(H(x)=x\) يكافئ \(1+x-x^2=0\)، وحلاه المختلفان هما
+  \(\dfrac{1-\sqrt5}{2}\) و\(\dfrac{1+\sqrt5}{2}\).
+  إذن يوجد تقاطعان مختلفان \mbox{(\(0{,}25\) ن)}.
+\end{enumerate}
+
+\textbf{الفخ المقصود:} اشتراك منحنيين في نقطة ومماس ومقارب لا يحدد
+عدد تقاطعات كل منهما مع المقارب.
+
+\textbf{مفتاح الفكرة:} الفرق بين الدالة والمقارب هو الذي يكشف التقاطع؛
+أما القرائن المحلية عند \(A\) فتحدد قيمة هذا الفرق ومشتقته عند \(0\).
+
+\textbf{طريق ثانٍ:} في سؤال البناء نكتب
+\(P(x)=1+x+\lambda x^2\) لضمان قيمة الدالة ومشتقتها عند \(0\)،
+ثم نختار \(\lambda=-1\) للحصول على جذرين مختلفين لـ \(P\).
+%%ENDSOL
+\fi
+
+\ExoHead{الثاني}{نهاية ليست قيمة}{05}{برهان يبدو سليماً، وفيه قيمة لم تُبلَغ قط.}
+%%EXO points=05 title="نهاية ليست قيمة" idea="إصلاح برهان يخلط بين نهاية غير منتهية وقيمة محققة ومناقشة المستويات الطرفية"
+نعتبر الدالة \(\varphi\) المعرفة على \(\mathbb{R}\) بـ:
+\[
+  \varphi(x)=(x-1)\mathrm e^x.
+\]
+
+\begin{enumerate}
+  \item احسب مشتقة \(\varphi\) ونهايتيها عند طرفي
+  \(\mathbb{R}\)، ثم شكّل جدول تغيراتها.
+  \hfill \(1{,}25\) ن
+
+  \item كتب تلميذ البرهان الآتي:
+
+  «الدالة \(\varphi\) مستمرة ومتناقصة تماماً على
+  \(]-\infty\,;0]\)، وقيمتها عند الطرف \(0\) هي \(-1\)،
+  ونهايتها عند الطرف الآخر هي \(0\). إذن، حسب مبرهنة القيم
+  المتوسطة والرتابة، لكل
+  \(m\in[-1\,;0]\) حل وحيد للمعادلة \(\varphi(x)=m\) في هذا
+  المجال.
+
+  ومن جهة أخرى، \(\varphi\) مستمرة ومتزايدة تماماً على
+  \([0\,;+\infty[\)، وتنطلق من \(-1\) وتتجه نحو \(+\infty\).
+  لذلك، لكل \(m\in]-1\,;0]\) حلان مختلفان للمعادلة في
+  \(\mathbb{R}\).»
+
+  حدّد موضع الخلل بدقة، ثم أصلح الاستنتاج الأول مع تبريره.
+  \hfill \(1{,}25\) ن
+
+  \item ناقش حسب قيم \(m\) عدد حلول المعادلة
+  \(\varphi(x)=m\) في \(\mathbb{R}\). اعتنِ بالحالتين الطرفيتين
+  \(m=-1\) و\(m=0\).
+  \hfill \(1{,}5\) ن
+
+  \item عيّن قيم \(m\) التي تكون من أجلها للمعادلة
+  \(\varphi(x)=m\) بالضبط حلان، أحدهما في \(]-1\,;0[\)
+  والآخر في \(]0\,;1[\).
+  \hfill \(1\) ن
+\end{enumerate}
+%%ENDEXO
+\ifdefined\BayanSol
+\SolHead{الثاني}{05 نقاط}
+%%SOL
+\begin{enumerate}
+  \item بالاشتقاق:
+  \[
+    \varphi'(x)=x\mathrm e^x.
+  \]
+  وبما أن الأسية موجبة تماماً، فإن إشارة \(\varphi'\) هي إشارة
+  \(x\) \mbox{(\(0{,}5\) ن)}.
+
+  إذن \(\varphi\) متناقصة تماماً على \(]-\infty\,;0]\)،
+  ومتزايدة تماماً على \([0\,;+\infty[\) \mbox{(\(0{,}25\) ن)}.
+
+  بالتزايد المقارن:
+  \[
+    \lim_{x\to-\infty}(x-1)\mathrm e^x=0,
+    \qquad
+    \lim_{x\to+\infty}(x-1)\mathrm e^x=+\infty.
+  \]
+  كما أن \(\varphi(0)=-1\). وعليه يكون جدول التغيرات:
+  \[
+    0\quad\searrow\quad -1\quad\nearrow\quad +\infty,
+  \]
+  حيث \(0\) في يسار الجدول نهاية لا قيمة محققة
+  \mbox{(\(0{,}5\) ن)}.
+
+  \item الخلل هو إدراج \(m=0\) في مجموعة القيم التي يبلغها الفرع
+  الأيسر: النهاية عند \(-\infty\) ليست قيمة للدالة عند طرف من
+  مجالها \mbox{(\(0{,}5\) ن)}.
+
+  بالفعل، لكل \(x\leq0\) لدينا \(x-1<0\) و\(\mathrm e^x>0\)،
+  ومنه \(\varphi(x)<0\). إذن لا يبلغ هذا الفرع القيمة \(0\).
+  وبالاستمرارية والرتابة، صورة \(]-\infty\,;0]\) هي
+  \([-1\,;0[\)؛ ولكل \(m\) من هذا المجال حل وحيد على الفرع
+  الأيسر \mbox{(\(0{,}5\) ن)}.
+
+  أما على الفرع الأيمن فالصورة هي \([-1\,;+\infty[\).
+  لذلك يكون للمعادلة حلان مختلفان فقط عندما
+  \(m\in]-1\,;0[\) \mbox{(\(0{,}25\) ن)}.
+
+  \item باستعمال الاستمرارية والرتابة على الفرعين:
+  \begin{itemize}
+    \item إذا \(m<-1\)، فلا حل، لأن \(-1\) هي القيمة الصغرى
+    \mbox{(\(0{,}25\) ن)}.
+    \item إذا \(m=-1\)، فالحل الوحيد هو \(x=0\)
+    \mbox{(\(0{,}25\) ن)}.
+    \item إذا \(-1<m<0\)، يوجد حل على كل فرع، وهما مختلفان:
+    أحدهما سالب والآخر موجب \mbox{(\(0{,}5\) ن)}.
+    \item إذا \(m=0\)، فلا حل على الفرع الأيسر، والحل الوحيد
+    هو \(x=1\) \mbox{(\(0{,}25\) ن)}.
+    \item إذا \(m>0\)، فلا حل على الفرع الأيسر، ويوجد حل وحيد
+    على الفرع الأيمن \mbox{(\(0{,}25\) ن)}.
+  \end{itemize}
+
+  \item نحسب
+  \[
+    \varphi(-1)=-\frac2{\mathrm e},
+    \qquad
+    \varphi(0)=-1,
+    \qquad
+    \varphi(1)=0.
+  \]
+  \mbox{(\(0{,}25\) ن)}
+
+  بما أن \(\varphi\) متناقصة تماماً، فإن وجود حل في
+  \(]-1\,;0[\) يكافئ
+  \[
+    -1<m<-\frac2{\mathrm e}.
+  \]
+  \mbox{(\(0{,}25\) ن)}
+
+  وبما أنها متزايدة تماماً على \([0\,;1]\)، فإن وجود حل في
+  \(]0\,;1[\) يكافئ \(-1<m<0\) \mbox{(\(0{,}25\) ن)}.
+
+  بتقاطع الشرطين نجد:
+  \[
+    \boxed{-1<m<-\frac2{\mathrm e}}.
+  \]
+  ولكل قيمة في هذا المجال لا يوجد حل ثالث حسب المناقشة السابقة
+  \mbox{(\(0{,}25\) ن)}.
+\end{enumerate}
+
+\textbf{الفخ المقصود:} نهاية الدالة عند ما لا نهاية قد تكون حداً لصورة
+المجال دون أن تنتمي إليها. كذلك لا يُحسب الحل \(x=0\) مرتين عند
+\(m=-1\).
+
+\textbf{مفتاح الفكرة:} نحدد صورة كل فرع مع الانتباه إلى إدراج طرفها
+أو استبعاده، ثم نعد الحلول دون تكرار.
+
+\textbf{طريق ثانٍ:} لمعالجة المستوى \(m=0\) مباشرة، تكافئ المعادلة
+\((x-1)\mathrm e^x=0\) المعادلة \(x-1=0\)، لأن الأسية لا تنعدم.
+%%ENDSOL
+\fi
+
+\ExoHead{الثالث}{حركية في مفاعل}{05}{التغذية تقفز، فماذا يبقى مستمراً وماذا ينكسر؟}
+%%EXO points=05 title="حركية في مفاعل" idea="استمرارية التركيز لا تضمن اشتقاقيته عند تغيير التغذية"
+في مفاعل متجانس نرمز بـ \(C(t)\) إلى تركيز مادة عند اللحظة \(t\)،
+حيث \(t\) بالساعات و\(C(t)\) بوحدة تركيز مناسبة. في كل مرحلة يحقق
+التركيز المعادلة:
+\[
+  C'(t)=s(t)-C(t).
+\]
+يمثل الشكل معدل التغذية \(s\) بدلالة الزمن؛ عند \(t=1\) تتغير التغذية
+فجأة. الدالة \(C\) مستمرة على \([0\,;+\infty[\)، وقابلة للاشتقاق على
+كل من \(]0\,;1[\) و\(]1\,;+\infty[\)، و\(C(0)=0\).
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=1.1cm,y=0.62cm,>=stealth]
+  \draw[gray!45,densely dotted,step=1] (0,0) grid (4.5,5);
+  \draw[->] (0,0)--(4.8,0) node[right] {\(t\)};
+  \draw[->] (0,0)--(0,5.25) node[above] {\(s\)};
+  \foreach \x in {1,2,3,4}
+    \draw (\x,0.06)--(\x,-0.06) node[below] {\(\x\)};
+  \foreach \y in {1,2,3,4,5}
+    \draw (0.06,\y)--(-0.06,\y) node[left] {\(\y\)};
+  \draw[black,line width=1.4pt] (0,4)--(1,4);
+  \draw[black,line width=1.4pt] (1,2)--(4.5,2);
+  \fill (0,4) circle (2pt);
+  \draw[black,fill=white,line width=1pt] (1,4) circle (2.4pt);
+  \draw[black,fill=white,line width=1pt] (1,2) circle (2.4pt);
+  \draw[gray,dashed] (1,0)--(1,2);
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+يُعطى أن \(2<\mathrm e<3\).
+
+\begin{enumerate}
+  \item اقرأ من الشكل قيمة التغذية قبل \(t=1\)، ثم عيّن \(C(t)\)
+  على \([0\,;1]\).
+  \hfill \(0{,}75\) ن
+
+  \item احسب \(C(1)\)، وقارنه بالعدد \(2\).
+  \hfill \(0{,}5\) ن
+
+  يمكن استعمال \(C(1)=4(1-\mathrm e^{-1})\) فيما يلي.
+
+  \item اقرأ قيمة التغذية بعد \(t=1\)، ثم عيّن \(C(t)\) على
+  \([1\,;+\infty[\).
+  \hfill \(0{,}75\) ن
+
+  \item احسب المشتقتين اليمنى واليسرى لـ \(C\) عند \(1\).
+  هل \(C\) قابلة للاشتقاق عند هذه اللحظة؟
+  \hfill \(0{,}5\) ن
+
+  \item ادرس اتجاه تغير \(C\) على \([0\,;+\infty[\)، واحسب نهايتها
+  عند \(+\infty\)، ثم أثبت أن \(0\leq C(t)<4\) لكل \(t\geq0\).
+  \hfill \(1\) ن
+
+  \item أثبت وجود لحظة وحيدة \(\tau\) يكون فيها \(C(\tau)=2\)،
+  ثم بيّن أن \(\dfrac12<\tau<1\).
+  \hfill \(0{,}75\) ن
+
+  \item نضع \(c_*=3-\dfrac{2}{\mathrm e}\).
+  دون حساب اللحظتين، أثبت أن التركيز يساوي \(c_*\) في لحظتين
+  مختلفتين بالضبط، وحدد مجال كل منهما بالنسبة إلى \(\tau\) و\(1\).
+  \hfill \(0{,}75\) ن
+\end{enumerate}
+%%ENDEXO
+\ifdefined\BayanSol
+\SolHead{الثالث}{05 نقاط}
+%%SOL
+\begin{enumerate}
+  \item نقرأ \(s(t)=4\) قبل \(1\) \mbox{(\(0{,}25\) ن)}.
+  حلول \(C'=4-C\) هي \(C(t)=4+K\mathrm e^{-t}\).
+  ومن \(C(0)=0\) نجد \(K=-4\)، ومنه
+  \(C(t)=4(1-\mathrm e^{-t})\) على \([0\,;1]\)
+  \mbox{(\(0{,}5\) ن)}.
+
+  \item \(C(1)=4-4/\mathrm e\). وبما أن \(\mathrm e>2\)،
+  فإن \(4/\mathrm e<2\)، وبالتالي \(C(1)>2\)
+  \mbox{(\(0{,}5\) ن)}.
+
+  \item بعد \(1\) نقرأ \(s(t)=2\). حلول المعادلة \(C'=2-C\)
+  تكتب على الصورة \(C(t)=2+K\mathrm e^{1-t}\).
+  باستمرارية \(C\) عند \(1\)، يكون
+  \(K=C(1)-2=2-4/\mathrm e\).
+  إذن على \([1\,;+\infty[\):
+  \[
+    C(t)=2+\left(2-\frac4{\mathrm e}\right)\mathrm e^{1-t}.
+  \]
+  \mbox{(\(0{,}75\) ن)}
+
+  \item من الفرع الأول \(C'_-(1)=4/\mathrm e\)، ومن الثاني
+  \(C'_+(1)=-2+4/\mathrm e\) \mbox{(\(0{,}25\) ن)}.
+  المشتقتان مختلفتان، فلا تكون \(C\) قابلة للاشتقاق عند \(1\)
+  \mbox{(\(0{,}25\) ن)}.
+
+  \item قبل \(1\)، \(C'(t)=4\mathrm e^{-t}>0\). وبعد \(1\)،
+  بما أن \(2-4/\mathrm e>0\)، فإن
+  \(C'(t)=-(2-4/\mathrm e)\mathrm e^{1-t}<0\).
+  إذن \(C\) متزايدة تماماً على \([0\,;1]\)، ومتناقصة تماماً على
+  \([1\,;+\infty[\) \mbox{(\(0{,}5\) ن)}.
+  كما أن \(\lim_{t\to+\infty}C(t)=2\) \mbox{(\(0{,}25\) ن)}.
+  وأصغر قيمة هي \(C(0)=0\)، وأكبر قيمة هي
+  \(C(1)=4-4/\mathrm e<4\)، فتثبت المتباينة المطلوبة
+  \mbox{(\(0{,}25\) ن)}.
+
+  \item
+  \[
+    C\left(\frac12\right)
+      =4\left(1-\frac1{\sqrt{\mathrm e}}\right)<2,
+    \qquad C(1)>2.
+  \]
+  المتباينة الأولى تكافئ \(\sqrt{\mathrm e}<2\)، وهي صحيحة لأن
+  \(\mathrm e<3<4\) \mbox{(\(0{,}25\) ن)}.
+  بالاستمرارية والرتابة التامة يوجد حل وحيد في
+  \(]\frac12\,;1[\) \mbox{(\(0{,}25\) ن)}.
+  ولا حل بعد \(1\)، لأن صيغة الفرع الثاني تعطي \(C(t)>2\) لكل
+  \(t\geq1\). كما لا حل آخر قبل \(1\) للرتابة التامة
+  \mbox{(\(0{,}25\) ن)}.
+
+  \item بما أن \(\mathrm e>2\)، فإن
+  \[
+    c_*-2=1-\frac2{\mathrm e}>0,
+    \qquad C(1)-c_*=1-\frac2{\mathrm e}>0.
+  \]
+  إذن \(2<c_*<C(1)\) \mbox{(\(0{,}25\) ن)}.
+  على \([\tau\,;1]\) توجد بالاستمرارية والرتابة لحظة وحيدة في
+  \(]\tau\,;1[\) يكون فيها \(C=c_*\) \mbox{(\(0{,}25\) ن)}.
+  وعلى \([1\,;+\infty[\) تنخفض \(C\) تماماً من \(C(1)\) نحو \(2\)،
+  ومن ثم توجد لحظة وحيدة أخرى في \(]1\,;+\infty[\)
+  \mbox{(\(0{,}25\) ن)}.
+\end{enumerate}
+
+\textbf{الفخ المقصود:} استمرار التركيز عند تغيير التغذية لا يفرض تساوي
+مشتقته اليمنى واليسرى. كذلك الاقتراب من \(2\) بعد التغيير لا يعني بلوغها.
+
+\textbf{مفتاح الفكرة:} تُحل المعادلة في كل مرحلة، وتحدد الاستمرارية
+الثابت الجديد، ثم تستعمل الرتابة والاستمرارية لعد اللحظات.
+
+\textbf{طريق ثانٍ:} يمكن حساب المشتقتين الجانبيتين عند \(1\) من
+طرفي المعادلة مباشرة: \(4-C(1)\) و\(2-C(1)\).
+%%ENDSOL
+\fi
+
+\ExoHead{الرابع}{مستقيم يؤدي دورين}{05}{مقارب ومماس في آن واحد، ومناقشة لا تُحسب فيها نقطة مرتين.}
+%%EXO points=05 title="مستقيم يؤدي دورين" idea="مقارب مائل مماس ومناقشة عائلة مستقيمات موازية له"
+نعتبر الدالتين \(g\) و\(f\) المعرفتين على \(\mathbb{R}\) بـ:
+\[
+  g(x)=\mathrm e^x+2x-x^2,
+  \qquad
+  f(x)=x+x^2\mathrm e^{-x}.
+\]
+نعلم أنه لكل \(x\in\mathbb{R}\)،
+\(\mathrm e^x\geq1+x\). نرمز بـ \((C_f)\) إلى منحنى \(f\).
+
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item باستعمال دراسة دالة مناسبة، أثبت أنه لكل \(x\geq0\):
+    \(\mathrm e^x\geq1+x+\dfrac{x^2}{2}\).
+    \item ادرس اتجاه تغير \(g\) ونهايتيها عند طرفي
+    \(\mathbb{R}\). استنتج أن المعادلة \(g(x)=0\) تقبل حلاً
+    وحيداً \(\alpha\)، ثم أثبت أن
+    \(-\dfrac25<\alpha<-\dfrac3{10}\).
+  \end{enumerate}
+  \hfill \(1{,}25\) ن
+
+  يمكن استعمال إشارة \(g\) المستنتجة من تغيراتها في بقية التمرين.
+
+  \item احسب نهايتي \(f\) عند \(-\infty\) و\(+\infty\).
+  أثبت وجود مقارب مائل \((D)\) عند \(+\infty\)، وادرس وضع
+  \((C_f)\) بالنسبة إليه.
+  \hfill \(0{,}75\) ن
+
+  \item
+  \begin{enumerate}
+    \item أثبت أن \(f'(x)=\mathrm e^{-x}g(x)\)، ثم شكّل جدول
+    تغيرات \(f\).
+    \item عبّر عن \(f(\alpha)\) بدلالة \(\alpha\) دون أسية،
+    ثم أثبت أن
+    \[
+      -\frac7{30}<f(\alpha)<-\frac{39}{230}.
+    \]
+  \end{enumerate}
+  \hfill \(1{,}25\) ن
+
+  \item عيّن معادلة المماس لـ \((C_f)\) عند الفاصلة \(0\)، وتحقق
+  من مروره بالنقطة \(A(1\,;1)\). أنشئ \((C_f)\) و\((D)\)،
+  مستعيناً بالنتائج السابقة.
+  \hfill \(0{,}75\) ن
+
+  \item نضع \(d(x)=f(x)-x\). ادرس تغيرات \(d\) ونهايتيها،
+  ثم ناقش حسب قيم الوسيط الحقيقي \(m\) عدد نقاط تقاطع \((C_f)\)
+  مع المستقيم \(y=x+m\).
+  ثم فسّر ما يحدث عند \(m=0\): كيف يلتقي المنحنى مقاربه، وما وضع المستقيم هناك؟
+  \hfill \(1\) ن
+\end{enumerate}
+%%ENDEXO
+\ifdefined\BayanSol
+\SolHead{الرابع}{05 نقاط}
+%%SOL
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item نضع، على \([0\,;+\infty[\):
+    \(q(x)=\mathrm e^x-1-x-\dfrac{x^2}{2}\).
+    عندئذ \(q'(x)=\mathrm e^x-1-x\geq0\) حسب المتباينة المعطاة.
+    وبما أن \(q(0)=0\)، فإن \(q(x)\geq0\) لكل \(x\geq0\)،
+    وهي المتباينة المطلوبة \mbox{(\(0{,}25\) ن)}.
+
+    \item \(g'(x)=\mathrm e^x+2-2x\).
+    إذا \(x<0\) فإن \(g'(x)>0\). وإذا \(x\geq0\)، فحسب ما سبق:
+    \[
+      g'(x)\geq3-x+\frac{x^2}{2}
+      =\frac{(x-1)^2}{2}+\frac52>0.
+    \]
+    إذن \(g\) متزايدة تماماً على \(\mathbb{R}\)
+    \mbox{(\(0{,}25\) ن)}.
+
+    عند \(-\infty\)، الحد \(\mathrm e^x\) يؤول إلى \(0\)، ومنه
+    \(g(x)\to-\infty\). وعند \(+\infty\)، باستعمال التزايد المقارن
+    للأسية مع القوى، \(g(x)\to+\infty\).
+    الاستمرارية والرتابة التامة تعطيان وجود حل وحيد \(\alpha\)
+    \mbox{(\(0{,}25\) ن)}.
+
+    من \(\mathrm e^{2/5}\geq1+\dfrac25=\dfrac75\) نستنتج:
+    \[
+      g\left(-\frac25\right)
+      =\mathrm e^{-2/5}-\frac{24}{25}
+      \leq\frac57-\frac{24}{25}<0.
+    \]
+    ومن \(\mathrm e^{-3/10}\geq1-\dfrac3{10}=\dfrac7{10}\):
+    \[
+      g\left(-\frac3{10}\right)
+      =\mathrm e^{-3/10}-\frac{69}{100}
+      \geq\frac1{100}>0.
+    \]
+    باستعمال الرتابة نحصل على
+    \(-\dfrac25<\alpha<-\dfrac3{10}\) \mbox{(\(0{,}5\) ن)}.
+  \end{enumerate}
+
+  \item عند \(+\infty\)، لدينا \(x^2\mathrm e^{-x}\to0\)، وبالتالي
+  \(f(x)\to+\infty\). وعند \(-\infty\)، بوضع \(u=-x\)،
+  نجد \(f(x)=-u+u^2\mathrm e^u\to+\infty\)
+  \mbox{(\(0{,}25\) ن)}.
+
+  بما أن \(f(x)-x=x^2\mathrm e^{-x}\to0\) عند \(+\infty\)،
+  فإن \((D):y=x\) مقارب مائل \mbox{(\(0{,}25\) ن)}.
+  ولكل \(x\)، \(f(x)-x\geq0\)، وتتحقق المساواة فقط عند \(x=0\).
+  إذن يقع \((C_f)\) فوق \((D)\) ويلتقيه في المبدأ وحده
+  \mbox{(\(0{,}25\) ن)}.
+
+  \item
+  \begin{enumerate}
+    \item بالاشتقاق:
+    \[
+      f'(x)=1+(2x-x^2)\mathrm e^{-x}
+           =\mathrm e^{-x}g(x).
+    \]
+    \mbox{(\(0{,}25\) ن)}
+
+    الأسية موجبة تماماً، فتكون إشارة \(f'\) إشارة \(g\).
+    إذن \(f\) متناقصة تماماً على \(]-\infty\,;\alpha]\)،
+    ومتزايدة تماماً على \([\alpha\,;+\infty[\).
+    طرفا جدول التغيرات هما \(+\infty\)، وقيمته الصغرى
+    \(f(\alpha)\) \mbox{(\(0{,}25\) ن)}.
+
+    \item من \(g(\alpha)=0\):
+    \[
+      \mathrm e^\alpha=\alpha^2-2\alpha
+      =\alpha(\alpha-2).
+    \]
+    وبما أن \(\alpha\ne0\)، ينتج:
+    \[
+      f(\alpha)
+      =\alpha+\frac{\alpha^2}{\mathrm e^\alpha}
+      =\frac{\alpha(\alpha-1)}{\alpha-2}.
+    \]
+    \mbox{(\(0{,}5\) ن)}
+
+    نضع \(\varphi(t)=\dfrac{t(t-1)}{t-2}\) على المجال
+    \([-\frac25\,;-\frac3{10}]\). لدينا:
+    \[
+      \varphi'(t)=\frac{t^2-4t+2}{(t-2)^2}>0
+    \]
+    لأن \(t<0\). ومن ثم:
+    \[
+      \varphi\left(-\frac25\right)
+      <\varphi(\alpha)
+      <\varphi\left(-\frac3{10}\right).
+    \]
+    وبحساب الطرفين نجد
+    \(\varphi(-\frac25)=-\frac7{30}\) و
+    \(\varphi(-\frac3{10})=-\frac{39}{230}\)،
+    فيثبت الحصر \mbox{(\(0{,}25\) ن)}.
+  \end{enumerate}
+
+  \item \(f(0)=0\) و\(f'(0)=1\)، فالمماس هو \(y=x\)
+  \mbox{(\(0{,}25\) ن)}. والنقطة \(A(1\,;1)\) تنتمي إليه
+  \mbox{(\(0{,}25\) ن)}. فيما يأتي رسم يعتمد على التغيرات والوضع النسبي
+  والمقارب \mbox{(\(0{,}25\) ن)}.
+
+  \begin{center}
+  \begin{LTR}
+  \begin{tikzpicture}[x=0.85cm,y=0.75cm,>=stealth]
+    \draw[gray!45,densely dotted,step=1] (-1.5,-1.2) grid (4.5,6);
+    \draw[->] (-1.5,0)--(4.7,0) node[right] {\(x\)};
+    \draw[->] (0,-1.2)--(0,6.2) node[above] {\(y\)};
+    \foreach \x in {-1,1,2,3,4}
+      \draw (\x,0.07)--(\x,-0.07) node[below] {\(\x\)};
+    \foreach \y in {-1,1,2,3,4,5,6}
+      \draw (0.07,\y)--(-0.07,\y) node[left] {\(\y\)};
+    \begin{scope}
+      \clip (-1.5,-1.2) rectangle (4.5,6);
+      \draw[gray,dashed,line width=0.9pt] (-1.5,-1.5)--(4.5,4.5);
+      \draw[black,line width=1.2pt,domain=-1.36:4.5,samples=160]
+        plot (\x,{\x+\x*\x*exp(-\x)});
+    \end{scope}
+    \fill (0,0) circle (1.8pt);
+    \draw[black,line width=1.2pt] (5.0,5.0)--(5.8,5.0);
+    \node[anchor=west] at (5.9,5.0) {\((C_f)\)};
+    \draw[gray,dashed,line width=0.9pt] (5.0,4.2)--(5.8,4.2);
+    \node[anchor=west] at (5.9,4.2) {\((D)\)};
+  \end{tikzpicture}
+  \end{LTR}
+  \end{center}
+
+  \item \(d(x)=x^2\mathrm e^{-x}\)، ومنه
+  \[
+    d'(x)=x(2-x)\mathrm e^{-x}.
+  \]
+
+  تتناقص \(d\) على \(]-\infty\,;0]\) من \(+\infty\) إلى \(0\)،
+  وتتزايد على \([0\,;2]\) من \(0\) إلى \(4/\mathrm e^2\)،
+  ثم تتناقص على \([2\,;+\infty[\) نحو \(0\).
+  وعلى الفرع الأخير تكون موجبة تماماً ولا تبلغ نهايتها
+  \mbox{(\(0{,}25\) ن)}.
+
+  نقاط التقاطع تحقق \(d(x)=m\). إذن:
+  \begin{itemize}
+    \item إذا \(m<0\) فلا نقطة، وإذا \(m=0\) توجد نقطة واحدة
+    فاصلتها \(0\) \mbox{(\(0{,}25\) ن)}.
+    \item إذا \(0<m<4/\mathrm e^2\) توجد ثلاث نقاط
+    \mbox{(\(0{,}25\) ن)}.
+    \item إذا \(m=4/\mathrm e^2\) توجد نقطتان، وإذا
+    \(m>4/\mathrm e^2\) توجد نقطة واحدة \mbox{(\(0{,}25\) ن)}.
+  \end{itemize}
+  تستند الأعداد السابقة إلى الاستمرارية والرتابة التامة على كل فرع،
+  مع حساب نقطة الوصل ذات الفاصلة \(2\) مرة واحدة.
+
+  عند \(m=0\) يلتقي \((C_f)\) مقاربه \(y=x\) في المبدأ وحده، والمستقيم نفسه
+  مماس هناك دون أن يعبره المنحنى لأن \(d(x)\geq0\).
+\end{enumerate}
+
+\textbf{الفخ المقصود:} المقارب المائل قد يلتقي المنحنى، وقد يكون
+مماساً له؛ كما أن نهاية فرع غير متناهٍ لا تُعد قيمة يحققها الفرع بالضرورة.
+
+\textbf{مفتاح الفكرة:} دراسة \(g\) تضبط إشارة \(f'\)، ودراسة الفرق
+\(d=f-x\) تحوّل مناقشة المستقيمات الموازية إلى عد حلول معادلة أفقية.
+
+\textbf{طريق ثانٍ:} لتحديد وضع \((C_f)\) بالنسبة إلى المماس، يكفي
+مباشرة تحليل الفرق \(f(x)-x=x^2\mathrm e^{-x}\)، دون إعادة دراسة
+الدالة \(f\).
+%%ENDSOL
+\fi
+
+\ifdefined\BayanSol\else\EndPaper\fi
+\end{document}

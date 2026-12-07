@@ -1,0 +1,316 @@
+\documentclass[11pt,a4paper,landscape]{article}
+
+\usepackage[margin=0.75cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{adjustbox}
+\usepackage{fontspec}
+\providecommand\UseMathForPositioningText{}
+\usepackage{polyglossia}
+\setdefaultlanguage[numerals=maghrib]{arabic}
+\setotherlanguage{english}
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.06]{Amiri}
+\newfontfamily\englishfont{Amiri}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\definecolor{ink}{HTML}{20262C}
+\definecolor{warm}{HTML}{8A5635}
+\definecolor{blueprint}{HTML}{345D78}
+\definecolor{forest}{HTML}{496A54}
+\definecolor{violet}{HTML}{70566E}
+\definecolor{lightpaper}{HTML}{F6F5F0}
+
+\newcommand{\Gap}[1]{\boxed{\phantom{XXXX}}_{\text{#1}}}
+
+\newcommand{\Map}[1]{%
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+  \path[use as bounding box] (0,0) rectangle (27.7,19.2);
+
+  % شريط العنوان
+  \fill[ink] (0.05,18.10) rectangle (27.65,19.15);
+  \node[anchor=east,text=white,font=\large\bfseries]
+    at (27.30,18.63)
+    {\RL{حالات عدم التعيين: كيف تختار الأداة المناسبة؟}};
+  \node[anchor=west,text=white,font=\small]
+    at (0.40,18.63)
+    {\RL{السنة الثالثة ثانوي ـ الشعب العلمية}};
+
+  % مساحات الخريطة
+  \fill[warm!8] (0.05,10.38) rectangle (9.25,17.87);
+  \draw[warm,line width=0.8pt] (0.05,10.38) rectangle (9.25,17.87);
+  \fill[warm] (0.05,17.03) rectangle (9.25,17.87);
+
+  \fill[lightpaper] (9.65,10.38) rectangle (18.05,17.87);
+  \draw[ink,line width=0.9pt] (9.65,10.38) rectangle (18.05,17.87);
+  \fill[ink] (9.65,17.03) rectangle (18.05,17.87);
+
+  \fill[blueprint!8] (18.45,10.38) rectangle (27.65,17.87);
+  \draw[blueprint,line width=0.8pt]
+    (18.45,10.38) rectangle (27.65,17.87);
+  \fill[blueprint] (18.45,17.03) rectangle (27.65,17.87);
+
+  \fill[forest!8] (0.05,4.48) rectangle (13.53,9.53);
+  \draw[forest,line width=0.8pt] (0.05,4.48) rectangle (13.53,9.53);
+  \fill[forest] (0.05,8.70) rectangle (13.53,9.53);
+
+  \fill[violet!8] (14.12,4.48) rectangle (27.65,9.53);
+  \draw[violet,line width=0.8pt] (14.12,4.48) rectangle (27.65,9.53);
+  \fill[violet] (14.12,8.70) rectangle (27.65,9.53);
+
+  % مسار القرار في الممرات الفارغة
+  \draw[->,line width=0.8pt] (9.62,14.05)--(9.28,14.05);
+  \draw[->,line width=0.8pt] (18.08,14.05)--(18.42,14.05);
+  \draw[->,line width=0.8pt]
+    (12.20,10.35)--(12.20,9.57);
+  \draw[->,line width=0.8pt]
+    (15.50,10.35)--(15.50,9.57);
+
+  \node[anchor=east,text=white,font=\bfseries]
+    at (8.95,17.45) {\RL{طرح: \(\infty-\infty\)}};
+  \node[anchor=east,text=white,font=\bfseries]
+    at (17.75,17.45) {\RL{من أين أبدأ؟}};
+  \node[anchor=east,text=white,font=\bfseries]
+    at (27.35,17.45) {\RL{جداء: \(0\times\infty\)}};
+  \node[anchor=east,text=white,font=\bfseries]
+    at (13.23,9.11) {\RL{خارج قسمة: \(\dfrac{\infty}{\infty}\)}};
+  \node[anchor=east,text=white,font=\bfseries]
+    at (27.35,9.11) {\RL{خارج قسمة: \(\dfrac00\)}};
+
+  % فرع الطرح
+  \node[anchor=north west,inner sep=0] at (0.40,16.80) {%
+    \RL{\begin{minipage}[t]{8.50cm}
+    \setRTL\small
+    \textbf{ما أراه:} حدان يتجهان إلى \(+\infty\) ويُطرح أحدهما
+    من الآخر.
+
+    \smallskip
+    \textbf{الأداة:} إذا ظهر فرق يحوي جذراً، أضرب في المرافق.
+    وفي العبارات الأخرى أبحث عن عامل مشترك أو أوحّد المقام.
+
+    \smallskip
+    عند \(x\to+\infty\):
+    \[
+      \sqrt{x^2+x}-x
+      =
+      \frac{x}{
+      \ifnum#1=1
+        \sqrt{x^2+x}+x
+      \else
+        \Gap{01}
+      \fi}
+      \longrightarrow
+      \ifnum#1=1 \frac12 \else \Gap{02} \fi.
+    \]
+    للتحقق، اقسم البسط والمقام على \(x\)؛ هنا \(x>0\)
+    قرب \(+\infty\).
+    \end{minipage}}};
+
+  % مركز القرار
+  \node[anchor=north west,inner sep=0] at (10.00,16.80) {%
+    \RL{\begin{minipage}[t]{7.70cm}
+    \setRTL\small
+    \textbf{1 ـ عوّض أولاً.}
+    حدّد نهاية كل جزء، وإشارة ما يقترب من الصفر إن لزم.
+
+    \smallskip
+    \textbf{2 ـ تعرّف الشكل.}
+    هل هو طرح، أم جداء، أم خارج قسمة؟
+
+    \smallskip
+    \textbf{3 ـ غيّر العبارة.}
+    اختر أداة الفرع، ثم احسب نهاية العبارة الجديدة.
+
+    \smallskip
+    \textbf{4 ـ افحص الشروط.}
+    لا تختزل عاملاً قبل التأكد من أنه غير منعدم، ولا
+    تستعمل المرافق قبل تحديد مجال الجذر.
+
+    \smallskip
+    السهم يقودك إلى الفرع الموافق لما ظهر بالتعويض.
+    \end{minipage}}};
+
+  % فرع الجداء
+  \node[anchor=north west,inner sep=0] at (18.80,16.80) {%
+    \RL{\begin{minipage}[t]{8.50cm}
+    \setRTL\small
+    \textbf{ما أراه:} عامل يؤول إلى \(0\) وآخر تتجه قيمته
+    المطلقة إلى \(+\infty\).
+
+    \smallskip
+    \textbf{الأداة:} حوّل الجداء إلى خارج قسمة.
+    إذا ظهرت أسية مع قوة، استعمل التزايد المقارن:
+    لكل عدد طبيعي \(n\):
+    \[
+      \frac{x^n}{\mathrm e^x}\longrightarrow0
+      \qquad(x\to+\infty).
+    \]
+
+    \smallskip
+    مثلاً، عند \(x\to+\infty\):
+    \[
+      x\mathrm e^{-x}
+      =
+      \frac{x}{
+      \ifnum#1=1 \mathrm e^x \else \Gap{03} \fi}
+      \longrightarrow
+      \ifnum#1=1 0 \else \Gap{04} \fi.
+    \]
+    \end{minipage}}};
+
+  % فرع خارج قسمة النهايتين غير المنتهيتين
+  \node[anchor=north west,inner sep=0] at (0.40,8.46) {%
+    \RL{\begin{minipage}[t]{12.78cm}
+    \setRTL\small
+    \textbf{ما أراه:} البسط والمقام تتجه قيمتاهما المطلقتان إلى
+    \(+\infty\).
+
+    \textbf{الأداة:} في خارج قسمة كثيري حدود، أقسم على أعلى قوة
+    لـ \(x\) تظهر في المقام، ثم أقارن الحدود المتبقية.
+
+    \smallskip
+    عند \(x\to+\infty\):
+    \[
+      \frac{3x^2-x+1}{2x^2+4}
+      =
+      \frac{3-\frac1x+\frac1{x^2}}{2+\frac4{x^2}}
+      \longrightarrow
+      \ifnum#1=1 \frac32 \else \Gap{05} \fi.
+    \]
+    إذا ظهرت أسية مع قوة، يمكن أن يكون التزايد المقارن هو الأداة
+    الأقصر بدلاً من القسمة على قوة.
+    \end{minipage}}};
+
+  % فرع خارج قسمة الصفرين
+  \node[anchor=north west,inner sep=0] at (14.47,8.46) {%
+    \RL{\begin{minipage}[t]{12.83cm}
+    \setRTL\small
+    \textbf{ما أراه:} البسط والمقام يؤولان إلى \(0\).
+
+    \textbf{عامل مشترك:} قرب \(x=1\)، ومن أجل \(x\ne1\):
+    \[
+      x^2-1=(x-1)
+      \ifnum#1=1 (x+1) \else \Gap{06} \fi,
+      \qquad
+      \lim_{x\to1}\frac{x^2-1}{x-1}
+      =
+      \ifnum#1=1 2 \else \Gap{07} \fi.
+    \]
+
+    \textbf{عدد مشتق:} إذا كانت \(f\) قابلة للاشتقاق عند \(a\)،
+    فنهاية \(\dfrac{f(x)-f(a)}{x-a}\) عند \(a\) هي \(f'(a)\).
+    مثلاً:
+    \[
+      \lim_{x\to0}\frac{\mathrm e^x-1}{x}
+      =
+      \ifnum#1=1 1 \else \Gap{08} \fi.
+    \]
+    \end{minipage}}};
+
+  % شريط الأفخاخ
+  \fill[gray!12] (0.05,2.72) rectangle (27.65,4.20);
+  \draw[ink,line width=0.7pt] (0.05,2.72) rectangle (27.65,4.20);
+  \node[anchor=north west,inner sep=0] at (0.40,4.04) {%
+    \RL{\begin{minipage}[t]{26.90cm}
+    \setRTL\footnotesize
+    \textbf{أفخاخ:}
+    الشكل \(0/0^+\) \textbf{غير معيّن}: معرفة جهة المقام لا تكفي.
+    فعندما \(x\to0^+\)، يؤول
+    \(\dfrac{x^2}{x}\) إلى \(0\)، بينما يؤول
+    \(\dfrac{x}{x^2}\) إلى \(+\infty\).
+
+    أما إذا كان البسط يؤول إلى \(k>0\) والمقام إلى \(0^+\)،
+    فالخارج يؤول إلى \(+\infty\): هذه حالة معيّنة.
+    وإذا لم تُعرف جهة المقام فقد تختلف النهايتان الجانبيتان.
+    \end{minipage}}};
+
+  \ifnum#1=1
+    % خلاصة الصفحة الأولى
+    \fill[lightpaper] (0.05,0.12) rectangle (27.65,2.48);
+    \draw[ink,line width=0.7pt] (0.05,0.12) rectangle (27.65,2.48);
+    \node[anchor=north west,inner sep=0] at (0.40,2.28) {%
+      \RL{\begin{minipage}[t]{26.90cm}
+      \setRTL\small
+      \textbf{بعد اختيار الأداة:}
+      اكتب المساواة على مجال تصح فيه، ثم احسب النهاية؛
+      لا تجعل شكل عدم التعيين نتيجة نهائية.
+
+      \smallskip
+      \textbf{روابط بين الفروع:}
+      قد يحوّل المرافق فرقاً إلى خارج قسمة، وقد يحوّل قلب عامل
+      جداءً إلى خارج قسمة، وقد يصبح الخارج بعد التحليل أو باستعمال
+      العدد المشتق قابلاً للحساب مباشرة.
+
+      \smallskip
+      \textbf{حالة معيّنة أخرى:}
+      إذا آل البسط إلى \(0\) واتجهت القيمة المطلقة للمقام إلى
+      \(+\infty\)، فإن خارج القسمة يؤول إلى \(0\).
+      \end{minipage}}};
+  \else
+    % أسئلة الربط
+    \fill[lightpaper] (0.05,1.43) rectangle (27.65,2.48);
+    \draw[ink,line width=0.7pt] (0.05,1.43) rectangle (27.65,2.48);
+    \node[anchor=north west,inner sep=0] at (0.40,2.34) {%
+      \RL{\begin{minipage}[t]{26.90cm}
+      \setRTL\footnotesize
+      \textbf{اربط بين فرعين:}
+      \(1\) ـ احسب
+      \(\displaystyle\lim_{x\to+\infty}
+      x\bigl(\sqrt{x^2+1}-x\bigr)\).
+      \quad
+      \(2\) ـ احسب
+      \(\displaystyle\lim_{x\to0}
+      \frac{(\mathrm e^x-1)(x+1)}{x}\).
+      \quad
+      \(3\) ـ احسب
+      \(\displaystyle\lim_{x\to+\infty}
+      \frac{x^2+1}{\mathrm e^x}\).
+      \end{minipage}}};
+
+    % مفتاح مقلوب: لا ترد إجابات الفراغات خارج هذا المفتاح
+    \fill[white] (0.05,0.12) rectangle (27.65,1.20);
+    \draw[ink,line width=0.7pt] (0.05,0.12) rectangle (27.65,1.20);
+    \node[rotate=180,anchor=center,inner sep=0]
+      at (13.85,0.66) {%
+      \RL{\begin{minipage}[t]{26.90cm}
+      \setRTL\footnotesize
+      \textbf{مفتاح التصحيح:}
+      \(01:\sqrt{x^2+x}+x\)؛
+      \(02:\dfrac12\)؛
+      \(03:\mathrm e^x\)؛
+      \(04:0\)؛
+      \(05:\dfrac32\)؛
+      \(06:x+1\)؛
+      \(07:2\)؛
+      \(08:1\).
+
+      \textbf{أسئلة الربط:}
+      \(1\) ـ \(\dfrac12\): بالمرافق ثم القسمة على \(x\).
+      \(2\) ـ \(1\): بالعدد المشتق ثم نهاية الجداء.
+      \(3\) ـ \(0\): بالتزايد المقارن.
+      \end{minipage}}};
+  \fi
+\end{tikzpicture}%
+}
+
+\begin{document}
+
+\begin{LTR}
+\noindent
+\begin{adjustbox}{max width=\textwidth,max totalheight=\textheight}
+  \Map{1}
+\end{adjustbox}
+\end{LTR}
+
+\clearpage
+
+\begin{LTR}
+\noindent
+\begin{adjustbox}{max width=\textwidth,max totalheight=\textheight}
+  \Map{0}
+\end{adjustbox}
+\end{LTR}
+
+\end{document}

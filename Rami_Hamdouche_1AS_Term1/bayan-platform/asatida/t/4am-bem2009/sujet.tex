@@ -1,0 +1,161 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[cadre]{bayan-exam}
+
+\etablissement{الديوان الوطني للامتحانات والمسابقات}
+\enseignant{شهادة التعليم المتوسط — موضوع رسمي}
+\anneescolaire{2009/2008}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعتان}
+\titre{شهادة التعليم المتوسط — دورة جوان 2009 — مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{center}\bfseries\large الجزء الأول (12 نقطة)\end{center}
+
+\begin{exercice}[3][الجذور التربيعية وتنطيق المقام]
+لتكن الأعداد $A$، $B$، $C$ حيث:
+$A = \sqrt{80}$ \ ؛ \ $B = 2\sqrt{45}$ \ ؛ \ $C = \sqrt{5} + 1$.
+\begin{questions}
+  \item اكتب $A + B$ على الشكل $a\sqrt{5}$ حيث $a$ عدد طبيعي.
+  \item بيّن أنّ العدد $A \times B$ هو عدد طبيعي.
+  \item اكتب $\dfrac{C^2}{\sqrt{5}}$ على شكل نسبة مقامها عدد ناطق.
+\end{questions}
+\begin{solution}
+  \khatwa{1. كتابة $A + B$ على الشكل $a\sqrt{5}$:}
+  $A = \sqrt{16 \times 5} = 4\sqrt{5}$ و $B = 2\sqrt{9 \times 5} = 6\sqrt{5}$، ومنه $A + B = 4\sqrt{5} + 6\sqrt{5} = 10\sqrt{5}$. \pts{1.0}\\
+  \khatwa{2. إثبات أنّ $A \times B$ عدد طبيعي:}
+  $A \times B = 4\sqrt{5} \times 6\sqrt{5} = 24 \times (\sqrt{5})^2 = 24 \times 5 = 120 \in \N$. \pts{1.0}\\
+  \khatwa{3. تنطيق مقام $\dfrac{C^2}{\sqrt{5}}$:}
+  $C^2 = (\sqrt{5} + 1)^2 = 5 + 2\sqrt{5} + 1 = 6 + 2\sqrt{5}$.\\
+  $\dfrac{C^2}{\sqrt{5}} = \dfrac{(6 + 2\sqrt{5})\sqrt{5}}{\sqrt{5} \times \sqrt{5}} = \dfrac{6\sqrt{5} + 10}{5}$. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][النشر والتحليل وحل معادلة]
+لتكن العبارة $E$ حيث: $E = 2x - 10 - (x - 5)^2$.
+\begin{questions}
+  \item انشر، ثمّ بسّط العبارة $E$.
+  \item حلّل العبارة $E$.
+  \item حلّ المعادلة: $(x - 5)(7 - x) = 0$.
+\end{questions}
+\begin{solution}
+  \khatwa{1. نشر وتبسيط العبارة $E$:}
+  $E = 2x - 10 - (x^2 - 10x + 25) = 2x - 10 - x^2 + 10x - 25 = -x^2 + 12x - 35$. \pts{1.0}\\
+  \khatwa{2. تحليل العبارة $E$:}
+  $E = 2(x - 5) - (x - 5)^2 = (x - 5)\big[2 - (x - 5)\big] = (x - 5)(7 - x)$. \pts{1.0}\\
+  \khatwa{3. حلّ معادلة الجداء المعدوم:}
+  $x - 5 = 0 \implies x = 5$ أو $7 - x = 0 \implies x = 7$. للمعادلة حلّان هما $5$ و $7$. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[2.5][الدوران والمثلث القائم المتساوي الساقين]
+$[AB]$ قطعة مستقيم طولها $6\,\mathrm{cm}$.
+\begin{questions}
+  \item أنشئ النقطة $C$ صورة النقطة $B$ بالدوران الذي مركزه $A$ وقيس زاويته $90^\circ$ في اتّجاه عكس عقارب الساعة.
+  \item ما نوع المثلث $ABC$؟ (برّر إجابتك).
+  \item أوجد الطول $BC$.
+\end{questions}
+\begin{solution}
+  \khatwa{1. إنشاء النقطة $C$:}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.55,line cap=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (3,0); \coordinate (C) at (0,3);
+    \draw[bxsol,dashed] (3,0) arc (0:90:3);
+    \draw[bxmain,thick] (A)--(B)--(C)--cycle;
+    \rRight{B}{A}{C}
+    \draw[bxaccent,thick] (1.45,-0.12)--(1.55,0.12) (-0.12,1.45)--(0.12,1.55);
+    \node[below left,font=\footnotesize\bfseries] at (A){$A$};
+    \node[below right,font=\footnotesize\bfseries] at (B){$B$};
+    \node[above left,font=\footnotesize\bfseries,bxpts] at (C){$C$};
+    \node[below,font=\scriptsize] at (1.5,-0.1){$6\,\mathrm{cm}$};
+  \end{tikzpicture}
+  \end{figltr}
+  إنشاء النقطة $C$ صورة $B$ بالدوران المعطى. \pts{0.5}\\
+  \khatwa{2. نوع المثلث $ABC$:}
+  بما أنّ $C$ صورة $B$ بالدوران الذي مركزه $A$ وزاويته $90^\circ$، فإنّ $AC = AB = 6\,\mathrm{cm}$ و $\widehat{BAC} = 90^\circ$.\\
+  إذن المثلث $ABC$ قائم ومتساوي الساقين في $A$. \pts{1.25}\\
+  \khatwa{3. حساب الطول $BC$:}
+  بتطبيق خاصية فيثاغورس: $BC^2 = AB^2 + AC^2 = 6^2 + 6^2 = 72 \implies BC = \sqrt{72} = 6\sqrt{2}\,\mathrm{cm} \approx 8{,}49\,\mathrm{cm}$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3.5][جملة معادلتين والقاسم المشترك الأكبر]
+\begin{questions}
+  \item حلّ الجملة التالية:
+        \[
+        \begin{cases} x + y = 14 \\ x + 4y = 32 \end{cases}
+        \]
+  \item أوجد القاسم المشترك الأكبر للعددين $500$ و $125$.\\
+        ملأ تاجر $4000\,\mathrm{g}$ من الشاي في علب صنف $125\,\mathrm{g}$ وصنف $500\,\mathrm{g}$، إذا علمت أنّ العدد الكلّي للعلب هو $14$، أوجد عدد العلب لكلّ صنف. (لاحظ أنّ: $32 \times 125 = 4000$).
+\end{questions}
+\begin{solution}
+  \khatwa{1. حلّ الجملة:}
+  بطرح المعادلة الأولى من الثانية: $(x + 4y) - (x + y) = 32 - 14 \implies 3y = 18 \implies y = 6$.\\
+  ومنه $x = 14 - 6 = 8$. إذن حلّ الجملة هو الثنائية $(8\,;\,6)$. \pts{1.0}\\
+  \khatwa{2. القاسم المشترك الأكبر وعدد علب الشاي:}
+  بما أنّ $500 = 125 \times 4 + 0$، فإنّ $\PGCD(500\,;\,125) = 125$. \pts{1.0}\\
+  نفرض $x$ عدد علب صنف $125\,\mathrm{g}$ و $y$ عدد علب صنف $500\,\mathrm{g}$، فنكتب الجملة:
+  $\begin{cases} x + y = 14 \\ 125x + 500y = 4000 \end{cases}$. \pts{0.75}\\
+  بقسمة المعادلة الثانية على $125$ نحصل على الجملة $\begin{cases} x + y = 14 \\ x + 4y = 32 \end{cases}$، وحلّها $(8\,;\,6)$.\\
+  إذن لدى التاجر $8$ علب من صنف $125\,\mathrm{g}$ و $6$ علب من صنف $500\,\mathrm{g}$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{center}\bfseries\large الجزء الثاني: الوضعية الإدماجية (08 نقاط)\end{center}
+
+\begin{exercice}[8][الهندسة في الفضاء والدوال: خزّان الماء]
+تمّ بناء خزّان للماء على شكل أسطوانة دورانية نصف قطر قاعدتها $5\,\mathrm{m}$ وارتفاعها $4\,\mathrm{m}$ لتزويد مسبح على شكل متوازي مستطيلات بُعدا قاعدته $20\,\mathrm{m}$ و $6\,\mathrm{m}$ وارتفاعه $2\,\mathrm{m}$.
+\begin{questions}
+  \item احسب سعة كلّ من الخزّان والمسبح (نأخذ $\pi = 3{,}14$).
+  \item إذا علمت أنّ الخزّان مملوء تماماً والمسبح فارغ تماماً وتدفّق الماء في المسبح هو $12\,\mathrm{m}^3$ في الساعة، احسب كمّية الماء المتدفّقة في المسبح وكمّية الماء المتبقية في الخزّان بعد مرور ثلاث ساعات.
+  \item نفرض أنّ الخزّان مملوء (سعته $314\,\mathrm{m}^3$) والمسبح فارغ. نسمّي $f(x)$ كمّية الماء المتبقية في الخزّان و $g(x)$ كمّية الماء المتدفّقة في المسبح بالمتر المكعّب بعد مرور $x$ ساعة.\\
+        أوجد العبارة $g(x)$ ثمّ استنتج العبارة $f(x)$ بدلالة $x$.
+  \item نعتبر الدالتين $f$ و $g$ حيث: $f(x) = 314 - 12x$ و $g(x) = 12x$.
+        \begin{harfs}
+          \item ارسم التمثيل البياني لكلّ من الدالتين $f$ و $g$ في معلم متعامد ومتجانس $(O\,;\,\vec{i},\vec{j})$ (يؤخذ: $1\,\mathrm{cm}$ يمثّل $4\,\mathrm{h}$ على محور الفواصل و $1\,\mathrm{cm}$ يمثّل $50\,\mathrm{m}^3$ على محور التراتيب).
+          \item أوجد الوقت المستغرق لملء المسبح.
+          \item حلّ المعادلة $f(x) = g(x)$، وماذا يمثّل حلّ هذه المعادلة؟
+        \end{harfs}
+\end{questions}
+\begin{solution}
+  \khatwa{1. سعة الخزّان والمسبح:}
+  الخزّان (أسطوانة): $V_1 = \pi r^2 h = 3{,}14 \times 5^2 \times 4 = 314\,\mathrm{m}^3$. \pts{0.5}\\
+  المسبح (متوازي مستطيلات): $V_2 = 20 \times 6 \times 2 = 240\,\mathrm{m}^3$. \pts{1.0}\\
+  \khatwa{2. بعد مرور $3$ ساعات:}
+  كمّية الماء المتدفّقة في المسبح: $12 \times 3 = 36\,\mathrm{m}^3$. \pts{0.5}\\
+  كمّية الماء المتبقية في الخزّان: $314 - 36 = 278\,\mathrm{m}^3$. \pts{0.5}\\
+  \khatwa{3. العبارتان $g(x)$ و $f(x)$:}
+  $g(x) = 12x$. \pts{0.5}\\
+  $f(x) = 314 - 12x$. \pts{0.5}\\
+  \khatwa{4. التمثيل البياني، زمن الملء، وتساوي الكمّيتين:}
+  \begin{figltr}
+  \begin{tikzpicture}
+  \begin{axis}[
+    width=7.0cm,height=4.2cm,
+    axis lines=middle,xlabel={\tiny $x\;(\mathrm{h})$},ylabel={\tiny $V\;(\mathrm{m}^3)$},
+    ylabel style={at={(axis description cs:0.0,1.02)},anchor=south},
+    xmin=0,xmax=24,ymin=0,ymax=340,
+    xtick={0,4,8,12,16,20},ytick={0,50,100,150,200,250,300},
+    tick label style={font=\tiny},grid=both,grid style={bxgrid,very thin}
+  ]
+    \addplot[bxmain,line width=1.2pt,domain=0:20]{314-12*x};
+    \addplot[bxaccent,line width=1.2pt,domain=0:20]{12*x};
+    \draw[bxsol,dashed](axis cs:13.08,0)|-(axis cs:0,157);
+    \fill[bxpts](axis cs:13.08,157)circle(1.8pt);
+    \node[bxmain,font=\tiny\bfseries]at(axis cs:7.5,255){$f(x)$};
+    \node[bxaccent,font=\tiny\bfseries]at(axis cs:17.5,235){$g(x)$};
+  \end{axis}
+  \end{tikzpicture}
+  \end{figltr}
+  أ) التمثيل البياني للدالتين على المجال $0 \le x \le 20$. \pts{1.0}\\
+  ب) يمتلئ المسبح عندما $g(x) = 240 \implies 12x = 240 \implies x = 20\,\mathrm{h}$. \pts{1.0}\\
+  ج) نحلّ $314 - 12x = 12x \implies 24x = 314 \implies x = \dfrac{157}{12}\,\mathrm{h} \approx 13\,\mathrm{h}\;05\,\mathrm{min}$.\\
+  يمثّل هذا الحلّ اللحظة التي تتساوى فيها كمّية الماء المتبقية في الخزّان مع كمّية الماء في المسبح ($157\,\mathrm{m}^3$). \pts{1.0}\\
+  انسجام الإجابة وتنظيم وتقديم الورقة. \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

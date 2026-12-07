@@ -1,0 +1,175 @@
+\documentclass[colonnes]{bayan-exam}
+\theme[E11D48]{0F766E}
+\etablissement{ثانوية .........................}
+\enseignant{الأستاذ(ة) .........................}
+\anneescolaire{2026/2025}
+\niveau{3 علوم تجريبية}
+\duree{ساعتان}
+\titre{اختبار الفصل الأول في الرياضيات — الموضوع الثاني}
+
+\begin{document}
+\newgeometry{top=1.2cm,bottom=1.5cm,left=1.25cm,right=1.25cm,footskip=0.75cm,headheight=14pt,headsep=7pt}
+\makeatletter
+\setlength\columnsep{6.5mm}\setlength\columnseprule{0.6pt}
+\def\columnseprulecolor{\color{bxaccent!75}}
+\AddToHook{shipout/background}{\put(0,0){\begin{tikzpicture}[remember picture,overlay]
+  \draw[bxmain,line width=1.1pt] ([xshift=0.85cm,yshift=-1.3cm]current page.north west) |- ([xshift=1.3cm,yshift=-0.85cm]current page.north west);
+  \draw[bxmain,line width=1.1pt] ([xshift=-0.85cm,yshift=-1.3cm]current page.north east) |- ([xshift=-1.3cm,yshift=-0.85cm]current page.north east);
+  \draw[bxaccent,line width=0.9pt] ([xshift=0.85cm,yshift=1.3cm]current page.south west) |- ([xshift=1.3cm,yshift=0.85cm]current page.south west);
+  \draw[bxaccent,line width=0.9pt] ([xshift=-0.85cm,yshift=1.3cm]current page.south east) |- ([xshift=-1.3cm,yshift=0.85cm]current page.south east);
+\end{tikzpicture}}}
+\def\bx@entete@classique{%
+  \begin{tcolorbox}[enhanced,colback=bxmain!7,frame hidden,sharp corners,left=2mm,right=2mm,top=1mm,bottom=1mm,
+      borderline north={2pt}{0pt}{bxmain},borderline south={1pt}{0pt}{bxaccent}]
+    {\footnotesize\color{bxmain}\bfseries\bx@republique\hfill\bx@ministere}\par\vspace{1.5pt}
+    {\centering\large\bfseries\color{bxmain}\bx@fulltitle\par}\vspace{2pt}
+    \renewcommand\arraystretch{1.15}\footnotesize
+    \begin{tabularx}{\linewidth}{>{\hsize=1.25\hsize}XX>{\hsize=.75\hsize}X}\bx@inforows{}\end{tabularx}
+  \end{tcolorbox}\vspace{1pt}}
+\def\bx@exotitle#1#2{%
+  \leavevmode\tikz[baseline=(n.base)]\node[fill=bxmain,text=white,rounded corners=1.2mm,inner xsep=4.5pt,inner ysep=1.8pt,
+    font=\small\bfseries](n){\bx@RL{\bx@lblexo\ \bx@ordinal{\value{bxexo}}}};%
+  \IfValueT{#1}{\IfStrEq{#1}{}{}{\ \tikz[baseline=(p.base)]\node[draw=bxaccent,fill=bxaccent!12,line width=0.6pt,
+    text=bxmain,rounded corners=1.2mm,inner xsep=3.5pt,inner ysep=1.4pt,font=\footnotesize\bfseries](p){\bx@RL{\bx@pts{#1}}};}}%
+  \IfValueT{#2}{\ {\color{bxmain}\bfseries\small #2}}%
+  \par\nopagebreak\vspace{1.5pt}{\color{bxmain!35}\hrule height 0.6pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\color{bxmain}\bx@titre\ — \bx@niveau\fi}
+\renewcommand\headrule{\ifnum\value{page}>1 {\color{bxaccent}\hrule height 0.5pt}\fi}
+\makeatother
+\entete
+
+\begin{exercice}[4][متتالية جذرية وحصر الفرق]
+لتكن $(u_n)$ المتتالية الحقيقية المعرّفة على $\N$ بحدّها الأوّل $u_0=1$، وبالعلاقة التراجعية: \ $u_{n+1}=\sqrt{4u_n+5}$.
+\begin{questions}
+  \item أوجد قيمتي الحدّين $u_1$ و $u_2$.
+  \item أثبت باستخدام مبدأ البرهان بالتراجع أنّ كل حدود المتتالية محصورة: \ $1 \leqslant u_n < 5$.
+  \item حدّد رتابة المتتالية $(u_n)$ على $\N$.
+  \item
+    \begin{harfs}
+      \item تحقّق من العلاقة: \ $5-u_{n+1}=\dfrac{4(5-u_n)}{5+u_{n+1}}$، ثمّ استنتج المتباينة $5-u_{n+1} \leqslant \dfrac{1}{2}(5-u_n)$.
+      \item بيّن حينئذٍ أنّ \ $0 < 5-u_n \leqslant 4\left(\dfrac{1}{2}\right)^n$، ثمّ عيّن نهاية $(u_n)$ عند $+\infty$.
+    \end{harfs}
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $u_1=\sqrt{4(1)+5}=3$، و $u_2=\sqrt{4(3)+5}=\sqrt{17}$. \pts{0.5}
+    \item من أجل $n=0$: $1 \leqslant u_0=1 < 5$. نفرض $1 \leqslant u_n < 5$، فنجد $9 \leqslant 4u_n+5 < 25$، وبأخذ الجذر التربيعي $3 \leqslant u_{n+1} < 5$، ومنه $1 \leqslant u_{n+1} < 5$. \pts{0.75}
+    \item $u_{n+1}-u_n=\dfrac{4u_n+5-u_n^2}{u_{n+1}+u_n}=\dfrac{(5-u_n)(u_n+1)}{u_{n+1}+u_n}>0$ لأن $1 \leqslant u_n < 5$. المتتالية $(u_n)$ متزايدة تماماً. \pts{0.75}
+    \item
+      \begin{harfs}
+        \item $5-u_{n+1}=5-\sqrt{4u_n+5}=\dfrac{25-(4u_n+5)}{5+\sqrt{4u_n+5}}=\dfrac{4(5-u_n)}{5+u_{n+1}}$. وبما أن $u_{n+1} \geqslant 3$ فإن $5+u_{n+1} \geqslant 8$، ومنه $\dfrac{4}{5+u_{n+1}} \leqslant \dfrac{1}{2}$، أي $5-u_{n+1} \leqslant \dfrac{1}{2}(5-u_n)$. \pts{1.25}
+        \item بالتراجع (أو بالضرب طرفاً بطرف): $0 < 5-u_n \leqslant (5-u_0)\left(\dfrac{1}{2}\right)^n=4\left(\dfrac{1}{2}\right)^n$. وبما أن $\lim\limits_{n\to+\infty}\left(\dfrac{1}{2}\right)^n=0$ فإن $\lim\limits_{n\to+\infty}u_n=5$. \pts{0.75}
+      \end{harfs}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][الاستمرارية ونهاية بالمرافق]
+نعتبر الدالة $h$ المعرّفة على $\left[-\dfrac{7}{2}\,;\,+\infty\right[$ بـ: \ $h(x)=\dfrac{\sqrt{2x+7}-3}{x-1}$ لما $x\neq 1$، و $h(1)=a$ ($a\in\R$).
+\begin{questions}
+  \item احسب $\lim\limits_{x\to 1} h(x)$.
+  \item عيّن قيمة العدد الحقيقي $a$ حتى تكون الدالة $h$ مستمرة عند $1$.
+  \item احسب $\lim\limits_{x\to +\infty} h(x)$، ثم فسّر النتيجة هندسياً.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item بالمرافق: $h(x)=\dfrac{2x+7-9}{(x-1)(\sqrt{2x+7}+3)}=\dfrac{2}{\sqrt{2x+7}+3}$، ومنه $\lim\limits_{x\to 1}h(x)=\dfrac{2}{3+3}=\dfrac{1}{3}$. \pts{1.25}
+    \item الدالة $h$ مستمرة عند $1$ معناه $\lim\limits_{x\to 1}h(x)=h(1)$، أي $a=\dfrac{1}{3}$. \pts{0.75}
+    \item من العبارة $h(x)=\dfrac{2}{\sqrt{2x+7}+3}$ نجد $\lim\limits_{x\to +\infty}h(x)=0$. التفسير الهندسي: محور الفواصل ($y=0$) مقارب أفقي لـ $(C_h)$ بجوار $+\infty$. \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4][صحيح أم خاطئ مع التعليل]
+أجب بـ \textbf{صحيح} أو \textbf{خطأ} مع التعليل في كل حالة:
+\begin{questions}
+  \item إذا كانت دالة مستمرة عند $x_0$ فإنها حتماً قابلة للاشتقاق عند $x_0$.
+  \item إذا قبلت الدالة $f$ عند $x_0$ عدداً مشتقاً من اليمين يختلف عن العدد المشتق من اليسار فإن $(C_f)$ يقبل نقطة زاوية عند $x_0$.
+  \item إذا كانت $f$ مستمرة على $[a\,;\,b]$ مع $f(a)\cdot f(b)<0$ فإن المعادلة $f(x)=0$ تقبل حلاً وحيداً في $]a\,;\,b[$.
+  \item المستقيم $(\Delta):\ y=2x+1$ مقارب مائل لمنحنى $f$ بجوار $+\infty$ إذا وفقط إذا كان $\lim\limits_{x\to +\infty}[f(x)-(2x+1)]=0$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item \textbf{خطأ:} الاستمرارية لا تستلزم الاشتقاقية، مثال ذلك الدالة $x\mapsto |x|$ مستمرة عند $0$ وغير قابلة للاشتقاق عنده. \pts{1}
+    \item \textbf{صحيح:} يقبل المنحنى نصفي مماسين بمعاملي توجيه مختلفين عند $(x_0\,;\,f(x_0))$، فهي نقطة زاوية. \pts{1}
+    \item \textbf{خطأ:} مبرهنة القيم المتوسطة تضمن وجود حل واحد \emph{على الأقل}؛ للوحدانية يلزم شرط الرتابة التامة. \pts{1}
+    \item \textbf{صحيح:} هذا هو التعريف المباشر للمستقيم المقارب المائل بجوار $+\infty$. \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[9][دراسة دالة ناطقة ومقارب مائل]
+لتكن $f$ الدالة العددية المعرّفة على مجموعة الأعداد الحقيقية $\R$ بالعبارة: \ $f(x)=\dfrac{x^3+x^2-1}{x^2+1}$، ونرمز بـ $(C_f)$ لمنحناها البياني في المستوي المنسوب إلى معلم متعامد ومتجانس $\repere$.
+\begin{questions}
+  \item أوجد نهايتي الدالة $f$ عند $-\infty$ وعند $+\infty$.
+  \item
+    \begin{harfs}
+      \item أثبت أن الدالة المشتقة هي: \ $f'(x)=\dfrac{x(x+1)(x^2-x+4)}{(x^2+1)^2}$ لكل عدد حقيقي $x$.
+      \item عيّن إشارة $f'(x)$ ثم أنجز جدول تغيّرات الدالة $f$.
+    \end{harfs}
+  \item
+    \begin{harfs}
+      \item تحقّق من الكتابة: \ $f(x)=x+1-\dfrac{x+2}{x^2+1}$ من أجل كل $x\in\R$.
+      \item استنتج معادلة المستقيم المقارب المائل $(\Delta)$ للمنحنى $(C_f)$ عند اللانهاية، ثم حدّد وضعية $(C_f)$ بالنسبة إلى $(\Delta)$.
+    \end{harfs}
+  \item أثبت وجود حلّ وحيد $\alpha$ للمعادلة $f(x)=0$ في $\R$، مبرراً الحصر $0{,}7 < \alpha < 0{,}8$.
+  \item أوجد معادلة المماس $(T)$ للمنحنى $(C_f)$ عند النقطة التي فاصلتها $-2$.
+  \item أنشئ $(\Delta)$ و $(T)$ والمنحنى $(C_f)$ في المعلم $\repere$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $\lim\limits_{x\to -\infty}f(x)=\lim\limits_{x\to -\infty}x=-\infty$، و $\lim\limits_{x\to +\infty}f(x)=\lim\limits_{x\to +\infty}x=+\infty$. \pts{1}
+    \item
+      \begin{harfs}
+        \item $f'(x)=\dfrac{(3x^2+2x)(x^2+1)-2x(x^3+x^2-1)}{(x^2+1)^2}=\dfrac{x^4+3x^2+4x}{(x^2+1)^2}=\dfrac{x(x^3+3x+4)}{(x^2+1)^2}$.\\
+        وبنشر $(x+1)(x^2-x+4)=x^3+3x+4$ نجد المطلوب. \pts{1.5}
+        \item الثلاثي $x^2-x+4$ مميّزه $\Delta=-15<0$ فهو موجب تماماً على $\R$. إذن إشارة $f'(x)$ من إشارة $x(x+1)$: موجبة على $]-\infty\,;\,-1]\cup[0\,;\,+\infty[$ وسالبة على $[-1\,;\,0]$. $f(-1)=-\dfrac{1}{2}$ و $f(0)=-1$.
+        \begin{figltr}
+        \begin{tikzpicture}[scale=0.78,font=\scriptsize]
+          \tkzTabInit[lgt=1.1,espcl=1.55]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.5}{$-\infty$,$-1$,$0$,$+\infty$}
+          \tkzTabLine{,+,z,-,z,+,}
+          \tkzTabVar{-/$-\infty$,+/$-\frac{1}{2}$,-/$-1$,+/$+\infty$}
+        \end{tikzpicture}
+        \end{figltr}
+        \pts{1.5}
+      \end{harfs}
+    \item
+      \begin{harfs}
+        \item $(x+1)(x^2+1)-(x+2)=x^3+x^2+x+1-x-2=x^3+x^2-1$، ومنه المساواة محققة. \pts{0.75}
+        \item $\lim\limits_{x\to\pm\infty}[f(x)-(x+1)]=\lim\limits_{x\to\pm\infty}\dfrac{-(x+2)}{x^2+1}=0$، فالمستقيم $(\Delta):\ y=x+1$ مقارب مائل. إشارة الفرق عكس إشارة $x+2$: $(C_f)$ فوق $(\Delta)$ على $]-\infty\,;\,-2[$، يقطعه في $(-2\,;\,-1)$، وتحته على $]-2\,;\,+\infty[$. \pts{1.25}
+      \end{harfs}
+    \item على $]-\infty\,;\,0]$ لدينا $f(x)\leqslant -\dfrac{1}{2}<0$ (لا حلول). على $[0\,;\,+\infty[$ الدالة $f$ مستمرة ومتزايدة تماماً من $-1$ إلى $+\infty$، و $f(0{,}7)\approx -0{,}112<0$ و $f(0{,}8)\approx 0{,}093>0$، إذن $\alpha$ وحيد مع $0{,}7<\alpha<0{,}8$. \pts{1.25}
+    \item $f(-2)=-1$ و $f'(-2)=\dfrac{-2(-1)(10)}{25}=\dfrac{4}{5}$، ومنه $(T):\ y=\dfrac{4}{5}(x+2)-1=\dfrac{4}{5}x+\dfrac{3}{5}$. \pts{0.75}
+    \item التمثيل البياني:
+    \begin{figltr}
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=0.92\linewidth, height=4.8cm,
+        axis lines=middle,
+        axis line style={->, thick},
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-3.5, xmax=3.0, ymin=-2.8, ymax=3.8,
+        xtick={-3,-2,-1,0,1,2}, ytick={-2,-1,0,1,2,3},
+        grid=both, grid style={gray!22, thin},
+        tick label style={font=\scriptsize}
+      ]
+        \addplot[bxaccent, thick, dashed, domain=-3.2:2.8, samples=2] {x+1};
+        \node[bxaccent, above left, font=\scriptsize] at (axis cs:-1.7,-0.7) {$(\Delta)$};
+        \addplot[darkgray, thick, dotted, domain=-3.2:2.6, samples=2] {0.8*x+0.6};
+        \node[darkgray, below right, font=\scriptsize] at (axis cs:1.8,2.05) {$(T)$};
+        \addplot[bxmain, very thick, domain=-3.2:2.8, samples=90] {(x^3+x^2-1)/(x^2+1)};
+        \node[bxmain, left, font=\scriptsize] at (axis cs:2.55,3.2) {$(C_f)$};
+        \filldraw[bxmain] (axis cs:-1,-0.5) circle (1.6pt);
+        \filldraw[bxmain] (axis cs:0,-1) circle (1.6pt);
+        \filldraw[bxpts] (axis cs:0.755,0) circle (1.6pt);
+        \filldraw[bxaccent] (axis cs:-2,-1) circle (1.6pt);
+      \end{axis}
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

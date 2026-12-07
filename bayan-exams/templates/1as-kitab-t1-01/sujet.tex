@@ -1,0 +1,444 @@
+%% =====================================================================
+%%  مكتبة البيان للمواضيع — اختبار تجريبي للسنة الأولى ثانوي (الفصل الأول)
+%%  المصدر: كتاب «البيان» للسنة الأولى ثانوي — الفصل الأول، الموضوع التجريبي 1
+%%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+%%  غيّر اسم المؤسسة واسمك أدناه؛ والتصميم من خيارات \documentclass:
+%%    classique | couleur | cadre | colonnes | bac   (و \theme{HEX} للون)
+%% =====================================================================
+%% الحل المفصّل (بيئة hall) يظهر في التصحيح فقط، وكذلك علامات \nuqta.
+\documentclass[classique]{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{جذع مشترك علوم وتكنولوجيا}
+\duree{ساعتان}
+\titre{الاختبار التجريبي الأول — الفصل الأول}
+
+\begin{document}
+\entete
+
+\begin{exercice}[6][الأعداد والحساب]
+\begin{enumerate}
+\item أجب بصحيح أو خطأ مع التعليل في كل حالة:
+\begin{enumerate}
+\item العدد $A = \sqrt{3 + 2\sqrt{2}} - \sqrt{2}$ هو عدد طبيعي. \nuqta{1.5}
+\item العدد $B = \dfrac{119}{140}$ هو عدد عشري. \nuqta{1.5}
+\end{enumerate}
+\item ليكن العددان الطبيعيان: $a = 588$ و $b = 252$.
+\begin{enumerate}
+\item حلل العددين $a$ و $b$ إلى جداء عوامل أولية. \nuqta{1.5}
+\item احسب $\PGCD(a, b)$ و $\PPCM(a, b)$، ثم اكتب الكسر $\dfrac{b}{a}$ على شكل غير قابل للاختزال. \nuqta{1.5}
+\end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[6][الترتيب، المجالات والحصر]
+\begin{enumerate}
+\item ليكن $x \in \R$. حل في $\R$ المعادلة والمتراجحة:
+\begin{enumerate}
+\item $|x - 5| = 3$ \nuqta{1.5}
+\item $|2x + 1| \le 7$ \nuqta{1.5}
+\end{enumerate}
+\item ليكن $a$ و $b$ عددين حقيقيين بحيث: $2 \le a \le 5$ و $-4 \le b \le -1$.
+اعط حصرًا لكل من: $a + b$، $a - b$، $a \times b$، و $a^2 + b^2$. \nuqta{3.0}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[8][عموميات على الدوال]
+لتكن الدالة $f$ المعرفة على $\R$ بـ: $f(x) = (x - 2)^2 - 1$.
+\begin{enumerate}
+\item انشر وبسط العبارة $f(x)$، ثم حلل $f(x)$ إلى جداء عاملين. \nuqta{2.0}
+\item ادرس اتجاه تغير الدالة $f$ على المجالين $]-\infty, 2]$ و $[2, +\infty[$، ثم شكل جدول تغيراتها. \nuqta{2.5}
+\item عيّن القيمة الحدية الصغرى للدالة $f$. \nuqta{1.0}
+\item بيّن كيف يُمكن إنشاء منحنى الدالة $f$ انطلاقًا من منحنى الدالة المرجعية «مربع»، ثم ارسمه في معلم متعامد ومتجانس. \nuqta{2.5}
+\end{enumerate}
+\end{exercice}
+
+\finsujet
+
+\begin{hall}[الحل المفصل للموضوع التجريبي الأول]
+\khatwa{حل التمرين الأول (06 نقاط):}
+\begin{enumerate}
+\item \textbf{صحيح أو خطأ مع التعليل:}
+\begin{enumerate}
+\item \textbf{دراسة طبيعة العدد $A = \sqrt{3 + 2\sqrt{2}} - \sqrt{2}$:}
+\tadhkir{لتبسيط عبارة من الشكل $\sqrt{a + b\sqrt{c}}$، نبحث عن كتابة ما تحت الجذر على شكل متطابقة شهيرة $(u + v)^2 = u^2 + 2uv + v^2$.}
+نلاحظ أن:
+\[
+(\sqrt{2} + 1)^2 = (\sqrt{2})^2 + 2(\sqrt{2})(1) + 1^2 = 2 + 2\sqrt{2} + 1 = 3 + 2\sqrt{2} \radarnuqta{0.50}
+\]
+بما أن $\sqrt{2} + 1 > 0$، فإن:
+\[
+\sqrt{3 + 2\sqrt{2}} = \sqrt{(\sqrt{2} + 1)^2} = \sqrt{2} + 1 \radarnuqta{0.50}
+\]
+نعوض في عبارة $A$:
+\[
+A = (\sqrt{2} + 1) - \sqrt{2} = 1 \radarnuqta{0.50}
+\]
+بما أن $1$ عدد صحيح موجب، فإن $A \in \N$.
+وعليه فإن العبارة \textbf{صحيحة}.
+
+\item \textbf{دراسة طبيعة العدد $B = \dfrac{119}{140}$:}
+\begin{masyada}[الحكم على طبيعة الكسر قبل الاختزال التام]
+يحكم بعض التلاميذ خطأً على الكسر $B = \dfrac{119}{140}$ بأنه غير عشري بمجرد ملاحظة العامل $7$ في تحليل المقام $140 = 2^2 \times 5 \times 7$. هذا فخّ قاتل! فالشرط الرياضي الصارم للعدد العشري يُلزم بأن يكون الكسر \textbf{غير قابل للاختزال} أولاً؛ وهنا يختزل العامل $7$ مع البسط ($119 = 7 \times 17$) ليتبقى في المقام $20 = 2^2 \times 5$ فقط، وعليه فإن $B = 0.85 \in \D$ عدد عشري تمامًا.
+\end{masyada}
+\tadhkir{العدد العشري $x \in \D$ هو كل عدد يُكتب على شكل كسر غير قابل للاختزال $\dfrac{p}{q}$ حيث لا يحتوي تحليله لمقامه $q$ إلا على العوامل الأولية 2 و 5، أي $q = 2^\alpha \times 5^\beta$ مع $\alpha, \beta \in \N$.}
+نحلل البسط والمقام للاختزال:
+\begin{align*}
+119 &= 7 \times 17 \\
+140 &= 14 \times 10 = 2^2 \times 5 \times 7 \radarnuqta{0.50}
+\end{align*}
+نختزل الكسر:
+\[
+B = \dfrac{119}{140} = \dfrac{7 \times 17}{7 \times (2^2 \times 5)} = \dfrac{17}{2^2 \times 5^1} \radarnuqta{0.50}
+\]
+الكسر غير قابل للاختزال لأن $\PGCD(17, 20) = 1$، وتحليل مقامه لا يحتوي إلا على العاملين الأوليين 2 و 5.
+إذن $B \in \D$ (وهو عدد عشري يساوي $0.85$). \radarnuqta{0.50}
+وعليه فإن العبارة \textbf{صحيحة}.
+\end{enumerate}
+
+\item \textbf{التحليل إلى جداء عوامل أولية وحساب القاسم والمضاعف:}
+\begin{enumerate}
+\item \textbf{تحليل العددين $a = 588$ و $b = 252$:}
+نجري القسمات المتتالية على الأعداد الأولية:
+\begin{itemize}
+\item $588 \div 2 = 294$، $294 \div 2 = 147$، $147 \div 3 = 49$، $49 \div 7 = 7$، $7 \div 7 = 1$.
+إذن:
+\[
+a = 588 = 2^2 \times 3 \times 7^2 \radarnuqta{0.75}
+\]
+\item $252 \div 2 = 126$، $126 \div 2 = 63$، $63 \div 3 = 21$، $21 \div 3 = 7$، $7 \div 7 = 1$.
+إذن:
+\[
+b = 252 = 2^2 \times 3^2 \times 7 \radarnuqta{0.75}
+\]
+\end{itemize}
+
+\item \textbf{حساب $\PGCD(a, b)$ و $\PPCM(a, b)$ واختزال الكسر $\dfrac{b}{a}$:}
+\begin{itemize}
+\item $\PGCD(a, b)$ هو جداء العوامل الأولية المشتركة بأصغر أُس:
+\[
+\PGCD(588, 252) = 2^2 \times 3^1 \times 7^1 = 4 \times 3 \times 7 = 84 \radarnuqta{0.50}
+\]
+\item $\PPCM(a, b)$ هو جداء العوامل الأولية المشتركة وغير المشتركة بأكبر أُس:
+\[
+\PPCM(588, 252) = 2^2 \times 3^2 \times 7^2 = 4 \times 9 \times 49 = 1764 \radarnuqta{0.50}
+\]
+\tahaqquq{نتحقق باستعمال الخاصة: $\PGCD(a, b) \times \PPCM(a, b) = a \times b$. لدينا $84 \times 1764 = 148176$ و $588 \times 252 = 148176$. النتيجتان متطابقتان تمامًا.}
+\item كتابة الكسر $\dfrac{b}{a}$ على شكل غير قابل للاختزال (نقسم كلاً من البسط والمقام على $\PGCD(a, b) = 84$):
+\[
+\dfrac{b}{a} = \dfrac{252 \div 84}{588 \div 84} = \dfrac{3}{7} \radarnuqta{0.50}
+\]
+\end{itemize}
+
+\begin{center}
+\begin{shakl}
+\begin{LTR}
+\begin{tikzpicture}[scale=1.1, every node/.style={font=\small}]
+  % محور الأعداد الرئيسي
+  \draw[->, >=stealth, line width=1.1pt, ramiNavy] (-4.5, 0) -- (4.8, 0) node[below=2pt, font=\footnotesize] {$\Delta_1$};
+  \foreach \x in {0, 1, 2, 3} {
+    \draw[line width=0.8pt, ramiNavy] (\x, 0.1) -- (\x, -0.1);
+  }
+  \node[below=4pt, font=\small\bfseries, ramiNavy] at (0,0) {$O(0)$};
+  \node[below=4pt, font=\small\bfseries, ramiNavy] at (1,0) {$I(1)$};
+  \node[below=4pt, font=\footnotesize, ramiGray] at (2,0) {$2$};
+  \node[below=4pt, font=\footnotesize, ramiGray] at (3,0) {$3$};
+
+  % نصف المستقيم المساعد المائل بزاوية 32 درجة
+  \draw[->, >=stealth, line width=1pt, ramiTeal] (0, 0) -- (32:5.2) node[above right, font=\footnotesize] {$\Delta_2$};
+
+  % تعيين 7 وحدات متساوية بالفرجار
+  \foreach \k in {1, ..., 7} {
+    \coordinate (A\k) at (32:{\k * 0.7});
+    \fill[ramiTeal] (A\k) circle (1.6pt);
+    \draw[line width=0.4pt, ramiTeal!80] ({32-15}:{\k * 0.7}) arc ({32-15}:{32+15}:{\k * 0.7});
+    \node[above left=1pt, font=\tiny, ramiTeal] at (A\k) {$A_{\k}$};
+  }
+
+  % وصل A_7 بـ I(1)
+  \draw[line width=0.9pt, ramiOrange, dashed] (A7) -- (1, 0);
+
+  % رسم الموازي من A_3 لتحديد 3/7
+  \coordinate (M) at (0.4285, 0);
+  \draw[line width=1.2pt, ramiOrange!90!black] (A3) -- (M);
+
+  % تمييز النقطة M(3/7)
+  \fill[ramiRed] (M) circle (2.2pt);
+  \draw[line width=0.6pt, ramiRed] (0.4285, 0) -- (0.4285, -0.62);
+  \node[below=1pt, font=\scriptsize\bfseries, ramiRed] at (0.4285, -0.62) {$M\left(\frac{3}{7}\right)$};
+
+  % بطاقة مبرهنة طالس في المساحة الشاغرة يسار الرسم دون أي حجب للخطوط
+  \node[draw=ramiNavy!40, fill=white, rounded corners=4pt, line width=0.8pt, font=\scriptsize, text=ramiNavy, align=center] at (-2.3, 1.8) 
+    {\RL{\textbf{إنشاء الكسر الناطق $\frac{3}{7}$ بطريقة طالس:}}\\[2pt]
+     $\dfrac{OM}{OI} = \dfrac{OA_3}{OA_7} = \dfrac{3}{7} \implies OM = \dfrac{3}{7}$};
+\end{tikzpicture}
+\end{LTR}
+\end{shakl}
+\end{center}
+\end{enumerate}
+\end{enumerate}
+
+\khatwa{حل التمرين الثاني (06 نقاط):}
+\begin{enumerate}
+\item \textbf{حل المعادلة والمتراجحة في $\R$:}
+\begin{enumerate}
+\item \textbf{حل المعادلة $|x - 5| = 3$:}
+\tadhkir{المعادلة $|x - c| = r$ (حيث $r \ge 0$) تكافئ إما $x - c = r$ أو $x - c = -r$، وهندسيًا تعني أن المسافة بين النقطة $M(x)$ والنقطة الثابتة ذات الفاصلة $c$ تساوي $r$.}
+جبريًا:
+\[
+|x - 5| = 3 \iff x - 5 = 3 \quad \text{أو} \quad x - 5 = -3
+\]
+\[
+\iff x = 5 + 3 = 8 \quad \text{أو} \quad x = 5 - 3 = 2
+\]
+إذن مجموعة الحلول هي:
+\[
+S = \{2, 8\} \radarnuqta{0.75}
+\]
+\tahaqquq{هندسيًا: $d(x, 5) = 3$. النقطتان اللتان تبعدان بـ 3 وحدات عن النقطة ذات الفاصلة 5 هما $5 + 3 = 8$ و $5 - 3 = 2$.}
+
+\begin{center}
+\begin{shakl}
+\begin{LTR}
+\begin{tikzpicture}[xscale=0.85, every node/.style={font=\small}]
+  % محور الأعداد
+  \draw[->, >=stealth, line width=1.1pt, ramiNavy] (0, 0) -- (10, 0) node[right, font=\footnotesize] {$x$};
+  \foreach \x in {1, 2, 3, 4, 5, 6, 7, 8, 9} {
+    \draw[line width=0.6pt, ramiGray] (\x, 0.1) -- (\x, -0.1);
+    \node[below=3pt, font=\tiny, ramiGray] at (\x, 0) {$\x$};
+  }
+
+  % المركز C(5)
+  \fill[ramiRed] (5, 0) circle (3pt);
+  \node[above=4pt, font=\footnotesize\bfseries, ramiRed] at (5, 0) {\RL{المركز $C(5)$}};
+
+  % حلا المعادلة M_1(2) و M_2(8)
+  \fill[ramiTeal] (2, 0) circle (3pt);
+  \node[above=4pt, font=\footnotesize\bfseries, ramiTeal] at (2, 0) {$M_1(2)$};
+  \fill[ramiTeal] (8, 0) circle (3pt);
+  \node[above=4pt, font=\footnotesize\bfseries, ramiTeal] at (8, 0) {$M_2(8)$};
+
+  % مسافات القيمة المطلقة
+  \draw[<->, >=stealth, line width=1pt, ramiOrange] (2, -0.55) -- node[below, font=\scriptsize\bfseries] {$d(2, 5) = 3$} (5, -0.55);
+  \draw[<->, >=stealth, line width=1pt, ramiOrange] (5, -0.55) -- node[below, font=\scriptsize\bfseries] {$d(8, 5) = 3$} (8, -0.55);
+
+  % بطاقة التفسير
+  \node[draw=ramiNavy!30, fill=white, rounded corners=3pt, font=\scriptsize, text=ramiNavy] at (5, 1.35)
+    {\RL{$|x - 5| = 3 \iff d(x, 5) = 3 \implies S = \{2, 8\}$}};
+\end{tikzpicture}
+\end{LTR}
+\end{shakl}
+\end{center}
+\hfill \radarnuqta{0.75}
+
+\item \textbf{حل المتراجحة $|2x + 1| \le 7$:}
+\limadha{المتراجحة $|X| \le r$ (مع $r \ge 0$) تكافئ الحصر المزدوج $-r \le X \le r$. هذه الطريقة الجبرية تعزل المجهول مباشرة بخطوات حصر متتالية.}
+لدينا:
+\[
+|2x + 1| \le 7 \iff -7 \le 2x + 1 \le 7
+\]
+نطرح 1 من جميع الأطراف:
+\[
+-7 - 1 \le 2x \le 7 - 1 \iff -8 \le 2x \le 6 \radarnuqta{0.75}
+\]
+نقسم الأطراف على العدد الموجب 2 دون تغيير اتجاه المتباينة:
+\[
+\dfrac{-8}{2} \le x \le \dfrac{6}{2} \iff -4 \le x \le 3
+\]
+إذن مجموعة الحلول هي المجال المغلق:
+\[
+S = [-4, 3] \radarnuqta{0.75}
+\]
+\end{enumerate}
+
+\item \textbf{حصر المقادير $a + b$، $a - b$، $a \times b$، و $a^2 + b^2$:}
+لدينا المعطيات: $2 \le a \le 5$ و $-4 \le b \le -1$.
+\begin{masyada}[طرح المتباينات طرفاً لطرف]
+لا يجوز أبدًا طرح المتباينات طرفًا لطرف (مثلاً: $2 - (-4) \le a - b \le 5 - (-1)$ خطأ شائع وفادح)! لحصر الفرق $a - b$، نكتبه على شكل مجموع مع المعاكس: $a + (-b)$؛ فنحصر المعاكس $-b$ أولاً بضرب متباينة $b$ في $(-1)$ وعكس اتجاه الترتيب، ثم نجمع متباينة $a$ مع متباينة $-b$ طرفًا لطرف.
+\end{masyada}
+\begin{itemize}
+\item \textbf{حصر $a + b$:}
+نجمع المتباينتين طرفًا لطرف:
+\[
+2 + (-4) \le a + b \le 5 + (-1) \implies -2 \le a + b \le 4 \radarnuqta{0.75}
+\]
+
+\item \textbf{حصر $a - b$:}
+لدينا $-4 \le b \le -1$. بضرب أطراف المتباينة في $-1$ يقلب اتجاهها:
+\[
+1 \le -b \le 4
+\]
+نجمع متباينة $a$ مع متباينة $-b$ طرفًا لطرف:
+\[
+2 + 1 \le a + (-b) \le 5 + 4 \implies 3 \le a - b \le 9 \radarnuqta{0.75}
+\]
+
+\item \textbf{حصر $a \times b$:}
+نلاحظ أن أطراف حصر $b$ سالبة تمامًا، لذا نستخدم المقدار الموجب $-b$:
+\[
+1 \le -b \le 4 \quad \text{و} \quad 2 \le a \le 5
+\]
+بما أن جميع الأطراف موجبة تمامًا، نضرب طرفًا لطرف:
+\[
+2 \times 1 \le a(-b) \le 5 \times 4 \implies 2 \le -ab \le 20
+\]
+نضرب في $-1$ ونعكس اتجاه المتباينة:
+\[
+-20 \le ab \le -2 \radarnuqta{0.75}
+\]
+
+\item \textbf{حصر $a^2 + b^2$:}
+\begin{itemize}
+\item بما أن $2 \le a \le 5$ وجميع الأطراف موجبة، ودالة المربع متزايدة تمامًا على $[0, +\infty[$:
+\[
+2^2 \le a^2 \le 5^2 \implies 4 \le a^2 \le 25
+\]
+\item بما أن $-4 \le b \le -1$ وجميع الأطراف سالبة، ودالة المربع متناقصة تمامًا على $]-\infty, 0]$:
+\[
+(-1)^2 \le b^2 \le (-4)^2 \implies 1 \le b^2 \le 16
+\]
+\end{itemize}
+نجمع المتباينتين طرفًا لطرف:
+\[
+4 + 1 \le a^2 + b^2 \le 25 + 16 \implies 5 \le a^2 + b^2 \le 41 \radarnuqta{0.75}
+\]
+\end{itemize}
+\end{enumerate}
+
+\khatwa{حل التمرين الثالث (08 نقاط):}
+\begin{enumerate}
+\item \textbf{نشر وتحليل العبارة $f(x)$:}
+\begin{itemize}
+\item \textbf{نشر وتبسيط $f(x)$:}
+باستعمال المتطابقة الشهيرة الثانية $(u - v)^2 = u^2 - 2uv + v^2$:
+\[
+f(x) = (x - 2)^2 - 1 = (x^2 - 4x + 4) - 1 = x^2 - 4x + 3 \radarnuqta{1.00}
+\]
+\item \textbf{تحليل $f(x)$ إلى جداء عاملين:}
+نلاحظ أن العبارة كُتبت على شكل فرق مربعي حدين $u^2 - v^2 = (u - v)(u + v)$ حيث $u = x - 2$ و $v = 1$:
+\[
+f(x) = (x - 2)^2 - 1^2 = [(x - 2) - 1][(x - 2) + 1] = (x - 3)(x - 1) \radarnuqta{1.00}
+\]
+\end{itemize}
+
+\item \textbf{دراسة اتجاه التغير وجدول التغيرات:}
+\tadhkir{لدراسة اتجاه تغير دالة مركبة $f(x) = (x-2)^2 - 1$: نلاحظ أن الدالة التآلفية $u(x) = x - 2$ متزايدة تمامًا على $\R$. على المجال $[2, +\infty[$ تكون $u(x) \ge 0$ ودالة المربع متزايدة على $[0, +\infty[$، إذن $f$ متزايدة تمامًا. وعلى $]-\infty, 2]$ تكون $u(x) \le 0$ ودالة المربع متناقصة على $]-\infty, 0]$، إذن $f$ متناقصة تمامًا.}
+\begin{itemize}
+\item \textbf{على المجال $[2, +\infty[$:}
+ليكن $x_1$ و $x_2$ عددين حقيقيين من $[2, +\infty[$ بحيث: $2 \le x_1 < x_2$.
+بطرح 2:
+\[
+0 \le x_1 - 2 < x_2 - 2
+\]
+العددان موجبان ودالة المربع متزايدة تمامًا على $[0, +\infty[$:
+\[
+(x_1 - 2)^2 < (x_2 - 2)^2
+\]
+بطرح 1 من الطرفين:
+\[
+(x_1 - 2)^2 - 1 < (x_2 - 2)^2 - 1 \implies f(x_1) < f(x_2)
+\]
+بما أن الترتيب حوفظ عليه، فإن الدالة $f$ \textbf{متزايدة تمامًا} على المجال $[2, +\infty[$. \radarnuqta{1.00}
+
+\item \textbf{على المجال $]-\infty, 2]$:}
+ليكن $x_1$ و $x_2$ عددين حقيقيين من $]-\infty, 2]$ بحيث: $x_1 < x_2 \le 2$.
+بطرح 2:
+\[
+x_1 - 2 < x_2 - 2 \le 0
+\]
+العددان سالبان ودالة المربع متناقصة تمامًا على $]-\infty, 0]$:
+\[
+(x_1 - 2)^2 > (x_2 - 2)^2
+\]
+بطرح 1 من الطرفين:
+\[
+(x_1 - 2)^2 - 1 > (x_2 - 2)^2 - 1 \implies f(x_1) > f(x_2)
+\]
+بما أن اتجاه الترتيب انعكس، فإن الدالة $f$ \textbf{متناقصة تمامًا} على المجال $]-\infty, 2]$. \radarnuqta{1.00}
+\end{itemize}
+
+\textbf{جدول تغيرات الدالة $f$:}
+\begin{center}
+\begin{shakl}
+\begin{LTR}
+\begin{tikzpicture}
+  \tkzTabInit[lgt=2.0,espcl=2.2]{$x$/1,$f(x)$/2}{$-\infty$,$2$,$+\infty$}
+  \tkzTabVar{+/ $+\infty$, -/ $-1$, +/ $+\infty$}
+\end{tikzpicture}
+\end{LTR}
+\end{shakl}
+\end{center}
+\hfill \radarnuqta{0.50}
+
+\item \textbf{تعيين القيمة الحدية الصغرى:}
+بما أن المربع $(x - 2)^2 \ge 0$ من أجل كل $x \in \R$، فإن:
+\[
+(x - 2)^2 - 1 \ge -1 \iff f(x) \ge -1 \radarnuqta{0.50}
+\]
+وهذه القيمة الصغرى تبلغ عند $x = 2$ حيث $f(2) = (2 - 2)^2 - 1 = -1$.
+وعليه، فإن الدالة $f$ تقبل قيمة حدية صغرى مطلقة هي:
+\[
+y_{\min} = -1 \quad \text{تبلغها عند } x = 2 \radarnuqta{0.50}
+\]
+
+\item \textbf{طريقة إنشاء المنحنى ورسمه البياني:}
+\begin{masyada}[انعكاس إشارة مركبة شعاع الانسحاب]
+عند إنشاء منحنى دالة من الشكل $f(x) = (x - x_0)^2 + y_0$ انطلاقًا من الدالة المرجعية مربع $y = x^2$، يقع الكثير في فخ أخذ معاكس الإشارتين معًا وكتابة شعاع الانسحاب $\vec{v}(-2, -1)$. الصواب: نقارن بالصيغة العامة $f(x) = (x - x_0)^2 + y_0$؛ إذن $x_0 = 2$ و $y_0 = -1$، فيكون شعاع الانسحاب هو $\vec{v}(2, -1) = 2\vec{i} - \vec{j}$، وتنتقل الذروة من $(0, 0)$ إلى $S(2, -1)$.
+\end{masyada}
+\limadha{منحنى الدالة $x \mapsto (x - x_0)^2 + y_0$ هو صورة منحنى الدالة المرجعية مربع $y=x^2$ بالانسحاب الذي شعاعه $\vec{v}(x_0, y_0) = x_0\vec{i} + y_0\vec{j}$. ذروة المنحنى المرجعي $(0, 0)$ تتحول إلى الذروة الجديدة $S(x_0, y_0) = S(2, -1)$.}
+\begin{enumerate}
+\item \textbf{طريقة الإنشاء:}
+لدينا $f(x) = (x - 2)^2 - 1$.
+المنحنى $(\mathcal{C}_f)$ هو صورة منحنى الدالة المرجعية «مربع» $(\mathcal{P}_0): y = x^2$ بالانسحاب الذي شعاعه:
+\[
+\vec{v}(2, -1) = 2\vec{i} - \vec{j} \radarnuqta{0.50}
+\]
+ذروة القطع المكافئ هي النقطة $S(2, -1)$.
+نحدد نقط التقاطع مع محوري الإحداثيات لتسهيل الرسم:
+\begin{itemize}
+\item مع محور التراتيب ($x = 0$): $f(0) = (0 - 2)^2 - 1 = 3 \implies C(0, 3)$.
+\item مع محور الفواصل ($f(x) = 0$): $(x - 1)(x - 3) = 0 \implies x = 1$ أو $x = 3$، إذن النقطتان هما $A(1, 0)$ و $B(3, 0)$. \radarnuqta{0.50}
+\end{itemize}
+
+\item \textbf{الرسم البياني في معلم متعامد ومتجانس $(O; \vec{i}, \vec{j})$:}
+\begin{center}
+\begin{shakl}
+\begin{LTR}
+\begin{tikzpicture}[scale=0.9]
+  \draw[very thin, gray!25] (-2.5,-2.5) grid (5.5,5.5);
+  \draw[->, thick, ramiNavy] (-2.5,0) -- (5.5,0) node[below] {$x$};
+  \draw[->, thick, ramiNavy] (0,-2.5) -- (0,5.5) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+
+  \foreach \x in {-2,-1,1,2,3,4,5} \draw[ramiGray] (\x, 0.08) -- (\x, -0.08) node[below, font=\tiny] {$\x$};
+  \foreach \y in {-2,-1,1,2,3,4,5} \draw[ramiGray] (0.08, \y) -- (-0.08, \y) node[left, font=\tiny] {$\y$};
+  
+  % المنحنى المرجعي y=x^2
+  \draw[dashed, ramiGray!70, line width=0.8pt, smooth, samples=60, domain=-2.2:2.2] 
+    plot (\x, {\x*\x}) node[above left, font=\footnotesize] {$(\mathcal{P}_0): y=x^2$};
+    
+  % منحنى الدالة f
+  \draw[ramiBlue, line width=1.4pt, smooth, samples=80, domain=-0.4:4.4] 
+    plot (\x, {(\x - 2)*(\x - 2) - 1}) node[above right, font=\footnotesize] {$(\mathcal{C}_f)$};
+    
+  % شعاع الانسحاب
+  \draw[->, >=stealth, line width=1.3pt, ramiOrange] (0,0) -- (2,-1) node[midway, below left, font=\scriptsize\bfseries] {$\vec{v}(2,-1)$};
+  
+  % محور التناظر x = 2
+  \draw[dotted, line width=0.9pt, ramiNavy] (2,-2.5) -- (2,5.2) node[above, font=\scriptsize\bfseries] {\RL{محور التناظر: $x=2$}};
+
+  \fill[ramiOrange] (2,-1) circle (2.4pt) node[below right, font=\footnotesize\bfseries] {$S(2,-1)$};
+  \fill[ramiGreen] (1,0) circle (2.2pt) node[above left, font=\footnotesize] {$A(1,0)$};
+  \fill[ramiGreen] (3,0) circle (2.2pt) node[above right, font=\footnotesize] {$B(3,0)$};
+  \fill[ramiGreen] (0,3) circle (2.2pt) node[left, font=\footnotesize] {$C(0,3)$};
+\end{tikzpicture}
+\end{LTR}
+\end{shakl}
+\end{center}
+\hfill \radarnuqta{1.50}
+\end{enumerate}
+\end{enumerate}
+\end{hall}
+\end{document}

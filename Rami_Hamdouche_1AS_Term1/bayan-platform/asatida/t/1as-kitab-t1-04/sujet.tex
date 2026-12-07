@@ -1,0 +1,482 @@
+%% =====================================================================
+%%  مكتبة البيان للمواضيع — اختبار تجريبي للسنة الأولى ثانوي (الفصل الأول)
+%%  المصدر: كتاب «البيان» للسنة الأولى ثانوي — الفصل الأول، الموضوع التجريبي 4
+%%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+%%  غيّر اسم المؤسسة واسمك أدناه؛ والتصميم من خيارات \documentclass:
+%%    classique | couleur | cadre | colonnes | bac   (و \theme{HEX} للون)
+%% =====================================================================
+%% الحل المفصّل (بيئة hall) يظهر في التصحيح فقط، وكذلك علامات \nuqta.
+\documentclass[couleur]{bayan-exam}
+\theme[E9A93B]{2E7D4F}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{جذع مشترك علوم وتكنولوجيا}
+\duree{ساعتان}
+\titre{الاختبار التجريبي الرابع — الفصل الأول}
+
+\begin{document}
+\entete
+
+\begin{exercice}[6][الأعداد والحساب]
+\begin{enumerate}
+\item 
+\begin{enumerate}
+\item اختبر أولية العدد الطبيعي $197$ مع تفصيل مراحل الاختبار وتحديد قائمة الأعداد الأولية المختبرة. \nuqta{1.25}
+\item اختبر أولية العدد الطبيعي $253$، وإذا كان غير أولي فاكتب تحليله إلى جداء عوامل أولية. \nuqta{1.25}
+\end{enumerate}
+\item عيّن عدد القواسم الموجبة لكل من العددين: $253$ والعدد $M = 360 = 2^3 \times 3^2 \times 5^1$، ثم اذكر جميع قواسم العدد $253$. \nuqta{1.5}
+\item بسّط كلاً من العبارتين الآتيتين موضحًا مراحل الحساب بدقة:
+\begin{enumerate}
+\item $K = \dfrac{15^3 \times 12^2 \times 10^{-2}}{6^4 \times 5^2}$ \nuqta{1.0}
+\item $L = \sqrt{75} - 4\sqrt{12} + \sqrt{147}$ \nuqta{1.0}
+\end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[6][الترتيب، المجالات والحصر]
+\begin{enumerate}
+\item نعتبر العدد الحقيقي $X = \dfrac{17}{7}$ ذي الكتابة العشرية غير المنتهية والدورية: $X = 2.428571428\dots$
+\begin{enumerate}
+\item اعط القيمة المقربة للعدد $X$ إلى $10^{-2}$ بالنقصان، ثم بالزيادة. \nuqta{0.75}
+\item عيّن مدور العدد $X$ إلى كل من $10^{-2}$ و $10^{-3}$. \nuqta{0.75}
+\item اكتب العدد $Y = 38450$ على الشكل العلمي، ثم حدد رتبة مقدار كل من $X$ و $Y$، واستنتج رتبة مقدار الجداء $X \times Y$. \nuqta{1.5}
+\end{enumerate}
+\item متوازي مستطيلات أبعاده $L$ (الطول)، $\ell$ (العرض)، و $h$ (الارتفاع) بوحدة السنتيمتر ($\text{cm}$) معطاة بالحصر الآتي:
+\[
+8.4 \le L \le 8.6 \quad \text{،} \quad 4.1 \le \ell \le 4.3 \quad \text{،} \quad 2.9 \le h \le 3.1
+\]
+\begin{enumerate}
+\item اعط حصرًا لمساحة قاعدته $S = L \times \ell$. \nuqta{1.0}
+\item اعط حصرًا لحجم متوازي المستطيلات $V = L \times \ell \times h$. \nuqta{1.0}
+\item احسب سعة الحصر لحجم متوازي المستطيلات، ثم قدّم قيمة مقربة للحجم $V$ مع تحديد دقة القياس. \nuqta{1.0}
+\end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[8][عموميات على الدوال]
+تنتج مؤسسة صناعية مادة استهلاكية، حيث تُقدَّر كمية الإنتاج اليومية بـ $x$ آلاف وحدة، مع العلم أن طاقة الإنتاج محصورة في المجال $[0, 35]$ (أي $0 \le x \le 35$).\\
+تُعطى كلفة الإنتاج الإجمالية (بآلاف الدنانير) بالدالة:
+\[
+C(x) = x^2 - 10x + 100
+\]
+بينما تُعطى المداخيل الإجمالية الناتجة عن بيع $x$ آلاف وحدة بالدالة:
+\[
+R(x) = 30x
+\]
+نعرّف دالة الربح الصافي اليومي للمؤسسة بـ: $B(x) = R(x) - C(x)$.
+\begin{enumerate}
+\item بيّن أنه من أجل كل $x \in [0, 35]$:
+\[
+B(x) = -x^2 + 40x - 100
+\]
+\nuqta{1.0}
+\item 
+\begin{enumerate}
+\item تحقّق أنه من أجل كل $x \in [0, 35]$ يكتب $B(x)$ على الشكل النموذجي:
+\[
+B(x) = -(x - 20)^2 + 300
+\]
+\nuqta{1.5}
+\item ادرس اتجاه تغير الدالة $B$ على كل من المجالين $[0, 20]$ و $[20, 35]$، ثم شكّل جدول تغيراتها على المجال $[0, 35]$. \nuqta{1.5}
+\end{enumerate}
+\item عيّن كمية الإنتاج اليومية $x_0$ التي تضمن للمؤسسة تحقيق أكبر ربح صافٍ ممكن، ثم احسب قيمة هذا الربح الأعظمي بالدينار الجزائري. \nuqta{1.5}
+\item 
+\begin{enumerate}
+\item عيّن جبريًا عتبة المردودية (كمية الإنتاج التي ينعدم عندها الربح $B(x) = 0$ على المجال $[0, 35]$)، واكتب القيمة المضبوطة ثم مدورها إلى $10^{-2}$. \nuqta{1.0}
+\item استنتج بيانيًا وجبريًا مجال كميات الإنتاج التي تحقق فيها المؤسسة ربحًا ماليًا ($B(x) \ge 0$). \nuqta{1.5}
+\end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\finsujet
+
+\begin{hall}[الحل المفصل للموضوع التجريبي الرابع]
+\khatwa{حل التمرين الأول (06 نقاط):}
+\begin{enumerate}
+\item \textbf{اختبار أولية الأعداد:}
+\begin{enumerate}
+\item \textbf{اختبار أولية العدد $197$:}
+\begin{masyada}[حدود اختبار الأعداد الأولية]
+يقع التلميذ في خطأين شائعين أثناء اختبار الأولية: إما فحص قابلية القسمة على أعداد غير أولية (مثل 4 أو 6 أو 9)، وهو هدر للوقت لأن قابلية القسمة عليها متضمنة في الأعداد الأولية؛ أو الاستمرار في اختبار القسمة حتى بعد تجاوز $\sqrt{N}$! القاعدة الصارمة: نتوقف فورًا عندما نصل إلى عدد أولي حاصل قسمة $N$ عليه أصغر من القاسم نفسه ($q \le p$).
+\end{masyada}
+\tadhkir{لاختبار أولية عدد طبيعي $N$، نقوم بقسمته على الأعداد الأولية المتتالية بالترتيب التصاعدي حتى نجد باقيًا معدومًا (فيكون العدد غير أولي) أو نصل إلى حاصل قسمة أصغر من أو يساوي القاسم الأولي المعتمد (فيكون العدد أوليًا).}
+\begin{itemize}
+\item نحسب الجذر التربيعي التقريبي للعدد 197:
+\[
+\sqrt{197} \approx 14.035
+\]
+\item الأعداد الأولية الأصغر من أو تساوي 14 هي: 2، 3، 5، 7، 11، 13. \radarnuqta{0.50}
+\item نجري اختبارات قابلية القسمة:
+\begin{itemize}
+\item على 2: 197 عدد فردي، لا يقبل القسمة على 2 ($197 = 2 \times 98 + 1$).
+\item على 3: مجموع أرقامه $1 + 9 + 7 = 17$ لا يقبل القسمة على 3 ($197 = 3 \times 65 + 2$).
+\item على 5: رقم آحاده ليس 0 ولا 5، إذن لا يقبل القسمة على 5 ($197 = 5 \times 39 + 2$).
+\item على 7: $197 = 7 \times 28 + 1$ (الباقي 1، الحاصل $28 > 7$).
+\item على 11: $197 = 11 \times 17 + 10$ (الباقي 10، الحاصل $17 > 11$).
+\item على 13: $197 = 13 \times 15 + 2$ (الباقي 2، الحاصل $15 > 13$).
+\end{itemize}
+\radarnuqta{0.50}
+\item العدد الأولي الموالي هو 17: $197 = 17 \times 11 + 10$، ونلاحظ أن حاصل القسمة $11 < 17$.
+\item بما أن العدد 197 لا يقبل القسمة على أي عدد أولي مربعه أصغر من أو يساوي 197، فإن العدد 197 \textbf{عدد أولي}. \radarnuqta{0.25}
+\end{itemize}
+\limadha{لماذا نتوقف عند الأعداد الأولية التي مربعاتها أصغر من أو تساوي $N$؟ لأنه لو كان للعدد $N$ قاسم أكبر تمامًا من $\sqrt{N}$، لكان له بالضرورة قاسم مرافق أصغر تمامًا من $\sqrt{N}$، فإذا انعدمت القواسم الأصغر من $\sqrt{N}$ استحال وجود أي قاسم آخر.}
+
+\item \textbf{اختبار أولية العدد $253$ وتحليله:}
+\begin{itemize}
+\item نحسب $\sqrt{253} \approx 15.906$. الأعداد الأولية لاختبارها هي: 2، 3، 5، 7، 11، 13. \radarnuqta{0.50}
+\item 253 لا يقبل القسمة على 2 (فردي)، ولا على 3 ($2+5+3=10$)، ولا على 5، ولا على 7 ($253 = 7 \times 36 + 1$).
+\item نقسم على 11:
+\[
+253 \div 11 = 23 \quad \text{والباقي } 0 \radarnuqta{0.50}
+\]
+\item بما أن 253 يقبل القسمة على 11، فإنه \textbf{عدد غير أولي} (مركب).
+\item بما أن 23 عدد أولي، فإن تحليله إلى جداء عوامل أولية هو:
+\[
+253 = 11 \times 23 \radarnuqta{0.25}
+\]
+\tahaqquq{نتحقق بالضرب المباشر للعوامل الأولية: $11 \times 23 = 253$، والعدد 23 أولي لأن $\sqrt{23} \approx 4.79$ ولا يقبل القسمة على 2 أو 3.}
+\end{itemize}
+\end{enumerate}
+
+\item \textbf{تعيين عدد القواسم الموجبة:}
+\tadhkir{إذا كان التحليل الأولي لعدد طبيعي هو $N = p_1^{\alpha_1} \times p_2^{\alpha_2} \times \dots \times p_k^{\alpha_k}$، فإن عدد قواسمه الموجبة يُعطى بالقانون: $d(N) = (\alpha_1 + 1)(\alpha_2 + 1)\dots(\alpha_k + 1)$.}
+\begin{itemize}
+\item \textbf{للعدد $253 = 11^1 \times 23^1$:}
+\[
+d(253) = (1 + 1)(1 + 1) = 2 \times 2 = 4 \text{ قواسم} \radarnuqta{0.50}
+\]
+قواسم العدد 253 هي: $D_{253} = \{1, 11, 23, 253\}$. \radarnuqta{0.50}
+\item \textbf{للعدد $M = 360 = 2^3 \times 3^2 \times 5^1$:}
+\[
+d(360) = (3 + 1)(2 + 1)(1 + 1) = 4 \times 3 \times 2 = 24 \text{ قاسمًا} \radarnuqta{0.50}
+\]
+\end{itemize}
+
+\item \textbf{تبسيط العبارات:}
+\begin{enumerate}
+\item \textbf{تبسيط $K$:}
+نحلل الأساسات إلى جداء عوامل أولية:
+\[
+15 = 3 \times 5 \implies 15^3 = 3^3 \times 5^3
+\]
+\[
+12 = 2^2 \times 3 \implies 12^2 = (2^2)^2 \times 3^2 = 2^4 \times 3^2
+\]
+\[
+10^{-2} = (2 \times 5)^{-2} = 2^{-2} \times 5^{-2}
+\]
+\[
+6^4 = (2 \times 3)^4 = 2^4 \times 3^4
+\]
+\radarnuqta{0.50}
+نعوض في عبارة $K$:
+\[
+K = \frac{(3^3 \times 5^3) \times (2^4 \times 3^2) \times (2^{-2} \times 5^{-2})}{2^4 \times 3^4 \times 5^2} = \frac{2^{4 - 2} \times 3^{3 + 2} \times 5^{3 - 2}}{2^4 \times 3^4 \times 5^2} = \frac{2^2 \times 3^5 \times 5^1}{2^4 \times 3^4 \times 5^2}
+\]
+بتطبيق خواص القوى:
+\[
+K = 2^{2 - 4} \times 3^{5 - 4} \times 5^{1 - 2} = 2^{-2} \times 3^1 \times 5^{-1} = \frac{3}{2^2 \times 5} = \frac{3}{20} = 0.15 \in \D \radarnuqta{0.50}
+\]
+
+\item \textbf{تبسيط $L$:}
+نستخرج المربعات التامة من تحت الجذور:
+\[
+\sqrt{75} = \sqrt{25 \times 3} = 5\sqrt{3}
+\]
+\[
+4\sqrt{12} = 4\sqrt{4 \times 3} = 4 \times 2\sqrt{3} = 8\sqrt{3}
+\]
+\[
+\sqrt{147} = \sqrt{49 \times 3} = 7\sqrt{3}
+\]
+\radarnuqta{0.50}
+إذن:
+\[
+L = 5\sqrt{3} - 8\sqrt{3} + 7\sqrt{3} = (5 - 8 + 7)\sqrt{3} = 4\sqrt{3} \radarnuqta{0.50}
+\]
+\end{enumerate}
+\end{enumerate}
+
+\khatwa{حل التمرين الثاني (06 نقاط):}
+\begin{enumerate}
+\item \textbf{التقريب والمدور ورتبة المقدار:}
+\begin{enumerate}
+\item \textbf{القيمة المقربة لـ $X = 2.428571\dots$ إلى $10^{-2}$:}
+\begin{itemize}
+\item بالنقصان: $2.42$
+\item بالزيادة: $2.43$
+\end{itemize}
+\hfill \radarnuqta{0.75}
+
+\item \textbf{مدور $X$:}
+\begin{itemize}
+\item إلى $10^{-2}$: ننظر إلى الرقم الثالث بعد الفاصلة وهو $8 \ge 5$، إذن المدوّر هو: $2.43$. \radarnuqta{0.40}
+\item إلى $10^{-3}$: ننظر إلى الرقم الرابع بعد الفاصلة وهو $5 \ge 5$، إذن المدوّر هو: $2.429$. \radarnuqta{0.35}
+\end{itemize}
+
+\item \textbf{الكتابة العلمية ورتب المقادير:}
+\begin{itemize}
+\item الكتابة العلمية للعدد $Y$:
+\[
+Y = 38450 = 3.845 \times 10^4 \radarnuqta{0.50}
+\]
+\item رتبة مقدار $X$: الكتابة العلمية لـ $X$ هي $2.428571\dots \times 10^0$. مدور الجزء العشري إلى الوحدة هو $2$ (لأن $4 < 5$). إذن رتبة مقدار $X$ هي: $2 \times 10^0 = 2$.
+\item رتبة مقدار $Y$: مدور $3.845$ إلى الوحدة هو $4$ (لأن $8 \ge 5$). إذن رتبة مقدار $Y$ هي: $4 \times 10^4$. \radarnuqta{0.50}
+\item رتبة مقدار الجداء $X \times Y$: جداء رتبتي المقدار هو:
+\[
+2 \times (4 \times 10^4) = 8 \times 10^4 \radarnuqta{0.50}
+\]
+\end{itemize}
+\end{enumerate}
+
+\begin{center}
+\begin{shakl}
+\begin{LTR}
+\begin{tikzpicture}[scale=1.1, every node/.style={font=\small}]
+  % محور الأعداد
+  \draw[->, >=stealth, line width=1.1pt, ramiNavy] (-3.2, 0) -- (4.8, 0) node[below=2pt, font=\footnotesize] {$\Delta_1$};
+  \foreach \x in {1, 2, 3, 4} {
+    \draw[line width=0.8pt, ramiNavy] (\x, 0.1) -- (\x, -0.1);
+  }
+  \node[below=4pt, font=\footnotesize, ramiGray] at (1,0) {$1$};
+  \node[below=4pt, font=\small\bfseries, ramiNavy] at (2,0) {$A(2)$};
+  \node[below=4pt, font=\small\bfseries, ramiNavy] at (3,0) {$B(3)$};
+  \node[below=4pt, font=\footnotesize, ramiGray] at (4,0) {$4$};
+
+  % نصف مستقيم مساعد من A(2) بزاوية 32 درجة لتجزئة [2, 3] إلى 7 أجزاء متساوية
+  \draw[->, >=stealth, line width=1pt, ramiTeal] (2, 0) -- ++(32:4.5) node[above right, font=\footnotesize] {$\Delta_2$};
+
+  \foreach \k in {1, ..., 7} {
+    \coordinate (C\k) at ($ (2,0) + (32:{\k * 0.55}) $);
+    \fill[ramiTeal] (C\k) circle (1.5pt);
+    \node[above left=1pt, font=\tiny, ramiTeal] at (C\k) {$C_{\k}$};
+  }
+
+  % وصل C_7 بالنقطة B(3)
+  \draw[line width=0.9pt, ramiOrange, dashed] (C7) -- (3, 0);
+
+  % رسم الموازي من C_3 لتحديد النقطة 2 + 3/7 = 17/7
+  \coordinate (Xpt) at ({2 + 3/7}, 0);
+  \draw[line width=1.2pt, ramiOrange!90!black] (C3) -- (Xpt);
+
+  \fill[ramiRed] (Xpt) circle (2.2pt);
+  \draw[line width=0.6pt, ramiRed] ({2 + 3/7}, 0) -- ({2 + 3/7}, -0.6);
+  \node[below=1pt, font=\scriptsize\bfseries, ramiRed] at ({2 + 3/7}, -0.6) {$M\left(\frac{17}{7}\right)$};
+
+  % بطاقة التوضيح في المساحة الشاغرة يسار الرسم دون أي حجب للخطوط
+  \node[draw=ramiNavy!40, fill=white, rounded corners=4pt, line width=0.8pt, font=\scriptsize, text=ramiNavy, align=center] at (-0.8, 1.8)
+    {\RL{\textbf{الإنشاء الهندسي للعدد الناطق $X = \frac{17}{7} = 2 + \frac{3}{7}$ بطريقة طالس:}}\\[2pt]
+     $\dfrac{AM}{AB} = \dfrac{AC_3}{AC_7} = \dfrac{3}{7} \implies AM = \dfrac{3}{7} \implies x_M = 2 + \dfrac{3}{7} = \dfrac{17}{7} \approx 2.43$};
+\end{tikzpicture}
+\end{LTR}
+\end{shakl}
+\end{center}
+
+\item \textbf{حصر أبعاد متوازي المستطيلات والحجم:}
+\begin{enumerate}
+\item \textbf{حصر مساحة القاعدة $S = L \times \ell$:}
+لدينا $8.4 \le L \le 8.6$ و $4.1 \le \ell \le 4.3$. بما أن جميع الأطراف موجبة تمامًا، نضرب طرفًا لطرف:
+\[
+8.4 \times 4.1 \le S \le 8.6 \times 4.3 \implies 34.44 \le S \le 36.98 \quad (\text{cm}^2) \radarnuqta{1.00}
+\]
+
+\item \textbf{حصر الحجم $V = L \times \ell \times h$:}
+نضرب حصر القاعدة في حصر الارتفاع $2.9 \le h \le 3.1$:
+\[
+34.44 \times 2.9 \le V \le 36.98 \times 3.1 \implies 99.876 \le V \le 114.638 \quad (\text{cm}^3) \radarnuqta{1.00}
+\]
+
+\item \textbf{سعة الحصر والقيمة المقربة للحجم:}
+\begin{masyada}[ضرب سعات الحصر لحساب سعة الجداء]
+إياك أن تضرب سعات حصر الأبعاد لحساب سعة حصر الحجم ($\Delta L \times \Delta \ell \times \Delta h$ خطأ فادح يقع فيه الكثير)! فسعة حصر الجداء تُحسب دائمًا وأبدًا بطرح الحد الأدنى للحجم من حده الأعلى: $\Delta V = V_{\max} - V_{\min}$. ولتحديد دقة القياس، نأخذ نصف سعة الحصر $r = \frac{\Delta V}{2}$، وتكون القيمة المقربة هي المركز $c = \frac{V_{\min} + V_{\max}}{2}$.
+\end{masyada}
+\begin{itemize}
+\item سعة الحصر (طول المجال):
+\[
+\Delta V = 114.638 - 99.876 = 14.762 \text{ cm}^3 \radarnuqta{0.50}
+\]
+\item مركز المجال (القيمة المقربة المركزية):
+\[
+c = \frac{99.876 + 114.638}{2} = \frac{214.514}{2} = 107.257 \text{ cm}^3
+\]
+\item دقة القياس (نصف سعة الحصر):
+\[
+r = \frac{\Delta V}{2} = \frac{14.762}{2} = 7.381 \text{ cm}^3
+\]
+\item إذن القيمة المقربة للحجم هي $107.26\text{ cm}^3$ بدقة قدرها $7.39\text{ cm}^3$ (أي $V = 107.26 \pm 7.39\text{ cm}^3$). \radarnuqta{0.50}
+\end{itemize}
+\end{enumerate}
+\end{enumerate}
+
+\khatwa{حل التمرين الثالث (08 نقاط):}
+\begin{enumerate}
+\item \textbf{تبيان عبارة دالة الربح $B(x)$:}
+نعلم أن الربح الصافي هو الفرق بين المداخيل الإجمالية والتكاليف:
+\[
+B(x) = R(x) - C(x) = 30x - (x^2 - 10x + 100) = 30x - x^2 + 10x - 100
+\]
+بترتيب الحدود:
+\[
+B(x) = -x^2 + 40x - 100 \quad \radarnuqta{1.00}
+\]
+
+\item \textbf{الشكل النموذجي ودراسة اتجاه التغير:}
+\begin{enumerate}
+\item \textbf{التحقق من الشكل النموذجي:}
+ننشر العبارة المعطاة:
+\[
+-(x - 20)^2 + 300 = -(x^2 - 40x + 400) + 300 \quad \radarnuqta{0.75}
+\]
+\[
+= -x^2 + 40x - 400 + 300 = -x^2 + 40x - 100
+\]
+وهي مطابقة تمامًا لعبارة $B(x)$. إذن:
+\[
+B(x) = -(x - 20)^2 + 300 \quad \radarnuqta{0.75}
+\]
+
+\item \textbf{دراسة اتجاه التغير وجدول التغيرات:}
+\begin{masyada}[إشارة معامل $x^2$ وتحديد طبيعة القيمة الحدية]
+يقع الكثير من التلاميذ في فخ الخلط بين \textbf{القيمة الحدية العظمى} و\textbf{القيمة الحدية الصغرى} عند التعامل مع الشكل النموذجي:
+\[
+B(x) = -(x - 20)^2 + 300
+\]
+حيث يظنون خطأً أن وجود إشارة الناقص يعني قيمة صغرى!\\
+\textbf{القاعدة الذهبية:} بما أن معامل القوس المربع سالب ($-1 < 0$)، فإن $-(x - 20)^2 \le 0$ دائماً لأي عدد حقيقي $x$. وبالتالي:
+\[
+B(x) = 300 - (x - 20)^2 \le 300
+\]
+أي أن القيمة $300$ هي سقف أعلى لا يمكن تجاوزه، وعليه تبلغ الدالة \textbf{قيمة حدية عظمى} (Maximum) عند انعدام المربع أي عند $x = 20$. لو كان المعامل موجباً لكانت قيمة حدية صغرى.
+\end{masyada}
+\begin{itemize}
+\item \textbf{على المجال $[0, 20]$:}
+ليكن $a$ و $b$ عددين من $[0, 20]$ بحيث $0 \le a < b \le 20$.
+بطرح 20: $-20 \le a - 20 < b - 20 \le 0$.
+العددان سالبان، ودالة المربع متناقصة تمامًا على المجال السالب، إذن:
+\[
+(a - 20)^2 > (b - 20)^2
+\]
+بالضرب في $-1$ (يعكس الترتيب):
+\[
+-(a - 20)^2 < -(b - 20)^2
+\]
+بإضافة 300 للطرفين:
+\[
+-(a - 20)^2 + 300 < -(b - 20)^2 + 300 \implies B(a) < B(b)
+\]
+إذن الدالة $B$ متزايدة تمامًا على المجال $[0, 20]$. \radarnuqta{0.50}
+
+\item \textbf{على المجال $[20, 35]$:}
+ليكن $a$ و $b$ عددين من $[20, 35]$ بحيث $20 \le a < b \le 35$.
+بطرح 20: $0 \le a - 20 < b - 20 \le 15$.
+العددان موجبان، ودالة المربع متزايدة تمامًا على المجال الموجب، إذن:
+\[
+(a - 20)^2 < (b - 20)^2 \implies -(a - 20)^2 > -(b - 20)^2
+\]
+بإضافة 300: $B(a) > B(b)$.
+إذن الدالة $B$ متناقصة تمامًا على المجال $[20, 35]$. \radarnuqta{0.50}
+\end{itemize}
+\textbf{جدول تغيرات الدالة $B$ على المجال $[0, 35]$:}
+\begin{itemize}
+\item عند $x = 0$: $B(0) = -(0 - 20)^2 + 300 = -400 + 300 = -100$.
+\item عند $x = 20$: $B(20) = -(20 - 20)^2 + 300 = 300$.
+\item عند $x = 35$: $B(35) = -(35 - 20)^2 + 300 = -15^2 + 300 = -225 + 300 = 75$.
+\end{itemize}
+\begin{center}
+\begin{shakl}
+\begin{tikzpicture}
+  \tkzTabInit[lgt=3,espcl=2.2]{$x$/1, $B(x)$/2}{$0$, $20$, $35$}
+  \tkzTabVar{-/ $-100$, +/ $300$, -/ $75$}
+\end{tikzpicture}
+\end{shakl}
+\end{center}
+\radarnuqta{0.50}
+\end{enumerate}
+
+\item \textbf{كمية الإنتاج المحققة لأكبر ربح والربح الأعظمي:}
+من جدول التغيرات، تبلغ الدالة $B$ قيمتها الحدية العظمى عند ذروة القطع المكافئ $x_0 = 20$.\\
+إذن كمية الإنتاج التي تحقق أكبر ربح صافٍ هي:
+\[
+x_0 = 20 \text{ ألف وحدة} \quad (\text{أي } 20000 \text{ وحدة}) \quad \radarnuqta{0.75}
+\]
+وقيمة هذا الربح الأعظمي هي:
+\[
+B(20) = 300 \text{ ألف دينار} = 300000 \text{ دج (ثلاثمائة ألف دينار جزائري)} \quad \radarnuqta{0.75}
+\]
+
+\item \textbf{عتبة المردودية ومجال الإنتاج الرابح:}
+\begin{enumerate}
+\item \textbf{عتبة المردودية (حل المعادلة $B(x) = 0$):}
+\[
+B(x) = 0 \iff -(x - 20)^2 + 300 = 0 \iff (x - 20)^2 = 300
+\]
+بأخذ الجذر التربيعي:
+\[
+x - 20 = \sqrt{300} = 10\sqrt{3} \quad \text{أو} \quad x - 20 = -10\sqrt{3} \quad \radarnuqta{0.50}
+\]
+\[
+x_1 = 20 - 10\sqrt{3} \approx 20 - 17.3205 = 2.68 \quad \text{أو} \quad x_2 = 20 + 10\sqrt{3} \approx 37.32
+\]
+بما أن مجال الإنتاج هو $[0, 35]$، فإن الحل $x_2 \approx 37.32 \notin [0, 35]$ مرفوض فيزيائيًا.\\
+إذن كمية الإنتاج عند عتبة المردودية هي:
+\[
+x_1 = 20 - 10\sqrt{3} \approx 2.68 \text{ ألف وحدة} \quad (\text{أي حوالي } 2680 \text{ وحدة}) \quad \radarnuqta{0.50}
+\]
+
+\item \textbf{مجال كميات الإنتاج الرابحة ($B(x) \ge 0$):}
+\begin{itemize}
+\item نلاحظ من جدول التغيرات أن الدالة $B$ تنطلق من $B(0) = -100 < 0$ (خسارة أولية بسبب التكاليف الثابتة)، وتتزايد حتى تنعدم عند $x_1 = 20 - 10\sqrt{3} \approx 2.68$، ثم تصبح موجبة تمامًا وتبلغ ذروتها $300 > 0$ عند $x = 20$، وتتناقص بعد ذلك وصولاً إلى $B(35) = 75 > 0$.
+\item إذن $B(x) \ge 0$ من أجل كل:
+\[
+x \in [20 - 10\sqrt{3}, 35] \quad (\text{أي تقريبًا } x \in [2.68, 35]) \quad \radarnuqta{0.50}
+\]
+\item وعليه، تحقق المؤسسة أرباحًا عندما تنتج يوميًا بين 2680 وحدة و 35000 وحدة. \radarnuqta{0.50}
+\end{itemize}
+\begin{center}
+\begin{shakl}
+\begin{LTR}
+\begin{tikzpicture}[xscale=0.25, yscale=0.015, every node/.style={font=\small}]
+  % شبكة خفيفة ومحاور
+  \draw[very thin, gray!25] (-2, -120) grid[xstep=5, ystep=50] (38, 330);
+  \draw[->, thick, ramiNavy] (-3,0) -- (40,0) node[below] {$x\text{ (k-units)}$};
+  \draw[->, thick, ramiNavy] (0,-130) -- (0,350) node[left] {$B(x)\text{ (k-DA)}$};
+  \node[below left] at (0,0) {$O$};
+
+  \foreach \x in {5, 10, 15, 20, 25, 30, 35} \draw[ramiGray] (\x, 6) -- (\x, -6) node[below, font=\tiny] {$\x$};
+  \foreach \y in {-100, 100, 200, 300} \draw[ramiGray] (0.5, \y) -- (-0.5, \y) node[left, font=\tiny] {$\y$};
+  
+  % تظليل منطقة الربح المالي B(x) >= 0
+  \fill[ramiGreen!20, opacity=0.7] (2.68, 0) -- plot[domain=2.68:35] (\x, {-(\x - 20)*(\x - 20) + 300}) -- (35, 0) -- cycle;
+  \node[font=\footnotesize\bfseries, text=ramiGreen!80!black] at (18, 120) {\RL{منطقة الأرباح ($B(x) \ge 0$)}};
+
+  % خطوط الإسقاط
+  \draw[dashed, ramiNavy!50, line width=0.8pt] (0,300) -- (20,300) -- (20,0);
+  \draw[dashed, ramiNavy!50, line width=0.8pt] (0,75) -- (35,75) -- (35,0);
+  
+  % منحنى دالة الربح B(x)
+  \draw[ramiBlue, line width=1.4pt, smooth, samples=70, domain=0:35] 
+    plot (\x, {-(\x - 20)*(\x - 20) + 300}) node[above right, font=\footnotesize\bfseries] {$(\mathcal{C}_B)$};
+    
+  % النقاط المفتاحية
+  \fill[ramiOrange] (20,300) circle (6pt) node[above=2pt, font=\scriptsize\bfseries] {$S(20, 300)$};
+  \fill[ramiRed] (0,-100) circle (5pt) node[left, font=\scriptsize] {$-100$};
+  \fill[ramiGreen!70!black] (35,75) circle (5pt) node[right, font=\scriptsize] {$(35, 75)$};
+  
+  % عتبة المردودية
+  \fill[ramiRed] (2.68,0) circle (5pt) node[below=4pt, font=\scriptsize\bfseries, text=ramiRed] {$x_1 \approx 2.68$};
+
+  % شريط مجال الربح على محور الفواصل
+  \draw[line width=3.5pt, ramiGreen!80!black] (2.68, 0) -- (35, 0);
+  \node[font=\bfseries, text=ramiGreen!80!black] at (2.68, 0) {$[$};
+  \node[font=\bfseries, text=ramiGreen!80!black] at (35, 0) {$]$};
+\end{tikzpicture}
+\end{LTR}
+\end{shakl}
+\end{center}
+\radarnuqta{0.50}
+\end{enumerate}
+\end{enumerate}
+\end{hall}
+\end{document}

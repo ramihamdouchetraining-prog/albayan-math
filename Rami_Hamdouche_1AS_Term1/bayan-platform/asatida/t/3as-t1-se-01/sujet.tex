@@ -1,0 +1,191 @@
+\documentclass[couleur]{bayan-exam}
+\theme[D97706]{0F3D5E}
+\etablissement{ثانوية .........................}
+\enseignant{الأستاذ(ة) .........................}
+\anneescolaire{2026/2025}
+\niveau{3 علوم تجريبية}
+\duree{ساعة ونصف}
+\titre{الفرض الأول للفصل الأول في مادة الرياضيات}
+
+\begin{document}
+\newgeometry{top=1.2cm,bottom=1.55cm,left=1.45cm,right=1.65cm,footskip=0.75cm,headheight=14pt,headsep=7pt}
+\makeatletter
+\AddToHook{shipout/background}{\put(0,0){\begin{tikzpicture}[remember picture,overlay]
+  \fill[bxmain] (current page.north east) rectangle ([xshift=-3.5mm]current page.south east);
+  \fill[bxaccent] ([xshift=-3.5mm]current page.north east) rectangle ([xshift=-4.3mm]current page.south east);
+  \draw[bxmain!35,line width=0.5pt] ([xshift=1.0cm,yshift=-0.9cm]current page.north west)
+    rectangle ([xshift=-0.85cm,yshift=0.85cm]current page.south east);
+\end{tikzpicture}}}
+\def\bx@entete@couleur{%
+  \begin{tcolorbox}[enhanced,colback=bxmain,colframe=bxmain,coltext=white,arc=2mm,boxrule=0pt,
+      left=3mm,right=3mm,top=1.4mm,bottom=1.6mm,borderline south={2pt}{0pt}{bxaccent}]
+    {\footnotesize\bx@republique\hfill\bx@ministere}\par\vspace{2pt}
+    {\centering\Large\bfseries\bx@fulltitle\par}
+  \end{tcolorbox}\vspace{-1mm}
+  \begin{tcolorbox}[enhanced,colback=bxaccent!10,frame hidden,arc=1.5mm,left=1.5mm,right=1.5mm,top=0.4mm,bottom=0.4mm,
+      borderline east={2pt}{0pt}{bxmain}]
+    \renewcommand\arraystretch{1.2}\small
+    \begin{tabularx}{\linewidth}{>{\hsize=1.25\hsize}XX>{\hsize=.75\hsize}X}
+      \bx@inforows{}
+    \end{tabularx}
+  \end{tcolorbox}\vspace{2pt}}
+\tcbset{bx@exo couleur/.style={enhanced,breakable,colback=bxmain!2.5,colframe=bxmain,
+    boxrule=0pt,frame hidden,arc=1.5mm,
+    borderline north={1.8pt}{0pt}{bxmain},borderline east={2pt}{0pt}{bxaccent},
+    left=2.5mm,right=2.5mm,top=4mm,bottom=1.8mm,before skip=8pt,after skip=4pt,
+    attach boxed title to top \bx@side={xshift=-2mm,yshift=-2.4mm},
+    boxed title style={colback=bxmain,colframe=bxmain,boxrule=0pt,arc=1mm,
+      left=2.2mm,right=2.2mm,top=0.5mm,bottom=0.5mm},
+    coltitle=white,fonttitle=\bfseries}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\color{bxmain}\bx@titre\ — \bx@niveau\fi}
+\renewcommand\headrule{\ifnum\value{page}>1 {\color{bxaccent}\hrule height 0.6pt}\fi}
+\makeatother
+\entete
+
+\begin{exercice}[10][النهايات والاستمرارية عند نقطة]
+\begin{questions}
+  \item احسب النهايتين الآتيتين:
+  \begin{harfs}
+    \item $\lim\limits_{x\to 1}\dfrac{x^3-1}{x^2+x-2}$.
+    \item $\lim\limits_{x\to -2^+}\dfrac{x+1}{x^2-4}$.
+  \end{harfs}
+  \item نعتبر الدالة $g$ المعرّفة على $\R\setminus\{2\}$ بـ: \ $g(x)=\dfrac{\sqrt{x^2+5}-3}{x-2}$.
+  \begin{harfs}
+    \item احسب $\lim\limits_{x\to 2} g(x)$.
+    \item احسب $\lim\limits_{x\to +\infty} g(x)$ و $\lim\limits_{x\to -\infty} g(x)$.
+  \end{harfs}
+  \item نعرّف الدالة $k$ على $\R$ بـ: \ $k(x)=g(x)$ من أجل $x\neq 2$، و $k(2)=a$ حيث $a\in\R$. عيّن قيمة $a$ حتى تكون $k$ مستمرة عند $2$.
+  \item استنتج المستقيمات المقاربة لمنحنى الدالة $g$، ثم هل يقبل مقارباً عمودياً عند $x=2$؟ علّل.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item \begin{harfs}
+      \item لدينا حالة عدم تعيين من الشكل $\frac{0}{0}$، نُحلّل البسط والمقام:
+      \[
+        \begin{aligned}
+          \lim_{x\to 1}\frac{x^3-1}{x^2+x-2} &= \lim_{x\to 1}\frac{(x-1)(x^2+x+1)}{(x-1)(x+2)} \\
+          &= \lim_{x\to 1}\frac{x^2+x+1}{x+2}=\frac{3}{3}=1.
+        \end{aligned}
+      \]
+      \pts{1.5}
+      \item من أجل $x\to -2^+$ (أي $x>-2$)، لدينا $\lim\limits_{x\to -2^+}(x+1)=-1<0$ و $\lim\limits_{x\to -2^+}(x^2-4)=0^-$ لأن $x^2-4<0$ على $]-2;2[$. ومنه:
+      \[
+        \lim_{x\to -2^+}\frac{x+1}{x^2-4}=+\infty.
+      \]
+      \pts{1.5}
+    \end{harfs}
+    \item \begin{harfs}
+      \item بالضرب في المرافق $\sqrt{x^2+5}+3$:
+      \[
+        \begin{aligned}
+          g(x) &= \frac{(\sqrt{x^2+5}-3)(\sqrt{x^2+5}+3)}{(x-2)(\sqrt{x^2+5}+3)} \\
+          &= \frac{x^2-4}{(x-2)(\sqrt{x^2+5}+3)} \\
+          &= \frac{x+2}{\sqrt{x^2+5}+3}\quad(x\neq 2).
+        \end{aligned}
+      \]
+      ومنه: $\lim\limits_{x\to 2} g(x)=\dfrac{2+2}{\sqrt{9}+3}=\dfrac{4}{6}=\dfrac{2}{3}$. \pts{2}
+      \item عند $+\infty$ ($x>0$): $\sqrt{x^2+5}=x\sqrt{1+\frac{5}{x^2}}$، ومنه:
+      \[
+        \lim_{x\to +\infty} g(x)=\lim_{x\to +\infty}\frac{\sqrt{1+\frac{5}{x^2}}-\frac{3}{x}}{1-\frac{2}{x}}=\frac{1}{1}=1.
+      \]
+      عند $-\infty$ ($x<0$): $\sqrt{x^2+5}=-x\sqrt{1+\frac{5}{x^2}}$، ومنه:
+      \[
+        \lim_{x\to -\infty} g(x)=\lim_{x\to -\infty}\frac{-\sqrt{1+\frac{5}{x^2}}-\frac{3}{x}}{1-\frac{2}{x}}=\frac{-1}{1}=-1.
+      \]
+      \pts{2}
+    \end{harfs}
+    \item تكون $k$ مستمرة عند $2$ إذا وفقط إذا كان $\lim\limits_{x\to 2} k(x)=k(2)$، أي $\lim\limits_{x\to 2} g(x)=a$، ومنه $a=\dfrac{2}{3}$. \pts{1.5}
+    \item يقبل منحنى $g$ مستقيمين مقاربين أفقيين هما: $y=1$ بجوار $+\infty$ و $y=-1$ بجوار $-\infty$. ولا يقبل مقارباً عمودياً عند $x=2$ لأن $\lim\limits_{x\to 2} g(x)=\dfrac{2}{3}$ نهاية منتهية. \pts{1.5}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[10][دراسة دالة تناظرية ومركز التناظر]
+لتكن $f$ الدالة المعرّفة على $\R\setminus\{2\}$ بـ: \ $f(x)=\dfrac{x^2-3x+4}{x-2}$، وليكن $(C_f)$ تمثيلها البياني في معلم متعامد ومتجانس $\repere$.
+\begin{questions}
+  \item احسب نهايات $f$ عند أطراف مجموعة التعريف، وفسّر النتيجة عند $2$ بيانياً.
+  \item تحقّق أنّه من أجل كل $x\in\R\setminus\{2\}$: \ $f(x)=x-1+\dfrac{2}{x-2}$. استنتج وجود مقارب مائل $(\Delta)$ لـ $(C_f)$ وادرس الوضع النسبي بين $(C_f)$ و $(\Delta)$.
+  \item احسب $f'(x)$، ثم ادرس إشارتها وشكّل جدول تغيّرات الدالة $f$.
+  \item بيّن أن النقطة $\Omega(2;1)$ مركز تناظر للمنحنى $(C_f)$.
+  \item اكتب معادلة المماس $(T)$ للمنحنى $(C_f)$ عند النقطة ذات الفاصلة $3$.
+  \item أنشئ $(\Delta)$، $(T)$ والمنحنى $(C_f)$، ثم ناقش بيانياً حسب قيم الوسيط الحقيقي $m$ عدد حلول المعادلة $f(x)=m$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $\lim\limits_{x\to -\infty} f(x)=\lim\limits_{x\to -\infty}\dfrac{x^2}{x}=-\infty$، و $\lim\limits_{x\to +\infty} f(x)=+\infty$.\\
+    عند $2$: $2^2-3(2)+4=2>0$، ومنه $\lim\limits_{x\to 2^-} f(x)=-\infty$ و $\lim\limits_{x\to 2^+} f(x)=+\infty$؛ إذن المستقيم ذو المعادلة $x=2$ مقارب عمودي لـ $(C_f)$. \pts{1.5}
+    \item $x-1+\dfrac{2}{x-2}=\dfrac{(x-1)(x-2)+2}{x-2}=\dfrac{x^2-3x+4}{x-2}=f(x)$.\\
+    بما أن $\lim\limits_{x\to\pm\infty}\big[f(x)-(x-1)\big]=\lim\limits_{x\to\pm\infty}\dfrac{2}{x-2}=0$، فإن $(\Delta):\ y=x-1$ مقارب مائل لـ $(C_f)$ بجوار $\pm\infty$.\\
+    إشارة الفرق $f(x)-(x-1)=\dfrac{2}{x-2}$ من إشارة $x-2$: $(C_f)$ فوق $(\Delta)$ على $]2;+\infty[$، وتحت $(\Delta)$ على $]-\infty;2[$. \pts{1.5}
+    \item من أجل كل $x\neq 2$:
+    \[
+      f'(x)=1-\frac{2}{(x-2)^2}=\frac{x^2-4x+2}{(x-2)^2}.
+    \]
+    جذرا البسط هما $x_1=2-\sqrt{2}$ و $x_2=2+\sqrt{2}$، وقيمتا الذروتين هما $f(2-\sqrt{2})=1-2\sqrt{2}\approx -1{,}83$ و $f(2+\sqrt{2})=1+2\sqrt{2}\approx 3{,}83$.
+    \begin{figltr}
+    \begin{tikzpicture}[scale=0.72]
+      \tkzTabInit[lgt=1.5,espcl=1.8]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.6}{$-\infty$,$2-\sqrt{2}$,$2$,$2+\sqrt{2}$,$+\infty$}
+      \tkzTabLine{,+,z,-,d,-,z,+,}
+      \tkzTabVar{-/$-\infty$,+/$1-2\sqrt{2}$,-D+/$-\infty$/$+\infty$,-/$1+2\sqrt{2}$,+/$+\infty$}
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{2.5}
+    \item مجموعة التعريف متناظرة بالنسبة إلى $2$ (لأن $x\neq 2 \iff 4-x\neq 2$). نحسب:
+    \[
+      \begin{aligned}
+        f(4-x)+f(x) &= \left((4-x)-1+\frac{2}{4-x-2}\right) \\
+        &\quad +\left(x-1+\frac{2}{x-2}\right) \\
+        &= 2-\frac{2}{x-2}+\frac{2}{x-2}=2=2(1).
+      \end{aligned}
+    \]
+    ومنه النقطة $\Omega(2;1)$ مركز تناظر للمنحنى $(C_f)$. \pts{1.25}
+    \item $f(3)=\dfrac{9-9+4}{1}=4$ و $f'(3)=1-\dfrac{2}{1^2}=-1$، ومنه معادلة المماس:
+    \[
+      (T):\ y=-1(x-3)+4=-x+7.
+    \]
+    \pts{1}
+    \item التمثيل البياني والمناقشة:
+    \begin{figltr}
+    \begin{tikzpicture}
+    \begin{axis}[
+      width=10.5cm, height=6.8cm,
+      axis lines=middle,
+      xmin=-3.5, xmax=7.5,
+      ymin=-5.5, ymax=7.5,
+      grid=both,
+      grid style={bxgrid!50, dashed},
+      tick label style={font=\scriptsize},
+      xlabel={$x$}, ylabel={$y$},
+      xlabel style={at={(ticklabel* cs:1)}, anchor=north west},
+      ylabel style={at={(ticklabel* cs:1)}, anchor=south west},
+      xtick={-3,-2,-1,0,1,2,3,4,5,6,7},
+      ytick={-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7},
+      restrict y to domain=-6:8
+    ]
+      \addplot[dashed, thick, bxaccent, domain=-3.5:7.5] {x-1};
+      \node[bxaccent, font=\scriptsize] at (axis cs:6.4,6.1) {$(\Delta)$};
+      \draw[dashed, thick, gray] (axis cs:2,-5.5) -- (axis cs:2,7.5);
+      \addplot[thick, bxsol, domain=0.2:6.5] {-x+7};
+      \node[bxsol, font=\scriptsize] at (axis cs:5.2,2.6) {$(T)$};
+      \addplot[very thick, bxmain, domain=-3.5:1.68, samples=100] {x-1+2/(x-2)};
+      \addplot[very thick, bxmain, domain=2.32:7.5, samples=100] {x-1+2/(x-2)};
+      \addplot[only marks, mark=*, mark size=1.8pt, bxpts] coordinates {(0.5858,-1.8284) (3.4142,3.8284) (3,4) (2,1)};
+      \node[above right, font=\scriptsize] at (axis cs:2,1) {$\Omega$};
+      \node[bxmain, font=\small\bfseries] at (axis cs:5.6,4.1) {$(C_f)$};
+    \end{axis}
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{1.25}
+    المعادلة $f(x)=m$ تكافئ تقاطع $(C_f)$ مع المستقيم الأفقي $y=m$:
+    \begin{itemize}
+      \item إذا كان $m<1-2\sqrt{2}$ أو $m>1+2\sqrt{2}$: للمعادلة حلان متمايزان.
+      \item إذا كان $m=1-2\sqrt{2}$ أو $m=1+2\sqrt{2}$: للمعادلة حل وحيد (مضاعف).
+      \item إذا كان $1-2\sqrt{2}<m<1+2\sqrt{2}$: لا توجد حلول.
+    \end{itemize}
+    \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

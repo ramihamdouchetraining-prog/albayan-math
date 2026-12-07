@@ -1,0 +1,200 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[cadre]{bayan-exam}
+
+\etablissement{الديوان الوطني للامتحانات والمسابقات}
+\enseignant{شهادة التعليم المتوسط — موضوع رسمي}
+\anneescolaire{2017/2016}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعتان}
+\titre{شهادة التعليم المتوسط — دورة جوان 2017 — مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{center}\bfseries\large الجزء الأول (12 نقطة)\end{center}
+
+\begin{exercice}[3][تبسيط الجذور التربيعية وتنطيق المقام]
+$A$، $B$ عددان حقيقيان حيث: $A = \sqrt{108} - \sqrt{12}$ \quad و \quad $B = \dfrac{3}{2\sqrt{3}}$.
+\begin{questions}
+  \item اكتب العدد $A$ على الشكل $a\sqrt{3}$ حيث $a$ عدد طبيعي.
+  \item اكتب العدد $B$ على شكل نسبة مقامها عدد ناطق.
+  \item بيّن أنّ $C$ هو عدد طبيعي حيث: $C = (A + 1)(8B - 1)$.
+\end{questions}
+\begin{solution}
+  \khatwa{1. كتابة $A$ على الشكل $a\sqrt{3}$:}
+  $A = \sqrt{36 \times 3} - \sqrt{4 \times 3} = 6\sqrt{3} - 2\sqrt{3} = 4\sqrt{3}$ (حيث $a = 4$). \pts{1.0}\\
+  \khatwa{2. كتابة $B$ على شكل نسبة مقامها عدد ناطق:}
+  $B = \dfrac{3 \times \sqrt{3}}{2\sqrt{3} \times \sqrt{3}} = \dfrac{3\sqrt{3}}{2 \times 3} = \dfrac{\sqrt{3}}{2}$. \pts{1.0}\\
+  \khatwa{3. إثبات أنّ $C$ عدد طبيعي:}
+  $C = (4\sqrt{3} + 1)\!\left(8 \times \dfrac{\sqrt{3}}{2} - 1\right) = (4\sqrt{3} + 1)(4\sqrt{3} - 1) = (4\sqrt{3})^2 - 1^2 = 48 - 1 = 47 \in \N$. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][النشر والتحليل ومعادلة الجداء المعدوم]
+لتكن العبارة $P$ حيث: $P = (1 - 3x)(3x + 3) - 2(3x + 3)$.
+\begin{questions}
+  \item انشر وبسّط العبارة $P$.
+  \item حلّل العبارة $P$ إلى جداء عاملين من الدرجة الأولى.
+  \item حلّ المعادلة: $(3x + 3)(-1 - 3x) = 0$.
+\end{questions}
+\begin{solution}
+  \khatwa{1. نشر وتبسيط $P$:}
+  $P = (3x + 3 - 9x^2 - 9x) - (6x + 6) = -9x^2 - 6x + 3 - 6x - 6 = -9x^2 - 12x - 3$. \pts{1.0}\\
+  \khatwa{2. تحليل $P$ إلى جداء عاملين:}
+  $P = (3x + 3)\big[(1 - 3x) - 2\big] = (3x + 3)(-3x - 1)$. \pts{1.0}\\
+  \khatwa{3. حلّ المعادلة $(3x + 3)(-1 - 3x) = 0$:}
+  إمّا $3x + 3 = 0 \implies x = -1$، أو $-1 - 3x = 0 \implies x = -\dfrac{1}{3}$.\\
+  للمعادلة حلّان هما: $-1$ و $-\dfrac{1}{3}$. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4][المعالم والدوران وخواص المستطيل]
+المستوي منسوب إلى معلم متعامد ومتجانس $(O\,;\,\vec{i},\vec{j})$.
+\begin{questions}
+  \item علّم النقط: $A(0\,;\,4)$، $B(-3\,;\,1)$، $C(5\,;\,-1)$.
+  \item احسب إحداثيّتَي النقطة $E$ منتصف القطعة $[BC]$.
+  \item أنشئ النقطة $D$ صورة النقطة $A$ بالدوران الذي مركزه $E$ وزاويته $180^\circ$، ثمّ استنتج إحداثيّتَي $D$.
+  \item بيّن أنّ الرباعي $ABDC$ مستطيل.
+\end{questions}
+\begin{solution}
+  \khatwa{1 و 3. التعليم في المعلم وإنشاء $D$:}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.33,line cap=round]
+    \rAxes{-3.6}{5.6}{-4.6}{4.6}
+    \coordinate (A) at (0,4);
+    \coordinate (B) at (-3,1);
+    \coordinate (C) at (5,-1);
+    \coordinate (D) at (2,-4);
+    \coordinate (E) at (1,0);
+    \draw[bxmain,thick] (A)--(B)--(D)--(C)--cycle;
+    \draw[bxsol,dashed] (A)--(D) (B)--(C);
+    \rPt[bxmain]{A}{above right}{A}
+    \rPt[bxmain]{B}{left}{B}
+    \rPt[bxmain]{C}{right}{C}
+    \rPt[bxpts]{D}{below}{D}
+    \rPt[bxsol]{E}{above right}{E}
+  \end{tikzpicture}
+  \end{figltr}
+  تعليم النقط $A$، $B$، $C$ وإنشاء $D$. \pts{1.0}\\
+  \khatwa{2. إحداثيّتا $E$ منتصف $[BC]$:}
+  $x_E = \dfrac{-3 + 5}{2} = 1$ و $y_E = \dfrac{1 + (-1)}{2} = 0$؛ إذن $E(1\,;\,0)$. \pts{0.75}\\
+  \khatwa{3. استنتاج إحداثيّتَي $D$:}
+  $D$ صورة $A$ بالدوران $(E, 180^\circ)$ معناه $E$ منتصف $[AD]$، ومنه $\dfrac{0 + x_D}{2} = 1 \implies x_D = 2$ و $\dfrac{4 + y_D}{2} = 0 \implies y_D = -4$؛ إذن $D(2\,;\,-4)$. \pts{0.75}\\
+  \khatwa{4. إثبات أنّ الرباعي $ABDC$ مستطيل:}
+  القطران $[AD]$ و $[BC]$ متناصفان في $E$، إذن $ABDC$ متوازي أضلاع.\\
+  ونحسب طولي القطرين: $AD = \sqrt{(2 - 0)^2 + (-4 - 4)^2} = \sqrt{4 + 64} = \sqrt{68}$ و $BC = \sqrt{(5 + 3)^2 + (-1 - 1)^2} = \sqrt{64 + 4} = \sqrt{68}$.\\
+  متوازي أضلاع قطراه متقايسان هو مستطيل؛ إذن $ABDC$ مستطيل. \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[2][عكس خاصية طالس والنسب المثلثية]
+\cotecote{0.62}{%
+الشكل المقابل غير مرسوم بأبعاده الحقيقية (الوحدة هي الميليمتر):\\
+$MU = 28$، $MI = 36$، $MO = 21$، $MA = 27$.
+\begin{questions}
+  \item بيّن أنّ المستقيمين $(AI)$ و $(OU)$ متوازيان.
+  \item احسب قيس الزاوية $\widehat{AIM}$ (بالتدوير إلى الوحدة من الدرجة).
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.52,line cap=round,line join=round]
+  \coordinate (M) at (0,0);
+  \coordinate (U) at (-1.35,1.05);
+  \coordinate (O) at (0.85,1.10);
+  \coordinate (A) at (-1.10,-1.42);
+  \coordinate (I) at (1.75,-1.36);
+  \fill[bxmain!6] (M)--(U)--(O)--cycle;
+  \fill[bxsol!8] (M)--(A)--(I)--cycle;
+  \draw[bxmain,thick] (U)--(I) (O)--(A) (U)--(O) (A)--(I);
+  \rRight{A}{M}{I}
+  \rPt[bxmain]{U}{above left}{U}
+  \rPt[bxmain]{O}{above right}{O}
+  \rPt[bxmain]{M}{right=2pt}{M}
+  \rPt[bxmain]{A}{below left}{A}
+  \rPt[bxmain]{I}{below right}{I}
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  \khatwa{1. تبيان توازي $(AI)$ و $(OU)$:}
+  النقط $U, M, I$ والنقط $O, M, A$ على استقامية وبنفس الترتيب، ولدينا:\\
+  $\dfrac{MO}{MA} = \dfrac{21}{27} = \dfrac{7}{9}$ \quad و \quad $\dfrac{MU}{MI} = \dfrac{28}{36} = \dfrac{7}{9}$.\\
+  إذن $\dfrac{MO}{MA} = \dfrac{MU}{MI}$، وحسب الخاصية العكسية لطالس فإنّ $(AI) \parallel (OU)$. \pts{1.0}\\
+  \khatwa{2. حساب قيس الزاوية $\widehat{AIM}$:}
+  في المثلث $AIM$ القائم في $M$: $\tan\widehat{AIM} = \dfrac{MA}{MI} = \dfrac{27}{36} = 0{,}75$، ومنه $\widehat{AIM} \approx 37^\circ$. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{center}\bfseries\large الجزء الثاني: الوضعية الإدماجية (08 نقاط)\end{center}
+
+\begin{exercice}[8][المساحات والدوال: أرض أحمد وفاطمة]
+\cotecote{0.62}{%
+$ABCD$ قطعة أرض مربّعة الشكل مساحتها $324\,\mathrm{m}^2$ ملك للأخوين أحمد وفاطمة ومجزّأة حسب المخطّط المقابل.\\
+\textbf{الجزء الأوّل:}
+\begin{questions}
+  \item احسب $a$ طول ضلع هذه القطعة.
+  \item $M$ نقطة متحرّكة على الضلع $[BC]$ حيث $BM = x$، و $E$ نقطة من $[BA]$ حيث $BE = 12\,\mathrm{m}$. الجزء $EBM$ تملكه فاطمة والجزء $AEMCD$ يملكه أحمد.
+        \begin{harfs}
+          \item ليكن $S_1$ مساحة الجزء $EBM$ و $S_2$ مساحة الجزء $AEMCD$. اكتب بدلالة $x$ كلّاً من المساحتين $S_1$ و $S_2$.
+          \item ساعِد الأخوين على تحديد موضع النقطة $M$ بحيث تكون مساحة قطعة أحمد ضعف مساحة قطعة فاطمة.
+        \end{harfs}
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.17,line cap=round,line join=round]
+  \coordinate (D) at (0,0); \coordinate (C) at (18,0);
+  \coordinate (B) at (18,18); \coordinate (A) at (0,18);
+  \coordinate (E) at (6,18); \coordinate (M) at (18,9);
+  \fill[bxmain!10] (A)--(E)--(M)--(C)--(D)--cycle;
+  \fill[bxaccent!20] (E)--(B)--(M)--cycle;
+  \draw[bxmain,line width=1.1pt] (A)--(B)--(C)--(D)--cycle (E)--(M);
+  \rRight{A}{B}{C} \rRight{A}{D}{C}
+  \node[above left,font=\scriptsize\bfseries] at (A) {$A$};
+  \node[above right,font=\scriptsize\bfseries] at (B) {$B$};
+  \node[below right,font=\scriptsize\bfseries] at (C) {$C$};
+  \node[below left,font=\scriptsize\bfseries] at (D) {$D$};
+  \node[above,font=\scriptsize\bfseries] at (E) {$E$};
+  \node[right,font=\scriptsize\bfseries] at (M) {$M$};
+  \node[above,font=\tiny\bfseries,bxpts] at (12,18) {$12\,\mathrm{m}$};
+  \node[right,font=\tiny\bfseries,bxpts] at (18,13.5) {$x$};
+  \node[left,font=\tiny\bfseries,bxmain] at (0,9) {$a$};
+  \node[font=\scriptsize\bfseries,bxmain] at (14,15) {$S_1$};
+  \node[font=\scriptsize\bfseries,bxmain] at (7,8) {$S_2$};
+\end{tikzpicture}
+\end{LTR}}
+\textbf{الجزء الثاني:} المستوي منسوب إلى معلم متعامد ومتجانس $(O\,;\,I\,;\,J)$.
+\begin{questions}
+  \item مثّل بيانياً الدالتين $f$ و $g$ حيث: $f(x) = 12x$ و $g(x) = -6x + 324$ ($1\,\mathrm{cm}$ على محور الفواصل يمثّل $2\,\mathrm{m}$ و $1\,\mathrm{cm}$ على محور التراتيب يمثّل $36\,\mathrm{m}^2$).
+  \item بقراءة بيانية فسّر مساعدتك السابقة للأخوين حول تحديد موضع النقطة $M$ مع إيجاد مساحة كلّ من القطعتين.
+\end{questions}
+\begin{solution}
+  \khatwa{الجزء الأوّل:}
+  1. طول ضلع القطعة المربّعة: $a^2 = 324 \implies a = \sqrt{324} = 18\,\mathrm{m}$. \pts{1.0}\\
+  2. أ) المثلث $EBM$ قائم في $B$، إذن: $S_1 = \dfrac{BE \times BM}{2} = \dfrac{12x}{2} = 6x$، ومساحة قطعة أحمد: $S_2 = 324 - 6x$. \pts{1.25}\\
+  2. ب) تحديد موضع $M$: $S_2 = 2S_1 \implies 324 - 6x = 12x \implies 18x = 324 \implies x = 18\,\mathrm{m}$ (أي تنطبق $M$ على $C$). \pts{1.25}\\
+  \khatwa{الجزء الثاني: التمثيل والقراءة البيانية:}
+  \begin{figltr}
+  \begin{tikzpicture}
+  \begin{axis}[
+    width=6.4cm,height=4.0cm,
+    axis lines=middle,xlabel={$x\;(\mathrm{m})$},ylabel={$y\;(\mathrm{m}^2)$},
+    xlabel style={font=\tiny,right},ylabel style={font=\tiny,above},
+    xmin=0,xmax=20,ymin=0,ymax=360,
+    xtick={0,4,8,12,16,18},ytick={0,72,144,216,288,324},
+    tick label style={font=\tiny},grid=both,grid style={bxgrid,very thin}
+  ]
+    \addplot[bxmain,line width=1.2pt,domain=0:18]{12*x};
+    \addplot[bxpts,line width=1.2pt,domain=0:18]{-6*x+324};
+    \draw[bxsol,dashed,thin](axis cs:18,0)|-(axis cs:0,216);
+    \fill[bxsol](axis cs:18,216)circle(2pt);
+    \node[bxmain,font=\tiny\bfseries]at(axis cs:11,165){$f$};
+    \node[bxpts,font=\tiny\bfseries]at(axis cs:8.5,305){$g$};
+  \end{axis}
+  \end{tikzpicture}
+  \end{figltr}
+  1. التمثيل البياني للدالتين $f$ و $g$ باحترام السلم: $f$ تمرّ بـ $(0\,;\,0)$ و $(18\,;\,216)$، و $g$ تمرّ بـ $(0\,;\,324)$ و $(18\,;\,216)$. \pts{2.0}\\
+  2. القراءة البيانية: نقطة التقاطع هي $G(18\,;\,216)$، أي عندما $BM = 18\,\mathrm{m}$ تكون مساحة قطعة أحمد $S_2 = 216\,\mathrm{m}^2$ ومساحة قطعة فاطمة $S_1 = 108\,\mathrm{m}^2$. \pts{1.0}\\
+  انسجام الإجابة ($1{,}0$) وتنظيم وتقديم الورقة ($0{,}5$). \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

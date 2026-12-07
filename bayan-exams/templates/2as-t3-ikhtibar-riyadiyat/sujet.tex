@@ -1,0 +1,288 @@
+% =====================================================================
+%  مكتبة البيان للمواضيع — اختبار الفصل الثالث (2AS رياضيات وتقني رياضي)
+%  المحرّك: XeLaTeX (إلزامي)
+%  لإظهار الحل وسلّم التنقيط: صرّف الملف المرافق corrige.tex
+% =====================================================================
+\documentclass[couleur]{bayan-exam}
+\theme[37474F]{1565C0}
+
+% --- بيانات الموضوع الرسمية
+\etablissement{ثانوية ....................................}
+\enseignant{الأستاذ .....................}
+\anneescolaire{2026/2025}
+\niveau{2 رياضيات / تقني رياضي}
+\duree{3 ساعات}
+\titre{اختبار الفصل الثالث في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+%% ------------------------------------------------------------------ التمرين الأول (06 نقاط)
+\begin{exercice}[6][الهندسة التحليلية في الفضاء]
+الفضاء منسوب إلى معلم متعامد ومتجانس $(O; \vec{\imath}, \vec{\jmath}, \vec{k})$.
+نعتبر النقط: $A(1, 2, -1)$ ، $B(3, 0, -1)$ ، $C(0, 1, 1)$ ، $D(0, 3, 2)$.
+\begin{questions}
+  \item أثبت أن النقط $A$، $B$، $C$ ليست في استقامية، ثم بيّن أن معادلة ديكارتية للمستوي $(ABC)$ هي: \ $x + y + z - 2 = 0$.
+  \item احسب المسافة من النقطة $D$ إلى المستوي $(ABC)$.
+  \item \begin{questions}
+    \item اكتب تمثيلاً وسيطياً للمستقيم $(\Delta)$ المار من النقطة $D$ والعمودي على المستوي $(ABC)$.
+    \item استنتج إحداثيات النقطة $H$ المسقط العمودي للنقطة $D$ على المستوي $(ABC)$.
+  \end{questions}
+  \item \begin{questions}
+    \item بيّن أن المثلث $ABC$ قائم في $A$، ثم احسب مساحته.
+    \item استنتج حجم رباعي الوجوه $ABCD$.
+  \end{questions}
+\end{questions}
+
+\begin{solution}
+  \begin{questions}
+    \item مركبات الشعاعين: $\vect{AB}(3-1, 0-2, -1-(-1)) \implies \vect{AB}(2, -2, 0)$،
+    و $\vect{AC}(0-1, 1-2, 1-(-1)) \implies \vect{AC}(-1, -1, 2)$.
+    نلاحظ أن المركبات غير متناسبة (إذ إن $\frac{2}{-1} = -2$ بينما $\frac{-2}{-1} = 2 \neq -2$)، إذن الشعاعان $\vect{AB}$ و $\vect{AC}$ غير مرتبطين خطياً، ومنه فالنقط $A$، $B$ و $C$ ليست في استقامية وتعيّن مستوياً وحيداً $(ABC)$. \pts{0.75}
+    الشعاع $\vec{n}(1, 1, 1)$ عمودي على المستوي $(ABC)$ لأن:
+    $\vec{n} \cdot \vect{AB} = 1(2) + 1(-2) + 1(0) = 2 - 2 = 0$،
+    و $\vec{n} \cdot \vect{AC} = 1(-1) + 1(-1) + 1(2) = -1 - 1 + 2 = 0$.
+    ومنه معادلة ديكارتية للمستوي $(ABC)$ تكتب من الشكل: $x + y + z + d = 0$.
+    بما أن $A(1, 2, -1) \in (ABC)$ فإن: $1 + 2 + (-1) + d = 0 \implies d = -2$.
+    إذن معادلة المستوي هي: \ $x + y + z - 2 = 0$. \pts{0.75}
+
+    \item المسافة من النقطة $D(0, 3, 2)$ إلى المستوي $(ABC)$:
+    \[
+    d(D, (ABC)) = \frac{|0 + 3 + 2 - 2|}{\sqrt{1^2 + 1^2 + 1^2}} = \frac{|3|}{\sqrt{3}} = \frac{3}{\sqrt{3}} = \sqrt{3}
+    \]
+    \pts{1}
+
+    \item \begin{questions}
+      \item المستقيم $(\Delta)$ عمودي على $(ABC)$ فشعاعه الناظمي $\vec{n}(1, 1, 1)$ هو شعاع توجيه لـ $(\Delta)$.
+      وبما أنه يمر من $D(0, 3, 2)$، فإن تمثيلاً وسيطياً له هو:
+      \[
+      (\Delta) : \ \begin{cases}
+        x = t \\
+        y = 3 + t \\
+        z = 2 + t
+      \end{cases} \quad (t \in \R)
+      \]
+      \pts{0.75}
+
+      \item النقطة $H$ هي نقطة تقاطع المستقيم $(\Delta)$ والمستوي $(ABC)$. نعوّض التمثيل الوسيطي في معادلة المستوي:
+      \[
+      t + (3 + t) + (2 + t) - 2 = 0 \iff 3t + 3 = 0 \iff t = -1
+      \]
+      بالتعويض بقيمة $t = -1$ في التمثيل الوسيطي نجد:
+      $x = -1$ ، $y = 3 + (-1) = 2$ ، $z = 2 + (-1) = 1$.
+      إذن إحداثيات المسقط العمودي هي: \ $H(-1, 2, 1)$. \pts{0.75}
+    \end{questions}
+
+    \item \begin{questions}
+      \item الجداء السلمي: $\vect{AB} \cdot \vect{AC} = 2(-1) + (-2)(-1) + 0(2) = -2 + 2 = 0$.
+      إذن $\vect{AB} \perp \vect{AC}$، فالمثلث $ABC$ قائم في النقطة $A$. \pts{0.5}
+      أطوال الضلعين القائمين:
+      $AB = \sqrt{2^2 + (-2)^2 + 0^2} = \sqrt{8} = 2\sqrt{2}$،
+      و $AC = \sqrt{(-1)^2 + (-1)^2 + 2^2} = \sqrt{6}$.
+      مساحة المثلث القائم $ABC$:
+      \[
+      S_{ABC} = \frac{1}{2} AB \times AC = \frac{1}{2} \times 2\sqrt{2} \times \sqrt{6} = \sqrt{12} = 2\sqrt{3}
+      \]
+      \pts{0.75}
+
+      \item حجم رباعي الوجوه $ABCD$ هو:
+      \[
+      V = \frac{1}{3} \times S_{ABC} \times d(D, (ABC)) = \frac{1}{3} \times 2\sqrt{3} \times \sqrt{3} = \frac{1}{3} \times 6 = 2
+      \]
+      \pts{0.75}
+    \end{questions}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+%% ------------------------------------------------------------------ التمرين الثاني (07 نقاط)
+\begin{exercice}[7][الاحتمالات الشرطية وقانون ثنائي الحد]
+ينتج مصنع مصابيح كهربائية بواسطة خطين إنتاجيين $M_1$ و $M_2$.
+الخط $M_1$ يؤمّن $60\%$ من الإنتاج الإجمالي بنسبة معيبة قدرها $2\%$، بينما يؤمّن الخط $M_2$ نسبة $40\%$ المتبقية بنسبة معيبة قدرها $5\%$.
+نختار عشوائياً مصباحاً واحداً من إنتاج هذا المصنع.
+نعتبر الحوادث الآتية:
+\begin{itemize}
+  \item $M_1$: «المصباح المختار مصنوع بالخط $M_1$».
+  \item $M_2$: «المصباح المختار مصنوع بالخط $M_2$».
+  \item $D$: «المصباح المختار معيب».
+\end{itemize}
+\begin{questions}
+  \item شكّل شجرة احتمالات متوازنة تلخّص معطيات هذه الوضعية.
+  \item بيّن أن احتمال أن يكون المصباح المختار معيباً هو: \ $P(D) = 0{,}032$.
+  \item عُلِم أن المصباح المختار معيب، فما هو احتمال أن يكون مصنوعاً بواسطة الخط $M_1$؟
+  \item نأخذ عشوائياً عينة مكونة من $10$ مصابيح من الإنتاج (يُماثل هذا السحب سحباً مع الإرجاع لكبر حجم الإنتاج الإجمالي). ليكن $Y$ المتغير العشوائي الذي يمثل عدد المصابيح المعيبة في هذه العينة.
+  \begin{questions}
+    \item برّر أن المتغير العشوائي $Y$ يتبع قانون ثنائي الحد، مع تحديد وسيطيه $n$ و $p$.
+    \item احسب احتمال عدم وجود أي مصباح معيب في العينة (تُعطى النتيجة مقرّبة إلى $10^{-4}$).
+    \item احسب احتمال وجود مصباحين معيبين على الأكثر في هذه العينة.
+  \end{questions}
+\end{questions}
+
+\begin{solution}
+  \begin{questions}
+    \item شجرة الاحتمالات المتوازنة التي تنمذج الوضعية:
+    \begin{figltr}
+    \begin{tikzpicture}[level 1/.style={sibling distance=2.2cm, level distance=3.2cm},
+                        level 2/.style={sibling distance=1.1cm, level distance=3.2cm},
+                        every node/.style={font=\small}]
+      \node {}
+        child { node {$M_1$}
+          child { node {$D$} edge from parent node[above,font=\footnotesize] {$0{,}02$} }
+          child { node {$\overline{D}$} edge from parent node[below,font=\footnotesize] {$0{,}98$} }
+          edge from parent node[above left,font=\footnotesize] {$0{,}60$}
+        }
+        child { node {$M_2$}
+          child { node {$D$} edge from parent node[above,font=\footnotesize] {$0{,}05$} }
+          child { node {$\overline{D}$} edge from parent node[below,font=\footnotesize] {$0{,}95$} }
+          edge from parent node[below left,font=\footnotesize] {$0{,}40$}
+        };
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{1.5}
+
+    \item الحادثتان $M_1$ و $M_2$ تشكّلان تجزئة لفضاء الإمكانات.
+    حسب دستور الاحتمالات الكلية:
+    \[
+    P(D) = P(M_1 \cap D) + P(M_2 \cap D) = P(M_1) \times P_{M_1}(D) + P(M_2) \times P_{M_2}(D)
+    \]
+    بالتعويض العددي:
+    \[
+    P(D) = (0{,}60 \times 0{,}02) + (0{,}40 \times 0{,}05) = 0{,}012 + 0{,}020 = 0{,}032
+    \]
+    \pts{1.25}
+
+    \item هذا احتمال شرطي؛ نريد حساب $P_D(M_1)$ (مبرهنة بايز):
+    \[
+    P_D(M_1) = \frac{P(M_1 \cap D)}{P(D)} = \frac{0{,}012}{0{,}032} = \frac{12}{32} = \frac{3}{8} = 0{,}375
+    \]
+    أي أن احتمال أن يكون المصباح المعيب صادراً من الخط $M_1$ هو $37{,}5\%$. \pts{1.25}
+
+    \begin{masyada}[الخلط بين الاحتمال الشرطي واحتمال التقاطع]
+      الاحتمال الشرطي $P_{M_1}(D) = 0{,}02$ هو نسبة العيب الخاصة بالخط $M_1$، بينما احتمال التقاطع $P(M_1 \cap D) = 0{,}012$ هو نسبة المصابيح المعيبة المصنوعة بالخط $M_1$ في الإنتاج الإجمالي للمصنع.
+    \end{masyada}
+
+    \item \begin{questions}
+      \item اختيار عينة من 10 مصابيح يمثل تكراراً 10 مرات متتالية ومستقلة لتجربة برنولي ذات مخرجين:
+      - نجاح $S$: «المصباح معيب» باحتمال ثابت $p = P(D) = 0{,}032$.
+      - إخفاق $F$: «المصباح سليم» باحتمال $q = 1 - p = 0{,}968$.
+      إذن المتغير العشوائي $Y$ يتبع قانون ثنائي الحد وسيطاه: $n = 10$ و $p = 0{,}032$. ونكتب: \ $Y \sim \mathcal{B}(10;\, 0{,}032)$. \pts{1}
+
+      \item احتمال عدم وجود أي مصباح معيب ($Y = 0$):
+      \[
+      P(Y = 0) = \binom{10}{0} (0{,}032)^0 (0{,}968)^{10} = (0{,}968)^{10} \approx 0{,}7220
+      \]
+      \pts{0.75}
+
+      \item احتمال وجود مصباحين معيبين على الأكثر: $P(Y \leqslant 2) = P(Y = 0) + P(Y = 1) + P(Y = 2)$.
+      نحسب كل احتمال:
+      \[
+      P(Y = 1) = \binom{10}{1} (0{,}032)^1 (0{,}968)^9 = 10 \times 0{,}032 \times (0{,}968)^9 \approx 0{,}32 \times 0{,}74582 \approx 0{,}2387
+      \]
+      \[
+      P(Y = 2) = \binom{10}{2} (0{,}032)^2 (0{,}968)^8 = 45 \times 0{,}001024 \times (0{,}968)^8 \approx 0{,}04608 \times 0{,}77048 \approx 0{,}0355
+      \]
+      إذن:
+      \[
+      P(Y \leqslant 2) \approx 0{,}7220 + 0{,}2387 + 0{,}0355 = 0{,}9962 \approx 0{,}996
+      \]
+      \pts{1.25}
+    \end{questions}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\newpage % انتقال إلى الصفحة الثانية
+
+%% ------------------------------------------------------------------ التمرين الثالث (07 نقاط)
+\begin{exercice}[7][التحويلات النقطية في المستوي وتطبيقاتها]
+في المستوي الموجّه، نعتبر مربعاً مباشراً $ABCD$ مركزه النقطة $O$ وطول ضلعه $4\,\text{cm}$.
+نعتبر التحاكي $h$ الذي مركزه النقطة $A$ ونسبته $k = -\dfrac{1}{2}$، والدوران $r$ الذي مركزه النقطة $O$ وزاويته $\dfrac{\pi}{2}$.
+\begin{questions}
+  \item أنشئ شكلاً هندسياً دقيقاً، ثم أنشئ صورة المربع $ABCD$ بواسطة التحاكي $h$ موضحاً صور الرؤوس $B' = h(B)$، $C' = h(C)$ و $D' = h(D)$.
+  \item عيّن صور النقط $A$، $B$، $C$ و $D$ بواسطة الدوران $r$.
+  \item نعتبر التحويل الهندسي المركب $f = r \circ h$.
+  \begin{questions}
+    \item عيّن طبيعة التحويل $f$ ونسبته وزاويته بالراديان.
+    \item عيّن صورة النقطة $A$ بواسطة التحويل $f$.
+    \item استنتج أن النقطة الصامدة الوحيدة $\Omega$ للتحويل $f$ (مركز التحويل) تحقق $\Omega A = 2\Omega B$ و $(\vect{\Omega A}, \vect{\Omega B}) \equiv -\dfrac{\pi}{2} \ [2\pi]$، ثم حدّد موضع النقطة $\Omega$ هندسياً.
+  \end{questions}
+  \item لتكن $(\mathcal{C})$ الدائرة المحيطة بالمربع $ABCD$. عيّن طبيعة وعناصر صورة الدائرة $(\mathcal{C})$ بواسطة التحاكي $h$.
+\end{questions}
+
+\begin{solution}
+  \begin{questions}
+    \item إنشاء صورة المربع $ABCD$ بالتحاكي $h(A, -\frac{1}{2})$:
+    بما أن $A$ هي مركز التحاكي، فإن $h(A) = A$.
+    صور الرؤوس الأخرى معرّفة بالعلاقات الشعاعية:
+    $\vect{AB'} = -\dfrac{1}{2}\vect{AB}$ ، $\vect{AC'} = -\dfrac{1}{2}\vect{AC}$ ، $\vect{AD'} = -\dfrac{1}{2}\vect{AD}$.
+    الرباعي $AB'C'D'$ هو مربع طول ضلعه $\frac{1}{2} \times 4 = 2\,\text{cm}$، معكوس الاتجاه بالنسبة إلى $A$.
+    \begin{figltr}
+    \begin{tikzpicture}[scale=0.95]
+      \coordinate (A) at (0,0);
+      \coordinate (B) at (4,0);
+      \coordinate (C) at (4,4);
+      \coordinate (D) at (0,4);
+      \coordinate (O) at (2,2);
+      % المربع الأصلي
+      \draw[thick,bxmain] (A) -- (B) -- (C) -- (D) -- cycle;
+      % القطران
+      \draw[dashed,gray] (A) -- (C);
+      \draw[dashed,gray] (B) -- (D);
+      \fill[bxaccent] (O) circle (2pt) node[below,bxaccent]{$O$};
+      % صورة المربع بالتحاكي
+      \coordinate (Bp) at (-2,0);
+      \coordinate (Cp) at (-2,-2);
+      \coordinate (Dp) at (0,-2);
+      \draw[thick,bxaccent,fill=bxaccent!10] (A) -- (Bp) -- (Cp) -- (Dp) -- cycle;
+      % تسمية النقط
+      \fill[bxmain] (A) circle (2pt) node[above right]{$A$};
+      \fill[bxmain] (B) circle (2pt) node[above]{$B$};
+      \fill[bxmain] (C) circle (2pt) node[above]{$C$};
+      \fill[bxmain] (D) circle (2pt) node[above left]{$D$};
+      \fill[bxpts] (Bp) circle (1.8pt) node[left]{$B'$};
+      \fill[bxpts] (Cp) circle (1.8pt) node[below left]{$C'$};
+      \fill[bxpts] (Dp) circle (1.8pt) node[below]{$D'$};
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{1.5}
+
+    \item بما أن $ABCD$ مربع مباشر مركزه $O$، فإن:
+    $OA = OB = OC = OD$، و $(\vect{OA}, \vect{OB}) \equiv (\vect{OB}, \vect{OC}) \equiv (\vect{OC}, \vect{OD}) \equiv (\vect{OD}, \vect{OA}) \equiv \dfrac{\pi}{2} \ [2\pi]$.
+    ومنه بالدوران $r(O, \frac{\pi}{2})$:
+    $r(A) = B$ ، $r(B) = C$ ، $r(C) = D$ ، $r(D) = A$. \pts{1.25}
+
+    \item \begin{questions}
+      \item مركب تحاكٍ نسبته $k = -\dfrac{1}{2} < 0$ ودوران زاويته $\dfrac{\pi}{2}$ هو تشابه مباشر في المستوي:
+      - نسبته: $k' = |k| \times 1 = \dfrac{1}{2}$.
+      - زاويته: بما أن نسبة التحاكي سالبة فإن زاويته هي $\pi$، وعليه تكون زاوية التشابه المباشر:
+      $\theta = \dfrac{\pi}{2} + \pi = \dfrac{3\pi}{2} \equiv -\dfrac{\pi}{2} \ [2\pi]$. \pts{1.25}
+
+      \item صورة النقطة $A$:
+      \[
+      f(A) = (r \circ h)(A) = r(h(A)) = r(A) = B
+      \]
+      إذن: \ $f(A) = B$. \pts{0.75}
+
+      \item لتكن $\Omega$ النقطة الصامدة للتشابه المباشر $f$ (أي $f(\Omega) = \Omega$).
+      بما أن $f(A) = B$ فإن:
+      - النسبة: $\dfrac{\Omega B}{\Omega A} = k' = \dfrac{1}{2} \iff \Omega A = 2\Omega B$.
+      - الزاوية: $(\vect{\Omega A}, \vect{\Omega B}) \equiv -\dfrac{\pi}{2} \ [2\pi]$.
+      المثلث $\Omega AB$ مثلث قائم في $\Omega$ وتره القطعة المستقيمة $[AB]$.
+      إذن النقطة $\Omega$ تنتمي إلى الدائرة ذات القطر $[AB]$، وتقع في نصف المستوي الذي يجعل الزاوية الموجهة سالبة (أسفل المستقيم $(AB)$) بحيث تكون المسافة $\Omega A = 2\Omega B$. \pts{1.25}
+    \end{questions}
+
+    \item الدائرة $(\mathcal{C})$ المحيطة بالمربع $ABCD$ مركزها $O$ ونصف قطرها:
+    $R = OA = \dfrac{AC}{2} = \dfrac{4\sqrt{2}}{2} = 2\sqrt{2}\,\text{cm}$.
+    صورة الدائرة $(\mathcal{C})$ بالتحاكي $h(A, -\frac{1}{2})$ هي دائرة $(\mathcal{C}')$ حيث:
+    - مركزها النقطة $O' = h(O)$ المعرفة بـ: $\vect{AO'} = -\dfrac{1}{2}\vect{AO}$.
+    - نصف قطرها هو: $R' = |k| \times R = \dfrac{1}{2} \times 2\sqrt{2} = \sqrt{2}\,\text{cm}$. \pts{1}
+
+    \begin{maaloma}[التحويلات النقطية والتناظر في الطبيعة]
+      التشابه المباشر يجمع بين التحجيم والدوران، وهو الأساس الهندسي لتكوّن اللوالب الطبيعية كالقواقع البحرية والمجرات الحلزونية وحركة بذور دوار الشمس.
+    \end{maaloma}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

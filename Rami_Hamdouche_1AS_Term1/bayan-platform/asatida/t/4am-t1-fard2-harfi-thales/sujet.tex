@@ -1,0 +1,91 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[couleur]{bayan-exam}
+\theme[F9A825]{6A1B9A}
+
+\etablissement{..............................}
+\enseignant{أستاذ المادة}
+\anneescolaire{2027/2026}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعة واحدة}
+\titre{الفرض الثاني للفصل الأول في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{exercice}[7][النشر والتحليل ومعادلة جداء معدوم]
+نعتبر العبارة: \quad $E=(2x-3)^2-(2x-3)(x+4)$.
+\begin{questions}
+  \item انشر ثم بسّط العبارة $E$.
+  \item حلّل العبارة $E$ إلى جداء عاملين من الدرجة الأولى.
+  \item حلّ المعادلة $(2x-3)(x-7)=0$.
+  \item احسب القيمة المضبوطة للعبارة $E$ من أجل $x=\sqrt2$.
+\end{questions}
+\begin{solution}
+  \khatwa{النشر:}
+  $E=\left(4x^2-12x+9\right)-\left(2x^2+8x-3x-12\right)$ \pts{1}\\
+  $E=4x^2-12x+9-2x^2-5x+12=2x^2-17x+21$ \pts{1}
+  \khatwa{التحليل (العامل المشترك $2x-3$):}
+  $E=(2x-3)\left[(2x-3)-(x+4)\right]$ \pts{1}\\
+  $E=(2x-3)(x-7)$ \pts{1}
+  \khatwa{المعادلة:}
+  جداء معدوم يعني أحد العاملين معدوم: $2x-3=0$ أي $x=\dfrac32$ \pts{0.75} أو $x-7=0$ أي $x=7$. \pts{0.75}
+  \khatwa{القيمة المضبوطة (في الشكل المنشور):}
+  $E=2\left(\sqrt2\right)^2-17\sqrt2+21=4-17\sqrt2+21=25-17\sqrt2$ \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[6][المتطابقات الشهيرة]
+\begin{questions}
+  \item دون استعمال الآلة الحاسبة، احسب: \quad $1001^2-999^2$ \quad و \quad $99^2$.
+  \item حلّل كلاً من العبارتين: \quad $F=9x^2-25$ \quad و \quad $G=x^2+6x+9$.
+  \item استنتج حلول المعادلة $9x^2-25=0$.
+\end{questions}
+\begin{solution}
+  \khatwa{الحساب الذهني:}
+  $1001^2-999^2=(1001-999)(1001+999)=2\times 2000=4000$ \pts{1.5}\\
+  $99^2=(100-1)^2=10000-200+1=9801$ \pts{1.5}
+  \khatwa{التحليل:}
+  $F=(3x)^2-5^2=(3x-5)(3x+5)$ \pts{1}\\
+  $G=x^2+2\times 3\times x+3^2=(x+3)^2$ \pts{1}
+  \khatwa{المعادلة:}
+  $(3x-5)(3x+5)=0$ يعني $x=\dfrac53$ أو $x=-\dfrac53$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7][خاصية طاليس وعكسها في مثلث]
+\cotecote{0.6}{%
+$ABC$ مثلث حيث: $AB=8\,\mathrm{cm}$ ، $AC=10\,\mathrm{cm}$ ، $BC=6\,\mathrm{cm}$.\\
+$M$ نقطة من $[AB]$ حيث $AM=6\,\mathrm{cm}$، و $N$ نقطة من $[AC]$ حيث $AN=7{,}5\,\mathrm{cm}$.
+\begin{questions}
+  \item بيّن أن المستقيمين $(MN)$ و $(BC)$ متوازيان.
+  \item احسب الطول $MN$.
+  \item $P$ نقطة من $[AB]$ حيث $AP=2\,\mathrm{cm}$. المستقيم الموازي لـ $(BC)$ والمار بـ $P$ يقطع $[AC]$ في $Q$. احسب $AQ$.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.42]
+  \coordinate (A) at (0,6); \coordinate (B) at (-3.2,0); \coordinate (C) at (5,0);
+  \coordinate (M) at ($(A)!0.75!(B)$); \coordinate (N) at ($(A)!0.75!(C)$);
+  \draw[thick,bxmain] (A)--(B)--(C)--cycle;
+  \draw[thick,bxaccent] (M)--(N);
+  \foreach \p/\pos in {A/above,B/below left,C/below right,M/left,N/right} \fill[bxmain] (\p) circle (2pt) node[\pos]{$\p$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  \khatwa{التوازي (الخاصية العكسية لطاليس):}
+  النقط $A,M,B$ في استقامية والنقط $A,N,C$ في استقامية وبنفس الترتيب. \pts{0.5}\\
+  $\dfrac{AM}{AB}=\dfrac68=0{,}75$ \pts{0.75} \quad و \quad $\dfrac{AN}{AC}=\dfrac{7{,}5}{10}=0{,}75$ \pts{0.75}\\
+  النسبتان متساويتان، إذن $(MN)\parallel(BC)$. \pts{0.5}
+  \khatwa{حساب $MN$ (خاصية طاليس):}
+  $\dfrac{AM}{AB}=\dfrac{MN}{BC}$ \pts{1} \quad ومنه $MN=0{,}75\times 6=4{,}5\,\mathrm{cm}$. \pts{1}
+  \khatwa{حساب $AQ$:}
+  $(PQ)\parallel(BC)$ إذن $\dfrac{AP}{AB}=\dfrac{AQ}{AC}$ \pts{1} أي $\dfrac28=\dfrac{AQ}{10}$، ومنه $AQ=\dfrac{2\times10}{8}=2{,}5\,\mathrm{cm}$. \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{nasiha}[قبل كتابة النسب]
+ابدأ دائماً بالرأس المشترك ($A$ هنا)، واكتب النسب الثلاث بالترتيب نفسه: الضلع الصغير على الضلع الكبير في كل مرة.
+\end{nasiha}
+
+\finsujet
+\end{document}

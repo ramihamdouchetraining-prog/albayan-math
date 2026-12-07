@@ -1,0 +1,61 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[couleur]{bayan-exam}
+\theme[26A69A]{0D47A1}
+
+\etablissement{..............................}
+\enseignant{أستاذ المادة}
+\anneescolaire{2027/2026}
+\niveau{السنة الثانية ثانوي — علوم تجريبية}
+\duree{ساعة واحدة}
+\titre{الفرض الأول للفصل الأول: عموميات على الدوال}
+
+\begin{document}
+\entete
+
+\begin{exercice}[10][الانسحاب وتركيب الدوال]
+$f$ الدالة المعرّفة على $\mathbb{R}$ بـ: $f(x)=x^2-4x+1$، و $(C_f)$ تمثيلها البياني، و $(P)$ منحنى الدالة مربع $x\mapsto x^2$.
+\begin{questions}
+  \item بيّن أن $f(x)=(x-2)^2-3$.
+  \item استنتج أن $(C_f)$ صورة $(P)$ بانسحاب يُطلب تعيين شعاعه.
+  \item اكتب $f$ على شكل مركب دالتين $u\circ v$ حيث $v(x)=x-2$، يُطلب تعيين $u$.
+  \item استنتج اتجاه تغير $f$ على المجال $[2;+\infty[$، ثم شكّل جدول تغيراتها على $\mathbb{R}$.
+  \item احسب $f\left(2+\sqrt5\right)$.
+\end{questions}
+\begin{solution}
+  \khatwa{الشكل النموذجي:}
+  $(x-2)^2-3=x^2-4x+4-3=x^2-4x+1$ \pts{1.5}
+  \khatwa{الانسحاب:}
+  $(C_f)$ صورة $(P)$ بالانسحاب الذي شعاعه $\vec{w}\xy{2}{-3}$. \pts{2}
+  \khatwa{التركيب:}
+  $u(x)=x^2-3$ لأن $u\left(v(x)\right)=(x-2)^2-3=f(x)$. \pts{2}
+  \khatwa{التغيرات:}
+  على $[2;+\infty[$: $v$ متزايدة وقيمها في $[0;+\infty[$ حيث $u$ متزايدة، إذن $f=u\circ v$ متزايدة. \pts{1.5}\\
+  وبالمثل $f$ متناقصة على $]-\infty;2]$، وقيمتها الحدية الصغرى $f(2)=-3$. \pts{1.5}
+  \khatwa{الحساب:}
+  $f\left(2+\sqrt5\right)=\left(\sqrt5\right)^2-3=2$ \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[10][الشفعية والقيمة الحدية]
+$g$ الدالة المعرّفة على $\mathbb{R}$ بـ: $g(x)=\dfrac{x}{x^2+1}$.
+\begin{questions}
+  \item بيّن أن $g$ دالة فردية. ماذا تستنتج بالنسبة إلى منحناها؟
+  \item بيّن أنه من أجل كل عدد حقيقي $x$: $\dfrac12-g(x)=\dfrac{(x-1)^2}{2\left(x^2+1\right)}$.
+  \item استنتج أن $\dfrac12$ قيمة حدية عظمى للدالة $g$ يُطلب تعيين القيمة التي تبلغها عندها.
+  \item استنتج القيمة الحدية الصغرى للدالة $g$ على $\mathbb{R}$.
+\end{questions}
+\begin{solution}
+  \khatwa{الفردية:}
+  $\mathbb{R}$ متناظرة بالنسبة إلى $0$، و $g(-x)=\dfrac{-x}{x^2+1}=-g(x)$ \pts{1.5}، إذن $g$ فردية ومنحناها متناظر بالنسبة إلى المبدأ $O$. \pts{1}
+  \khatwa{الفرق:}
+  $\dfrac12-\dfrac{x}{x^2+1}=\dfrac{x^2+1-2x}{2\left(x^2+1\right)}=\dfrac{(x-1)^2}{2\left(x^2+1\right)}$ \pts{2.5}
+  \khatwa{القيمة العظمى:}
+  الفرق موجب أو معدوم، إذن $g(x)\le\dfrac12$ \pts{1.5}، والمساواة عندما $x=1$: $g(1)=\dfrac12$. \pts{1}
+  \khatwa{القيمة الصغرى (بالفردية):}
+  $g(-x)=-g(x)\ge-\dfrac12$، إذن $-\dfrac12$ قيمة حدية صغرى تبلغها $g$ عند $x=-1$. \pts{2.5}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

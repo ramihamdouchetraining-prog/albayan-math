@@ -1,0 +1,300 @@
+% =====================================================================
+%  مكتبة البيان للمواضيع — السنة الثانية ثانوي (2AS)
+%  الشعبتان: رياضيات / تقني رياضي | اختبار الفصل الثاني
+%  المحرّك: XeLaTeX (إلزامي بسبب اللغة العربية واتجاه RTL)
+%  لإظهار الحل وسلّم التنقيط كاملاً: صرّف الملف المرافق corrige.tex
+% =====================================================================
+\documentclass[bac]{bayan-exam}
+\theme[1565C0]{0D47A1}
+
+% --- بطاقة البيانات الرسمية للموضوع
+\etablissement{ثانوية ....................................}
+\enseignant{الأستاذ .....................}
+\anneescolaire{2026/2025}
+\niveau{2 رياضيات / تقني رياضي}
+\duree{ساعتان ونصف}
+\titre{اختبار الفصل الثاني في مادة الرياضيات}
+\sujetunique
+
+\begin{document}
+\entete
+
+%% ------------------------------------------------------------------ التمرين الأول (05 نقاط)
+\begin{exercice}[5][الجداء السلمي، مبرهنة الكاشي ومعادلات الدوائر]
+$ABC$ مثلث أطوال أضلاعه: $AB = 5$ ، $AC = 8$ ، $BC = 7$.
+\begin{questions}
+  \item باستعمال مبرهنة الكاشي في المثلث $ABC$، احسب القيمة الدقيقة لـ $\cos(\widehat{BAC})$، واستنتج أن قيس الزاوية $\widehat{BAC}$ هو $\dfrac{\pi}{3}\text{ rad}$.
+  \item احسب القيمة المضبوطة للجداء السلمي $\vect{AB} \cdot \vect{AC}$.
+  \item لتكن $I$ منتصف الضلع $[BC]$. احسب طول المتوسط $AI$ باستعمال مبرهنة المتوسط.
+  \item ننسب المستوي إلى معلم متعامد ومتجانس $(A;\, \vec{\imath}, \vec{\jmath})$ حيث $\vec{\imath} = \dfrac{1}{5}\vect{AB}$.
+  \begin{questions}
+    \item عيّن إحداثيات كل من النقط $A$، $B$ و $C$ في هذا المعلم.
+    \item عيّن معادلة ديكارتية للدائرة $(\mathcal{C})$ المحيطة بالمثلث $ABC$، واكتب معادلة ديكارتية للمماس $(T)$ للدائرة عند النقطة $A$.
+  \end{questions}
+\end{questions}
+
+\begin{solution}
+  \begin{questions}
+    \item تطبيق مبرهنة الكاشي في المثلث $ABC$:
+    لدينا: $BC^2 = AB^2 + AC^2 - 2 AB \cdot AC \cos(\widehat{BAC})$. \pts{0.5}
+    نعوّض بالأطوال المعطاة:
+    $7^2 = 5^2 + 8^2 - 2(5)(8)\cos(\widehat{BAC}) \iff 49 = 25 + 64 - 80\cos(\widehat{BAC})$.
+    $49 = 89 - 80\cos(\widehat{BAC}) \iff 80\cos(\widehat{BAC}) = 89 - 49 = 40 \iff \cos(\widehat{BAC}) = \dfrac{40}{80} = \dfrac{1}{2}$. \pts{0.5}
+    بما أن $\widehat{BAC} \in ]0;\, \pi[$ و $\cos(\widehat{BAC}) = \dfrac{1}{2}$، فإن:
+    \[
+    \widehat{BAC} = \frac{\pi}{3}\text{ rad} \quad (60^\circ)
+    \]
+    \pts{0.25}
+
+    \item حساب الجداء السلمي $\vect{AB} \cdot \vect{AC}$:
+    حسب التعريف الهندسي للجداء السلمي:
+    $\vect{AB} \cdot \vect{AC} = AB \times AC \times \cos(\widehat{BAC}) = 5 \times 8 \times \dfrac{1}{2} = 20$. \pts{0.75}
+
+    \item حساب طول المتوسط $AI$ باستعمال مبرهنة المتوسط:
+    بما أن $I$ منتصف $[BC]$، فإن مبرهنة المتوسط تعطي:
+    $AB^2 + AC^2 = 2 AI^2 + \dfrac{BC^2}{2}$. \pts{0.5}
+    بالتعويض العددي:
+    $5^2 + 8^2 = 2 AI^2 + \dfrac{7^2}{2} \iff 25 + 64 = 2 AI^2 + \dfrac{49}{2} \iff 89 = 2 AI^2 + 24{,}5$.
+    $2 AI^2 = 89 - 24{,}5 = 64{,}5 = \dfrac{129}{2} \iff AI^2 = \dfrac{129}{4}$.
+    ومنه: $AI = \sqrt{\dfrac{129}{4}} = \dfrac{\sqrt{129}}{2} \approx 5{,}68$. \pts{0.5}
+
+    \item \begin{questions}
+      \item إحداثيات النقط في المعلم $(A;\, \vec{\imath}, \vec{\jmath})$:
+      - النقطة $A$ هي مبدأ المعلم: $A(0;\, 0)$. \pts{0.25}
+      - بما أن $\vect{AB} = 5\vec{\imath}$، فإن: $B(5;\, 0)$. \pts{0.25}
+      - النقطة $C$: لدينا $AC = 8$ والزاوية الموجهة $(\vec{\imath}, \vect{AC}) = \dfrac{\pi}{3}$، إذن:
+      $x_C = AC \cos\dfrac{\pi}{3} = 8 \times \dfrac{1}{2} = 4$ \quad و \quad $y_C = AC \sin\dfrac{\pi}{3} = 8 \times \dfrac{\sqrt{3}}{2} = 4\sqrt{3}$.
+      إذن: $C(4;\, 4\sqrt{3})$. \pts{0.25}
+
+      \item معادلة الدائرة المحيطة بالمثلث $ABC$:
+      حسب قانون الجيوب في المثلث: $\dfrac{BC}{\sin\widehat{A}} = 2R \implies 2R = \dfrac{7}{\sin\frac{\pi}{3}} = \dfrac{7}{\frac{\sqrt{3}}{2}} = \dfrac{14}{\sqrt{3}} \implies R = \dfrac{7}{\sqrt{3}}$.
+      ومنه $R^2 = \dfrac{49}{3}$. \pts{0.25}
+      ليكن $O'(x_0;\, y_0)$ مركز الدائرة $(\mathcal{C})$.
+      بما أن $O'A = O'B = R$، فإن $O'$ تقع على محور القطعة $[AB]$ الذي معادلته $x = \dfrac{5}{2}$، إذن $x_0 = \dfrac{5}{2}$. \pts{0.25}
+      بما أن $O'A^2 = R^2 \implies x_0^2 + y_0^2 = R^2 \implies \left(\dfrac{5}{2}\right)^2 + y_0^2 = \dfrac{49}{3}$.
+      $y_0^2 = \dfrac{49}{3} - \dfrac{25}{4} = \dfrac{196 - 75}{12} = \dfrac{121}{12} \implies y_0 = \dfrac{11}{\sqrt{12}} = \dfrac{11}{2\sqrt{3}} = \dfrac{11\sqrt{3}}{6}$ (لأن $y_C > 0$).
+      إذن معادلة الدائرة $(\mathcal{C})$ هي:
+      \[
+      \left(x - \frac{5}{2}\right)^2 + \left(y - \frac{11\sqrt{3}}{6}\right)^2 = \frac{49}{3}
+      \]
+      \pts{0.5}
+      \textbf{معادلة المماس $(T)$ عند $A(0;\, 0)$:}
+      النقطة $M(x;\, y) \in (T) \iff \vect{AO'} \cdot \vect{AM} = 0 \iff x_0 x + y_0 y = 0$.
+      $\dfrac{5}{2} x + \dfrac{11\sqrt{3}}{6} y = 0 \iff 15x + 11\sqrt{3}y = 0$. \pts{0.25}
+    \end{questions}
+  \end{questions}
+  \begin{maaloma}[غياث الدين الكاشي وكتاب مفتاح الحساب]
+    تعتبر مبرهنة الكاشي (Loi des cosinus) تعميماً عبقرياً لمبرهنة فيثاغورس على أي مثلث كيفي في المستوي. صاغها العالم الفلكي والرياضياتي المسلم غياث الدين الكاشي في القرن الخامس عشر الميلادي (830هـ/1427م) في موسوعته الشهيرة «مفتاح الحساب».
+  \end{maaloma}
+\end{solution}
+\end{exercice}
+
+%% ------------------------------------------------------------------ التمرين الثاني (05 نقاط)
+\begin{exercice}[5][الزوايا الموجهة وحساب المثلثات]
+\begin{questions}
+  \item بيّن أنه من أجل كل عدد حقيقي $x$:
+  \[
+  \cos(4x) = 8\cos^4(x) - 8\cos^2(x) + 1
+  \]
+  \item حلّ في المجال $[-\pi;\, \pi]$ المعادلة المثلثية الآتية:
+  \[
+  \sqrt{3}\cos(2x) - \sin(2x) = \sqrt{2}
+  \]
+  \item \begin{questions}
+    \item علّم صور حلول المعادلة على الدائرة المثلثية الموجهة.
+    \item بيّن أن المضلع الرباعي الذي رؤوسه هي صور هذه الحلول هو مستطيل، ثم احسب مساحته بدقة.
+  \end{questions}
+\end{questions}
+
+\begin{solution}
+  \begin{questions}
+    \item إثبات المتطابقة المثلثية:
+    باستعمال دستور تضعيف جيب التمام $\cos(2\theta) = 2\cos^2(\theta) - 1$ بوضع $\theta = 2x$:
+    $\cos(4x) = \cos(2(2x)) = 2\cos^2(2x) - 1$. \pts{0.5}
+    وبما أن $\cos(2x) = 2\cos^2(x) - 1$، نعوّض في العبارة:
+    $\cos(4x) = 2\left(2\cos^2(x) - 1\right)^2 - 1$. \pts{0.5}
+    ننشر المربع:
+    $\cos(4x) = 2\left(4\cos^4(x) - 4\cos^2(x) + 1\right) - 1 = 8\cos^4(x) - 8\cos^2(x) + 2 - 1$.
+    ومنه نجد المتطابقة المطلوبة:
+    \[
+    \cos(4x) = 8\cos^4(x) - 8\cos^2(x) + 1
+    \]
+    \pts{0.5}
+
+    \item حل المعادلة $\sqrt{3}\cos(2x) - \sin(2x) = \sqrt{2}$ في المجال $[-\pi;\, \pi]$:
+    نقسم طرفي المعادلة على $\sqrt{(\sqrt{3})^2 + (-1)^2} = \sqrt{3 + 1} = 2$:
+    $\dfrac{\sqrt{3}}{2}\cos(2x) - \dfrac{1}{2}\sin(2x) = \dfrac{\sqrt{2}}{2}$. \pts{0.5}
+    نعلم أن $\cos\dfrac{\pi}{6} = \dfrac{\sqrt{3}}{2}$ و $\sin\dfrac{\pi}{6} = \dfrac{1}{2}$، إذن:
+    $\cos(2x)\cos\dfrac{\pi}{6} - \sin(2x)\sin\dfrac{\pi}{6} = \dfrac{\sqrt{2}}{2} \iff \cos\left(2x + \dfrac{\pi}{6}\right) = \cos\dfrac{\pi}{4}$. \pts{0.5}
+    إذن لدينا حالتان (مع $k \in \Z$):
+    - \textbf{الحالة 1:} $2x + \dfrac{\pi}{6} = \dfrac{\pi}{4} + 2k\pi \iff 2x = \dfrac{\pi}{4} - \dfrac{\pi}{6} + 2k\pi = \dfrac{\pi}{12} + 2k\pi \iff x = \dfrac{\pi}{24} + k\pi$.
+      في المجال $[-\pi;\, \pi]$ نجد:
+      من أجل $k = 0 \implies x_1 = \dfrac{\pi}{24}$.
+      من أجل $k = -1 \implies x_2 = \dfrac{\pi}{24} - \pi = -\dfrac{23\pi}{24}$. \pts{0.5}
+    - \textbf{الحالة 2:} $2x + \dfrac{\pi}{6} = -\dfrac{\pi}{4} + 2k\pi \iff 2x = -\dfrac{\pi}{4} - \dfrac{\pi}{6} + 2k\pi = -\dfrac{5\pi}{12} + 2k\pi \iff x = -\dfrac{5\pi}{24} + k\pi$.
+      في المجال $[-\pi;\, \pi]$ نجد:
+      من أجل $k = 0 \implies x_3 = -\dfrac{5\pi}{24}$.
+      من أجل $k = 1 \implies x_4 = -\dfrac{5\pi}{24} + \pi = \dfrac{19\pi}{24}$. \pts{0.5}
+    إذن مجموعة حلول المعادلة في المجال $[-\pi;\, \pi]$ هي:
+    \[
+    S = \left\{-\frac{23\pi}{24};\, -\frac{5\pi}{24};\, \frac{\pi}{24};\, \frac{19\pi}{24}\right\}
+    \]
+
+    \item \begin{questions}
+      \item تعليم صور الحلول على الدائرة المثلثية الموجهة:
+      لتكن النقط $M_1, M_2, M_3, M_4$ صور الحلول $x_1, x_2, x_3, x_4$ على الترتيب:
+      \begin{figltr}
+      \begin{tikzpicture}[scale=1.4]
+        \draw[thick] (0,0) circle (1.2);
+        \draw[->] (-1.4,0) -- (1.4,0) node[right,font=\tiny]{$x$};
+        \draw[->] (0,-1.4) -- (0,1.4) node[above,font=\tiny]{$y$};
+        % النقط
+        \fill[bxmain] ({1.2*cos(7.5)},{1.2*sin(7.5)}) circle (2pt) node[right,font=\tiny]{$M_1(\frac{\pi}{24})$};
+        \fill[bxmain] ({1.2*cos(187.5)},{1.2*sin(187.5)}) circle (2pt) node[left,font=\tiny]{$M_2(-\frac{23\pi}{24})$};
+        \fill[bxaccent] ({1.2*cos(-37.5)},{1.2*sin(-37.5)}) circle (2pt) node[below right,font=\tiny]{$M_3(-\frac{5\pi}{24})$};
+        \fill[bxaccent] ({1.2*cos(142.5)},{1.2*sin(142.5)}) circle (2pt) node[above left,font=\tiny]{$M_4(\frac{19\pi}{24})$};
+        \draw[thick,bxmain!60] ({1.2*cos(7.5)},{1.2*sin(7.5)}) -- ({1.2*cos(142.5)},{1.2*sin(142.5)}) -- ({1.2*cos(187.5)},{1.2*sin(187.5)}) -- ({1.2*cos(-37.5)},{1.2*sin(-37.5)}) -- cycle;
+        \draw[dashed,gray] ({1.2*cos(7.5)},{1.2*sin(7.5)}) -- ({1.2*cos(187.5)},{1.2*sin(187.5)});
+        \draw[dashed,gray] ({1.2*cos(-37.5)},{1.2*sin(-37.5)}) -- ({1.2*cos(142.5)},{1.2*sin(142.5)});
+      \end{tikzpicture}
+      \end{figltr}
+      \pts{0.75}
+
+      \item إثبات أن الرباعي مستطيل وحساب مساحته:
+      نلاحظ أن $x_1 - x_2 = \dfrac{\pi}{24} - \left(-\dfrac{23\pi}{24}\right) = \dfrac{24\pi}{24} = \pi$، إذن النقطتان $M_1$ و $M_2$ متناظرتان بالنسبة إلى مبدأ المعلم $O$، والقطعة $[M_1 M_2]$ قطر في الدائرة المثلثية.
+      كذلك $x_4 - x_3 = \dfrac{19\pi}{24} - \left(-\dfrac{5\pi}{24}\right) = \dfrac{24\pi}{24} = \pi$، فالقطعة $[M_3 M_4]$ قطر في الدائرة المثلثية يمر من $O$.
+      بما أن قطري الرباعي $M_1 M_4 M_2 M_3$ يتقاطعان في منتصفهما $O$ ومتساويان في الطول ($[M_1 M_2] = [M_3 M_4] = 2R = 2$)، فإن الرباعي هو \textbf{مستطيل}. \pts{0.5}
+      \textbf{حساب المساحة:} الزاوية بين القطرين هي $\theta = x_1 - x_3 = \dfrac{\pi}{24} - \left(-\dfrac{5\pi}{24}\right) = \dfrac{6\pi}{24} = \dfrac{\pi}{4}$.
+      مساحة المستطيل بدلالة القطرين والزاوية المحصورة بينهما:
+      \[
+      \mathcal{A} = \frac{1}{2} d_1 d_2 \sin\theta = \frac{1}{2} (2)(2)\sin\frac{\pi}{4} = 2 \times \frac{\sqrt{2}}{2} = \sqrt{2}\text{ (وحدة مساحة)}
+      \]
+      \pts{0.25}
+    \end{questions}
+  \end{questions}
+  \fakh{إغفال الدور $2k\pi$ عند فك المعادلة $\cos(2x+\dots) = \cos(\dots)$ قبل القسمة على 2 يؤدي إلى استخراج حلين فقط وضياع الحلين الآخرين في المجال $[-\pi;\, \pi]$.}
+\end{solution}
+\end{exercice}
+
+\newpage % فاصل إلزامي للانتقال إلى الصفحة الثانية وحفظ ميزانية الصفحتين
+
+%% ------------------------------------------------------------------ التمرين الثالث: المسألة الشاملة (10 نقاط)
+\begin{exercice}[10][المتتاليات والنمذجة والاستمثال بالاشتقاق]
+\textbf{الجزء الأول (المتتاليات العددية):}
+نعتبر المتتالية العددية $(u_n)$ المعرّفة بحدها الأول $u_0 = 1$ ومن أجل كل $n \in \N$ بالعلاقة التراجعية:
+\[
+u_{n+1} = \frac{u_n}{2u_n + 3}
+\]
+\begin{questions}
+  \item احسب كلاً من الحدين $u_1$ و $u_2$.
+  \item نعتبر المتتالية المساعدة $(v_n)$ المعرّفة على $\N$ بـ:
+  \[
+  v_n = \frac{1}{u_n} + 1
+  \]
+  \begin{questions}
+    \item أثبت أن المتتالية $(v_n)$ هندسية، يطلب تعيين أساسها $q$ وحدها الأول $v_0$.
+    \item اكتب عبارة $v_n$ بدلالة $n$، ثم استنتج عبارة الحد العام $u_n$ بدلالة $n$.
+    \item احسب $\lim\limits_{n \to +\infty} u_n$.
+    \item احسب بدلالة $n$ كلاً من المجموعين الآتيين:
+    \[
+    S_n = \sum_{k=0}^n v_k = v_0 + v_1 + \dots + v_n \quad \text{و} \quad T_n = \sum_{k=0}^n \frac{1}{u_k} = \frac{1}{u_0} + \frac{1}{u_1} + \dots + \frac{1}{u_n}
+    \]
+  \end{questions}
+\end{questions}
+
+\textbf{الجزء الثاني (المسألة الاستمثالية بالاشتقاق):}
+تريد مؤسسة صناعية تصميم خزان معدني أسطواني الشكل مفتوح من الأعلى (دون غطاء علوي) حجمه ثابت $V = 1\,\text{m}^3$.
+نرمز بـ $r$ لنصف قطر قاعدة الخزان بالأمتار ($r > 0$)، وبـ $h$ لارتفاع الخزان بالأمتار.
+\begin{questions}[resume]
+  \item عبّر عن الارتفاع $h$ بدلالة نصف القطر $r$.
+  \item بيّن أن المساحة الإجمالية للصفيح المعدني المستعمل في صنع الخزان تُعطى بالدالة $S$ المعرّفة على $]0;\, +\infty[$ بـ:
+  \[
+  S(r) = \pi r^2 + \frac{2}{r}
+  \]
+  \item ادرس اتجاه تغيّر الدالة $S$ على المجال $]0;\, +\infty[$، ثم استنتج قيمة نصف القطر $r_0$ والارتفاع $h_0$ المقابل له اللذين يجعلان كمية المعدن المستعملة أصغر ما يمكن.
+\end{questions}
+
+\begin{solution}
+  \khatwa{الجزء الأول: المتتاليات العددية}
+  \begin{questions}
+    \item حساب $u_1$ و $u_2$:
+    - من أجل $n = 0$: $u_1 = \dfrac{u_0}{2u_0 + 3} = \dfrac{1}{2(1) + 3} = \dfrac{1}{5}$. \pts{0.5}
+    - من أجل $n = 1$: $u_2 = \dfrac{u_1}{2u_1 + 3} = \dfrac{\frac{1}{5}}{2\left(\frac{1}{5}\right) + 3} = \dfrac{\frac{1}{5}}{\frac{2 + 15}{5}} = \dfrac{\frac{1}{5}}{\frac{17}{5}} = \dfrac{1}{17}$. \pts{0.5}
+
+    \item \begin{questions}
+      \item إثبات أن المتتالية $(v_n)$ هندسية:
+      من أجل كل $n \in \N$:
+      $v_{n+1} = \dfrac{1}{u_{n+1}} + 1 = \dfrac{2u_n + 3}{u_n} + 1 = \dfrac{2u_n}{u_n} + \dfrac{3}{u_n} + 1 = 2 + \dfrac{3}{u_n} + 1 = 3\left(\dfrac{1}{u_n} + 1\right)$. \pts{1}
+      إذن من أجل كل $n \in \N$: $v_{n+1} = 3 v_n$.
+      وبالتالي $(v_n)$ متتالية هندسية أساسها $q = 3$ وحدها الأول:
+      $v_0 = \dfrac{1}{u_0} + 1 = \dfrac{1}{1} + 1 = 2$. \pts{0.5}
+
+      \item عبارة الحد العام $v_n$ ثم $u_n$ بدلالة $n$:
+      بما أن $(v_n)$ متتالية هندسية، فإن:
+      $v_n = v_0 \times q^n = 2 \times 3^n$. \pts{0.75}
+      ولدينا $v_n = \dfrac{1}{u_n} + 1 \iff \dfrac{1}{u_n} = v_n - 1 \iff u_n = \dfrac{1}{v_n - 1}$.
+      نعوّض عبارة $v_n$:
+      \[
+      u_n = \frac{1}{2 \times 3^n - 1}
+      \]
+      \pts{0.75}
+
+      \item حساب نهاية المتتالية $(u_n)$:
+      بما أن أساس المتتالية الهندسية $q = 3 > 1$، فإن $\lim\limits_{n \to +\infty} 3^n = +\infty$.
+      وبالتالي: $\lim\limits_{n \to +\infty} (2 \times 3^n - 1) = +\infty \implies \lim\limits_{n \to +\infty} u_n = 0$. \pts{0.5}
+
+      \item حساب المجموعين $S_n$ و $T_n$:
+      - حساب $S_n$: مجموع حدود متتابعة لمتتالية هندسية:
+      $S_n = v_0 \times \dfrac{q^{n+1} - 1}{q - 1} = 2 \times \dfrac{3^{n+1} - 1}{3 - 1} = 2 \times \dfrac{3^{n+1} - 1}{2} = 3^{n+1} - 1$. \pts{0.75}
+      - حساب $T_n$: بما أن $\dfrac{1}{u_k} = v_k - 1$، فإن:
+      $T_n = \sum_{k=0}^n \left(v_k - 1\right) = \sum_{k=0}^n v_k - \sum_{k=0}^n 1 = S_n - (n + 1)$. \pts{0.5}
+      نعوّض عبارة $S_n$:
+      $T_n = (3^{n+1} - 1) - (n + 1) = 3^{n+1} - n - 2$. \pts{0.25}
+    \end{questions}
+  \end{questions}
+
+  \khatwa{الجزء الثاني: النمذجة والاستمثال بالاشتقاق}
+  \begin{questions}[resume]
+    \item التعبير عن الارتفاع $h$ بدلالة $r$:
+    حجم الأسطوانة الدورانية القائمة هو: $V = \pi r^2 h$.
+    بما أن الحجم معطى وثابت $V = 1\,\text{m}^3$، فإن:
+    \[
+    \pi r^2 h = 1 \iff h = \frac{1}{\pi r^2}
+    \]
+    \pts{1}
+
+    \item التعبير عن المساحة الإجمالية للصفيح المعدني:
+    الخزان أسطواني مفتوح من الأعلى، إذن الصفيح المعدني يتكوّن من:
+    - مساحة القاعدة الدائرية السفلية: $B = \pi r^2$.
+    - المساحة الجانبية للأسطوانة: $A_L = 2\pi r h$. \pts{0.5}
+    نعوّض $h = \dfrac{1}{\pi r^2}$ في المساحة الجانبية:
+    $A_L = 2\pi r \left(\dfrac{1}{\pi r^2}\right) = \dfrac{2}{r}$.
+    إذن المساحة الإجمالية للصفيح المستعمل تُعطى بالدالة:
+    \[
+    S(r) = B + A_L = \pi r^2 + \frac{2}{r}
+    \]
+    \pts{0.5}
+
+    \item دراسة اتجاه تغيّر الدالة $S$ على $]0;\, +\infty[$:
+    الدالة $S$ قابلة للاشتقاق على $]0;\, +\infty[$ كدالة مجموع، ودالتها المشتقة هي:
+    $S'(r) = 2\pi r - \dfrac{2}{r^2} = \dfrac{2\pi r^3 - 2}{r^2} = \dfrac{2(\pi r^3 - 1)}{r^2}$. \pts{0.5}
+    إشارة $S'(r)$ من إشارة البسط $(\pi r^3 - 1)$ لأن المقام $r^2 > 0$:
+    $\pi r^3 - 1 = 0 \iff r^3 = \dfrac{1}{\pi} \iff r_0 = \dfrac{1}{\sqrt[3]{\pi}} = \pi^{-1/3}$. \pts{0.5}
+    - على المجال $]0;\, r_0[$: $r < r_0 \implies \pi r^3 - 1 < 0 \implies S'(r) < 0$، فالدالة $S$ متناقصة تماماً.
+    - على المجال $]r_0;\, +\infty[$: $r > r_0 \implies \pi r^3 - 1 > 0 \implies S'(r) > 0$، فالدالة $S$ متزايدة تماماً. \pts{0.5}
+    إذن الدالة $S$ تقبل قيمة حدية صغرى مطلقة عند $r_0 = \dfrac{1}{\sqrt[3]{\pi}}\,\text{m}$.
+    \textbf{حساب الارتفاع الأمثل $h_0$:}
+    $h_0 = \dfrac{1}{\pi r_0^2} = \dfrac{1}{\pi \left(\pi^{-1/3}\right)^2} = \dfrac{1}{\pi \cdot \pi^{-2/3}} = \dfrac{1}{\pi^{1/3}} = r_0$. \pts{0.5}
+    \textbf{الخلاصة:} كمية المعدن المستعملة تكون أصغر ما يمكن عندما يكون نصف قطر القاعدة مساوياً للارتفاع:
+    \[
+    r_0 = h_0 = \frac{1}{\sqrt[3]{\pi}} \approx 0{,}683\,\text{m}
+    \]
+  \end{questions}
+  \begin{nasiha}[التحقق من حساب المجاميع]
+    عند إيجاد عبارة مجموع حدود متتالية $S_n$، تحقّق دوماً بتعويض $n = 0$ ومقارنة النتيجة مع الحد الأول $S_0 = v_0$، ثم $n = 1$ مع $S_1 = v_0 + v_1$.
+  \end{nasiha}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

@@ -1,0 +1,177 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[cadre]{bayan-exam}
+
+\etablissement{الديوان الوطني للامتحانات والمسابقات}
+\enseignant{شهادة التعليم المتوسط — موضوع رسمي}
+\anneescolaire{2016/2015}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعتان}
+\titre{شهادة التعليم المتوسط — دورة ماي 2016 — مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{center}\bfseries\large الجزء الأول (12 نقطة)\end{center}
+
+\begin{exercice}[3][القاسم المشترك الأكبر واختزال الكسور والجذور]
+\begin{questions}
+  \item احسب القاسم المشترك الأكبر للعددين $1053$ و $832$.
+  \item اكتب الكسر $\dfrac{1053}{832}$ على شكل كسر غير قابل للاختزال.
+  \item اكتب العدد $A = \sqrt{1053} + 2\sqrt{832} - 8\sqrt{117}$ على الشكل $a\sqrt{13}$ حيث $a$ عدد طبيعي يطلب تعيينه.
+\end{questions}
+\begin{solution}
+  \khatwa{1. حساب $\PGCD(1053\,;\,832)$:}
+  $1053 = 832 \times 1 + 221$ ؛ \ $832 = 221 \times 3 + 169$ ؛ \ $221 = 169 \times 1 + 52$ ؛ \ $169 = 52 \times 3 + 13$ ؛ \ $52 = 13 \times 4 + 0$.\\
+  إذن: $\PGCD(1053\,;\,832) = 13$. \pts{1.0}\\
+  \khatwa{2. اختزال الكسر:}
+  $\dfrac{1053}{832} = \dfrac{1053 \div 13}{832 \div 13} = \dfrac{81}{64}$. \pts{0.5}\\
+  \khatwa{3. كتابة $A$ على الشكل $a\sqrt{13}$:}
+  $A = \sqrt{81 \times 13} + 2\sqrt{64 \times 13} - 8\sqrt{9 \times 13} = 9\sqrt{13} + 16\sqrt{13} - 24\sqrt{13} = (9 + 16 - 24)\sqrt{13} = \sqrt{13}$ (حيث $a = 1$). \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][التحقق بالنشر والتحليل والمتراجحة]
+\begin{questions}
+  \item تحقّق من صحّة المساواة التالية: $5(2x + 1)(2x - 1) = 20x^2 - 5$.
+  \item حلّل العبارة $A$ بحيث: $A = (2x + 1)(3x - 7) - (20x^2 - 5)$.
+  \item حلّ المتراجحة: $-14x^2 - 11x - 2 < 2(10 - 7x^2)$، ثمّ مثّل حلولها بيانياً.
+\end{questions}
+\begin{solution}
+  \khatwa{1. التحقّق من المساواة:}
+  $5(2x + 1)(2x - 1) = 5\big[(2x)^2 - 1^2\big] = 5(4x^2 - 1) = 20x^2 - 5$. \pts{0.75}\\
+  \khatwa{2. تحليل العبارة $A$:}
+  $A = (2x + 1)(3x - 7) - 5(2x + 1)(2x - 1) = (2x + 1)\big[(3x - 7) - 5(2x - 1)\big] = (2x + 1)(3x - 7 - 10x + 5) = (2x + 1)(-7x - 2)$. \pts{1.0}\\
+  \khatwa{3. حلّ المتراجحة والتمثيل البياني:}
+  $-14x^2 - 11x - 2 < 20 - 14x^2 \implies -11x < 22 \implies x > -2$. \pts{0.75}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.62,line cap=round]
+    \draw[bxmain!75,line width=1.0pt] (-4.4,0)--(-2,0);
+    \draw[->,bxpts,line width=1.8pt] (-2,0)--(2.4,0);
+    \foreach \x in {-4,-3,-1,0,1,2} {\draw[gray] (\x,0.09)--(\x,-0.09) node[below,font=\scriptsize] {$\x$};}
+    \foreach \x in {-4.2,-3.9,...,-2.1} {\draw[gray!70,thin] (\x,-0.12)--(\x+0.18,0.12);}
+    \draw[bxmain,line width=1.4pt] (-2.16,0.22)--(-2,0.22)--(-2,-0.22)--(-2.16,-0.22);
+    \node[below,font=\scriptsize\bfseries,bxmain] at (-2,-0.12) {$-2$};
+    \node[above,font=\scriptsize\bfseries,gray] at (-3.2,0.22) {\RL{ليست حلولاً}};
+    \node[above,font=\scriptsize\bfseries,bxpts] at (0.3,0.22) {\RL{الحلول ($x > -2$)}};
+  \end{tikzpicture}
+  \end{figltr}
+  تمثيل الحلول بيانياً (العارضة مفتوحة نحو الجزء المشطّب لأنّ المتباينة تماماً). \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[2.5][الدالة التآلفية وتعيين عبارتها واستقامة نقط]
+$f$ دالة تآلفية تمثيلها البياني في مستوٍ منسوب إلى معلم متعامد ومتجانس $(O\,;\,\vec{i},\vec{j})$ يشمل النقطتين $A(2\,;\,5)$ و $B(-1\,;\,-4)$.
+\begin{questions}
+  \item بيّن أنّ العبارة الجبرية للدالة التآلفية $f$ هي: $f(x) = 3x - 1$.
+  \item لتكن النقطة $C(4\,;\,11)$ من المستوي، هل النقط $A$، $B$، $C$ على استقامة واحدة؟
+  \item أوجد العدد الذي صورته $29$ بالدالة $f$.
+\end{questions}
+\begin{solution}
+  \khatwa{1. تبيان أنّ $f(x) = 3x - 1$:}
+  $f(x) = ax + b$ حيث $a = \dfrac{5 - (-4)}{2 - (-1)} = \dfrac{9}{3} = 3$.\\
+  بالتعويض بـ $A(2\,;\,5)$: $3(2) + b = 5 \implies b = -1$، إذن $f(x) = 3x - 1$. \pts{1.0}\\
+  \khatwa{2. استقامية النقط $A$، $B$، $C$:}
+  نحسب $f(4) = 3(4) - 1 = 12 - 1 = 11 = y_C$، إذن $C$ تنتمي إلى المستقيم $(AB)$، وبالتالي النقط $A$، $B$، $C$ على استقامة واحدة. \pts{0.5}\\
+  \khatwa{3. العدد الذي صورته $29$:}
+  $3x - 1 = 29 \implies 3x = 30 \implies x = 10$. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3.5][الأشعة والانسحاب وإثبات المربّع وعلاقة شال]
+\begin{questions}
+  \item أنشئ المثلث $EFG$ القائم في $F$ حيث: $EF = FG = 4\,\mathrm{cm}$.
+  \item أنشئ النقطتين: $D$ صورة النقطة $F$ بالانسحاب الذي شعاعه $\vect{EF}$، و $C$ صورة النقطة $E$ بالانسحاب الذي شعاعه $\vect{GD}$.
+  \item بيّن أنّ الرباعي $EGDC$ مربّع، ثمّ احسب مساحته.
+  \item ليكن الشعاع $\vec{U}$ حيث: $\vec{U} = \vect{EF} + \vect{EC} + \vect{FG}$، بيّن أنّ: $\vec{U} = \vect{ED}$.
+\end{questions}
+\begin{solution}
+  \khatwa{1 و 2. إنشاء المثلث $EFG$ والنقطتين $D$ و $C$:}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.55,line cap=round]
+    \coordinate (F) at (0,0); \coordinate (E) at (-4,0);
+    \coordinate (G) at (0,4); \coordinate (D) at (4,0); \coordinate (C) at (0,-4);
+    \fill[bxsol!12] (E)--(G)--(D)--(C)--cycle;
+    \fill[bxaccent!18] (E)--(F)--(G)--cycle;
+    \draw[bxsol,thick] (E)--(G)--(D)--(C)--cycle;
+    \draw[bxmain,thick] (E)--(D) (G)--(C);
+    \rRight{E}{F}{G} \rRight{E}{G}{D}
+    \draw[bxpts,thick] (-2,-0.14)--(-2,0.14) (2,-0.14)--(2,0.14) (-0.14,2)--(0.14,2) (-0.14,-2)--(0.14,-2);
+    \node[below left,font=\scriptsize\bfseries] at (F) {$F$};
+    \node[left,font=\scriptsize\bfseries] at (E) {$E$};
+    \node[above,font=\scriptsize\bfseries] at (G) {$G$};
+    \node[right,font=\scriptsize\bfseries] at (D) {$D$};
+    \node[below,font=\scriptsize\bfseries] at (C) {$C$};
+  \end{tikzpicture}
+  \end{figltr}
+  إنشاء المثلث القائم $EFG$ والنقطتين $D$ و $C$ ($\vect{FD} = \vect{EF}$ و $\vect{EC} = \vect{GD}$). \pts{0.75}\\
+  \khatwa{3. إثبات أنّ $EGDC$ مربّع وحساب مساحته:}
+  بما أنّ $\vect{EC} = \vect{GD}$ (والنقط $E, G, D$ ليست على استقامة واحدة)، فالرباعي $EGDC$ متوازي أضلاع.\\
+  في المثلثين القائمين المتساويي الساقين $EFG$ و $DFG$: $EG = GD = \sqrt{4^2 + 4^2} = 4\sqrt{2}\,\mathrm{cm}$ و $\widehat{EGD} = 45^\circ + 45^\circ = 90^\circ$.\\
+  إذن $EGDC$ متوازي أضلاع فيه ضلعان متتاليان متقايسان وزاوية قائمة، فهو مربّع. \pts{1.25}\\
+  مساحة المربّع: $S_{EGDC} = EG^2 = (4\sqrt{2})^2 = 32\,\mathrm{cm}^2$ (أو $\dfrac{8 \times 8}{2} = 32\,\mathrm{cm}^2$). \pts{0.75}\\
+  \khatwa{4. إثبات أنّ $\vec{U} = \vect{ED}$:}
+  $\vec{U} = (\vect{EF} + \vect{FG}) + \vect{EC} = \vect{EG} + \vect{EC}$. وبما أنّ $\vect{EC} = \vect{GD}$، فبعلاقة شال: $\vec{U} = \vect{EG} + \vect{GD} = \vect{ED}$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{center}\bfseries\large الجزء الثاني: الوضعية الإدماجية (08 نقاط)\end{center}
+
+\begin{exercice}[8][خاصية طالس والدوران: تقسيم قطعة أرض]
+\cotecote{0.62}{%
+لجدّك قطعة أرض لها الشكل المقابل حيث: $ABCD$ مستطيل أبعاده $50\,\mathrm{m}$ و $40\,\mathrm{m}$، و $M$ نقطة من $[DC]$ حيث $DM = 20\,\mathrm{m}$، و $N$ نقطة تقاطع $(BC)$ و $(AM)$.
+\textbf{الجزء الأول:}
+\begin{questions}
+  \item بيّن أنّ: $\dfrac{MA}{MN} = \dfrac{2}{3}$.
+  \item احسب الطول $BN$.
+  \item احسب بالتدوير إلى الوحدة من الدرجة قيس الزاوية $\widehat{MAD}$.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.45,line cap=round,line join=round]
+  \coordinate (A) at (0,3.2);
+  \coordinate (B) at (3.2,3.2);
+  \coordinate (C) at (3.2,0.8);
+  \coordinate (D) at (0,0.8);
+  \coordinate (M) at (1.28,0.8);
+  \coordinate (N) at (3.2,-2.8);
+  \fill[bxmain!6] (A)--(B)--(C)--(D)--cycle;
+  \fill[bxsol!12] (M)--(C)--(N)--cycle;
+  \draw[bxmain,thick] (A)--(B)--(N)--(C)--(D)--cycle;
+  \draw[bxmain,thick] (M)--(C);
+  \draw[bxaccent,thick] (A)--(N);
+  \rRight{B}{A}{D} \rRight{A}{B}{C} \rRight{A}{D}{C} \rRight{D}{C}{B}
+  \rPt[bxmain]{A}{above left}{A}
+  \rPt[bxmain]{B}{above right}{B}
+  \rPt[bxmain]{C}{right}{C}
+  \rPt[bxmain]{D}{left}{D}
+  \rPt[bxaccent]{M}{above right}{M}
+  \rPt[bxsol]{N}{below right}{N}
+  \node[above,font=\scriptsize,bxmain] at (1.6,3.22) {$50\,\mathrm{m}$};
+  \node[left,font=\scriptsize,bxmain] at (-0.04,2.0) {$40\,\mathrm{m}$};
+  \node[below,font=\scriptsize,bxmain] at (0.55,0.75) {$20\,\mathrm{m}$};
+\end{tikzpicture}
+\end{LTR}}
+\textbf{الجزء الثاني:} وهب جدّك لأبيك وعمّك القطعة $MCN$ ليقسماها بينهما بالعدل.
+\begin{questions}
+  \item اقترح عمّك أن تكون النقطة $E$ صورة النقطة $M$ بالدوران الذي مركزه $C$ وزاويته $90^\circ$ في الاتّجاه الموجب هي بداية الخطّ الفاصل $[EM]$ بين القطعتين $MNE$ و $MCE$ الناتجتين عن هذه القسمة. أثبت أنّه كان محقّاً في اختياره.
+  \item تحصّل أبوك على مبلغ $5{,}4 \times 10^6\,\mathrm{DA}$ من عملية بيع قطعته الأرضية $MNE$ بعد دفعه ضريبة نسبتها $20\%$ على المبلغ الإجمالي للقطعة. حدّد سعر المتر المربّع الواحد لهذه القطعة واكتبه كتابة علمية.
+\end{questions}
+\begin{solution}
+  \khatwa{الجزء الأول:}
+  1. لدينا $MC = DC - DM = 50 - 20 = 30\,\mathrm{m}$. بما أنّ $(NC) \parallel (AD)$، بتطبيق خاصية طالس:
+  $\dfrac{MA}{MN} = \dfrac{MD}{MC} = \dfrac{20}{30} = \dfrac{2}{3}$. \pts{1.0}\\
+  2. من تساوي طالس: $\dfrac{AD}{CN} = \dfrac{2}{3} \implies \dfrac{40}{CN} = \dfrac{2}{3} \implies CN = 60\,\mathrm{m}$.\\
+  وبما أنّ $C \in [BN]$ فإنّ: $BN = 40 + 60 = 100\,\mathrm{m}$. \pts{0.75}\\
+  3. في المثلث $ADM$ القائم في $D$: $\tan\widehat{MAD} = \dfrac{20}{40} = 0{,}5 \implies \widehat{MAD} \approx 27^\circ$. \pts{0.75}\\
+  \khatwa{الجزء الثاني:}
+  1. $E$ صورة $M$ بالدوران الذي مركزه $C$ وزاويته $90^\circ$ في الاتّجاه الموجب، إذن $E \in [CN]$ و $CE = CM = 30\,\mathrm{m}$، ومنه $EN = 60 - 30 = 30\,\mathrm{m}$.\\
+  المثلثان $MCE$ و $MEN$ لهما نفس القاعدة $30\,\mathrm{m}$ ونفس الارتفاع $30\,\mathrm{m}$: $S_{MCE} = S_{MEN} = \dfrac{30 \times 30}{2} = 450\,\mathrm{m}^2$.\\
+  فمساحتا القطعتين متساويتان، وبالتالي كان العمّ محقّاً في اختياره. \pts{2.0}\\
+  2. بعد دفع ضريبة $20\%$ يتبقّى $80\%$ ($0{,}8$) من الثمن الإجمالي $P$: $0{,}8\,P = 5{,}4 \times 10^6 \implies P = 6{,}75 \times 10^6\,\mathrm{DA}$.\\
+  سعر المتر المربّع الواحد هو: $\dfrac{6\,750\,000}{450} = 15\,000\,\mathrm{DA} = 1{,}5 \times 10^4\,\mathrm{DA}$. \pts{2.0}\\
+  انسجام الإجابة ($1{,}0$) وتنظيم الورقة ($0{,}5$). \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

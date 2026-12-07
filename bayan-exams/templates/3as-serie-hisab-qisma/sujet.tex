@@ -1,0 +1,347 @@
+% مكتبة البيان للمواضيع — سلسلة تمارين: القسمة الإقليدية وقابلية القسمة في ℤ — صرّف بـ XeLaTeX
+\documentclass[moderne,serie]{bayan-exam}
+
+\etablissement{ثانوية الخنساء — ولاية تيزي وزو}
+\enseignant{الأستاذة: رويبح رقية}
+\anneescolaire{2026/2025}
+\niveau{3 رياضيات / تقني رياضي}
+\axe{الحساب — القسمة في $\mathbb{Z}$ وقابلية القسمة}
+\titre{سلسلة تمارين: القسمة الإقليدية وقابلية القسمة في $\mathbb{Z}$}
+
+\begin{document}
+\entete
+
+\begin{exercice}[][القسمة الإقليدية للأعداد السالبة]
+عيّن حاصل $q$ وباقي $r$ القسمة الإقليدية للعدد الصحيح $a$ على العدد الصحيح غير المعدوم $b$ في كل حالة:
+\begin{harfs}
+  \item $a = 47$ و $b = 6$
+  \item $a = -47$ و $b = 6$
+  \item $a = -47$ و $b = -6$
+\end{harfs}
+\begin{solution}
+نطبق قانون القسمة الإقليدية في $\mathbb{Z}$: $a = bq + r$ مع الشرط الصارم $\mathbf{0 \le r < |b|}$:
+\begin{questions}
+\item من أجل $a=47$ و $b=6$: لدينا $47 = 6 \times 7 + 5$. بما أن $0 \le 5 < 6$، فإن $\mathbf{q = 7}$ و $\mathbf{r = 5}$.
+\item من أجل $a=-47$ و $b=6$: لو كتبنا $-47 = 6(-7) - 5$ يكون الباقي سالباً (مرفوض!). نأخذ أكبر مضاعف لـ $6$ يقع يسار $-47$ وهو $-48 = 6(-8)$، ومنه:
+\[-47 = 6 \times (-8) + 1 \quad (0 \le 1 < 6) \implies \mathbf{q = -8,\quad r = 1}\]
+\item من أجل $a=-47$ و $b=-6$: نبحث عن مضاعف لـ $(-6)$ أصغر أو يساوي $-47$ وهو $-48 = (-6)(8)$، ومنه:
+\[-47 = (-6) \times 8 + 1 \quad (0 \le 1 < |-6|) \implies \mathbf{q = 8,\quad r = 1}\]
+\end{questions}
+
+\begin{figltr}
+\begin{tikzpicture}[scale=0.82]
+\draw[->, ultra thick, bxmain] (-8.8,0) -- (4.6,0) node[right, font=\bfseries] {$\mathbb{Z}$};
+\foreach \x/\lbl in {-8/{-54}, -4.5/{-48}, 0.5/{-42}, 4/{-36}} {
+\draw[thick, bxmain] (\x,-0.22) -- (\x,0.22);
+\node[below=4pt, font=\footnotesize\bfseries, bxmain] at (\x,0) {$\lbl$};
+}
+\node[below=19pt, font=\footnotesize\bfseries, ramiGreen!80!black] at (-4.5,0) {$6(-8)$};
+\filldraw[ramiOrange] (-3.3,0) circle (3.2pt);
+\node[below right=4pt and 2pt, font=\footnotesize\bfseries, ramiOrange] at (-3.3,0) {$-47$};
+\draw[->, ultra thick, ramiGreen!80!black] (-4.5,0.25) to[out=70, in=110] node[above=3pt, font=\footnotesize\bfseries, ramiGreen!80!black] {$+1$ \RL{(صحيح)}} (-3.3,0.25);
+\draw[->, thick, ramiRed, dashed] (0.5,-0.28) to[out=-130, in=-50] node[below=4pt, font=\footnotesize\bfseries, ramiRed] {$-5$ \RL{(مرفوض)}} (-3.3,-0.28);
+\end{tikzpicture}
+\end{figltr}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][إقصاء المجهول في قابلية القسمة]
+عيّن جميع قيم العدد الصحيح $n \in \mathbb{Z}$ التي يكون من أجلها $(n + 3)$ قاسماً للعدد $(2n + 11)$.
+\begin{solution}
+نُظهر القاسم $(n + 3)$ داخل المقسوم $(2n + 11)$:
+\[2n + 11 = 2(n + 3) + 5\]
+بما أن $(n + 3)$ يقسم $2(n + 3)$ دوماً، فإن:
+\[(n + 3) \mid (2n + 11) \iff (n + 3) \mid 5\]
+مجموعة قواسم العدد الأولي $5$ في $\mathbb{Z}$ (الموجبة والسالبة!) هي $\mathbf{D_5 = \{-5, -1, 1, 5\}}$. ومنه:
+\begin{itemize}
+\item $n + 3 = -5 \implies n = -8$ \qquad | \qquad $n + 3 = -1 \implies n = -4$
+\item $n + 3 = 1 \implies n = -2$ \qquad\;\; | \qquad $n + 3 = 5 \implies n = 2$
+\end{itemize}
+ومنه مجموعة الحلول في $\mathbb{Z}$ هي: $\mathbf{S = \{-8, -4, -2, 2\}}$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][التآلف الخطي والتحقق العكسي]
+عيّن جميع قيم العدد الصحيح $n \in \mathbb{Z}$ بحيث يقسم العدد $(2n - 1)$ العدد $(3n + 4)$.
+\begin{solution}
+نفرض أن $(2n - 1) \mid (3n + 4)$. ولدينا دوماً $(2n - 1) \mid (2n - 1)$.\\
+بتطبيق خاصية التآلف الخطي (نضرب $(3n+4)$ في $2$ و $(2n-1)$ في $-3$ لإلغاء $6n$):
+\[(2n - 1) \mid \big[2(3n + 4) - 3(2n - 1)\big] \implies (2n - 1) \mid (6n + 8 - 6n + 3) \implies \mathbf{(2n - 1) \mid 11}\]
+مجموعة قواسم $11$ في $\mathbb{Z}$ هي $\{-11, -1, 1, 11\}$:
+\begin{itemize}
+\item $2n - 1 = -11 \implies 2n = -10 \implies n = -5$ \quad | \quad $2n - 1 = -1 \implies 2n = 0 \implies n = 0$
+\item $2n - 1 = 1 \implies 2n = 2 \implies n = 1$ \qquad\quad | \quad $2n - 1 = 11 \implies 2n = 12 \implies n = 6$
+\end{itemize}
+\textbf{التحقق العكسي (إجباري):}
+من أجل $n=-5$: $(-11) \mid (-11)$؛ من أجل $n=0$: $(-1) \mid 4$؛ من أجل $n=1$: $1 \mid 7$؛ من أجل $n=6$: $11 \mid 22$. جميع القيم محققة، ومنه $\mathbf{S = \{-5, 0, 1, 6\}}$.
+
+\tadhkir{\textbf{خاصية التآلف الخطي وفخ الاستلزام:} إذا كان $a \mid b$ و $a \mid c$ فإن $a \mid (\alpha b + \beta c)$. لكن انتبه: هذا \textbf{استلزام وليس تكافؤاً دائماً}! لذلك عند ضرب المقسوم في عدد غير $1$ للتخلص من $n$، \textbf{يجب التحقق العكسي} من القيم الناتجة في نهاية الحل.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][القسمة الإقليدية لكثير حدود]
+ليكن $n \in \mathbb{N}$. عيّن حسب قيم $n$ حاصل وباقي القسمة الإقليدية للعدد $A = n^2 + 3n + 5$ على $B = n + 1$.
+\begin{solution}
+نقوم بالقسمة الإقليدية لكثير الحدود $n^2 + 3n + 5$ على $n + 1$ (أو بتفكيك مباشر):
+\[A = n^2 + 3n + 2 + 3 = (n + 1)(n + 2) + 3\]
+لكي يكون $3$ هو باقي القسمة الإقليدية لـ $A$ على $B = n + 1$، يجب أن يتحقق الشرط:
+\[0 \le 3 < n + 1 \iff n + 1 > 3 \iff \mathbf{n \ge 3}\]
+\begin{itemize}
+\item \textbf{من أجل $n \ge 3$:} الحاصل هو $\mathbf{q = n + 2}$ والباقي هو $\mathbf{r = 3}$.
+\item \textbf{الحالات الخاصة ($n \in \{0, 1, 2\}$):}
+\begin{itemize}
+\item من أجل $n = 0$: $A = 5, \; B = 1 \implies 5 = 1 \times 5 + 0 \implies \mathbf{q = 5,\; r = 0}$.
+\item من أجل $n = 1$: $A = 9, \; B = 2 \implies 9 = 2 \times 4 + 1 \implies \mathbf{q = 4,\; r = 1}$.
+\item من أجل $n = 2$: $A = 15, \; B = 3 \implies 15 = 3 \times 5 + 0 \implies \mathbf{q = 5,\; r = 0}$.
+\end{itemize}
+\end{itemize}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تعيين الثنائيات من شرط الباقي]
+عيّن جميع الثنائيات $(a, b) \in \mathbb{N} \times \mathbb{N}^*$ التي تحقق $a - b = 77$، علماً أن حاصل القسمة الإقليدية للعدد $a$ على $b$ هو $5$.
+\begin{solution}
+ليكن $r$ باقي قسمة $a$ على $b$. نترجم المعطيات إلى جملة معادلات مع شرط الحصر:
+\[\begin{cases} a - b = 77 \\ a = 5b + r \quad \text{مع} \quad 0 \le r < b \end{cases}\]
+نعوّض $a = 5b + r$ في المعادلة الأولى: $(5b + r) - b = 77 \implies 4b + r = 77 \implies \mathbf{r = 77 - 4b}$.\\
+نعوّض عبارة $r$ في متباينة شرط الباقي $0 \le r < b$:
+\[0 \le 77 - 4b < b \iff \begin{cases} 4b \le 77 \implies b \le 19.25 \\ 77 < 5b \implies b > 15.4 \end{cases} \implies \mathbf{b \in \{16, 17, 18, 19\}}\]
+بما أن $a = b + 77$، نجد أربع ثنائيات محققة (مع التحقق أن $r < b$ في كل حالة):
+\begin{itemize}
+\item $b = 16 \implies a = 93$ ($r = 13 < 16$) \quad | \quad $b = 17 \implies a = 94$ ($r = 9 < 17$)
+\item $b = 18 \implies a = 95$ ($r = 5 < 18$) \;\quad | \quad $b = 19 \implies a = 96$ ($r = 1 < 19$)
+\end{itemize}
+إذن مجموعة الثنائيات هي: $\mathbf{S = \{(93, 16),\; (94, 17),\; (95, 18),\; (96, 19)\}}$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][المعادلة التربيعية في الأعداد الطبيعية]
+عيّن جميع الثنائيات $(x, y)$ من $\mathbb{N}^2$ التي تحقق المعادلة: $\mathbf{x^2 - y^2 = 45}$.
+\begin{solution}
+نحلّل الطرف الأيسر باستعمال المتطابقة الشهيرة: $\mathbf{(x - y)(x + y) = 45}$.\\
+بما أن $x, y \in \mathbb{N}$، فإن $x + y \ge 0$، ولأن الجداء $45 > 0$ فإن $x + y > 0$ و $x - y > 0$ و $\mathbf{x - y \le x + y}$.\\
+قواسم $45$ الموجبة هي $\{1, 3, 5, 9, 15, 45\}$، ومنه ثلاث حالات فقط بحيث يكون العامل الأول أصغر من الثاني:
+\begin{questions}
+\item $\begin{cases} x - y = 1 \\ x + y = 45 \end{cases} \xrightarrow{\text{بالجمع}} 2x = 46 \implies x = 23,\; y = 22$ (تحقق: $23^2 - 22^2 = 529 - 484 = 45$).
+\item $\begin{cases} x - y = 3 \\ x + y = 15 \end{cases} \xrightarrow{\text{بالجمع}} 2x = 18 \implies x = 9,\; y = 6$ (تحقق: $81 - 36 = 45$).
+\item $\begin{cases} x - y = 5 \\ x + y = 9 \end{cases} \xrightarrow{\text{بالجمع}} 2x = 14 \implies x = 7,\; y = 2$ (تحقق: $49 - 4 = 45$).
+\end{questions}
+ومنه مجموعة الحلول في $\mathbb{N}^2$ هي: $\mathbf{S = \{(23, 22),\; (9, 6),\; (7, 2)\}}$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][قابلية القسمة لجداء خمسة أعداد متتابعة]
+بيّن أنه من أجل كل عدد صحيح $n \in \mathbb{Z}$، العدد $A = n^5 - 5n^3 + 4n$ يقبل القسمة على $120$.
+\begin{solution}
+نحلّل العبارة $A$ إلى جداء عوامل أولية البنية:
+\[A = n(n^4 - 5n^2 + 4) = n(n^2 - 1)(n^2 - 4) = \mathbf{(n - 2)(n - 1)\,n\,(n + 1)(n + 2)}\]
+نلاحظ أن $A$ هو \textbf{جداء خمسة أعداد صحيحة متتالية}. لنثبت قابلية قسمته على $8$ و $3$ و $5$:
+\begin{itemize}
+\item \textbf{قابلية القسمة على $5$:} من بين كل $5$ أعداد صحيحة متتالية، يوجد حتماً عدد واحد على الأقل مضاعف لـ $5$ (لأن بواقي القسمة على $5$ هي 5 بواقٍ متتالية فتمر حتماً بـ $0$). إذن $\mathbf{5 \mid A}$.
+\item \textbf{قابلية القسمة على $3$:} من بين $5$ أعداد متتالية (وأكثر من $3$)، يوجد حتماً مضاعف للعدد $3$. إذن $\mathbf{3 \mid A}$.
+\item \textbf{قابلية القسمة على $8$:} من بين $5$ أعداد متتالية يوجد عددان زوجيان متتاليان على الأقل (مثل $2k$ و $2k+2$). أحدهما حتماً مضاعف لـ $4$ والآخر مضاعف لـ $2$، فجداؤهما مضاعف لـ $4 \times 2 = 8$. إذن $\mathbf{8 \mid A}$.
+\end{itemize}
+بما أن الأعداد $8$ و $3$ و $5$ أولية فيما بينها مثنى مثنى وجداؤها $8 \times 3 \times 5 = 120$، فإن $\mathbf{120 \mid A}$ لكل $n \in \mathbb{Z}$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][القسمة الإقليدية وفخ الثابت السالب]
+نعتبر من أجل كل عدد صحيح $n$ العبارة:
+\[A(n) = 2n^3 + 3n^2 + 5n + 7\]
+\begin{questions}
+\item عيّن الأعداد الصحيحة $a, b, c, d$ بحيث لكل $n \in \mathbb{Z}$:
+\[A(n) = (n + 2)(an^2 + bn + c) + d\]
+\item عيّن جميع قيم $n \in \mathbb{Z}$ التي يكون من أجلها $(n + 2)$ قاسماً للعدد $A(n)$.
+\item ليكن $n \in \mathbb{N}$. أثبت أن:
+\[A(n) = (n+2)(2n^2 - n + 6) + (n - 5)\]
+ثم عيّن \textbf{حسب قيم $n \in \mathbb{N}$} حاصل وباقي القسمة الإقليدية للعدد $A(n)$ على $(n + 2)$.
+\item استنتج جميع قيم $n \in \mathbb{N}$ التي يكون من أجلها باقي قسمة $A(n)$ على $(n + 2)$ مساوياً للعدد $3$.
+\end{questions}
+\begin{solution}
+\textbf{1. تعيين $a, b, c, d$:} ننشر الطرف الثاني ونطابق المعاملات:
+\begin{align*}
+(n+2)(an^2+bn+c)+d &= an^3 + (2a+b)n^2 \\
+&\quad + (2b+c)n + (2c+d)
+\end{align*}
+بالمطابقة مع $2n^3 + 3n^2 + 5n + 7$:
+\begin{itemize}
+\item $a = 2$؛ ومنه $2(2)+b = 3 \implies \mathbf{b = -1}$.
+\item $2(-1)+c = 5 \implies \mathbf{c = 7}$.
+\item $2(7)+d = 7 \implies \mathbf{d = -7}$.
+\end{itemize}
+إذن: $\mathbf{A(n) = (n + 2)(2n^2 - n + 7) - 7}$.
+
+\textbf{2. قابلية القسمة في $\mathbb{Z}$:} بما أن $(n+2)$ يقسم دوماً $(n+2)(2n^2-n+7)$، فإن:
+\[(n+2) \mid A(n) \iff (n+2) \mid (-7)\]
+قواسم $-7$ في $\mathbb{Z}$ هي $\{-7, -1, 1, 7\}$، ومنه:
+\[n + 2 \in \{-7, -1, 1, 7\} \implies \mathbf{n \in \{-9, -3, -1, 5\}}\]
+
+\textbf{3. القسمة الإقليدية لـ $A(n)$ على $(n+2)$ في $\mathbb{N}$:}
+نستلف $(n+2)$ من الحاصل $(2n^2 - n + 7)$:
+\begin{align*}
+A(n) &= (n+2)(2n^2 - n + 6 + 1) - 7 \\
+&= (n+2)(2n^2 - n + 6) + (n - 5)
+\end{align*}
+\begin{figltr}
+\begin{tikzpicture}[x=0.72cm, y=0.72cm]
+\draw[->, ultra thick, bxmain] (-4.2,0) -- (5.2,0) node[right, font=\scriptsize\bfseries] {$r$};
+\fill[ramiGreen!80!black!15] (0,-0.32) rectangle (4.0,0.32);
+\draw[thick, bxmain] (0,-0.35) -- (0,0.35);
+\node[below=2pt, font=\scriptsize\bfseries] at (0,-0.35) {$0$};
+\draw[thick, bxmain] (4.0,-0.35) -- (4.0,0.35);
+\node[below=2pt, font=\scriptsize\bfseries] at (4.0,-0.35) {$n+2$};
+\filldraw[ramiRed] (-2.4,0) circle (2.8pt) node[below=7pt, font=\scriptsize\bfseries, ramiRed] {$-7$ \RL{(مرفوض)}};
+\filldraw[ramiGreen!80!black] (1.8,0) circle (2.8pt) node[below=7pt, font=\scriptsize\bfseries, ramiGreen!80!black] {$n-5$};
+\draw[->, very thick, bxaccent] (-2.3,0.25) to[out=42, in=138] node[above=2pt, font=\scriptsize\bfseries, bxaccent] {$+(n+2)$} (1.7,0.25);
+\end{tikzpicture}
+\end{figltr}
+لكي يكون $r = n - 5$ باقياً إقليدياً، يشترط $0 \le n - 5 < n + 2$. المتباينة $n - 5 < n + 2$ محققة دوماً (لأن $-5 < 2$)، ويبقى الشرط $n - 5 \ge 0 \iff \mathbf{n \ge 5}$:
+\begin{itemize}
+\item \textbf{من أجل $n \ge 5$:} $q = 2n^2 - n + 6$ و $r = n - 5$.
+\item \textbf{الحالات الخاصة ($n \in \{0,1,2,3,4\}$):}
+\begin{itemize}
+\item من أجل $n = 0$: $A=7,\; B=2 \implies q=3,\; \mathbf{r=1}$.
+\item من أجل $n = 1$: $A=17,\; B=3 \implies q=5,\; \mathbf{r=2}$.
+\item من أجل $n = 2$: $A=45,\; B=4 \implies q=11,\; \mathbf{r=1}$.
+\item من أجل $n = 3$: $A=103,\; B=5 \implies q=20,\; \mathbf{r=3}$.
+\item من أجل $n = 4$: $A=203,\; B=6 \implies q=33,\; \mathbf{r=5}$.
+\end{itemize}
+\end{itemize}
+
+\textbf{4. قيم $n \in \mathbb{N}$ حيث الباقي يساوي $3$:}
+من أجل $n \ge 5$: $n - 5 = 3 \implies \mathbf{n = 8}$. ومن الحالات الخاصة نجد أيضاً $\mathbf{n = 3}$!
+إذن المجموعة المطلوبة هي $\mathbf{S = \{3, 8\}}$.
+
+\fakh{\textbf{لا تنخدع بالثابت السالب $-7$!:} في الكتابة $A(n) = (n+2)Q(n) - 7$، العدد $-7$ سالب فلا يمكن أن يكون باقياً إقليدياً أبداً! التصحيح العبقري هو "استلاف" نسخة من القاسم $(n+2)$ من الحاصل لتحويل الثابت السالب إلى باقٍ موجب $(n - 5)$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][قابلية القسمة على كثير حدود فردي]
+نعتبر من أجل كل $n \in \mathbb{Z}$ العبارات:
+\begin{align*}
+D(n) &= n^2 + n + 1 \\
+P(n) &= n^4 + 2n^3 + 4n^2 + 3n + 6 \\
+Q(n) &= n^4 + 2n^3 + 4n^2 + 3n + 9
+\end{align*}
+\begin{questions}
+\item أثبت أنه لكل $n \in \mathbb{Z}$، العدد $D(n)$ \textbf{موجب تماماً وفردي}.
+\item تحقق أن $P(n) = D(n)\,(n^2 + n + 2) + 4$.
+\item استنتج جميع قيم $n \in \mathbb{Z}$ بحيث يقسم $D(n)$ العدد $P(n)$.
+\item عيّن جميع قيم $n \in \mathbb{Z}$ بحيث يقسم $D(n)$ العدد $Q(n)$.
+\end{questions}
+\begin{solution}
+\textbf{1. إشارة وشفعية $D(n)$:}
+\begin{itemize}
+\item \textbf{الموجبية:} نكتب الشكل النموذجي:
+\[D(n) = \left(n + \frac{1}{2}\right)^2 + \frac{3}{4} \ge \frac{3}{4} > 0\]
+\item \textbf{الفردية:} $D(n) = n(n + 1) + 1$. بما أن $n$ و $n+1$ عددان صحيحان متتاليان، فإن جداءهما $n(n+1)$ زوجي دوماً ($2k$)، ومنه $D(n) = 2k + 1$ \textbf{فردي دوماً}.
+\end{itemize}
+
+\textbf{2. التحقق من الهوية الجبرية:} بالنشر (بوضع $u = n^2 + n$):
+\begin{align*}
+D(n)(n^2+n+2) + 4 &= (u + 1)(u + 2) + 4 \\
+&= u^2 + 3u + 6 \\
+&= (n^4 + 2n^3 + n^2) + 3n^2 + 3n + 6 \\
+&= n^4 + 2n^3 + 4n^2 + 3n + 6 = P(n)
+\end{align*}
+
+\textbf{3. حل الشرط $D(n) \mid P(n)$:}
+من الهوية السابقة: $D(n) \mid P(n) \iff D(n) \mid 4$.
+قواسم $4$ الموجبة هي $\{1, 2, 4\}$. لكننا أثبتنا أن $D(n)$ \textbf{موجب وفردي}! القاسم الوحيد الموجب والفردي للعدد $4$ هو $\mathbf{1}$:
+\[n^2 + n + 1 = 1 \iff n(n + 1) = 0 \iff \mathbf{n \in \{-1, 0\}}\]
+
+\textbf{4. حل الشرط $D(n) \mid Q(n)$:}
+نلاحظ أن $Q(n) = P(n) + 3 = D(n)(n^2+n+2) + 7$.
+إذن $D(n) \mid Q(n) \iff D(n) \mid 7$. بما أن $D(n) > 0$ والعدد $7$ أولي فردي، لدينا حالتان:
+\begin{itemize}
+\item $n^2 + n + 1 = 1 \implies \mathbf{n \in \{-1, 0\}}$.
+\item $n^2 + n + 1 = 7 \iff n^2 + n - 6 = 0 \iff (n+3)(n-2) = 0 \implies \mathbf{n \in \{-3, 2\}}$.
+\end{itemize}
+إذن مجموعة الحلول في $\mathbb{Z}$ هي $\mathbf{S = \{-3, -1, 0, 2\}}$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][التآلف الخطي التربيعي والأولية]
+عيّن جميع قيم $n \in \mathbb{Z}$ التي يكون من أجلها $(3n + 2)$ قاسماً للعدد $(5n^2 + 7n + 1)$.
+\begin{solution}
+بما أن $3 \nmid (3n+2)$، فإن $\mathrm{PGCD}(3n+2, 9) = 1$، ومنه الضرب في $9$ يحفظ التكافؤ:
+\begin{align*}
+(3n+2) \mid (5n^2+7n+1) &\iff (3n+2) \mid (45n^2+63n+9)
+\end{align*}
+نُظهر القاسم: $(3n+2)(15n+11) = 45n^2 + 63n + 22$، ومنه:
+\[45n^2 + 63n + 9 = (3n+2)(15n+11) - 13\]
+إذن $(3n+2) \mid (-13) \iff 3n+2 \in \{-13, -1, 1, 13\}$:
+\begin{itemize}
+\item $3n+2=-13 \implies \mathbf{n=-5}$؛ \quad $3n+2=-1 \implies \mathbf{n=-1}$.
+\item $3n+2=1$ و $3n+2=13$ لا يعطيان قيماً صحيحة.
+\end{itemize}
+التحقق: عند $n=-5$: $(-13) \mid 91$؛ عند $n=-1$: $(-1) \mid (-1)$. إذن $\mathbf{S = \{-5, -1\}}$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الباقي التربيعي في القسمة الإقليدية]
+ليكن $n \in \mathbb{N}$، نضع $A = n^3 + 2n^2 + 1$ و $B = n^2 + 1$.
+\begin{questions}
+\item أثبت أن $A = (n + 1)B + (n^2 - n)$، ثم برهن أن هذه الكتابة هي القسمة الإقليدية لـ $A$ على $B$ \textbf{لكل $n \in \mathbb{N}$}.
+\item استنتج قيم $n \in \mathbb{N}$ التي يكون فيها $B \mid A$، ثم التي يكون فيها باقي قسمة $A$ على $B$ يساوي $12$.
+\end{questions}
+\begin{solution}
+\textbf{1.} $(n+1)(n^2+1)+(n^2-n) = (n^3+n^2+n+1)+n^2-n = n^3+2n^2+1 = A$.
+نتحقق من شرط الباقي $0 \le n^2 - n < n^2 + 1$:
+\begin{itemize}
+\item $n^2 - n = n(n-1) \ge 0$ لكل $n \in \mathbb{N}$ (لأن $n=0 \to 0$ و $n \ge 1 \to \ge 0$).
+\item $(n^2+1)-(n^2-n) = n+1 > 0$ لكل $n \in \mathbb{N}$.
+\end{itemize}
+إذن $q = n+1$ و $r = n^2-n$ لجميع قيم $n \in \mathbb{N}$ دون أي حالة استثنائية!\\
+\textbf{2.} $B \mid A \iff n^2-n=0 \iff \mathbf{n \in \{0, 1\}}$.
+أما $r = 12 \iff n^2 - n - 12 = 0 \iff (n-4)(n+3)=0 \implies \mathbf{n = 4}$ (التحقق: $97 = 17 \times 5 + 12$).
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][التحليل الديوفانتي إلى جداء قواسم]
+\begin{questions}
+\item حل في $\mathbb{Z}^2$ المعادلة: $xy - 2x - 3y = 11$.
+\item حل في $\mathbb{N}^2$ المعادلة: $x^2 - 4y^2 + 2x + 4y = 15$.
+\end{questions}
+\begin{solution}
+\textbf{1.} نُخرج العوامل بإضافة $6$ للطرفين:
+\[x(y-2) - 3(y-2) = 11 + 6 \iff \mathbf{(x - 3)(y - 2) = 17}\]
+بما أن $17$ أولي، ندرس أزواج قواسمه الأربعة في $\mathbb{Z}^2$:
+$(1,17), (17,1), (-1,-17), (-17,-1)$ فنجد:
+\[\mathbf{S_1 = \{(4,19),\; (20,3),\; (2,-15),\; (-14,1)\}}\]
+\textbf{2.} نُكمل المربعين: $(x^2+2x+1) - (4y^2-4y+1) = 15$:
+\[(x+1)^2 - (2y-1)^2 = 15 \iff \mathbf{(x+2y)(x-2y+2) = 15}\]
+في $\mathbb{N}^2$ لدينا $x+2y > 0$، ومنه $x-2y+2 > 0$. نضع $d_1 = x+2y$ و $d_2 = x-2y+2$؛ بالجمع والطرح:
+$2x+2 = d_1+d_2$ و $4y = d_1 - d_2 + 2$. نختبر قواسم $15$ الموجبة:
+\begin{itemize}
+\item $(1,15) \implies 4y=-12$ (مرفوض).
+\item $(3,5) \implies 4y=0,\; 2x+2=8 \implies \mathbf{(3, 0)}$.
+\item $(5,3) \implies 4y=4,\; 2x+2=8 \implies \mathbf{(3, 1)}$.
+\item $(15,1) \implies 4y=16,\; 2x+2=16 \implies \mathbf{(7, 4)}$.
+\end{itemize}
+إذن $\mathbf{S_2 = \{(3, 0),\; (3, 1),\; (7, 4)\}}$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][قابلية القسمة على 30 ثم على 240]
+ليكن $n \in \mathbb{Z}$. نضع $E = n^5 - n$.
+\begin{questions}
+\item حلّل $E$، ثم أثبت أن $30 \mid E$ لكل $n \in \mathbb{Z}$ واستنتج أن لـ $n^5$ و $n$ نفس رقم الآحاد دوماً.
+\item أثبت أنه إذا كان $n$ \textbf{فردياً}، فإن $\mathbf{240 \mid E}$.
+\end{questions}
+\begin{solution}
+\textbf{1.} $E = n(n^4-1) = n(n-1)(n+1)(n^2+1)$.
+\begin{itemize}
+\item $(n-1)n(n+1)$ جداء 3 أعداد متتالية $\implies \mathbf{6 \mid E}$.
+\item نكتب $n^2+1 = (n^2-4)+5$ فنجد:
+\[E = (n-2)(n-1)n(n+1)(n+2) + 5n(n-1)(n+1)\]
+الحد الأول جداء 5 أعداد متتالية (مضاعف لـ 5) والثاني مضاعف لـ 5 $\implies \mathbf{5 \mid E}$.
+\end{itemize}
+بما أن $\mathrm{PGCD}(6, 5)=1$، فإن $\mathbf{30 \mid E}$. ولأن $10 \mid 30$، فإن $n^5 \equiv n\,[10]$ (نفس رقم الآحاد).\\
+\textbf{2.} إذا كان $n = 2k+1$ فردياً: $(n-1)(n+1) = 2k(2k+2) = 4k(k+1)$ يقبل القسمة على $8$ (لأن $k(k+1)$ زوجي). كما أن $n^2+1 = 4k^2+4k+2$ زوجي (يقبل القسمة على $2$). إذن $\mathbf{16 \mid E}$.
+وبما أن $16, 3, 5$ أولية مثنى مثنى، فإن $16 \times 3 \times 5 = \mathbf{240 \mid E}$.
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

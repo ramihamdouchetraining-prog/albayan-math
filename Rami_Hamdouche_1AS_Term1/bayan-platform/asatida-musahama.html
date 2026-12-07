@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شارك موضوعك — فضاء الأساتذة | منصة البيان</title>
+<meta name="description" content="شارك فروضك واختباراتك وسلاسلك في الرياضيات بأي صنف LaTeX وأي محرّك: نتحقق من التصريف وننشرها مجاناً باسمك في مكتبة البيان.">
+<link rel="canonical" href="https://albayan-math.vercel.app/asatida-musahama.html">
+<meta property="og:title" content="شارك موضوعك في مكتبة البيان — بأي صنف LaTeX">
+<meta property="og:description" content="اكتب كما تحب: article أو exam أو صنفك الخاص، pdfLaTeX أو XeLaTeX أو LuaLaTeX. نحن نتكفّل بالباقي.">
+<meta property="og:image" content="https://albayan-math.vercel.app/img/og-home.jpg">
+<meta name="theme-color" content="#0B2545">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/asatida.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="asatida.html"><span class="logo"><svg class="mk" viewBox="8 18 84 72" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M50 64 C40 54 28 50 14 52 L14 30 C28 28 40 32 50 42"/><path d="M50 64 C60 54 72 50 86 52 L86 30 C72 28 60 32 50 42"/></g><circle class="dot" cx="50" cy="80" r="6.5"/></svg></span><span><b>البيان</b><small>شارك موضوعك</small></span></a>
+  <a class="iconbtn" href="asatida.html" title="المكتبة" aria-label="العودة إلى المكتبة">📚</a>
+  <button class="iconbtn" data-theme-toggle aria-label="الوضع الداكن">🌙</button>
+</header>
+
+<main class="ax">
+  <section class="hero ax-hero">
+    <p class="kicker">فضاء الأساتذة — المساهمة التطوعية</p>
+    <h1>شارك موضوعك كما كتبته</h1>
+    <p class="lead">لا نطلب منك تغيير طريقتك: <b>أي صنف</b> (article، exam، صنف مؤسستك أو صنفك الخاص)،
+      <b>أي محرّك</b> (pdfLaTeX، XeLaTeX، LuaLaTeX)، صور ومجلدات وحزم خاصة.
+      أسقط ملفاتك هنا، نتعرّف عليها آلياً، تملأ بطاقة قصيرة، ثم تصل إلينا. نتحقق من التصريف ونراجعها، وتُنشر مجاناً <b>باسمك</b>.</p>
+  </section>
+
+  <!-- ======================= 1. الملفات ======================= -->
+  <h2 class="sec">الخطوة 1 — ملفاتك</h2>
+  <div class="panel">
+    <label class="ms-drop" id="ms-drop">
+      <input type="file" id="ms-files" multiple accept=".zip,.tex,.ltx,.cls,.sty,.bib,.bst,.def,.cfg,.png,.jpg,.jpeg,.pdf,.eps,.tikz,.pgf,.dat,.csv,.txt,.ttf,.otf">
+      <b>أسقط هنا ملفات الموضوع أو ملف ZIP</b>
+      <span>أو اضغط للاختيار — يمكنك أيضاً اختيار <a href="#" id="ms-pick-dir">مجلد كامل</a></span>
+      <small>.tex · .cls · .sty · صور · .bib · خطوط — حتى 20 م.ب. لا شيء يُرسل قبل أن تضغط «إرسال».</small>
+    </label>
+    <input type="file" id="ms-dir" webkitdirectory hidden>
+    <ul class="ms-tree" id="ms-tree"></ul>
+  </div>
+
+  <!-- ======================= 2. ما فهمناه ======================= -->
+  <section id="ms-step2" hidden>
+    <h2 class="sec">الخطوة 2 — ما فهمناه من ملفاتك <small>(صحّح إن أخطأنا)</small></h2>
+    <div class="panel ms-grid">
+      <label>الملف الرئيسي (الموضوع)<select id="ms-main"></select></label>
+      <label>المحرّك<select id="ms-engine">
+        <option value="pdflatex">pdfLaTeX</option><option value="xelatex">XeLaTeX</option><option value="lualatex">LuaLaTeX</option>
+      </select></label>
+      <label>التصحيح<select id="ms-corr-mode">
+        <option value="none">لا يوجد تصحيح</option>
+        <option value="file">ملف تصحيح منفصل</option>
+        <option value="toggle">مفتاح يُظهر الحلول في الملف نفسه</option>
+      </select></label>
+      <label id="ms-corr-file-l">ملف التصحيح<select id="ms-corr-file"></select></label>
+      <label id="ms-corr-toggle-l" class="ms-wide">سطر التفعيل (يُكتب قبل الملف الرئيسي)
+        <input id="ms-corr-toggle" dir="ltr" placeholder="\PassOptionsToClass{answers}{exam}"></label>
+      <p class="ms-wide ms-class" id="ms-class"></p>
+      <ul class="ms-checks ms-wide" id="ms-checks"></ul>
+    </div>
+
+    <!-- ======================= 3. البطاقة ======================= -->
+    <h2 class="sec">الخطوة 3 — بطاقة الموضوع</h2>
+    <form class="panel ms-grid" id="ms-form" autocomplete="on">
+      <label class="ms-wide">العنوان *<input name="title" required maxlength="120" placeholder="اختبار الفصل الأول — المتتاليات والدالة الأسية"></label>
+      <label>المستوى *<select name="level" required>
+        <option value="4AM">الرابعة متوسط</option><option value="1AS">الأولى ثانوي</option>
+        <option value="2AS">الثانية ثانوي</option><option value="3AS" selected>الثالثة ثانوي</option></select></label>
+      <label>النوع *<select name="type" required>
+        <option>فرض</option><option selected>اختبار</option><option>امتحان تجريبي</option><option>سلسلة تمارين</option>
+        <option>ملخص درس</option><option>كتيّب</option><option>بحث</option></select></label>
+      <label>الشعبة<input name="stream" list="ms-streams" placeholder="علوم تجريبية / رياضيات"></label>
+      <label>الفصل<select name="term"><option value="1">الأول</option><option value="2">الثاني</option><option value="3">الثالث</option></select></label>
+      <label>المدة<input name="duration" placeholder="ساعتان"></label>
+      <label>اللغة<select name="lang"><option value="ar">العربية</option><option value="fr">الفرنسية</option></select></label>
+      <label class="ms-wide">المحاور (افصل بفاصلة)<input name="chapters" placeholder="المتتاليات، الدالة الأسية"></label>
+      <label class="ms-wide">كلمة عن الموضوع<textarea name="summary" rows="2" maxlength="400" placeholder="ما الذي يميّزه؟ لمن يصلح؟"></textarea></label>
+      <fieldset class="ms-wide ms-author">
+        <legend>صاحب الموضوع (يُنشر الاسم والمؤسسة والولاية)</legend>
+        <label>الاسم كما تحب أن يظهر *<input name="name" required maxlength="60"></label>
+        <label>المؤسسة<input name="school" maxlength="80"></label>
+        <label>الولاية<input name="wilaya" list="ms-wilayas" maxlength="30"></label>
+        <label>وسيلة تواصل <small>(اختيارية، للمراجِع فقط، لا تُنشر)</small><input name="contact" maxlength="80" dir="ltr"></label>
+      </fieldset>
+      <label>رخصة النشر<select name="license">
+        <option value="CC BY-NC-SA 4.0">نسب المصنَّف، غير تجاري، المشاركة بالمثل (مستحسن)</option>
+        <option value="CC BY 4.0">نسب المصنَّف فقط</option></select></label>
+      <label class="ms-consent ms-wide"><input type="checkbox" name="consent" required>
+        أنا صاحب هذا العمل (أو لي حق نشره)، وأوافق على نشره مجاناً باسمي في مكتبة البيان بعد المراجعة، وفق <a href="license.html#s2" target="_blank" rel="noopener">شروط الترخيص</a> و<a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>.</label>
+      <datalist id="ms-streams">
+        <option value="التعليم المتوسط"><option value="جذع مشترك علوم وتكنولوجيا"><option value="جذع مشترك آداب">
+        <option value="علوم تجريبية"><option value="رياضيات"><option value="تقني رياضي"><option value="تسيير واقتصاد">
+        <option value="آداب وفلسفة / لغات أجنبية"><option value="كل الشعب">
+      </datalist>
+      <datalist id="ms-wilayas"></datalist>
+    </form>
+
+    <!-- ======================= 4. الإرسال ======================= -->
+    <h2 class="sec">الخطوة 4 — الإرسال</h2>
+    <div class="panel">
+      <div class="ms-actions">
+        <button class="btn gold" id="ms-send" type="button">📮 أرسل إلى المكتبة</button>
+        <button class="btn teal" id="ms-overleaf" type="button" title="يفتح نسخة من ملفاتك النصية في Overleaf لتجربة التصريف">جرّب التصريف في Overleaf</button>
+        <button class="btn" id="ms-download" type="button">تحميل الحزمة (ZIP)</button>
+      </div>
+      <p class="ms-status" id="ms-status" role="status" aria-live="polite"></p>
+      <form id="ms-ol-form" action="https://www.overleaf.com/docs" method="post" target="_blank" hidden></form>
+    </div>
+  </section>
+
+  <h2 class="sec">كيف تُعالَج مساهمتك؟</h2>
+  <div class="panel">
+    <ol class="ax-steps">
+      <li><b>الاستقبال</b>: تُحفظ حزمتك في صندوق خاص لا يطّلع عليه إلا المشرفون.</li>
+      <li><b>التصريف الآلي</b> بالمحرّك الذي كتبتَ به (TeX Live 2026، دون تنفيذ أي أوامر نظام)، مع التحقق من الحروف والصفحات.</li>
+      <li><b>المراجعة</b>: قراءة رياضية للموضوع. إن احتاج تعديلاً بسيطاً نتواصل معك إن تركت وسيلة تواصل.</li>
+      <li><b>النشر</b>: معاينة، ZIP بملفاتك كما هي، زر Overleaf بمحرّكك، واسمك على البطاقة.</li>
+    </ol>
+    <p class="small muted">تبقى مساهمتك ملكاً لك، ويمكنك طلب سحبها أو تصحيح بياناتها في أي وقت من <a href="contact.html?topic=rights">صفحة الاتصال</a>. التفاصيل في <a href="license.html">الحقوق والترخيص</a>.</p>
+    <p class="small muted">تفضّل صنفاً جاهزاً؟ الصنف الموحّد <a href="asatida.html#starter"><code>bayan-exam</code></a> اختياري تماماً، وهو مجرد أداة من بين أدوات أخرى.</p>
+  </div>
+  <p class="foot">المكتبة مجانية بالكامل · كل مساهمة تُنشر باسم صاحبها · © الأستاذ رامي حمدوش</p>
+</main>
+
+<script>
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+<script src="js/config.js"></script>
+<script src="js/wilayas.js"></script>
+<script src="js/musahama.js" defer></script>
+<script src="js/share.js" defer></script>
+<script src="js/legalfoot.js" defer></script>
+</body>
+</html>

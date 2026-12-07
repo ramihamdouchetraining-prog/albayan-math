@@ -1,0 +1,159 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[cadre]{bayan-exam}
+
+\etablissement{الديوان الوطني للامتحانات والمسابقات}
+\enseignant{شهادة التعليم المتوسط — موضوع رسمي}
+\anneescolaire{2020/2019}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعتان}
+\titre{شهادة التعليم المتوسط — دورة سبتمبر 2020 — مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{center}\bfseries\large الجزء الأول (12 نقطة)\end{center}
+
+\begin{exercice}[2][الحساب على الكسور والجذور التربيعية]
+إليك العددين $A$ و $B$ حيث:
+\[
+A = \frac{2}{3} + \frac{7}{3} \times \frac{5}{14} \quad\text{و}\quad B = 2\sqrt{112} - 3\sqrt{28} + 3\sqrt{7}
+\]
+\begin{questions}
+  \item اكتب $A$ على شكل كسر غير قابل للاختزال.
+  \item اكتب $B$ على الشكل $a\sqrt{7}$ حيث $a$ عدد صحيح.
+\end{questions}
+\begin{solution}
+  \khatwa{1. كتابة $A$ على شكل كسر غير قابل للاختزال:}
+  $A = \dfrac{2}{3} + \dfrac{7 \times 5}{3 \times 7 \times 2} = \dfrac{2}{3} + \dfrac{5}{6} = \dfrac{4}{6} + \dfrac{5}{6} = \dfrac{9}{6} = \dfrac{3}{2}$. \pts{1.0}\\
+  \khatwa{2. كتابة $B$ على الشكل $a\sqrt{7}$:}
+  $B = 2\sqrt{16 \times 7} - 3\sqrt{4 \times 7} + 3\sqrt{7} = 8\sqrt{7} - 6\sqrt{7} + 3\sqrt{7} = 5\sqrt{7}$ (حيث $a = 5$). \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][النشر والتحليل وحلّ معادلة جداء معدوم]
+$E$ عبارة جبرية حيث: $E = (3x + 1)^2 - (x - 2)^2$.
+\begin{questions}
+  \item انشر وبسّط العبارة $E$.
+  \item حلّل العبارة $E$ إلى جداء عاملين من الدرجة الأولى.
+  \item حلّ المعادلة: $(4x - 1)(2x + 3) = 0$.
+\end{questions}
+\begin{solution}
+  \khatwa{1. نشر وتبسيط العبارة $E$:}
+  $E = (9x^2 + 6x + 1) - (x^2 - 4x + 4) = 9x^2 + 6x + 1 - x^2 + 4x - 4 = 8x^2 + 10x - 3$. \pts{1.0}\\
+  \khatwa{2. تحليل العبارة $E$:}
+  $E = \big[(3x + 1) - (x - 2)\big]\big[(3x + 1) + (x - 2)\big] = (3x + 1 - x + 2)(3x + 1 + x - 2) = (2x + 3)(4x - 1)$. \pts{1.0}\\
+  \khatwa{3. حلّ معادلة الجداء المعدوم:}
+  إمّا $4x - 1 = 0 \implies x = \dfrac{1}{4}$، أو $2x + 3 = 0 \implies x = -\dfrac{3}{2}$.\\
+  للمعادلة حلّان هما: $\dfrac{1}{4}$ و $-\dfrac{3}{2}$. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][الدائرة المحيطة والنسب المثلثية وطالس]
+\cotecote{0.62}{%
+الشكل المقابل غير مرسوم بالأبعاد الحقيقية.\\
+$(C)$ دائرة مركزها النقطة $O$ وقطرها $[AB]$ حيث: $AB = 10\,\mathrm{cm}$. $M$ نقطة من $(C)$ حيث: $BM = 6\,\mathrm{cm}$.
+\begin{questions}
+  \item بيّن نوع المثلث $MBA$ ثمّ احسب الطول $AM$.
+  \item احسب قيس الزاوية $\widehat{MBA}$ ثمّ أعطِ مدوّر النتيجة إلى الوحدة بالدرجة.
+  \item $E$ نقطة من $[BM]$ حيث $BE = 4{,}2\,\mathrm{cm}$. المستقيم الذي يشمل $E$ ويعامد $(BM)$ يقطع $[AB]$ في النقطة $F$. احسب الطول $BF$.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.80,line cap=round,line join=round]
+  \coordinate (O) at (0,0);
+  \coordinate (B) at (-1.75,0);
+  \coordinate (A) at (1.75,0);
+  \coordinate (M) at (-0.49,1.68);
+  \coordinate (E) at ($(B)!0.7!(M)$);
+  \coordinate (F) at ($(B)!0.7!(A)$);
+  \draw[bxmain,thick] (O) circle (1.75);
+  \draw[bxmain,thick] (B)--(A)--(M)--cycle;
+  \draw[bxsol,thick] ($(F)!1.42!(E)$)--($(E)!1.85!(F)$);
+  \rRight{B}{E}{F}
+  \fill[bxmain] (O) circle (1.6pt);
+  \node[below,font=\scriptsize\bfseries,bxmain] at (O) {$O$};
+  \node[left,font=\scriptsize\bfseries,bxmain] at (B) {$B$};
+  \node[right,font=\scriptsize\bfseries,bxmain] at (A) {$A$};
+  \node[above,font=\scriptsize\bfseries,bxmain] at (M) {$M$};
+  \node[left,font=\scriptsize\bfseries,bxsol,fill=white,fill opacity=0.85,text opacity=1,inner sep=0.8pt] at ($(E)+(-0.08,-0.02)$) {$E$};
+  \node[below,font=\scriptsize\bfseries,bxsol] at (F) {$F$};
+  \node[left,font=\scriptsize\bfseries,bxmain] at (-1.62,0.72) {$(C)$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  \khatwa{1. نوع المثلث $MBA$ وحساب $AM$:}
+  رؤوس المثلث $MBA$ تنتمي إلى الدائرة $(C)$ التي قطرها $[AB]$، إذن المثلث $MBA$ قائم في $M$. \pts{0.5}\\
+  بتطبيق خاصية فيثاغورس: $AM^2 = AB^2 - BM^2 = 10^2 - 6^2 = 64 \implies AM = 8\,\mathrm{cm}$. \pts{1.0}\\
+  \khatwa{2. حساب قيس الزاوية $\widehat{MBA}$:}
+  في المثلث $MBA$ القائم في $M$: $\cos\widehat{MBA} = \dfrac{BM}{AB} = \dfrac{6}{10} = 0{,}6 \implies \widehat{MBA} \approx 53^\circ$. \pts{0.75}\\
+  \khatwa{3. حساب الطول $BF$:}
+  لدينا $(MA) \perp (MB)$ و $(FE) \perp (MB)$، إذن $(FE) \parallel (MA)$. بتطبيق خاصية طالس في المثلث $ABM$:
+  $\dfrac{BF}{BA} = \dfrac{BE}{BM} \implies \dfrac{BF}{10} = \dfrac{4{,}2}{6} \implies BF = 7\,\mathrm{cm}$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4][الأشعة والمعالم والرباعيات]
+المستوي مزوّد بمعلم متعامد ومتجانس $(O\,;\,\vect{OI},\vect{OJ})$.
+\begin{questions}
+  \item علّم النقط $A(1\,;\,2)$، $B(5\,;\,-2)$ و $C(-1\,;\,-3)$.
+  \item احسب مركّبتَي الشعاع $\vect{BC}$ ثمّ استنتج الطول $BC$.
+  \item احسب إحداثيّتَي النقطة $M$ منتصف القطعة $[AC]$.
+  \item أوجد إحداثيّتَي النقطة $D$ حيث يكون $\vect{BM} = \vect{MD}$ ثمّ استنتج نوع الرباعي $ABCD$.
+\end{questions}
+\begin{solution}
+  \khatwa{1. التعليم في المعلم:}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.38,line cap=round]
+    \rAxes{-6}{6}{-4}{3}
+    \coordinate (A) at (1,2);
+    \coordinate (B) at (5,-2);
+    \coordinate (C) at (-1,-3);
+    \coordinate (D) at (-5,1);
+    \coordinate (M) at (0,-0.5);
+    \draw[bxmain,thick] (A)--(B)--(C)--(D)--cycle;
+    \draw[bxpts,thick] (A)--(C) (B)--(D);
+    \rPt[bxmain]{A}{above}{A}
+    \rPt[bxmain]{B}{below right}{B}
+    \rPt[bxmain]{C}{below}{C}
+    \rPt[bxsol]{D}{above left}{D}
+    \rPt[bxpts]{M}{below left}{M}
+  \end{tikzpicture}
+  \end{figltr}
+  تعليم النقط $A$، $B$، $C$، $D$ على المعلم. \pts{1.0}\\
+  \khatwa{2. مركّبتا $\vect{BC}$ والطول $BC$:}
+  $\vect{BC}\begin{pmatrix} -1 - 5 \\ -3 - (-2) \end{pmatrix} = \begin{pmatrix} -6 \\ -1 \end{pmatrix}$. \pts{0.75}\\
+  $BC = \sqrt{(-6)^2 + (-1)^2} = \sqrt{36 + 1} = \sqrt{37}$. \pts{0.75}\\
+  \khatwa{3. إحداثيّتا $M$ منتصف $[AC]$:}
+  $x_M = \dfrac{1 + (-1)}{2} = 0$ و $y_M = \dfrac{2 + (-3)}{2} = -0{,}5$؛ إذن $M(0\,;\,-0{,}5)$. \pts{0.5}\\
+  \khatwa{4. إحداثيّتا $D$ ونوع الرباعي $ABCD$:}
+  $\vect{BM} = \begin{pmatrix} -5 \\ 1{,}5 \end{pmatrix} = \vect{MD}\begin{pmatrix} x_D - 0 \\ y_D + 0{,}5 \end{pmatrix} \implies x_D = -5$ و $y_D = 1$؛ إذن $D(-5\,;\,1)$. \pts{0.75}\\
+  بما أنّ $M$ منتصف $[AC]$ ومنتصف $[BD]$، فالقطران متناصفان؛ إذن الرباعي $ABCD$ متوازي أضلاع. \pts{0.25}
+\end{solution}
+\end{exercice}
+
+\begin{center}\bfseries\large الجزء الثاني: الوضعية الإدماجية (08 نقاط)\end{center}
+
+\begin{exercice}[8][القاسم المشترك الأكبر والمتراجحات]
+يريد عمّي محمود إحاطة قطعة أرض مستطيلة الشكل بُعْداها $60\,\mathrm{m}$ و $42\,\mathrm{m}$ بأشجار من نفس النوع بحيث تكون المسافة متساوية وأكبر ما يمكن بين كلّ شجرتين متتاليتين، على أن يغرس في كلّ ركن شجرة.
+\begin{itemize}[nosep]
+  \item المشتلة التي قصدها عمّي محمود تعرض شجيرات مختلفة، أثمانها من $200\,\mathrm{DA}$ إلى $1000\,\mathrm{DA}$ حسب نوعيّتها (كلّما كانت الشجيرة أفضل كان ثمنها أكبر).
+  \item تكلفة غرس كلّ شجيرة يمثّل $125\%$ من ثمنها المعروض.
+  \item مصاريف النقل $1400\,\mathrm{DA}$ مهما كان عدد الشجيرات.
+  \item مع عمّي محمود $32\,000\,\mathrm{DA}$.
+\end{itemize}
+أعطِ القيمة التي لا يمكن أن يتجاوزها ثمن الشجيرة حتّى يتسنّى لعمّي محمود إحاطة هذه القطعة حسب الشروط المذكورة.
+\begin{solution}
+  \khatwa{1. المسافة بين شجرتين وعدد الأشجار:}
+  نحسب $\PGCD(60\,;\,42)$ بخوارزمية إقليدس: $60 = 42 \times 1 + 18$؛ $42 = 18 \times 2 + 6$؛ $18 = 6 \times 3 + 0$.\\
+  إذن أكبر مسافة بين شجرتين هي $\PGCD(60\,;\,42) = 6\,\mathrm{m}$. \pts{1.5}\\
+  محيط المستطيل: $P = 2 \times (60 + 42) = 204\,\mathrm{m}$، ومنه عدد الشجيرات اللازمة هو $n = \dfrac{204}{6} = 34$ شجرة. \pts{1.5}\\
+  \khatwa{2. القيمة القصوى لثمن الشجيرة الواحدة:}
+  ليكن $x$ ثمن الشجيرة الواحدة بالدينار ($200 \le x \le 1000$). كلفة الشراء والغرس لشجيرة واحدة هي $x + 1{,}25x = 2{,}25x$.\\
+  متراجحة التكلفة الإجمالية: $34(2{,}25x) + 1400 \le 32\,000 \implies 76{,}5x \le 30\,600 \implies x \le 400$. \pts{3.0}\\
+  بما أنّ $200 \le 400 \le 1000$، فالقيمة التي لا يمكن أن يتجاوزها ثمن الشجيرة الواحدة هي $400\,\mathrm{DA}$.\\
+  انسجام الإجابة ($1{,}0$) وتنظيم وتقديم الورقة ($1{,}0$). \pts{2.0}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

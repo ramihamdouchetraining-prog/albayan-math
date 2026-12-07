@@ -1,0 +1,261 @@
+% =====================================================================
+% مكتبة البيان للمواضيع — أرشيف الشهادات
+% بكالوريا 2021، شعبة تقني رياضي: نص الموضوع الرسمي (الديوان الوطني للامتحانات والمسابقات)
+% مرقوناً بـ LaTeX، مع حل مفصّل وسلّم تنقيط من إعداد البيان (ليس التصحيح الرسمي).
+% صرّف بـ XeLaTeX. الحل: صرّف corrige.tex
+% =====================================================================
+\documentclass[bac]{bayan-exam}
+
+\session{2021}
+\niveau{تقني رياضي}
+\duree{04 سا و30 د}
+\titre{اختبار في مادة: الرياضيات}
+
+% ترويسة الموضوع الرسمي (بدل ترويسة «البكالوريا التجريبية» في الصنف)
+\makeatletter
+\def\bx@entete@bac{%
+  {\centering\large\bfseries\bx@republique\par\bx@ministere\par الديوان الوطني للامتحانات والمسابقات\par}\vspace{3pt}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries امتحان بكالوريا التعليم الثانوي}{\bfseries الدورة: \bx@session}
+  \bx@bacline{\bfseries الشعبة: \bx@niveau}{}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries\bx@titre}{\bfseries\bx@lblduree: \bx@duree}
+  \hrule height 1.2pt\vspace{3pt}
+  {\centering\small نص الموضوع الرسمي مرقوناً%
+    \ifbx@sol\ — \textbf{الحل وسلّم التنقيط من إعداد منصة البيان، وليسا التصحيح الرسمي}\fi\par}
+  \vspace{4pt}
+  {\centering\bfseries على المترشح أن يختار أحد الموضوعين الآتيين:\par}\vspace{4pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\bx@titre\ / الشعبة: \bx@niveau\ / بكالوريا \bx@session\fi}
+\makeatother
+
+\begin{document}
+\entete
+
+%% =================================================================== الموضوع الأول
+\sujetbac{الأول}
+
+\begin{exercice}[4]
+المتتالية العددية $(u_n)$ معرّفة بحدّها الأول $u_0$ حيث: $u_0=3$ ومن أجل كل عدد طبيعي $n$ ، $u_{n+1}=\dfrac79u_n+1$.
+\begin{questions}
+  \item أ) برهن بالتراجع أنه من أجل كل عدد طبيعي $n$ ، $u_n<\dfrac92$.\par
+        ب) بيّن أن المتتالية $(u_n)$ متزايدة تماماً ثم استنتج أنها متقاربة.
+  \item المتتالية العددية $(v_n)$ معرّفة على $\N$ بـ: $v_n=\dfrac13u_n-\dfrac32$.\par
+        أ) بيّن أن المتتالية $(v_n)$ هندسية أساسها $\dfrac79$ ثم احسب حدّها الأول.\par
+        ب) اكتب عبارة الحد العام $v_n$ بدلالة $n$.\par
+        جـ) استنتج أنه من أجل كل عدد طبيعي $n$ ، $u_n=-\dfrac32\left(\dfrac79\right)^n+\dfrac92$ ثم احسب $\lim\limits_{n\to+\infty}u_n$.
+  \item احسب بدلالة العدد الطبيعي $n$ المجموع $S_n$ حيث: $S_n=\dfrac13u_0+\dfrac13u_1+\dots+\dfrac13u_n$.
+\end{questions}
+\begin{solution}
+  $u_0=3<\frac92$ ؛ إذا كان $u_n<\frac92$ فإن $u_{n+1}<\frac79\times\frac92+1=\frac92$. \pts{0.5}
+  $u_{n+1}-u_n=1-\dfrac29u_n=\dfrac29\left(\dfrac92-u_n\right)>0$: متزايدة تماماً ومحدودة من الأعلى فهي متقاربة. \pts{0.75}
+  $v_{n+1}=\dfrac7{27}u_n+\dfrac13-\dfrac32=\dfrac79\left(\dfrac13u_n-\dfrac32\right)=\dfrac79v_n$ ، و $v_0=-\dfrac12$. \pts{0.75}
+  $v_n=-\dfrac12\left(\dfrac79\right)^n$ \pts{0.5}
+  $u_n=3\left(v_n+\dfrac32\right)=-\dfrac32\left(\dfrac79\right)^n+\dfrac92$ ، و $\lim u_n=\dfrac92$ لأن $0<\frac79<1$. \pts{0.75}
+  $\dfrac13u_k=v_k+\dfrac32$ ومنه $S_n=\dfrac32(n+1)-\dfrac12\times\dfrac{1-\left(\frac79\right)^{n+1}}{1-\frac79}=\dfrac32(n+1)-\dfrac94\left[1-\left(\dfrac79\right)^{n+1}\right]$ \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+لكلّ سؤال جواب واحد فقط صحيح من بين الأجوبة الثلاثة المقترحة، عيّنه مع التبرير.
+\begin{questions}
+  \item من أجل كل عدد طبيعي $n$ نضع: $a=3n+2$ ، $b=5n+1$ و $d=\PGCD(a;b)$.\par
+        مجموعة القيم الممكنة لـ $d$ هي: \quad أ) $\{1;3\}$ \qquad ب) $\{1;7\}$ \qquad جـ) $\{1;5\}$
+  \item نضع: $A(\alpha)=\ln\left(\e^{3\alpha}+\e^\alpha\right)+\ln\left(\e^{4\alpha}+\e^{2\alpha}\right)+\ln\left(\e^{5\alpha}+\e^{3\alpha}\right)$ ، حيث $\alpha$ عدد حقيقي.\par
+        من أجل كل عدد حقيقي $\alpha$ العبارة المبسطة لـ $A(\alpha)$ هي:\par
+        أ) $6\alpha+\ln\left(\e^{2\alpha}+1\right)$ \qquad ب) $6+3\ln\left(\e^{2\alpha}+1\right)$ \qquad جـ) $6\alpha+3\ln\left(\e^{2\alpha}+1\right)$
+  \item حلّ المعادلة التفاضلية $y'=-2y+4$ الذي يحقق $y(0)=2021$ هو الدالة $h$ المعرّفة على $\R$ بـ:\par
+        أ) $h(x)=2019\e^{-2x}+2$ \qquad ب) $h(x)=2019\e^{2x}+2$ \qquad جـ) $h(x)=2021\e^{-2x}-2$
+  \item المتتالية العددية $(v_n)$ معرّفة من أجل كل عدد طبيعي $n$ بـ: $v_n=\ln(n+2)-\ln(n+1)$.\par
+        من أجل كل عدد طبيعي $n$ ، المجموع $v_0+v_1+\dots+v_n$ يساوي:\par
+        أ) $-\ln(n+1)$ \qquad ب) $\ln(n+2)$ \qquad جـ) $1-\ln(n+1)$
+\end{questions}
+\begin{solution}
+  \textbf{ب)} $5a-3b=7$ ، فـ $d$ يقسم $7$: $d\in\{1;7\}$ (و $d=7$ مثلاً عند $n=4$: $a=14$ ، $b=21$). \pts{1}
+  \textbf{جـ)} كل حدّ يُكتب $\ln\left(\e^{k\alpha}\left(\e^{2\alpha}+1\right)\right)=k\alpha+\ln\left(\e^{2\alpha}+1\right)$ مع $k=1,2,3$: $A(\alpha)=6\alpha+3\ln\left(\e^{2\alpha}+1\right)$. \pts{1}
+  \textbf{أ)} الحلول $y=C\e^{-2x}+2$ ، و $y(0)=C+2=2021$ ومنه $C=2019$. \pts{1}
+  \textbf{ب)} مجموع متداخل: $\sum_{k=0}^{n}\left[\ln(k+2)-\ln(k+1)\right]=\ln(n+2)-\ln1=\ln(n+2)$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5]
+\begin{questions}
+  \item ادرس تبعاً لقيم العدد الطبيعي $n$ بواقي القسمة الإقليدية للعدد $5^n$ على $9$.
+  \item عيّن باقي القسمة الإقليدية للعدد $2021^{1442}$ على $9$.
+  \item بيّن أن العدد $2021^{1442}+1691^{1954}-8$ مضاعف للعدد $9$.
+  \item برهن أنه من أجل كل عدد طبيعي $n$ ، العدد $5^{6n}+2021^{6n+1}+1443$ مضاعف للعدد $9$.
+  \item من أجل كل عدد طبيعي $n$ نضع: $A_n=2021^{1442}+1691^{1954}+5n$.\par
+        عيّن الأعداد الطبيعية $n$ التي من أجلها يكون: $A_n\equiv0\,[9]$.
+\end{questions}
+\begin{solution}
+  $5^0\equiv1$ ، $5^1\equiv5$ ، $5^2\equiv7$ ، $5^3\equiv8$ ، $5^4\equiv4$ ، $5^5\equiv2$ ، $5^6\equiv1\,[9]$: البواقي دورية دورها $6$. \pts{1}
+  $2021\equiv5\,[9]$ و $1442=6\times240+2$: $2021^{1442}\equiv5^2\equiv7\,[9]$ \pts{1}
+  $1691\equiv8\equiv-1\,[9]$ و $1954$ زوجي: $7+1-8=0$ ، فالعدد مضاعف لـ $9$. \pts{1}
+  $5^{6n}\equiv1$ ، $2021^{6n+1}\equiv5^{6n+1}\equiv5$ ، $1443\equiv3\,[9]$: المجموع $\equiv9\equiv0\,[9]$. \pts{1}
+  $A_n\equiv8+5n\,[9]$ ؛ $5n\equiv1\,[9]$ ومنه (بالضرب في $2$) $n\equiv2\,[9]$: $n=9k+2$ ، $k\in\N$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+\textbf{I)} الدالة العددية $g$ معرّفة على المجال $[0;+\infty[$ بـ: $g(x)=x^2-5+\e^{x-1}$.
+\begin{questions}
+  \item بيّن أن الدالة $g$ متزايدة تماماً على $[0;+\infty[$.
+  \item أ) بيّن أن المعادلة $g(x)=0$ تقبل حلاً وحيداً $\alpha$ حيث: $1{,}71<\alpha<1{,}72$.\par
+        ب) استنتج حسب قيم العدد الحقيقي الموجب $x$ إشارة $g(x)$.
+\end{questions}
+\textbf{II)} الدالة العددية $f$ معرّفة على المجال $[0;+\infty[$ بـ: $f(x)=x+1+\left(-x^2-2x+3\right)\e^{1-x}$. $(C)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد المتجانس $\repere$.
+\begin{questions}[resume]
+  \item أ) بيّن أنه من أجل كل عدد حقيقي $x$ من المجال $[0;+\infty[$: $f'(x)=g(x)\e^{1-x}$.\par
+        ب) استنتج أن الدالة $f$ متزايدة تماماً على $[\alpha;+\infty[$ ومتناقصة تماماً على $[0;\alpha]$.\par
+        جـ) بيّن أن: $\lim\limits_{x\to+\infty}f(x)=+\infty$ ثم شكّل جدول تغيّرات الدالة $f$.
+  \item بيّن أن المستقيم $(\Delta)$ ذا المعادلة $y=x+1$ مقارب مائل لـ $(C)$ ثم ادرس وضعية $(C)$ بالنسبة إلى $(\Delta)$.
+  \item بيّن أن $(C)$ يقبل مماساً $(T)$ موازياً لـ $(\Delta)$ في نقطة $A$ يُطلب تعيين فاصلتها (لا يطلب كتابة معادلة $(T)$).
+  \item أ) بيّن أن $(C)$ يقبل نقطة انعطاف وحيدة فاصلتها $\left(1+\sqrt6\right)$.\par
+        ب) ارسم $(\Delta)$ ، $(T)$ و $(C)$. \ (نأخذ: $f(\alpha)\simeq1{,}1$ ، $f\left(\sqrt5\right)\simeq1{,}4$ و $f\left(1+\sqrt6\right)\simeq3{,}1$)
+  \item الدالة العددية $h$ معرّفة على المجال $]-\infty;0]$ بـ: $h(x)=-x+1+\left(-x^2+2x+3\right)\e^{1+x}$ ، و $(C_h)$ تمثيلها البياني في المعلم السابق.\par
+        أ) تحقّق أنه من أجل كل عدد حقيقي $x$ من المجال $]-\infty;0]$: $h(x)=f(-x)$.\par
+        ب) اشرح كيفية رسم $(C_h)$ انطلاقاً من $(C)$ ثم ارسمه.
+\end{questions}
+\begin{solution}
+  $g'(x)=2x+\e^{x-1}>0$ على $[0;+\infty[$. \pts{0.5}
+  $g(0)=-5+\e^{-1}<0$ ، $\lim\limits_{+\infty}g=+\infty$ ، $g(1{,}71)\approx-0{,}04<0$ و $g(1{,}72)\approx0{,}01>0$: حل وحيد $\alpha$. \pts{0.75}
+  $g(x)<0$ على $[0;\alpha[$ و $g(x)>0$ على $]\alpha;+\infty[$. \pts{0.25}
+  $f'(x)=1+\left[(-2x-2)-\left(-x^2-2x+3\right)\right]\e^{1-x}=1+\left(x^2-5\right)\e^{1-x}=\left[\e^{x-1}+x^2-5\right]\e^{1-x}=g(x)\e^{1-x}$ \pts{0.75}
+  إشارة $f'$ هي إشارة $g$. \pts{0.25}
+  $x^2\e^{1-x}\to0$ و $x\e^{1-x}\to0$ ، فـ $\lim\limits_{+\infty}f=+\infty$ ؛ $f(0)=1+3\e\approx9{,}15$ و $f(\alpha)\approx1{,}1$. \pts{0.75}
+  $f(x)-(x+1)=-(x+3)(x-1)\e^{1-x}\xrightarrow[x\to+\infty]{}0$ ؛ $(C)$ فوق $(\Delta)$ على $[0;1[$ ، تحته على $]1;+\infty[$ ، ويقطعه في $(1;2)$. \pts{1}
+  $f'(x)=1\iff x^2-5=0\iff x=\sqrt5$ (لأن $x\ge0$). \pts{0.5}
+  $f''(x)=\left(-x^2+2x+5\right)\e^{1-x}$ ، وجذرها الموجب $1+\sqrt6$ تتغير عنده الإشارة: نقطة انعطاف وحيدة. \pts{0.5}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.45]
+    \bxrepere{-7}{7}{-1}{10}
+    \draw[thick,dashed,bxaccent,domain=-1:7] plot (\x,\x+1) node[right,font=\scriptsize]{$(\Delta)$};
+    \draw[bx curve,domain=0:7,samples=120] plot (\x,{\x+1+(-\x*\x-2*\x+3)*exp(1-\x)});
+    \draw[bx curve,densely dashed,thin,domain=-7:0,samples=120] plot (\x,{-\x+1+(-\x*\x+2*\x+3)*exp(1+\x)});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1}
+  $f(-x)=-x+1+\left(-x^2+2x+3\right)\e^{1+x}=h(x)$ \pts{0.25}
+  $(C_h)$ نظير $(C)$ بالنسبة إلى محور التراتيب (المنحنى المتقطع). \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\finsujetbac{الأول}
+
+%% =================================================================== الموضوع الثاني
+\sujetbac{الثاني}
+
+\begin{exercice}[4]
+نعتبر المعادلة: $13x-9y=1\ \dots(E)$ ، ذات المجهول $(x;y)$ حيث $x$ و $y$ عددان صحيحان.
+\begin{questions}
+  \item أ) تحقّق أنه إذا كانت الثنائية $(x;y)$ حلاً للمعادلة $(E)$ فإن: $x\equiv7\,[9]$.\par
+        ب) استنتج حلول المعادلة $(E)$.
+  \item أ) ادرس تبعاً لقيم العدد الطبيعي $n$ بواقي القسمة الإقليدية للعدد $3^n$ على $5$.\par
+        ب) نضع: $A_n=3^{4n}+3^{4n+1}+3^{4n+2}-3$ حيث $n$ عدد طبيعي. بيّن أنه من أجل كل عدد طبيعي $n$ ، $A_n$ يقبل القسمة على $5$.
+  \item نفرض أن $(x;y)$ حل للمعادلة $(E)$ حيث $x$ و $y$ عددان طبيعيان.\par
+        عيّن قيم العدد الطبيعي $n$ حتى يقبل العدد $n+3^{y-x}+2023^{2022}$ القسمة على $5$.
+\end{questions}
+\begin{solution}
+  $13x-9y=1$ يعطي $4x\equiv1\,[9]$ ، وبالضرب في $7$: $28x\equiv x\equiv7\,[9]$. \pts{0.75}
+  $x=7+9k$ ومنه $9y=13(7+9k)-1=90+117k$ أي $y=10+13k$ ؛ والعكس صحيح: $(x;y)=(7+9k\,;\,10+13k)$ ، $k\in\Z$. \pts{0.75}
+  $3^0\equiv1$ ، $3^1\equiv3$ ، $3^2\equiv4$ ، $3^3\equiv2$ ، $3^4\equiv1\,[5]$: دورية دورها $4$. \pts{0.75}
+  $A_n\equiv1+3+4-3=5\equiv0\,[5]$ \pts{0.5}
+  $x$ و $y$ طبيعيان يقتضي $k\ge0$ ، و $y-x=3+4k$: $3^{y-x}\equiv3^3\equiv2\,[5]$ ؛
+  $2023\equiv3\,[5]$ و $2022=4\times505+2$: $2023^{2022}\equiv4$ ؛ $n+2+4\equiv0\,[5]$ أي $n\equiv4\,[5]$: $n=5m+4$. \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+لكلّ سؤال جواب واحد فقط صحيح من بين الأجوبة الثلاثة المقترحة، عيّنه مع التبرير.
+\begin{center}\small
+\begin{tabular}{|p{0.52\linewidth}|c|c|c|}\hline
+\textbf{السؤال} & \textbf{الإجابة أ)} & \textbf{الإجابة ب)} & \textbf{الإجابة جـ)}\\\hline
+1) الدالة العددية $f$ معرّفة على $\R$ بـ: $f(x)=3x+\dfrac{\e^{2x}-1}{\e^{2x}+1}$ هي دالة: & زوجية & لا زوجية ولا فردية & فردية\\\hline
+2) الدالة العددية $g$ معرّفة على $[0;+\infty[$ بـ: $g(x)=\dfrac{(x-1)\e^x-x+1}{\e^x+1}$ و $(C)$ تمثيلها البياني. تكون $y=x+a$ معادلة للمستقيم المقارب المائل لـ $(C)$ من أجل: & $a=1$ & $a=-1$ & $a=0$\\\hline
+3) العدد الطبيعي $N$ يُكتب $\overline{3745}$ في نظام تعداد أساسه $8$ ويُكتب $\overline{5\alpha15}$ في نظام تعداد أساسه $7$ من أجل: & $\alpha=6$ & $\alpha=5$ & $\alpha=4$\\\hline
+4) $\beta$ عدد حقيقي، تكون الأعداد: $\e^\beta+1$ ، $\e^\beta+2$ ، $2\e^\beta$ بهذا الترتيب حدوداً متتابعة لمتتالية هندسية من أجل $\beta$ يساوي: & $\ln\left(\sqrt5-1\right)$ & $0$ & $\ln\left(1+\sqrt5\right)$\\\hline
+\end{tabular}
+\end{center}
+\begin{solution}
+  \textbf{جـ)} $\dfrac{\e^{-2x}-1}{\e^{-2x}+1}=\dfrac{1-\e^{2x}}{1+\e^{2x}}$ ، ومنه $f(-x)=-f(x)$: فردية. \pts{1}
+  \textbf{ب)} $g(x)=\dfrac{(x-1)\left(\e^x-1\right)}{\e^x+1}$ و $g(x)-(x-1)=\dfrac{-2(x-1)}{\e^x+1}\xrightarrow[x\to+\infty]{}0$: $a=-1$. \pts{1}
+  \textbf{أ)} $N=3\times512+7\times64+4\times8+5=2021$ و $5\times343+49\alpha+7+5=1727+49\alpha$ ، ومنه $49\alpha=294$ و $\alpha=6$. \pts{1}
+  \textbf{جـ)} $\left(\e^\beta+2\right)^2=2\e^\beta\left(\e^\beta+1\right)$ أي $t^2-2t-4=0$ مع $t=\e^\beta>0$: $t=1+\sqrt5$ و $\beta=\ln\left(1+\sqrt5\right)$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5]
+المتتالية $(u_n)$ معرّفة بـ: $u_0=3+\e^{-2}$ ومن أجل كل عدد طبيعي $n$ ، $u_{n+1}=u_n^2-6u_n+12$.
+\begin{questions}
+  \item أ) تحقّق أنه من أجل كل عدد طبيعي $n$ ، $u_{n+1}=\left(u_n-3\right)^2+3$.\par
+        ب) برهن بالتراجع أنه من أجل كل عدد طبيعي $n$ ، $3<u_n<4$.
+  \item أ) ادرس اتجاه تغيّر المتتالية $(u_n)$.\par
+        ب) استنتج أن $(u_n)$ متقاربة.
+  \item المتتالية العددية $(v_n)$ معرّفة على $\N$ بـ: $v_n=\ln\left(u_n-3\right)$.\par
+        أ) بيّن أن المتتالية $(v_n)$ هندسية أساسها $2$ يُطلب حساب حدّها الأول.\par
+        ب) اكتب $v_n$ بدلالة $n$ ثم استنتج أنه من أجل كل عدد طبيعي $n$ ، $u_n=3+\e^{\left(-2^{n+1}\right)}$.\par
+        جـ) احسب $\lim\limits_{n\to+\infty}u_n$.
+  \item نضع من أجل كل عدد طبيعي $n$: $P_n=\left(u_0-3\right)\left(u_1-3\right)\times\dots\times\left(u_n-3\right)$. احسب $P_n$ بدلالة $n$.
+\end{questions}
+\begin{solution}
+  $\left(u_n-3\right)^2+3=u_n^2-6u_n+12=u_{n+1}$ \pts{0.5}
+  $u_0=3+\e^{-2}\in]3;4[$ ؛ إذا كان $3<u_n<4$ فإن $0<\left(u_n-3\right)^2<1$ ومنه $3<u_{n+1}<4$. \pts{0.75}
+  $u_{n+1}-u_n=\left(u_n-3\right)^2-\left(u_n-3\right)=\left(u_n-3\right)\left(u_n-4\right)<0$: متناقصة تماماً. \pts{0.75}
+  متناقصة ومحدودة من الأسفل بـ $3$ فهي متقاربة. \pts{0.25}
+  $v_{n+1}=\ln\left(u_n-3\right)^2=2v_n$ و $v_0=\ln\e^{-2}=-2$. \pts{0.75}
+  $v_n=-2\times2^n=-2^{n+1}$ ، و $u_n-3=\e^{v_n}$: $u_n=3+\e^{-2^{n+1}}$ \pts{0.75}
+  $\lim\left(-2^{n+1}\right)=-\infty$ فـ $\lim u_n=3$. \pts{0.5}
+  $P_n=\e^{v_0+v_1+\dots+v_n}=\e^{-2\left(2^{n+1}-1\right)}=\e^{2-2^{n+2}}$ \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+\textbf{I)} الدالة العددية $g$ معرّفة على المجال $]0;+\infty[$ بـ: $g(x)=2\ln x-1-\dfrac1{x^2}$.
+\begin{questions}
+  \item بيّن أن الدالة $g$ متزايدة تماماً على المجال $]0;+\infty[$.
+  \item أ) بيّن أن المعادلة $g(x)=0$ تقبل حلاً وحيداً $\alpha$ حيث: $1{,}89<\alpha<1{,}90$.\par
+        ب) استنتج حسب قيم العدد الحقيقي الموجب تماماً $x$ إشارة $g(x)$.
+\end{questions}
+\textbf{II)} الدالة العددية $f$ معرّفة على المجال $]0;+\infty[$ بـ: $f(x)=-x-2+\dfrac{3+2\ln x}x$. $(C)$ التمثيل البياني للدالة $f$ في المستوي المنسوب إلى المعلم المتعامد المتجانس $\repere$ (وحدة الطول $2\,\mathrm{cm}$).
+\begin{questions}[resume]
+  \item أ) احسب $\lim\limits_{\substack{x\to0\\x>0}}f(x)$ ثم فسّر النتيجة هندسياً. \quad ب) احسب $\lim\limits_{x\to+\infty}f(x)$.
+  \item أ) بيّن أنه من أجل كل $x$ من $]0;+\infty[$: $f'(x)=\dfrac1{x^2}g\left(\dfrac1x\right)$.\par
+        ب) بيّن أن الدالة $f$ متزايدة تماماً على المجال $\left]0;\frac1\alpha\right]$ و متناقصة تماماً على المجال $\left[\frac1\alpha;+\infty\right[$.\par
+        جـ) شكّل جدول تغيّرات الدالة $f$.
+  \item أ) احسب $\lim\limits_{x\to+\infty}\left[f(x)-(-x-2)\right]$ ثم استنتج أن $(C)$ يقبل مستقيماً مقارباً $(\Delta)$ يُطلب كتابة معادلة له.\par
+        ب) ادرس وضعية المنحنى $(C)$ بالنسبة إلى $(\Delta)$.
+  \item بيّن أن $(C)$ يقبل نقطة انعطاف $A$ فاصلتها $1$ ثم اكتب معادلة لـ $(T)$ مماس $(C)$ عند $A$.
+  \item ارسم $(T)$ ، $(\Delta)$ و $(C)$. \ (نأخذ: $\dfrac1\alpha\simeq0{,}53$ و $f\left(\dfrac1\alpha\right)\simeq0{,}73$)
+  \item الدالة $h$ معرّفة على $\R^*$ بـ: $h(x)=|x|+2-\dfrac{3+\ln\left(x^2\right)}{|x|}$ و $(C_h)$ تمثيلها البياني في المعلم السابق.\par
+        أ) بيّن أن الدالة $h$ زوجية. \quad ب) تحقّق أنه من أجل كل عدد حقيقي $x$ من المجال $]0;+\infty[$: $h(x)=-f(x)$.\par
+        جـ) اشرح كيفية رسم $(C_h)$ انطلاقاً من $(C)$ ثم ارسمه.
+\end{questions}
+\begin{solution}
+  $g'(x)=\dfrac2x+\dfrac2{x^3}>0$ على $]0;+\infty[$. \pts{0.5}
+  $\lim\limits_{0^+}g=-\infty$ ، $\lim\limits_{+\infty}g=+\infty$ ؛ $g(1{,}89)\approx-0{,}007<0$ و $g(1{,}90)\approx0{,}007>0$. \pts{0.5}
+  $g(x)<0$ على $]0;\alpha[$ و $g(x)>0$ على $]\alpha;+\infty[$. \pts{0.25}
+  $3+2\ln x\to-\infty$ و $\dfrac1x\to+\infty$: $\lim\limits_{0^+}f=-\infty$ ، والمستقيم $x=0$ مقارب عمودي. \pts{0.5}
+  $\dfrac{\ln x}x\to0$ فـ $\lim\limits_{+\infty}f=-\infty$. \pts{0.25}
+  $f'(x)=-1+\dfrac{2-3-2\ln x}{x^2}=\dfrac{-x^2-1-2\ln x}{x^2}$ و $\dfrac1{x^2}g\left(\dfrac1x\right)=\dfrac{-2\ln x-1-x^2}{x^2}$ \pts{0.75}
+  $g\left(\frac1x\right)>0\iff\frac1x>\alpha\iff x<\frac1\alpha$: $f$ متزايدة على $\left]0;\frac1\alpha\right]$ ومتناقصة بعدها. \pts{0.75}
+  $f\left(\frac1\alpha\right)\approx0{,}73$ قيمة حدية عظمى. \pts{0.25}
+  $f(x)-(-x-2)=\dfrac{3+2\ln x}x\to0$: $(\Delta):\ y=-x-2$ \pts{0.5}
+  إشارة $3+2\ln x$: $(C)$ تحت $(\Delta)$ على $\left]0;\e^{-\frac32}\right[$ ، فوقه على $\left]\e^{-\frac32};+\infty\right[$ ويقطعه عند $\e^{-\frac32}$. \pts{0.5}
+  $f''(x)=\dfrac{4\ln x}{x^3}$ تنعدم عند $1$ مغيّرة إشارتها؛ $A(1;0)$ و $f'(1)=-2$: $(T):\ y=-2x+2$ \pts{0.75}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.55]
+    \bxrepere{-6}{6}{-9}{2}
+    \draw[thick,dashed,bxaccent,domain=0:6] plot (\x,-\x-2) node[right,font=\scriptsize]{$(\Delta)$};
+    \draw[thick,dashed,domain=0:2.5] plot (\x,-2*\x+2) node[right,font=\scriptsize]{$(T)$};
+    \draw[bx curve,domain=0.13:6,samples=150] plot (\x,{max(-9,-\x-2+(3+2*ln(\x))/\x)});
+    \draw[bx curve,densely dashed,thin,domain=-6:-0.4,samples=120] plot (\x,{min(2,-\x+2-(3+2*ln(-\x))/(-\x))});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{0.5}
+  $|{-x}|=|x|$ و $\ln\left((-x)^2\right)=\ln\left(x^2\right)$: $h(-x)=h(x)$. \pts{0.25}
+  لـ $x>0$: $h(x)=x+2-\dfrac{3+2\ln x}x=-f(x)$ \pts{0.25}
+  على $]0;+\infty[$ نرسم نظير $(C)$ بالنسبة إلى محور الفواصل، ثم نكمل بالتناظر بالنسبة إلى محور التراتيب. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\finsujetbac[]{الثاني}
+\end{document}

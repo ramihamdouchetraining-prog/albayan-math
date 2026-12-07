@@ -1,0 +1,122 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[couleur]{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{1 ج م علوم وتكنولوجيا}
+\duree{ساعة واحدة}
+\titre{الفرض الأول للفصل الثاني في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+%% ===================================================================
+\begin{exercice}[8]
+المستوي منسوب إلى معلم متعامد ومتجانس $\repere$. نعتبر النقط: \quad
+$A(-1;2)$ \ ، \ $B(3;4)$ \ ، \ $C(5;0)$.
+\begin{questions}
+  \item احسب مركبتي كل من الشعاعين $\vect{AB}$ و $\vect{AC}$.
+  \begin{solution}
+    $\vect{AB}\begin{pmatrix}3-(-1)\\4-2\end{pmatrix}=\begin{pmatrix}4\\2\end{pmatrix}$
+    \quad و \quad
+    $\vect{AC}\begin{pmatrix}5-(-1)\\0-2\end{pmatrix}=\begin{pmatrix}6\\-2\end{pmatrix}$ \pts{1}
+  \end{solution}
+  \item هل للشعاعين $\vect{AB}$ و $\vect{AC}$ نفس المنحى؟ ماذا تستنتج بالنسبة إلى النقط $A$ ، $B$ و $C$؟
+  \begin{solution}
+    $\det\left(\vect{AB},\vect{AC}\right)=4\times(-2)-2\times6=-20\neq0$ \pts{1}\\
+    إذن الشعاعان ليس لهما نفس المنحى، والنقط $A$ ، $B$ ، $C$ ليست على استقامة واحدة. \pts{0.5}
+  \end{solution}
+  \item احسب الأطوال $AB$ ، $BC$ و $AC$، ثم استنتج طبيعة المثلث $ABC$.
+  \begin{solution}
+    $AB=\sqrt{4^2+2^2}=\sqrt{20}=2\sqrt5$ \ ؛ \ $\vect{BC}\begin{pmatrix}2\\-4\end{pmatrix}$ ومنه $BC=\sqrt{20}=2\sqrt5$ \ ؛ \ $AC=\sqrt{40}=2\sqrt{10}$ \pts{1.5}\\
+    $AB=BC$ و $AB^2+BC^2=20+20=40=AC^2$، إذن $ABC$ مثلث قائم ومتساوي الساقين في $B$. \pts{1}
+  \end{solution}
+  \item عيّن إحداثيي النقطة $D$ حتى يكون الرباعي $ABCD$ متوازي أضلاع، ثم استنتج طبيعته.
+  \begin{solution}
+    $ABCD$ متوازي أضلاع معناه $\vect{AD}=\vect{BC}$: \ $x_D+1=2$ و $y_D-2=-4$، أي $D(1;-2)$. \pts{1.5}\\
+    متوازي أضلاع فيه زاوية قائمة وضلعان متتاليان متقايسان: $ABCD$ مربع. \pts{0.5}
+  \end{solution}
+  \item عيّن إحداثيي النقطة $I$ مركز الرباعي $ABCD$.
+  \begin{solution}
+    $I$ منتصف القطر $[AC]$: \ $I\left(\dfrac{-1+5}{2};\dfrac{2+0}{2}\right)=I(2;1)$ \pts{1}
+  \end{solution}
+\end{questions}
+\end{exercice}
+
+%% ===================================================================
+\begin{exercice}[6]
+$ABC$ مثلث. نعتبر النقطتين $E$ و $F$ المعرّفتين بـ: \quad
+$\vect{AE}=\dfrac23\vect{AB}$ \quad و \quad $\vect{AF}=\dfrac23\vect{AC}$.
+\begin{questions}
+  \item أنشئ شكلاً مناسباً.
+  \begin{solution}
+    \begin{figltr}
+    \begin{tikzpicture}[scale=0.75]
+      \coordinate[label=left:{\small$A$}] (A) at (0,0);
+      \coordinate[label=below:{\small$B$}] (B) at (6,-0.6);
+      \coordinate[label=above:{\small$C$}] (C) at (3.6,3.6);
+      \draw[thick] (A)--(B)--(C)--cycle;
+      \coordinate[label=below:{\small$E$}] (E) at ($(A)!2/3!(B)$);
+      \coordinate[label=above left:{\small$F$}] (F) at ($(A)!2/3!(C)$);
+      \coordinate[label=right:{\small$I$}] (I) at ($(B)!1/2!(C)$);
+      \coordinate[label=above:{\small$J$}] (J) at ($(E)!1/2!(F)$);
+      \draw[thick,bxmain] (E)--(F);
+      \draw[dashed] (A)--(I);
+      \foreach \p in {E,F,I,J}\fill (\p) circle (1.6pt);
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{1}
+  \end{solution}
+  \item باستعمال علاقة شال، بيّن أن $\vect{EF}=\dfrac23\vect{BC}$. ماذا تستنتج بالنسبة إلى المستقيمين $(EF)$ و $(BC)$؟
+  \begin{solution}
+    $\vect{EF}=\vect{EA}+\vect{AF}=-\dfrac23\vect{AB}+\dfrac23\vect{AC}=\dfrac23\left(\vect{BA}+\vect{AC}\right)=\dfrac23\vect{BC}$ \pts{2}\\
+    الشعاعان $\vect{EF}$ و $\vect{BC}$ مرتبطان خطياً، إذن $(EF)\parallel(BC)$. \pts{0.5}
+  \end{solution}
+  \item لتكن $I$ منتصف $[BC]$ و $J$ منتصف $[EF]$. بيّن أن $\vect{AJ}=\dfrac23\vect{AI}$، ثم استنتج أن النقط $A$ ، $J$ و $I$ على استقامة واحدة.
+  \begin{solution}
+    $\vect{AJ}=\dfrac12\left(\vect{AE}+\vect{AF}\right)=\dfrac12\times\dfrac23\left(\vect{AB}+\vect{AC}\right)=\dfrac23\times\dfrac12\left(\vect{AB}+\vect{AC}\right)=\dfrac23\vect{AI}$ \pts{2}\\
+    للشعاعين $\vect{AJ}$ و $\vect{AI}$ نفس المنحى، إذن $A$ ، $J$ ، $I$ على استقامة واحدة. \pts{0.5}
+  \end{solution}
+\end{questions}
+\end{exercice}
+
+%% ===================================================================
+\begin{exercice}[6]
+$f$ الدالة المعرّفة على $\R$ بـ: \quad $f(x)=x^2-4x+3$.
+\begin{questions}
+  \item بيّن أنه من أجل كل عدد حقيقي $x$: \ $f(x)=(x-2)^2-1$.
+  \begin{solution}
+    $(x-2)^2-1=x^2-4x+4-1=x^2-4x+3=f(x)$ \pts{1.5}
+  \end{solution}
+  \item ادرس اتجاه تغيّر الدالة $f$ على كل من المجالين $]-\infty;2]$ و $[2;+\infty[$، ثم شكّل جدول تغيّراتها.
+  \begin{solution}
+    إذا كان $a<b\leqslant2$ فإن $a-2<b-2\leqslant0$ ومنه $(a-2)^2>(b-2)^2$، أي $f(a)>f(b)$: $f$ متناقصة تماماً على $]-\infty;2]$،
+    وبنفس الطريقة $f$ متزايدة تماماً على $[2;+\infty[$. \pts{1}
+    \begin{figltr}
+    \begin{tikzpicture}[scale=0.8]
+      \tkzTabInit[lgt=1.5,espcl=2.4]{$x$/0.7,$f(x)$/1.4}{$-\infty$,$2$,$+\infty$}
+      \tkzTabVar{+/,-/$-1$,+/}
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{0.5}
+  \end{solution}
+  \item حلّل $f(x)$ إلى جداء عاملين من الدرجة الأولى، ثم حلّ في $\R$ المتراجحة $f(x)<0$.
+  \begin{solution}
+    $f(x)=(x-2)^2-1^2=(x-2-1)(x-2+1)=(x-3)(x-1)$ \pts{1.5}\\
+    \begin{figltr}
+    \begin{tikzpicture}[scale=0.8]
+      \tkzTabInit[lgt=2.2,espcl=2]{$x$/0.6,$x-1$/0.6,$x-3$/0.6,$f(x)$/0.6}{$-\infty$,$1$,$3$,$+\infty$}
+      \tkzTabLine{,-,z,+,t,+,}
+      \tkzTabLine{,-,t,-,z,+,}
+      \tkzTabLine{,+,z,-,z,+,}
+    \end{tikzpicture}
+    \end{figltr}
+    $S=]1;3[$ \pts{1.5}
+  \end{solution}
+\end{questions}
+\end{exercice}
+
+\finsujet
+\end{document}

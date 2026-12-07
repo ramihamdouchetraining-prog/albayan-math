@@ -1,0 +1,200 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[cadre]{bayan-exam}
+
+\etablissement{الديوان الوطني للامتحانات والمسابقات}
+\enseignant{شهادة التعليم المتوسط — موضوع رسمي}
+\anneescolaire{2015/2014}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعتان}
+\titre{شهادة التعليم المتوسط — دورة جوان 2015 — مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{center}\bfseries\large الجزء الأول (12 نقطة)\end{center}
+
+\begin{exercice}[3][القاسم المشترك الأكبر واختزال الكسور]
+\begin{questions}
+  \item احسب القاسم المشترك الأكبر للعددين $696$ و $406$ مع كتابة مراحل الحساب.
+  \item اكتب $\dfrac{696}{406}$ على شكل كسر غير قابل للاختزال.
+  \item احسب العدد $P$ حيث: $P = \dfrac{696}{406} - \dfrac{3}{7} \times \dfrac{5}{2}$.
+\end{questions}
+\begin{solution}
+  \khatwa{1. حساب $\PGCD(696\,;\,406)$:}
+  $696 = 406 \times 1 + 290$ ؛ \ $406 = 290 \times 1 + 116$ ؛ \ $290 = 116 \times 2 + 58$ ؛ \ $116 = 58 \times 2 + 0$. \pts{1.0}\\
+  إذن $\PGCD(696\,;\,406) = 58$. \pts{0.5}\\
+  \khatwa{2. اختزال الكسر:}
+  $\dfrac{696}{406} = \dfrac{696 \div 58}{406 \div 58} = \dfrac{12}{7}$. \pts{0.5}\\
+  \khatwa{3. حساب العدد $P$:}
+  $P = \dfrac{12}{7} - \dfrac{3 \times 5}{7 \times 2} = \dfrac{12}{7} - \dfrac{15}{14} = \dfrac{24}{14} - \dfrac{15}{14} = \dfrac{9}{14}$. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3.5][النشر والتحليل ومعادلة والحساب بالجذور]
+تعطى العبارة: $F = (2x - 3)^2 - 16$.
+\begin{questions}
+  \item تحقّق بالنّشر أنّ: $F = 4x^2 - 12x - 7$.
+  \item حلّل $F$ إلى جداء عاملين من الدرجة الأولى.
+  \item حلّ المعادلة: $(2x - 7)(2x + 1) = 0$.
+  \item احسب $F$ من أجل $x = 1 + \sqrt{2}$ واكتب النتيجة على الشّكل $a + b\sqrt{2}$ حيث $a$ و $b$ عددان نسبيان.
+\end{questions}
+\begin{solution}
+  \khatwa{1. التحقّق بالنّشر:}
+  $F = (2x)^2 - 2(2x)(3) + 3^2 - 16 = 4x^2 - 12x + 9 - 16 = 4x^2 - 12x - 7$. \pts{1.0}\\
+  \khatwa{2. تحليل العبارة $F$:}
+  $F = (2x - 3)^2 - 4^2 = (2x - 3 + 4)(2x - 3 - 4) = (2x + 1)(2x - 7)$. \pts{1.0}\\
+  \khatwa{3. حلّ المعادلة $(2x - 7)(2x + 1) = 0$:}
+  إمّا $2x - 7 = 0 \implies x = \dfrac{7}{2}$، أو $2x + 1 = 0 \implies x = -\dfrac{1}{2}$. \pts{1.0}\\
+  \khatwa{4. حساب $F$ من أجل $x = 1 + \sqrt{2}$:}
+  $F = (3 + 2\sqrt{2})(2\sqrt{2} - 5) = 6\sqrt{2} - 15 + 8 - 10\sqrt{2} = -7 - 4\sqrt{2}$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][الزاوية المحيطية والمركزية والمثلث القائم]
+\cotecote{0.62}{%
+في الشّكل المقابل الأطوال وأقياس الزوايا غير حقيقية.\\
+$(C)$ دائرة مركزها $O$ وقطرها $ST = 9\,\mathrm{cm}$.\\
+$R$ نقطة من هذه الدائرة حيث $\widehat{SOR} = 46^\circ$.
+\begin{questions}
+  \item بيّن أنّ: $\widehat{STR} = 23^\circ$.
+  \item المثلث $SRT$ قائم في $R$، علّل.
+  \item احسب الطول $RS$ بالتّدوير إلى $0{,}01$.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.82,line cap=round]
+  \draw[bxmain,thick] (0,0) circle (1.35);
+  \coordinate (O) at (0,0); \coordinate (S) at (-1.35,0); \coordinate (T) at (1.35,0); \coordinate (R) at (134:1.35);
+  \draw[bxmain,thick] (S)--(T);
+  \draw[bxaccent,thick] (S)--(R)--(T);
+  \draw[bxsol,thick] (O)--(R);
+  \fill (O) circle (1.5pt);
+  \node[left,font=\tiny\bfseries] at (S){$S$}; \node[right,font=\tiny\bfseries] at (T){$T$};
+  \node[above left,font=\tiny\bfseries] at (R){$R$}; \node[below,font=\tiny\bfseries] at (O){$O$};
+  \node[font=\tiny] at (156:0.55){$46^\circ$};
+  \node[left,font=\tiny\bfseries,bxmain] at (-1.35,0.8){$(C)$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  \khatwa{1. إثبات أنّ $\widehat{STR} = 23^\circ$:}
+  الزاوية المحيطية $\widehat{STR}$ والزاوية المركزية $\widehat{SOR}$ تحصران نفس القوس $\wideparen{SR}$، إذن:\\
+  $\widehat{STR} = \dfrac{\widehat{SOR}}{2} = \dfrac{46^\circ}{2} = 23^\circ$. \pts{1.25}\\
+  \khatwa{2. تعليل أنّ المثلث $SRT$ قائم في $R$:}
+  المثلث $SRT$ مرسوم داخل الدائرة $(C)$ وأحد أضلاعه $[ST]$ قطرٌ لها؛ إذن المثلث $SRT$ قائم في $R$. \pts{0.5}\\
+  \khatwa{3. حساب الطول $RS$:}
+  في المثلث القائم $SRT$: $\sin\widehat{STR} = \dfrac{RS}{ST} \implies RS = 9 \times \sin 23^\circ \approx 9 \times 0{,}3907 \approx 3{,}52\,\mathrm{cm}$. \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[2.5][عكس خاصية طالس وخاصية فيثاغورس]
+\cotecote{0.6}{%
+الشكل المقابل مرسوم بأطوال غير حقيقية.\\
+$ABCD$ رباعي قطراه متعامدان ومتقاطعان في $O$ حيث:
+$OA = 12\,\mathrm{cm}$، $OB = 18\,\mathrm{cm}$، $OC = 5\,\mathrm{cm}$، $OD = 7{,}5\,\mathrm{cm}$.
+\begin{questions}
+  \item برهن أنّ المستقيمين $(AB)$ و $(CD)$ متوازيان.
+  \item احسب الطول $AB$.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.82,line cap=round]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (-1.152,-1.536);
+  \coordinate (C) at (0.48,0.64);
+  \coordinate (B) at (2.304,-1.728);
+  \coordinate (D) at (-0.96,0.72);
+  \draw[bxmain,thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[bxsol,thick] (A)--(C) (B)--(D);
+  \rRight{A}{O}{B}
+  \node[below left,font=\footnotesize\bfseries] at (A) {$A$};
+  \node[below right,font=\footnotesize\bfseries] at (B) {$B$};
+  \node[above right,font=\footnotesize\bfseries] at (C) {$C$};
+  \node[above left,font=\footnotesize\bfseries] at (D) {$D$};
+  \node[above,font=\footnotesize\bfseries] at ($(O)+(0,0.08)$) {$O$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  \khatwa{1. البرهان على توازي $(AB)$ و $(CD)$:}
+  نحسب النسبتين: $\dfrac{OA}{OC} = \dfrac{12}{5} = 2{,}4$ و $\dfrac{OB}{OD} = \dfrac{18}{7{,}5} = 2{,}4$.\\
+  لدينا $\dfrac{OA}{OC} = \dfrac{OB}{OD}$، والنقط $A, O, C$ والنقط $B, O, D$ على استقامية وبنفس الترتيب؛ إذن حسب الخاصية العكسية لطالس فإنّ $(AB) \parallel (CD)$. \pts{1.5}\\
+  \khatwa{2. حساب الطول $AB$:}
+  بما أنّ القطرين $[AC]$ و $[BD]$ متعامدان في $O$، فالمثلث $OAB$ قائم في $O$.\\
+  حسب خاصية فيثاغورس: $AB^2 = OA^2 + OB^2 = 12^2 + 18^2 = 144 + 324 = 468 \implies AB = \sqrt{468} = 6\sqrt{13}\,\mathrm{cm} \approx 21{,}6\,\mathrm{cm}$. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{center}\bfseries\large الجزء الثاني: الوضعية الإدماجية (08 نقاط)\end{center}
+
+\begin{exercice}[8][المعادلات والدوال: قطعة أرض عمّي أحمد]
+\textbf{I)} لعمّي أحمد قطعة أرض مستطيلة الشّكل مساحتها $1000\,\mathrm{m}^2$، عرضها خُمْسا $\left(\dfrac{2}{5}\right)$ طولها. أوجد بُعْدَي هذه القطعة.\\
+\cotecote{0.6}{%
+\textbf{II)} تنازل عمّي أحمد لأخيه عن جزء من هذه القطعة مساحته $100\,\mathrm{m}^2$ وخصّص الجزء الباقي منها لاستغلاله مشتلة للورود والأشجار، لهذا الغرض قسّم هذا الجزء عشوائياً إلى قطعتين كما هو موضّح في الشّكل المقابل.\\
+نضع: $DM = x$ ($M$ نقطة من $[DC]$ مع $0 \le x \le 50$). لتكن $f(x)$ مساحة المثلث $BCM$ و $g(x)$ مساحة القطعة $ABMD$.}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.092,line cap=round,line join=round]
+  \coordinate (A) at (0,20);
+  \coordinate (B) at (40,20);
+  \coordinate (C) at (50,0);
+  \coordinate (D) at (0,0);
+  \coordinate (M) at (12,0);
+  \fill[bxsol!18] (A)--(B)--(M)--(D)--cycle;
+  \fill[bxaccent!20] (B)--(C)--(M)--cycle;
+  \draw[bxmain,line width=1.1pt] (A)--(B)--(C)--(D)--cycle (B)--(M);
+  \rRight{A}{D}{M}
+  \node[above left,font=\scriptsize\bfseries] at (A) {$A$};
+  \node[above right,font=\scriptsize\bfseries] at (B) {$B$};
+  \node[below right,font=\scriptsize\bfseries] at (C) {$C$};
+  \node[below left,font=\scriptsize\bfseries] at (D) {$D$};
+  \node[below,font=\scriptsize\bfseries] at (M) {$M$};
+  \node[font=\scriptsize\bfseries,bxmain] at (16,10) {\RL{الأشجار}};
+  \node[font=\scriptsize\bfseries,bxmain] at (36,6) {\RL{الورود}};
+  \draw[<->,bxpts,thin] (0,23.5) -- (40,23.5) node[midway,above,font=\tiny\bfseries] {$40\,\mathrm{m}$};
+  \draw[<->,bxpts,thin] (-4,0) -- (-4,20) node[midway,left,font=\tiny\bfseries] {$20\,\mathrm{m}$};
+  \draw[<->,bxpts,thin] (0,-4.5) -- (50,-4.5) node[midway,below,font=\tiny\bfseries] {$50\,\mathrm{m}$};
+  \node[below,font=\tiny\bfseries,bxpts] at (6,-0.5) {$x$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{questions}
+  \item \begin{harfs}
+          \item عبّر عن $f(x)$ و $g(x)$ بدلالة $x$.
+          \item ساعِد عمّي أحمد لإيجاد الطول $DM$ حتّى تكون لقطعتي الأرض نفس المساحة.
+        \end{harfs}
+  \item \begin{harfs}
+          \item في المستوي المنسوب إلى معلم متعامد ومتجانس $(O\,;\,\vec{i},\vec{j})$، مثّل بيانياً الدالتين: $f(x) = 500 - 10x$ و $g(x) = 10x + 400$ (نأخذ: $1\,\mathrm{cm}$ على محور الفواصل يمثّل $2\,\mathrm{m}$ ؛ $1\,\mathrm{cm}$ على محور التراتيب يمثّل $50\,\mathrm{m}^2$).
+          \item فسّر بيانياً مساعدتك السّابقة لعمّي أحمد، مع تحديد قيمة المساحة في هذه الحالة.
+        \end{harfs}
+\end{questions}
+\begin{solution}
+  \khatwa{الجزء I: بُعْدا قطعة الأرض:}
+  نفرض الطول $L$، فيكون العرض $\dfrac{2}{5}L$: $L \times \dfrac{2}{5}L = 1000 \implies L^2 = 2500 \implies L = 50\,\mathrm{m}$.\\
+  ومنه العرض: $l = \dfrac{2}{5} \times 50 = 20\,\mathrm{m}$. \pts{2.0}\\
+  \khatwa{الجزء II — 1. أ) التعبير عن $f(x)$ و $g(x)$ بدلالة $x$:}
+  $MC = 50 - x$؛ إذن مساحة المثلث $BCM$: $f(x) = \dfrac{20(50 - x)}{2} = 500 - 10x$.\\
+  مساحة شبه المنحرف $ABMD$: $g(x) = \dfrac{(40 + x) \times 20}{2} = 10x + 400$. \pts{1.5}\\
+  \khatwa{1. ب) إيجاد الطول $DM$:}
+  $f(x) = g(x) \implies 500 - 10x = 10x + 400 \implies 20x = 100 \implies DM = x = 5\,\mathrm{m}$. \pts{1.0}\\
+  \khatwa{2. التمثيل البياني والتفسير البياني:}
+  \begin{figltr}
+  \begin{tikzpicture}
+  \begin{axis}[
+    width=7.0cm,height=4.4cm,
+    axis lines=middle,xlabel={$x\;(\mathrm{m})$},ylabel={$y\;(\mathrm{m}^2)$},
+    xmin=0,xmax=52,ymin=0,ymax=950,
+    xtick={0,5,10,20,30,40,50},ytick={0,200,450,600,800},
+    tick label style={font=\tiny},grid=both,grid style={bxgrid,very thin}
+  ]
+    \addplot[bxmain,line width=1.2pt,domain=0:50]{500-10*x};
+    \addplot[bxsol,line width=1.2pt,domain=0:50]{10*x+400};
+    \draw[bxpts,dashed,thin](axis cs:5,0)|-(axis cs:0,450);
+    \fill[bxpts](axis cs:5,450)circle(2pt);
+    \node[bxmain,font=\tiny\bfseries]at(axis cs:32,250){$f$};
+    \node[bxsol,font=\tiny\bfseries]at(axis cs:34,820){$g$};
+  \end{axis}
+  \end{tikzpicture}
+  \end{figltr}
+  يمثّل حلّ السؤال السابق إحداثيّتَي نقطة تقاطع المستقيمين الممثّلين للدالتين $f$ و $g$، وهي النقطة $(5\,;\,450)$؛ إذن تتساوى المساحتان عند $DM = 5\,\mathrm{m}$ وتكون مساحة كلّ قطعة $450\,\mathrm{m}^2$. \pts{2.0}\\
+  انسجام الإجابة ($1{,}0$) وتنظيم وتقديم الورقة ($0{,}5$). \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

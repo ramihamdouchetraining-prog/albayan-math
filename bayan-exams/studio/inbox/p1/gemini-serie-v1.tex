@@ -1,0 +1,890 @@
+% !TeX program = xelatex
+\documentclass[11pt, a4paper]{article}
+
+% لتفعيل الحلول النموذجية، أزل علامة التعليق من السطر التالي أو مرّر \def\BayanSol{} عند التجميع:
+%\def\BayanSol{}
+
+% ======================================================================
+% 1. الحزم الأساسية (تُحمَّل جميعها قبل polyglossia)
+% ======================================================================
+\usepackage[left=1.5cm, right=2.1cm, top=1.6cm, bottom=1.8cm, headheight=18pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta, decorations.pathreplacing, shadows, positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\usepackage{eso-pic}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+
+% ======================================================================
+% 2. اللغة العربية والخط (وفق العقد التقني لـ XeLaTeX / TeX Live 2026)
+% ======================================================================
+\providecommand\UseMathForPositioningText{}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\setmainfont[Script=Arabic]{Amiri}
+\newfontfamily\arabicfont[Script=Arabic, Scale=1.15]{Amiri}
+\newfontfamily\arabicfontsf[Script=Arabic, Scale=1.08]{Amiri}
+\newfontfamily\arabicfonttt[Script=Arabic, Scale=1.02]{Amiri}
+
+% ======================================================================
+% 3. الهوية البصرية: «مرصد المخطّط المعماريّ» (Architectural Blueprint Atelier)
+%    (جميع الألوان والأوامر المخصّصة تُستعمل حصراً خارج علامتي الاستخراج)
+% ======================================================================
+\definecolor{archnavy}{RGB}{15, 39, 64}      % أزرق بروسيا المعماري
+\definecolor{copper}{RGB}{178, 74, 40}       % نحاسي محروق للتأشيرات الفنية
+\definecolor{verdigris}{RGB}{24, 106, 98}    % أخضر زنجاري للحلول والبرهان
+\definecolor{parchment}{RGB}{250, 248, 242}  % عاجي دافئ لبطاقات المخطط
+\definecolor{blueprintgrid}{RGB}{204, 224, 242}
+\definecolor{slateink}{RGB}{44, 62, 80}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[enumerate]{leftmargin=*, itemsep=3pt, topsep=3pt}
+\setlist[itemize]{leftmargin=*, itemsep=2.5pt, topsep=2pt}
+
+% خلفية ورقة الرسم الهندسي (إطار المخطّط، علامات التثبيت، ومسطرة تدريج جانبية)
+\AddToShipoutPictureBG{%
+    \begin{tikzpicture}[remember picture, overlay]
+        % شبكة خلفية فائقة الخفّة
+        \draw[blueprintgrid, line width=0.35pt, step=0.75cm, opacity=0.45]
+            ([xshift=0.7cm, yshift=0.7cm]current page.south west)
+            grid
+            ([xshift=-0.7cm, yshift=-0.7cm]current page.north east);
+
+        % إطار اللوحة المعمارية المزدوج
+        \draw[archnavy, line width=1.15pt]
+            ([xshift=0.7cm, yshift=0.7cm]current page.south west)
+            rectangle
+            ([xshift=-0.7cm, yshift=-0.7cm]current page.north east);
+        \draw[archnavy!45, line width=0.45pt]
+            ([xshift=0.84cm, yshift=0.84cm]current page.south west)
+            rectangle
+            ([xshift=-0.84cm, yshift=-0.84cm]current page.north east);
+
+        % علامات التوجيه الزاوية (Crosshairs) باللون النحاسي
+        \foreach \corner/\dx/\dy in {
+            north west/1.05/-1.05,
+            north east/-1.05/-1.05,
+            south west/1.05/1.05,
+            south east/-1.05/1.05
+        } {
+            \draw[copper, line width=0.85pt]
+                ([xshift=\dx cm-0.16cm, yshift=\dy cm]current page.\corner) --
+                ([xshift=\dx cm+0.16cm, yshift=\dy cm]current page.\corner);
+            \draw[copper, line width=0.85pt]
+                ([xshift=\dx cm, yshift=\dy cm-0.16cm]current page.\corner) --
+                ([xshift=\dx cm, yshift=\dy cm+0.16cm]current page.\corner);
+        }
+
+        % مسطرة تدريج عمودية أنيقة في الهامش الأيمن
+        \foreach \k in {2,3,...,26} {
+            \draw[archnavy!55, line width=0.45pt]
+                ([xshift=-0.84cm, yshift=-\k cm]current page.north east) --
+                ([xshift=-1.04cm, yshift=-\k cm]current page.north east);
+        }
+        \foreach \k in {5,10,15,20,25} {
+            \draw[copper, line width=0.75pt]
+                ([xshift=-0.84cm, yshift=-\k cm]current page.north east) --
+                ([xshift=-1.22cm, yshift=-\k cm]current page.north east);
+        }
+    \end{tikzpicture}
+}
+
+% التذييل الفني
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{%
+    \small\textcolor{archnavy}{\textbf{مرصد المخطّط المعماريّ — السنة الأولى ثانوي (ج.م.ع.ت) — الدوال المرجعية}}
+    \quad\textcolor{copper}{\textbf{|}}\quad
+    \small\textcolor{archnavy}{\textbf{لوحة \thepage}}%
+}
+
+% بطاقة عرض التمرين (تلتف حول كتلة %%EXO ... %%ENDEXO فقط)
+\newtcolorbox{atelierexo}[4]{%
+    enhanced,
+    colback=parchment,
+    colframe=archnavy,
+    colbacktitle=archnavy,
+    boxrule=1pt,
+    arc=3pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    toptitle=4pt, bottomtitle=4pt,
+    drop shadow={opacity=0.16},
+    before=\par\vspace{0.32cm}\noindent,
+    after=\par\vspace{0.18cm},
+    title={%
+        \textbf{\textcolor{white}{\faIcon{#4}\;\; التمرين #1 : #2}}%
+        \hfill%
+        \colorbox{copper}{\textbf{\footnotesize\textcolor{white}{\; #3 ن \;}}}%
+    }
+}
+
+% شارة بداية ونهاية الحل (انسياب حر عبر الصفحات دون قيود breakable مع bidi)
+\newcommand{\SolHeader}[2]{%
+    \par\vspace{0.18cm}\noindent%
+    \begin{tcolorbox}[enhanced, colback=verdigris!10, colframe=verdigris, boxrule=0.95pt, arc=3pt,
+                      left=8pt, right=8pt, top=4pt, bottom=4pt, before=\par\noindent, after=\par\smallskip]
+        \textbf{\textcolor{verdigris}{\faIcon{compass}\;\; الحلّ المفصّل للتمرين #1 : #2}}
+    \end{tcolorbox}%
+}
+\newcommand{\SolFooter}{%
+    \par\vspace{0.15cm}\noindent%
+    {\color{verdigris!55}\rule{\textwidth}{0.75pt}}%
+    \par\vspace{0.25cm}%
+}
+
+% ======================================================================
+% بداية الوثيقة
+% ======================================================================
+\begin{document}
+
+% ----------------------------------------------------------------------
+% خرطوشة الغلاف المعماري (تتوقف عندها العين في الصفحة الأولى)
+% ----------------------------------------------------------------------
+\begin{tcolorbox}[enhanced, colback=archnavy, colframe=copper, boxrule=1.2pt, arc=4pt,
+                  left=10pt, right=10pt, top=9pt, bottom=9pt, drop shadow={opacity=0.22}]
+    \begin{minipage}[c]{0.72\textwidth}
+        {\footnotesize\textcolor{copper!35!white}{\textbf{دفترُ التمارينِ الأصليّة — السّلسلة الهندسيّة المتحركة (01)}}}\\[4pt]
+        {\Huge\bfseries\textcolor{white}{مرصدُ الدّوالّ المرجعيّة}}\\[5pt]
+        {\normalsize\textcolor{parchment}{قراءة الرسوم الخادعة، الهندسة المتحرّكة، ومفارقات النمذجة الواقعية}}\\[6pt]
+        {\small\textcolor{blueprintgrid}{\faIcon{graduation-cap}\; السنة الأولى ثانوي — جذع مشترك علوم وتكنولوجيا (الجزائر) \quad\textcolor{copper!50!white}{|}\quad \faIcon{layer-group}\; 4 تمارين متدرّجة (20 نقطة)}}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.25\textwidth}
+        \begin{center}
+        \begin{LTR}
+        \begin{tikzpicture}[x=0.68cm, y=0.68cm]
+            % شعار هندسي أصلي يجمع القطع المكافئ والقطع الزائد والوتر
+            \draw[copper!80!white, thick] (0,0) circle (2.0);
+            \draw[white!45!archnavy, dashed] (0,0) circle (1.72);
+            \draw[->, white!80, thin] (-1.55,0) -- (1.6,0);
+            \draw[->, white!80, thin] (0,-1.55) -- (0,1.6);
+            \draw[copper!55!white, very thick, domain=-1.2:1.2, samples=40] plot (\x, {0.9*\x*\x - 0.85});
+            \draw[blueprintgrid, very thick, domain=0.35:1.45, samples=30] plot (\x, {0.42/\x});
+            \draw[blueprintgrid, very thick, domain=-1.45:-0.35, samples=30] plot (\x, {0.42/\x});
+            \filldraw[copper!40!white] (0, -0.85) circle (2.2pt);
+            \node[white, font=\tiny\bfseries] at (0, -2.35) {1AS \textbullet\ ST};
+        \end{tikzpicture}
+        \end{LTR}
+        \end{center}
+    \end{minipage}
+\end{tcolorbox}
+
+\vspace{0.15cm}
+
+% شريط الخريطة الذهنية للتمارين الأربعة
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=1cm, y=1cm]
+    \node[draw=archnavy, thick, fill=parchment, rounded corners=3pt, minimum width=3.75cm, minimum height=1.22cm, align=center] (m1) at (0,0)
+        {\scriptsize\bfseries\textcolor{copper}{\RL{01 • قراءة رسم خادعة}}\\
+         \tiny\textcolor{archnavy}{\RL{دالة تناظرية وانسحاب}}\\
+         \tiny\textcolor{slateink}{\RL{تفنيد ادّعاء + مقارنة دون حساب}}};
+
+    \node[draw=archnavy, thick, fill=parchment, rounded corners=3pt, minimum width=3.75cm, minimum height=1.22cm, align=center] (m2) at (4.15,0)
+        {\scriptsize\bfseries\textcolor{copper}{\RL{02 • وترٌ في نصف دائرة}}\\
+         \tiny\textcolor{archnavy}{\RL{هندسة متحرّكة ودالة الجذر}}\\
+         \tiny\textcolor{slateink}{\RL{نسبة التزايد + تخمين مرفوض}}};
+
+    \node[draw=archnavy, thick, fill=parchment, rounded corners=3pt, minimum width=3.75cm, minimum height=1.22cm, align=center] (m3) at (8.30,0)
+        {\scriptsize\bfseries\textcolor{copper}{\RL{03 • مفارقةُ الذهاب والإياب}}\\
+         \tiny\textcolor{archnavy}{\RL{نمذجة السرعة المتوسطة}}\\
+         \tiny\textcolor{slateink}{\RL{سقفٌ مستحيل بدالة المقلوب}}};
+
+    \node[draw=archnavy, thick, fill=parchment, rounded corners=3pt, minimum width=3.75cm, minimum height=1.22cm, align=center] (m4) at (12.45,0)
+        {\scriptsize\bfseries\textcolor{copper}{\RL{04 • الروبوتان المتقاطعان}}\\
+         \tiny\textcolor{archnavy}{\RL{حركتان بسرعتين مختلفتين}}\\
+         \tiny\textcolor{slateink}{\RL{الشكل النموذجي وتباعد القيم الحدّية}}};
+
+    \draw[->, thick, copper] (m1.east) -- (m2.west);
+    \draw[->, thick, copper] (m2.east) -- (m3.west);
+    \draw[->, thick, copper] (m3.east) -- (m4.west);
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+% ======================================================================
+% التمرين الأول (04 نقاط)
+% ======================================================================
+\begin{atelierexo}{01}{شيفرةُ المنحنى التناظريّ وادّعاءُ ياسين}{04}{search}
+%%EXO points=04 title="شيفرة المنحنى التناظري وادعاء ياسين" idea="قراءة بيان دالة تناظرية منسحبة لتفنيد عبارة مقترحة واستخلاص الدستور بالانسحاب ثم المقارنة دون حساب"
+يمثّل الشكل الموالي في معلم متعامد ومتجانس $(O\,;\vec{i},\vec{j})$ المنحنى $(\mathcal{C}_f)$ لدالة تناظرية $f$ معرّفة على $\mathbb{R}\setminus\{-1\}$، والمستقيم $(\mathcal{D})$ الممثّل للدالة التآلفية $g$.
+
+عُلم أن $(\mathcal{C}_f)$ هو صورة القطع الزائد الممثّل للدالة المرجعية «مقلوب» $h(x)=\dfrac{1}{x}$ بانسحاب شعاعه $\vec{u}$ يَنقل المبدأ $O$ إلى النقطة $\Omega(-1\,;2)$، وأن $(\mathcal{C}_f)$ و$(\mathcal{D})$ يتقاطعان في النقطتين $A(0\,;3)$ و$B(-2\,;1)$.
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=11.8cm, height=6.4cm,
+    axis lines=middle,
+    axis line style={->, thick, black},
+    xlabel={$x$}, ylabel={$y$},
+    xmin=-4.6, xmax=3.6, ymin=-2.3, ymax=6.3,
+    xtick={-4,-3,-2,-1,1,2,3},
+    ytick={-2,-1,1,2,3,4,5,6},
+    grid=both,
+    grid style={gray!28, thin},
+    tick label style={font=\footnotesize},
+    clip=true
+]
+    % المستقيمان المقاربان المتقطعان
+    \draw[dashed, thick, gray] (axis cs:-1,-2.3) -- (axis cs:-1,6.3);
+    \draw[dashed, thick, gray] (axis cs:-4.6,2) -- (axis cs:3.6,2);
+
+    % منحنى الدالة f(x) = 2 + 1/(x+1)
+    \addplot[blue, very thick, domain=-4.6:-1.24, samples=80] {2 + 1/(x+1)};
+    \addplot[blue, very thick, domain=-0.76:3.6, samples=80] {2 + 1/(x+1)};
+
+    % المستقيم (D) للدالة g(x) = x + 3
+    \addplot[orange, very thick, domain=-4.6:3.3, samples=2] {x + 3};
+
+    % شعاع الانسحاب من O إلى Omega
+    \draw[->, red, very thick] (axis cs:0,0) -- (axis cs:-1,2)
+        node[midway, right=2pt, font=\footnotesize\bfseries, red] {$\vec{u}$};
+
+    % النقاط المميزة
+    \filldraw[red] (axis cs:-1,2) circle (2.2pt) node[above left=1pt, font=\footnotesize\bfseries, red] {$\Omega(-1\,;2)$};
+    \filldraw[teal] (axis cs:0,3) circle (2.2pt) node[above left=1pt, font=\footnotesize\bfseries, teal] {$A$};
+    \filldraw[teal] (axis cs:-2,1) circle (2.2pt) node[below right=1pt, font=\footnotesize\bfseries, teal] {$B$};
+
+    % التسميات
+    \node[blue, font=\small\bfseries] at (axis cs:2.4, 2.85) {$(\mathcal{C}_f)$};
+    \node[orange, font=\small\bfseries] at (axis cs:2.1, 5.55) {$(\mathcal{D})$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{enumerate}
+    \item نظر التلميذ ياسين إلى تقاطع الخطّين المتقطّعين في $\Omega(-1\,;2)$ فادّعى أن دستور الدالة $f$ هو $f(x)=\dfrac{2x+1}{x+1}$.\\
+    فنّد ادّعاء ياسين بقراءة بيانية مباشرة (بطريقتين إن أمكنك ذلك).
+    \item استنتج إحداثيتي شعاع الانسحاب $\vec{u}$، ثم اكتب عبارة $f(x)$ على الشكل $\beta+\dfrac{1}{x+\alpha}$ وبيّن أن $f(x)=\dfrac{2x+3}{x+1}$ من أجل كل $x\neq -1$.
+    \item اعتماداً على اتجاه تغيّر الدالة المرجعية «مقلوب»، شكّل جدول تغيّرات الدالة $f$، ثم قارن \textbf{دون إجراء أي حساب} بين كلّ من:
+    \begin{itemize}
+        \item $f\!\left(\dfrac{1}{\sqrt{2}}\right)$ و $f\!\left(\dfrac{1}{\sqrt{3}}\right)$ ؛
+        \item $f(-\sqrt{5})$ و $1$.
+    \end{itemize}
+    \item \begin{enumerate}
+        \item عيّن العبارة الجبرية للدالة التآلفية $g$، ثم حلّ بيانياً المتراجحة $f(x)\ge g(x)$.
+        \item تحقّق جبرياً من الحلّ بإثبات أن $f(x)-g(x)=\dfrac{-x(x+2)}{x+1}$ لكل $x\neq -1$، ثم دراسة إشارة هذا الفرق.
+    \end{enumerate}
+\end{enumerate}
+%%ENDEXO
+\end{atelierexo}
+
+\ifdefined\BayanSol
+\SolHeader{01}{شيفرةُ المنحنى التناظريّ وادّعاءُ ياسين}
+%%SOL
+\begin{enumerate}
+    \item \textbf{تفنيد ادّعاء ياسين بيانياً:}
+    \begin{itemize}
+        \item \textbf{بصورة العدد $0$:} نقرأ من البيان أن $(\mathcal{C}_f)$ يشمل النقطة $A(0\,;3)$، أي $f(0)=3$. في حين تعطي عبارة ياسين عند $x=0$ القيمة $\dfrac{2(0)+1}{0+1}=1\neq 3$. إذن الادّعاء خاطئ.
+        \item \textbf{طريقة ثانية (اتجاه التغيّر):} عبارة ياسين تُكتب $2-\dfrac{1}{x+1}$، وهي دالة متزايدة تماماً على كلّ من $]-\infty\,;-1[$ و$]-1\,;+\infty[$، بينما نلاحظ بيانياً أن $(\mathcal{C}_f)$ متناقص تماماً على كلّ من هذين المجالين.
+    \end{itemize}
+
+    \item \textbf{شعاع الانسحاب وعبارة $f(x)$:}
+    بما أن الانسحاب ينقل $O(0\,;0)$ إلى $\Omega(-1\,;2)$، فإن شعاعه هو $\vec{u}\begin{pmatrix}-1\\2\end{pmatrix}$.
+    منه تكون عبارة الدالة المرفقة بالدالة $h(x)=\dfrac{1}{x}$ هي:
+    $$f(x) = h(x - (-1)) + 2 = \frac{1}{x+1} + 2 = 2 + \frac{1}{x+1}.$$
+    بتوحيد المقامات لكل $x\neq -1$:
+    $$f(x) = \frac{2(x+1)+1}{x+1} = \frac{2x+3}{x+1}.$$
+
+    \item \textbf{جدول تغيّرات $f$ والمقارنة دون حساب:}
+    نعلم أن الدالة $x\mapsto \dfrac{1}{x}$ متناقصة تماماً على $]-\infty\,;0[$ وعلى $]0\,;+\infty[$، وبما أن الانسحاب يحفظ اتجاه التغيّر، فإن $f$ متناقصة تماماً على $]-\infty\,;-1[$ وعلى $]-1\,;+\infty[$.
+
+    \begin{center}
+    \begin{LTR}
+    \begin{tikzpicture}[x=1cm, y=1cm]
+        \draw[thick, black] (0,0) rectangle (10.2, 2.3);
+        \draw[thick, black] (0,1.6) -- (10.2,1.6);
+        \draw[thick, black] (2.2,0) -- (2.2,2.3);
+        % خط القيمة الممنوعة المزدوج
+        \draw[thick, black] (6.14,0) -- (6.14,1.6);
+        \draw[thick, black] (6.26,0) -- (6.26,1.6);
+
+        \node[font=\small\bfseries] at (1.1, 1.95) {$x$};
+        \node[font=\small\bfseries] at (1.1, 0.80) {$f(x)$};
+
+        \node[font=\small] at (2.75, 1.95) {$-\infty$};
+        \node[font=\small\bfseries, red] at (6.2, 1.95) {$-1$};
+        \node[font=\small] at (9.65, 1.95) {$+\infty$};
+
+        \draw[->, very thick, blue] (2.8, 1.32) -- (5.65, 0.28);
+        \draw[->, very thick, blue] (6.75, 1.32) -- (9.6, 0.28);
+    \end{tikzpicture}
+    \end{LTR}
+    \end{center}
+
+    \begin{itemize}
+        \item \textbf{مقارنة $f\!\left(\dfrac{1}{\sqrt{2}}\right)$ و$f\!\left(\dfrac{1}{\sqrt{3}}\right)$:}
+        لدينا $0 < 2 < 3$ والدالة الجذر التربيعي متزايدة تماماً على $[0\,;+\infty[$، إذن $0 < \sqrt{2} < \sqrt{3}$.
+        الدالة مقلوب متناقصة تماماً على $]0\,;+\infty[$، فنجد $0 < \dfrac{1}{\sqrt{3}} < \dfrac{1}{\sqrt{2}}$، ومنه كلا العددين ينتمي إلى المجال $]-1\,;+\infty[$ مع $\dfrac{1}{\sqrt{3}} < \dfrac{1}{\sqrt{2}}$.
+        وبما أن $f$ متناقصة تماماً على $]-1\,;+\infty[$، نستنتج أن:
+        $$f\!\left(\frac{1}{\sqrt{2}}\right) < f\!\left(\frac{1}{\sqrt{3}}\right).$$
+
+        \item \textbf{مقارنة $f(-\sqrt{5})$ و$1$:}
+        نلاحظ من البيان (أو بالتعويض المباشر) أن $1 = f(-2)$.
+        لدينا $4 < 5$، ومنه $2 < \sqrt{5}$، وبالضرب في $-1$ نجد $-\sqrt{5} < -2 < -1$.
+        العددان $-\sqrt{5}$ و$-2$ ينتميان إلى المجال $]-\infty\,;-1[$ حيث $f$ متناقصة تماماً، إذن:
+        $$f(-\sqrt{5}) > f(-2) \quad \text{أي} \quad f(-\sqrt{5}) > 1.$$
+    \end{itemize}
+
+    \item \textbf{عبارة $g$ وحلّ المتراجحة $f(x)\ge g(x)$:}
+    \begin{enumerate}
+        \item المستقيم $(\mathcal{D})$ يشمل $A(0\,;3)$ و$B(-2\,;1)$، إذن معامل توجيهه هو:
+        $$a = \frac{y_A - y_B}{x_A - x_B} = \frac{3 - 1}{0 - (-2)} = 1$$
+        والترتيب إلى المبدأ هو $b = y_A = 3$، ومنه $g(x) = x + 3$.\\
+        \textbf{بيانياً:} حلول المتراجحة $f(x)\ge g(x)$ هي فواصل نقط $(\mathcal{C}_f)$ الواقعة فوق المستقيم $(\mathcal{D})$ أو المنطبقة عليه، فنقرأ:
+        $$S = ]-\infty\,;-2] \cup ]-1\,;0].$$
+
+        \item \textbf{التحقق الجبري:} لكل $x\neq -1$:
+        \begin{align*}
+            f(x) - g(x) &= \left(2 + \frac{1}{x+1}\right) - (x + 3) = \frac{1}{x+1} - (x + 1) \\
+                        &= \frac{1 - (x+1)^2}{x+1} = \frac{(1 - x - 1)(1 + x + 1)}{x+1} = \frac{-x(x+2)}{x+1}.
+        \end{align*}
+        ندرس إشارة العبارة $\dfrac{-x(x+2)}{x+1}$ في جدول الإشارة:
+        \begin{center}
+        \begin{LTR}
+        \begin{tikzpicture}[x=1cm, y=1cm]
+            \draw[thick, black] (0,0) rectangle (11.2, 3.0);
+            \foreach \y in {0.6, 1.2, 1.8, 2.4} { \draw[black!70] (0,\y) -- (11.2,\y); }
+            \draw[thick, black] (2.4,0) -- (2.4,3.0);
+
+            \node[font=\footnotesize\bfseries] at (1.2, 2.7) {$x$};
+            \node[font=\footnotesize\bfseries] at (1.2, 2.1) {$-x$};
+            \node[font=\footnotesize\bfseries] at (1.2, 1.5) {$x+2$};
+            \node[font=\footnotesize\bfseries] at (1.2, 0.9) {$x+1$};
+            \node[font=\footnotesize\bfseries, blue] at (1.2, 0.3) {$f(x)-g(x)$};
+
+            \node[font=\footnotesize] at (2.85, 2.7) {$-\infty$};
+            \node[font=\footnotesize] at (4.8, 2.7) {$-2$};
+            \node[font=\footnotesize\bfseries, red] at (6.8, 2.7) {$-1$};
+            \node[font=\footnotesize] at (8.8, 2.7) {$0$};
+            \node[font=\footnotesize] at (10.75, 2.7) {$+\infty$};
+
+            % الخطوط العمودية والأصفار
+            \draw[gray!60, dashed] (4.8, 0) -- (4.8, 2.4);
+            \draw[gray!60, dashed] (6.8, 0.6) -- (6.8, 2.4);
+            \draw[gray!60, dashed] (8.8, 0) -- (8.8, 2.4);
+            \draw[thick, red] (6.75, 0) -- (6.75, 0.6);
+            \draw[thick, red] (6.85, 0) -- (6.85, 0.6);
+
+            \node[fill=white, inner sep=1pt, font=\footnotesize] at (8.8, 2.1) {$0$};
+            \node[fill=white, inner sep=1pt, font=\footnotesize] at (4.8, 1.5) {$0$};
+            \node[fill=white, inner sep=1pt, font=\footnotesize] at (6.8, 0.9) {$0$};
+            \node[fill=white, inner sep=1pt, font=\footnotesize] at (4.8, 0.3) {$0$};
+            \node[fill=white, inner sep=1pt, font=\footnotesize] at (8.8, 0.3) {$0$};
+
+            % الإشارات
+            \foreach \xx/\s in {3.8/+, 5.8/+, 7.8/+, 9.8/-} { \node[font=\footnotesize] at (\xx, 2.1) {$\s$}; }
+            \foreach \xx/\s in {3.8/-, 5.8/+, 7.8/+, 9.8/+} { \node[font=\footnotesize] at (\xx, 1.5) {$\s$}; }
+            \foreach \xx/\s in {3.8/-, 5.8/-, 7.8/+, 9.8/+} { \node[font=\footnotesize] at (\xx, 0.9) {$\s$}; }
+            \foreach \xx/\s/\c in {3.8/+/teal, 5.8/-/red, 7.8/+/teal, 9.8/-/red} { \node[font=\footnotesize\bfseries, \c] at (\xx, 0.3) {$\s$}; }
+        \end{tikzpicture}
+        \end{LTR}
+        \end{center}
+        ومنه $f(x)-g(x)\ge 0 \iff x \in ]-\infty\,;-2] \cup ]-1\,;0]$، وهو مطابق تماماً للقراءة البيانية.
+    \end{enumerate}
+\end{enumerate}
+%%ENDSOL
+\SolFooter
+\fi
+
+% ======================================================================
+% التمرين الثاني (05 نقاط)
+% ======================================================================
+\newpage
+\begin{atelierexo}{02}{الوترُ المتحرّك في نصف دائرة ولغزُ سرعة النموّ}{05}{drafting-compass}
+%%EXO points=05 title="الوتر المتحرك في نصف دائرة ولغز سرعة النمو" idea="ربط هندسة متحركة في نصف دائرة بدالة الجذر التربيعي وتفنيد حدس هندسي خاطئ عبر نسبة التزايد"
+نعتبر نصف دائرة $(\mathcal{C})$ قطرها $[AB]$ حيث $AB = 9\text{ cm}$. تتحرّك نقطة $H$ على القطعة $[AB]$، ونضع $AH = x$ حيث $x\in [0\,;9]$. العمودي على $(AB)$ في النقطة $H$ يقطع نصف الدائرة $(\mathcal{C})$ في النقطة $M$.
+
+نرمز بـ $f(x)$ إلى طول الوتر $AM$ (بـ $\text{cm}$) من أجل كل $x\in [0\,;9]$.
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=0.95cm, y=0.95cm]
+    % الإحداثيات: A(0,0), B(9,0), المركز O(4.5,0), نضع H عند x=2.5 => MH = sqrt(2.5*6.5) = 4.031
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (9,0);
+    \coordinate (O) at (4.5,0);
+    \coordinate (H) at (2.5,0);
+    \coordinate (M) at (2.5, 4.0311);
+
+    % تظليل خفيف داخل نصف الدائرة والمثلث AHM
+    \fill[blue!6] (A) -- (B) arc (0:180:4.5) -- cycle;
+    \fill[teal!14] (A) -- (H) -- (M) -- cycle;
+
+    % نصف الدائرة والقطر
+    \draw[very thick, black] (B) arc (0:180:4.5);
+    \draw[very thick, black] (A) -- (B);
+
+    % الأوتار والعمود
+    \draw[ultra thick, blue] (A) -- (M);
+    \draw[thick, gray, dashed] (M) -- (B);
+    \draw[very thick, orange] (H) -- (M);
+
+    % علامة الزاوية القائمة في H
+    \draw[orange, thick] (2.5, 0.32) -- (2.82, 0.32) -- (2.82, 0);
+    % علامة الزاوية القائمة في M (بحساب دقيق عبر calc)
+    \coordinate (Ma) at ($(M)!0.32cm!(A)$);
+    \coordinate (Mb) at ($(M)!0.32cm!(B)$);
+    \coordinate (Mc) at ($(Ma)+(Mb)-(M)$);
+    \draw[blue, thick] (Ma) -- (Mc) -- (Mb);
+
+    % سهم حركة النقطة H على [AB]
+    \draw[<->, thick, red] (1.6, -0.35) -- (3.4, -0.35);
+
+    % أقواس الأطوال x و 9-x
+    \draw[decorate, decoration={brace, amplitude=5pt, mirror, raise=18pt}, thick, teal]
+        (0,0) -- (2.5,0) node[midway, below=23pt, font=\small\bfseries, teal] {$x$};
+    \draw[decorate, decoration={brace, amplitude=5pt, mirror, raise=18pt}, thick, gray]
+        (2.5,0) -- (9,0) node[midway, below=23pt, font=\small\bfseries, gray] {$9 - x$};
+
+    % النقاط والتسميات
+    \filldraw[black] (A) circle (2pt) node[below left=2pt, font=\bfseries] {$A$};
+    \filldraw[black] (B) circle (2pt) node[below right=2pt, font=\bfseries] {$B$};
+    \filldraw[black] (O) circle (1.5pt) node[below=2pt, font=\footnotesize] {$O$};
+    \filldraw[red] (H) circle (2.3pt) node[below right=1pt, font=\bfseries, red] {$H$};
+    \filldraw[blue] (M) circle (2.3pt) node[above left=2pt, font=\bfseries, blue] {$M$};
+
+    \node[blue, font=\small\bfseries, rotate=58] at (1.02, 2.15) {$f(x) = AM$};
+    \node[black, font=\small\bfseries] at (7.7, 3.6) {$(\mathcal{C})$};
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{enumerate}
+    \item علّل لماذا المثلث $AMB$ قائم في $M$ (عندما $x\in ]0\,;9[$)، ثم بتطبيق مبرهنة فيثاغورس في المثلثات القائمة $AHM$ و$BHM$ و$AMB$، أثبت أن $AM^2 = 9x$، واستنتج أن $f(x) = 3\sqrt{x}$ لكل $x\in [0\,;9]$.
+    \item ليكن $a$ و$b$ عددين حقيقيين من $[0\,;9]$ حيث $a < b$.
+    \begin{enumerate}
+        \item أثبت أن نسبة التزايد $T(a\,;b) = \dfrac{f(b)-f(a)}{b-a}$ تُكتب على الشكل $T(a\,;b) = \dfrac{3}{\sqrt{b}+\sqrt{a}}$.
+        \item استنتج اتجاه تغيّر الدالة $f$ على $[0\,;9]$ وشكّل جدول تغيّراتها.
+    \end{enumerate}
+    \item قارن \textbf{دون استعمال الآلة الحاسبة} بين طولي الوتر $AM$ الموافقين للموضعين $x_1 = 2\sqrt{3}$ و$x_2 = 3\sqrt{2}$.
+    \item \begin{enumerate}
+        \item تأمّلت تلميذة نصف الدائرة فخمّنت أنّه عندما تتحرّك $H$ بانتظام من $A$ نحو $B$، يزداد طول الوتر $AM$ بسرعة أكبر في الجزء $[4\,;9]$ مقارنة بالجزء $[0\,;1]$.\\
+        احسب نسبة التزايد على $[0\,;1]$ ثم على $[4\,;9]$، وبيّن صحّة هذا التخمين أو خطأه مع التفسير انطلاقاً من عبارة $T(a\,;b)$.
+        \item تحقّق أنّه من أجل كل $x\ge 0$: $\;(\sqrt{x}-1)(\sqrt{x}-2) = x - 3\sqrt{x} + 2$، ثم عيّن جميع مواضع النقطة $H$ على $[AB]$ التي يتحقّق فيها $AM = AH + 2$.
+    \end{enumerate}
+\end{enumerate}
+%%ENDEXO
+\end{atelierexo}
+
+\ifdefined\BayanSol
+\SolHeader{02}{الوترُ المتحرّك في نصف دائرة ولغزُ سرعة النموّ}
+%%SOL
+\begin{enumerate}
+    \item \textbf{إثبات عبارة $f(x) = 3\sqrt{x}$:}
+    من أجل $x\in ]0\,;9[$، تنتمي النقطة $M$ إلى الدائرة التي قطرها $[AB]$ وتختلف عن $A$ و$B$، إذن المثلث $AMB$ قائم في $M$.\\
+    بتطبيق مبرهنة فيثاغورس:
+    \begin{itemize}
+        \item في $\triangle AHM$ القائم في $H$: $\;MH^2 = AM^2 - x^2$.
+        \item في $\triangle BHM$ القائم في $H$: $\;MH^2 = BM^2 - (9-x)^2$.
+        \item في $\triangle AMB$ القائم في $M$: $\;BM^2 = AB^2 - AM^2 = 81 - AM^2$.
+    \end{itemize}
+    نعوّض $BM^2$ في العلاقة الثانية فنجد:
+    $$MH^2 = 81 - AM^2 - (81 - 18x + x^2) = 18x - x^2 - AM^2.$$
+    وبمساواة العبارتين للعدد $MH^2$:
+    $$AM^2 - x^2 = 18x - x^2 - AM^2 \implies 2AM^2 = 18x \implies AM^2 = 9x.$$
+    بما أن $AM \ge 0$، نأخذ الجذر التربيعي فنجد $AM = \sqrt{9x} = 3\sqrt{x}$.\\
+    \textbf{حالتا الطرفين:} عند $x=0$ تنطبق $M$ على $A$ ويكون $AM=0=3\sqrt{0}$؛ وعند $x=9$ تنطبق $M$ على $B$ ويكون $AM=9=3\sqrt{9}$. إذن $f(x) = 3\sqrt{x}$ لكل $x\in [0\,;9]$.
+
+    \item \textbf{نسبة التزايد واتجاه التغيّر:}
+    \begin{enumerate}
+        \item لكل $a, b \in [0\,;9]$ حيث $a < b$:
+        $$T(a\,;b) = \frac{f(b)-f(a)}{b-a} = \frac{3(\sqrt{b}-\sqrt{a})}{(\sqrt{b})^2-(\sqrt{a})^2} = \frac{3(\sqrt{b}-\sqrt{a})}{(\sqrt{b}-\sqrt{a})(\sqrt{b}+\sqrt{a})} = \frac{3}{\sqrt{b}+\sqrt{a}}.$$
+        \item بما أن $0 \le a < b$، فإن $\sqrt{a}\ge 0$ و$\sqrt{b} > 0$، ومنه $\sqrt{b}+\sqrt{a} > 0$، أي $T(a\,;b) > 0$. إذن الدالة $f$ \textbf{متزايدة تماماً} على $[0\,;9]$.
+        \begin{center}
+        \begin{LTR}
+        \begin{tikzpicture}[x=1cm, y=1cm]
+            \draw[thick, black] (0,0) rectangle (8.4, 2.2);
+            \draw[thick, black] (0,1.5) -- (8.4,1.5);
+            \draw[thick, black] (2.0,0) -- (2.0,2.2);
+            \node[font=\small\bfseries] at (1.0, 1.85) {$x$};
+            \node[font=\small\bfseries] at (1.0, 0.75) {$f(x)$};
+            \node[font=\small] at (2.6, 1.85) {$0$};
+            \node[font=\small] at (7.8, 1.85) {$9$};
+            \node[font=\small\bfseries, blue] (v0) at (2.6, 0.35) {$0$};
+            \node[font=\small\bfseries, blue] (v9) at (7.8, 1.15) {$9$};
+            \draw[->, very thick, blue] (v0) -- (v9);
+        \end{tikzpicture}
+        \end{LTR}
+        \end{center}
+    \end{enumerate}
+
+    \item \textbf{المقارنة دون آلة حاسبة:}
+    لدينا $x_1 > 0$ و$x_2 > 0$، وبتربيع كلّ منهما:
+    $$x_1^2 = (2\sqrt{3})^2 = 12 \qquad \text{و} \qquad x_2^2 = (3\sqrt{2})^2 = 18.$$
+    بما أن $0 < 12 < 18 < 81$ والدالة الجذر التربيعي متزايدة تماماً على $[0\,;+\infty[$، نستنتج أن $0 < 2\sqrt{3} < 3\sqrt{2} < 9$.
+    وبما أن $f$ متزايدة تماماً على $[0\,;9]$، فإن:
+    $$f(2\sqrt{3}) < f(3\sqrt{2}).$$
+
+    \item \textbf{تفنيد التخمين وحلّ المعادلة الهندسية:}
+    \begin{enumerate}
+        \item نحسب نسبتي التزايد:
+        $$T(0\,;1) = \frac{f(1)-f(0)}{1-0} = \frac{3 - 0}{1} = 3 \qquad \text{و} \qquad T(4\,;9) = \frac{f(9)-f(4)}{9-4} = \frac{9 - 6}{5} = 0{,}6.$$
+        بما أن $0{,}6 < 3$، فإن \textbf{التخمين خاطئ}: ينمو الوتر $AM$ بخمسة أضعاف السرعة المتوسّطة في $[0\,;1]$ مقارنة بـ $[4\,;9]$. وتُفسّر عبارة $T(a\,;b)=\dfrac{3}{\sqrt{b}+\sqrt{a}}$ ذلك بوضوح: كلّما ابتعدت $H$ عن $A$، كَبُر المقام $\sqrt{b}+\sqrt{a}$ وتناقصت نسبة التزايد.
+
+        \item بالنشر لكل $x\ge 0$:
+        $$(\sqrt{x}-1)(\sqrt{x}-2) = (\sqrt{x})^2 - 2\sqrt{x} - \sqrt{x} + 2 = x - 3\sqrt{x} + 2.$$
+        نحلّ المعادلة $AM = AH + 2$ في $[0\,;9]$:
+        \begin{align*}
+            3\sqrt{x} = x + 2 &\iff x - 3\sqrt{x} + 2 = 0 \iff (\sqrt{x}-1)(\sqrt{x}-2) = 0 \\
+            &\iff \sqrt{x} = 1 \;\text{أو}\; \sqrt{x} = 2 \iff x = 1 \;\text{أو}\; x = 4.
+        \end{align*}
+        بما أن $1\in [0\,;9]$ و$4\in [0\,;9]$، يوجد موضعان يحقّقان الشرط: $AH = 1\text{ cm}$ (حيث $AM=3\text{ cm}$) و$AH = 4\text{ cm}$ (حيث $AM=6\text{ cm}$).
+    \end{enumerate}
+\end{enumerate}
+%%ENDSOL
+\SolFooter
+\fi
+
+% ======================================================================
+% التمرين الثالث (05 نقاط)
+% ======================================================================
+\newpage
+\begin{atelierexo}{03}{مفارقةُ السرعة المتوسّطة ذهاباً وإياباً (سقفٌ لا يُخترَق)}{05}{route}
+%%EXO points=05 title="مفارقة السرعة المتوسطة ذهابا وإيابا" idea="نمذجة السرعة المتوسطة لرحلة ذهاب وإياب بدالة تناظرية وكشف استحالة بلوغ ضعف سرعة الذهاب"
+يربط خطّ نقل مباشر بين مدينتين $A$ و$B$ تبعدان عن بعضهما بمسافة $60\text{ km}$. تقطع حافلة مسافة الذهاب من $A$ إلى $B$ بسرعة ثابتة قدرها $60\text{ km/h}$، وتقطع مسافة الإياب من $B$ إلى $A$ بسرعة ثابتة $x$ (مقدّرة بـ $\text{km/h}$ حيث $x > 0$).
+
+نرمز بـ $v(x)$ إلى السرعة المتوسّطة للحافلة على كامل رحلة الذهاب والإياب ($120\text{ km}$).
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=1cm, y=1cm]
+    % مسار الذهاب والإياب المبسّط
+    \filldraw[blue] (0, 0.7) circle (3pt) node[left=4pt, font=\small\bfseries, blue] {$A$};
+    \filldraw[teal] (9.2, 0.7) circle (3pt) node[right=4pt, font=\small\bfseries, teal] {$B$};
+
+    \draw[->, very thick, blue] (0.2, 1.05) -- (9.0, 1.05)
+        node[midway, above=2pt, font=\footnotesize\bfseries, blue] {\RL{الذهاب: } $60\text{ km}$ \RL{ بسرعة } $60\text{ km/h}$};
+    \draw[->, very thick, orange] (9.0, 0.35) -- (0.2, 0.35)
+        node[midway, below=2pt, font=\footnotesize\bfseries, orange] {\RL{الإياب: } $60\text{ km}$ \RL{ بسرعة } $x\text{ km/h}$};
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{enumerate}
+    \item بيّن أن المدّة الزمنية الكلية للرحلة (بالساعات) هي $t(x) = 1 + \dfrac{60}{x}$، ثم استنتج أن $v(x) = \dfrac{120x}{x+60}$، وتحقّق أنه من أجل كل $x > 0$:
+    $$v(x) = 120 - \frac{7200}{x+60}.$$
+    \item بالاعتماد على اتجاه تغيّر الدالة المرجعية «مقلوب»، ادرس اتجاه تغيّر الدالة $v$ على المجال $]0\,;+\infty[$ وشكّل جدول تغيّراتها.
+    \item قال السائق: «بما أنني قدتُ ذهاباً بسرعة $60\text{ km/h}$، يكفيني أن أعود بسرعة $180\text{ km/h}$ لتحقيق سرعة متوسّطة قدرها $\dfrac{60+180}{2}=120\text{ km/h}$ على كامل الرحلة».
+    \begin{enumerate}
+        \item احسب $v(180)$، وعلّل خطأ السائق.
+        \item أثبت أنّه \textbf{مهما كانت} سرعة الإياب $x > 0$، يستحيل أن تبلغ السرعة المتوسّطة $120\text{ km/h}$. (فسّر ذلك فيزيائياً في سطر واحد.)
+        \item برهن أنّه لكل $x > 0$: $\;\dfrac{60+x}{2} - v(x) = \dfrac{(x-60)^2}{2(x+60)}$، ثم استنتج مقارنة بين السرعة المتوسّطة الحقيقية $v(x)$ والمتوسّط الحسابي للسرعتين، وحدّد متى يتساويان.
+    \end{enumerate}
+    \item تفرض قوانين المرور ألّا تتجاوز سرعة الإياب $120\text{ km/h}$، وتطمح الشركة إلى تحقيق سرعة متوسّطة إجمالية لا تقلّ عن $72\text{ km/h}$. عيّن المجال الممكن لسرعة الإياب $x$ وأعظم سرعة متوسّطة يمكن بلوغها حينئذٍ.
+\end{enumerate}
+%%ENDEXO
+\end{atelierexo}
+
+\ifdefined\BayanSol
+\SolHeader{03}{مفارقةُ السرعة المتوسّطة ذهاباً وإياباً}
+%%SOL
+\begin{enumerate}
+    \item \textbf{نمذجة الدالة $v(x)$:}
+    مدة الذهاب هي $t_1 = \dfrac{60}{60} = 1\text{ h}$، ومدة الإياب هي $t_2 = \dfrac{60}{x}\text{ h}$، إذن المدة الكلية هي:
+    $$t(x) = 1 + \frac{60}{x} = \frac{x+60}{x}.$$
+    المسافة الكلية هي $120\text{ km}$، ومنه السرعة المتوسّطة للرحلة هي:
+    $$v(x) = \frac{120}{t(x)} = \frac{120}{\frac{x+60}{x}} = \frac{120x}{x+60}.$$
+    \textbf{التحقق من الشكل الثاني:} لكل $x > 0$:
+    $$120 - \frac{7200}{x+60} = \frac{120(x+60)-7200}{x+60} = \frac{120x+7200-7200}{x+60} = \frac{120x}{x+60} = v(x).$$
+
+    \item \textbf{اتجاه تغيّر الدالة $v$ على $]0\,;+\infty[$:}
+    ليكن $a$ و$b$ من $]0\,;+\infty[$ بحيث $0 < a < b$.
+    بإضافة $60$ نجد $60 < a+60 < b+60$.
+    بما أن الدالة مقلوب متناقصة تماماً على $]0\,;+\infty[$، ينعكس الترتيب:
+    $$\frac{1}{a+60} > \frac{1}{b+60}.$$
+    نضرب في العدد السالب $-7200$ فينعكس الترتيب مجدّداً، ثم نضيف $120$:
+    $$-\frac{7200}{a+60} < -\frac{7200}{b+60} \implies 120 - \frac{7200}{a+60} < 120 - \frac{7200}{b+60} \implies v(a) < v(b).$$
+    ومنه فالدالة $v$ \textbf{متزايدة تماماً} على $]0\,;+\infty[$.
+
+    \begin{center}
+    \begin{LTR}
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=11.4cm, height=5.8cm,
+        axis lines=left,
+        axis line style={->, thick, black},
+        xlabel={$x\;(\text{km/h})$}, ylabel={\RL{السرعة } $(\text{km/h})$},
+        xmin=0, xmax=210, ymin=0, ymax=138,
+        xtick={0,60,90,120,180},
+        ytick={0,30,60,72,80,90,120},
+        grid=both,
+        grid style={gray!24, thin},
+        tick label style={font=\scriptsize}
+    ]
+        % السقف المستحيل y=120
+        \draw[dashed, thick, red] (axis cs:0,120) -- (axis cs:210,120)
+            node[pos=0.35, above=1pt, font=\scriptsize\bfseries, red] {\RL{السقف المستحيل } $y = 120$};
+        % المتوسط الحسابي y = (x+60)/2
+        \addplot[orange, thick, dashed, domain=0:155, samples=2] {(x+60)/2};
+        % منحنى v(x)
+        \addplot[blue, very thick, domain=0:205, samples=90] {120*x/(x+60)};
+
+        % نقاط مميزة
+        \filldraw[teal] (axis cs:60,60) circle (2.2pt) node[below right=1pt, font=\scriptsize\bfseries, teal] {$(60\,;60)$};
+        \filldraw[blue] (axis cs:90,72) circle (2pt);
+        \filldraw[blue] (axis cs:120,80) circle (2pt);
+        \filldraw[red] (axis cs:180,90) circle (2.2pt) node[below=3pt, font=\scriptsize\bfseries, red] {$(180\,;90)$};
+
+        % تظليل المجال المسموح [90;120]
+        \draw[ultra thick, teal] (axis cs:90,0) -- (axis cs:120,0);
+        \draw[dotted, teal, thick] (axis cs:90,0) -- (axis cs:90,72) -- (axis cs:0,72);
+        \draw[dotted, teal, thick] (axis cs:120,0) -- (axis cs:120,80) -- (axis cs:0,80);
+
+        \node[blue, font=\footnotesize\bfseries] at (axis cs:185, 102) {$(\mathcal{C}_v)$};
+        \node[orange, font=\scriptsize\bfseries, rotate=27] at (axis cs:118, 97) {$y = \frac{60+x}{2}$};
+    \end{axis}
+    \end{tikzpicture}
+    \end{LTR}
+    \end{center}
+
+    \item \textbf{تحليل المفارقة والمقارنة مع المتوسّط الحسابي:}
+    \begin{enumerate}
+        \item نحسب:
+        $$v(180) = 120 - \frac{7200}{180+60} = 120 - \frac{7200}{240} = 120 - 30 = 90\text{ km/h} \neq 120\text{ km/h}.$$
+        أخطأ السائق لأنه حسب المتوسّط الحسابي للسرعتين دون مراعاة أنّه أمضى وقتاً أطول (ساعة كاملة) بالسرعة البطيئة، وثلث ساعة فقط بالسرعة العالية.
+
+        \item لكل $x > 0$، لدينا $x + 60 > 0$، ومنه $\dfrac{7200}{x+60} > 0$، وبالتالي:
+        $$v(x) = 120 - \frac{7200}{x+60} < 120.$$
+        إذن يستحيل بلوغ $120\text{ km/h}$.\\
+        \textbf{التفسير الفيزيائي:} لقطع $120\text{ km}$ بمتوسّط $120\text{ km/h}$ يلزم ساعة واحدة فقط، وقد استهلكت الحافلة هذه الساعة كاملةً في الذهاب وحده!
+
+        \item لكل $x > 0$:
+        \begin{align*}
+            \frac{60+x}{2} - v(x) &= \frac{x+60}{2} - \frac{120x}{x+60} = \frac{(x+60)^2 - 240x}{2(x+60)} \\
+            &= \frac{x^2 + 120x + 3600 - 240x}{2(x+60)} = \frac{x^2 - 120x + 3600}{2(x+60)} = \frac{(x-60)^2}{2(x+60)}.
+        \end{align*}
+        بما أن $(x-60)^2 \ge 0$ و$2(x+60) > 0$، فإن $\dfrac{60+x}{2} - v(x) \ge 0$، أي $v(x) \le \dfrac{60+x}{2}$ دوماً، ولا تتساوى القيمتان إلا عند $x - 60 = 0$ أي $x = 60\text{ km/h}$.
+    \end{enumerate}
+
+    \item \textbf{تحديد مجال سرعة الإياب الممكن:}
+    نحلّ المتراجحة $v(x) \ge 72$ من أجل $x > 0$:
+    $$120 - \frac{7200}{x+60} \ge 72 \iff \frac{7200}{x+60} \le 48 \iff x + 60 \ge \frac{7200}{48} = 150 \iff x \ge 90.$$
+    ومع شرط السلامة $x \le 120$، يكون المجال الممكن لسرعة الإياب هو $x \in [90\,;120]$ (بـ $\text{km/h}$).\\
+    وبما أن $v$ متزايدة تماماً على $[90\,;120]$، فإن أعظم سرعة متوسّطة يمكن بلوغها هي:
+    $$v(120) = 120 - \frac{7200}{180} = 120 - 40 = 80\text{ km/h}.$$
+\end{enumerate}
+%%ENDSOL
+\SolFooter
+\fi
+
+% ======================================================================
+% التمرين الرابع (06 نقاط)
+% ======================================================================
+\newpage
+\begin{atelierexo}{04}{الروبوتان المتقاطعان — مفارقةُ المساحة العظمى وأقصر مسافة}{06}{robot}
+%%EXO points=06 title="الروبوتان المتقاطعان ومفارقة القيم الحدية" idea="حركتان متعامدتان بسرعتين مختلفتين تقودان لشكلين نموذجيين مختلفَي القيمة الحدية لإسقاط حدس هندسي شائع"
+في ساحة تجارب على شكل زاوية قائمة في النقطة $A$، يمتدّ مساران متعامدان $[AB]$ طوله $10\text{ m}$ و$[AD]$ طوله $5\text{ m}$. عند اللحظة $t = 0$ ينطلق روبوتان في آنٍ واحد:
+\begin{itemize}
+    \item ينطلق الروبوت $M$ من $A$ نحو $B$ بسرعة ثابتة قدرها $2\text{ m/s}$ (فيقطع مسافة $AM = 2t$)؛
+    \item ينطلق الروبوت $N$ من $D$ نحو $A$ بسرعة ثابتة قدرها $1\text{ m/s}$ (فيقطع مسافة $DN = t$).
+\end{itemize}
+يتوقّف الروبوتان معاً عند اللحظة $t = 5\text{ s}$ (إذن $t\in [0\,;5]$). يصل بين $M$ و$N$ شعاع ليزر يمسح المثلث القائم $AMN$.
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=0.95cm, y=0.95cm]
+    % الميدان المتعامد: A(0,0), B(10,0), D(0,5)
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (10,0);
+    \coordinate (D) at (0,5);
+    \coordinate (M) at (3.6,0);
+    \coordinate (N) at (0,3.2);
+
+    % تظليل المثلث القائم AMN
+    \fill[teal!14] (A) -- (M) -- (N) -- cycle;
+
+    % المساران المتعامدان
+    \draw[very thick, black] (D) -- (A) -- (B);
+    \draw[thick, black] (0, 0.35) -- (0.35, 0.35) -- (0.35, 0);
+
+    % شعاع الليزر MN
+    \draw[ultra thick, red, dashed] (M) -- (N)
+        node[midway, above right=1pt, font=\small\bfseries, red] {\RL{شعاع الليزر } $d(t)=MN$};
+
+    % أسهُم الحركة والسرعة
+    \draw[->, very thick, blue] (3.95, 0.25) -- (5.55, 0.25)
+        node[midway, above=1pt, font=\scriptsize\bfseries, blue] {$2\text{ m/s}$};
+    \draw[->, very thick, orange] (0.25, 2.9) -- (0.25, 1.75)
+        node[midway, right=2pt, font=\scriptsize\bfseries, orange] {$1\text{ m/s}$};
+
+    % أقواس الأبعاد
+    \draw[decorate, decoration={brace, amplitude=4pt, mirror, raise=10pt}, thick, blue]
+        (0,0) -- (3.6,0) node[midway, below=14pt, font=\footnotesize\bfseries, blue] {$2t$};
+    \draw[decorate, decoration={brace, amplitude=4pt, mirror, raise=28pt}, thick, gray]
+        (0,0) -- (10,0) node[midway, below=32pt, font=\footnotesize\bfseries, gray] {$AB = 10\text{ m}$};
+    \draw[decorate, decoration={brace, amplitude=4pt, raise=8pt}, thick, orange]
+        (0,3.2) -- (0,5) node[midway, left=12pt, font=\footnotesize\bfseries, orange] {$t$};
+    \draw[decorate, decoration={brace, amplitude=4pt, raise=8pt}, thick, teal]
+        (0,0) -- (0,3.2) node[midway, left=12pt, font=\footnotesize\bfseries, teal] {$5-t$};
+
+    % النقط
+    \filldraw[black] (A) circle (2pt) node[below left=2pt, font=\bfseries] {$A$};
+    \filldraw[black] (B) circle (2pt) node[below right=2pt, font=\bfseries] {$B$};
+    \filldraw[black] (D) circle (2pt) node[above left=2pt, font=\bfseries] {$D$};
+    \filldraw[blue] (M) circle (2.6pt) node[below=2pt, font=\bfseries, blue] {$M$};
+    \filldraw[orange] (N) circle (2.6pt) node[above right=1pt, font=\bfseries, orange] {$N$};
+
+    \node[teal, font=\footnotesize\bfseries] at (1.15, 0.95) {$\mathcal{A}(t)$};
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{enumerate}
+    \item عبّر بدلالة $t\in [0\,;5]$ عن مساحة المثلث $AMN$ التي نرمز لها بـ $\mathcal{A}(t)$، وعن مربّع المسافة $g(t) = MN^2$.
+    \item تحقّق أنّه من أجل كل $t\in [0\,;5]$: $\;\mathcal{A}(t) = -\left(t - \dfrac{5}{2}\right)^2 + \dfrac{25}{4}$.\\
+    بالاعتماد على الدالة المرجعية «مربّع»، استنتج اتجاه تغيّر $\mathcal{A}$ على $[0\,;5]$، شكّل جدول تغيّراتها، وعيّن اللحظة $t_1$ التي تبلغ فيها المساحة قيمتها العظمى.
+    \item تحقّق أنّه من أجل كل $t\in [0\,;5]$: $\;g(t) = 5(t - 1)^2 + 20$.
+    \begin{enumerate}
+        \item استنتج اتجاه تغيّر الدالة $g$، ثم اتجاه تغيّر المسافة الحقيقية $d(t) = MN = \sqrt{g(t)}$ على $[0\,;5]$ (مع التعليل بواسطة الدالة الجذر التربيعي).
+        \item عيّن اللحظة $t_2$ التي يكون فيها الروبوتان أقرب ما يمكن إلى بعضهما، واحسب القيمة المضبوطة لأقصر مسافة $MN_{\min}$.
+    \end{enumerate}
+    \item ادّعى مهندس أن الروبوتين يكونان في أقرب مسافة بينهما إمّا عندما يصبح المثلث $AMN$ متقايس الساقين ($AM = AN$)، وإمّا عند اللحظة $t_1$ التي تكون فيها المساحة عظمى.\\
+    احسب المسافة $MN$ في كلّ من هاتين الحالتين، وأثبت خطأ ادّعاء المهندس.
+    \item \begin{enumerate}
+        \item عيّن جبرياً اللحظات $t\in [0\,;5]$ التي يكون فيها طول شعاع الليزر $MN = 5\text{ m}$، ثم اللحظات التي تكون فيها المساحة $\mathcal{A}(t) = 4\text{ m}^2$.
+        \item اشرح كيف يمكن استنتاج المنحنى $(\mathcal{C}_{\mathcal{A}})$ انطلاقاً من القطع المكافئ الممثّل للدالة $x\mapsto -x^2$ (المحدّد على $\left[-\dfrac{5}{2}\,;\dfrac{5}{2}\right]$) باستعمال انسحاب يُطلب تعيين شعاعه.
+    \end{enumerate}
+\end{enumerate}
+%%ENDEXO
+\end{atelierexo}
+
+\ifdefined\BayanSol
+\SolHeader{04}{الروبوتان المتقاطعان — مفارقةُ المساحة العظمى وأقصر مسافة}
+%%SOL
+\begin{enumerate}
+    \item \textbf{عبارتا $\mathcal{A}(t)$ و$g(t)$:}
+    من أجل $t\in [0\,;5]$ لدينا $AM = 2t$ و$AN = AD - DN = 5 - t$.
+    \begin{itemize}
+        \item مساحة المثلث القائم $AMN$:
+        $$\mathcal{A}(t) = \frac{AM \cdot AN}{2} = \frac{2t(5-t)}{2} = t(5-t) = -t^2 + 5t.$$
+        \item بمبرهنة فيثاغورس في المثلث القائم $AMN$:
+        $$g(t) = MN^2 = AM^2 + AN^2 = (2t)^2 + (5-t)^2 = 4t^2 + 25 - 10t + t^2 = 5t^2 - 10t + 25.$$
+    \end{itemize}
+
+    \item \textbf{الشكل النموذجي للمساحة واتجاه تغيّرها:}
+    بالنشر لكل $t\in [0\,;5]$:
+    $$-\left(t - \frac{5}{2}\right)^2 + \frac{25}{4} = -\left(t^2 - 5t + \frac{25}{4}\right) + \frac{25}{4} = -t^2 + 5t = \mathcal{A}(t).$$
+    \textbf{اتجاه التغيّر:}
+    \begin{itemize}
+        \item على $\left[0\,;\dfrac{5}{2}\right]$: إذا كان $0 \le a < b \le \dfrac{5}{2}$ فإن $-\dfrac{5}{2} \le a - \dfrac{5}{2} < b - \dfrac{5}{2} \le 0$. الدالة مربّع متناقصة تماماً على $]-\infty\,;0]$ فنجد $\left(a-\dfrac{5}{2}\right)^2 > \left(b-\dfrac{5}{2}\right)^2$. بالضرب في $-1$ وإضافة $\dfrac{25}{4}$ نجد $\mathcal{A}(a) < \mathcal{A}(b)$، إذن $\mathcal{A}$ \textbf{متزايدة تماماً} على $\left[0\,;\dfrac{5}{2}\right]$.
+        \item على $\left[\dfrac{5}{2}\,;5\right]$: بنفس الخطوات (الدالة مربّع متزايدة تماماً على $[0\,;+\infty[$ ثم الضرب في $-1$ يعكس الترتيب)، تكون $\mathcal{A}$ \textbf{متناقصة تماماً} على $\left[\dfrac{5}{2}\,;5\right]$.
+    \end{itemize}
+    تبلغ المساحة قيمتها العظمى $\mathcal{A}_{\max} = \dfrac{25}{4} = 6{,}25\text{ m}^2$ عند اللحظة $t_1 = \dfrac{5}{2} = 2{,}5\text{ s}$.
+
+    \item \textbf{الشكل النموذجي لـ $g(t)$ واتجاه تغيّر المسافة $d(t)$:}
+    بالنشر: $5(t-1)^2 + 20 = 5(t^2 - 2t + 1) + 20 = 5t^2 - 10t + 25 = g(t)$.
+    \begin{enumerate}
+        \item على $[0\,;1]$: $t-1 \le 0$، وبما أن الدالة مربّع متناقصة تماماً على $]-\infty\,;0]$ والضرب في $5 > 0$ وإضافة $20$ يحفظان الترتيب، فإن $g$ متناقصة تماماً على $[0\,;1]$. وعلى $[1\,;5]$ تكون $g$ متزايدة تماماً.\\
+        بما أن $g(t) \ge 20 > 0$ لكل $t\in [0\,;5]$، وبما أن الدالة الجذر التربيعي متزايدة تماماً على $[0\,;+\infty[$ (تحفظ الترتيب)، فإن المسافة $d(t) = \sqrt{g(t)}$ لها \textbf{نفس اتجاه تغيّر $g$}: متناقصة تماماً على $[0\,;1]$ ومتزايدة تماماً على $[1\,;5]$.
+        \item تقبل $d$ قيمة صغرى وحيدة عند اللحظة $t_2 = 1\text{ s}$، وقيمتها المضبوطة هي:
+        $$MN_{\min} = d(1) = \sqrt{20} = 2\sqrt{5}\text{ m} \approx 4{,}47\text{ m}.$$
+    \end{enumerate}
+
+    \begin{center}
+    \begin{LTR}
+    \begin{tikzpicture}[x=1cm, y=1cm]
+        % جدول تغيرات A(t) يساراً و d(t) يميناً
+        \begin{scope}[shift={(0,0)}]
+            \draw[thick, black] (0,0) rectangle (6.6, 2.2);
+            \draw[thick, black] (0,1.5) -- (6.6,1.5);
+            \draw[thick, black] (1.3,0) -- (1.3,2.2);
+            \node[font=\footnotesize\bfseries] at (0.65, 1.85) {$t$};
+            \node[font=\footnotesize\bfseries, teal] at (0.65, 0.75) {$\mathcal{A}(t)$};
+            \node[font=\footnotesize] at (1.75, 1.85) {$0$};
+            \node[font=\footnotesize\bfseries, teal] at (3.95, 1.85) {$2{,}5$};
+            \node[font=\footnotesize] at (6.15, 1.85) {$5$};
+            \node[font=\footnotesize] (a0) at (1.75, 0.30) {$0$};
+            \node[font=\footnotesize\bfseries, teal] (am) at (3.95, 1.20) {$6{,}25$};
+            \node[font=\footnotesize] (a5) at (6.15, 0.30) {$0$};
+            \draw[->, very thick, teal] (a0) -- (am);
+            \draw[->, very thick, teal] (am) -- (a5);
+        \end{scope}
+
+        \begin{scope}[shift={(7.1,0)}]
+            \draw[thick, black] (0,0) rectangle (6.8, 2.2);
+            \draw[thick, black] (0,1.5) -- (6.8,1.5);
+            \draw[thick, black] (1.3,0) -- (1.3,2.2);
+            \node[font=\footnotesize\bfseries] at (0.65, 1.85) {$t$};
+            \node[font=\footnotesize\bfseries, red] at (0.65, 0.75) {$d(t)$};
+            \node[font=\footnotesize] at (1.75, 1.85) {$0$};
+            \node[font=\footnotesize\bfseries, red] at (3.65, 1.85) {$1$};
+            \node[font=\footnotesize] at (6.30, 1.85) {$5$};
+            \node[font=\footnotesize] (d0) at (1.75, 1.18) {$5$};
+            \node[font=\footnotesize\bfseries, red] (dm) at (3.65, 0.32) {$2\sqrt{5}$};
+            \node[font=\footnotesize] (d5) at (6.30, 1.18) {$10$};
+            \draw[->, very thick, red] (d0) -- (dm);
+            \draw[->, very thick, red] (dm) -- (d5);
+        \end{scope}
+    \end{tikzpicture}
+    \end{LTR}
+    \end{center}
+
+    \item \textbf{تفنيد ادّعاء المهندس:}
+    \begin{itemize}
+        \item \textbf{حالة المثلث متقايس الساقين:} $AM = AN \iff 2t = 5 - t \iff 3t = 5 \iff t = \dfrac{5}{3}\text{ s}$.
+        نحسب $g\!\left(\dfrac{5}{3}\right) = 5\left(\dfrac{2}{3}\right)^2 + 20 = \dfrac{200}{9} > 20$، ومنه $MN = \dfrac{10\sqrt{2}}{3} \approx 4{,}71\text{ m} > 2\sqrt{5}\text{ m}$.
+        \item \textbf{حالة المساحة العظمى ($t_1 = \dfrac{5}{2}$):}
+        نحسب $g\!\left(\dfrac{5}{2}\right) = 5\left(\dfrac{3}{2}\right)^2 + 20 = \dfrac{125}{4} = 31{,}25 > 20$، ومنه $MN = \dfrac{5\sqrt{5}}{2} \approx 5{,}59\text{ m} > 2\sqrt{5}\text{ m}$.
+    \end{itemize}
+    إذن ادّعاء المهندس خاطئ في الحالتين: المسافة الدنيا تحصل عند $t_2 = 1\text{ s}$ (حيث $AM = 2\text{ m}$ و$AN = 4\text{ m}$)، وذلك لأن اختلال السرعتين يفصل بين لحظة الذروة للمساحة ولحظة القيمة الصغرى للمسافة.
+
+    \item \textbf{حلّ المعادلتين والانسحاب الهندسي:}
+    \begin{enumerate}
+        \item \textbf{عند $MN = 5\text{ m}$:}
+        $$d(t) = 5 \iff g(t) = 25 \iff 5(t-1)^2 + 20 = 25 \iff (t-1)^2 = 1 \iff t-1 = 1 \;\text{أو}\; t-1 = -1.$$
+        نجد $t = 2\text{ s}$ أو $t = 0\text{ s}$ (كلاهما ينتمي إلى $[0\,;5]$).\\
+        \textbf{عند $\mathcal{A}(t) = 4\text{ m}^2$:}
+        $$-\left(t - \frac{5}{2}\right)^2 + \frac{25}{4} = 4 \iff \left(t - \frac{5}{2}\right)^2 = \frac{9}{4} \iff t - \frac{5}{2} = \frac{3}{2} \;\text{أو}\; t - \frac{5}{2} = -\frac{3}{2}.$$
+        نجد $t = 4\text{ s}$ أو $t = 1\text{ s}$ (كلاهما ينتمي إلى $[0\,;5]$).
+
+        \item \textbf{الانسحاب:} بما أن $\mathcal{A}(t) = -\left(t - \dfrac{5}{2}\right)^2 + \dfrac{25}{4}$، فإن المنحنى $(\mathcal{C}_{\mathcal{A}})$ هو صورة جزء القطع المكافئ الممثّل للدالة $x\mapsto -x^2$ على $\left[-\dfrac{5}{2}\,;\dfrac{5}{2}\right]$ بانسحاب شعاعه $\vec{v}\begin{pmatrix}\frac{5}{2}\\[2pt]\frac{25}{4}\end{pmatrix}$.
+    \end{enumerate}
+
+    \begin{center}
+    \begin{LTR}
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=11.0cm, height=5.4cm,
+        axis lines=left,
+        axis line style={->, thick, black},
+        xlabel={$t\;(\text{s})$}, ylabel={\RL{القيمة}},
+        xmin=0, xmax=5.3, ymin=0, ymax=10.6,
+        xtick={0,1,2,2.5,4,5},
+        ytick={0,2,4,5,6.25,8,10},
+        grid=both,
+        grid style={gray!24, thin},
+        tick label style={font=\scriptsize}
+    ]
+        \addplot[teal, very thick, domain=0:5, samples=80] {-x*x + 5*x};
+        \addplot[red, very thick, domain=0:5, samples=80] {sqrt(5*(x-1)^2 + 20)};
+
+        \draw[dashed, teal] (axis cs:2.5,0) -- (axis cs:2.5,6.25) -- (axis cs:0,6.25);
+        \draw[dashed, red] (axis cs:1,0) -- (axis cs:1,4.472) -- (axis cs:0,4.472);
+
+        \filldraw[teal] (axis cs:2.5,6.25) circle (2.2pt) node[above=2pt, font=\scriptsize\bfseries, teal] {\RL{ذروة } $\mathcal{A}$};
+        \filldraw[red] (axis cs:1,4.472) circle (2.2pt) node[below right=1pt, font=\scriptsize\bfseries, red] {\RL{أدنى } $d$};
+
+        \node[teal, font=\footnotesize\bfseries] at (axis cs:4.1, 3.3) {$(\mathcal{C}_{\mathcal{A}})$};
+        \node[red, font=\footnotesize\bfseries] at (axis cs:4.1, 8.6) {$(\mathcal{C}_d)$};
+    \end{axis}
+    \end{tikzpicture}
+    \end{LTR}
+    \end{center}
+\end{enumerate}
+%%ENDSOL
+\SolFooter
+\fi
+
+\end{document}

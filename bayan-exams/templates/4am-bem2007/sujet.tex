@@ -1,0 +1,196 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[cadre]{bayan-exam}
+
+\etablissement{الديوان الوطني للامتحانات والمسابقات}
+\enseignant{شهادة التعليم المتوسط — موضوع رسمي}
+\anneescolaire{2007/2006}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعتان}
+\titre{شهادة التعليم المتوسط — دورة جوان 2007 — مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{center}\bfseries\large الجزء الأول (12 نقطة)\end{center}
+
+\begin{exercice}[3][الجذور التربيعية والحساب العددي]
+ليكن العددان:
+\[
+A = \sqrt{98} + 3\sqrt{32} - \sqrt{128} \qquad\text{و}\qquad B = \frac{3}{2} + \frac{5}{4} \times \frac{2}{3}
+\]
+\begin{questions}
+  \item اكتب $A$ على الشكل $a\sqrt{2}$ حيث $a$ عدد طبيعي.
+  \item بسّط العدد $B$، ثمّ بيّن أنّ: $\dfrac{A^2}{33} - 3B = \dfrac{1}{3}$.
+\end{questions}
+\begin{solution}
+  \khatwa{1. كتابة $A$ على الشكل $a\sqrt{2}$:}
+  $A = \sqrt{49 \times 2} + 3\sqrt{16 \times 2} - \sqrt{64 \times 2} = 7\sqrt{2} + 3(4\sqrt{2}) - 8\sqrt{2} = (7 + 12 - 8)\sqrt{2} = 11\sqrt{2}$ (حيث $a = 11$). \pts{1.5}\\
+  \khatwa{2. تبسيط $B$ وإثبات المساواة:}
+  $B = \dfrac{3}{2} + \dfrac{5 \times 2}{4 \times 3} = \dfrac{3}{2} + \dfrac{5}{6} = \dfrac{9}{6} + \dfrac{5}{6} = \dfrac{14}{6} = \dfrac{7}{3}$. \pts{0.75}\\
+  $\dfrac{A^2}{33} - 3B = \dfrac{(11\sqrt{2})^2}{33} - 3 \times \dfrac{7}{3} = \dfrac{242}{33} - 7 = \dfrac{22}{3} - \dfrac{21}{3} = \dfrac{1}{3}$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][النشر والتحليل وحل معادلة]
+لتكن العبارة الجبرية $E$ حيث: $E = 10^2 - (x - 2)^2 - (x + 8)$.
+\begin{questions}
+  \item انشر ثمّ بسّط $E$.
+  \item حلّل العبارة $10^2 - (x - 2)^2$، ثمّ استنتج تحليل العبارة الجبرية $E$.
+  \item حلّ المعادلة: $(11 - x)(8 + x) = 0$.
+\end{questions}
+\begin{solution}
+  \khatwa{1. نشر وتبسيط $E$:}
+  $E = 100 - (x^2 - 4x + 4) - x - 8 = 100 - x^2 + 4x - 4 - x - 8 = -x^2 + 3x + 88$. \pts{1.0}\\
+  \khatwa{2. التحليل واستنتاج تحليل $E$:}
+  $10^2 - (x - 2)^2 = \big[10 - (x - 2)\big]\big[10 + (x - 2)\big] = (12 - x)(x + 8)$.\\
+  ومنه: $E = (12 - x)(x + 8) - (x + 8) = (x + 8)\big[(12 - x) - 1\big] = (11 - x)(8 + x)$. \pts{1.25}\\
+  \khatwa{3. حلّ المعادلة $(11 - x)(8 + x) = 0$:}
+  إمّا $11 - x = 0 \implies x = 11$، أو $8 + x = 0 \implies x = -8$. للمعادلة حلّان هما $11$ و $-8$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[2.5][جملة معادلتين وترييض مشكل]
+\begin{questions}
+  \item حلّ الجملة الآتية:
+        \[
+        \begin{cases} 4x + 5y = 105 \\ 6x + 4y = 112 \end{cases}
+        \]
+  \item اشترى رضوان من مكتبة أربعة كراريس وخمسة أقلام بمبلغ $105\,\mathrm{DA}$ واشترت مريم ثلاثة كراريس وقلمين بمبلغ $56\,\mathrm{DA}$.\\
+        أوجد ثمن الكرّاس الواحد وثمن القلم الواحد.
+\end{questions}
+\begin{solution}
+  \khatwa{1. حلّ الجملة:}
+  نضرب المعادلة الأولى في $4$ والثانية في $-5$ فنجد: $16x + 20y = 420$ و $-30x - 20y = -560$.\\
+  بجمعهما طرفاً لطرف: $-14x = -140 \implies x = 10$.\\
+  بالتعويض في المعادلة الأولى: $4(10) + 5y = 105 \implies 5y = 65 \implies y = 13$.\\
+  إذن حلّ الجملة هو الثنائية $(10\,;\,13)$. \pts{1.25}\\
+  \khatwa{2. إيجاد ثمن الكرّاس والقلم:}
+  نفرض $x$ ثمن الكرّاس الواحد و $y$ ثمن القلم الواحد، فنحصل على الجملة:
+  $\begin{cases} 4x + 5y = 105 \\ 3x + 2y = 56 \end{cases}$.\\
+  بضرب المعادلة الثانية في $2$ تصبح $6x + 4y = 112$، وهي الجملة السابقة نفسها، ومنه حلّها $(10\,;\,13)$.\\
+  إذن ثمن الكرّاس الواحد $10\,\mathrm{DA}$ وثمن القلم الواحد $13\,\mathrm{DA}$. \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3.5][خاصيتا فيثاغورس وطالس]
+\begin{questions}
+  \item ارسم المثلث $ABC$ القائم في $A$ حيث: $AB = 4{,}5\,\mathrm{cm}$ و $BC = 7{,}5\,\mathrm{cm}$.
+  \item احسب $AC$.
+  \item لتكن النقطة $E$ من $[AB]$ حيث $AB = 3AE$، و $D$ نقطة من $[AC]$ حيث $DC = \dfrac{2}{3}AC$. عيّن على الشكل النقطتين $E$ و $D$.
+  \item بيّن أنّ $(DE) \parallel (BC)$، ثمّ احسب $DE$.
+\end{questions}
+\begin{solution}
+  \khatwa{1 و 3. الشكل الهندسي وتعيين النقطتين $E$ و $D$:}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.65,line cap=round,line join=round]
+    \coordinate (A) at (0,0);
+    \coordinate (C) at (4.5,0);
+    \coordinate (B) at (0,3.38);
+    \coordinate (D) at (1.5,0);
+    \coordinate (E) at (0,1.125);
+    \fill[bxmain!6] (A)--(B)--(C)--cycle;
+    \draw[bxmain,thick] (A)--(B)--(C)--cycle;
+    \draw[bxaccent,thick] (D)--(E);
+    \rRight{C}{A}{B}
+    \rPt[bxmain]{A}{below left}{A}
+    \rPt[bxmain]{B}{above left}{B}
+    \rPt[bxmain]{C}{below right}{C}
+    \rPt[bxaccent]{D}{below}{D}
+    \rPt[bxaccent]{E}{left}{E}
+    \node[left,font=\scriptsize] at (0,2.25) {$4{,}5$};
+    \node[below,font=\scriptsize] at (3.0,0) {$6$};
+    \node[above right,font=\scriptsize] at (2.25,1.75) {$7{,}5$};
+    \node[above right,font=\scriptsize\bfseries,bxaccent] at (0.75,0.55) {$DE$};
+  \end{tikzpicture}
+  \end{figltr}
+  رسم المثلث القائم $ABC$ بالأبعاد المعطاة. \pts{0.75}\\
+  لدينا $AE = \dfrac{4{,}5}{3} = 1{,}5\,\mathrm{cm}$، و $DC = \dfrac{2}{3} \times 6 = 4\,\mathrm{cm}$ ومنه $AD = 6 - 4 = 2\,\mathrm{cm}$. \pts{0.75}\\
+  \khatwa{2. حساب $AC$ بخاصية فيثاغورس:}
+  في المثلث $ABC$ القائم في $A$: $AC^2 = BC^2 - AB^2 = 7{,}5^2 - 4{,}5^2 = 56{,}25 - 20{,}25 = 36 \implies AC = 6\,\mathrm{cm}$. \pts{0.75}\\
+  \khatwa{4. إثبات التوازي وحساب $DE$:}
+  النقط $A, E, B$ والنقط $A, D, C$ على استقامية وبنفس الترتيب، ولدينا $\dfrac{AE}{AB} = \dfrac{1{,}5}{4{,}5} = \dfrac{1}{3}$ و $\dfrac{AD}{AC} = \dfrac{2}{6} = \dfrac{1}{3}$.\\
+  بما أنّ $\dfrac{AE}{AB} = \dfrac{AD}{AC}$، فحسب الخاصية العكسية لطالس: $(DE) \parallel (BC)$. \pts{0.75}\\
+  وبتطبيق خاصية طالس: $\dfrac{DE}{BC} = \dfrac{1}{3} \implies DE = \dfrac{7{,}5}{3} = 2{,}5\,\mathrm{cm}$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{center}\bfseries\large الجزء الثاني: الوضعية الإدماجية (08 نقاط)\end{center}
+
+\begin{exercice}[8][الدوال الخطية والتآلفية: سيارات الأجرة]
+تقترح شركة لسيارات الأجرة التسعيرتين التاليتين:
+\begin{itemize}[nosep]
+  \item \textbf{التسعيرة الأولى:} $15\,\mathrm{DA}$ للكيلومتر الواحد لغير المنخرطين.
+  \item \textbf{التسعيرة الثانية:} $12\,\mathrm{DA}$ للكيلومتر الواحد مع مشاركة شهرية قدرها $900\,\mathrm{DA}$.
+\end{itemize}
+\begin{questions}
+  \item انقل الجدول على ورقة الإجابة ثمّ أكمله:
+        \begin{center}
+        \small
+        \begin{tabular}{|c|c|c|c|}
+        \hline
+        المسافة ($\mathrm{km}$) & $60$ & & \\
+        \hline
+        التسعيرة الأولى ($\mathrm{DA}$) & & & $5100$ \\
+        \hline
+        التسعيرة الثانية ($\mathrm{DA}$) & & $3060$ & \\
+        \hline
+        \end{tabular}
+        \end{center}
+  \item ليكن $x$ عدد الكيلومترات للمسافات المقطوعة، $y_1$ المبلغ حسب التسعيرة الأولى، و $y_2$ المبلغ حسب التسعيرة الثانية.
+        \begin{harfs}
+          \item عبّر عن $y_1$ و $y_2$ بدلالة $x$.
+          \item حلّ المتراجحة: $15x > 12x + 900$.
+        \end{harfs}
+  \item في المستوي المنسوب إلى معلم متعامد ومتجانس $(O\,;\,\vec{i},\vec{j})$:
+        \begin{harfs}
+          \item مثّل بيانياً الدالتين $f$ و $g$ حيث: $f(x) = 15x$ و $g(x) = 12x + 900$ ($1\,\mathrm{cm}$ على محور الفواصل يمثّل $50\,\mathrm{km}$، و $1\,\mathrm{cm}$ على محور التراتيب يمثّل $500\,\mathrm{DA}$).
+          \item استعمل التمثيل البياني لتحديد أفضل تسعيرة مع الشرح.
+        \end{harfs}
+\end{questions}
+\begin{solution}
+  \khatwa{1. إتمام الجدول:}
+  عند $x=60$: $y_1 = 900\,\mathrm{DA}$ و $y_2 = 1620\,\mathrm{DA}$؛ عند $y_2=3060$: $x = 180\,\mathrm{km}$ و $y_1 = 2700\,\mathrm{DA}$؛ عند $y_1=5100$: $x = 340\,\mathrm{km}$ و $y_2 = 4980\,\mathrm{DA}$. \pts{1.5}
+  \begin{center}
+  \small
+  \begin{tabular}{|c|c|c|c|}
+  \hline
+  \rowcolor{bxmain} \hd{المسافة ($\mathrm{km}$)} & \hd{$60$} & \hd{$180$} & \hd{$340$} \\
+  \hline
+  التسعيرة الأولى ($\mathrm{DA}$) & $900$ & $2700$ & $5100$ \\
+  \hline
+  التسعيرة الثانية ($\mathrm{DA}$) & $1620$ & $3060$ & $4980$ \\
+  \hline
+  \end{tabular}
+  \end{center}
+  \khatwa{2. التعبير بدلالة $x$ وحل المتراجحة:}
+  أ) $y_1 = 15x$ و $y_2 = 12x + 900$. \pts{1.0}\\
+  ب) $15x > 12x + 900 \implies 3x > 900 \implies x > 300$. \pts{1.0}\\
+  \khatwa{3. التمثيل البياني وتحديد أفضل تسعيرة:}
+  \begin{figltr}
+  \begin{tikzpicture}
+  \begin{axis}[
+    width=7.2cm,height=4.8cm,
+    axis lines=middle,xlabel={$x\;(\mathrm{km})$},ylabel={$y\;(\mathrm{DA})$},
+    xmin=0,xmax=420,ymin=0,ymax=6200,
+    xtick={0,100,200,300,400},ytick={0,1500,3000,4500,6000},
+    scaled y ticks=false,tick label style={font=\tiny},
+    grid=both,grid style={bxgrid,very thin}
+  ]
+    \addplot[bxmain,line width=1.2pt,domain=0:390]{15*x};
+    \addplot[bxpts,line width=1.2pt,domain=0:390]{12*x+900};
+    \draw[bxsol,dashed,thin](axis cs:300,0)|-(axis cs:0,4500);
+    \fill[bxsol](axis cs:300,4500)circle(2pt);
+    \node[bxmain,font=\tiny\bfseries]at(axis cs:340,5650){$f$};
+    \node[bxpts,font=\tiny\bfseries]at(axis cs:365,4800){$g$};
+  \end{axis}
+  \end{tikzpicture}
+  \end{figltr}
+  تمثيل الدالتين $f$ و $g$ باحترام السلم المعطى. \pts{2.0}\\
+  يتقاطع المستقيمان في النقطة $(300\,;\,4500)$: من البيان، لأقلّ من $300\,\mathrm{km}$ التسعيرة الأولى أفضل؛ عند $300\,\mathrm{km}$ التسعيرتان متساويتان ($4500\,\mathrm{DA}$)، ولأكثر من $300\,\mathrm{km}$ التسعيرة الثانية أفضل. \pts{1.5}\\
+  الانسجام واحترام الوحدات وتنظيم الورقة. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

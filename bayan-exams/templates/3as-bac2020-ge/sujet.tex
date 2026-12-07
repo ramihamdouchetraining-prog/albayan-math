@@ -1,0 +1,239 @@
+% =====================================================================
+% مكتبة البيان للمواضيع — أرشيف الشهادات
+% بكالوريا 2020، شعبة تسيير واقتصاد: نص الموضوع الرسمي (الديوان الوطني للامتحانات والمسابقات)
+% مرقوناً بـ LaTeX، مع حل مفصّل وسلّم تنقيط من إعداد البيان (ليس التصحيح الرسمي).
+% صرّف بـ XeLaTeX. الحل: صرّف corrige.tex
+% =====================================================================
+\documentclass[bac]{bayan-exam}
+
+\session{2020}
+\niveau{تسيير واقتصاد}
+\duree{03 سا و30 د}
+\titre{اختبار في مادة: الرياضيات}
+
+% ترويسة الموضوع الرسمي (بدل ترويسة «البكالوريا التجريبية» في الصنف)
+\makeatletter
+\def\bx@entete@bac{%
+  {\centering\large\bfseries\bx@republique\par\bx@ministere\par الديوان الوطني للامتحانات والمسابقات\par}\vspace{3pt}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries امتحان بكالوريا التعليم الثانوي}{\bfseries الدورة: \bx@session}
+  \bx@bacline{\bfseries الشعبة: \bx@niveau}{}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries\bx@titre}{\bfseries\bx@lblduree: \bx@duree}
+  \hrule height 1.2pt\vspace{3pt}
+  {\centering\small نص الموضوع الرسمي مرقوناً%
+    \ifbx@sol\ — \textbf{الحل وسلّم التنقيط من إعداد منصة البيان، وليسا التصحيح الرسمي}\fi\par}
+  \vspace{4pt}
+  {\centering\bfseries على المترشح أن يختار أحد الموضوعين الآتيين:\par}\vspace{4pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\bx@titre\ / الشعبة: \bx@niveau\ / بكالوريا \bx@session\fi}
+\makeatother
+
+\begin{document}
+\entete
+
+%% =================================================================== الموضوع الأول
+\sujetbac{الأول}
+
+\begin{exercice}[4]
+\cotecote{0.6}{%
+إليك جدول تغيّرات دالة $f$ معرّفة وقابلة للاشتقاق على كلّ من المجالين $]-\infty;2[$ و $]2;+\infty[$. $(C_f)$ التمثيل البياني لـ $f$ في المستوي المنسوب إلى المعلم المتعامد المتجانس $\repere$.\par
+\textbf{أجب بـ: صحيح أو خاطئ مع التبرير في كل حالة من الحالات التالية:}
+\begin{questions}
+  \item المستقيم ذو المعادلة $y=2$ مقارب لـ $(C_f)$ عند $-\infty$.
+  \item النّقطة $A(3;2)$ تنتمي إلى المنحنى $(C_f)$.
+  \item $f(2020)>f(2019)$.
+  \item المستقيم ذو المعادلة $y=1$ يقطع $(C_f)$ في نقطة واحدة.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.8]
+  \tkzTabInit[lgt=1.1,espcl=2]{$x$/0.8,$f'(x)$/0.8,$f(x)$/1.6}{$-\infty$,$2$,$+\infty$}
+  \tkzTabLine{,-,d,+,}
+  \tkzTabVar{+/ $+\infty$, -D-/ $-\infty$ / $-\infty$, +/ $1$}
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  \textbf{خاطئ:} $\lim\limits_{-\infty}f=+\infty$ ، فلا مقارب أفقي عند $-\infty$. \pts{1}
+  \textbf{خاطئ:} على $]2;+\infty[$ ، $f(x)<1$ ، فـ $f(3)\neq2$. \pts{1}
+  \textbf{صحيح:} $f$ متزايدة تماماً على $]2;+\infty[$ و $2020>2019$. \pts{1}
+  \textbf{صحيح:} على $]-\infty;2[$ تأخذ $f$ القيمة $1$ مرة واحدة (متناقصة من $+\infty$ إلى $-\infty$) ، وعلى $]2;+\infty[$ تبقى $f(x)<1$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+يتقاضى موظف خلال $2019$ راتباً شهرياً ثابتاً يقدر بـ $70\,000\,\mathrm{DA}$ ، في شهر جانفي استهلك منه $80\%$ و ابتداءً من شهر فيفري قرّر تخفيض مبلغ الاستهلاك شهرياً بنسبة $5\%$ من المبلغ المستهلك في الشهر الذي قبله.
+\begin{questions}
+  \item أ) ما هو المبلغ المستهلك في شهر جانفي؟ \quad ب) حدّد المبلغ المستهلك في شهر فيفري.
+  \item نضع: $u_1$ المبلغ المستهلك في شهر جانفي و $u_n$ المبلغ المستهلك في الشهر $n$ ، حيث $n$ عدد طبيعي غير معدوم.
+        عبّر عن $u_{n+1}$ بدلالة $u_n$ و استنتج أنّ $(u_n)$ متتالية هندسية أساسها $0{,}95$.
+  \item اكتب عبارة الحدّ العام $u_n$ بدلالة $n$.
+  \item أ) احسب المبلغ المستهلك خلال سنة $2019$. \quad ب) أوجد المبلغ المدخر خلال هذه السنة.
+\end{questions}
+\begin{solution}
+  $u_1=70000\times0{,}8=56000\,\mathrm{DA}$ \pts{0.5} ؛ فيفري: $56000\times0{,}95=53200\,\mathrm{DA}$ \pts{0.5}
+  $u_{n+1}=u_n-0{,}05u_n=0{,}95\,u_n$: هندسية أساسها $0{,}95$. \pts{0.75}
+  $u_n=56000\times0{,}95^{\,n-1}$ \pts{0.75}
+  $S=u_1+\dots+u_{12}=56000\times\dfrac{1-0{,}95^{12}}{0{,}05}\approx514\,797\,\mathrm{DA}$ \pts{0.75}
+  الادخار: $12\times70000-514\,797\approx325\,203\,\mathrm{DA}$ \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+المتتالية العددية $(u_n)$ معرّفة بحدّها الأول $u_0$ حيث: $u_0=1$ و من أجل كلّ عدد طبيعي $n$: $u_{n+1}=\dfrac23u_n+\dfrac32$.
+\begin{questions}
+  \item أ) برهن بالتراجع أنّه من أجل كلّ عدد طبيعي $n$: $u_n<\dfrac92$. \quad ب) ادرس اتجاه تغيّر المتتالية $(u_n)$ و استنتج أنّها متقاربة.
+  \item نضع من أجل كلّ عدد طبيعي $n$: $v_n=u_n-\dfrac92$.\par
+        أ) بيّن أنّ المتتالية $(v_n)$ هندسية أساسها $\dfrac23$ يُطلب حساب حدّها الأول $v_0$. \quad ب) عبّر عن $v_n$ بدلالة $n$ ثمّ احسب $\lim\limits_{n\to+\infty}u_n$.
+  \item نضع من أجل كل عدد طبيعي $n$: $S_n=u_0+u_1+u_2+\dots+u_n$. احسب $S_n$ بدلالة $n$.
+\end{questions}
+\begin{solution}
+  $u_0=1<\frac92$ ؛ إذا كان $u_n<\frac92$ فإن $u_{n+1}<3+\frac32=\frac92$. \pts{0.5}
+  $u_{n+1}-u_n=\dfrac32-\dfrac13u_n=\dfrac13\left(\dfrac92-u_n\right)>0$: متزايدة ومحدودة من الأعلى فهي متقاربة. \pts{0.75}
+  $v_{n+1}=\dfrac23u_n+\dfrac32-\dfrac92=\dfrac23\left(u_n-\dfrac92\right)=\dfrac23v_n$ ؛ $v_0=-\dfrac72$. \pts{0.75}
+  $v_n=-\dfrac72\left(\dfrac23\right)^n$ ، $u_n=\dfrac92-\dfrac72\left(\dfrac23\right)^n$ و $\lim u_n=\dfrac92$. \pts{1}
+  $S_n=\dfrac92(n+1)-\dfrac72\times\dfrac{1-\left(\frac23\right)^{n+1}}{\frac13}=\dfrac92(n+1)-\dfrac{21}2\left[1-\left(\dfrac23\right)^{n+1}\right]$ \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[8]
+\textbf{I)} الدالة العددية $g$ معرّفة على المجال $]0;+\infty[$ بـ: $g(x)=x^2-1+\ln x$.
+\begin{questions}
+  \item احسب كلاً من $\lim\limits_{\substack{x\to0\\x>0}}g(x)$ و $\lim\limits_{x\to+\infty}g(x)$.
+  \item ادرس اتجاه تغيّر الدالة $g$ على المجال $]0;+\infty[$ ثمّ شكّل جدول تغيّراتها.
+  \item احسب $g(1)$ ثمّ استنتج حسب قيم $x$ إشارة $g(x)$ على المجال $]0;+\infty[$.
+\end{questions}
+\textbf{II)} الدالة العددية $f$ معرّفة على المجال $]0;+\infty[$ بـ: $f(x)=\dfrac13x^3-2x+2+x\ln x$. $(C_f)$ التمثيل البياني لـ $f$ في المستوي المنسوب إلى المعلم المتعامد المتجانس $\repere$.
+\begin{questions}[resume]
+  \item احسب $\lim\limits_{\substack{x\to0\\x>0}}f(x)$ و $\lim\limits_{x\to+\infty}f(x)$. \ (يُعطى: $\lim\limits_{\substack{x\to0\\x>0}}x\ln x=0$)
+  \item بيّن أنّه من أجل كلّ عدد حقيقي $x$ موجب تماماً: $f'(x)=g(x)$.
+  \item استنتج اتجاه تغيّر الدالة $f$ على المجال $]0;+\infty[$ ثمّ شكّل جدول تغيّراتها.
+  \item احسب $f(2)$ ثمّ انشئ $(C_f)$.
+  \item الدالة $F$ معرّفة على المجال $]0;+\infty[$ بـ: $F(x)=\dfrac1{12}x^4-\dfrac54x^2+2x-8+\dfrac12x^2\ln x$. بيّن أنّ $F$ دالة أصلية للدالة $f$ على المجال $]0;+\infty[$.
+\end{questions}
+\begin{solution}
+  $\lim\limits_{0^+}g=-\infty$ و $\lim\limits_{+\infty}g=+\infty$ \pts{0.5}
+  $g'(x)=2x+\dfrac1x>0$: $g$ متزايدة تماماً من $-\infty$ إلى $+\infty$. \pts{1}
+  $g(1)=0$: $g(x)<0$ على $]0;1[$ و $g(x)>0$ على $]1;+\infty[$. \pts{1}
+  $\lim\limits_{0^+}f=2$ ؛ $f(x)=x^3\left(\frac13-\frac2{x^2}+\frac2{x^3}+\frac{\ln x}{x^2}\right)\xrightarrow[x\to+\infty]{}+\infty$ \pts{1}
+  $f'(x)=x^2-2+\ln x+1=x^2-1+\ln x=g(x)$ \pts{1}
+  $f$ متناقصة على $]0;1]$ ومتزايدة على $[1;+\infty[$ ؛ $f(1)=\dfrac13$ قيمة حدية صغرى. \pts{1}
+  $f(2)=\dfrac83-4+2+2\ln2=\dfrac23+2\ln2\approx2{,}05$ \pts{0.5}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.7]
+    \bxrepere{-1}{4}{-1}{6}
+    \draw[bx curve,domain=0.01:2.75,samples=120] plot (\x,{\x*\x*\x/3-2*\x+2+\x*ln(\x)});
+    \fill (1,1/3) circle (1.5pt) (2,2.053) circle (1.5pt);
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1}
+  $F'(x)=\dfrac13x^3-\dfrac52x+2+x\ln x+\dfrac12x=\dfrac13x^3-2x+2+x\ln x=f(x)$ \pts{1}
+\end{solution}
+\end{exercice}
+
+\finsujetbac{الأول}
+
+%% =================================================================== الموضوع الثاني
+\sujetbac{الثاني}
+
+\begin{exercice}[4]
+الدالة العددية $f$ معرّفة على $\R$ بـ: $f(x)=\dfrac13x^2-2x$. $(C_f)$ التمثيل البياني لـ $f$ في المستوي المنسوب إلى المعلم المتعامد المتجانس $\repere$.
+عيّن الاقتراح الصحيح الوحيد من بين الاقتراحات الثّلاثة التّالية مع التبرير.
+\begin{questions}
+  \item الدّالة الأصلية لـ $f$ على $\R$ التي تنعدم من أجل $x=1$ هي الدالة $F$ حيث:\par
+        أ) $F(x)=x^3-x^2$ \qquad ب) $F(x)=\dfrac19x^3-x^2$ \qquad جـ) $F(x)=\dfrac19x^3-x^2+\dfrac89$
+  \item القيمة المتوسطة للدّالة $f$ على المجال $[0;1]$ هي: \quad أ) $\dfrac19$ \qquad ب) $-\dfrac89$ \qquad جـ) $\dfrac89$
+  \item الدالة $f$ متزايدة تماما على المجال: \quad أ) $[3;+\infty[$ \qquad ب) $[-3;+\infty[$ \qquad جـ) $]-\infty;3]$
+  \item المستقيم ذو المعادلة $y=-\dfrac53$ يقطع المنحنى $(C_f)$ في نقطتين فاصلتاهما: \quad أ) $1$ و $5$ \qquad ب) $1$ و $-5$ \qquad جـ) $-1$ و $-5$
+\end{questions}
+\begin{solution}
+  \textbf{جـ)} الدوال الأصلية $\frac19x^3-x^2+c$ ، و $F(1)=\frac19-1+c=0$ ومنه $c=\frac89$. \pts{1}
+  \textbf{ب)} $\dfrac1{1-0}\displaystyle\int_0^1f(x)\,dx=\left[\dfrac{x^3}9-x^2\right]_0^1=-\dfrac89$ \pts{1}
+  \textbf{أ)} $f'(x)=\frac23x-2\ge0\iff x\ge3$. \pts{1}
+  \textbf{أ)} $\frac13x^2-2x+\frac53=0\iff x^2-6x+5=0\iff x=1$ أو $x=5$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+المتتالية الهندسية $(v_n)$ حدّها الأول $v_0$ وأساسها $q$ موجبان تماماً و: $\begin{cases}\ln v_5+\ln v_3=8\ln2\\ \ln v_5-\ln v_3=2\ln2\end{cases}$
+\begin{questions}
+  \item بيّن أنّ: $v_5=32$ و $v_3=8$.
+  \item أ) بيّن أنّ: $q=2$ و $v_0=1$. \quad ب) اكتب $v_n$ بدلالة $n$. \quad جـ) هل العدد $1024$ حدّ من حدود المتتالية $(v_n)$؟
+  \item المتتالية $(w_n)$ معرّفة على مجموعة الأعداد الطبيعية $\N$ بـ: $w_n=2n-3+2^n$.\par
+        أ) تحقّق أنّ: $w_n=u_n+v_n$ ، حيث $(u_n)$ متتالية حسابية يُطلب تعيين أساسها وحدّها الأول $u_0$.\par
+        ب) من أجل كل عدد طبيعي $n$ نضع: $S_n=w_0+w_1+\dots+w_n$. بيّن أنّه من أجل كل عدد طبيعي $n$: $S_n=(n+1)(n-3)+2^{n+1}-1$.
+\end{questions}
+\begin{solution}
+  $\ln\left(v_5v_3\right)=\ln256$ و $\ln\dfrac{v_5}{v_3}=\ln4$: $v_5v_3=256$ و $v_5=4v_3$ ، ومنه $v_3^2=64$ أي $v_3=8$ و $v_5=32$. \pts{1}
+  $q^2=\dfrac{v_5}{v_3}=4$ و $q>0$: $q=2$ ؛ $v_0=\dfrac{v_3}{q^3}=1$. \pts{0.75}
+  $v_n=2^n$ \pts{0.25} ؛ $1024=2^{10}$: نعم، هو $v_{10}$. \pts{0.5}
+  $u_n=w_n-v_n=2n-3$: حسابية أساسها $2$ وحدّها الأول $u_0=-3$. \pts{0.75}
+  $S_n=\dfrac{(n+1)\left(u_0+u_n\right)}2+\left(2^{n+1}-1\right)=\dfrac{(n+1)(2n-6)}2+2^{n+1}-1=(n+1)(n-3)+2^{n+1}-1$ \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+المتتالية العددية $(u_n)$ معرّفة بحدّها الأول $u_0$ حيث: $u_0=5$ و من أجل كلّ عدد طبيعي $n$: $u_{n+1}=\dfrac57u_n+\dfrac67$.
+\begin{questions}
+  \item برهن بالتراجع أنّه من أجل كلّ عدد طبيعي $n$: $u_n>3$.
+  \item ادرس اتجاه تغيّر المتتالية $(u_n)$ واستنتج أنّها متقاربة.
+  \item المتتالية العددية $(v_n)$ معرّفة من أجل كلّ عدد طبيعي $n$ بـ: $v_n=u_n-3$.\par
+        أ) بيّن أنّ المتتالية $(v_n)$ هندسية يُطلب تعيين أساسها وحدّها الأول. \quad ب) اكتب عبارة $v_n$ بدلالة $n$.\par
+        جـ) استنتج أنّه من أجل كلّ عدد طبيعي $n$: $u_n=2\times\left(\dfrac57\right)^n+3$ واحسب نهاية $(u_n)$.
+  \item عيّن أصغر قيمة للعدد الطبيعي $n$ التي يكون من أجلها: $u_n<\dfrac72$.
+\end{questions}
+\begin{solution}
+  $u_0=5>3$ ؛ إذا كان $u_n>3$ فإن $u_{n+1}>\frac{15}7+\frac67=3$. \pts{0.75}
+  $u_{n+1}-u_n=\dfrac{6-2u_n}7=\dfrac27\left(3-u_n\right)<0$: متناقصة ومحدودة من الأسفل بـ $3$ فهي متقاربة. \pts{0.75}
+  $v_{n+1}=\dfrac57u_n+\dfrac67-3=\dfrac57\left(u_n-3\right)=\dfrac57v_n$ ؛ $v_0=2$. \pts{0.75}
+  $v_n=2\left(\dfrac57\right)^n$ ، $u_n=2\left(\dfrac57\right)^n+3$ و $\lim u_n=3$. \pts{0.75}
+  $u_n<\dfrac72\iff\left(\dfrac57\right)^n<\dfrac14\iff n>\dfrac{\ln4}{\ln\frac75}\approx4{,}12$: أصغر قيمة $n=5$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[8]
+\cotecote{0.62}{%
+\textbf{I)} الجدول المقابل هو جدول تغيرات الدّالة $g$ المعرّفة على المجال $]0;+\infty[$ بـ: \mbox{$g(x)=3x^3-2+4\ln x$}.
+\begin{questions}
+  \item بيّن أنّ المعادلة $g(x)=0$ تقبل حلاً وحيداً $\alpha$ حيث: $0{,}9<\alpha<1$.
+  \item استنتج إشارة $g(x)$ حسب قيم $x$ من $]0;+\infty[$.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.8]
+  \tkzTabInit[lgt=1.1,espcl=3]{$x$/0.8,$g'(x)$/0.8,$g(x)$/1.6}{$0$,$+\infty$}
+  \tkzTabLine{,+,}
+  \tkzTabVar{-/ $-\infty$, +/ $+\infty$}
+\end{tikzpicture}
+\end{LTR}}
+\textbf{II)} الدّالة العددية $f$ معرّفة على $]0;+\infty[$ بـ: $f(x)=3x-2-\dfrac{2\ln x}{x^2}$. $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد المتجانس $\repere$ (تُؤخذ وحدة الطول $2\,\mathrm{cm}$).
+\begin{questions}[resume]
+  \item احسب كلاً من $\lim\limits_{\substack{x\to0\\x>0}}f(x)$ و $\lim\limits_{x\to+\infty}f(x)$. \ (يُعطى: $\lim\limits_{x\to+\infty}\dfrac{\ln x}{x^2}=0$)
+  \item أ) بيّن أنّ المستقيم $(\Delta)$ ذا المعادلة $y=3x-2$ مقارب مائل للمنحنى $(C_f)$. \quad ب) ادرس وضعية المنحنى $(C_f)$ بالنسبة إلى المستقيم $(\Delta)$.
+  \item أ) بيّن أنّه من أجل كلّ عدد حقيقي $x$ من المجال $]0;+\infty[$: $f'(x)=\dfrac{g(x)}{x^3}$. \quad ب) استنتج اتجاه تغيّر الدّالة $f$ ، ثم شكّل جدول تغيّراتها.
+  \item ارسم كلاً من $(\Delta)$ و $(C_f)$. \ (تؤخذ $f(\alpha)\approx0{,}9$)
+  \item الدالة $H$ معرّفة على المجال $]0;+\infty[$ بـ: $H(x)=\dfrac{1+\ln x}x$.\par
+        أ) بيّن أنّ $H$ دالة أصلية للدالة: $x\mapsto-\dfrac{\ln x}{x^2}$ على المجال $]0;+\infty[$.\par
+        ب) احسب بـ $\mathrm{cm}^2$ مساحة الحيّز المستوي المحدّد بالمنحنى $(C_f)$ و حامل محور الفواصل والمستقيمين اللذين معادلتاهما: $x=1$ و $x=2$.
+\end{questions}
+\begin{solution}
+  $g$ مستمرة ومتزايدة تماماً من $-\infty$ إلى $+\infty$ ؛ $g(0{,}9)\approx-0{,}23<0$ و $g(1)=1>0$. \pts{0.75}
+  $g(x)<0$ على $]0;\alpha[$ و $g(x)>0$ على $]\alpha;+\infty[$. \pts{0.5}
+  $-\dfrac{2\ln x}{x^2}\xrightarrow[x\to0^+]{}+\infty$: $\lim\limits_{0^+}f=+\infty$ ؛ $\lim\limits_{+\infty}f=+\infty$. \pts{1}
+  $f(x)-(3x-2)=-\dfrac{2\ln x}{x^2}\xrightarrow[x\to+\infty]{}0$ \pts{0.5}
+  $(C_f)$ فوق $(\Delta)$ على $]0;1[$ ، تحته على $]1;+\infty[$ ، ويقطعه في $(1;1)$. \pts{0.75}
+  $\left(\dfrac{\ln x}{x^2}\right)'=\dfrac{1-2\ln x}{x^3}$ ، ومنه $f'(x)=3-\dfrac{2-4\ln x}{x^3}=\dfrac{3x^3-2+4\ln x}{x^3}=\dfrac{g(x)}{x^3}$ \pts{1}
+  $f$ متناقصة على $]0;\alpha]$ ومتزايدة على $[\alpha;+\infty[$. \pts{0.75}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.8]
+    \bxrepere{-1}{3}{-1}{5}
+    \draw[thick,dashed,bxaccent,domain=0.35:2.3] plot (\x,{3*\x-2}) node[right,font=\scriptsize]{$(\Delta)$};
+    \draw[bx curve,domain=0.42:2.3,samples=120] plot (\x,{3*\x-2-2*ln(\x)/(\x*\x)});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1}
+  $H'(x)=\dfrac{\frac1x\times x-(1+\ln x)}{x^2}=-\dfrac{\ln x}{x^2}$ \pts{0.5}
+  $f>0$ على $[1;2]$: $\mathcal A=\left[\dfrac32x^2-2x\right]_1^2+2\left[H(x)\right]_1^2=\dfrac52+(1+\ln2)-2=\dfrac32+\ln2$ وحدة مساحة،
+  أي $4\left(\dfrac32+\ln2\right)=6+4\ln2\approx8{,}77\,\mathrm{cm}^2$. \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\finsujetbac[]{الثاني}
+\end{document}

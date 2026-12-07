@@ -1,0 +1,98 @@
+%% =====================================================================
+%%  مكتبة البيان للمواضيع — اختبار تجريبي للسنة الأولى ثانوي (الفصل الثاني)
+%%  المصدر: كتاب «البيان» للسنة الأولى ثانوي — الفصل الثاني، الموضوع التجريبي 9
+%%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+%%  غيّر اسم المؤسسة واسمك أدناه؛ والتصميم من خيارات \documentclass:
+%%    classique | couleur | cadre | colonnes | bac   (و \theme{HEX} للون)
+%% =====================================================================
+%% الحل المفصّل (بيئة hall) يظهر في التصحيح فقط، وكذلك علامات \nuqta.
+\documentclass[classique]{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{جذع مشترك علوم وتكنولوجيا}
+\duree{ساعتان}
+\titre{الاختبار التجريبي التاسع — الفصل الثاني}
+
+\begin{document}
+\entete
+
+\begin{exercice}[4][أسئلة متعددة الاختيارات مع التبرير]
+\begin{center}\small\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|p{4.6cm}|c|c|c|}
+\hline
+\rowcolor{ramiNavy}\hd{} & \hd{العبارة} & \hd{أ} & \hd{ب} & \hd{ج} \\ \hline
+1 & عدد حلول $x^2+2x+3=0$ & $0$ & $1$ & $2$ \\ \hline
+2 & رأس منحنى $2x^2-8x+3$ & $\xy2{-5}$ & $\xy{-2}{27}$ & $\xy4{3}$ \\ \hline
+3 & $M\left(-\frac{7\pi}6\right)$ تقع في الربع & الأول & الثاني & الثالث \\ \hline
+4 & المستقيم المار بـ $\xy12$ وشعاع توجيهه $\xy3{-1}$ & $x+3y-7=0$ & $3x-y-1=0$ & $x-3y+5=0$ \\ \hline
+\end{tabular}
+\end{center}
+\end{exercice}
+
+\begin{exercice}[8][الأشعة والهندسة التحليلية]
+المعلم متعامد ومتجانس. $A\xy1{-1}$ و $B\xy41$، و $\vec u=\vect{AB}$ و $\vec v\xy{-2}3$.
+\begin{enumerate}
+\item عيّن $D$ بحيث $\vect{AD}=\vec v$، ثم $C$ بحيث يكون $ABCD$ متوازي أضلاع. \nuqta{1}
+\item عيّن $I$ منتصف $[BC]$. \nuqta{1}
+\item $E$ نقطة تحقق $\vect{AE}=\frac23\vect{AI}$. بيّن أن $\vect{AE}=\frac23\vec u+\frac13\vec v$ وعيّن إحداثيي $E$. \nuqta{1.5}
+\item بيّن أن $B$ و $E$ و $D$ على استقامة واحدة وأن $\vect{BE}=\frac13\vect{BD}$. \nuqta{1.5}
+\item اكتب معادلة $(BD)$. \nuqta{1.5}
+\item بيّن أن $ABCD$ مربع. \nuqta{1.5}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[8][ترييض ودالة ومتراجحة]
+تنتج ورشة $x$ قطعة يومياً ($0\le x\le40$). الكلفة $C(x)=x^2+20x+100$ (بالدينار) وثمن بيع القطعة $60$ دج.
+\begin{enumerate}
+\item بيّن أن الربح هو $P(x)=-x^2+40x-100$. \nuqta{1}
+\item اكتب $P(x)$ على الشكل النموذجي. \nuqta{2}
+\item عيّن الإنتاج الذي يحقق أكبر ربح وقيمة هذا الربح. \nuqta{1}
+\item عيّن الإنتاج الذي يكون الربح عنده غير سالب. \nuqta{2}
+\item عيّن الإنتاج الذي يكون الربح عنده $200$ دج على الأقل. \nuqta{2}
+\end{enumerate}
+\end{exercice}
+
+\finsujet
+
+\begin{hall}[الحل المفصل للموضوع التجريبي التاسع]
+\khatwa{التمرين الأول (04 نقاط):}
+\begin{enumerate}
+\item \textbf{أ)} $\Delta=4-12=-8<0$. \radarnuqta{1}
+\item \textbf{أ)} $\alpha=\frac84=2$ و $f(2)=8-16+3=-5$. \radarnuqta{1}
+\item \textbf{ب)} $-\frac{7\pi}6+2\pi=\frac{5\pi}6$: الربع الثاني. \radarnuqta{1}
+\item \textbf{أ)} شعاع توجيه $x+3y-7=0$ هو $\xy{-3}{1}$ (مرتبط بـ $\xy3{-1}$)، و $1+6-7=0$. \radarnuqta{1}
+\end{enumerate}
+\khatwa{التمرين الثاني (08 نقاط):}
+% FIG:e09g
+\begin{center}\begin{LTR}\begin{tikzpicture}[font=\small,scale=0.6]
+  \rAxes{-2}{5}{-2}{5}
+  \coordinate (A) at (1,-1); \coordinate (B) at (4,1); \coordinate (C) at (2,4); \coordinate (D) at (-1,2);
+  \coordinate (I) at (3,2.5); \coordinate (E) at ({7/3},{4/3});
+  \draw[line width=1.4pt,ramiNavy,fill=ramiTeal!8] (A)--(B)--(C)--(D)--cycle;
+  \draw[line width=1.1pt,ramiOrange] (A)--(I); \draw[line width=1.1pt,ramiPurple] (B)--(D);
+  \rPt{A}{below}{A} \rPt{B}{right}{B} \rPt{C}{above}{C} \rPt{D}{left}{D}
+  \rPt[ramiOrange]{I}{right}{I} \rPt[ramiRed]{E}{below}{E}
+\end{tikzpicture}\end{LTR}\end{center}
+\begin{enumerate}
+\item $\vec u\xy32$. $D\xy{1-2}{-1+3}=\xy{-1}2$، و $\vect{AC}=\vec u+\vec v$ فـ $C\xy24$. \radarnuqta{1}
+\item $I\xy{\frac{4+2}2}{\frac{1+4}2}=\xy3{\frac52}$. \radarnuqta{1}
+\item $\vect{AI}=\vect{AB}+\frac12\vect{BC}=\vec u+\frac12\vec v$ فـ $\vect{AE}=\frac23\vec u+\frac13\vec v$. \radarnuqta{1} $E\xy{1+2-\frac23}{-1+\frac43+1}=\xy{\frac73}{\frac43}$. \radarnuqta{0.5}
+\item $\vect{BE}=\vect{AE}-\vec u=-\frac13\vec u+\frac13\vec v=\frac13(\vec v-\vec u)=\frac13\vect{BD}$. \radarnuqta{1} بالإحداثيات: $\vect{BE}\xy{-\frac53}{\frac13}$ و $\vect{BD}\xy{-5}1$. \radarnuqta{0.5}
+\item $m=\frac{2-1}{-1-4}=-\frac15$ و $1=-\frac45+p$ فـ $p=\frac95$: $(BD):\ y=-\frac15x+\frac95$. \radarnuqta{1.5}
+\item $AB^2=13$ و $AD^2=4+9=13$ و $BD^2=25+1=26=AB^2+AD^2$: الزاوية $\widehat A$ قائمة وضلعان متتاليان متساويان: مربع. \radarnuqta{1.5}
+\end{enumerate}
+\khatwa{التمرين الثالث (08 نقاط):}
+\begin{enumerate}
+\item $P(x)=60x-(x^2+20x+100)=-x^2+40x-100$. \radarnuqta{1}
+\item $\alpha=20$ و $P(20)=-400+800-100=300$: $P(x)=-(x-20)^2+300$. \radarnuqta{2}
+\item أكبر ربح $300$ دج عند إنتاج $20$ قطعة. \radarnuqta{1}
+\item $P(x)\ge0\iff(x-20)^2\le300\iff\abs{x-20}\le10\sqrt3\iff x\in[20-10\sqrt3;20+10\sqrt3]\approx[2.68;37.32]$. وبما أن $x$ عدد قطع: من $3$ إلى $37$ قطعة. \radarnuqta{2}
+\item $P(x)\ge200\iff(x-20)^2\le100\iff x\in[10;30]$. \radarnuqta{2}
+\end{enumerate}
+\begin{masyada}
+في (4) و(5) نعود إلى السياق: $x$ عدد قطع صحيح، فالجواب النهائي يُكتب بالقطع لا بالمجال الحقيقي وحده؛ وهذا ما يميّز الترييض عن الحل الجبري المجرد.
+\end{masyada}
+\end{hall}
+\end{document}

@@ -1,0 +1,356 @@
+% مكتبة البيان للمواضيع — سلسلة تمارين: تحدّيات الأولمبياد والنزول اللانهائي — صرّف بـ XeLaTeX
+\documentclass[moderne,serie]{bayan-exam}
+
+\etablissement{ثانوية الخنساء — ولاية تيزي وزو}
+\enseignant{الأستاذة: رويبح رقية}
+\anneescolaire{2026/2025}
+\niveau{3 رياضيات / تقني رياضي}
+\axe{الحساب المتقدم — فيرما، كاتالان والنزول اللانهائي}
+\titre{سلسلة تمارين: تحدّيات الأولمبياد والنزول اللانهائي}
+
+\begin{document}
+\entete
+
+\begin{exercice}[][برج القوى لـ 7 وحساب آخر رقمين]
+\begin{questions}
+\item عيّن رقم الآحاد ورقم العشرات في الكتابة العشرية للعدد $7^{2026}$.
+\item عيّن رقم الآحاد في الكتابة العشرية للعدد الضخم $M = 7^{\left(7^{2026}\right)}$.
+\end{questions}
+\begin{solution}
+\textbf{1. رقم الآحاد والعشرات لـ $7^{2026}$ (الموافقة بترديد $100$):}
+معرفة آخر رقمين تعادل إيجاد باقي القسمة على $100$. نحسب القوى الأولى للعدد $7$ بترديد $100$:
+\[7^1 \equiv 7,\qquad 7^2 \equiv 49,\qquad 7^3 = 343 \equiv 43,\qquad \mathbf{7^4 = 2401 \equiv 1\,[100]}\]
+بشكل مذهل، دور $7^n$ بترديد $100$ هو $\mathbf{4}$ فقط! نقسم الأس $2026$ على $4$: $2026 = 4 \times 506 + \mathbf{2}$. ومنه:
+\[7^{2026} = (7^4)^{506} \cdot 7^2 \equiv 1^{506} \cdot 49 = \mathbf{49\,[100]}\]
+إذن آخر رقمين للعدد $7^{2026}$ هما $49$: \textbf{رقم الآحاد $9$ ورقم العشرات $4$}.
+
+\textbf{2. رقم الآحاد لبرج القوى $M = 7^{\left(7^{2026}\right)}$ (الموافقة بترديد $10$):}
+بواقي $7^m$ بترديد $10$ دورية بدور $4$: $\{1, 7, 9, 3\}$. نحتاج إذن معرفة باقي الأس $m = 7^{2026}$ على الدور $\mathbf{4}$:
+\[7 \equiv -1\,[4] \implies m = 7^{2026} \equiv (-1)^{2026} = \mathbf{1\,[4]} \quad \text{(وهو متسق مع $49 \equiv 1\,[4]$!)}\]
+إذن يوجد $k \in \mathbb{N}$ بحيث $m = 4k + 1$. وبالتعويض نجد: $M = 7^{4k+1} = (7^4)^k \cdot 7 \equiv 1^k \cdot 7 = \mathbf{7\,[10]}$.\\
+رقم الآحاد للعدد الفلكي $M$ هو $\mathbf{7}$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][صحيحيّة كسر جبري باستعمال قاعدة الحصر]
+عيّن جميع الأعداد الصحيحة $n \in \mathbb{Z}$ التي يكون من أجلها العدد $Q = \dfrac{n^3 + 2n + 7}{n^2 + 1}$ عدداً صحيحاً.
+\begin{solution}
+نُجري القسمة الإقليدية لكثير الحدود البسط على المقام $n^2 + 1$:
+\[n^3 + 2n + 7 = n(n^2 + 1) + (n + 7) \implies Q = n + \frac{n + 7}{n^2 + 1}\]
+ومنه $Q \in \mathbb{Z} \iff \mathbf{(n^2 + 1) \mid (n + 7)}$. نميّز حالتين أساسيتين (حذار من نسيان الصفر!):
+\begin{itemize}
+\item \textbf{الحالة 1 ($n + 7 = 0$):} نجد $\mathbf{n = -7}$. وبما أن $50 \mid 0$، فإن $n = -7$ حل صحيح (يعطي $Q = -7$).
+\item \textbf{الحالة 2 ($n + 7 \neq 0$):} بما أن القاسم $n^2 + 1 > 0$ يقسم عدداً غير معدوم، نطبق قاعدة الحصر $\mathbf{n^2 + 1 \le |n + 7|}$:
+\begin{itemize}
+\item إذا كان $n \le -8$ (أي $n+7 < 0$): $n^2 + 1 \le -n - 7 \iff n^2 + n + 8 \le 0$، مستحيلة لأن $\Delta = -31 < 0$.
+\item إذا كان $n \ge -6$ (أي $n+7 > 0$): $n^2 + 1 \le n + 7 \iff n^2 - n - 6 \le 0 \iff (n - 3)(n + 2) \le 0$.\\
+إذن $\mathbf{n \in \{-2, -1, 0, 1, 2, 3\}}$.
+\end{itemize}
+\end{itemize}
+\textbf{اختبار القيم الست في الشرط $(n^2+1) \mid (n+7)$:}\\
+$n=-2$: $5 \mid 5$ (نعم)؛ $n=-1$: $2 \mid 6$ (نعم)؛ $n=0$: $1 \mid 7$ (نعم)؛ $n=1$: $2 \mid 8$ (نعم)؛ $n=2$: $5 \nmid 9$ (لا)؛ $n=3$: $10 \mid 10$ (نعم).\\
+\textbf{الخلاصة النهائية:} مجموعة جميع الحلول في $\mathbb{Z}$ هي $\mathbf{S = \{-7, -2, -1, 0, 1, 3\}}$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][العدد المتناظر 12321 وخواصه في أي أساس]
+ليكن $x \ge 4$ أساساً لنظام تعداد، ونعتبر العدد المتناظر \LR{(Palindrome)}: $\mathbf{N = \overline{12321}^{(x)}}$.
+\begin{questions}
+\item أثبت أن $N$ هو دوماً مربع تام في كل أساس $x \ge 4$، واكتب جذره التربيعي $\sqrt{N}$ في الأساس $x$.
+\item عيّن جميع الأسس $x \ge 4$ التي يكون من أجلها $N$ قابلاً للقسمة على $7$.
+\item أثبت أنه مهما كان الأساس $x \ge 4$، فإن العدد $N$ \textbf{لا يقبل القسمة أبداً على $5$}.
+\end{questions}
+\begin{solution}
+\textbf{1. إثبات المربع التام:}
+بنشر $N$ نلاحظ المتطابقة العبقرية:
+\[N = x^4 + 2x^3 + 3x^2 + 2x + 1 = \mathbf{(x^2 + x + 1)^2}\]
+ومنه $N$ مربع تام دوماً، وجذره التربيعي في الأساس $x \ge 4$ هو: $\mathbf{\sqrt{N} = x^2 + x + 1 = \overline{111}^{(x)}}$.
+
+\textbf{2. قابلية قسمة $N$ على $7$:}
+بما أن $7$ عدد أولي، فإن $7 \mid (x^2 + x + 1)^2 \iff 7 \mid (x^2 + x + 1)$. نختبر $x \in \{0,1,2,3,4,5,6\}\,[7]$:
+$x \equiv 0 \to 1$؛ $x \equiv 1 \to 3$؛ $\mathbf{x \equiv 2 \to 7 \equiv 0}$؛ $x \equiv 3 \to 13 \equiv 6$؛ $\mathbf{x \equiv 4 \to 21 \equiv 0}$؛ $x \equiv 5 \to 31 \equiv 3$؛ $x \equiv 6 \to 43 \equiv 1$.\\
+ومنه $7 \mid N \iff \mathbf{x = 7k + 2}$ ($k \in \mathbb{N}^*$) أو $\mathbf{x = 7k + 4}$ ($k \in \mathbb{N}$). (أول الأسس: $4, 9, 11, 16, 18, \dots$).
+
+\textbf{3. استحالة القسمة على $5$:}
+بما أن $5$ أولي، يكفي إثبات أن $x^2 + x + 1 \not\equiv 0\,[5]$ لكل $x$. نختبر بواقي $x$ بترديد $5$:
+\[x \equiv 0 \to 1, \quad x \equiv 1 \to 3, \quad x \equiv 2 \to 2, \quad x \equiv 3 \to 3, \quad x \equiv 4 \to 1 \pmod{5}\]
+العبارة لا تنعدم أبداً بترديد $5$، ومنه $5 \nmid \sqrt{N}$ وبالتالي $\mathbf{5 \nmid N}$ مهما كان الأساس $x \ge 4$!
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][معادلات ديوفانتية والنزول اللانهائي لفيرما]
+\begin{questions}
+\item أثبت باستعمال الموافقات بترديد $5$ أن المعادلة $x^2 - 5y^2 = 2$ لا تقبل أي حل في $\mathbb{Z}^2$.
+\item أثبت باستعمال تقنية \textbf{النزول اللانهائي \LR{(Descente infinie)}} أن الثلاثية الوحيدة $(x, y, z) \in \mathbb{Z}^3$ التي تحقق المعادلة $(F): \; \mathbf{x^3 + 2y^3 + 4z^3 = 0}$ هي الثلاثية المعدومة $(0, 0, 0)$.
+\end{questions}
+\begin{solution}
+\textbf{1. استحالة حل $x^2 - 5y^2 = 2$:}
+بتمرير الموافقة بترديد $5$ نجد $\mathbf{x^2 \equiv 2\,[5]}$. لكن بواقي المربعات بترديد $5$ هي فقط $\{0, 1, 4\}$ (لأن $0^2=0$، $(\pm 1)^2=1$، $(\pm 2)^2=4$). إذن $x^2$ لا يوافق أبداً $2$ بترديد $5$، والمعادلة مستحيلة الحل في $\mathbb{Z}^2$.
+
+\textbf{2. إثبات أن $(0,0,0)$ هو الحل الوحيد لـ $(F)$ بالنزول اللانهائي:}
+نفرض جدلاً وجود حل $(x, y, z) \in \mathbb{Z}^3$ غير معدوم يحقق $x^3 + 2y^3 + 4z^3 = 0$:
+\begin{questions}
+\item لدينا $x^3 = 2(-y^3 - 2z^3)$، إذن $x^3$ زوجي $\implies x$ زوجي، فيُكتب $\mathbf{x = 2x_1}$ ($x_1 \in \mathbb{Z}$).
+\item نعوّض ونختزل على $2$: $8x_1^3 + 2y^3 + 4z^3 = 0 \implies 4x_1^3 + y^3 + 2z^3 = 0$. ومنه $y^3$ زوجي $\implies \mathbf{y = 2y_1}$.
+\item نعوّض ونختزل على $2$: $4x_1^3 + 8y_1^3 + 2z^3 = 0 \implies 2x_1^3 + 4y_1^3 + z^3 = 0$. ومنه $z^3$ زوجي $\implies \mathbf{z = 2z_1}$.
+\item نعوّض ونختزل على $2$ للمرة الثالثة: $2x_1^3 + 4y_1^3 + 8z_1^3 = 0 \implies \mathbf{x_1^3 + 2y_1^3 + 4z_1^3 = 0}$!
+\end{questions}
+
+\begin{figltr}
+\begin{tikzpicture}[scale=0.85]
+\node[draw=bxmain, very thick, fill=bxmain!8, rounded corners=5pt, inner sep=5pt, font=\small\bfseries, text=bxmain] (s0) at (0,0) {$(x, y, z)$};
+\node[draw=ramiBlue, very thick, fill=ramiBlue!8, rounded corners=5pt, inner sep=5pt, font=\small\bfseries, text=ramiBlue] (s1) at (3.1,0) {$(x_1, y_1, z_1)$};
+\node[draw=bxaccent, very thick, fill=bxaccent!10, rounded corners=5pt, inner sep=5pt, font=\small\bfseries, text=bxaccent] (s2) at (6.5,0) {$(x_2, y_2, z_2)$};
+\node[draw=ramiRed, very thick, fill=ramiRed!10, rounded corners=5pt, inner sep=5pt, font=\small\bfseries, text=ramiRed, align=center] (sk) at (10.7,0) {$\cdots \implies 2^k \mid x, y, z$\\$(\forall k \in \mathbb{N})$};
+\draw[->, ultra thick, ramiOrange] (s0.east) -- node[above=2pt, font=\footnotesize\bfseries, ramiOrange] {$\div 2$} (s1.west);
+\draw[->, ultra thick, ramiOrange] (s1.east) -- node[above=2pt, font=\footnotesize\bfseries, ramiOrange] {$\div 2$} (s2.west);
+\draw[->, ultra thick, ramiRed, dashed] (s2.east) -- node[above=2pt, font=\scriptsize\bfseries, ramiRed, align=center] {\RL{تكرار}\\\RL{لا نهائي}} (sk.west);
+\end{tikzpicture}
+\end{figltr}
+
+بما أن $(x_1, y_1, z_1)$ يحقق نفس المعادلة تماماً، يمكن تكرار العملية إلى ما لا نهاية، فنستنتج أن $x$ و $y$ و $z$ تقبل القسمة على $2^k$ مهما كَبُر $k \in \mathbb{N}$! وهذا مستحيل لأي عدد صحيح غير معدوم (لأن $2^k$ يتجاوز $|x|$ حتماً). إذن $\mathbf{(x, y, z) = (0, 0, 0)}$ هو الحل الوحيد!
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][أعداد فيرما وبرهان أويلر العبقري]
+نعرّف من أجل كل $n \in \mathbb{N}$ عدد فيرما: $F_n = 2^{2^n} + 1$.
+\begin{questions}
+\item احسب $F_0, F_1, F_2, F_3$، واكتب $F_n$ ($n \ge 1$) في الأساس $2$.
+\item برهن بالتراجع أنه لكل $n \ge 1$:
+\[F_0 \cdot F_1 \cdot F_2 \cdots F_{n-1} = F_n - 2\]
+\item استنتج أن كل عددين مختلفين من أعداد فيرما أوليان فيما بينهما (لا قاسم مشترك $>1$ بينهما).
+\item أثبت أن رقم الآحاد العشري للعدد $F_n$ يساوي دوماً $7$ لكل $n \ge 2$.
+\item ظنّ فيرما أن كل $F_n$ أولي، فدحض أويلر ذلك سنة $1732$ بإثبات أن $641 \mid F_5$. \textbf{دون حساب $2^{32}$}، لاحظ أن $641 = 5 \cdot 2^7 + 1 = 5^4 + 2^4$ وأثبت بالموافقات أن $F_5 \equiv 0\,[641]$.
+\end{questions}
+\begin{solution}
+\textbf{1. القيم الأولى والكتابة الثنائية:}
+$F_0 = 3$، $F_1 = 5$، $F_2 = 17$، $F_3 = 257$ (كلها أولية!).
+في الأساس $2$ ($n \ge 1$):
+\[F_n = 1 \cdot 2^{2^n} + 1 \cdot 2^0 = \mathbf{\overline{1\underbrace{00\dots 0}_{2^n - 1}1}^{(2)}}\]
+
+\textbf{2. البرهان بالتراجع:}
+\begin{itemize}
+\item \textbf{عند $n = 1$:} الطرف الأيسر $F_0 = 3$ والأيمن $F_1 - 2 = 5 - 2 = 3$ (محققة).
+\item \textbf{الوراثة:} نفرض $F_0 \cdots F_{n-1} = F_n - 2$. نضرب الطرفين في $F_n$:
+\begin{align*}
+F_0 \cdots F_{n-1} F_n &= (F_n - 2) F_n \\
+&= (2^{2^n} - 1)(2^{2^n} + 1) \\
+&= 2^{2^{n+1}} - 1 = \mathbf{F_{n+1} - 2}
+\end{align*}
+\end{itemize}
+
+\textbf{3. الأولية المثنى مثنى (نتيجة عبقرية):}
+ليكن $m < n$، وليكن $d > 0$ قاسماً مشتركاً لـ $F_m$ و $F_n$. بما أن $m \le n - 1$، فإن $F_m$ أحد عوامل الجداء $F_0 \cdots F_{n-1} = F_n - 2$:
+\begin{figltr}
+\begin{tikzpicture}[x=1cm, y=1cm]
+\node[draw=bxmain, thick, fill=bxmain!8, rounded corners=4pt, font=\scriptsize\bfseries, text=bxmain, align=center, inner sep=3.5pt] (a) at (0,0) {$d \mid F_m$\\ $\implies d \mid (F_n-2)$};
+\node[draw=ramiBlue, thick, fill=ramiBlue!8, rounded corners=4pt, font=\scriptsize\bfseries, text=ramiBlue, inner sep=3.5pt] (b) at (2.85,0) {$d \mid F_n$};
+\node[draw=ramiRed, very thick, fill=ramiRed!8, rounded corners=4pt, font=\scriptsize\bfseries, text=ramiRed, align=center, inner sep=3.5pt] (c) at (5.45,0) {$d \mid 2$ \RL{و} $F_n$ \RL{فردي}\\ $\implies \mathbf{d = 1}$};
+\draw[->, very thick, bxaccent] (a.east) -- (b.west);
+\draw[->, very thick, ramiGreen!80!black] (b.east) -- (c.west);
+\end{tikzpicture}
+\end{figltr}
+بالتآلف الخطي: $d \mid [F_n - (F_n - 2)] = 2 \implies d \in \{1, 2\}$. لكن $F_n = 2^{2^n} + 1$ فردي دوماً، إذن $d \neq 2$ ومنه $\mathbf{d = 1}$!
+
+\textbf{4. رقم الآحاد لـ $F_n$ ($n \ge 2$):}
+من أجل $n \ge 2$، العدد $2^n$ مضاعف لـ $4$، أي $2^n = 4k$ ($k \ge 1$). وبما أن $2^4 = 16 \equiv 6\,[10]$ و $6^k \equiv 6\,[10]$ لكل $k \ge 1$:
+\[F_n = (2^4)^k + 1 \equiv 6^k + 1 \equiv 6 + 1 = \mathbf{7\,[10]}\]
+
+\textbf{5. برهان أويلر العبقري ($641 \mid F_5$):}
+لدينا $641 = 5 \cdot 2^7 + 1 \implies \mathbf{5 \cdot 2^7 \equiv -1\,[641]}$. نرفع الطرفين للقوة $4$:
+\[(5 \cdot 2^7)^4 \equiv (-1)^4\,[641] \implies \mathbf{5^4 \cdot 2^{28} \equiv 1\,[641]} \quad (1)\]
+من جهة أخرى: $641 = 5^4 + 2^4 \implies \mathbf{5^4 \equiv -2^4\,[641]}$ \quad $(2)$.
+نعوّض $(2)$ في $(1)$ فنحصل على الضربة القاضية:
+\begin{align*}
+(-2^4) \cdot 2^{28} \equiv 1\,[641] &\implies -2^{32} \equiv 1\,[641] \\
+&\implies \mathbf{2^{32} + 1 \equiv 0\,[641]}
+\end{align*}
+إذن $641 \mid F_5$ دون أي آلة حاسبة!
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][حل المعادلة الديوفانتية لثنائية القوى]
+نريد تعيين جميع الثنائيات $(x, y) \in \mathbb{N}^2$ التي تحقق $|3^x - 2^y| = 1$.
+\begin{questions}
+\item \textbf{الحالة الأولى ($3^x - 2^y = 1$):}
+\begin{questions}
+\item اختبر القيم $y \in \{0, 1, 2\}$.
+\item نفرض $y \ge 3$. بالمرور إلى الموافقة بترديد $8$، برهن أن $x$ عدد زوجي ($x = 2k,\; k \in \mathbb{N}^*$).
+\item حلّل $3^{2k} - 1 = 2^y$، واستنتج أن $3^k - 1 = 2^a$ و $3^k + 1 = 2^b$ مع $a < b$.
+\item باستعمال الفرق $2^b - 2^a = 2$، أثبت أن $(2, 3)$ هو الحل الوحيد لـ $y \ge 3$.
+\end{questions}
+\item \textbf{الحالة الثانية ($2^y - 3^x = 1$):} باتباع منهجية مماثلة (اختبر $x \in \{0, 1\}$، ثم مرّ بترديد $3$ عند $x \ge 2$)، عيّن جميع حلول المعادلة الثانية، ثم لخّص حلول $|3^x - 2^y| = 1$.
+\end{questions}
+\begin{solution}
+\textbf{1. حل المعادلة $3^x - 2^y = 1$ في $\mathbb{N}^2$:}
+\begin{itemize}
+\item \textbf{(أ) اختبار $y \in \{0, 1, 2\}$:}
+$y=0 \implies 3^x = 2$ (لا حل)؛ $y=1 \implies 3^x = 3 \implies \mathbf{(1, 1)}$؛ $y=2 \implies 3^x = 5$ (لا حل).
+\item \textbf{(ب) عند $y \ge 3$:} لدينا $8 \mid 2^y$، إذن $3^x \equiv 1\,[8]$. لكن بواقي $3^x\,[8]$ هي $1$ (إذا كان $x$ زوجياً) و $3$ (إذا كان $x$ فردياً). إذن بالضرورة $\mathbf{x = 2k}$ ($k \in \mathbb{N}^*$).
+\item \textbf{(ج) التحليل:} $(3^k - 1)(3^k + 1) = 2^y$.
+بما أن كل قاسم لـ $2^y$ هو قوة للعدد الأولي $2$، يوجد $a, b \in \mathbb{N}$ بحيث $3^k - 1 = 2^a$ و $3^k + 1 = 2^b$ مع $a < b$ و $a + b = y$.
+\item \textbf{(د) حسم $a$ و $b$:} بالطرح نجد:
+\[2^b - 2^a = 2 \implies 2^a \cdot (2^{b-a} - 1) = 2\]
+بما أن $b - a \ge 1$، فإن $2^{b-a} - 1$ عدد \textbf{فردي} يقسم $2$، فيساوي حتماً $\mathbf{1}$! إذن $b - a = 1$ و $2^a = 2 \implies \mathbf{a = 1,\; b = 2}$.
+ومنه $3^k - 1 = 2 \implies k = 1 \implies x = 2$ و $y = 1 + 2 = 3$. الحل الوحيد لـ $y \ge 3$ هو $\mathbf{(2, 3)}$.
+\end{itemize}
+
+\textbf{2. حل المعادلة $2^y - 3^x = 1$ في $\mathbb{N}^2$:}
+\begin{itemize}
+\item $x = 0 \implies 2^y = 2 \implies \mathbf{(0, 1)}$؛ و $x = 1 \implies 2^y = 4 \implies \mathbf{(1, 2)}$.
+\item نفرض $x \ge 2$: بترديد $3$ نجد $(-1)^y \equiv 1\,[3] \implies y = 2m$ زوجي ($m \in \mathbb{N}^*$).
+\item بالتحليل: $(2^m - 1)(2^m + 1) = 3^x \implies 2^m - 1 = 3^a$ و $2^m + 1 = 3^b$ مع $a < b$ و $a + b = x$.
+\item بالطرح: $3^b - 3^a = 2 \implies 3^a(3^{b-a} - 1) = 2$. بما أن $3^a \mid 2$، فإن $\mathbf{a = 0}$، ومنه $3^b - 1 = 2 \implies \mathbf{b = 1}$.
+إذن $x = a + b = 1$، وهذا \textbf{يناقض الفرض $x \ge 2$}!
+\end{itemize}
+\textbf{الخلاصة المهيبة:} مجموعة جميع حلول $|3^x - 2^y| = 1$ في $\mathbb{N}^2$ هي بالضبط أربع ثنائيات:
+\[\mathbf{S = \{(0, 1),\; (1, 1),\; (1, 2),\; (2, 3)\}}\]
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الحصر بين مربعين متتاليين وأنظمة التعداد]
+\begin{questions}
+\item أثبت أنه من أجل كل أساس $b \ge 2$، العدد $A_b = \overline{111}^{(b)}$ \textbf{لا يكون أبداً مربعاً تاماً}.
+\item نعتبر كثير الحدود: $P(n) = n^4 + 2n^3 + 3n^2 + 6n + 8$.
+\begin{questions}
+\item احسب الفرقين $P(n) - (n^2+n+1)^2$ و $(n^2+n+2)^2 - P(n)$، ثم استنتج أنه لكل $n \ge 3$ لا يمكن لـ $P(n)$ أن يكون مربعاً تاماً.
+\item برهن بشكل مماثل أنه لكل $n \le -2$ يكون:
+\[(n^2 + n)^2 < P(n) < (n^2 + n + 1)^2\]
+\item استنتج جميع الأعداد الصحيحة $n \in \mathbb{Z}$ التي تجعل $P(n)$ مربعاً تاماً.
+\end{questions}
+\item استنتج أنه مهما كان الأساس $x \ge 9$، فإن العدد $\overline{12368}^{(x)}$ \textbf{ليس مربعاً تاماً أبداً}.
+\end{questions}
+\begin{solution}
+\textbf{1. استحالة تربيع $\overline{111}^{(b)}$:}
+من أجل كل $b \ge 2$ لدينا $A_b = b^2 + b + 1$. نحصره بين مربعين متتاليين:
+\[b^2 < b^2 + b + 1 < b^2 + 2b + 1 = (b + 1)^2\]
+بما أنه لا يوجد أي مربع تام محصور تماماً بين $b^2$ و $(b+1)^2$، فإن $A_b$ ليس مربعاً تاماً أبداً.
+
+\textbf{2. (أ) الحصر من أجل $n \ge 3$:}
+ننشر المربعين المتتاليين:
+\begin{align*}
+(n^2+n+1)^2 &= n^4 + 2n^3 + 3n^2 + 2n + 1 \\
+(n^2+n+2)^2 &= n^4 + 2n^3 + 5n^2 + 4n + 4
+\end{align*}
+نحسب الفرقين بدقة:
+\begin{align*}
+P(n) - (n^2+n+1)^2 &= 4n + 7 \\
+(n^2+n+2)^2 - P(n) &= 2n^2 - 2n - 4 \\
+&= 2(n - 2)(n + 1)
+\end{align*}
+من أجل كل $n \ge 3$: واضح أن $4n + 7 > 0$ و $2(n-2)(n+1) > 0$. إذن:
+\[(n^2 + n + 1)^2 < P(n) < (n^2 + n + 2)^2\]
+\begin{figltr}
+\begin{tikzpicture}[x=0.82cm, y=0.82cm]
+\draw[->, ultra thick, bxmain] (0,0) -- (8.8,0);
+\fill[ramiRed!14] (1.3,-0.28) rectangle (7.3,0.28);
+\draw[very thick, bxmain] (1.3,-0.38) -- (1.3,0.38) node[above=2pt, font=\scriptsize\bfseries] {$(n^2+n+1)^2$};
+\draw[very thick, bxmain] (7.3,-0.38) -- (7.3,0.38) node[above=2pt, font=\scriptsize\bfseries] {$(n^2+n+2)^2$};
+\filldraw[ramiOrange] (4.3,0) circle (3pt) node[below=6pt, font=\scriptsize\bfseries, ramiOrange] {$P(n)$ \RL{(محصور تماماً لـ $n \ge 3$)}};
+\node[font=\scriptsize\bfseries, ramiRed] at (4.3, 0.58) {\RL{لا يوجد أي مربع تام هنا!}};
+\end{tikzpicture}
+\end{figltr}
+إذن $P(n)$ لا يكون مربعاً تاماً أبداً من أجل $n \ge 3$.
+
+\textbf{2. (ب) الحصر من أجل $n \le -2$:}
+لدينا $(n^2+n)^2 = n^4 + 2n^3 + n^2$، ومنه:
+\begin{itemize}
+\item $P(n) - (n^2+n)^2 = 2n^2 + 6n + 8 = 2\left(n + \frac{3}{2}\right)^2 + \frac{7}{2} > 0$ \textbf{لكل $n \in \mathbb{Z}$}!
+\item $(n^2+n+1)^2 - P(n) = -4n - 7 > 0$ \textbf{لكل $n \le -2$} (لأن $-4(-2)-7 = 1 > 0$).
+\end{itemize}
+ومنه $(n^2+n)^2 < P(n) < (n^2+n+1)^2$، فلا حلول لـ $n \le -2$.
+
+\textbf{2. (ج) فحص القيم المحصورة المتبقية ($n \in \{-1, 0, 1, 2\}$):}
+\begin{itemize}
+\item من أجل $n = -1$: $P(-1) = 1 - 2 + 3 - 6 + 8 = \mathbf{4 = 2^2}$ \textcolor{ramiGreen!80!black}{\textbf{(مقبول!)}}.
+\item من أجل $n = 0$: $P(0) = 8$ (ليس مربعاً).
+\item من أجل $n = 1$: $P(1) = 1 + 2 + 3 + 6 + 8 = 20$ (ليس مربعاً).
+\item من أجل $n = 2$: $P(2) = 16 + 16 + 12 + 12 + 8 = \mathbf{64 = 8^2}$ \textcolor{ramiGreen!80!black}{\textbf{(مقبول!)}}.
+\end{itemize}
+إذن قيم $n \in \mathbb{Z}$ الوحيدة التي تجعل $P(n)$ مربعاً تاماً هي $\mathbf{S = \{-1, 2\}}$.
+
+\textbf{3. التطبيق على الأساس $x \ge 9$:}
+بنشر العدد في الأساس $x \ge 9$ نجد $\overline{12368}^{(x)} = P(x)$. وبما أن $x \ge 9 > 2$ (يقع خارج مجموعة الحلول $\{-1, 2\}$)، فإن العدد $\overline{12368}^{(x)}$ \textbf{لا يمكن أبداً أن يكون مربعاً تاماً} مهما كَبُر الأساس $x \ge 9$!
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][حصر الكسور الجبرية وقابلية الأولية]
+عيّن جميع الأعداد الصحيحة $n \in \mathbb{Z}$ بحيث يكون العدد:
+\[Q(n) = \frac{n^4 + 2n^3 + 3n^2 + 5n + 7}{n^2 + 1}\]
+عدداً صحيحاً، ثم عيّن من بينها القيم التي تجعل $Q(n)$ عدداً \textbf{أولياً}.
+\begin{solution}
+بالقسمة الإقليدية لكثير الحدود على $n^2 + 1$:
+\[Q(n) = n^2 + 2n + 2 + \frac{3n + 5}{n^2 + 1}\]
+إذن $Q(n) \in \mathbb{Z} \iff (n^2+1) \mid (3n+5)$. واضح أن $3n+5 \neq 0$ في $\mathbb{Z}$، فنطبق قاعدة الحصر $n^2+1 \le |3n+5|$:
+\begin{itemize}
+\item \textbf{إذا كان $n \le -2$ ($3n+5 < 0$):} $n^2+1 \le -3n-5 \iff n^2+3n+6 \le 0$ ($\Delta = -15 < 0$، لا حل!).
+\item \textbf{إذا كان $n \ge -1$ ($3n+5 > 0$):} $n^2+1 \le 3n+5 \iff (n-4)(n+1) \le 0 \implies n \in \{-1,0,1,2,3,4\}$.
+\end{itemize}
+بفحص القيم الست في الشرط $(n^2+1) \mid (3n+5)$:
+$n=-1$: $2 \mid 2$ ($Q=2$)؛ $n=0$: $1 \mid 5$ ($Q=7$)؛ $n=1$: $2 \mid 8$ ($Q=9$)؛ $n=2$: $5 \nmid 11$؛ $n=3$: $10 \nmid 14$؛ $n=4$: $17 \mid 17$ ($Q=27$).
+ومنه $\mathbf{S = \{-1, 0, 1, 4\}}$، ويكون $Q(n)$ أولياً فقط عند $\mathbf{n \in \{-1, 0\}}$ ($Q=2$ و $Q=7$).
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][النزول اللانهائي لفيرما في 3 و 4 مجاهيل]
+\begin{questions}
+\item أثبت أن $(0,0,0)$ هو الحل الوحيد في $\mathbb{Z}^3$ للمعادلة $x^2 + y^2 = 3z^2$.
+\item أثبت بتوظيف الموافقة بترديد $8$ ثم $4$ مع \textbf{النزول اللانهائي} أن $(0,0,0,0)$ هو الحل الوحيد في $\mathbb{Z}^4$ للمعادلة:
+\[x^2 + y^2 + z^2 = 7t^2\]
+\end{questions}
+\begin{solution}
+\textbf{1.} بواقي المربعات بترديد $3$ هي $\{0, 1\}$، إذن $x^2+y^2 \equiv 0\,[3] \implies x \equiv y \equiv 0\,[3]$.
+نكتب $x=3x_1, y=3y_1$ فنجد $3(x_1^2+y_1^2) = z^2 \implies z = 3z_1 \implies x_1^2+y_1^2 = 3z_1^2$.
+بالتكرار اللانهائي نجد $3^k \mid x, y, z$ لكل $k \in \mathbb{N} \implies \mathbf{(0,0,0)}$ هو الحل الوحيد.\\
+\textbf{2.} نفرض $(x,y,z,t)$ حلاً في $\mathbb{Z}^4$:
+\begin{itemize}
+\item لو كان $t$ \textbf{فردياً} لكان $t^2 \equiv 1\,[8] \implies x^2+y^2+z^2 \equiv 7\,[8]$، وهذا \textbf{مستحيل} لأن بواقي المربعات بترديد $8$ هي $\{0,1,4\}$ ومجموع ثلاث منها لا يوافق أبداً $7\,[8]$!
+\item إذن $t = 2t_1$ \textbf{زوجي حتماً}، ومنه $x^2+y^2+z^2 = 28t_1^2 \equiv 0\,[4]$.
+\item لأن المربعات بترديد $4$ هي $\{0,1\}$، لا ينعدم مجموع ثلاثة مربعات بترديد $4$ إلا إذا كانت كلها زوجية: $x=2x_1,\; y=2y_1,\; z=2z_1$.
+\end{itemize}
+بالتعويض والاختزال على $4$ نعود إلى $x_1^2 + y_1^2 + z_1^2 = 7t_1^2$:
+\begin{figltr}
+\begin{tikzpicture}[x=1cm, y=1cm]
+\node[draw=bxmain, thick, fill=bxmain!8, rounded corners=4pt, font=\scriptsize\bfseries, text=bxmain, inner sep=3.5pt] (s0) at (0,0) {$(x,y,z,t)$};
+\node[draw=ramiBlue, thick, fill=ramiBlue!8, rounded corners=4pt, font=\scriptsize\bfseries, text=ramiBlue, inner sep=3.5pt] (s1) at (2.8,0) {$(x_1,y_1,z_1,t_1)$};
+\node[draw=ramiRed, very thick, fill=ramiRed!8, rounded corners=4pt, font=\scriptsize\bfseries, text=ramiRed, inner sep=3.5pt] (s2) at (5.8,0) {$2^k \mid x,y,z,t$};
+\draw[->, very thick, ramiOrange] (s0.east) -- node[above=1pt, font=\scriptsize\bfseries, ramiOrange] {$\div 2$} (s1.west);
+\draw[->, very thick, ramiRed, dashed] (s1.east) -- node[above=1pt, font=\scriptsize\bfseries, ramiRed] {$\infty$} (s2.west);
+\end{tikzpicture}
+\end{figltr}
+ومنه $2^k$ يقسم جميع المجاهيل مهما كبر $k \in \mathbb{N}$، فلا حل غير $\mathbf{(0,0,0,0)}$!
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الأحاديات العشرية وقابلية القسمة على 999]
+نعرّف العدد الأحادي العشري: $R_n = \overline{\underbrace{11\dots 1}_{n \text{ مرة}}}^{(10)}$ ($n \in \mathbb{N}^*$).
+\begin{questions}
+\item لاحظ أن $999 = 27 \times 37$، واستنتج $10^3 \pmod{27}$ و $10^3 \pmod{37}$.
+\item بكتابة $n = 3q + r$ ($r \in \{0,1,2\}$)، أثبت أن:
+\[R_n \equiv 3q \cdot 10^r + R_r \pmod{27} \quad \text{و} \quad R_n \equiv R_r \pmod{37}\]
+\item استنتج التكافؤات المذهلة: $37 \mid R_n \iff 3 \mid n$، ثم $\mathbf{27 \mid R_n \iff 999 \mid R_n \iff 27 \mid n}$.
+\item استنتج باقي القسمة الإقليدية للعدد $R_{2026}$ على $999$.
+\end{questions}
+\begin{solution}
+\textbf{1.} $10^3 = 1000 = 999 + 1 = 27 \times 37 + 1 \implies \mathbf{10^3 \equiv 1\,[27]}$ و $\mathbf{10^3 \equiv 1\,[37]}$ (بل و $10^3 \equiv 1\,[999]$!). كما أن $111 = 3 \times 37 = 27(4)+3$.\\
+\textbf{2.} نُجزّئ $R_n$ ($n = 3q+r$، مع اصطلاح $R_0 = 0$) إلى $q$ كتلة ثلاثية من $111$ متبوعة بـ $R_r$:
+\[R_n = 111\left(1 + 10^3 + \dots + 10^{3(q-1)}\right) \cdot 10^r + R_r\]
+\begin{itemize}
+\item \textbf{بترديد $27$:} $10^{3j} \equiv 1\,[27]$ و $111 \equiv 3\,[27] \implies R_n \equiv \mathbf{3q \cdot 10^r + R_r\,[27]}$.
+\item \textbf{بترديد $37$:} $111 = 3 \times 37 \equiv 0\,[37] \implies R_n \equiv \mathbf{R_r\,[37]}$.
+\end{itemize}
+\textbf{3.}
+\begin{itemize}
+\item \textbf{على $37$:} $R_0=0,\; R_1=1,\; R_2=11 \implies 37 \mid R_n \iff r=0 \iff \mathbf{3 \mid n}$.
+\item \textbf{على $27$:} عند $r=1$: $R_n \equiv 30q+1 \equiv 1\,[3]$ (غير مضاعف)؛ وعند $r=2$: $R_n \equiv 300q+11 \equiv 2\,[3]$ (غير مضاعف).
+أما عند $r=0$: $R_{3q} \equiv 3q\,[27] \implies 27 \mid R_{3q} \iff 9 \mid q \iff \mathbf{27 \mid n}$!
+\item \textbf{على $999$:} لأن $\mathrm{PGCD}(27, 37) = 1$:
+\[999 \mid R_n \iff (27 \mid n \;\text{و}\; 3 \mid n) \iff \mathbf{27 \mid n}\]
+\end{itemize}
+\textbf{4.} نقسم $2026$ على $27$: لدينا $2026 = 27 \times 75 + \mathbf{1}$.
+ومنه $R_{2026} = R_{27 \times 75} \cdot 10 + 1$. وبما أن $999 \mid R_{27 \times 75}$، فإن $\mathbf{R_{2026} \equiv 1 \pmod{999}}$، فالباقي هو $\mathbf{1}$!
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

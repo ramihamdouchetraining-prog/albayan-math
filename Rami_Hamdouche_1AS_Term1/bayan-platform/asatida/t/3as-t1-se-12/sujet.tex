@@ -1,0 +1,224 @@
+\documentclass[couleur]{bayan-exam}
+\theme[CA8A04]{581C87}
+\etablissement{ثانوية .........................}
+\enseignant{الأستاذ(ة) .........................}
+\anneescolaire{2026/2025}
+\niveau{3 علوم تجريبية}
+\duree{ساعتان}
+\titre{اختبار الفصل الأول في الرياضيات — النموذج 12}
+
+\begin{document}
+\newgeometry{top=1.25cm,bottom=1.55cm,left=1.4cm,right=1.4cm,footskip=0.75cm,headheight=14pt,headsep=7pt}
+\makeatletter
+\AddToHook{shipout/background}{\put(0,0){\begin{tikzpicture}[remember picture,overlay]
+  \draw[bxmain,line width=1.4pt] ([xshift=-0.9cm,yshift=-1.9cm]current page.north east) --
+    ([xshift=-0.9cm,yshift=-0.9cm]current page.north east) -- ([xshift=-1.9cm,yshift=-0.9cm]current page.north east);
+  \draw[bxaccent,line width=1.4pt] ([xshift=0.9cm,yshift=1.9cm]current page.south west) --
+    ([xshift=0.9cm,yshift=0.9cm]current page.south west) -- ([xshift=1.9cm,yshift=0.9cm]current page.south west);
+\end{tikzpicture}}}
+\def\bx@entete@couleur{%
+  {\centering\begin{tcolorbox}[enhanced,width=0.92\linewidth,colback=bxmain,colframe=bxaccent,boxrule=0.8pt,arc=4mm,
+      coltext=white,halign=center,top=1.3mm,bottom=1.5mm]
+    {\footnotesize\bx@republique\ — \bx@ministere}\par\vspace{2pt}
+    {\Large\bfseries\bx@fulltitle}
+  \end{tcolorbox}\par}\vspace{-1.5mm}
+  \begin{tcolorbox}[enhanced,colback=bxaccent!14,frame hidden,arc=2mm,left=2mm,right=2mm,top=0.4mm,bottom=0.4mm]
+    \renewcommand\arraystretch{1.2}\small
+    \begin{tabularx}{\linewidth}{>{\hsize=1.25\hsize}XX>{\hsize=.75\hsize}X}\bx@inforows{}\end{tabularx}
+  \end{tcolorbox}\vspace{2pt}}
+\tcbset{bx@exo couleur/.style={enhanced,breakable,colback=white,colframe=bxmain!55,
+    boxrule=0pt,frame hidden,arc=2mm,borderline east={2.8pt}{0pt}{bxmain},borderline west={1pt}{0pt}{bxaccent},
+    borderline south={0.5pt}{0pt}{bxmain!30},
+    left=2.8mm,right=2.8mm,top=4mm,bottom=2mm,before skip=8pt,after skip=4pt,
+    attach boxed title to top \bx@side={xshift=-3mm,yshift=-2.5mm},
+    boxed title style={colback=bxmain,colframe=bxaccent,boxrule=0.6pt,arc=2mm,left=2.5mm,right=2.5mm,top=0.5mm,bottom=0.5mm},
+    coltitle=white,fonttitle=\bfseries}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\color{bxmain}\bx@titre\ — \bx@niveau\fi}
+\renewcommand\headrule{\ifnum\value{page}>1 {\color{bxmain!40}\hrule height 0.5pt}\fi}
+\makeatother
+\entete
+
+\begin{exercice}[4][متتالية تآلفية ومتتالية هندسية ومجموع]
+لتكن $(u_n)$ المتتالية العددية المعرّفة على $\N$ بـ: \ $u_0=1$، ومن أجل كل $n\in\N$: \ $u_{n+1}=\dfrac{2}{3}u_n+4$.
+\begin{questions}
+  \item احسب الحدّين $u_1$ و $u_2$.
+  \item نضع من أجل كل $n\in\N$: \ $v_n=u_n-12$.
+    \begin{harfs}
+      \item أثبت أنّ $(v_n)$ متتالية هندسية أساسها $q=\dfrac{2}{3}$، وحدّد حدّها الأوّل $v_0$.
+      \item اكتب عبارة $v_n$ ثم عبارة $u_n$ بدلالة $n$.
+    \end{harfs}
+  \item ادرس اتجاه تغيّر المتتالية $(u_n)$ واحسب $\lim\limits_{n\to +\infty} u_n$.
+  \item احسب بدلالة $n$ المجموع: \ $S_n=u_0+u_1+\cdots+u_n$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $u_1=\dfrac{2}{3}(1)+4=\dfrac{14}{3}$، و $u_2=\dfrac{2}{3}\cdot\dfrac{14}{3}+4=\dfrac{64}{9}$. \pts{0.5}
+    \item
+      \begin{harfs}
+        \item $v_{n+1}=u_{n+1}-12=\dfrac{2}{3}u_n+4-12=\dfrac{2}{3}u_n-8=\dfrac{2}{3}(u_n-12)=\dfrac{2}{3}v_n$. إذن $(v_n)$ هندسية أساسها $q=\dfrac{2}{3}$ وحدّها الأوّل $v_0=u_0-12=-11$. \pts{1}
+        \item $v_n=-11\left(\dfrac{2}{3}\right)^n$، ومنه $u_n=12+v_n=12-11\left(\dfrac{2}{3}\right)^n$. \pts{0.75}
+      \end{harfs}
+    \item $u_{n+1}-u_n=v_{n+1}-v_n=v_n\left(\dfrac{2}{3}-1\right)=\dfrac{11}{3}\left(\dfrac{2}{3}\right)^n>0$، فالمتتالية $(u_n)$ متزايدة تماماً. وبما أنّ $-1<\dfrac{2}{3}<1$ فإنّ $\lim\limits_{n\to+\infty}\left(\dfrac{2}{3}\right)^n=0$، ومنه $\lim\limits_{n\to +\infty}u_n=12$. \pts{0.75}
+    \item لدينا:
+    \[
+      \begin{aligned}
+        S_n &= \sum_{k=0}^{n}(12+v_k) \\
+        &= 12(n+1) + v_0\dfrac{1-\left(\frac{2}{3}\right)^{n+1}}{1-\frac{2}{3}} \\
+        &= 12(n+1) - 33\left[1-\left(\dfrac{2}{3}\right)^{n+1}\right] \\
+        &= 12n-21+33\left(\dfrac{2}{3}\right)^{n+1}
+      \end{aligned}
+    \]
+    \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4][قراءة بيانية لمنحنى دالة عددية]
+يمثّل الشكل المقابل المنحنى البياني $(C_h)$ لدالة $h$ قابلة للاشتقاق على كل مجال من مجموعة تعريفها، مع المستقيمين المقاربين $x=1$ و $y=1$، والمماس الأفقي عند $A(2\,;\,0)$.
+\begin{figltr}
+\begin{tikzpicture}
+  \begin{axis}[
+    width=8.6cm, height=4.4cm,
+    axis lines=middle,
+    axis line style={->, thick},
+    xlabel={$x$}, ylabel={$y$},
+    xmin=-2.5, xmax=5.2, ymin=-0.8, ymax=5.2,
+    xtick={-2,-1,0,1,2,3,4,5}, ytick={0,1,2,3,4,5},
+    grid=both, grid style={gray!20, thin},
+    tick label style={font=\scriptsize}
+  ]
+    \draw[bxaccent, thick, dashed] (axis cs:1,-0.8) -- (axis cs:1,5.2);
+    \draw[bxaccent, thick, dashed] (axis cs:-2.5,1) -- (axis cs:5.2,1);
+    \addplot[bxmain, very thick, domain=-2.4:0.25, samples=60] {1+(3-2*x)/(x-1)^2};
+    \addplot[bxmain, very thick, domain=1.35:5.1, samples=70] {1+(3-2*x)/(x-1)^2};
+    \draw[darkgray, thick, <->] (axis cs:1.4,0) -- (axis cs:2.6,0);
+    \filldraw[bxmain] (axis cs:2,0) circle (1.7pt);
+    \filldraw[bxmain] (axis cs:0,4) circle (1.5pt);
+    \node[bxmain, above, font=\scriptsize] at (axis cs:-1.5,2.2) {$(C_h)$};
+  \end{axis}
+\end{tikzpicture}
+\end{figltr}
+\begin{questions}
+  \item بقراءة بيانية، حدّد مجموعة تعريف الدالة $h$ ونهاياتها عند أطراف مجموعة التعريف، ثم اكتب معادلتي المستقيمين المقاربين لـ $(C_h)$.
+  \item شكّل جدول تغيّرات الدالة $h$ واستنتج إشارة مشتقتها $h'(x)$.
+  \item استنتج إشارة $h(x)$ على مجموعة تعريفها.
+  \item ناقش بيانياً حسب قيم الوسيط الحقيقي $m$ عدد حلول المعادلة $h(x)=m$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $D_h=\R\setminus\{1\}$. من المنحنى: $\lim\limits_{x\to -\infty}h(x)=1$، $\lim\limits_{x\to +\infty}h(x)=1$، و $\lim\limits_{x\to 1^-}h(x)=\lim\limits_{x\to 1^+}h(x)=+\infty$. المستقيمان المقاربان هما: العمودي $x=1$ والأفقي $y=1$ بجوار $\pm\infty$. \pts{1.25}
+    \item $h$ متزايدة تماماً على $]-\infty\,;\,1[$، متناقصة تماماً على $]1\,;\,2]$ ومتزايدة تماماً على $[2\,;\,+\infty[$، وقيمتها الحدية الصغرى $h(2)=0$. ومنه $h'(x)>0$ على $]-\infty\,;\,1[\cup]2\,;\,+\infty[$، و $h'(x)<0$ على $]1\,;\,2[$، و $h'(2)=0$. \pts{1}
+    \item المنحنى $(C_h)$ يقع فوق محور الفواصل ويمسّه عند $x=2$ فقط؛ إذن $h(x)>0$ لكل $x\in\R\setminus\{1,2\}$ و $h(2)=0$. \pts{0.75}
+    \item المناقشة الأفقية للمعادلة $h(x)=m$: إذا كان $m<0$: لا توجد حلول؛ إذا كان $m=0$ أو $m=1$: حل وحيد؛ إذا كان $0<m<1$ أو $m>1$: حلّان. \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4][مبرهنة القيم المتوسطة وإشارة كثير حدود]
+نعتبر الدالة $g$ المعرّفة على $\R$ بـ: \ $g(x)=x^3-6x+2$.
+\begin{questions}
+  \item احسب $\lim\limits_{x\to -\infty} g(x)$ و $\lim\limits_{x\to +\infty} g(x)$، ثم ادرس اتجاه تغيّر الدالة $g$ وشكّل جدول تغيّراتها.
+  \item بيّن أنّ المعادلة $g(x)=0$ تقبل بالضبط ثلاثة حلول حقيقية متمايزة $x_1 < x_2 < x_3$ في $\R$.
+  \item أعط حصراً بسعة $0{,}1$ لكلّ من الحلول الثلاثة $x_1$ و $x_2$ و $x_3$.
+  \item استنتج إشارة $g(x)$ على $\R$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $\lim\limits_{-\infty}g=-\infty$ و $\lim\limits_{+\infty}g=+\infty$. $g'(x)=3x^2-6=3(x-\sqrt{2})(x+\sqrt{2})$، تنعدم عند $-\sqrt{2}$ و $\sqrt{2}$. الدالة $g$ متزايدة تماماً على $]-\infty\,;\,-\sqrt{2}]$ و $[\sqrt{2}\,;\,+\infty[$، ومتناقصة تماماً على $[-\sqrt{2}\,;\,\sqrt{2}]$، مع $g(-\sqrt{2})=4\sqrt{2}+2>0$ و $g(\sqrt{2})=2-4\sqrt{2}<0$. \pts{1.25}
+    \item على كلّ من المجالات $]-\infty\,;\,-\sqrt{2}]$ و $[-\sqrt{2}\,;\,\sqrt{2}]$ و $[\sqrt{2}\,;\,+\infty[$، الدالة $g$ مستمرة ورتيبة تماماً، وصفر ينتمي إلى صورة كل مجال (لأنّ $g(-\sqrt{2})>0$ و $g(\sqrt{2})<0$)؛ إذن تقبل المعادلة $g(x)=0$ حلاً وحيداً في كل مجال، أي ثلاثة حلول بالضبط $x_1<x_2<x_3$. \pts{1.25}
+    \item بحساب الصور نجد: $g(-2{,}7)=-1{,}483<0$ و $g(-2{,}6)=0{,}024>0$؛ $g(0{,}3)=0{,}227>0$ و $g(0{,}4)=-0{,}336<0$؛ $g(2{,}2)=-0{,}552<0$ و $g(2{,}3)=0{,}367>0$. ومنه $-2{,}7<x_1<-2{,}6$ و $0{,}3<x_2<0{,}4$ و $2{,}2<x_3<2{,}3$. \pts{0.75}
+    \item $g(x)<0$ على $]-\infty\,;\,x_1[\cup]x_2\,;\,x_3[$، و $g(x)>0$ على $]x_1\,;\,x_2[\cup]x_3\,;\,+\infty[$. \pts{0.75}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[8][دالة ناطقة بمقارب مائل ومركز تناظر]
+نعتبر الدالة $f$ المعرّفة على $\R\setminus\{1\}$ بالعبارة: \ $f(x)=\dfrac{x^2-2x+5}{x-1}$، وليكن $(C_f)$ منحناها البياني في معلم متعامد ومتجانس $\repere$.
+\begin{questions}
+  \item احسب نهايات $f$ عند $-\infty$، $+\infty$، وعند $1$ بقيم أصغر وبقيم أكبر، وفسّر النتيجة هندسياً.
+  \item
+    \begin{harfs}
+      \item بيّن أنّه من أجل كل $x\in\R\setminus\{1\}$: \ $f'(x)=\dfrac{(x-3)(x+1)}{(x-1)^2}$.
+      \item ادرس اتجاه تغيّر $f$ وشكّل جدول تغيّراتها.
+    \end{harfs}
+  \item
+    \begin{harfs}
+      \item تحقّق أنّه من أجل كل $x\neq 1$: \ $f(x)=x-1+\dfrac{4}{x-1}$، واستنتج معادلة المقارب المائل $(\Delta)$.
+      \item ادرس الوضعية النسبية لـ $(C_f)$ بالنسبة إلى $(\Delta)$.
+    \end{harfs}
+  \item أثبت أنّ النقطة $\Omega(1\,;\,0)$ مركز تناظر للمنحنى $(C_f)$.
+  \item اكتب معادلة المماس $(T)$ للمنحنى $(C_f)$ عند النقطة ذات الفاصلة $x_0=0$.
+  \item ارسم $(\Delta)$ و $(T)$ و $(C_f)$ في المعلم $\repere$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $\lim\limits_{x\to -\infty}f(x)=-\infty$، $\lim\limits_{x\to +\infty}f(x)=+\infty$، $\lim\limits_{x\to 1^-}f(x)=-\infty$، و $\lim\limits_{x\to 1^+}f(x)=+\infty$.\\
+    المستقيم ذو المعادلة $x=1$ مقارب عمودي لـ $(C_f)$. \pts{1.25}
+    \item
+      \begin{harfs}
+        \item من أجل كل $x\neq 1$:
+        \[
+          \begin{aligned}
+            f'(x) &= \dfrac{(2x-2)(x-1)-(x^2-2x+5)}{(x-1)^2} \\
+            &= \dfrac{x^2-2x-3}{(x-1)^2} = \dfrac{(x-3)(x+1)}{(x-1)^2}
+          \end{aligned}
+        \]
+        \pts{1}
+        \item إشارة $f'(x)$ من إشارة $(x-3)(x+1)$: موجبة على $]-\infty\,;\,-1[\cup]3\,;\,+\infty[$ وسالبة على $]-1\,;\,1[\cup]1\,;\,3[$. $f(-1)=-4$ و $f(3)=4$.
+        \begin{figltr}
+        \begin{tikzpicture}[scale=0.76,font=\scriptsize]
+          \tkzTabInit[lgt=1.1,espcl=1.45]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.5}{$-\infty$,$-1$,$1$,$3$,$+\infty$}
+          \tkzTabLine{,+,z,-,d,-,z,+,}
+          \tkzTabVar{-/$-\infty$,+/$-4$,-D+/$-\infty$/$+\infty$,-/$4$,+/$+\infty$}
+        \end{tikzpicture}
+        \end{figltr}
+        \pts{1.25}
+      \end{harfs}
+    \item
+      \begin{harfs}
+        \item $(x-1)^2+4=x^2-2x+5$، فالمساواة محقّقة. وبما أنّ $\lim\limits_{x\to\pm\infty}\dfrac{4}{x-1}=0$ فإنّ $(\Delta):\ y=x-1$ مقارب مائل لـ $(C_f)$ بجوار $\pm\infty$. \pts{1}
+        \item إشارة $f(x)-(x-1)=\dfrac{4}{x-1}$: سالبة على $]-\infty\,;\,1[$ ($(C_f)$ تحت $(\Delta)$) وموجبة على $]1\,;\,+\infty[$ ($(C_f)$ فوق $(\Delta)$). \pts{0.75}
+      \end{harfs}
+    \item لكل $x\in D_f$ لدينا $2-x\in D_f$، و:
+    \[
+      \begin{aligned}
+        f(2-x)+f(x) &= \left(1-x+\dfrac{4}{1-x}\right) \\
+        &\quad +\left(x-1+\dfrac{4}{x-1}\right) = 0 = 2(0)
+      \end{aligned}
+    \]
+    ومنه $\Omega(1\,;\,0)$ مركز تناظر للمنحنى $(C_f)$. \pts{1}
+    \item $f(0)=-5$ و $f'(0)=-3$، ومنه $(T):\ y=-3x-5$. \pts{0.75}
+    \item التمثيل البياني:
+    \begin{figltr}
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=8.8cm, height=5.0cm,
+        axis lines=middle,
+        axis line style={->, thick},
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-4.5, xmax=6.5, ymin=-8.8, ymax=8.8,
+        xtick={-4,-2,0,1,2,4,6}, ytick={-8,-4,0,4,8},
+        grid=both, grid style={gray!22, thin},
+        tick label style={font=\scriptsize}
+      ]
+        \addplot[bxaccent, thick, dashed, domain=-4.5:6.5, samples=2] {x-1};
+        \node[bxaccent, below right, font=\scriptsize] at (axis cs:4.5,3.4) {$(\Delta)$};
+        \draw[bxmain!65, thick, dashed] (axis cs:1,-8.8) -- (axis cs:1,8.8);
+        \addplot[darkgray, thick, dotted, domain=-1.2:1.2, samples=2] {-3*x-5};
+        \node[darkgray, right, font=\scriptsize] at (axis cs:0.1,-5.5) {$(T)$};
+        \addplot[bxmain, very thick, domain=-4.5:0.45, samples=70] {x-1+4/(x-1)};
+        \addplot[bxmain, very thick, domain=1.55:6.5, samples=70] {x-1+4/(x-1)};
+        \node[bxmain, left, font=\scriptsize] at (axis cs:5.2,5.3) {$(C_f)$};
+        \filldraw[bxmain] (axis cs:-1,-4) circle (1.6pt);
+        \filldraw[bxmain] (axis cs:3,4) circle (1.6pt);
+        \filldraw[bxpts] (axis cs:1,0) circle (1.6pt);
+      \end{axis}
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

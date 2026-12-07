@@ -1,0 +1,151 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[cadre]{bayan-exam}
+
+\etablissement{الديوان الوطني للامتحانات والمسابقات}
+\enseignant{شهادة التعليم المتوسط — موضوع رسمي}
+\anneescolaire{2021/2020}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعتان}
+\titre{شهادة التعليم المتوسط — دورة جوان 2021 — مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{center}\bfseries\large الجزء الأول (15 نقطة)\end{center}
+
+\begin{exercice}[3.75][القاسم المشترك الأكبر والجذور والمعادلات]
+\begin{questions}
+  \item احسب القاسم المشترك الأكبر للعددين $567$ و $448$.
+  \item اكتب على شكل $a + b\sqrt{7}$ كلاًّ من العددين:
+        \[
+        A = \sqrt{2} \times \sqrt{8} + \sqrt{448} - \sqrt{567} \quad\text{و}\quad B = \sqrt{63} - \sqrt{28} + 4
+        \]
+  \item $x$ عدد حقيقي غير معدوم. أوجد قيم $x$ بحيث: $\dfrac{x}{4 + \sqrt{7}} = \dfrac{4 - \sqrt{7}}{x}$.
+\end{questions}
+\begin{solution}
+  \khatwa{1. حساب $\PGCD(567\,;\,448)$:}
+  $567 = 448 \times 1 + 119$؛ $448 = 119 \times 3 + 91$؛ $119 = 91 \times 1 + 28$؛ $91 = 28 \times 3 + 7$؛ $28 = 7 \times 4 + 0$.\\
+  إذن $\PGCD(567\,;\,448) = 7$. \pts{1.0}\\
+  \khatwa{2. كتابة $A$ و $B$ على الشكل $a + b\sqrt{7}$:}
+  $A = \sqrt{16} + \sqrt{64 \times 7} - \sqrt{81 \times 7} = 4 + 8\sqrt{7} - 9\sqrt{7} = 4 - \sqrt{7}$. \pts{1.0}\\
+  $B = \sqrt{9 \times 7} - \sqrt{4 \times 7} + 4 = 3\sqrt{7} - 2\sqrt{7} + 4 = 4 + \sqrt{7}$. \pts{1.0}\\
+  \khatwa{3. إيجاد قيم $x$:}
+  بالجداء المتصالب ($x \neq 0$): $x^2 = (4 + \sqrt{7})(4 - \sqrt{7}) = 16 - 7 = 9 \implies x = 3$ أو $x = -3$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3.75][النشر والتحليل وحلّ معادلة جداء معدوم]
+لتكن العبارة الجبرية: $E = (x - 3)(x - 10) + 3(x - 3)$.
+\begin{questions}
+  \item انشر وبسّط العبارة $E$.
+  \item حلّل إلى جداء عاملين العبارة $E$.
+  \item حلّ المعادلة: $(x - 3)(x - 7) = 0$.
+  \item احسب $E$ من أجل $x = 50$.
+\end{questions}
+\begin{solution}
+  \khatwa{1. نشر وتبسيط العبارة $E$:}
+  $E = x^2 - 10x - 3x + 30 + 3x - 9 = x^2 - 10x + 21$. \pts{1.0}\\
+  \khatwa{2. تحليل العبارة $E$:}
+  $E = (x - 3)\big[(x - 10) + 3\big] = (x - 3)(x - 7)$. \pts{1.0}\\
+  \khatwa{3. حلّ المعادلة $(x - 3)(x - 7) = 0$:}
+  إمّا $x - 3 = 0 \implies x = 3$، أو $x - 7 = 0 \implies x = 7$. \pts{1.25}\\
+  \khatwa{4. حساب $E$ من أجل $x = 50$:}
+  $E = (50 - 3)(50 - 7) = 47 \times 43 = 2021$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3.75][النسب المثلثية وفيثاغورس وعكس طالس]
+وحدة الطول هي السنتيمتر. $BEM$ مثلث قائم في $B$ حيث $BE = 4{,}8$ و $\tan\widehat{M} = \dfrac{4}{3}$.
+\begin{questions}
+  \item احسب الطولين: $BM$ و $ME$.
+  \item $K$ نقطة من القطعة $[EM]$ بحيث $EK = 2$ و $L$ نقطة من القطعة $[BE]$ بحيث $EL = 1{,}6$. أثبت أنّ المستقيمين $(BM)$ و $(KL)$ متوازيان.
+\end{questions}
+\begin{solution}
+  \khatwa{1. حساب الطولين $BM$ و $ME$:}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.68,line cap=round,line join=round]
+    \coordinate (B) at (0,0);
+    \coordinate (E) at (3.6,0);
+    \coordinate (M) at (0,2.7);
+    \coordinate (K) at ($(E)!0.333!(M)$);
+    \coordinate (L) at ($(E)!0.333!(B)$);
+    \fill[bxmain!7] (B)--(E)--(M)--cycle;
+    \draw[bxmain,thick] (B)--(E)--(M)--cycle;
+    \draw[bxsol,thick] (K)--(L);
+    \rRight{E}{B}{M}
+    \rPt[bxmain]{B}{below left}{B}
+    \rPt[bxmain]{E}{below right}{E}
+    \rPt[bxmain]{M}{above left}{M}
+    \rPt[bxsol]{K}{above right}{K}
+    \rPt[bxsol]{L}{below}{L}
+  \end{tikzpicture}
+  \end{figltr}
+  في المثلث $EBM$ القائم في $B$: $\tan\widehat{M} = \dfrac{EB}{BM} \implies \dfrac{4}{3} = \dfrac{4{,}8}{BM} \implies BM = \dfrac{3 \times 4{,}8}{4} = 3{,}6\,\mathrm{cm}$. \pts{1.5}\\
+  بتطبيق خاصية فيثاغورس: $ME^2 = EB^2 + BM^2 = 4{,}8^2 + 3{,}6^2 = 23{,}04 + 12{,}96 = 36 \implies ME = 6\,\mathrm{cm}$. \pts{1.25}\\
+  \khatwa{2. إثبات أنّ $(KL) \parallel (BM)$:}
+  النقط $E, K, M$ والنقط $E, L, B$ على استقامية وبنفس الترتيب، ولدينا $\dfrac{EK}{EM} = \dfrac{2}{6} = \dfrac{1}{3}$ و $\dfrac{EL}{EB} = \dfrac{1{,}6}{4{,}8} = \dfrac{1}{3}$؛ إذن حسب الخاصية العكسية لطالس فإنّ $(KL) \parallel (BM)$. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3.75][الأشعة في المعلم والمنتصف والمتوازي]
+$K$، $L$ و $M$ نقط من المستوي المزوّد بمعلم متعامد ومتجانس حيث: $K(-1\,;\,4)$ ؛ $L(-5\,;\,1)$ و $M(1\,;\,-3)$.
+\begin{questions}
+  \item احسب مركّبتَي الشعاع $\vect{LK}$ ثمّ الطول $LK$.
+  \item احسب إحداثيّتَي النقطة $E$ منتصف القطعة $[LM]$.
+  \item أوجد إحداثيّتَي النقطة $N$ بحيث يكون الرباعي $KLMN$ متوازي أضلاع.
+\end{questions}
+\begin{solution}
+  \khatwa{1. مركّبتا $\vect{LK}$ والطول $LK$:}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.36,line cap=round]
+    \rAxes{-6}{6}{-4}{5}
+    \coordinate (K) at (-1,4);
+    \coordinate (L) at (-5,1);
+    \coordinate (M) at (1,-3);
+    \coordinate (N) at (5,0);
+    \coordinate (E) at (-2,-1);
+    \draw[bxmain,thick] (K)--(L)--(M)--(N)--cycle;
+    \draw[bxgrid,dashed] (L)--(M);
+    \rPt[bxmain]{K}{above}{K}
+    \rPt[bxmain]{L}{left}{L}
+    \rPt[bxmain]{M}{below}{M}
+    \rPt[bxsol]{N}{above}{N}
+    \rPt[bxpts]{E}{below left}{E}
+  \end{tikzpicture}
+  \end{figltr}
+  $\vect{LK}\begin{pmatrix} -1 - (-5) \\ 4 - 1 \end{pmatrix} = \begin{pmatrix} 4 \\ 3 \end{pmatrix}$، ومنه $LK = \sqrt{4^2 + 3^2} = 5$. \pts{1.5}\\
+  \khatwa{2. إحداثيّتا $E$ منتصف $[LM]$:}
+  $x_E = \dfrac{-5 + 1}{2} = -2$ و $y_E = \dfrac{1 + (-3)}{2} = -1$؛ إذن $E(-2\,;\,-1)$. \pts{0.75}\\
+  \khatwa{3. إحداثيّتا $N$ بحيث $KLMN$ متوازي أضلاع:}
+  $KLMN$ متوازي أضلاع معناه $\vect{LK} = \vect{MN}$، أي $x_N - 1 = 4 \implies x_N = 5$ و $y_N - (-3) = 3 \implies y_N = 0$؛ إذن $N(5\,;\,0)$. \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{center}\bfseries\large الجزء الثاني: الوضعية الإدماجية (05 نقاط)\end{center}
+
+\begin{exercice}[5][المساحات والمتراجحات: طلاء غرفة]
+يريد عزيز طلاء جدران غرفة الاستقبال (شكلها متوازي مستطيلات) في منزله، عرضها $5\,\mathrm{m}$ وطولها $8\,\mathrm{m}$ وارتفاعها $3\,\mathrm{m}$.
+\begin{itemize}[nosep]
+  \item يوجد بغرفة الاستقبال ثلاث فتحات كلّ منها مستطيل: باب المدخل بُعْداه $2{,}2\,\mathrm{m}$ و $1{,}5\,\mathrm{m}$؛ باب الشرفة بُعْداه $2\,\mathrm{m}$ و $0{,}8\,\mathrm{m}$؛ ونافذة بُعْداها $3\,\mathrm{m}$ و $1{,}7\,\mathrm{m}$.
+  \item أثمان الدهن المخصّص لطلاء الجدران تتراوح بين $800\,\mathrm{DA}$ و $2100\,\mathrm{DA}$ للدلو.
+  \item كلّ دلو كافٍ لطلاء $2{,}5\,\mathrm{m}^2$ من الجدار، وأجرة العامل $350\,\mathrm{DA}$ للمتر المربّع الواحد.
+  \item خصّص عزيز مبلغ $63\,000\,\mathrm{DA}$ لطلاء الغرفة.
+\end{itemize}
+أعطِ أكبر ثمن ممكن لدلو الدهن حتّى لا تفوق تكلفة الطلاء المبلغ المخصّص لها.
+\begin{solution}
+  \khatwa{1. حساب المساحة المعنية بالطلاء:}
+  المساحة الجانبية للجدران الأربعة: $A_1 = 2 \times (5 + 8) \times 3 = 78\,\mathrm{m}^2$.\\
+  مساحة الفتحات الثلاث: $A_2 = (2{,}2 \times 1{,}5) + (2 \times 0{,}8) + (3 \times 1{,}7) = 3{,}3 + 1{,}6 + 5{,}1 = 10\,\mathrm{m}^2$.\\
+  المساحة المراد طلاؤها: $A = 78 - 10 = 68\,\mathrm{m}^2$. \pts{1.5}\\
+  \khatwa{2. حساب عدد الدلاء وأجرة العامل:}
+  عدد الدلاء: $68 \div 2{,}5 = 27{,}2$، وبالزيادة يلزم $28$ دلواً؛ أجرة العامل: $68 \times 350 = 23\,800\,\mathrm{DA}$. \pts{1.0}\\
+  \khatwa{3. أكبر ثمن ممكن لدلو الدهن:}
+  ليكن $x$ ثمن الدلو الواحد ($800 \le x \le 2100$): $28x + 23\,800 \le 63\,000 \implies 28x \le 39\,200 \implies x \le 1400$.\\
+  بما أنّ $800 \le 1400 \le 2100$، فأكبر ثمن ممكن لدلو الدهن هو $1400\,\mathrm{DA}$. \pts{1.5}\\
+  انسجام الإجابة ($0{,}5$) وتنظيم وتقديم الورقة ($0{,}5$). \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

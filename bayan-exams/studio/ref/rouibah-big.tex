@@ -1,0 +1,981 @@
+% !TeX program = xelatex
+\documentclass[10pt, a4paper]{article}
+
+% ======================================================================
+% 1. PACKAGES & CONFIGURATIONS (الترتيب الصارم قبل polyglossia)
+% ======================================================================
+\usepackage{amsmath, amssymb, mathrsfs, amsthm}
+\usepackage[left=1.2cm, right=3.2cm, top=1.3cm, bottom=1.4cm, headheight=16pt]{geometry}
+\usepackage{xcolor}
+\usepackage{multicol}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{fancyhdr}
+\usepackage{eso-pic}
+\usepackage{fontawesome5}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{cancel}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins} % بدون breakable لحماية الصناديق في بيئة RTL ذات العمودين
+
+% ======================================================================
+% 2. LANGUAGE & FONTS SETTINGS (Polyglossia MUST be loaded LAST)
+% ======================================================================
+\usepackage{fontspec}
+\usepackage{polyglossia}
+
+\setmainlanguage[numerals=maghrib]{arabic}
+\setotherlanguage{french}
+
+\setmainfont[Script=Arabic]{Amiri}
+\newfontfamily\arabicfont[Script=Arabic, Scale=1.10]{Amiri}
+\newfontfamily\arabicfontsf[Script=Arabic, Scale=1.04]{Amiri}
+\newfontfamily\arabicfonttt[Script=Arabic, Scale=1.0]{Amiri}
+
+% ======================================================================
+% 3. TIKZ, PGFPLOTS & TWO-COLUMN TUNING (بدون resizebox نهائياً)
+% ======================================================================
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{calc, positioning, shadows, shapes.geometric, arrows.meta, decorations.pathmorphing}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\columnsep}{0.65cm}
+\setlength{\columnseprule}{0.55pt}
+
+% ======================================================================
+% 4. PREMIUM COLOR PALETTE (لوحة الألوان الملكية النخبوية)
+% ======================================================================
+\definecolor{primary}{RGB}{12, 52, 94}       % أزرق داكن ملكي
+\definecolor{secondary}{RGB}{139, 0, 0}      % أحمر قرمزي
+\definecolor{accent}{RGB}{190, 136, 0}       % ذهبي أكاديمي
+\definecolor{successgreen}{RGB}{32, 122, 72} % أخضر النجاح والحل
+\definecolor{danger}{RGB}{200, 18, 52}       % أحمر أسطوري
+\definecolor{infoblue}{RGB}{40, 110, 170}    % أزرق التذكير
+\definecolor{royalpurple}{RGB}{92, 36, 128}  % بنفسجي للتصنيف الأسطوري
+\definecolor{noteblue}{RGB}{160, 210, 255}   % أسطر الكراس
+\definecolor{notered}{RGB}{255, 80, 80}      % هامش الكراس
+
+\def\columnseprulecolor{\color{primary!30}}
+
+% ======================================================================
+% 5. DIFFICULTY BADGES (4★ و 5★ فقط!) & SAFE BOXES
+% ======================================================================
+\newcommand{\diffFour}{\textcolor{accent}{\scriptsize\faStar\faStar\faStar\faStar}\,\textcolor{accent}{\scriptsize\textbf{(4 نجوم — عالٍ)}}}
+\newcommand{\diffFive}{\textcolor{danger}{\scriptsize\faStar\faStar\faStar\faStar\faStar}\,\textcolor{danger}{\scriptsize\textbf{(5 نجوم — أسطوري)}}}
+\newcommand{\hybridTag}{\textcolor{royalpurple}{\scriptsize\textbf{[هجين]}}\;}
+
+% صندوق التمرين بتصنيف 4 نجوم
+\newtcolorbox{exbox}[3][]{
+    enhanced, colback=white, colframe=primary, colbacktitle=primary,
+    title={\faPenNib \;\textbf{التمرين #2} \hfill #3},
+    coltitle=white, fonttitle=\bfseries\small, coltext=black,
+    boxrule=0.85pt, arc=3.5pt, left=4.5pt, right=4.5pt, top=3.5pt, bottom=3.5pt,
+    toptitle=2.5pt, bottomtitle=2.5pt,
+    drop shadow={opacity=0.20}, before=\par\medskip\noindent, after=\par\smallskip, #1
+}
+
+% صندوق التمرين الأسطوري بتصنيف 5 نجوم (إطار قرمزي-ملكي مميز)
+\newtcolorbox{legendbox}[3][]{
+    enhanced, colback=secondary!2, colframe=secondary, colbacktitle=secondary,
+    title={\faCrown \;\textbf{التمرين #2} \hfill #3},
+    coltitle=white, fonttitle=\bfseries\small, coltext=black,
+    boxrule=0.95pt, arc=3.5pt, left=4.5pt, right=4.5pt, top=3.5pt, bottom=3.5pt,
+    toptitle=2.5pt, bottomtitle=2.5pt,
+    drop shadow={opacity=0.24}, before=\par\medskip\noindent, after=\par\smallskip, #1
+}
+
+% صندوق التذكير المنهجي
+\newtcolorbox{reminderbox}[2][]{
+    enhanced, colback=infoblue!6, colframe=infoblue, colbacktitle=infoblue,
+    title={\faLightbulb \;\textbf{مفتاح ذهبي: #2}},
+    coltitle=white, fonttitle=\bfseries\footnotesize, coltext=black,
+    boxrule=0.8pt, arc=3pt, left=4.5pt, right=4.5pt, top=3pt, bottom=3pt,
+    toptitle=2pt, bottomtitle=2pt,
+    before=\par\smallskip\noindent, after=\par\smallskip, #1
+}
+
+% صندوق التنبيه من الفخوخ
+\newtcolorbox{trapbox}[2][]{
+    enhanced, colback=danger!5, colframe=danger, colbacktitle=danger,
+    title={\faExclamationTriangle \;\textbf{فخ نخبوي: #2}},
+    coltitle=white, fonttitle=\bfseries\footnotesize, coltext=black,
+    boxrule=0.8pt, arc=3pt, left=4.5pt, right=4.5pt, top=3pt, bottom=3pt,
+    toptitle=2pt, bottomtitle=2pt,
+    before=\par\smallskip\noindent, after=\par\smallskip, #1
+}
+
+% شارة المحور داخل العمود
+\newcommand{\colbanner}[3]{%
+    \begin{tcolorbox}[enhanced, colback=primary!10, colframe=primary, boxrule=1pt, arc=4pt, left=5pt, right=5pt, top=4pt, bottom=4pt, before=\par\medskip\noindent, after=\par\smallskip]
+        \centering
+        \textbf{\textcolor{primary}{\faIcon{#1} \; #2}}\\
+        \scriptsize\textbf{\textcolor{secondary}{#3}}
+    \end{tcolorbox}
+}
+
+% بداية ونهاية الحل التفصيلي
+\newcommand{\solstart}{%
+    \par\vspace{0.1cm}\noindent%
+    \colorbox{successgreen!13}{\small\textbf{\textcolor{successgreen}{\faCheckCircle \;\;الحل التفصيلي الإبداعي:}}}%
+    \par\vspace{0.08cm}\noindent%
+}
+\newcommand{\solend}{%
+    \par\vspace{0.08cm}\noindent{\color{primary!28}\rule{\linewidth}{0.5pt}}\par\vspace{0.16cm}%
+}
+
+% ======================================================================
+% 6. NOTEBOOK BACKGROUND (خلفية الكراس المخططة مع الشعار)
+% ======================================================================
+\AddToShipoutPictureBG{%
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw[color=noteblue, line width=0.5pt, step=0.8cm, opacity=0.6]
+            (current page.south west) grid (current page.north east);
+        \draw[color=notered, line width=1.4pt, opacity=0.8]
+            ([xshift=-2.3cm]current page.north east) -- ([xshift=-2.3cm]current page.south east);
+        \draw[color=notered, line width=0.45pt, opacity=0.8]
+            ([xshift=-2.4cm]current page.north east) -- ([xshift=-2.4cm]current page.south east);
+
+        \node at ([shift={(-1.15cm,-2.3cm)}]current page.north east) {
+            \IfFileExists{logo_rokia.png}{
+                \includegraphics[width=2.1cm]{logo_rokia.png}
+            }{
+                \IfFileExists{logo rokia.png}{
+                    \includegraphics[width=2.1cm]{logo rokia.png}
+                }{
+                    \begin{tikzpicture}
+                        \draw[primary, thick, dashed, fill=white] (0,0) circle (0.9cm)
+                            node[text width=1.6cm, align=center, font=\scriptsize\bfseries, text=primary] {\textarabic{الشعار}};
+                    \end{tikzpicture}
+                }
+            }
+        };
+    \end{tikzpicture}
+}
+
+% ======================================================================
+% 7. HEADER, FOOTER & LIST TUNING
+% ======================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\small\textbf{\textcolor{primary}{صفحة \thepage}}}
+
+\newcommand{\maintitle}[1]{%
+    \vspace{-0.25cm}
+    \begin{center} \textbf{\huge\textcolor{primary}{#1}} \end{center}
+    \vspace{0.15cm}
+}
+
+\setlist[enumerate]{leftmargin=*, itemsep=1.5pt, topsep=2pt, parsep=0pt}
+\setlist[itemize]{leftmargin=*, itemsep=1.5pt, topsep=2pt, parsep=0pt}
+
+% ======================================================================
+% DOCUMENT START
+% ======================================================================
+\begin{document}
+
+% ----------------------------------------------------------------------
+% FULL-WIDTH OFFICIAL HEADER (الترويسة الرسمية بعرض الصفحة)
+% ----------------------------------------------------------------------
+\noindent\begin{minipage}[t]{0.50\textwidth}
+\textbf{\textcolor{primary}{الجمهورية الجزائرية الديمقراطية الشعبية}}\\
+\textbf{\textcolor{primary}{وزارة التربية الوطنية}}\\
+\textbf{\textcolor{primary}{ثانوية الخنساء - ولاية تيزي وزو}}\\
+\textbf{\textcolor{primary}{الأستاذة: رويبح رقية}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.46\textwidth}
+\begin{flushleft}
+\textbf{\textcolor{secondary}{المستوى:} 3 ثانوي (رياضيات وتقني رياضي — نخبة)}\\
+\textbf{\textcolor{secondary}{الميدان:} الحساب \textfrench{(Arithmétique)}}\\
+\textbf{\textcolor{secondary}{السلسلة 03 (المستوى الأسطوري):} 30 تمريناً غير مكرّر}\\
+\textbf{\textcolor{secondary}{التصنيف:} 4 نجوم و 5 نجوم فقط — عمودان}
+\end{flushleft}
+\end{minipage}
+
+\vspace{0.4cm}
+\maintitle{موسوعة التحدّيات الأسطورية في الحسابيات (4★ و 5★)}
+
+% ----------------------------------------------------------------------
+% FULL-WIDTH ROADMAP BANNER (أبعاد أصلية 16.0cm بدون resizebox)
+% ----------------------------------------------------------------------
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=1cm, y=1cm]
+    \node[draw=primary, very thick, fill=primary!8, rounded corners=5pt, minimum width=2.8cm, minimum height=1.25cm, align=center, drop shadow] (b1) at (0,0) {\footnotesize\textbf{\textcolor{primary}{\textarabic{1. أسرار القسمة}}}\\ \scriptsize\textcolor{secondary}{\textarabic{تمارين } 01 -- 06}\\ \tiny\textcolor{accent}{\textarabic{جيرمان، مصري، أولمبياد}}};
+
+    \node[draw=infoblue, very thick, fill=infoblue!8, rounded corners=5pt, minimum width=2.8cm, minimum height=1.25cm, align=center, drop shadow] (b2) at (3.3,0) {\footnotesize\textbf{\textcolor{infoblue}{\textarabic{2. الموافقات العليا}}}\\ \scriptsize\textcolor{secondary}{\textarabic{تمارين } 07 -- 12}\\ \tiny\textcolor{infoblue}{\textarabic{ويلسون، هينسل، ديريكليه}}};
+
+    \node[draw=successgreen, very thick, fill=successgreen!8, rounded corners=5pt, minimum width=2.8cm, minimum height=1.25cm, align=center, drop shadow] (b3) at (6.6,0) {\footnotesize\textbf{\textcolor{successgreen}{\textarabic{3. أنظمة غريبة}}}\\ \scriptsize\textcolor{secondary}{\textarabic{تمارين } 13 -- 18}\\ \tiny\textcolor{successgreen}{\textarabic{باشيه، عاملي، أساس سالب}}};
+
+    \node[draw=royalpurple, very thick, fill=royalpurple!8, rounded corners=5pt, minimum width=2.8cm, minimum height=1.25cm, align=center, drop shadow] (b4) at (9.9,0) {\footnotesize\textbf{\textcolor{royalpurple}{\textarabic{4. الهجينة الكبرى}}}\\ \scriptsize\textcolor{secondary}{\textarabic{تمارين } 19 -- 24}\\ \tiny\textcolor{royalpurple}{\textarabic{RSA، لوكاس، سر 1089}}};
+
+    \node[draw=danger, very thick, fill=danger!8, rounded corners=5pt, minimum width=2.8cm, minimum height=1.25cm, align=center, drop shadow] (b5) at (13.2,0) {\footnotesize\textbf{\textcolor{danger}{\textarabic{5. القمم الخالدة}}}\\ \scriptsize\textcolor{secondary}{\textarabic{تمارين } 25 -- 30}\\ \tiny\textcolor{danger}{\textarabic{مكعبات، } $3^x+4^y=5^z$}};
+
+    \draw[->, very thick, primary] (b1.east) -- (b2.west);
+    \draw[->, very thick, infoblue] (b2.east) -- (b3.west);
+    \draw[->, very thick, successgreen] (b3.east) -- (b4.west);
+    \draw[->, very thick, royalpurple] (b4.east) -- (b5.west);
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+\vspace{0.08cm}
+
+% ======================================================================
+% START TWO-COLUMN BODY
+% ======================================================================
+\begin{multicols}{2}
+
+% ----------------------------------------------------------------------
+% PART 1: LEGENDARY DIVISIBILITY (01 - 06)
+% ----------------------------------------------------------------------
+\colbanner{calculator}{المحور 1: أسرار القسمة والبراهين الجبرية}{التمارين 01 إلى 06 — صوفي جيرمان، الكسور المصرية، والأولمبياد}
+
+% === EX 01 ===
+\begin{exbox}{01 — متطابقة صوفي جيرمان والأعداد الأولية}{\diffFour}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item أثبت المتطابقة الشهيرة: لكل $a, b \in \mathbb{Z}$،
+    $$ a^4 + 4b^4 = (a^2 - 2ab + 2b^2)(a^2 + 2ab + 2b^2) $$
+    \item استنتج أنه لكل $n \ge 2$، العدد $n^4 + 4$ ليس أولياً أبداً.
+    \item عيّن جميع الأعداد الطبيعية $n \in \mathbb{N}$ التي يكون من أجلها العدد $A_n = n^4 + 4^n$ \textbf{أولياً}.
+\end{enumerate}
+\end{exbox}
+
+\solstart
+\textbf{1.} نكمل المربع بإضافة وطرح $4a^2b^2$:
+\begin{align*}
+a^4 + 4b^4 &= (a^2 + 2b^2)^2 - (2ab)^2 \\
+           &= (a^2 - 2ab + 2b^2)(a^2 + 2ab + 2b^2)
+\end{align*}
+\textbf{2.} نضع $a=n, b=1$: $n^4+4 = \big((n-1)^2+1\big)\big((n+1)^2+1\big)$. لكل $n \ge 2$: $(n-1)^2+1 \ge 2 > 1$ والعامل الثاني $\ge 10 > 1$، إذن $n^4+4$ مركّب دوماً.\\
+\textbf{3.} ندرس $A_n = n^4 + 4^n$ حسب $n \in \mathbb{N}$:
+\begin{itemize}
+    \item $n=0 \implies A_0 = 1$ (غير أولي).
+    \item $n=1 \implies A_1 = 1 + 4 = \mathbf{5}$ (\textbf{أولي!}).
+    \item إذا كان $n \ge 2$ \textbf{زوجياً}: $A_n$ زوجي وأكبر من $2$ (مركّب).
+    \item إذا كان $n = 2k + 1$ \textbf{فردياً} ($k \ge 1$): نكتب $4^n = 4(2^k)^4$ ونطبق متطابقة صوفي جيرمان مع $a=n$ و $b=2^k$:
+    $$ A_n = \big((n-2^k)^2 + 2^{2k}\big)\big((n+2^k)^2 + 2^{2k}\big) $$
+    لأن $k \ge 1$: $(n-2^k)^2 + 2^{2k} \ge 0 + 4 = 4 > 1$ والعامل الثاني أكبر منه، إذن $A_n$ مركّب دوماً!
+\end{itemize}
+ومنه العدد الطبيعي الوحيد الذي يجعل $n^4 + 4^n$ أولياً هو $\mathbf{n = 1}$.
+\solend
+
+% === EX 02 ===
+\begin{exbox}{02 — الحصر المزدوج في القسمة الإقليدية}{\diffFour}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item عيّن جميع الأعداد الطبيعية $n \in \mathbb{N}$ بحيث يقسم $(n^2 + n + 1)$ العدد $(n^3 + 3n^2 + 6n + 10)$.
+    \item عيّن جميع الأعداد الصحيحة $n \in \mathbb{Z}$ بحيث يقسم $(n^2 + 2)$ العدد $(n^3 + 5n + 12)$.
+\end{enumerate}
+\end{exbox}
+
+\solstart
+\textbf{1.} بقسمة كثير الحدود:
+$$ n^3+3n^2+6n+10 = (n+2)(n^2+n+1) + (3n+8) $$
+إذن $(n^2+n+1) \mid (3n+8)$. لأن $n \ge 0$ فإن $3n+8 > 0$، ومنه قاعدة الحصر:
+$$ n^2+n+1 \le 3n+8 \iff n^2 - 2n - 7 \le 0 \implies n \in \{0,1,2,3\} $$
+الاختبار: $n=0$: $1 \mid 8$ (\textbf{نعم})؛ $n=1$: $3 \nmid 11$؛ $n=2$: $7 \mid 14$ (\textbf{نعم})؛ $n=3$: $13 \nmid 17$. إذن $\mathbf{S_1 = \{0, 2\}}$.\\
+\textbf{2.} $n^3+5n+12 = n(n^2+2) + (3n+12) \implies (n^2+2) \mid (3n+12)$.
+\begin{itemize}
+    \item \textbf{حالة الصفر ($3n+12=0$):} $\mathbf{n = -4}$ (مقبول لأن $18 \mid 0$).
+    \item \textbf{حالة $n \le -5$ ($3n+12<0$):} $n^2+2 \le -3n-12 \iff n^2+3n+14 \le 0$ ($\Delta=-47<0$، لا حل).
+    \item \textbf{حالة $n \ge -3$ ($3n+12>0$):} $n^2+2 \le 3n+12 \iff (n-5)(n+2) \le 0 \implies n \in \{-2,-1,0,1,2,3,4,5\}$.
+\end{itemize}
+بالاختبار المباشر نجد أن $3$ و $4$ فقط لا يحققان ($11 \nmid 21$ و $18 \nmid 24$)، ومنه $\mathbf{S_2 = \{-4,-2,-1,0,1,2,5\}}$.
+\solend
+
+% === EX 03 ===
+\begin{exbox}{03 — قابلية قسمة $n^6 - n^4 - n^2 + 1$ على $1152$ و $5760$}{\diffFour}
+نضع $E(n) = n^6 - n^4 - n^2 + 1$ ($n \in \mathbb{Z}$).
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item حلّل $E(n)$ إلى جداء عوامل.
+    \item أثبت أنه إذا كان $n$ أولياً مع $6$ (أي $2 \nmid n$ و $3 \nmid n$)، فإن $24 \mid (n^2 - 1)$، واستنتج أن $\mathbf{1152 \mid E(n)}$.
+    \item أثبت أنه إذا كان $n$ أولياً مع $30$، فإن $\mathbf{5760 \mid E(n)}$.
+\end{enumerate}
+\end{exbox}
+
+\solstart
+\textbf{1.} $E(n) = n^4(n^2-1) - (n^2-1) = (n^4-1)(n^2-1) = \mathbf{(n^2-1)^2 (n^2+1)}$.\\
+\textbf{2.} لأن $\mathrm{PGCD}(n, 6) = 1$، يُكتب $n = 6k \pm 1$ ($k \in \mathbb{Z}$):
+$$ n^2 - 1 = 36k^2 \pm 12k = 12k(3k \pm 1) $$
+بما أن $k$ و $3k \pm 1$ متعاكسا الشفعية، فجداؤهما زوجي، ومنه $\mathbf{24 \mid (n^2 - 1)}$. بالتربيع: $24^2 = 576 \mid (n^2-1)^2$.
+ولأن $n$ فردي، فإن $n^2+1$ زوجي ($2 \mid (n^2+1)$). ومنه $576 \times 2 = \mathbf{1152 \mid E(n)}$.\\
+\textbf{3.} إذا كان $\mathrm{PGCD}(n, 30) = 1$ فإن $5 \nmid n$، أي $n \equiv \pm 1$ أو $\pm 2\,[5] \implies n^2 \equiv 1$ أو $4 \equiv -1\,[5]$. إذن إما $5 \mid (n^2-1)$ أو $5 \mid (n^2+1)$، وفي الحالتين $\mathbf{5 \mid E(n)}$. ولأن $\mathrm{PGCD}(1152, 5)=1$، فإن $1152 \times 5 = \mathbf{5760 \mid E(n)}$.
+\solend
+
+% === EX 04 ===
+\begin{exbox}{04 — الكسور المصرية في $(\mathbb{N}^*)^2$ و $(\mathbb{N}^*)^3$}{\diffFour}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item حل في $(\mathbb{N}^*)^2$ المعادلة: $\dfrac{1}{x} + \dfrac{1}{y} = \dfrac{1}{6}$.
+    \item عيّن جميع الثلاثيات $(x, y, z) \in (\mathbb{N}^*)^3$ حيث $x \le y \le z$ التي تحقق: $\dfrac{1}{x} + \dfrac{1}{y} + \dfrac{1}{z} = 1$.
+\end{enumerate}
+\end{exbox}
+
+\solstart
+\textbf{1.} بتوحيد المقام: $6(x+y) = xy \iff \mathbf{(x-6)(y-6) = 36}$.
+لأن $x, y \ge 1$ فإن $x-6 \ge -5$ و $y-6 \ge -5$؛ فلا يمكن للعاملين أن يكونا سالبين معاً (أقصى جداء لعددين في $[-5,-1]$ هو $25 < 36$). إذن هما قاسمان موجبان لـ $36$: $\{1,2,3,4,6,9,12,18,36\}$.
+نحصل على \textbf{9 ثنائيات} في $(\mathbb{N}^*)^2$: $(7,42), (8,24), (9,18), (10,15), (12,12)$ ومعكوسات الأربع الأولى.\\
+\textbf{2.} لأن $x \le y \le z$: $1 = \frac{1}{x}+\frac{1}{y}+\frac{1}{z} \le \frac{3}{x} \implies x \le 3$. وواضح أن $x \ge 2$، إذن $x \in \{2, 3\}$:
+\begin{itemize}
+    \item \textbf{$x = 3$:} $\frac{1}{y}+\frac{1}{z} = \frac{2}{3} \le \frac{2}{y} \implies y \le 3$. ومع $y \ge 3$ نجد $y=3$ ومنه $z=3$: $\mathbf{(3,3,3)}$.
+    \item \textbf{$x = 2$:} $\frac{1}{y}+\frac{1}{z} = \frac{1}{2} \iff (y-2)(z-2)=4$. مع $y \le z$: إما $(1,4) \implies (y,z)=(3,6)$ أو $(2,2) \implies (y,z)=(4,4)$.
+\end{itemize}
+مجموعة الثلاثيات الوحيدة هي: $\mathbf{S = \{(2,3,6),\; (2,4,4),\; (3,3,3)\}}$.
+\solend
+
+% === EX 05 ===
+\begin{legendbox}{05 — تحدّي الرتبة: متى يقسم $n$ العدد $2^n - 1$؟}{\diffFive}
+نريد تعيين جميع الأعداد الطبيعية غير المعدومة $n \in \mathbb{N}^*$ التي تحقق $n \mid (2^n - 1)$. نفرض $n > 1$ وليكن $p$ \textbf{أصغر قاسم أولي} للعدد $n$.
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item برهن أن $p$ فردي ($p \ge 3$). ليكن $d \ge 1$ أصغر عدد طبيعي غير معدوم يحقق $2^d \equiv 1\,[p]$ (دور $2^k$ بترديد $p$). أثبت بالقسمة الإقليدية أن: $2^m \equiv 1\,[p] \iff d \mid m$.
+    \item نقبل مبرهنة فيرما الصغرى: $2^{p-1} \equiv 1\,[p]$. أثبت أن $d \mid n$ و $d \mid (p-1)$، ثم استنتج تناقضاً لـ $n > 1$ وأعطِ الحل الوحيد!
+\end{enumerate}
+\end{legendbox}
+
+\solstart
+\textbf{1.} لأن $n \mid (2^n-1)$ و $2^n-1$ فردي، فإن $n$ فردي ومنه $p \ge 3$.
+نكتب $m = dq + r$ ($0 \le r < d$). إذن $2^m = (2^d)^q \cdot 2^r \equiv 2^r\,[p]$.
+بما أن $d$ أصغر أس موجب يحقق $2^d \equiv 1\,[p]$ و $0 \le r < d$، فإن $2^r \equiv 1\,[p] \iff r = 0 \iff \mathbf{d \mid m}$.\\
+\textbf{2.} من المعطى $p \mid n \mid (2^n - 1) \implies 2^n \equiv 1\,[p] \implies \mathbf{d \mid n}$.
+ومن مبرهنة فيرما $2^{p-1} \equiv 1\,[p] \implies \mathbf{d \mid (p-1)}$, وبالتالي $\mathbf{1 \le d \le p - 1 < p}$.
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=1cm, y=1cm]
+    \node[draw=primary, thick, fill=primary!8, rounded corners=4pt, font=\scriptsize\bfseries, text=primary, align=center, inner sep=3.5pt] (a) at (0,0) {$d \mid n$ \textarabic{و} $d < p$\\ \textarabic{($p$ أصغر أولي لـ $n$)}};
+    \node[draw=accent, thick, fill=accent!10, rounded corners=4pt, font=\scriptsize\bfseries, text=accent, inner sep=3.5pt] (b) at (3.2,0) {$d = 1$};
+    \node[draw=danger, very thick, fill=danger!8, rounded corners=4pt, font=\scriptsize\bfseries, text=danger, align=center, inner sep=3.5pt] (c) at (5.6,0) {$2^1 \equiv 1\,[p]$\\ \textarabic{تناقض!}};
+    \draw[->, very thick, primary] (a.east) -- (b.west);
+    \draw[->, very thick, danger] (b.east) -- (c.west);
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+لو كان $d > 1$ لامتلك $d$ قاسماً أولياً $q \le d < p$، ولقسم $q$ العدد $n$ (لأن $q \mid d \mid n$)، وهذا يناقض كون $p$ أصغر قاسم أولي لـ $n$!
+إذن حتماً $d = 1 \implies 2^1 \equiv 1\,[p] \implies p \mid 1$، محال!
+الفرض $n > 1$ خاطئ؛ والحل الوحيد في $\mathbb{N}^*$ هو $\mathbf{n = 1}$.
+\solend
+
+% === EX 06 ===
+\begin{legendbox}{06 — مسألة الأولمبياد الدولي 1992 (P1)}{\diffFive}
+عيّن جميع الثلاثيات $(a, b, c) \in (\mathbb{N}^*)^3$ بحيث $1 < a < b < c$ والتي يحقق فيها $(a - 1)(b - 1)(c - 1)$ قابلية القسمة على $(abc - 1)$، أي:
+$$ (a - 1)(b - 1)(c - 1) \mid (abc - 1) $$
+\end{legendbox}
+
+\solstart
+نضع $x=a-1,\; y=b-1,\; z=c-1$، فيكون $1 \le x < y < z$.
+نلاحظ أن:
+$$ abc - 1 = (x+1)(y+1)(z+1) - 1 = xyz + xy + yz + zx + x + y + z $$
+إذن $xyz \mid (xy+yz+zx+x+y+z)$، أي أن العدد:
+$$ k = \frac{1}{x} + \frac{1}{y} + \frac{1}{z} + \frac{1}{xy} + \frac{1}{yz} + \frac{1}{zx} \in \mathbb{N}^* $$
+\textbf{خطوة 1 (الشفعية المشتركة):} إذا كان أحد $x, y, z$ زوجياً فإن $xyz$ زوجي $\implies abc - 1$ زوجي $\implies abc$ فردي $\implies a,b,c$ كلها فردية $\implies x, y, z$ كلها \textbf{زوجية}! إذن $x, y, z$ لها دوماً \textbf{نفس الشفعية} (كلها فردية أو كلها زوجية).\\
+\textbf{خطوة 2 (حصر $x$):} لو كان $x \ge 3$ (ومنه $y \ge 5,\; z \ge 7$ لأن نفس الشفعية):
+$$ k \le \frac{1}{3}+\frac{1}{5}+\frac{1}{7}+\frac{1}{15}+\frac{1}{35}+\frac{1}{21} = \frac{86}{105} < 1 \quad (\text{مستحيل!}) $$
+إذن بالضرورة $\mathbf{x \in \{1, 2\}}$:
+\begin{itemize}
+    \item \textbf{الحالة 1 ($x = 1$، كلها فردية $\implies 3 \le y < z$):}
+    $k = 1 + \frac{2}{y} + \frac{2}{z} + \frac{1}{yz} > 1$. وأكبر قيمة لها عند $(3,5)$ هي $\frac{32}{15} < 3$، إذن $\mathbf{k = 2}$!
+    $$ \frac{2}{y}+\frac{2}{z}+\frac{1}{yz} = 1 \iff (y-2)(z-2) = 5 $$
+    مع $y<z$: $y-2=1,\; z-2=5 \implies (y,z)=(3,7) \implies \mathbf{(a,b,c) = (2, 4, 8)}$.
+    \item \textbf{الحالة 2 ($x = 2$، كلها زوجية $\implies 4 \le y < z$):}
+    $k = \frac{1}{2} + \frac{3}{2y} + \frac{3}{2z} + \frac{1}{yz}$. أكبر قيمة عند $(4,6)$ هي $\frac{28}{24} < 2$، إذن $\mathbf{k = 1}$!
+    $$ \frac{3}{2y}+\frac{3}{2z}+\frac{1}{yz} = \frac{1}{2} \iff (y-3)(z-3) = 11 $$
+    مع $y<z$: $y-3=1,\; z-3=11 \implies (y,z)=(4,14) \implies \mathbf{(a,b,c) = (3, 5, 15)}$.
+\end{itemize}
+التحقق: $21 \mid 63$ و $112 \mid 224$. الحلول الوحيدة: $\mathbf{(2,4,8)}$ و $\mathbf{(3,5,15)}$.
+\solend
+
+% ----------------------------------------------------------------------
+% PART 2: LEGENDARY CONGRUENCES (07 - 12)
+% ----------------------------------------------------------------------
+\colbanner{sync-alt}{المحور 2: الموافقات العليا والنظريات الكلاسيكية}{التمارين 07 إلى 12 — ويلسون، القوى الرابعة، هينسل، وديريكليه}
+
+% === EX 07 ===
+\begin{exbox}{07 — مبرهنة ويلسون وحساب بواقي العاملي}{\diffFour}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item ليكن $p$ عدداً أولياً ($p \ge 3$). أثبت أن الحلين الوحيدين للمعادلة $x^2 \equiv 1\,[p]$ في $\{1, \dots, p-1\}$ هما $1$ و $p-1$.
+    \item بتجميع باقي الأعداد في أزواج $(a, a')$ حيث $aa' \equiv 1\,[p]$، استنتج \textbf{مبرهنة ويلسون}: $(p - 1)! \equiv -1 \pmod{p}$.
+    \item احسب باقي قسمة $10!$ على $13$، ثم باقي قسمة $15!$ على $17$.
+\end{enumerate}
+\end{exbox}
+
+\solstart
+\textbf{1.} $x^2 \equiv 1\,[p] \iff p \mid (x-1)(x+1)$. لأن $p$ أولي: $x \equiv 1\,[p]$ أو $x \equiv -1 \equiv p-1\,[p]$.\\
+\textbf{2.} في $\{2, 3, \dots, p-2\}$، لكل عنصر $a$ مقلوب وحيد $a' \neq a$ بترديد $p$. إذن جداء هذه العناصر الـ $(p-3)$ هو جداء أزواج كل منها يوافق $1\,[p]$، ومنه:
+$$ (p-1)! = 1 \cdot \underbrace{(2 \cdot 3 \cdots (p-2))}_{\equiv 1\,[p]} \cdot (p-1) \equiv -1 \pmod{p} $$
+\textbf{3.}
+\begin{itemize}
+    \item بترديد $13$: $12! \equiv -1\,[13] \implies 12 \cdot 11 \cdot 10! \equiv (-1)(-2) \cdot 10! = 2 \cdot 10! \equiv 12\,[13]$. بالاختزال على $2$ (أولي مع $13$): $\mathbf{10! \equiv 6\,[13]}$ (الباقي $6$).
+    \item بترديد $17$: $16! \equiv -1\,[17] \implies (-1)\cdot 15! \equiv -1\,[17] \implies \mathbf{15! \equiv 1\,[17]}$ (الباقي $1$).
+\end{itemize}
+\solend
+
+% === EX 08 ===
+\begin{exbox}{08 — معادلة أسّية-خطية بترديد مركّب ($21$)}{\diffFour}
+عيّن جميع الأعداد الطبيعية $n \in \mathbb{N}$ التي تحقق الموافقة:
+$$ 5^n + 3n + 1 \equiv 0 \pmod{21} $$
+\end{exbox}
+
+\solstart
+بما أن $21 = 3 \times 7$ وأوليان فيما بينهما، نفكّك الموافقة إلى جملتين:
+\begin{itemize}
+    \item \textbf{بترديد $3$:} $5^n + 1 \equiv (-1)^n + 1 \equiv 0\,[3] \iff \mathbf{n \text{ فردي}}$.
+    \item \textbf{بترديد $7$:} بواقي $5^n\,[7]$ دورية بدور $6$: $(1, 5, 4, 6, 2, 3)$.
+    لأن $n$ فردي، نضع $n = 6k + r$ حيث $r \in \{1, 3, 5\}$ فقط! نعوّض:
+    $$ 5^r + 3(6k+r) + 1 \equiv 0\,[7] \iff 4k \equiv -(5^r + 3r + 1)\,[7] $$
+    بالضرب في $2$ ($8 \equiv 1\,[7]$): $\mathbf{k \equiv -2(5^r + 3r + 1)\,[7]}$.
+    \begin{itemize}[label=\textcolor{accent}{\faAngleLeft}]
+        \item $r=1$: $5+3+1=9 \equiv 2 \implies k \equiv -4 \equiv 3\,[7] \implies \mathbf{n = 42p + 19}$.
+        \item $r=3$: $6+9+1=16 \equiv 2 \implies k \equiv 3\,[7] \implies \mathbf{n = 42p + 21}$.
+        \item $r=5$: $3+15+1=19 \equiv 5 \implies k \equiv -10 \equiv 4\,[7] \implies \mathbf{n = 42p + 29}$.
+    \end{itemize}
+\end{itemize}
+ومنه جميع الحلول في $\mathbb{N}$ هي $n = 42p + c$ ($p \in \mathbb{N},\; c \in \{19, 21, 29\}$).
+\solend
+
+% === EX 09 ===
+\begin{exbox}{09 — القوى الرابعة بترديد $16$ واستحالة الحلول}{\diffFour}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item برهن أنه لكل $x \in \mathbb{Z}$، باقي قسمة $x^4$ على $16$ هو $0$ أو $1$ فقط.
+    \item استنتج استحالة حل المعادلة $x_1^4 + x_2^4 + \dots + x_{14}^4 = 1599$ في $\mathbb{Z}^{14}$.
+    \item أثبت بتوظيف الترديد $8$ أن المعادلة $x^4 + y^4 = z^2 + 3$ مستحيلة الحل في $\mathbb{Z}^3$.
+\end{enumerate}
+\end{exbox}
+
+\solstart
+\textbf{1.} إذا كان $x=2k$ زوجياً فإن $x^4 = 16k^4 \equiv \mathbf{0\,[16]}$. وإذا كان $x=2k+1$ فردياً فإن $x^2 = 4k(k+1)+1 = 8m+1$ (لأن $k(k+1)$ زوجي)، ومنه $x^4 = (8m+1)^2 = 64m^2+16m+1 \equiv \mathbf{1\,[16]}$.\\
+\textbf{2.} لدينا $1599 = 16 \times 99 + 15 \equiv 15\,[16]$. لكن مجموع $14$ قوة رابعة يقع بترديد $16$ في $\{0, 1, \dots, 14\}$ ولا يوافق أبداً $15\,[16]$! إذن لا حل في $\mathbb{Z}^{14}$.\\
+\textbf{3.} بترديد $8$: $x^4, y^4 \in \{0,1\}\,[8] \implies x^4+y^4 \in \mathbf{\{0, 1, 2\}\,[8]}$. أما $z^2 \in \{0, 1, 4\}\,[8] \implies z^2 + 3 \in \mathbf{\{3, 4, 7\}\,[8]}$. المجموعتان منفصلتان تماماً، إذن المعادلة مستحيلة في $\mathbb{Z}^3$.
+\solend
+
+% === EX 10 ===
+\begin{legendbox}{10 — آخر ثلاثة أرقام ($1000$) عبر ثنائي الحد لنيوتن}{\diffFive}
+باستعمال منشور ثنائي الحد لنيوتن $(a + b)^n = \sum_{k=0}^n \binom{n}{k} a^k b^{n-k}$، عيّن \textbf{الأرقام الثلاثة الأخيرة} (بترديد $1000$) لكل من:
+$$ \text{(1) } A = 7^{2026} \qquad \text{و} \qquad \text{(2) } B = 9^{2026} $$
+\end{legendbox}
+
+\solstart
+\textbf{1. حساب $7^{2026}\,[1000]$:} نلاحظ أن $7^4 = 2401 = 1 + 2400$. ولأن $2400^2 = 5760000$ مضاعف لـ $1000$، تنعدم كل الحدود من $k \ge 2$ بترديد $1000$:
+\begin{align*}
+7^{2024} &= (1 + 2400)^{506} \equiv 1 + 506 \times 2400\,[1000] \\
+         &\equiv 1 + 506 \times 400 = 1 + 202400 \equiv \mathbf{401\,[1000]}
+\end{align*}
+نضرب الآن في $7^2 = 49$:
+$$ 7^{2026} \equiv 401 \times 49 = 19600 + 49 \equiv \mathbf{649 \pmod{1000}} $$
+\textbf{2. حساب $9^{2026}\,[1000]$:} نكتب $9 = 10 - 1$، فتنعدم كل الحدود من $k \ge 3$ ($10^3 = 1000$):
+\begin{align*}
+(10 - 1)^{2026} &\equiv 1 - 2026(10) + \frac{2026 \times 2025}{2}(100)\,[1000] \\
+&\equiv 1 - 260 + (1013 \times 2025)\cdot 100\,[1000]
+\end{align*}
+رقم آحاد $1013 \times 2025$ هو $5$ ($3 \times 5 = 15$)، إذن الحد الثالث يوافق $500\,[1000]$. ومنه:
+$$ 9^{2026} \equiv 1 + 740 + 500 = 1241 \equiv \mathbf{241 \pmod{1000}} $$
+\solend
+
+% === EX 11 ===
+\begin{legendbox}{11 — مبدأ برج الحمام والأعداد الأحادية العشرية}{\diffFive}
+ليكن $n \in \mathbb{N}^*$. نضع $R_k = \overline{\underbrace{11\dots 1}_{k \text{ مرة}}}^{(10)}$ ($k \ge 1$).
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item باعتبار الأعداد الـ $(n + 1)$ الأولى $R_1, R_2, \dots, R_{n+1}$ وبواقيها على $n$، أثبت وجود مضاعف غير معدوم لـ $n$ يُكتب في النظام العشري بالرقمين $\mathbf{0}$ و $\mathbf{1}$ فقط!
+    \item أثبت أنه إذا كان $\mathrm{PGCD}(n, 10) = 1$، فيوجد عدد أحادي $R_k$ يقبل القسمة على $n$. عيّن أصغر $k$ من أجل $n = 13$.
+\end{enumerate}
+\end{legendbox}
+
+\solstart
+\textbf{1.} عند قسمة الأعداد الـ $(n+1)$: $R_1, R_2, \dots, R_{n+1}$ على $n$، هناك $n$ باقٍ ممكناً فقط $\{0, 1, \dots, n-1\}$. حسب \textbf{مبدأ برج الحمام (ديريكليه)}، يوجد دليلان $1 \le i < j \le n+1$ بحيث $R_j \equiv R_i\,[n]$.
+إذن $n$ يقسم الفرق غير المعدوم:
+$$ R_j - R_i = \overline{\underbrace{11\dots 1}_{j-i}\underbrace{00\dots 0}_{i}}^{(10)} = 10^i \cdot R_{j-i} $$
+وهو مضاعف لـ $n$ مكتوب بالرقمين $0$ و $1$ فقط!\\
+\textbf{2.} إذا كان $\mathrm{PGCD}(n, 10) = 1$ فإن $\mathrm{PGCD}(n, 10^i) = 1$، وبمبرهنة غوص $n \mid (10^i \cdot R_{j-i}) \implies \mathbf{n \mid R_{j-i}}$.
+من أجل $n=13$: $9R_k = 10^k - 1 \implies 13 \mid R_k \iff 10^k \equiv 1\,[13]$.
+لدينا $10^1 \equiv 10$، $10^2 \equiv 9$، $10^3 \equiv 12 \equiv -1\,[13] \implies \mathbf{10^6 \equiv 1\,[13]}$. أصغر قيمة هي $\mathbf{k = 6}$ ($111111 = 13 \times 8547$).
+\solend
+
+% === EX 12 ===
+\begin{legendbox}{12 — سُلّم هينسل لرفع حلول الموافقات ($5 \to 25 \to 125 \to 250$)}{\diffFive}
+نريد حل المعادلة $x^2 + 1 \equiv 0 \pmod{250}$ بالتدرّج الصاعد:
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item حل $x^2 + 1 \equiv 0 \pmod{5}$.
+    \item بوضع $x = 5k + 2$، ارفع الحل إلى $\pmod{25}$، ثم استنتج الحل الثاني بالتناظر ($-x$).
+    \item كرّر التقنية لرفع الحل إلى $\pmod{125}$، ثم ادمجه مع $\pmod{2}$ لإيجاد جميع حلول $x^2 + 1 \equiv 0 \pmod{250}$.
+\end{enumerate}
+\end{legendbox}
+
+\solstart
+\textbf{1.} بترديد $5$: $2^2+1=5 \equiv 0$ و $3^2+1=10 \equiv 0 \implies \mathbf{x \equiv \pm 2\,[5]}$.\\
+\textbf{2.} نضع $x = 5k + 2$:
+$$ (5k+2)^2 + 1 = 25k^2 + 20k + 5 \equiv 0\,[25] \iff 4k + 1 \equiv 0\,[5] $$
+ومنه $k \equiv 1\,[5] \implies x \equiv 5(1)+2 = \mathbf{7\,[25]}$. وبالتناظر $x \equiv -7 \equiv \mathbf{18\,[25]}$.\\
+\textbf{3.} نضع $x = 25m + 7$:
+$$ (25m+7)^2 + 1 = 625m^2 + 350m + 50 \equiv 0\,[125] \iff 14m + 2 \equiv 0\,[5] $$
+أي $4m \equiv 3\,[5] \implies m \equiv 2\,[5] \implies x \equiv 25(2)+7 = \mathbf{57\,[125]}$، والثاني $x \equiv -57 \equiv \mathbf{68\,[125]}$.
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=1cm, y=1cm]
+    \node[draw=primary, thick, fill=primary!8, rounded corners=3pt, font=\scriptsize\bfseries, text=primary, inner sep=3pt] (a) at (0,0) {$2\,[5]$};
+    \node[draw=infoblue, thick, fill=infoblue!8, rounded corners=3pt, font=\scriptsize\bfseries, text=infoblue, inner sep=3pt] (b) at (1.9,0) {$7\,[25]$};
+    \node[draw=accent, thick, fill=accent!10, rounded corners=3pt, font=\scriptsize\bfseries, text=accent, inner sep=3pt] (c) at (4.0,0) {$57\,[125]$};
+    \node[draw=successgreen, very thick, fill=successgreen!10, rounded corners=3pt, font=\scriptsize\bfseries, text=successgreen, inner sep=3pt] (d) at (6.3,0) {$57,193\,[250]$};
+    \draw[->, thick, primary] (a.east) -- (b.west);
+    \draw[->, thick, infoblue] (b.east) -- (c.west);
+    \draw[->, thick, accent] (c.east) -- (d.west);
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+بترديد $2$: $x^2+1 \equiv 0\,[2] \iff x$ فردي. بدمج ذلك مع $\pmod{125}$: $57$ فردي، و $68 + 125 = 193$ فردي. إذن $\mathbf{x \equiv 57}$ أو $\mathbf{193 \pmod{250}}$ (تحقق: $57^2+1 = 3250 = 13\times 250$).
+\solend
+
+% ----------------------------------------------------------------------
+% PART 3: EXOTIC & DEEP NUMERAL SYSTEMS (13 - 18)
+% ----------------------------------------------------------------------
+\colbanner{microchip}{المحور 3: أنظمة التعداد غير التقليدية والمعمّقة}{التمارين 13 إلى 18 — باشيه، العاملي، الأساس السالب، ومجموع الأرقام}
+
+% === EX 13 ===
+\begin{exbox}{13 — النظام الثلاثي المتوازن ولغز أوزان باشيه}{\diffFour}
+في \textbf{النظام الثلاثي المتوازن}، نكتب الأعداد في الأساس $3$ لكن بالأرقام $\{-1, 0, 1\}$ (نرمز لـ $-1$ بـ $\bar{1}$)، أي $N = \sum_{i=0}^k \epsilon_i 3^i$.
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item اشرح خوارزمية التحويل (بتعديل الباقي $2$ إلى $-1$ وإضافة $1$ للحاصل)، ثم اكتب $20$ و $100$ في هذا النظام.
+    \item استنتج كيف يمكن وزن \textbf{أي كتلة صحيحة} بين $1\,\text{kg}$ و $40\,\text{kg}$ على ميزان ذي كفتين باستعمال \textbf{4 عيارات فقط}: $1, 3, 9, 27\,\text{kg}$.
+\end{enumerate}
+\end{exbox}
+
+\solstart
+\textbf{1.} في القسمة على $3$، إذا كان الباقي $2$ نكتب $3q + 2 = 3(q+1) - 1$:
+\begin{itemize}
+    \item لـ $20$: $20 = 3(7)-1$؛ $7 = 3(2)+1$؛ $2 = 3(1)-1$؛ $1 = 3(0)+1 \implies \mathbf{20 = \overline{1\bar{1}1\bar{1}} = 27 - 9 + 3 - 1}$.
+    \item لـ $100$: $100 = 3(33)+1$؛ $33 = 3(11)+0$؛ $11 = 3(4)-1$؛ $4 = 3(1)+1$؛ $1 = 3(0)+1 \implies \mathbf{100 = \overline{11\bar{1}01} = 81+27-9+1}$.
+\end{itemize}
+\textbf{2.} أكبر عدد بـ $4$ أرقام هو $\overline{1111} = 27+9+3+1 = 40$. لوزن أي كتلة $M \in [1, 40]$ نكتبها في الثلاثي المتوازن: نضع أوزان المعامل $+1$ في الكفة اليمنى، وأوزان المعامل $-1$ مع الكتلة $M$ في الكفة اليسرى! مثلاً لوزن $20\,\text{kg}$ ($20 + 9 + 1 = 27 + 3$):
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=1cm, y=1cm]
+    \fill[primary] (3.4,0) -- (3.0,-0.55) -- (3.8,-0.55) -- cycle;
+    \draw[ultra thick, primary] (0.8,0.1) -- (6.0,0.1);
+    \draw[thick, secondary] (1.3,0.1) -- (1.3,0.65);
+    \draw[thick, secondary] (5.5,0.1) -- (5.5,0.65);
+    \draw[very thick, secondary] (0.2,0.65) -- (2.4,0.65);
+    \draw[very thick, secondary] (4.4,0.65) -- (6.6,0.65);
+    \node[draw=danger, thick, fill=danger!12, rounded corners=2pt, font=\scriptsize\bfseries, text=danger] at (0.65, 1.0) {$20$};
+    \node[draw=accent, thick, fill=accent!15, rounded corners=2pt, font=\scriptsize\bfseries, text=primary] at (1.4, 1.0) {$9$};
+    \node[draw=accent, thick, fill=accent!15, rounded corners=2pt, font=\scriptsize\bfseries, text=primary] at (2.05, 1.0) {$1$};
+    \node[draw=successgreen, thick, fill=successgreen!15, rounded corners=2pt, font=\scriptsize\bfseries, text=successgreen] at (5.05, 1.0) {$27$};
+    \node[draw=successgreen, thick, fill=successgreen!15, rounded corners=2pt, font=\scriptsize\bfseries, text=successgreen] at (5.95, 1.0) {$3$};
+    \node[font=\scriptsize\bfseries, primary] at (3.4, 1.0) {$30\,\mathrm{kg} = 30\,\mathrm{kg}$};
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+\solend
+
+% === EX 14 ===
+\begin{exbox}{14 — نظام التعداد العاملي (قاعدة المضاريب $k!$)}{\diffFour}
+كل عدد $N \in \mathbb{N}^*$ يُكتب وحيداً $N = \sum_{k=1}^m c_k \cdot k!$ حيث $0 \le c_k \le k$ و $c_m \neq 0$.
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item أثبت أن $\sum_{k=1}^m k \cdot k! = (m + 1)! - 1$، واستنتج وحدانية الكتابة العاملية.
+    \item اكتب السنة $2026$ في نظام التعداد العاملي.
+\end{enumerate}
+\end{exbox}
+
+\solstart
+\textbf{1.} نلاحظ الهوية التلسكوبية: $k \cdot k! = (k+1 - 1)k! = (k+1)! - k!$.
+بالجمع التلسكوبي من $k=1$ إلى $m$ تختزل كل الحدود الوسطى فيبقى $\mathbf{(m+1)! - 1}$.
+\textbf{الوحدانية:} لو اختلفت كتابتان عند أكبر رتبة $r$ (بفرض $c_r > c'_r$) لكان الفرق $\ge r! - \sum_{k=1}^{r-1} k \cdot k! = r! - (r! - 1) = 1 > 0$، تناقض!\\
+\textbf{2.} بالقسمات التنازلية على المضاريب ($6!=720, 5!=120, 4!=24, 3!=6, 2!=2, 1!=1$):
+$2026 = \mathbf{2}(720) + 586$؛ $586 = \mathbf{4}(120) + 106$؛ $106 = \mathbf{4}(24) + 10$؛ $10 = \mathbf{1}(6) + 4$؛ $4 = \mathbf{2}(2) + \mathbf{0}(1)$.
+إذن: $\mathbf{2026 = (2, 4, 4, 1, 2, 0)_!}$ (تحقق: $1440+480+96+6+4=2026$).
+\solend
+
+% === EX 15 ===
+\begin{exbox}{15 — نظام التعداد ذو الأساس السالب $(-2)$}{\diffFour}
+في الأساس $(-2)$، نكتب \textbf{أي عدد صحيح (موجباً أو سالباً)} دون إشارة سالب باستعمال الرقمين $\{0, 1\}$ فقط: $N = \sum_{i=0}^k a_i (-2)^i$.
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item باستعمال القسمة الإقليدية على $(-2)$ بباقٍ $r \in \{0, 1\}$، اكتب $13$ و $-13$ و $45$ في الأساس $(-2)$.
+    \item احسب في النظام العشري العدد $\overline{110110}^{(-2)}$.
+\end{enumerate}
+\end{exbox}
+
+\solstart
+\textbf{1.} نطبق $a = (-2)q + r$ مع $r \in \{0, 1\}$:
+\begin{itemize}
+    \item \textbf{$13$:} $13=(-2)(-6)+\mathbf{1}$؛ $-6=(-2)(3)+\mathbf{0}$؛ $3=(-2)(-1)+\mathbf{1}$؛ $-1=(-2)(1)+\mathbf{1}$؛ $1=(-2)(0)+\mathbf{1} \implies \mathbf{\overline{11101}^{(-2)}}$ (تحقق: $16-8+4+1=13$).
+    \item \textbf{$-13$:} $-13=(-2)(7)+\mathbf{1}$؛ $7=(-2)(-3)+\mathbf{1}$؛ $-3=(-2)(2)+\mathbf{1}$؛ $2=(-2)(-1)+\mathbf{0}$؛ $-1=(-2)(1)+\mathbf{1}$؛ $1=(-2)(0)+\mathbf{1} \implies \mathbf{\overline{110111}^{(-2)}}$ (تحقق: $-32+16+4-2+1=-13$).
+    \item \textbf{$45$:} $45=(-2)(-22)+\mathbf{1}$؛ $-22=(-2)(11)+\mathbf{0}$؛ $11=(-2)(-5)+\mathbf{1}$؛ $-5=(-2)(3)+\mathbf{1}$؛ $3=(-2)(-1)+\mathbf{1}$؛ $-1=(-2)(1)+\mathbf{1}$؛ $1=(-2)(0)+\mathbf{1} \implies \mathbf{\overline{1111101}^{(-2)}}$.
+\end{itemize}
+\textbf{2.} $\overline{110110}^{(-2)} = (-2)^5 + (-2)^4 + (-2)^2 + (-2)^1 = -32 + 16 + 4 - 2 = \mathbf{-14}$.
+\solend
+
+% === EX 16 ===
+\begin{exbox}{16 — جملة معادلات بأساسين مجهولين $x$ و $y$}{\diffFour}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item عيّن الأساسين $x$ و $y$ ($x < y$) اللذين يحققان الجملة:
+    $$ \begin{cases} \overline{31}^{(x)} = \overline{23}^{(y)} \\ \overline{13}^{(x)} + \overline{33}^{(y)} = \overline{100}^{(x)} \end{cases} $$
+    \item عيّن جميع الأعداد الطبيعية التي تُكتب $\overline{ab}^{(6)}$ في الأساس $6$ وتُكتب $\overline{ba}^{(11)}$ في الأساس $11$ ($a, b \neq 0$).
+\end{enumerate}
+\end{exbox}
+
+\solstart
+\textbf{1.} شروط الأرقام تفرض $x \ge 4$ و $y \ge 4$. ننشر المعادلتين:
+\begin{itemize}
+    \item الأولى: $3x + 1 = 2y + 3 \iff \mathbf{2y = 3x - 2}$.
+    \item الثانية: $(x+3) + (3y+3) = x^2 \iff 2x^2 - 2x - 6y - 12 = 0$.
+\end{itemize}
+نعوّض $6y = 3(3x-2) = 9x-6$ في الثانية:
+$$ 2x^2 - 11x - 6 = 0 \iff (2x + 1)(x - 6) = 0 \implies \mathbf{x = 6} $$
+ومنه $2y = 16 \implies \mathbf{y = 8}$ (يحقق $4 \le x < y$).\\
+\textbf{2.} لدينا $a, b \in \{1,2,3,4,5\}$ و $6a + b = 11b + a \iff 5a = 10b \iff \mathbf{a = 2b}$.
+نجد عددين فقط: $b=1 \implies a=2 \implies \overline{21}^{(6)} = \overline{12}^{(11)} = \mathbf{13}$؛ و $b=2 \implies a=4 \implies \overline{42}^{(6)} = \overline{24}^{(11)} = \mathbf{26}$.
+\solend
+
+% === EX 17 ===
+\begin{legendbox}{17 — معادلة مجموع الأرقام المركّب $n + S(n) + S(S(n))$}{\diffFive}
+نرمز بـ $S(n)$ لمجموع أرقام العدد الطبيعي $n$ في النظام العشري.
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item أثبت أن $n \equiv S(n) \pmod{9}$ لكل $n \in \mathbb{N}$، واستنتج استحالة حل المعادلة $n + S(n) + S(S(n)) = 2026$ في $\mathbb{N}$.
+    \item حلّ في $\mathbb{N}$ المعادلة: $\mathbf{n + S(n) + S(S(n)) = 2028}$.
+\end{enumerate}
+\end{legendbox}
+
+\solstart
+\textbf{1.} لأن $10 \equiv 1\,[9]$، فإن $n \equiv S(n) \equiv S(S(n))\,[9]$. إذن الطرف الأيسر يوافق $\mathbf{3n\,[9]}$ (فهو مضاعف لـ $3$ دوماً!). لكن $2026 \equiv 1\,[3]$، إذن المعادلة الأولى \textbf{مستحيلة الحل}!\\
+\textbf{2.} لأن $2028 \equiv 3\,[9]$، فإن $3n \equiv 3\,[9] \iff \mathbf{n \equiv 1\,[3]}$.
+نحصر $n$: واضح أن $n \le 2028$. أعظم قيمة لـ $S(n)$ لعدد $\le 2028$ هي $S(1999) = 28$، وأعظم قيمة لـ $S(S(n))$ لعدد $\le 28$ هي $S(19) = 10$. إذن:
+$$ n \ge 2028 - 28 - 10 = \mathbf{1990} $$
+نختبر فقط الأعداد في $[1990, 2028]$ التي تحقق $n \equiv 1\,[3]$:
+\begin{itemize}
+    \item $1990 \to 2019$؛ $1993 \to 2019$؛ $\mathbf{1996} \to 1996+25+7 = \mathbf{2028}$؛ $1999 \to 2037$.
+    \item $2002 \to 2010$؛ $2005 \to 2019$؛ $2008 \to 2019$؛ $2011 \to 2019$.
+    \item $\mathbf{2014} \to 2014+7+7 = \mathbf{2028}$؛ $\mathbf{2017} \to 2017+10+1 = \mathbf{2028}$؛ $\mathbf{2020} \to 2020+4+4 = \mathbf{2028}$.
+    \item $2023 \to 2037$؛ $2026 \to 2037$.
+\end{itemize}
+مجموعة الحلول الكاملة هي: $\mathbf{S = \{1996,\; 2014,\; 2017,\; 2020\}}$.
+\solend
+
+% === EX 18 ===
+\begin{legendbox}{18 — متى يكون العدد المكرّر $\overline{abcabc}^{(b)}$ مربعاً تاماً؟}{\diffFive}
+ليكن $b \ge 2$ أساساً، و $X = \overline{abc}^{(b)}$ ($a \neq 0$) عدداً من $3$ أرقام في الأساس $b$. نضع $N = \overline{abcabc}^{(b)}$.
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item أثبت أن $N = (b^3 + 1)X$ مع $b^2 \le X < b^3$.
+    \item أثبت أنه إذا كان $(b^3 + 1)$ خالياً من أي عامل مربع $>1$ (كما في الأساس $10$ حيث $1001 = 7 \times 11 \times 13$)، فإن $N$ \textbf{لا يكون أبداً مربعاً تاماً}!
+    \item أثبت عدم وجود أي حل في الأساس $3$، ثم عيّن جميع الأعداد $X$ التي تجعل $N$ مربعاً تاماً في الأساس $2$ وفي الأساس $5$.
+\end{enumerate}
+\end{legendbox}
+
+\solstart
+\textbf{1.} $N = X \cdot b^3 + X = (b^3 + 1)X$. ولأن $X$ من $3$ أرقام ($a \neq 0$)، فإن $b^2 \le X < b^3$.\\
+\textbf{2.} لو كان $(b^3+1)$ خالياً من المربعات وكان $(b^3+1)X$ مربعاً تاماً، لوجب أن يقسم $(b^3+1)$ العدد $X$! وهذا مستحيل لأن $X < b^3 < b^3 + 1$.\\
+\textbf{3.} نكتب $b^3 + 1 = k \cdot s^2$ ($k$ خالٍ من المربعات)، فيجب أن يكون $X = k \cdot t^2$ مع $b^2 \le k t^2 < b^3$:
+\begin{itemize}
+    \item \textbf{الأساس $3$:} $3^3+1 = 28 = 7 \times 2^2$ ($k=7$). نحصر $9 \le 7t^2 < 27$: لـ $t=1 \to 7 < 9$؛ لـ $t=2 \to 28 > 27$. لا حل!
+    \item \textbf{الأساس $2$:} $2^3+1 = 9 = 1 \times 3^2$ ($k=1$). نحصر $4 \le t^2 < 8 \implies t=2 \implies X = 4 = \mathbf{\overline{100}^{(2)}}$ ($N = 36 = 6^2$).
+    \item \textbf{الأساس $5$:} $5^3+1 = 126 = 14 \times 3^2$ ($k=14$). نحصر $25 \le 14t^2 < 125 \implies t=2 \implies X = 56 = \mathbf{\overline{211}^{(5)}}$ ($N = 7056 = 84^2$).
+\end{itemize}
+\solend
+
+% ----------------------------------------------------------------------
+% PART 4: LEGENDARY HYBRIDS (19 - 24)
+% ----------------------------------------------------------------------
+\colbanner{layer-group}{المحور 4: المسائل الهجينة الكبرى}{التمارين 19 إلى 24 — RSA، لوكاس، المعيار 19، وسر 1089 المعمّم}
+
+% === EX 19 ===
+\begin{exbox}{19 — المتتالية في الأساس $5$ ومفاجأة التناقض مع $21$}{\hybridTag\diffFour}
+لتكن $u_0 = 1$ و $u_{n+1} = 5u_n + 4$ ($n \in \mathbb{N}$).
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item أثبت بالتراجع أن $u_n = 2 \cdot 5^n - 1$، واكتب $u_n$ ($n \ge 1$) في الأساس $5$.
+    \item عيّن قيم $n$ بحيث $3 \mid u_n$ ثم بحيث $7 \mid u_n$، واستنتج أن $\mathbf{21 \nmid u_n}$ مهما كان $n \in \mathbb{N}$!
+\end{enumerate}
+\end{exbox}
+
+\solstart
+\textbf{1.} التحقق: $2(5^0)-1 = 1 = u_0$. الوراثة: $u_{n+1} = 5(2\cdot 5^n - 1) + 4 = 2\cdot 5^{n+1} - 1$.
+في الأساس $5$: $u_n = 5^n + (5^n - 1) = \mathbf{\overline{1\underbrace{44\dots 4}_{n \text{ مرة}}}^{(5)}}$.\\
+\textbf{2.}
+\begin{itemize}
+    \item \textbf{بترديد $3$:} $u_n \equiv 2(-1)^n - 1\,[3] \implies 3 \mid u_n \iff \mathbf{n \text{ فردي}}$.
+    \item \textbf{بترديد $7$:} $2 \cdot 5^n \equiv 1\,[7] \xrightarrow{\times 4} 5^n \equiv 4\,[7]$. بواقي $5^n\,[7]$ هي $(1,5,4,6,2,3)$ بدور $6$، إذن $7 \mid u_n \iff \mathbf{n = 6k + 2}$ (وهو \textbf{زوجي} دوماً!).
+\end{itemize}
+يستحيل أن يكون $n$ فردياً وزوجياً معاً، ومنه $\mathbf{21 \nmid u_n}$ لكل $n \in \mathbb{N}$!
+\solend
+
+% === EX 20 ===
+\begin{exbox}{20 — نظام التشفير بمفتاح عام \textfrench{RSA} المصغّر ($n=55$)}{\hybridTag\diffFour}
+نختار $n = 5 \times 11 = 55$ والمفتاح العمومي $e = 3$. نشفّر كل رسالة $x \in \{0,\dots,54\}$ بـ $y \equiv x^3 \pmod{55}$.
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item باستعمال الترديدين $5$ و $11$، أثبت أنه لكل $x \in \mathbb{Z}$: $x^{21} \equiv x \pmod{55}$.
+    \item استنتج المفتاح السري $d = 7$ لفك التشفير ($x \equiv y^7\,[55]$)، ثم شفّر $x = 12$ وفكّ تشفير $y = 4$.
+\end{enumerate}
+\end{exbox}
+
+\solstart
+\textbf{1.} بترديد $5$: من $x^5 \equiv x\,[5]$ (بفحص $0, \pm 1, \pm 2$) نجد $x^{21} = x(x^4)^5 \equiv x\,[5]$ لكل $x \in \mathbb{Z}$.
+بترديد $11$: بمبرهنة فيرما $x^{11} \equiv x\,[11] \implies x^{21} = x^{11} \cdot x^{10} \equiv x^{11} \equiv x\,[11]$ لكل $x \in \mathbb{Z}$.
+بما أن $\mathrm{PGCD}(5, 11) = 1$، فإن $\mathbf{x^{21} \equiv x \pmod{55}}$ لكل $x \in \mathbb{Z}$!\\
+\textbf{2.} لدينا $y^7 \equiv (x^3)^7 = x^{21} \equiv x\,[55]$!
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=1cm, y=1cm]
+    \node[draw=primary, very thick, fill=primary!8, rounded corners=4pt, inner sep=4pt, font=\scriptsize\bfseries, text=primary] (p) at (0,0) {$x = 12$};
+    \node[draw=secondary, very thick, fill=secondary!8, rounded corners=4pt, inner sep=4pt, font=\scriptsize\bfseries, text=secondary] (c) at (5.2,0) {$y = 23$};
+    \draw[->, very thick, accent] (p.north east) to[out=22, in=158] node[above=1pt, font=\scriptsize\bfseries, accent] {\textarabic{تشفير: } $y \equiv x^3\,[55]$} (c.north west);
+    \draw[->, very thick, successgreen] (c.south west) to[out=-158, in=-22] node[below=1pt, font=\scriptsize\bfseries, successgreen] {\textarabic{فك: } $x \equiv y^7\,[55]$} (p.south east);
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+\begin{itemize}
+    \item تشفير $12$: $12^2 = 144 \equiv 34\,[55] \implies 12^3 \equiv 34 \times 12 = 408 \equiv \mathbf{23\,[55]}$.
+    \item فك تشفير $4$: $4^3 = 64 \equiv 9\,[55] \implies 4^6 \equiv 81 \equiv 26\,[55] \implies 4^7 \equiv 104 \equiv \mathbf{49\,[55]}$ (تحقق: $49^3 \equiv (-6)^3 = -216 \equiv 4\,[55]$).
+\end{itemize}
+\solend
+
+% === EX 21 ===
+\begin{exbox}{21 — متتالية لوكاس ($L_n$) ودوريتها بترديد $30$}{\hybridTag\diffFour}
+لتكن متتالية لوكاس: $L_0 = 2$، $L_1 = 1$، و $L_{n+2} = L_{n+1} + L_n$.
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item ادرس دورية $L_n$ بترديد $2$، ثم بترديد $3$، ثم بترديد $5$.
+    \item أثبت أن $L_n$ لا يقبل القسمة أبداً على $5$، وعيّن قيم $n$ بحيث $6 \mid L_n$.
+    \item استنتج باقي القسمة الإقليدية للعدد $L_{2026}$ على $30$.
+\end{enumerate}
+\end{exbox}
+
+\solstart
+\textbf{1.} نحسب الدورات حتى عودة الثنائية $(2, 1)$:
+\begin{itemize}
+    \item \textbf{بترديد $2$:} $0, 1, 1, \mathbf{0, 1}$ $\implies$ دور $\mathbf{3}$ ($2 \mid L_n \iff 3 \mid n$).
+    \item \textbf{بترديد $3$:} $2, 1, 0, 1, 1, 2, 0, 2, \mathbf{2, 1}$ $\implies$ دور $\mathbf{8}$ ($3 \mid L_n \iff n = 4k+2$).
+    \item \textbf{بترديد $5$:} $2, 1, 3, 4, \mathbf{2, 1}$ $\implies$ دور $\mathbf{4}$!
+\end{itemize}
+\textbf{2.} الصفر لا يظهر أبداً في دور $L_n\,[5]$، إذن $\mathbf{5 \nmid L_n}$ دوماً!
+ولكي $6 \mid L_n$: يجب $3 \mid n$ و $n \equiv 2\,[4] \iff \mathbf{n = 12k + 6}$ ($k \in \mathbb{N}$؛ تحقق: $L_6 = 18$).\\
+\textbf{3.} لـ $2026$: $2026 \equiv 1\,[3] \implies L_{2026} \equiv 1\,[2]$؛ و $2026 \equiv 2\,[8] \implies L_{2026} \equiv 0\,[3]$؛ و $2026 \equiv 2\,[4] \implies L_{2026} \equiv 3\,[5]$.
+الباقي الوحيد في $\{0,\dots,29\}$ الذي يحقق $(1\,[2],\; 0\,[3],\; 3\,[5])$ هو $\mathbf{3}$.
+\solend
+
+% === EX 22 ===
+\begin{legendbox}{22 — معيار القسمة العبقري على $19$ وتطبيقه الأسّي}{\hybridTag\diffFive}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item ليكن $N = 10a + b$ ($a \in \mathbb{N},\; b \in \{0,\dots,9\}$). أثبت أن: $\mathbf{19 \mid N \iff 19 \mid (a + 2b)}$.
+    \item طبّق المعيار تكرارياً لإثبات أن $19 \mid 15846$ دون إجراء أي قسمة.
+    \item برهن أنه من أجل كل $n \in \mathbb{N}$، العدد $A_n = 3^{3n+1} + 2^{3n+4}$ يقبل القسمة على $19$.
+\end{enumerate}
+\end{legendbox}
+
+\solstart
+\textbf{1.} نضرب في $2$: $2N = 20a + 2b = 19a + (a + 2b) \equiv a + 2b\,[19]$. بما أن $\mathrm{PGCD}(2, 19) = 1$، فإن $19 \mid N \iff 19 \mid 2N \iff \mathbf{19 \mid (a + 2b)}$.\\
+\textbf{2.} سلسلة الاختزال التكراري لـ $15846$:
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=1cm, y=1cm]
+    \node[draw=primary, thick, fill=primary!8, rounded corners=3pt, font=\scriptsize\bfseries, text=primary] (n1) at (0,0) {$15846$};
+    \node[draw=infoblue, thick, fill=infoblue!8, rounded corners=3pt, font=\scriptsize\bfseries, text=infoblue] (n2) at (2.1,0) {$1596$};
+    \node[draw=accent, thick, fill=accent!10, rounded corners=3pt, font=\scriptsize\bfseries, text=accent] (n3) at (4.1,0) {$171$};
+    \node[draw=successgreen, very thick, fill=successgreen!15, rounded corners=3pt, font=\scriptsize\bfseries, text=successgreen] (n4) at (5.9,0) {$\mathbf{19}$};
+    \draw[->, thick, primary] (n1.east) -- node[above=1pt, font=\tiny] {$+2(6)$} (n2.west);
+    \draw[->, thick, infoblue] (n2.east) -- node[above=1pt, font=\tiny] {$+2(6)$} (n3.west);
+    \draw[->, thick, accent] (n3.east) -- node[above=1pt, font=\tiny] {$+2(1)$} (n4.west);
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+بما أن $19 \mid 19$، فإن $\mathbf{19 \mid 15846}$ ($15846 = 19 \times 834$).\\
+\textbf{3.} لدينا $A_n = 3 \cdot 27^n + 16 \cdot 8^n$. وبما أن $\mathbf{27 \equiv 8\,[19]}$:
+$$ A_n \equiv 3 \cdot 8^n + 16 \cdot 8^n = 19 \cdot 8^n \equiv \mathbf{0 \pmod{19}} $$
+\solend
+
+% === EX 23 ===
+\begin{legendbox}{23 — متتالية من الرتبة 2، الأساسان $2$ و $4$، واستحالة القسمة}{\hybridTag\diffFive}
+لتكن $u_0 = 2$، $u_1 = 6$، ولكل $n \in \mathbb{N}$: $u_{n+2} = 6u_{n+1} - 8u_n$.
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item أثبت بالتراجع القوي أن $u_n = 2^n + 4^n$ لكل $n \in \mathbb{N}$.
+    \item اكتب $u_n$ ($n \ge 1$) في الأساس $2$، ثم في الأساس $4$ (ناقش شفعية $n$).
+    \item أثبت أن $7 \nmid u_n$ و $15 \nmid u_n$ مهما كان $n \in \mathbb{N}$!
+\end{enumerate}
+\end{legendbox}
+
+\solstart
+\textbf{1.} $u_0=1+1=2$، $u_1=2+4=6$. للوراثة:
+\begin{align*}
+u_{n+2} &= 6(2^{n+1}+4^{n+1}) - 8(2^n+4^n) \\
+        &= (12-8)2^n + (24-8)4^n = 2^{n+2} + 4^{n+2}
+\end{align*}
+\textbf{2.} في الأساس $2$: $u_n = 2^{2n}+2^n = \mathbf{\overline{1\underbrace{0\dots 0}_{n-1}1\underbrace{0\dots 0}_{n}}^{(2)}}$.
+في الأساس $4$:
+\begin{itemize}
+    \item إذا كان $n=2k$: $u_{2k} = 4^{2k}+4^k = \mathbf{\overline{1\underbrace{0\dots 0}_{k-1}1\underbrace{0\dots 0}_{k}}^{(4)}}$.
+    \item إذا كان $n=2k+1$: $u_{2k+1} = 4^{2k+1} + 2\cdot 4^k = \mathbf{\overline{1\underbrace{0\dots 0}_{k}2\underbrace{0\dots 0}_{k}}^{(4)}}$.
+\end{itemize}
+\textbf{3.} بترديد $7$: $2^3 \equiv 4^3 \equiv 1\,[7]$؛ قيم $u_n\,[7]$ الدورية هي $(2, 6, 6)$ فقط $\implies \mathbf{7 \nmid u_n}$ دوماً!
+بترديد $3$: $u_n \equiv (-1)^n + 1\,[3] \implies 3 \mid u_n \iff n$ فردي.
+بترديد $5$: $u_n = 2^n(1+2^n) \equiv 0\,[5] \iff 2^n \equiv 4\,[5] \iff n = 4k+2$ (زوجي!). تناقض في الشفعية $\implies \mathbf{15 \nmid u_n}$ دوماً!
+\solend
+
+% === EX 24 ===
+\begin{legendbox}{24 — تعميم خدعة العدد $1089$ على كل أساس $b \ge 3$}{\hybridTag\diffFive}
+في أساس $b \ge 3$، نأخذ عدداً $x = \overline{abc}^{(b)}$ ($a > c \ge 0$) ومعكوسه $x' = \overline{cba}^{(b)}$. نضع $y = x - x'$، وليكن $y'$ معكوس كتابة $y$ ذات الـ $3$ أرقام في الأساس $b$.
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item أثبت أن $y = \overline{(d-1)(b-1)(b-d)}^{(b)}$ حيث $d = a - c$.
+    \item استنتج أن $y + y' = (b-1)(b+1)^2 = \overline{10(b-2)(b-1)}^{(b)}$ (مستقل تماماً عن $x$! وعند $b=10$ يساوي $1089$).
+    \item عيّن شرط الأساس $b$ لكي يكون $y + y'$ مربعاً تاماً، واذكر أصغر $3$ أسس $b \ge 3$ تحقق ذلك.
+\end{enumerate}
+\end{legendbox}
+
+\solstart
+\textbf{1.} $y = (a-c)(b^2-1) = d b^2 - d$. لأن $1 \le d \le b-1$ نعيد التجميع:
+$$ y = (d-1)b^2 + (b-1)b + (b-d) $$
+الأرقام الثلاثة محصورة بين $0$ و $b-1$، فهي كتابة $y$ الدقيقة في الأساس $b$!\\
+\textbf{2.} المعكوس هو $y' = (b-d)b^2 + (b-1)b + (d-1)$. بالجمع:
+\begin{align*}
+y + y' &= (b-1)b^2 + 2(b-1)b + (b-1) = \mathbf{(b-1)(b+1)^2} \\
+       &= b^3 + (b-2)b + (b-1) = \mathbf{\overline{10(b-2)(b-1)}^{(b)}}
+\end{align*}
+\textbf{3.} بما أن $(b+1)^2$ مربع تام موجب، فإن $y + y'$ مربع تام $\iff \mathbf{b - 1}$ \textbf{مربع تام} ($b = k^2 + 1$).
+أصغر $3$ أسس $b \ge 3$ هي: $\mathbf{b = 5}$ ($144 = 12^2$)، $\mathbf{b = 10}$ ($1089 = 33^2$)، و $\mathbf{b = 17}$ ($5184 = 72^2$).
+\solend
+
+% ----------------------------------------------------------------------
+% PART 5: IMMORTAL 5-STAR OLYMPIAD PEAKS (25 - 30)
+% ----------------------------------------------------------------------
+\colbanner{trophy}{المحور 5: القمم الخالدة (جميعها 5 نجوم أسطورية)}{التمارين 25 إلى 30 — القاسم الإقليدي للقوى، $3^x+4^y=5^z$، وليجاندر}
+
+% === EX 25 ===
+\begin{legendbox}{25 — القانون الذهبي $\mathrm{PGCD}(2^a - 1,\; 2^b - 1)$}{\diffFive}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item ليكن $a, b \in \mathbb{N}^*$ مع $a = bq + r$ ($0 \le r < b$). أثبت أن $\mathrm{PGCD}(2^a - 1, 2^b - 1) = \mathrm{PGCD}(2^b - 1, 2^r - 1)$، ثم استنتج:
+    $$ \mathbf{\mathrm{PGCD}(2^a - 1,\; 2^b - 1) = 2^{\mathrm{PGCD}(a, b)} - 1} $$
+    \item احسب فوراً $\mathrm{PGCD}(2^{2026} - 1,\; 2^{1014} - 1)$.
+    \item برهن أنه إذا كان $a$ \textbf{فردياً}، فإن $\mathrm{PGCD}(2^a - 1,\; 2^b + 1) = 1$ لكل $b \in \mathbb{N}^*$.
+\end{enumerate}
+\end{legendbox}
+
+\solstart
+\textbf{1.} نكتب $2^a - 1 = 2^r(2^{bq} - 1) + (2^r - 1)$. لأن $(2^b - 1) \mid (2^{bq} - 1)$، فإن القواسم المشتركة لـ $(2^a-1, 2^b-1)$ هي نفسها لـ $(2^b-1, 2^r-1)$. بتطبيق خوارزمية إقليدس على الأسس $(a, b)$ نصل إلى آخر باقٍ غير معدوم $d = \mathrm{PGCD}(a, b)$، فنجد $\mathrm{PGCD}(2^d-1, 2^0-1) = \mathbf{2^d - 1}$.\\
+\textbf{2.} $\mathrm{PGCD}(2026, 1014) = \mathrm{PGCD}(1014, 1012) = 2 \implies \mathrm{PGCD} = 2^2 - 1 = \mathbf{3}$.\\
+\textbf{3.} ليكن $D = \mathrm{PGCD}(2^a-1, 2^b+1)$ ($D$ فردي). بما أن $D \mid (2^b+1) \mid (2^{2b}-1)$، فإن $D$ يقسم $\mathrm{PGCD}(2^a-1, 2^{2b}-1) = 2^{\mathrm{PGCD}(a, 2b)} - 1$.
+ولأن $a$ فردي، فإن $\mathrm{PGCD}(a, 2b) = \mathrm{PGCD}(a, b) = g \mid b$. إذن $D \mid (2^g - 1) \mid (2^b - 1)$!
+بما أن $D$ يقسم كلاً من $(2^b+1)$ و $(2^b-1)$ فإنه يقسم فرقهما $2$. ولأنه فردي: $\mathbf{D = 1}$!
+\solend
+
+% === EX 26 ===
+\begin{legendbox}{26 — المعادلة التكعيبية-التناظرية $x^2 + y^2 + z^2 = 2xyz$}{\diffFive}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item برهن باستعمال الترديد $4$ ثم النزول اللانهائي أن $(0, 0, 0)$ هو الحل الوحيد في $\mathbb{Z}^3$ للمعادلة $x^2 + y^2 + z^2 = 2xyz$.
+    \item أثبت بالمقابل أن المعادلة $x^2 + y^2 + z^2 = 2xyz + 1$ تقبل ما لا نهاية من الحلول في $\mathbb{Z}^3$.
+\end{enumerate}
+\end{legendbox}
+
+\solstart
+\textbf{1.} نبرهن أولاً أن $x, y, z$ زوجية: لو كان اثنان فرديين وواحد زوجياً لكان $x^2+y^2+z^2 \equiv 2\,[4]$ بينما $2xyz \equiv 0\,[4]$ (تناقض!). ولو كانت كلها فردية لكان الأيسر فردياً والأيمن زوجياً (تناقض!).
+إذن $x=2x_1,\; y=2y_1,\; z=2z_1$، ومنه $x_1^2+y_1^2+z_1^2 = 4x_1y_1z_1$.
+الآن نبرهن بالتكرار: لكل $k \ge 2$، المعادلة $X^2+Y^2+Z^2 = 2^k XYZ$ تعطي $X^2+Y^2+Z^2 \equiv 0\,[4]$، وهذا لا يتحقق إلا إذا كانت $X, Y, Z$ كلها زوجية (لأن بواقي المربعات هي $\{0,1\}\,[4]$)! فنستنتج $X_1^2+Y_1^2+Z_1^2 = 2^{k+1}X_1Y_1Z_1$.
+بالنزول اللانهائي $2^k \mid x, y, z$ لكل $k \in \mathbb{N} \implies \mathbf{(0,0,0)}$ هو الحل الوحيد.\\
+\textbf{2.} بوضع $z = 1$ تصبح المعادلة $x^2 + y^2 + 1 = 2xy + 1 \iff (x - y)^2 = 0 \iff x = y$. إذن كل ثلاثية $\mathbf{(k, k, 1)}$ ($k \in \mathbb{Z}$) هي حل!
+\solend
+
+% === EX 27 ===
+\begin{legendbox}{27 — ثلاثية المعادلات العاملية ($n!+12=m^2$ و $\sum k! = m^2, m^3$)}{\diffFive}
+نضع $S_n = 1! + 2! + \dots + n!$ ($n \in \mathbb{N}^*$). حلّ في $\mathbb{N}^2$ (ثم $(\mathbb{N}^*)^2$) المعادلات الثلاث:
+$$ \text{(1) } n! + 12 = m^2 \quad | \quad \text{(2) } S_n = m^2 \quad | \quad \text{(3) } S_n = m^3 $$
+\end{legendbox}
+
+\solstart
+\textbf{1. حل $n! + 12 = m^2$:} لكل $n \ge 5$: $5 \mid n! \implies m^2 \equiv 12 \equiv 2\,[5]$، مستحيل! (المربعات بترديد $5$ هي $\{0,1,4\}$).
+بفحص $n \in \{0,1,2,3,4\}$: فقط $n=4$ يعطي $24+12 = 36 = 6^2 \implies \mathbf{(4, 6)}$.\\
+\textbf{2. حل $S_n = m^2$:} لكل $n \ge 5$: $10 \mid k!$ ($k \ge 5$)، إذن $S_n \equiv S_4 = 33 \equiv 3\,[10]$، ولا مربع ينتهي بـ $3$!
+بفحص $n \le 4$: $S_1 = 1 = 1^2$، $S_2=3$، $S_3 = 9 = 3^2$، $S_4=33$. الحلان: $\mathbf{(1,1)}$ و $\mathbf{(3,3)}$.\\
+\textbf{3. حل $S_n = m^3$:} لكل $n \ge 9$: $27 \mid k!$ ($k \ge 9$، لوجود $3, 6, 9$). وبحساب $S_8\,[27]$:
+$$ S_8 = 1+2+6+24+120+720+5040+40320 = 46233 \equiv \mathbf{9 \pmod{27}} $$
+إذن لكل $n \ge 9$: $S_n \equiv 9\,[27]$, فيقسم $3$ العدد $m$ ومنه $27 \mid m^3 \implies S_n \equiv 0\,[27]$ (تناقض!).
+وبفحص $n \in \{1,\dots,8\}$: $S_1=1^3$ فقط! ($S_7 = 5913 = 27\times 219$ ليس مكعباً). الحل الوحيد $\mathbf{(1, 1)}$.
+\solend
+
+% === EX 28 ===
+\begin{legendbox}{28 — الحل الكامل للمعادلة الأسّية $3^x + 4^y = 5^z$}{\diffFive}
+عيّن جميع الثلاثيات $(x, y, z) \in (\mathbb{N}^*)^3$ التي تحقق المعادلة:
+$$ 3^x + 4^y = 5^z $$
+\end{legendbox}
+
+\solstart
+\textbf{الخطوة 1 (تحديد الشفعية):}
+\begin{itemize}
+    \item بترديد $3$: $0 + 1^y \equiv (-1)^z\,[3] \implies \mathbf{z = 2k}$ زوجي ($k \ge 1$).
+    \item بترديد $4$: $(-1)^x + 0 \equiv 1^z\,[4] \implies \mathbf{x = 2m}$ زوجي ($m \ge 1$).
+\end{itemize}
+\textbf{الخطوة 2 (التحليل الأول):} $4^y = 5^{2k} - 3^{2m} = (5^k - 3^m)(5^k + 3^m)$.
+بما أن $4^y = 2^{2y}$، يوجد $a < b$ بحيث $5^k - 3^m = 2^a$ و $5^k + 3^m = 2^b$ مع $a+b = 2y$.
+بالجمع: $2 \cdot 5^k = 2^a(1 + 2^{b-a})$. العامل $(1+2^{b-a})$ فردي، فتطابق قوة $2$ يفرض $\mathbf{a = 1}$ و $b = 2y - 1$!\\
+\textbf{الخطوة 3 (التحليل الثاني والحسم):} بطرح المعادلتين نجد:
+$$ 2 \cdot 3^m = 2^{2y-1} - 2 \implies 3^m = 2^{2y-2} - 1 = (2^{y-1}-1)(2^{y-1}+1) $$
+واضح أن $y \ge 2$. العاملان هما قوتان للعدد الأولي $3$ فرقهما يساوي $2$!
+القوتان الوحيدتان للعدد $3$ اللتان فرقهما $2$ هما $3^0 = 1$ و $3^1 = 3$ (لأن $3^u(3^{v-u}-1)=2 \implies u=0, v=1$).
+إذن $2^{y-1}-1 = 1 \implies \mathbf{y = 2}$، ومنه $3^m = 3 \implies m=1 \implies \mathbf{x = 2}$، ثم $5^k = 3+2=5 \implies \mathbf{z = 2}$.
+الحل الوحيد في $(\mathbb{N}^*)^3$ هو ثلاثية فيثاغورس الشهيرة $\mathbf{(2, 2, 2)}$!
+\solend
+
+% === EX 29 ===
+\begin{legendbox}{29 — فن الحصر بين مكعبين متتاليين والأساس $b \ge 6$}{\hybridTag\diffFive}
+نعتبر كثير الحدود $A(n) = n^3 + 3n^2 + 5n + 4$ ($n \in \mathbb{Z}$).
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item أثبت أن $(n+1)^3 < A(n) < (n+2)^3$ لكل $n \ge 0$، وأن $n^3 < A(n) < (n+1)^3$ لكل $n \le -2$.
+    \item استنتج العدد الصحيح الوحيد $n \in \mathbb{Z}$ الذي يجعل $A(n)$ مكعباً تاماً، وأثبت أن $\overline{1354}^{(b)}$ ليس مكعباً تاماً أبداً لكل أساس $b \ge 6$.
+\end{enumerate}
+\end{legendbox}
+
+\solstart
+\textbf{1.} نحسب الفروق مع المكعبات المتتالية:
+\begin{itemize}
+    \item لـ $n \ge 0$: $A(n) - (n+1)^3 = 2n + 3 > 0$، و $(n+2)^3 - A(n) = 3n^2 + 7n + 4 = (3n+4)(n+1) > 0$.
+    \item لـ $n \le -2$: $A(n) - n^3 = 3n^2+5n+4 > 0$ (لأن $\Delta=-23<0$)، و $(n+1)^3 - A(n) = -2n - 3 > 0$.
+\end{itemize}
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=0.82cm, y=0.82cm]
+    \draw[->, ultra thick, primary] (0,0) -- (8.8,0);
+    \fill[danger!14] (1.1,-0.26) rectangle (7.5,0.26);
+    \draw[very thick, primary] (1.1,-0.36) -- (1.1,0.36) node[above=2pt, font=\scriptsize\bfseries] {$(n+1)^3$};
+    \draw[very thick, primary] (7.5,-0.36) -- (7.5,0.36) node[above=2pt, font=\scriptsize\bfseries] {$(n+2)^3$};
+    \filldraw[secondary] (4.3,0) circle (2.8pt) node[below=5pt, font=\scriptsize\bfseries, secondary] {$A(n)$ \textarabic{(محصور تماماً لـ $n \ge 0$)}};
+    \node[font=\scriptsize\bfseries, danger] at (4.3, 0.55) {\textarabic{لا يوجد أي مكعب تام هنا!}};
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+\textbf{2.} القيمة الوحيدة غير المحصورة هي $\mathbf{n = -1}$، وتعطي $A(-1) = -1+3-5+4 = \mathbf{1 = 1^3}$!
+وبما أن $\overline{1354}^{(b)} = A(b)$ مع $b \ge 6 > -1$، فإنه محصور دوماً بين $(b+1)^3$ و $(b+2)^3$ فلا يكون مكعباً تاماً أبداً!
+\solend
+
+% === EX 30 ===
+\begin{legendbox}{30 — صيغة ليجاندر وفخ الأصفار الختامية لـ $2026!$ في الأساس $12$}{\hybridTag\diffFive}
+نرمز بـ $v_p(n!)$ لأكبر أس للعدد الأولي $p$ يقسم $n!$.
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item برهن \textbf{صيغة ليجاندر}: $v_p(n!) = \sum_{k \ge 1} \left\lfloor \dfrac{n}{p^k} \right\rfloor$، وأثبت العلاقة المذهلة مع النظام الثنائي: $\mathbf{v_2(n!) = n - S_2(n)}$ ($S_2(n)$ مجموع أرقام $n$ في الأساس $2$).
+    \item احسب عدد الأصفار في نهاية كتابة $2026!$ في الأساس $10$.
+    \item احسب بدقة عدد الأصفار في نهاية كتابة $2026!$ في الأساس $12$ ($12 = 2^2 \times 3$). \textit{(انتبه للفخ!)}
+\end{enumerate}
+\end{legendbox}
+
+\begin{trapbox}{فخ الأساس $12$: من يحدّد عدد الأصفار؟}
+يظن معظم التلاميذ أن العامل $3$ أقل ظهوراً من $2^2$ في $n!$، لكن $v_3(2026!) = 1010$ بينما $\lfloor v_2(2026!)/2 \rfloor = 1009$! إذن $2^2$ هو الذي يحسم عدد الأصفار!
+\end{trapbox}
+
+\solstart
+\textbf{1.} بين $1$ و $n$ يوجد $\lfloor n/p \rfloor$ مضاعف لـ $p$ يساهم كل منها بعامل $p$، ثم $\lfloor n/p^2 \rfloor$ مضاعف لـ $p^2$ يساهم كل منها بعامل إضافي، وهكذا... ومنه $v_p(n!) = \sum_{k \ge 1} \lfloor n/p^k \rfloor$.
+لبرهان $v_2(n!) = n - S_2(n)$: نكتب $n = \sum_{j=0}^m a_j 2^j$ ($a_j \in \{0,1\}$). لكل $k \ge 1$، $\lfloor n/2^k \rfloor = \sum_{j=k}^m a_j 2^{j-k}$. بقلب ترتيب الجمع:
+$$ v_2(n!) = \sum_{j=1}^m a_j \sum_{k=1}^j 2^{j-k} = \sum_{j=0}^m a_j (2^j - 1) = \mathbf{n - S_2(n)} $$
+\textbf{2. الأصفار في الأساس $10$ ($v_5(2026!)$):}
+$$ v_5(2026!) = \left\lfloor\frac{2026}{5}\right\rfloor + \left\lfloor\frac{405}{5}\right\rfloor + \left\lfloor\frac{81}{5}\right\rfloor + \left\lfloor\frac{16}{5}\right\rfloor = 405 + 81 + 16 + 3 = \mathbf{505} $$
+\textbf{3. الأصفار في الأساس $12$:} عدد الأصفار هو $\min\!\left(\left\lfloor \frac{v_2(2026!)}{2} \right\rfloor,\; v_3(2026!)\right)$:
+\begin{itemize}
+    \item $v_3(2026!) = 675 + 225 + 75 + 25 + 8 + 2 = \mathbf{1010}$.
+    \item نكتب $2026 = 1024+512+256+128+64+32+8+2 = \overline{11111101010}^{(2)}$, فمجموع أرقامه الثنائية $S_2(2026) = 8$.
+    بصيغة ليجاندر الثنائية مباشرة: $v_2(2026!) = 2026 - 8 = \mathbf{2018}$!
+    ومنه $\left\lfloor \dfrac{v_2(2026!)}{2} \right\rfloor = \dfrac{2018}{2} = \mathbf{1009}$.
+\end{itemize}
+إذن عدد الأصفار في نهاية $2026!$ في الأساس $12$ هو $\min(1009, 1010) = \mathbf{1009}$ أصفار!
+\solend
+
+\end{multicols}
+
+% ----------------------------------------------------------------------
+% FOOTER STAMP (الختم الرسمي بعرض الصفحة أسفل العمودين)
+% ----------------------------------------------------------------------
+\vspace{0.2cm}
+\begin{flushleft}
+    \IfFileExists{stamp.png}{
+        \includegraphics[width=4.0cm]{stamp.png}
+    }{}
+\end{flushleft}
+
+\end{document}

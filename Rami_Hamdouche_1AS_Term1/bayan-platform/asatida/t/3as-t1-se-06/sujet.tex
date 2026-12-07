@@ -1,0 +1,190 @@
+\documentclass[cadre]{bayan-exam}
+\theme[B45309]{1B4332}
+\etablissement{ثانوية .........................}
+\enseignant{الأستاذ(ة) .........................}
+\anneescolaire{2026/2025}
+\niveau{3 علوم تجريبية}
+\duree{ساعة ونصف}
+\titre{الفرض التأليفي للفصل الأول في مادة الرياضيات}
+
+\begin{document}
+\newgeometry{top=1.65cm,bottom=1.65cm,left=1.45cm,right=1.45cm,footskip=0.6cm,headheight=14pt,headsep=8pt}
+\makeatletter
+\AddToHook{shipout/background}{\put(0,0){\begin{tikzpicture}[remember picture,overlay]
+  \draw[bxmain,line width=0.65pt] ([xshift=0.75cm,yshift=-0.65cm]current page.north west)
+    rectangle ([xshift=-0.75cm,yshift=0.55cm]current page.south east);
+  \draw[bxaccent,line width=0.35pt] ([xshift=0.88cm,yshift=-0.78cm]current page.north west)
+    rectangle ([xshift=-0.88cm,yshift=0.68cm]current page.south east);
+\end{tikzpicture}}}
+\def\bx@entete@cadre{%
+  \begin{tcolorbox}[enhanced,sharp corners,colback=white,colframe=bxmain,boxrule=1.1pt,
+      left=2.5mm,right=2.5mm,top=1.2mm,bottom=1.2mm,borderline={0.45pt}{1.5pt}{bxaccent}]
+    {\centering{\bfseries\color{bxmain}\bx@republique}\ — {\small\bx@ministere}\par\vspace{2pt}}
+    \renewcommand\arraystretch{1.25}\small
+    \begin{tabularx}{\linewidth}{>{\hsize=1.25\hsize}XX>{\hsize=.75\hsize}X}\toprule
+      \bx@inforows{}\bottomrule
+    \end{tabularx}\par\vspace{2.5pt}
+    {\centering\large\bfseries\color{bxmain}\bx@fulltitle\par}
+  \end{tcolorbox}\vspace{2pt}}
+\tcbset{bx@exo cadre/.style={enhanced,breakable,colback=white,boxrule=0pt,frame hidden,
+    borderline={0.65pt}{0pt}{bxmain},borderline north={1.8pt}{0pt}{bxaccent},sharp corners,
+    left=3mm,right=3mm,top=4.2mm,bottom=2mm,before skip=9pt,after skip=4pt,
+    attach boxed title to top \bx@side={xshift=-4mm,yshift=-2.5mm},
+    boxed title style={colback=white,boxrule=0pt,frame hidden,
+      borderline={0.7pt}{0pt}{bxmain},sharp corners,left=2.2mm,right=2.2mm,top=0.5mm,bottom=0.5mm},
+    coltitle=bxmain,fonttitle=\bfseries}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\color{bxmain}\bx@titre\ — \bx@niveau\fi}
+\renewcommand\headrule{\ifnum\value{page}>1 {\color{bxmain}\hrule height 0.5pt}\fi}
+\makeatother
+\entete
+
+\begin{exercice}[10][الاشتقاقية عند الأطراف لدالة صماء]
+نعتبر الدالة $g$ المعرّفة على المجال $[-2;2]$ بـ: \ $g(x)=x\sqrt{4-x^2}$، وليكن $(C_g)$ تمثيلها البياني في معلم متعامد ومتجانس $\repere$.
+\begin{questions}
+  \item ادرس شفعية الدالة $g$، ثم فسّر النتيجة هندسياً.
+  \item ادرس قابلية اشتقاق الدالة $g$ عند $2$ على اليسار وعند $-2$ على اليمين، وفسّر النتيجتين هندسياً.
+  \item احسب $g'(x)$ على المجال $]-2;2[$، ثم ادرس إشارتها وشكّل جدول تغيّرات $g$.
+  \item أنشئ المنحنى $(C_g)$ مبيّناً الذروتين وأنصاف المماسات.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item المجال $[-2;2]$ متناظر بالنسبة إلى $0$، ومن أجل كل $x\in[-2;2]$: $g(-x)=-x\sqrt{4-(-x)^2}=-g(x)$، إذن $g$ دالة فردية؛ ومبدأ المعلم $O(0;0)$ مركز تناظر للمنحنى $(C_g)$. \pts{1.5}
+    \item عند $2$ على اليسار ($x\in[-2;2[$ و $g(2)=0$):
+    \[
+      \begin{aligned}
+        \lim_{x\to 2^-}\frac{g(x)-g(2)}{x-2} &= \lim_{x\to 2^-}\frac{x\sqrt{(2-x)(2+x)}}{-(2-x)} \\
+        &= \lim_{x\to 2^-}\frac{-x\sqrt{2+x}}{\sqrt{2-x}}=-\infty.
+      \end{aligned}
+    \]
+    عند $-2$ على اليمين ($x\in]-2;2]$ و $g(-2)=0$):
+    \[
+      \lim_{x\to -2^+}\frac{g(x)-g(-2)}{x+2}=\lim_{x\to -2^+}\frac{x\sqrt{2-x}}{\sqrt{2+x}}=-\infty.
+    \]
+    ومنه $g$ غير قابلة للاشتقاق عند $2$ وعند $-2$، ويقبل $(C_g)$ نصفي مماسين عموديين موجّهين نحو الأسفل عند $(-2;0)$ ونحو الأعلى عند $(2;0)$ (لأنّ $g(x)<0$ بجوار $-2^+$ و $g(x)>0$ بجوار $2^-$). \pts{3}
+    \item على $]-2;2[$، لدينا $4-x^2>0$ فـ $g$ قابلة للاشتقاق ومشتقتها:
+    \[
+      g'(x)=\sqrt{4-x^2}+x\cdot\frac{-2x}{2\sqrt{4-x^2}}=\frac{4-2x^2}{\sqrt{4-x^2}}.
+    \]
+    $g'(x)=0 \iff x^2=2 \iff x=-\sqrt{2}$ أو $x=\sqrt{2}$، مع $g(\sqrt{2})=2$ و $g(-\sqrt{2})=-2$.
+    \begin{figltr}
+    \begin{tikzpicture}[scale=0.72]
+      \tkzTabInit[lgt=1.5,espcl=1.9]{$x$/0.7,$g'(x)$/0.7,$g(x)$/1.6}{$-2$,$-\sqrt{2}$,$\sqrt{2}$,$2$}
+      \tkzTabLine{,-,z,+,z,-,}
+      \tkzTabVar{+/$0$,-/$-2$,+/$2$,-/$0$}
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{3}
+    \item التمثيل البياني (باستعمال التوسيط $x=2\cos t,\ y=2\sin 2t$ لضمان دقة المماسين العموديين):
+    \begin{figltr}
+    \begin{tikzpicture}
+    \begin{axis}[
+      width=9.5cm, height=5.8cm,
+      axis lines=middle,
+      xmin=-2.7, xmax=2.7,
+      ymin=-2.6, ymax=2.6,
+      grid=both,
+      grid style={bxgrid!50, dashed},
+      tick label style={font=\scriptsize},
+      xlabel={$x$}, ylabel={$y$},
+      xlabel style={at={(ticklabel* cs:1)}, anchor=north west},
+      ylabel style={at={(ticklabel* cs:1)}, anchor=south west},
+      xtick={-2,-1,0,1,2},
+      ytick={-2,-1,0,1,2}
+    ]
+      \addplot[very thick, bxmain, domain=0:180, samples=140] ({2*cos(x)}, {2*sin(2*x)});
+      \draw[->, >=Stealth, thick, bxaccent] (axis cs:-2,0) -- (axis cs:-2,-1.1);
+      \draw[->, >=Stealth, thick, bxaccent] (axis cs:2,0) -- (axis cs:2,1.1);
+      \addplot[only marks, mark=*, mark size=1.8pt, bxpts] coordinates {(-1.4142,-2) (1.4142,2) (-2,0) (2,0)};
+      \node[bxmain, font=\small\bfseries] at (axis cs:0.9,1.8) {$(C_g)$};
+    \end{axis}
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{2.5}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[10][مقارب مائل ونقطتا انعطاف ومماس مواز]
+نعتبر الدالة $f$ المعرّفة على $\R$ بـ: \ $f(x)=2x-1+\dfrac{3}{x^2+1}$، وليكن $(C_f)$ تمثيلها البياني في معلم متعامد ومتجانس $\repere$.
+\begin{questions}
+  \item احسب $\lim\limits_{x\to -\infty} f(x)$ و $\lim\limits_{x\to +\infty} f(x)$، ثم بيّن أن $(\Delta):\ y=2x-1$ مقارب مائل لـ $(C_f)$ وادرس الوضع النسبي.
+  \item بيّن أنّه من أجل كل $x\in\R$: \ $f'(x)=\dfrac{2(x^4+2x^2-3x+1)}{(x^2+1)^2}$.
+  \item تحقّق أن $x^4+2x^2-3x+1=\left(x^2-\dfrac{1}{2}\right)^2+3\left(x-\dfrac{1}{2}\right)^2$، ثم استنتج إشارة $f'(x)$ وشكّل جدول تغيّرات $f$.
+  \item احسب $f''(x)$ وبيّن أن للمنحنى $(C_f)$ نقطتي انعطاف يُطلب تعيين إحداثياتهما.
+  \item عيّن معادلة المماس $(T)$ للمنحنى $(C_f)$ الذي يوازي المستقيم ذا المعادلة $y=2x$.
+  \item ارسم $(\Delta)$، $(T)$ والمنحنى $(C_f)$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $\lim\limits_{x\to -\infty} f(x)=-\infty$ و $\lim\limits_{x\to +\infty} f(x)=+\infty$. وبما أن $\lim\limits_{x\to\pm\infty}\big[f(x)-(2x-1)\big]=\lim\limits_{x\to\pm\infty}\dfrac{3}{x^2+1}=0$ فإن $(\Delta):\ y=2x-1$ مقارب مائل، و $(C_f)$ فوق $(\Delta)$ دوماً لأن $\dfrac{3}{x^2+1}>0$. \pts{1.5}
+    \item من أجل كل $x\in\R$:
+    \[
+      \begin{aligned}
+        f'(x) &= 2-\frac{6x}{(x^2+1)^2} \\
+        &= \frac{2(x^2+1)^2-6x}{(x^2+1)^2}=\frac{2(x^4+2x^2-3x+1)}{(x^2+1)^2}.
+      \end{aligned}
+    \]
+    \pts{1.5}
+    \item بالنشر:
+    \[
+      \begin{aligned}
+        &\left(x^2-\frac{1}{2}\right)^2+3\left(x-\frac{1}{2}\right)^2 \\
+        &\quad = \left(x^4-x^2+\frac{1}{4}\right)+3\left(x^2-x+\frac{1}{4}\right) \\
+        &\quad = x^4+2x^2-3x+1.
+      \end{aligned}
+    \]
+    بما أن المجموع يتكون من مربعين لا ينعدمان معاً (لأن $x=\frac{1}{2}\implies x^2-\frac{1}{2}=-\frac{1}{4}\neq 0$)، فإن $f'(x)>0$ دوماً و $f$ متزايدة تماماً على $\R$.
+    \begin{figltr}
+    \begin{tikzpicture}[scale=0.75]
+      \tkzTabInit[lgt=1.5,espcl=2.4]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.5}{$-\infty$,$+\infty$}
+      \tkzTabLine{,+,}
+      \tkzTabVar{-/$-\infty$,+/$+\infty$}
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{2}
+    \item من $f'(x)=2-\dfrac{6x}{(x^2+1)^2}$ نشتق:
+    \[
+      f''(x)=-\frac{6(x^2+1)^2-6x\cdot 4x(x^2+1)}{(x^2+1)^4}=\frac{6(3x^2-1)}{(x^2+1)^3}.
+    \]
+    تنعدم $f''$ وتغيّر إشارتها عند $x_1=-\dfrac{1}{\sqrt{3}}$ و $x_2=\dfrac{1}{\sqrt{3}}$، ومنه نقطتا الانعطاف هما:
+    $I_1\left(-\dfrac{1}{\sqrt{3}};\dfrac{5}{4}-\dfrac{2\sqrt{3}}{3}\right)$ و $I_2\left(\dfrac{1}{\sqrt{3}};\dfrac{5}{4}+\dfrac{2\sqrt{3}}{3}\right)$. \pts{2}
+    \item يوازي $(T)$ المستقيم $y=2x \iff f'(x)=2 \iff \dfrac{-6x}{(x^2+1)^2}=0 \iff x=0$. وبما أن $f(0)=2$ فإن:
+    \[
+      (T):\ y=2x+2.
+    \]
+    \pts{1.5}
+    \item التمثيل البياني:
+    \begin{figltr}
+    \begin{tikzpicture}
+    \begin{axis}[
+      width=10.5cm, height=6.2cm,
+      axis lines=middle,
+      xmin=-3.2, xmax=3.2,
+      ymin=-5.5, ymax=6.5,
+      grid=both,
+      grid style={bxgrid!50, dashed},
+      tick label style={font=\scriptsize},
+      xlabel={$x$}, ylabel={$y$},
+      xlabel style={at={(ticklabel* cs:1)}, anchor=north west},
+      ylabel style={at={(ticklabel* cs:1)}, anchor=south west},
+      xtick={-3,-2,-1,0,1,2,3},
+      ytick={-5,-4,-3,-2,-1,0,1,2,3,4,5,6},
+      restrict y to domain=-6:7
+    ]
+      \addplot[dashed, thick, bxaccent, domain=-2.4:3.2] {2*x-1};
+      \node[bxaccent, font=\scriptsize] at (axis cs:2.5,3.5) {$(\Delta)$};
+      \addplot[thick, bxsol, domain=-3.2:2.2] {2*x+2};
+      \node[bxsol, font=\scriptsize] at (axis cs:1.05,4.85) {$(T)$};
+      \addplot[very thick, bxmain, domain=-2.8:3.2, samples=120] {2*x-1+3/(x^2+1)};
+      \addplot[only marks, mark=*, mark size=1.8pt, bxpts] coordinates {(0,2) (-0.5774,0.0953) (0.5774,2.4047)};
+      \node[bxmain, font=\small\bfseries] at (axis cs:1.8,4.0) {$(C_f)$};
+    \end{axis}
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{1.5}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

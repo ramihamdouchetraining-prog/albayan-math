@@ -1,0 +1,515 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=1.35cm,headheight=15pt,headsep=7pt,footskip=16pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+
+\providecommand\UseMathForPositioningText{}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\setotherlanguage{english}
+\setmainfont{Amiri}
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.03]{Amiri}
+
+\definecolor{midnight}{HTML}{17243D}
+\definecolor{violet}{HTML}{6236A0}
+\definecolor{turquoise}{HTML}{007F86}
+\definecolor{amber}{HTML}{A94F12}
+\definecolor{lime}{HTML}{D7F3A2}
+\definecolor{lavenderpaper}{HTML}{F1ECF8}
+\definecolor{cyanpaper}{HTML}{E8F5F4}
+\definecolor{warmink}{HTML}{FFF1E3}
+\definecolor{rulegray}{HTML}{D3D9DE}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\linespread{1.03}
+\setlist[enumerate]{itemsep=1pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small مرصد المستقيمات \quad | \quad ملخص معلّق}
+\fancyhead[L]{\small أولى ثانوي \quad • \quad علوم وتكنولوجيا}
+\fancyfoot[C]{\thepage\ / 4}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\tcbset{
+  knowledge/.style={
+    enhanced,
+    colback=lavenderpaper,
+    colframe=violet,
+    boxrule=0.45pt,
+    borderline east={2pt}{0pt}{violet},
+    arc=0pt,
+    left=6pt,right=9pt,top=4pt,bottom=4pt,
+    before skip=4pt,after skip=4pt
+  },
+  worked/.style={
+    enhanced,
+    colback=cyanpaper,
+    colframe=turquoise,
+    boxrule=0.45pt,
+    borderline east={2pt}{0pt}{turquoise},
+    arc=0pt,
+    left=6pt,right=9pt,top=4pt,bottom=4pt,
+    before skip=4pt,after skip=4pt
+  },
+  warning/.style={
+    enhanced,
+    colback=warmink,
+    colframe=amber,
+    boxrule=0.45pt,
+    borderline east={2pt}{0pt}{amber},
+    arc=0pt,
+    left=6pt,right=9pt,top=4pt,bottom=4pt,
+    before skip=4pt,after skip=4pt
+  }
+}
+
+\newcommand{\Screen}[2]{%
+  \vspace{2pt}%
+  \noindent
+  {\fontsize{20}{22}\selectfont\bfseries\color{violet} #1}%
+  \quad
+  {\large\bfseries\color{midnight} #2}%
+  \par
+  \noindent
+  {\color{turquoise}\rule{0.24\linewidth}{1.3pt}}%
+  {\color{rulegray}\rule{0.76\linewidth}{0.45pt}}%
+  \par\vspace{1pt}%
+}
+
+\newcommand{\Tag}[1]{{\bfseries\color{violet} #1}}
+\newcommand{\ExampleTag}[1]{{\bfseries\color{turquoise} #1}}
+\newcommand{\TrapTag}[1]{{\bfseries\color{amber} #1}}
+
+\begin{document}
+
+% ============================================================
+% الصفحة 1
+% ============================================================
+
+\begin{tcolorbox}[
+  enhanced,
+  colback=midnight,
+  colframe=midnight,
+  boxrule=0pt,
+  arc=0pt,
+  borderline east={5pt}{0pt}{turquoise},
+  left=12pt,right=16pt,top=8pt,bottom=8pt
+]
+\color{white}
+{\small لوحة مراجعة \quad / \quad السنة الأولى ثانوي}
+
+\vspace{2pt}
+{\LARGE\bfseries مرصد المستقيمات}
+
+\vspace{2pt}
+{\large المعادلة \quad • \quad الاتجاه \quad • \quad التقاطع \quad • \quad الجملة}
+
+\vspace{2pt}
+{\color{lime}\bfseries اقرأ التمثيل، اختر الأداة، ثم اختبر النتيجة.}
+\end{tcolorbox}
+
+\Screen{01}{قراءة مستقيم من معادلته}
+
+\begin{tcolorbox}[knowledge]
+\Tag{الشكل المختصر}\quad
+\[
+y=ax+b
+\]
+يمثل مستقيماً غير عمودي. العدد \(a\) معامل توجيهه، و\(b\) ترتيب نقطة تقاطعه مع محور التراتيب، أي النقطة \((0;b)\).
+
+إذا عُرفت نقطتان مختلفتا الفاصلتين \(A(x_A;y_A)\) و\(B(x_B;y_B)\)، فإن
+\[
+a=\frac{y_B-y_A}{x_B-x_A}.
+\]
+بعد حساب \(a\)، نعوّض إحداثيي إحدى النقطتين لإيجاد \(b\).
+\end{tcolorbox}
+
+\noindent
+\begin{minipage}[t]{0.59\linewidth}
+\vspace{0pt}
+\begin{tcolorbox}[worked]
+\ExampleTag{مثال محلول}\quad
+يمرّ المستقيم بالنقطتين \(A(0;1)\) و\(B(1;3)\).
+
+\[
+a=\frac{3-1}{1-0}=2.
+\]
+من \(A\) نجد \(b=1\)، فتكون المعادلة
+\[
+(d):\quad y=2x+1.
+\]
+إذا زادت الفاصلة بمقدار \(1\)، زاد الترتيب بمقدار \(2\).
+
+المستقيم \(h:x=2\) يقطع \((d)\) في النقطة \(P(2;5)\).
+\end{tcolorbox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.37\linewidth}
+\vspace{0pt}
+\begin{LTR}
+\begin{center}
+\begin{tikzpicture}[x=0.9cm,y=0.45cm]
+  \draw[->] (-1.5,0) -- (3.2,0) node[right] {$x$};
+  \draw[->] (0,-1.5) -- (0,6.8) node[above] {$y$};
+  \draw[blue,thick] (-1,-1) -- (2.5,6);
+  \draw[teal,thick] (2,-1.2) -- (2,6.3);
+  \fill[black] (0,1) circle (1.5pt);
+  \fill[black] (1,3) circle (1.5pt);
+  \fill[black] (2,5) circle (1.5pt);
+  \node[left] at (0,1) {$A$};
+  \node[right] at (1,3) {$B$};
+  \node[right] at (2,5) {$P$};
+  \node[blue,right] at (2.5,6) {$(d)$};
+  \node[teal,below] at (2,-1.2) {$x=2$};
+  \node[below] at (1,0) {$1$};
+  \node[below] at (2,0) {$2$};
+\end{tikzpicture}
+\end{center}
+\end{LTR}
+\end{minipage}
+
+\begin{tcolorbox}[knowledge]
+\Tag{الشكل الديكارتي}\quad
+\[
+\alpha x+\beta y+\gamma=0,
+\qquad
+(\alpha;\beta)\ne(0;0).
+\]
+هذا هو الشكل \(ax+by+c=0\) بتغيير أسماء المعاملات. شعاع توجيه للمستقيم هو
+\[
+\vec u=(-\beta;\alpha).
+\]
+إذا \(\beta\ne0\)، فمعامل التوجيه هو \(-\alpha/\beta\). وإذا \(\beta=0\)، فالمستقيم عمودي ومعادلته
+\[
+x=-\frac{\gamma}{\alpha}.
+\]
+\end{tcolorbox}
+
+\begin{tcolorbox}[warning]
+\TrapTag{انتبه}\quad
+المستقيم \(x=c\) لا يملك معامل توجيه، ولا يُكتب \(y=ax+b\): للفاصلة الواحدة \(c\) ترتيبات عديدة. كذلك \(a=0\) في \(y=ax+b\) يعني مستقيماً أفقياً، لا عمودياً.
+\end{tcolorbox}
+
+\clearpage
+
+% ============================================================
+% الصفحة 2
+% ============================================================
+
+\Screen{02}{الاستقامية والأوضاع النسبية}
+
+\begin{tcolorbox}[knowledge]
+\Tag{شرط الارتباط الخطي}\quad
+لشعاعين غير منعدمين \(\vec u=(u_1;u_2)\) و\(\vec v=(v_1;v_2)\):
+\[
+\vec u\text{ و }\vec v\text{ مرتبطان خطياً}
+\quad\Longleftrightarrow\quad
+u_1v_2-u_2v_1=0.
+\]
+
+\Tag{الاستقامية}\quad
+إذا كانت \(A\ne B\)، فإن \(A\) و\(B\) و\(C\) مستقيمية إذا وفقط إذا ارتبط الشعاعان \(\overrightarrow{AB}\) و\(\overrightarrow{AC}\) خطياً.
+\end{tcolorbox}
+
+\begin{tcolorbox}[worked]
+\ExampleTag{مثال محلول}\quad
+لتكن \(A(1;1)\) و\(B(3;2)\) و\(C(5;3)\). لدينا
+\[
+\overrightarrow{AB}=(2;1),
+\qquad
+\overrightarrow{AC}=(4;2).
+\]
+بما أن \(2\cdot2-1\cdot4=0\)، فالنقط الثلاث مستقيمية.
+
+أمّا إذا استبدلنا \(C\) بـ\(C'(5;4)\)، فإن
+\[
+2\cdot3-1\cdot4=2\ne0.
+\]
+إذن \(A\) و\(B\) و\(C'\) غير مستقيمية.
+\end{tcolorbox}
+
+\begin{LTR}
+\begin{center}
+\begin{tikzpicture}[x=0.7cm,y=0.55cm]
+  \begin{scope}
+    \draw[->,gray] (-1,0) -- (1.6,0);
+    \draw[->,gray] (0,-1.2) -- (0,2.5);
+    \draw[blue,thick] (-0.8,-0.8) -- (1.3,1.3);
+    \draw[red,thick] (-0.8,0.8) -- (1.1,-1.1);
+    \node at (0.1,-1.65) {$1$};
+  \end{scope}
+  \begin{scope}[xshift=3.7cm]
+    \draw[->,gray] (-1,0) -- (1.6,0);
+    \draw[->,gray] (0,-1.2) -- (0,2.5);
+    \draw[blue,thick] (-0.8,-0.8) -- (1.3,1.3);
+    \draw[red,thick] (-0.8,0.2) -- (1.3,2.3);
+    \node at (0.1,-1.65) {$0$};
+  \end{scope}
+  \begin{scope}[xshift=7.4cm]
+    \draw[->,gray] (-1,0) -- (1.6,0);
+    \draw[->,gray] (0,-1.2) -- (0,2.5);
+    \draw[blue,line width=2pt] (-0.8,-0.8) -- (1.3,1.3);
+    \draw[red,dashed,line width=0.9pt] (-0.8,-0.8) -- (1.3,1.3);
+    \node at (0.1,-1.65) {$\infty$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{LTR}
+
+{\small
+الأعداد تحت الرسوم تمثل عدد نقاط التقاطع: نقطة واحدة، أو لا نقطة، أو عدد غير منتهٍ. في الرسم الأخير المستقيمان منطبقان.
+}
+
+\begin{tcolorbox}[knowledge]
+\Tag{القرار العام}\quad
+لمستقيمين معادلتاهما
+\[
+\alpha_1x+\beta_1y+\gamma_1=0,
+\qquad
+\alpha_2x+\beta_2y+\gamma_2=0,
+\]
+نحسب
+\[
+D=\alpha_1\beta_2-\alpha_2\beta_1.
+\]
+إذا \(D\ne0\)، فهما متقاطعان في نقطة واحدة.
+
+إذا \(D=0\)، فشعاعا التوجيه مرتبطان خطياً. نختبر المعادلتين: إن كانت إحداهما مضاعفاً للأخرى فهما منطبقان؛ وإلا فهما متوازيان متمايزان.
+\end{tcolorbox}
+
+\begin{tcolorbox}[worked]
+\ExampleTag{ثلاثة أحكام سريعة}\quad
+\[
+(d):2x-y+1=0.
+\]
+المستقيم \(4x-2y+2=0\) منطبق على \((d)\). والمستقيم \(2x-y-3=0\) موازٍ له ومتمايز عنه. أمّا \(x=2\) فيقطعه في \((2;5)\).
+\end{tcolorbox}
+
+\begin{tcolorbox}[warning]
+\TrapTag{فخ}\quad
+تساوي ترتيبي المبدأ لا يعني الانطباق: المستقيمان \(y=x+1\) و\(y=2x+1\) مختلفان، ويتقاطعان في \((0;1)\). كذلك لا يكفي \(D=0\) وحده للحكم بعدم وجود تقاطع.
+\end{tcolorbox}
+
+\clearpage
+
+% ============================================================
+% الصفحة 3
+% ============================================================
+
+\Screen{03}{جملة واحدة بثلاث أدوات}
+
+نحلّ الجملة نفسها بثلاث طرق:
+\[
+\begin{cases}
+x+y=5,\\
+2x-y=1.
+\end{cases}
+\]
+
+\begin{tcolorbox}[worked]
+\ExampleTag{1 \quad التعويض}\quad
+من الأولى \(y=5-x\). نعوّض في الثانية:
+\[
+2x-(5-x)=1
+\quad\Longleftrightarrow\quad
+3x=6.
+\]
+إذن \(x=2\)، ثم \(y=3\). الحل هو \((2;3)\).
+\end{tcolorbox}
+
+\begin{tcolorbox}[worked]
+\ExampleTag{2 \quad الجمع}\quad
+بجمع المعادلتين يُحذف \(y\):
+\[
+(x+y)+(2x-y)=5+1
+\quad\Longleftrightarrow\quad
+3x=6.
+\]
+فنجد \(x=2\)، ثم \(y=3\) بالتعويض في إحدى المعادلتين.
+\end{tcolorbox}
+
+\begin{tcolorbox}[knowledge]
+\Tag{3 \quad طريقة المحدّد}\quad
+للجملة
+\[
+\begin{cases}
+a_1x+b_1y=c_1,\\
+a_2x+b_2y=c_2,
+\end{cases}
+\]
+نحسب
+\[
+\begin{aligned}
+D&=a_1b_2-a_2b_1,\\
+D_x&=c_1b_2-b_1c_2,\\
+D_y&=a_1c_2-c_1a_2.
+\end{aligned}
+\]
+إذا \(D\ne0\)، فإن
+\[
+x=\frac{D_x}{D},
+\qquad
+y=\frac{D_y}{D}.
+\]
+\end{tcolorbox}
+
+\begin{tcolorbox}[worked]
+\ExampleTag{تطبيق المحدّد}\quad
+في الجملة السابقة:
+\[
+\begin{aligned}
+D&=1(-1)-1\cdot2=-3,\\
+D_x&=5(-1)-1\cdot1=-6,\\
+D_y&=1\cdot1-5\cdot2=-9.
+\end{aligned}
+\]
+إذن \(x=2\) و\(y=3\). بالتحقّق: \(2+3=5\) و\(2\cdot2-3=1\).
+\end{tcolorbox}
+
+\noindent
+\begin{minipage}[t]{0.60\linewidth}
+\vspace{0pt}
+\begin{tcolorbox}[knowledge]
+\Tag{المعنى البياني}\quad
+كل معادلة تمثل مستقيماً، وكل حل هو نقطة مشتركة بينهما.
+
+في المثال، المستقيمان هما \(y=5-x\) و\(y=2x-1\)، وحل الجملة هو إحداثيا نقطة تقاطعهما \(P(2;3)\).
+\end{tcolorbox}
+
+\begin{tcolorbox}[warning]
+\TrapTag{إذا \(D=0\)}\quad
+لا نستعمل القسمة على \(D\). نعود إلى المعادلتين:
+\begin{itemize}
+  \item \(x+y=5\) و\(2x+2y=10\): حلول غير منتهية.
+  \item \(x+y=5\) و\(2x+2y=8\): لا حل.
+\end{itemize}
+\end{tcolorbox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0pt}
+\begin{LTR}
+\begin{center}
+\begin{tikzpicture}[x=0.65cm,y=0.42cm]
+  \draw[->] (-0.5,0) -- (5.6,0) node[right] {$x$};
+  \draw[->] (0,-1.3) -- (0,6.3) node[above] {$y$};
+  \draw[blue,thick] (0,5) -- (5,0);
+  \draw[red,thick] (0,-1) -- (3.5,6);
+  \draw[dashed,gray] (2,0) -- (2,3);
+  \draw[dashed,gray] (0,3) -- (2,3);
+  \fill[black] (2,3) circle (1.7pt);
+  \node[above right] at (2,3) {$P$};
+  \node[below] at (2,0) {$2$};
+  \node[left] at (0,3) {$3$};
+  \node[blue,above right] at (0,5) {$y=5-x$};
+  \node[red,right] at (3.5,6) {$y=2x-1$};
+\end{tikzpicture}
+\end{center}
+\end{LTR}
+\end{minipage}
+
+\clearpage
+
+% ============================================================
+% الصفحة 4
+% ============================================================
+
+\Screen{04}{الوسيط والترييض والاختبار}
+
+\begin{tcolorbox}[knowledge]
+\Tag{مناقشة جملة بوسيط}\quad
+اتبع هذا الترتيب:
+\begin{enumerate}
+  \item احسب \(D\) وحدّد القيم التي تجعله صفراً.
+  \item عندما \(D\ne0\)، أوجد الحل الوحيد.
+  \item عوّض كل قيمة استثنائية في الجملة الأصلية: انطباق أم توازٍ متمايز؟
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[worked]
+\ExampleTag{مثال محلول}\quad
+\[
+\begin{cases}
+mx+y=1,\\
+2x+(m-1)y=1.
+\end{cases}
+\]
+محدّد الجملة هو
+\[
+D=m(m-1)-2=(m-2)(m+1).
+\]
+بطرح المعادلتين نجد
+\[
+(m-2)(x-y)=0.
+\]
+\begin{itemize}
+  \item إذا \(m\ne2\) و\(m\ne-1\)، فإن \(x=y\)، ثم
+  \[
+  x=y=\frac{1}{m+1}.
+  \]
+  يوجد حل وحيد.
+  \item إذا \(m=2\)، تختزل المعادلتان إلى \(2x+y=1\): المستقيمان منطبقان والحلول غير منتهية.
+  \item إذا \(m=-1\)، نحصل على \(-x+y=1\) و\(2x-2y=1\). ضرب الأولى في \(-2\) يناقض الثانية: لا حل.
+\end{itemize}
+\end{tcolorbox}
+
+\begin{tcolorbox}[warning]
+\TrapTag{فخ الوسيط}\quad
+لا تختزل عاملاً قبل التأكد من أنه غير منعدم. مثلاً لا نستنتج \(x=y\) من \((m-2)(x-y)=0\) عندما \(m=2\).
+\end{tcolorbox}
+
+\begin{tcolorbox}[worked]
+\ExampleTag{من النص إلى الجملة}\quad
+في صندوق \(17\) قطعة: كتلة قطعة النوع الأول \(2\) غرام، وكتلة قطعة النوع الثاني \(5\) غرامات، والكتلة الكلية \(55\) غراماً.
+
+نختار \(x\) و\(y\) عددَي القطع، مع \(x,y\) طبيعيين. نترجم العدد والكتلة:
+\[
+\begin{cases}
+x+y=17,\\
+2x+5y=55.
+\end{cases}
+\]
+نطرح ضعف الأولى من الثانية: \(3y=21\)، ومنه \(y=7\) و\(x=10\).
+
+\Tag{المنهجية}\quad
+اختيار المجهولين وقيودهما \(\rightarrow\) ترجمة المعطيات \(\rightarrow\) حل الجملة \(\rightarrow\) التحقّق في النص وكتابة الجواب.
+\end{tcolorbox}
+
+\begin{tcolorbox}[knowledge]
+\Tag{اختبر نفسك}\quad
+\begin{enumerate}
+  \item أوجد معامل توجيه المستقيم \(2x-3y+6=0\) وشعاع توجيه له.
+  \item اكتب الشكل المختصر للمستقيم \(3x-6=0\)، إن أمكن.
+  \item هل \(A(0;0)\) و\(B(2;1)\) و\(C(4;3)\) مستقيمية؟
+  \item حلّ الجملة \(x+y=5\) و\(x-y=1\).
+  \item كم حلّاً للجملة \(x+y=2\) و\(2x+2y=4\)؟
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[worked]
+\ExampleTag{الأجوبة}\quad
+1. المعامل \(\frac23\)، وشعاع توجيه ممكن \((3;2)\).
+
+2. لا يمكن: المستقيم هو \(x=2\) وعمودي.
+
+3. لا، لأن \(2\cdot3-1\cdot4=2\ne0\).
+
+4. الحل \((3;2)\).
+
+5. حلول غير منتهية؛ المعادلة الثانية ضعف الأولى.
+\end{tcolorbox}
+
+\end{document}

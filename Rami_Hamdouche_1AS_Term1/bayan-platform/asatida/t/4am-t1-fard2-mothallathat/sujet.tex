@@ -1,0 +1,83 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[classique]{bayan-exam}
+\theme[C62828]{0B2545}
+
+\etablissement{..............................}
+\enseignant{أستاذ المادة}
+\anneescolaire{2027/2026}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعة واحدة}
+\titre{الفرض الثاني للفصل الأول: حساب المثلثات في المثلث القائم}
+
+\begin{document}
+\entete
+
+\begin{exercice}[7][النسب المثلثية في مثلث قائم]
+\cotecote{0.64}{%
+$ABC$ مثلث قائم في $A$ حيث: $AB=4{,}5\,\mathrm{cm}$ و $BC=7{,}5\,\mathrm{cm}$.
+\begin{questions}
+  \item احسب $\cos\widehat{ABC}$، ثم استنتج قيس الزاوية $\widehat{ABC}$ بالتدوير إلى الوحدة.
+  \item احسب الطول $AC$.
+  \item احسب $\sin\widehat{ABC}$ و $\tan\widehat{ACB}$ (قيماً مضبوطة).
+  \item تحقّق أن $\left(\cos\widehat{ABC}\right)^2+\left(\sin\widehat{ABC}\right)^2=1$.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.55]
+  \coordinate (A) at (0,0); \coordinate (B) at (4.5,0); \coordinate (C) at (0,6);
+  \draw[thick,bxmain] (A)--(B)--(C)--cycle;
+  \draw[bxmain] (0.35,0)--(0.35,0.35)--(0,0.35);
+  \node[below left] at (A){$A$}; \node[below right] at (B){$B$}; \node[above] at (C){$C$};
+  \node[below] at (2.25,0){$4{,}5$}; \node[above right] at (2.25,3){$7{,}5$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  \khatwa{جيب التمام:}
+  $\cos\widehat{ABC}=\dfrac{AB}{BC}=\dfrac{4{,}5}{7{,}5}=0{,}6$ \pts{1}، وبالآلة الحاسبة $\widehat{ABC}\approx 53^\circ$. \pts{1}
+  \khatwa{الطول $AC$ (فيثاغورس):}
+  $AC^2=BC^2-AB^2=56{,}25-20{,}25=36$ \pts{1}، ومنه $AC=6\,\mathrm{cm}$. \pts{1}
+  \khatwa{الجيب والظل:}
+  $\sin\widehat{ABC}=\dfrac{AC}{BC}=\dfrac{6}{7{,}5}=0{,}8$ \pts{1} \quad و \quad $\tan\widehat{ACB}=\dfrac{AB}{AC}=\dfrac{4{,}5}{6}=0{,}75$ \pts{1}
+  \khatwa{التحقق:}
+  $0{,}6^2+0{,}8^2=0{,}36+0{,}64=1$ \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[6][سلّم مسنود إلى جدار]
+سلّم طوله $5\,\mathrm{m}$ مسنود إلى جدار عمودي على الأرض، ويصنع مع الأرض زاوية قيسها $70^\circ$.
+\begin{questions}
+  \item احسب الارتفاع الذي يبلغه أعلى السلّم على الجدار (بالتدوير إلى $0{,}01$).
+  \item احسب المسافة بين أسفل السلّم والجدار (بالتدوير إلى $0{,}01$).
+  \item تنصح قواعد السلامة بألّا تتجاوز الزاوية بين السلّم والأرض $75^\circ$. إذا وُضع أسفل السلّم على بعد $1\,\mathrm{m}$ من الجدار، هل يكون استعماله آمناً؟ علّل.
+\end{questions}
+\begin{solution}
+  \khatwa{الارتفاع (السلّم وتر المثلث القائم):}
+  $h=5\times\sin 70^\circ\approx 4{,}70\,\mathrm{m}$ \pts{2}
+  \khatwa{المسافة عن الجدار:}
+  $d=5\times\cos 70^\circ\approx 1{,}71\,\mathrm{m}$ \pts{2}
+  \khatwa{شرط السلامة:}
+  $\cos\alpha=\dfrac15=0{,}2$ ومنه $\alpha\approx 78^\circ$ \pts{1}، وهي أكبر من $75^\circ$: الاستعمال غير آمن. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7][علاقات بين النسب المثلثية]
+$x$ قيس زاوية حادة حيث $\cos x=0{,}6$.
+\begin{questions}
+  \item باستعمال العلاقة $\cos^2x+\sin^2x=1$، احسب $\sin x$.
+  \item احسب $\tan x$ واكتبه على شكل كسر غير قابل للاختزال.
+  \item بيّن أنه من أجل كل زاوية حادة $x$: \quad $(\cos x+\sin x)^2+(\cos x-\sin x)^2=2$.
+\end{questions}
+\begin{solution}
+  \khatwa{حساب $\sin x$:}
+  $\sin^2x=1-0{,}6^2=1-0{,}36=0{,}64$ \pts{1.5}، و $\sin x>0$ لأن الزاوية حادة، إذن $\sin x=0{,}8$. \pts{1}
+  \khatwa{حساب $\tan x$:}
+  $\tan x=\dfrac{\sin x}{\cos x}=\dfrac{0{,}8}{0{,}6}=\dfrac43$ \pts{1.5}
+  \khatwa{البرهان:}
+  $(\cos x+\sin x)^2=\cos^2x+2\cos x\sin x+\sin^2x$ \pts{0.75}\\
+  $(\cos x-\sin x)^2=\cos^2x-2\cos x\sin x+\sin^2x$ \pts{0.75}\\
+  بالجمع: $2\left(\cos^2x+\sin^2x\right)=2\times 1=2$. \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

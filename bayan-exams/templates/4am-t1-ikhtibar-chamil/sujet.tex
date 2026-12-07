@@ -1,0 +1,153 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[couleur]{bayan-exam}
+\theme[FBC02D]{1A237E}
+
+\etablissement{متوسطة الشهيد العربي بن مهيدي}
+\enseignant{أستاذ المادة}
+\anneescolaire{2026/2025}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعتان}
+\titre{اختبار الفصل الأول في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{exercice}[5][القاسم المشترك الأكبر واختزال الكسور والمسائل]
+\begin{questions}
+  \item احسب القاسم المشترك الأكبر للعددين $693$ و $495$ موضحاً خطوات خوارزمية القسمات المتتالية (خوارزمية إقليدس).
+  \item اكتب الكسر $\dfrac{495}{693}$ على شكل كسر غير قابل للاختزال مع التعليل.
+  \item يملك فلاح حقلاً مستطيل الشكل طوله $693\,\mathrm{m}$ وعرضه $495\,\mathrm{m}$. يريد تقسيمه إلى قطع أرضية مربعة الشكل متماثلة وذات أكبر مساحة ممكنة لغرس شتلات النخيل، دون أي ضياع في المساحة.
+        \begin{questions}
+          \item احسب طول ضلع كل قطعة مربعة.
+          \item ما هو العدد الإجمالي للقطع المربعة الناتجة؟
+        \end{questions}
+\end{questions}
+\begin{solution}
+  \khatwa{حساب $\PGCD(693, 495)$ باستعمال خوارزمية إقليدس:}
+  $693 = 1 \times 495 + 198$ \pts{0.5}\\
+  $495 = 2 \times 198 + 99$ \pts{0.5}\\
+  $198 = 2 \times 99 + 0$ \pts{0.5}\\
+  آخر باقي غير معدوم هو $99$، إذن: $\PGCD(693, 495) = 99$. \pts{0.5}\\
+  \khatwa{كتابة الكسر على شكل غير قابل للاختزال:}
+  $\dfrac{495}{693} = \dfrac{495 \div 99}{693 \div 99} = \dfrac{5}{7}$. \pts{1.0}\\
+  التعليل: الكسر $\dfrac{5}{7}$ غير قابل للاختزال لأن البسط والمقام أوليان فيما بينهما ($\PGCD(5, 7) = 1$). \pts{0.5}\\
+  \khatwa{حل مسألة الحقل المربع:}
+  أ) طول ضلع كل مربع $c$ هو القاسم المشترك الأكبر لبعدي الحقل: $c = \PGCD(693, 495) = 99\,\mathrm{m}$. \pts{0.75}\\
+  ب) عدد القطع على الطول: $693 \div 99 = 7$ قطع، وعلى العرض: $495 \div 99 = 5$ قطع.\\
+  العدد الإجمالي للمربعات: $7 \times 5 = 35$ قطعة مربعة. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5][العمليات على الجذور التربيعية والضرب في المرافق]
+ليكن العددان الحقيقيان: \quad $A = 3\sqrt{28} - 2\sqrt{63} + \sqrt{175}$ \quad و \quad $B = \dfrac{\sqrt{7} - 2}{\sqrt{7} + 2}$.
+\begin{questions}
+  \item اكتب $A$ على أبسط شكل ممكن من الشكل $a\sqrt{7}$ حيث $a$ عدد طبيعي.
+  \item اجعل مقام النسبة $B$ عدداً ناطقاً بالضرب في مرافق المقام $(\sqrt{7} - 2)$.
+  \item بيّن أن العدد $C = \dfrac{3B + 4\sqrt{7}}{11}$ هو عدد طبيعي.
+\end{questions}
+\begin{solution}
+  \khatwa{كتابة $A$ على الشكل $a\sqrt{7}$:}
+  $A = 3\sqrt{4 \times 7} - 2\sqrt{9 \times 7} + \sqrt{25 \times 7}$ \pts{0.5}\\
+  $A = 3 \times 2\sqrt{7} - 2 \times 3\sqrt{7} + 5\sqrt{7}$ \pts{0.5}\\
+  $A = 6\sqrt{7} - 6\sqrt{7} + 5\sqrt{7} = (6 - 6 + 5)\sqrt{7}$ \pts{0.5}\\
+  $A = 5\sqrt{7}$ (حيث $a = 5 \in \mathbb{N}$). \pts{0.5}\\
+  \khatwa{إنطاق مقام النسبة $B$ باستعمال المتطابقة الشهيرة $(a+b)(a-b) = a^2 - b^2$:}
+  $B = \dfrac{(\sqrt{7} - 2)(\sqrt{7} - 2)}{(\sqrt{7} + 2)(\sqrt{7} - 2)} = \dfrac{(\sqrt{7} - 2)^2}{(\sqrt{7})^2 - 2^2}$ \pts{0.5}\\
+  $B = \dfrac{7 - 4\sqrt{7} + 4}{7 - 4} = \dfrac{11 - 4\sqrt{7}}{3}$. \pts{1.0}\\
+  \khatwa{إثبات أن $C$ عدد طبيعي:}
+  نعوض عبارة $B$:\\
+  $3B = 3 \times \dfrac{11 - 4\sqrt{7}}{3} = 11 - 4\sqrt{7}$ \pts{0.5}\\
+  إذن: $3B + 4\sqrt{7} = 11 - 4\sqrt{7} + 4\sqrt{7} = 11$ \pts{0.5}\\
+  ومنه: $C = \dfrac{11}{11} = 1$ وهو عدد طبيعي ($1 \in \mathbb{N}$). \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{maaloma}[المرافق في إنطاق المقامات]
+عند إنطاق مقام يتكون من حدين أحدهما أو كلاهما جذر، نضرب حدي الكسر في مرافق المقام: مرافق $(\sqrt{a}+b)$ هو $(\sqrt{a}-b)$، وينتج في المقام فرق مربعين صحيحاً: $(\sqrt{a})^2 - b^2 = a - b^2$.
+\end{maaloma}
+
+\newpage
+
+\begin{exercice}[5][الحساب الحرفي والتحليل ومعادلات الجداء المعدوم]
+نعتبر العبارة الجبرية: $P = (3x - 2)^2 - (x + 5)^2$.
+\begin{questions}
+  \item انشر وبسّط العبارة $P$.
+  \item حلّل العبارة $P$ باستعمال المتطابقة الشهيرة الثالثة: $a^2 - b^2 = (a - b)(a + b)$.
+  \item حلّ في مجموعة الأعداد الحقيقية المعادلة: $(2x - 7)(4x + 3) = 0$.
+  \item احسب القيمة المضبوطة للعبارة $P$ من أجل $x = \sqrt{2}$، واكتب النتيجة على الشكل $m + n\sqrt{2}$ حيث $m, n \in \mathbb{Z}$.
+\end{questions}
+\begin{solution}
+  \khatwa{نشر وتبسيط العبارة $P$:}
+  $P = (9x^2 - 12x + 4) - (x^2 + 10x + 25)$ \pts{0.75}\\
+  $P = 9x^2 - 12x + 4 - x^2 - 10x - 25 = 8x^2 - 22x - 21$. \pts{0.75}\\
+  \khatwa{تحليل العبارة $P$ إلى جداء عاملين:}
+  $P = \left[(3x - 2) - (x + 5)\right]\left[(3x - 2) + (x + 5)\right]$ \pts{0.5}\\
+  $P = (3x - 2 - x - 5)(3x - 2 + x + 5) = (2x - 7)(4x + 3)$. \pts{1.0}\\
+  \khatwa{حل المعادلة $(2x - 7)(4x + 3) = 0$:}
+  إما $2x - 7 = 0 \implies 2x = 7 \implies x = \dfrac{7}{2} = 3{,}5$ \pts{0.75}\\
+  أو $4x + 3 = 0 \implies 4x = -3 \implies x = -\dfrac{3}{4} = -0{,}75$ \pts{0.75}\\
+  حلول المعادلة هما: $x = -\dfrac{3}{4}$ و $x = \dfrac{7}{2}$.\\
+  \khatwa{حساب القيمة المضبوطة من أجل $x = \sqrt{2}$ في العبارة المنشورة:}
+  $P(\sqrt{2}) = 8(\sqrt{2})^2 - 22\sqrt{2} - 21 = 8(2) - 22\sqrt{2} - 21 = 16 - 21 - 22\sqrt{2}$\\
+  $P(\sqrt{2}) = -5 - 22\sqrt{2}$ (حيث $m = -5$ و $n = -22$). \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5][خاصية طاليس والخاصية العكسية وحساب الأطوال]
+\cotecote{0.60}{%
+في الشكل المقابل (مرسوم بأبعاد غير حقيقية)، المستقيمان $(AB)$ و $(CD)$ يتقاطعان في النقطة $O$.
+معطيات الأطوال بالسنتيمتر:
+$OA = 4{,}5$ ، $OB = 3$ ، $OC = 6$ ، $OD = 4$ ، $BD = 5$.
+\begin{questions}
+  \item أثبت أن المستقيمين $(AC)$ و $(BD)$ متوازيان.
+  \item احسب الطول $AC$.
+  \item لتكن النقطة $M$ من القطعة $[OB]$ حيث $OM = 1{,}5\,\mathrm{cm}$. عيّن موضع النقطة $N$ على القطعة $[OD]$ بحيث يكون $(MN) \parallel (BD)$.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.52]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (-3,2.25);
+  \coordinate (B) at (2,-1.5);
+  \coordinate (C) at (-3,-2);
+  \coordinate (D) at (2,1.33);
+  \draw[thick,bxmain] (A)--(B);
+  \draw[thick,bxmain] (C)--(D);
+  \draw[very thick,bxaccent] (A)--(C);
+  \draw[very thick,bxaccent] (B)--(D);
+  \fill[bxmain] (O) circle (2pt) node[above right]{$O$};
+  \fill[bxmain] (A) circle (2pt) node[above left]{$A$};
+  \fill[bxmain] (B) circle (2pt) node[below right]{$B$};
+  \fill[bxmain] (C) circle (2pt) node[below left]{$C$};
+  \fill[bxmain] (D) circle (2pt) node[above right]{$D$};
+  \node[left,font=\tiny] at (-1.5,1.4){$4{,}5$};
+  \node[right,font=\tiny] at (1,-1){$3$};
+  \node[left,font=\tiny] at (-1.5,-1.2){$6$};
+  \node[right,font=\tiny] at (1,0.9){$4$};
+  \node[right,font=\tiny] at (2.2,0){$5$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  \khatwa{إثبات توازي المستقيمين $(AC)$ و $(BD)$ بتطبيق الخاصية العكسية لطاليس:}
+  النقط $A$، $O$، $B$ في استقامية، والنقط $C$، $O$، $D$ في استقامية وبنفس الترتيب. \pts{0.5}\\
+  نحسب النسبتين انطلاقاً من نقطة التقاطع $O$:\\
+  $\dfrac{OA}{OB} = \dfrac{4{,}5}{3} = 1{,}5$ \pts{0.75}\\
+  $\dfrac{OC}{OD} = \dfrac{6}{4} = 1{,}5$ \pts{0.75}\\
+  بما أن $\dfrac{OA}{OB} = \dfrac{OC}{OD} = 1{,}5$ والنقط مرتبة بنفس الترتيب، فحسب الخاصية العكسية لخاصية طاليس فإن المستقيمين متوازيان: $(AC) \parallel (BD)$. \pts{0.5}\\
+  \khatwa{حساب الطول $AC$ بتطبيق خاصية طاليس المباشرة:}
+  بما أن $(AC) \parallel (BD)$ والمستقيمين $(AB)$ و $(CD)$ يتقاطعان في $O$:\\
+  $\dfrac{OA}{OB} = \dfrac{OC}{OD} = \dfrac{AC}{BD} \implies 1{,}5 = \dfrac{AC}{5}$ \pts{1.0}\\
+  ومنه: $AC = 1{,}5 \times 5 = 7{,}5\,\mathrm{cm}$. \pts{1.0}\\
+  \khatwa{تعيين موضع النقطة $N$ على القطعة $[OD]$ حتى يكون $(MN) \parallel (BD)$:}
+  حسب خاصية طاليس في المثلث $OBD$: $\dfrac{OM}{OB} = \dfrac{ON}{OD}$ \pts{0.25}\\
+  $\dfrac{1{,}5}{3} = \dfrac{ON}{4} \implies 0{,}5 = \dfrac{ON}{4} \implies ON = 0{,}5 \times 4 = 2\,\mathrm{cm}$.\\
+  إذن توضع النقطة $N$ على القطعة $[OD]$ على بعد $2\,\mathrm{cm}$ من $O$ (أي في منتصف القطعة $[OD]$). \pts{0.25}
+\end{solution}
+\end{exercice}
+
+\begin{nasiha}[الشرط المنهجي للخاصية العكسية لطاليس]
+لا يكفي أبداً التحقق من تساوي النسبتين $\dfrac{OA}{OB} = \dfrac{OC}{OD}$ لإثبات التوازي! بل يجب صراحة ذكر أن النقط تقع على استقامة واحدة وبنفس الترتيب، لضمان العلامة الكاملة في شهادة BEM.
+\end{nasiha}
+
+\finsujet
+\end{document}

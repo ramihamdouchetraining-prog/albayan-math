@@ -1,0 +1,191 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[cadre]{bayan-exam}
+
+\etablissement{الديوان الوطني للامتحانات والمسابقات}
+\enseignant{شهادة التعليم المتوسط — موضوع رسمي}
+\anneescolaire{2008/2007}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعتان}
+\titre{شهادة التعليم المتوسط — دورة جوان 2008 — مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{center}\bfseries\large الجزء الأول (12 نقطة)\end{center}
+
+\begin{exercice}[2.5][القاسم المشترك الأكبر واختزال كسر]
+\begin{questions}
+  \item أوجد القاسم المشترك الأكبر للعددين $945$ و $1215$.
+  \item اكتب الكسر $\dfrac{945}{1215}$ على شكل كسر غير قابل للاختزال.
+\end{questions}
+\begin{solution}
+  \khatwa{1. حساب $\PGCD(1215\,;\,945)$ بخوارزمية إقليدس:}
+  $1215 = 945 \times 1 + 270$ ؛ \ $945 = 270 \times 3 + 135$ ؛ \ $270 = 135 \times 2 + 0$. \pts{1.0}\\
+  آخر باقٍ غير معدوم هو $135$، إذن: $\PGCD(945\,;\,1215) = 135$. \pts{0.5}\\
+  \khatwa{2. اختزال الكسر:}
+  $\dfrac{945}{1215} = \dfrac{945 \div 135}{1215 \div 135} = \dfrac{7}{9}$. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3.5][النشر والتحليل وحل معادلة بالجذور]
+$A$ عدد حيث: $A = (2 - \sqrt{3})^2$.
+\begin{questions}
+  \item انشر، ثمّ بسّط $A$.
+  \item لتكن العبارة الجبرية $E$ حيث: $E = x^2 - (7 - 4\sqrt{3})$.
+        \begin{harfs}
+          \item احسب القيمة المضبوطة للعبارة $E$ من أجل $x = \sqrt{7}$.
+          \item حلّل $E$ إلى جداء عاملين من الدرجة الأولى.
+          \item حلّ المعادلة: $(x - 2 + \sqrt{3})(x + 2 - \sqrt{3}) = 0$.
+        \end{harfs}
+\end{questions}
+\begin{solution}
+  \khatwa{1. نشر وتبسيط $A$:}
+  $A = (2 - \sqrt{3})^2 = 4 - 4\sqrt{3} + 3 = 7 - 4\sqrt{3}$. \pts{0.75}\\
+  \khatwa{2. أ) حساب القيمة المضبوطة لـ $E$ من أجل $x = \sqrt{7}$:}
+  $E = (\sqrt{7})^2 - (7 - 4\sqrt{3}) = 7 - 7 + 4\sqrt{3} = 4\sqrt{3}$. \pts{0.75}\\
+  \khatwa{2. ب) تحليل $E$:}
+  نعوّض $7 - 4\sqrt{3}$ بـ $(2 - \sqrt{3})^2$:\\
+  $E = x^2 - (2 - \sqrt{3})^2 = \big[x - (2 - \sqrt{3})\big]\big[x + (2 - \sqrt{3})\big] = (x - 2 + \sqrt{3})(x + 2 - \sqrt{3})$. \pts{1.0}\\
+  \khatwa{2. ج) حلّ معادلة الجداء المعدوم:}
+  إمّا $x - 2 + \sqrt{3} = 0 \implies x = 2 - \sqrt{3}$، أو $x + 2 - \sqrt{3} = 0 \implies x = -2 + \sqrt{3}$. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][فيثاغورس وطالس والنسب المثلثية]
+وحدة الطول المختارة هي السنتيمتر. $ABC$ مثلث قائم في $A$ حيث $AB = 3$ و $BC = 5$.
+\begin{questions}
+  \item أنشئ الشكل ثمّ حدّد الطول $AC$.
+  \item $E$ نقطة من $[AB]$ حيث $AE = 1$. المستقيم الذي يشمل $E$ ويعامد $(AB)$ يقطع $(BC)$ في النقطة $M$.
+        \begin{harfs}
+          \item أوجد $BM$.
+          \item احسب $\cos\widehat{ABC}$ ثمّ استنتج قيس الزاوية $\widehat{EMB}$ (تدوّر النتيجة إلى الوحدة من الدرجة).
+        \end{harfs}
+\end{questions}
+\begin{solution}
+  \khatwa{1. إنشاء الشكل وحساب $AC$:}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.7,line cap=round,line join=round]
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (2.7,0);
+    \coordinate (C) at (0,3.6);
+    \coordinate (E) at (0.9,0);
+    \coordinate (M) at (0.9,2.4);
+    \fill[bxmain!6] (A)--(B)--(C)--cycle;
+    \draw[bxmain,thick] (A)--(B)--(C)--cycle;
+    \draw[bxaccent,thick] (E)--(M);
+    \rRight{B}{A}{C} \rRight{B}{E}{M}
+    \rPt[bxmain]{A}{below left}{A}
+    \rPt[bxmain]{B}{below right}{B}
+    \rPt[bxmain]{C}{above left}{C}
+    \rPt[bxaccent]{E}{below}{E}
+    \rPt[bxaccent]{M}{above right}{M}
+    \node[below,font=\scriptsize] at (0.45,-0.06) {$1$};
+    \node[below,font=\scriptsize] at (1.8,-0.06) {$2$};
+    \node[above right,font=\scriptsize] at (1.45,1.8) {$5$};
+  \end{tikzpicture}
+  \end{figltr}
+  إنشاء الشكل الهندسي بالأبعاد المعطاة. \pts{0.75}\\
+  في المثلث $ABC$ القائم في $A$، حسب خاصية فيثاغورس: $AC^2 = BC^2 - AB^2 = 5^2 - 3^2 = 16 \implies AC = 4\,\mathrm{cm}$. \pts{0.75}\\
+  \khatwa{2. أ) حساب $BM$:}
+  بما أنّ $(EM)\perp(AB)$ و $(AC)\perp(AB)$ فإنّ $(EM)\parallel(AC)$. لدينا $BE = 3 - 1 = 2\,\mathrm{cm}$.\\
+  بتطبيق خاصية طالس في المثلث $ABC$: $\dfrac{BM}{BC} = \dfrac{BE}{BA} \implies \dfrac{BM}{5} = \dfrac{2}{3} \implies BM = \dfrac{10}{3}\,\mathrm{cm}$. \pts{0.75}\\
+  \khatwa{2. ب) حساب $\cos\widehat{ABC}$ واستنتاج $\widehat{EMB}$:}
+  $\cos\widehat{ABC} = \dfrac{AB}{BC} = \dfrac{3}{5} = 0{,}6 \implies \widehat{ABC} \approx 53^\circ$. \pts{0.5}\\
+  في المثلث $EBM$ القائم في $E$: $\widehat{EMB} = 90^\circ - 53^\circ = 37^\circ$. \pts{0.25}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][المعلم والدالة التآلفية وتقاطع مستقيمين]
+المستوي منسوب إلى معلم متعامد ومتجانس $(O\,;\,\vec{i},\vec{j})$.
+\begin{questions}
+  \item علّم النقطتين $A(0\,;\,4)$ و $B(1\,;\,0)$.
+  \item حدّد العبارة الجبرية للدالة التآلفية $f$ التي تمثيلها البياني هو المستقيم $(AB)$.
+  \item ليكن المستقيم $(\Delta)$ التمثيل البياني للدالة $g$ حيث: $g(x) = \dfrac{2}{3}x + 2$.
+        \begin{harfs}
+          \item أنشئ $(\Delta)$.
+          \item أوجد إحداثيي $M$ نقطة تقاطع المستقيمين $(AB)$ و $(\Delta)$.
+        \end{harfs}
+\end{questions}
+\begin{solution}
+  \khatwa{1 و 3. أ) التمثيل البياني في المعلم:}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.55,line cap=round]
+    \rAxes{-2}{4}{-1}{5}
+    \draw[bxmain,rline,domain=-0.2:1.2] plot (\x,{-4*\x+4});
+    \node[above right,font=\scriptsize,bxmain] at (-0.15,4.2) {$(AB)$};
+    \draw[bxaccent,rline,domain=-2:3.6] plot (\x,{2/3*\x+2}) node[above left,font=\scriptsize]{$(\Delta)$};
+    \rPt[bxmain]{0,4}{left}{A}
+    \rPt[bxmain]{1,0}{below right}{B}
+    \rPt[bxpts]{3/7,16/7}{above right}{M}
+  \end{tikzpicture}
+  \end{figltr}
+  تعليم النقطتين $A(0\,;\,4)$ و $B(1\,;\,0)$. \pts{0.75}\\
+  إنشاء المستقيم $(\Delta)$ الذي يشمل $(0\,;\,2)$ و $(3\,;\,4)$. \pts{0.5}\\
+  \khatwa{2. عبارة الدالة التآلفية $f(x) = ax + b$:}
+  $a = \dfrac{0 - 4}{1 - 0} = -4$ و $b = f(0) = 4$، ومنه $f(x) = -4x + 4$. \pts{0.75}\\
+  \khatwa{3. ب) إحداثيا نقطة التقاطع $M$:}
+  نحلّ المعادلة $f(x) = g(x)$: $-4x + 4 = \dfrac{2}{3}x + 2 \implies 2 = \dfrac{14}{3}x \implies x = \dfrac{6}{14} = \dfrac{3}{7}$.\\
+  بالتعويض: $y = -4\left(\dfrac{3}{7}\right) + 4 = \dfrac{16}{7}$، ومنه $M\left(\dfrac{3}{7}\,;\,\dfrac{16}{7}\right)$. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{center}\bfseries\large الجزء الثاني: الوضعية الإدماجية (08 نقاط)\end{center}
+
+\begin{exercice}[8][حظيرة السيارات والشاحنات]
+\cotecote{0.62}{%
+قطعة أرض مستطيلة الشكل مساحتها $2400\,\mathrm{m}^2$ وعرضها يساوي ثلثي طولها، أراد صاحب هذه القطعة استخدامها كحظيرة للسيارات وللشاحنات ذات الحجم الصغير. يتم تقسيم هذه القطعة كما هو مبيّن في الشكل المقابل:
+\begin{itemize}[nosep]
+  \item $S_1$: الجزء المخصّص للسيارات.
+  \item $S_2$: الجزء المخصّص للشاحنات، حيث $AM = x$.
+\end{itemize}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.62,line cap=round]
+  \coordinate (A) at (0,2.4);
+  \coordinate (B) at (4.5,2.4);
+  \coordinate (C) at (4.5,0);
+  \coordinate (D) at (0,0);
+  \coordinate (M) at (2.7,2.4);
+  \coordinate (N) at (2.7,0);
+  \fill[bxmain!8] (A)--(M)--(N)--(D)--cycle;
+  \fill[bxaccent!12] (M)--(B)--(C)--(N)--cycle;
+  \draw[bxmain,thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[bxmain,dash dot,thick] (M)--(N);
+  \draw[<->,bxsol,thick] (0,2.72)--(2.7,2.72) node[midway,above,font=\scriptsize\bfseries]{$x$};
+  \node[above left,font=\footnotesize\bfseries] at (A) {$A$};
+  \node[above,font=\footnotesize\bfseries] at (M) {$M$};
+  \node[above right,font=\footnotesize\bfseries] at (B) {$B$};
+  \node[below right,font=\footnotesize\bfseries] at (C) {$C$};
+  \node[below left,font=\footnotesize\bfseries] at (D) {$D$};
+  \node[font=\small\bfseries,bxmain] at (1.35,1.2) {$S_1$};
+  \node[font=\small\bfseries,bxaccent!85!black] at (3.6,1.2) {$S_2$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{questions}
+  \item احسب عرض وطول هذه القطعة.
+  \item \begin{harfs}
+          \item عبّر عن مساحتي الجزأين $S_1$ و $S_2$ بدلالة $x$.
+          \item إذا علمت أنّ المساحة المخصّصة لسيارة واحدة هي $18\,\mathrm{m}^2$ وأنّ المساحة المخصّصة للشاحنة الواحدة هي $30\,\mathrm{m}^2$؛ أوجد $x$ بحيث يتّسع الجزء $S_1$ لـ $80$ سيارة، ثمّ استنتج في هذه الحالة أكبر عدد للشاحنات التي يمكن توقّفها في الجزء $S_2$.
+        \end{harfs}
+  \item إذا علمت أنّ تسعيرة التوقّف اليومي للسيارة هي $30\%$ من تسعيرة التوقّف اليومي للشاحنة، وأنّ المدخول اليومي للحظيرة لمّا تكون كلّ الأماكن محجوزة هو $8960\,\mathrm{DA}$؛ حدّد تسعيرة التوقّف اليومي لكلّ من السيارة الواحدة والشاحنة الواحدة.
+\end{questions}
+\begin{solution}
+  \khatwa{1. حساب طول وعرض القطعة:}
+  ليكن $L$ الطول و $l = \dfrac{2}{3}L$ العرض، ولدينا $L \times \dfrac{2}{3}L = 2400 \implies L^2 = 2400 \times \dfrac{3}{2} = 3600 \implies L = 60\,\mathrm{m}$. \pts{1.0}\\
+  ومنه العرض: $l = \dfrac{2}{3} \times 60 = 40\,\mathrm{m}$. \pts{0.75}\\
+  \khatwa{2. أ) التعبير عن $S_1$ و $S_2$ بدلالة $x$:}
+  $S_1 = 40x$ \quad و \quad $S_2 = 40(60 - x) = 2400 - 40x$. \pts{1.0}\\
+  \khatwa{2. ب) إيجاد $x$ وعدد الشاحنات:}
+  مساحة $80$ سيارة هي $80 \times 18 = 1440\,\mathrm{m}^2$، ومنه $40x = 1440 \implies x = 36\,\mathrm{m}$.\\
+  مساحة الجزء الثاني $S_2 = 2400 - 1440 = 960\,\mathrm{m}^2$، وأكبر عدد من الشاحنات هو $960 \div 30 = 32$ شاحنة. \pts{1.5}\\
+  \khatwa{3. تسعيرة التوقف اليومي للسيارة والشاحنة:}
+  لتكن $a$ تسعيرة الشاحنة الواحدة، فتكون تسعيرة السيارة $0{,}3a$:\\
+  $32a + 80(0{,}3a) = 8960 \implies 56a = 8960 \implies a = \dfrac{8960}{56} = 160\,\mathrm{DA}$.\\
+  إذن تسعيرة الشاحنة $160\,\mathrm{DA}$ وتسعيرة السيارة $0{,}3 \times 160 = 48\,\mathrm{DA}$. \pts{1.75}\\
+  الانسجام والتسلسل المنطقي واحترام الوحدات. \pts{1.0}\\
+  تنظيم الورقة وإبراز النتائج. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

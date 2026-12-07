@@ -1,0 +1,62 @@
+% مكتبة البيان للمواضيع — ملخص درس — صرّف بـ XeLaTeX
+\documentclass[fiche]{bayan-exam}
+\theme[F57C00]{5E35B1}
+
+\enseignant{.............................}
+\niveau{2 علوم تجريبية / رياضيات}
+\axe{العدد المشتق، المماس، المشتقات واتجاه التغيّر}
+\titre{الاشتقاقية}
+
+\begin{document}
+\entete
+
+\cotecote{0.56}{%
+\begin{definition}[العدد المشتق]
+$f$ قابلة للاشتقاق عند $a$ إذا كانت نسبة التزايد $\dfrac{f(a+h)-f(a)}{h}$ تقبل نهاية حقيقية $\ell$ لما $h\to0$.
+نكتب $f'(a)=\ell$.
+\end{definition}
+\begin{propriete}[المماس والتقريب التآلفي]
+$(T):\ y=f'(a)(x-a)+f(a)$ \ ؛ \ $f(a+h)\approx f(a)+hf'(a)$
+\end{propriete}}{%
+\begin{LTR}\begin{tikzpicture}[scale=0.85]
+  \draw[bx axes] (-0.3,0)--(4,0); \draw[bx axes] (0,-0.3)--(0,3.4);
+  \draw[bx curve,domain=0.2:3.4,samples=50] plot (\x,{0.3*\x*\x+0.3});
+  \draw[thick,bxaccent] (0.2,0.12)--(3.2,1.92) node[right,font=\tiny]{$(T)$};
+  \draw[gray,dashed] (1,0.6)--(3,3) node[right,font=\tiny]{قاطع};
+  \fill (1,0.6) circle (1.5pt) node[above left,font=\tiny]{$a$};
+  \fill (3,3) circle (1.5pt) node[left,font=\tiny]{$a+h$};
+\end{tikzpicture}\end{LTR}}
+
+\partie{المشتقات}
+\begin{center}\renewcommand\arraystretch{1.55}
+\begin{tabular}{|c|c||c|c|}\hline
+\rowcolor{bxmain!12}$f(x)$ & $f'(x)$ & العملية & المشتقة\\\hline
+$k$ & $0$ & $u+v$ & $u'+v'$\\\hline
+$x^n$ & $nx^{n-1}$ & $ku$ & $ku'$\\\hline
+$\dfrac1x$ & $-\dfrac1{x^2}$ & $uv$ & $u'v+uv'$\\\hline
+$\sqrt x$ & $\dfrac1{2\sqrt x}$ & $\dfrac uv$ & $\dfrac{u'v-uv'}{v^2}$\\\hline
+$\cos x$ ، $\sin x$ & $-\sin x$ ، $\cos x$ & $u^n$ & $nu'u^{n-1}$\\\hline
+\end{tabular}
+\end{center}
+
+\partie{الاشتقاق واتجاه التغيّر}
+\begin{theoreme}
+$f$ قابلة للاشتقاق على مجال $I$: إذا كانت $f'>0$ على $I$ (ما عدا قيماً معزولة تنعدم عندها) فإن $f$ متزايدة تماماً على $I$؛
+وإذا كانت $f'<0$ فإن $f$ متناقصة تماماً.
+\end{theoreme}
+\begin{propriete}[القيمة الحدية المحلية]
+إذا انعدمت $f'$ عند $a$ مغيّرة إشارتها، فإن $f(a)$ قيمة حدية محلية.
+\end{propriete}
+\begin{methode}[دراسة اتجاه التغيّر]
+\begin{enumerate}[nosep,leftmargin=*]
+  \item نحسب $f'(x)$ ونحلّلها إن أمكن؛
+  \item ندرس إشارتها في جدول؛
+  \item نستنتج جدول التغيّرات مع القيم الحدية والنهايات.
+\end{enumerate}
+\end{methode}
+\begin{exemple}
+$f(x)=x^3-3x$: \ $f'(x)=3(x-1)(x+1)$؛ $f$ متزايدة على $]-\infty;-1]$ و $[1;+\infty[$، متناقصة على $[-1;1]$، و $f(-1)=2$ ، $f(1)=-2$.
+\end{exemple}
+
+\finsujet
+\end{document}

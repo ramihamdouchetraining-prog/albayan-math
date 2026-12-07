@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>OG cards</title>
+<!-- قوالب صور المشاركة 1200×630 (تُصوَّر بـ Chrome): brand/og.html?card=home|bac|1as -->
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #0B2545; }
+  body::before { display: none; }
+  .og { position: relative; width: 1200px; height: 630px; box-sizing: border-box; padding: 54px 64px; color: #fff; overflow: hidden; isolation: isolate;
+    background: radial-gradient(70% 90% at 100% 0%, rgba(233,169,59,.30), transparent 60%), radial-gradient(90% 120% at 0% 100%, rgba(14,124,134,.62), transparent 58%), linear-gradient(155deg, #0E2F57, #071a33);
+    display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; font-family: "Segoe UI", Tahoma, sans-serif; }
+  .og::before { content: ""; position: absolute; inset: 0; background: url(../img/pattern-gold.svg); background-size: 340px; opacity: .55; z-index: -1; }
+  .og::after { content: ""; position: absolute; inset: 14px; border: 2px solid rgba(233,169,59,.45); border-radius: 26px; pointer-events: none; }
+  .brand { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+  .brand .logo { width: 70px; height: 70px; border-radius: 20px; padding: 0; }
+  .brand .logo .mk { width: 46px; }
+  .brand b { font: 700 40px/1 Amiri, serif; color: #fff; display: block; }
+  .brand small { font-size: 18px; color: rgba(255,255,255,.75); }
+  h1 { font: 700 66px/1.35 Amiri, serif; color: #fff; margin: 0 0 12px; letter-spacing: 0; }
+  h1 em { font-style: normal; color: #F4C66A; }
+  p.lead { font-size: 27px; line-height: 1.6; color: rgba(255,255,255,.88); margin: 0 0 24px; max-width: 700px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chips span { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 99px; padding: 8px 18px; font-size: 22px; font-weight: 700; }
+  .chips span.g { background: linear-gradient(180deg, #F4C66A, #E9A93B); color: #0B2545; border-color: transparent; }
+  .books { position: relative; width: 340px; height: 470px; }
+  .bk { position: absolute; width: 260px; border-radius: 4px 10px 10px 4px; box-shadow: -18px 22px 40px rgba(0,0,0,.5), 0 0 0 1px rgba(233,169,59,.4); }
+  .bk.one { width: 230px; top: 70px; left: 0; transform: rotate(-8deg); opacity: .95; }
+  .bk.main { top: 0; right: 0; transform: rotate(4deg); }
+  .bk.solo { width: 300px; top: 20px; right: 20px; transform: perspective(900px) rotateY(-14deg) rotate(2deg); }
+  .free { position: absolute; top: -8px; right: -18px; z-index: 3; background: linear-gradient(180deg, #F4C66A, #E9A93B); color: #0B2545; font: 700 30px/1 Amiri, serif; padding: 16px 20px 26px; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); box-shadow: 0 8px 18px rgba(0,0,0,.3); }
+  .url { position: absolute; bottom: 34px; left: 64px; direction: ltr; font: 600 22px/1 "Segoe UI", sans-serif; color: rgba(255,255,255,.7); letter-spacing: .5px; }
+  .ranks { position: relative; width: 330px; display: grid; gap: 14px; }
+  .ranks > div { background: rgba(255,255,255,.08); border: 2px solid rgba(233,169,59,.55); border-radius: 22px; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 10px 24px rgba(0,0,0,.3); }
+  .ranks > div:nth-child(2) { margin-inline-start: 30px; } .ranks > div:nth-child(3) { margin-inline-start: 60px; }
+  .ranks small { font-size: 24px; color: rgba(255,255,255,.85); font-weight: 700; }
+  .ranks b { font: 700 54px/1 "Segoe UI", sans-serif; color: #F4C66A; direction: ltr; }
+  .ranks .live { position: absolute; top: -26px; left: -14px; background: #d1343a; color: #fff; font-weight: 700; font-size: 24px; border-radius: 99px; padding: 8px 18px; display: flex; gap: 8px; align-items: center; }
+  .ranks .live i { width: 12px; height: 12px; border-radius: 50%; background: #fff; }
+  .glyph { position: absolute; font: 600 48px/1 "Times New Roman", serif; font-style: italic; color: #F4C66A; opacity: .14; direction: ltr; }
+</style>
+</head>
+<body>
+<div class="og" id="og"></div>
+<script>
+  const LOGO = '<span class="logo"><svg class="mk" viewBox="8 18 84 72" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M50 64 C40 54 28 50 14 52 L14 30 C28 28 40 32 50 42"/><path d="M50 64 C60 54 72 50 86 52 L86 30 C72 28 60 32 50 42"/></g><circle class="dot" cx="50" cy="80" r="6.5"/></svg></span>';
+  const brand = sub => `<div class="brand">${LOGO}<span><b>البيان</b><small>${sub}</small></span></div>`;
+  const glyphs = [['∫', 6, 74], ['Σ', 44, 86], ['π', 58, 8], ['lim', 30, 4], ['√x', 14, 40], ['eˣ', 70, 70]].map(([g, x, y]) => `<i class="glyph" style="left:${x}%;top:${y}%">${g}</i>`).join('');
+  const CARDS = {
+    home: `<div>${brand('منصة الرياضيات للتعليم الثانوي — الأستاذ رامي حمدوش')}
+      <h1>شخّص أخطاءك…<br>و<em>كتابك</em> يعالجها.</h1>
+      <p class="lead">اختبارات تكيّفية بحلول مفصّلة، وخطة مراجعة تدلّك على الصفحة التي تسدّ ثغرتك.</p>
+      <div class="chips"><span class="g">بكالوريا 2027</span><span>377 سؤالاً</span><span>محاكي البكالوريا</span><span>دوري 69 ولاية</span></div></div>
+      <div class="books"><img class="bk one" src="../img/cover-1as.jpg"><img class="bk main" src="../img/cover-bac.jpg"><span class="free">مجاني</span></div>`,
+    bac: `<div>${brand('فضاء البكالوريا — علوم تجريبية • رياضيات • تقني رياضي')}
+      <h1>كتاب رياضيات البكالوريا<br><em>كاملاً ومجاناً</em> + منصة تشخيص</h1>
+      <p class="lead">602 صفحة، 171 سؤالاً بحل مفصّل، مؤشر جاهزيتك على 20، ومحاكي بكالوريا حسب شعبتك.</p>
+      <div class="chips"><span class="g">⬇ تحميل مجاني PDF</span><span>حسب الشعبة والتدرج</span><span>ترتيب الشعبة</span></div></div>
+      <div class="books"><img class="bk solo" src="../img/cover-bac.jpg"><span class="free">مجاني</span></div>`,
+    live: `<div>${brand('موعد وطني شهري لتلاميذ البكالوريا — مجاني')}
+      <h1>الباك الأبيض <em>الوطني</em><br>امتحان واحد لكل الجزائر</h1>
+      <p class="lead">في نفس اللحظة لكل الشعب: ترتيبك وطنياً وفي ولايتك وثانويتك، وحلول مفصّلة وشهادة مشاركة.</p>
+      <div class="chips"><span class="g">🏫 دوري الثانويات</span><span>ترتيب مباشر</span><span>تقارير للأساتذة</span></div></div>
+      <div class="ranks"><div><small>الترتيب الوطني</small><b>#1</b></div><div><small>في ولايتك</small><b>#1</b></div><div><small>في ثانويتك</small><b>#1</b></div><span class="live"><i></i> مباشر</span></div>`,
+    '1as': `<div>${brand('السنة الأولى ثانوي — جذع مشترك علوم وتكنولوجيا')}
+      <h1>اختبر نفسك في 5 دقائق<br>واعرف <em>أيّ صفحة</em> تراجع</h1>
+      <p class="lead">206 أسئلة تشخيصية بفخاخها، علامة فورية من 20، سباق الـ 10 دقائق ودوري الولايات.</p>
+      <div class="chips"><span class="g">مجاني</span><span>3 وحدات</span><span>قائمة الأوائل</span></div></div>
+      <div class="books"><img class="bk solo" src="../img/cover-1as.jpg"></div>`,
+  };
+  const c = new URLSearchParams(location.search).get('card') || 'home';
+  document.getElementById('og').innerHTML = glyphs + CARDS[c] + '<span class="url">albayan-math.vercel.app</span>';
+</script>
+</body>
+</html>

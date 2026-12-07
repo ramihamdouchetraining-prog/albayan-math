@@ -1,0 +1,49 @@
+% =====================================================================
+%  ربط الكتاب بالمنصة الرقمية «البيان — فضاء البكالوريا» (رموز QR)
+% =====================================================================
+\usepackage{qrcode}
+
+\newcommand{\BayanBacURL}{https://albayan-math.vercel.app/bac.html}
+\newcommand{\BayanBacHost}{albayan-math.vercel.app/bac.html}
+
+% \bayanQR{u1 | … | u12 | sim}{عنوان يظهر للتلميذ}
+\newcommand{\bayanQR}[2]{%
+  \par\medskip\noindent
+  \begin{tcolorbox}[enhanced,unbreakable,colback=ramiNavy,colframe=ramiGold,colupper=white,boxrule=1pt,arc=6pt,
+    left=8pt,right=8pt,top=6pt,bottom=6pt]
+  \begin{minipage}[c]{0.74\linewidth}\color{white}
+    \textcolor{ramiGold}{\bfseries\large شخّص نفسك رقمياً: #2}\par\smallskip
+    \small امسح الرمز: تشخيص تكيّفي حسب شعبتك، \textbf{حل مفصّل لكل سؤال}، و\textbf{خطة مراجعة} تدلّك على
+    الصفحة التي تعالج ثغرتك في هذا الكتاب — مع مؤشر جاهزيتك للبكالوريا وترتيب شعبتك.\par\smallskip
+    {\footnotesize\textcolor{ramiGold!80!white}{\LR{\BayanBacHost}}}\par
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.22\linewidth}\centering
+    \begin{LTR}\colorbox{white}{\hypersetup{urlcolor=black}\color{black}\qrcode[height=2.3cm]{\BayanBacURL\#q=#1}}\end{LTR}
+  \end{minipage}
+  \end{tcolorbox}\par\medskip}
+
+% بطاقة دليل الاستعمال
+\newcommand{\bayanGuideBox}{%
+  \par\medskip\noindent
+  \begin{tcolorbox}[enhanced,unbreakable,colback=ramiGold!8,colframe=ramiGold!80!black,boxrule=1pt,arc=6pt,
+    title={\RL{المنصة الرقمية المرافقة: البيان — فضاء البكالوريا}},fonttitle=\bfseries,coltitle=ramiNavy,colbacktitle=ramiGold!35]
+  \begin{minipage}[c]{0.72\linewidth}
+    \begin{itemize}
+    \item \textbf{حسب شعبتك وتدرّجك:} وحدات «مدروسة / جارية / قادمة» وفق التدرج الفصلي.
+    \item \textbf{تشخيص تكيّفي} يرفع الصعوبة أو يخفضها حسب إجاباتك، مع زر «متردّد».
+    \item \textbf{حل مفصّل لكل سؤال} و\textbf{خطة مراجعة} تحيل إلى صفحات هذا الكتاب.
+    \item \textbf{مؤشر الجاهزية} (من 20) و\textbf{محاكي البكالوريا} وسؤال اليوم وترتيب الشعبة.
+    \end{itemize}
+    في نهاية كل وحدة تجد رمزاً يفتح تشخيصها مباشرة.
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.24\linewidth}\centering
+    \begin{LTR}\colorbox{white}{\hypersetup{urlcolor=black}\color{black}\qrcode[height=2.6cm]{\BayanBacURL}}\end{LTR}\par\smallskip
+    {\scriptsize\LR{\BayanBacHost}}
+  \end{minipage}
+  \end{tcolorbox}\par\medskip}
+
+% شارة الغلاف (داخل tikzpicture): \bayanCoverBadge{x}{y}
+\newcommand{\bayanCoverBadge}[2]{%
+  \node[fill=ramiGold,text=ramiNavy,rounded corners=8pt,inner xsep=12pt,inner ysep=4pt,
+    font=\bfseries\small,drop shadow={opacity=0.35}] at (#1,#2)
+    {\RL{مزوّد بمنصة رقمية: تشخيص حسب الشعبة • حل مفصّل • مؤشر الجاهزية للبكالوريا}};}

@@ -1,0 +1,630 @@
+% !TeX program = xelatex
+\documentclass[10pt, a4paper]{article}
+
+% لتفعيل التصحيح النموذجي المفصّل وسلّم التنقيط، أزل علامة التعليق من السطر التالي أو مرّر \def\BayanSol{} عند التجميع:
+%\def\BayanSol{}
+
+% ======================================================================
+% 1. الحزم الأساسية (تُحمَّل جميعها قبل polyglossia)
+% ======================================================================
+\usepackage[left=1.45cm, right=1.05cm, top=1.05cm, bottom=1.15cm, headheight=13pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta, decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\usepackage{eso-pic}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+
+% ======================================================================
+% 2. اللغة العربية والخط (وفق العقد التقني لـ XeLaTeX / TeX Live 2026)
+% ======================================================================
+\providecommand\UseMathForPositioningText{}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\setmainfont[Script=Arabic]{Amiri}
+\newfontfamily\arabicfont[Script=Arabic, Scale=1.05]{Amiri}
+\newfontfamily\arabicfontsf[Script=Arabic, Scale=1.01]{Amiri}
+\newfontfamily\arabicfonttt[Script=Arabic, Scale=0.96]{Amiri}
+\newfontfamily\archmono[Scale=0.88]{lmmono10-regular.otf}
+
+% ======================================================================
+% 3. الهوية البصرية: «ملفّ أرشيف قديم» (Archival Investigation Dossier)
+%    — تباين عالٍ ومقروئيّة تامّة عند الطبع بالأبيض والأسود —
+%    (جميع الألوان والأوامر المخصّصة تُستعمل حصراً خارج علامتي الاستخراج)
+% ======================================================================
+\definecolor{archink}{RGB}{24, 22, 20}       % حبر أرشيفي داكن
+\definecolor{stampred}{RGB}{134, 34, 28}     % حبر ختم قديم (يطبع رمادياً داكناً)
+\definecolor{folderbrown}{RGB}{78, 60, 42}   % بنيّ غلاف ملفّات
+\definecolor{manilapaper}{RGB}{249, 245, 234}% ورق ملفّ أرشيفي فاتح جدّاً
+\definecolor{cluepaper}{RGB}{240, 236, 225}  % خلفية بطاقة «قرينة»
+\definecolor{solink}{RGB}{24, 92, 64}        % أخضر أرشيفي لسجلّ التصحيح
+\definecolor{archgray}{RGB}{135, 130, 122}   % خطوط آلة كاتبة وفواصل
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.9pt}
+\setlength{\columnsep}{0.64cm}
+\setlength{\columnseprule}{0.5pt}
+\def\columnseprulecolor{\color{archink!40}}
+
+\setlist[enumerate]{leftmargin=*, itemsep=1.7pt, topsep=1.8pt, parsep=0pt}
+\setlist[itemize]{leftmargin=*, itemsep=1.1pt, topsep=1.3pt, parsep=0pt}
+
+\AtBeginDocument{%
+    \setlength{\abovedisplayskip}{3pt}%
+    \setlength{\belowdisplayskip}{3pt}%
+    \setlength{\abovedisplayshortskip}{1.8pt}%
+    \setlength{\belowdisplayshortskip}{1.8pt}%
+}
+
+% ======================================================================
+% 4. خلفية ملفّ الأرشيف: لسان غلاف علويّ، ثقوب حفظ جانبيّة، وإطار ورقة مرقّمة
+% ======================================================================
+\AddToShipoutPictureBG{%
+    \LRE{%
+    \begin{tikzpicture}[remember picture, overlay]
+        % إطار ورقة الملفّ مع لسان غلاف (Folder Tab) في الأعلى يميناً
+        \draw[archink!85, line width=0.95pt]
+            ([xshift=1.12cm, yshift=0.58cm]current page.south west) --
+            ([xshift=-0.52cm, yshift=0.58cm]current page.south east) --
+            ([xshift=-0.52cm, yshift=-0.34cm]current page.north east) --
+            ([xshift=-5.85cm, yshift=-0.34cm]current page.north east) --
+            ([xshift=-6.25cm, yshift=-0.76cm]current page.north east) --
+            ([xshift=1.12cm, yshift=-0.76cm]current page.north west) -- cycle;
+
+        % تعبئة لسان الغلاف ورقم التصنيف بخط آلة كاتبة
+        \fill[manilapaper]
+            ([xshift=-0.54cm, yshift=-0.36cm]current page.north east) --
+            ([xshift=-5.83cm, yshift=-0.36cm]current page.north east) --
+            ([xshift=-6.21cm, yshift=-0.76cm]current page.north east) --
+            ([xshift=-0.54cm, yshift=-0.76cm]current page.north east) -- cycle;
+        \node[archink, font=\archmono\scriptsize\bfseries] at ([xshift=-3.25cm, yshift=-0.56cm]current page.north east)
+            {DOSSIER // 3AS-SE-T1 // F-\thepage};
+
+        % خطّ هامش حفظ داخلي رقيق
+        \draw[archgray!75, line width=0.4pt, dashed]
+            ([xshift=1.24cm, yshift=0.72cm]current page.south west) --
+            ([xshift=1.24cm, yshift=-0.90cm]current page.north west);
+
+        % ثقوب الحفظ الجانبية (Binder Punch Holes) على الهامش الأيسر
+        \foreach \yy in {5.5, 14.85, 24.2} {
+            \draw[archink!65, line width=0.7pt, fill=white]
+                ([xshift=0.58cm, yshift=-\yy cm]current page.north west) circle (0.24cm);
+            \draw[archgray!70, line width=0.35pt]
+                ([xshift=0.58cm, yshift=-\yy cm]current page.north west) circle (0.31cm);
+        }
+
+        % شارة ترقيم الورقة (FOLIO) في أسفل اليسار
+        \node[draw=archink, thick, fill=manilapaper, font=\archmono\tiny\bfseries, inner sep=2.5pt]
+            at ([xshift=2.25cm, yshift=0.58cm]current page.south west) {FOLIO 0\thepage};
+    \end{tikzpicture}%
+    }%
+}
+
+% التذييل الأرشيفي
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{%
+    \footnotesize\textcolor{archink}{\textbf{أرشيفُ منصّةِ البيان — اختبارُ الفصل الأوّل (3 ثانوي علوم تجريبيّة)}}%
+    \quad\textcolor{stampred}{\textbf{|}}\quad%
+    \footnotesize\textcolor{archink}{\LRE{\archmono PAGE \thepage}}%
+}
+
+% ======================================================================
+% 5. بطاقات الأرشيف: «وثيقة»، «قرينة»، وأختام التّصحيح (خارج علامتي الاستخراج)
+% ======================================================================
+% بطاقة «وثيقة» لبداية كلّ تمرين مع رقم تصنيف وتنقيط
+\newcommand{\DocCard}[4]{%
+    \par\vspace{0.08cm}\noindent%
+    \begin{tcolorbox}[enhanced, colback=manilapaper, colframe=archink, boxrule=0.85pt, sharp corners,
+                      left=5pt, right=5pt, top=3pt, bottom=3pt,
+                      before=\par\noindent, after=\par\vspace{0.04cm}]
+        \begin{minipage}[c]{0.76\linewidth}
+            \colorbox{archink}{\textbf{\scriptsize\textcolor{white}{\;\faIcon{folder-open}\; وثيقة #1\;}}}%
+            \;\;{\scriptsize\textcolor{folderbrown}{\LRE{\archmono [REF: #4]}}}\\[2pt]
+            {\normalsize\bfseries\textcolor{archink}{#2}}
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.22\linewidth}
+            \raggedleft
+            \begin{tcolorbox}[colback=white, colframe=stampred, boxrule=0.8pt, sharp corners,
+                              left=2pt, right=2pt, top=1.8pt, bottom=1.8pt, before=\noindent, after=\par]
+                \centering\scriptsize\bfseries\textcolor{stampred}{#3 ن}
+            \end{tcolorbox}
+        \end{minipage}
+    \end{tcolorbox}%
+}
+
+% بطاقة «قرينة» مساعدة لتأطير السياق دون كشف أيّ جواب
+\newcommand{\ClueCard}[2]{%
+    \begin{tcolorbox}[enhanced, colback=cluepaper, colframe=folderbrown, boxrule=0.6pt, sharp corners,
+                      left=4.5pt, right=4.5pt, top=2.2pt, bottom=2.2pt,
+                      before=\par\vspace{0.02cm}\noindent, after=\par\vspace{0.05cm}]
+        \colorbox{folderbrown}{\textbf{\scriptsize\textcolor{white}{\;\faIcon{paperclip}\; قرينة #1\;}}}%
+        \;\;{\scriptsize\textcolor{archink}{#2}}
+    \end{tcolorbox}%
+}
+
+% شارة بداية ونهاية سجلّ التّصحيح (تظهر فقط مع \BayanSol)
+\newcommand{\ArchSolStart}[3]{%
+    \par\vspace{0.10cm}\noindent%
+    \begin{tcolorbox}[enhanced, colback=solink!7, colframe=solink, boxrule=0.85pt, sharp corners,
+                      left=5pt, right=5pt, top=2.8pt, bottom=2.8pt,
+                      before=\par\noindent, after=\par\vspace{0.05cm}]
+        \colorbox{solink}{\textbf{\scriptsize\textcolor{white}{\;\faIcon{stamp}\; محضرُ التّصحيح #1\;}}}%
+        \;\;\textbf{\footnotesize\textcolor{solink}{#2}}%
+        \hfill%
+        {\scriptsize\textbf{\textcolor{archink}{(#3 ن)}}}%
+    \end{tcolorbox}%
+}
+\newcommand{\ArchSolEnd}{%
+    \par\vspace{0.06cm}\noindent{\color{solink!65}\rule{\linewidth}{0.7pt}}\par\vspace{0.10cm}%
+}
+
+% ======================================================================
+% بداية الوثيقة
+% ======================================================================
+\begin{document}
+
+% ----------------------------------------------------------------------
+% غلاف الملفّ الأرشيفيّ المدمج (أختام بـ TikZ + أرقام تصنيف + خانات المترشّح)
+% ----------------------------------------------------------------------
+\begin{tcolorbox}[enhanced, colback=manilapaper, colframe=archink, boxrule=1.1pt, sharp corners,
+                  left=6pt, right=6pt, top=4.5pt, bottom=4.5pt, before=\noindent, after=\par\vspace{0.07cm}]
+    \begin{minipage}[c]{0.72\linewidth}
+        {\scriptsize\textcolor{folderbrown}{\LRE{\archmono ARCHIVE CLASS: 3AS-SE // TERM-01 // DURATION: 120 MIN}}}\\[1.5pt]
+        {\LARGE\bfseries\textcolor{archink}{ملفّ اختبارِ الفصلِ الأوّلِ في الرّياضيّات}}\\[2pt]
+        {\footnotesize\textcolor{archink}{\faIcon{graduation-cap}\; \textbf{المستوى:} السنة الثالثة ثانوي \;\textcolor{archgray}{|}\; \textbf{الشّعبة:} علوم تجريبيّة \;\textcolor{archgray}{|}\; \textbf{المدّة:} ساعتان}}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.26\linewidth}
+        \begin{center}
+        \begin{LTR}
+        \begin{tikzpicture}[x=1cm, y=1cm]
+            % ختم أرشيفي دائري مائل مصمّم للطباعة الواضحة بالأبيض والأسود
+            \begin{scope}[rotate=9]
+                \draw[stampred, very thick] (0,0) ellipse (1.68cm and 0.66cm);
+                \draw[stampred, thin] (0,0) ellipse (1.56cm and 0.56cm);
+                \node[stampred, font=\scriptsize\bfseries] at (0, 0.22) {\RL{منصّة البيان • ملفّ معتمد}};
+                \draw[stampred, thin] (-1.22, 0.02) -- (1.22, 0.02);
+                \node[stampred, font=\archmono\tiny\bfseries] at (0, -0.18) {CODE: BYN-T1-20};
+            \end{scope}
+        \end{tikzpicture}
+        \end{LTR}
+        \end{center}
+    \end{minipage}
+
+    \vspace{2pt}
+    {\color{archink}\rule{\linewidth}{0.9pt}}\\[2pt]
+
+    % بطاقة المترشّح وفهرس التنقيط بخط آلة كاتبة
+    \footnotesize
+    \textbf{\textcolor{archink}{الاسم واللّقب:}} \makebox[5.2cm]{\dotfill}
+    \quad\textbf{\textcolor{archink}{القسم:}} \makebox[2.0cm]{\dotfill}
+    \hfill
+    \colorbox{white}{\textbf{\textcolor{archink}{\;العلامة:\;\; \makebox[1.25cm]{\dotfill} / 20\;}}}\\[3pt]
+    \begin{LTR}
+    \begin{tikzpicture}[x=1cm, y=1cm]
+        \draw[archink, thick] (0,0) rectangle (17.95, 0.36);
+        \fill[archink!14] (0,0) rectangle (8.98, 0.36);
+        \fill[cluepaper] (8.98,0) rectangle (13.46, 0.36);
+        \fill[white] (13.46,0) rectangle (17.95, 0.36);
+        \draw[archink, thick] (8.98,0) -- (8.98,0.36);
+        \draw[archink, thick] (13.46,0) -- (13.46,0.36);
+        \node[archink, font=\scriptsize\bfseries] at (15.70, 0.18) {\RL{وثيقة 01: قراءة وأسّيّة ($05$ ن)}};
+        \node[archink, font=\scriptsize\bfseries] at (11.22, 0.18) {\RL{وثيقة 02: تفاضليّة وجذور ($05$ ن)}};
+        \node[archink, font=\scriptsize\bfseries] at (4.49, 0.18) {\RL{وثيقة 03: مسألة الدّالّة الجذريّة ($10$ ن)}};
+    \end{tikzpicture}
+    \end{LTR}
+\end{tcolorbox}
+
+% ======================================================================
+% الصفحة الأولى: التمرين الأوّل (وثيقة 01) + التمرين الثاني (وثيقة 02)
+% ======================================================================
+\begin{multicols}{2}
+
+% ----------------------------------------------------------------------
+% التمرين الأوّل (05 نقاط — 5 أسئلة)
+% ----------------------------------------------------------------------
+\DocCard{01}{قراءةُ البيانِ واستنطاقُ الدّالّة المركّبة $e^{g(x)}$}{05}{DOC-01}
+\ClueCard{أ}{يُستغَلّ الشّكل البيانيّ أدناه استغلالاً مباشراً لاستنتاج سلوك الدّالّة المركّبة $F$ ومناقشة حلولها دون اللّجوء إلى اللّوغاريتم}
+
+%%EXO points=05 title="قراءة البيان واستنطاق الدالة المركبة الأسية" idea="قراءة منحنى دالة لاستنتاج تغيرات ومقاربات ومماس دالة أسية مركبة مع مناقشة حرجة عند المقارب ونفي انتمائها لحلول معادلة تفاضلية خطية"
+يمثّل المنحنى $(\mathcal{C}_g)$ أسفله التمثيل البياني لدالة عددية $g$ معرّفة وقابلة للاشتقاق على $\mathbb{R}$ في معلم متعامد ومتجانس $(O\,;\vec{i},\vec{j})$.
+
+يقبل $(\mathcal{C}_g)$ محور الفواصل كمستقيم مقارب أفقي بجوار $-\infty$ و$+\infty$، ويقبل مماسين أفقيين عند النقطتين $A(-2\,;-2)$ و$B(2\,;2)$، كما يقبل عند المبدأ $O(0\,;0)$ مماساً $(T)$ يمرّ بالنقطة $E(1\,;2)$.
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=7.55cm, height=4.05cm,
+    axis lines=middle,
+    axis line style={->, thick, black},
+    xlabel={$x$}, ylabel={$y$},
+    xmin=-5.3, xmax=5.3, ymin=-2.65, ymax=2.75,
+    xtick={-4,-2,1,2,4},
+    ytick={-2,-1,1,2},
+    grid=both,
+    grid style={gray!30, thin},
+    tick label style={font=\scriptsize}
+]
+    % منحنى g(x) = 8x/(x^2 + 4)
+    \addplot[blue, very thick, domain=-5.15:5.15, samples=100] {8*x/(x^2 + 4)};
+    % المماس (T): y = 2x عند O(0;0)
+    \addplot[teal, thick, dashed, domain=-1.15:1.22, samples=2] {2*x};
+    % المماسان الأفقيان عند A و B
+    \draw[red, very thick] (axis cs:-2.85,-2) -- (axis cs:-1.15,-2);
+    \draw[red, very thick] (axis cs:1.15,2) -- (axis cs:2.85,2);
+    % إسقاطات متقطعة
+    \draw[dotted, gray, thick] (axis cs:-2,0) -- (axis cs:-2,-2) -- (axis cs:0,-2);
+    \draw[dotted, gray, thick] (axis cs:2,0) -- (axis cs:2,2) -- (axis cs:0,2);
+    \draw[dotted, gray, thick] (axis cs:1,0) -- (axis cs:1,2);
+    % النقاط المميزة
+    \filldraw[red] (axis cs:-2,-2) circle (2pt);
+    \filldraw[red] (axis cs:2,2) circle (2pt);
+    \filldraw[teal] (axis cs:1,2) circle (2pt);
+    % التسميات في مواضع خالية تماماً
+    \node[red, font=\scriptsize\bfseries] at (axis cs:-2.0, -2.42) {$A$};
+    \node[red, font=\scriptsize\bfseries] at (axis cs:2.0, 2.42) {$B$};
+    \node[teal, font=\scriptsize\bfseries] at (axis cs:0.55, 2.35) {$E$};
+    \node[teal, font=\scriptsize\bfseries] at (axis cs:0.42, 1.50) {$(T)$};
+    \node[blue, font=\scriptsize\bfseries] at (axis cs:4.15, 1.05) {$(\mathcal{C}_g)$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{enumerate}
+    \item اقرأ من التمثيل البياني كلاً من $\lim\limits_{x\to -\infty}g(x)$ و$\lim\limits_{x\to +\infty}g(x)$ وإشارة $g'(x)$ على $\mathbb{R}$، ثم احسب العدد المشتق $g'(0)$.
+    \item نعتبر الدالة $F$ المعرّفة على $\mathbb{R}$ بالعبارة $F(x) = e^{g(x)}$ ونسمّي $(\mathcal{C}_F)$ تمثيلها البياني.
+    \begin{enumerate}
+        \item استنتج $\lim\limits_{x\to -\infty}F(x)$ و$\lim\limits_{x\to +\infty}F(x)$ وفسّر النتيجتين هندسياً.
+        \item ادرس اتجاه تغيّر الدالة $F$ على $\mathbb{R}$ وشكّل جدول تغيّراتها (بذكر القيمتين الحدّيتين المضبوطتين).
+    \end{enumerate}
+    \item عيّن معادلة المماس $(\Delta)$ للمنحنى $(\mathcal{C}_F)$ عند النقطة ذات الفاصلة $0$.
+    \item ناقش، اعتماداً على جدول تغيّرات الدالة $F$، عدد حلول المعادلة $F(x) = k$ في $\mathbb{R}$ حسب قيم الوسيط الحقيقي $k$ (انتبه إلى الحالة $k = 1$).
+    \item هل يمكن أن تكون الدالة $F$ حلاً لمعادلة تفاضلية من الشكل $y' = ay + b$ حيث $a$ و$b$ عددان حقيقيان ($a \neq 0$)؟ علّل إجابتك بدقّة.
+\end{enumerate}
+%%ENDEXO
+
+\ifdefined\BayanSol
+\ArchSolStart{01}{قراءة البيان والدّالّة المركّبة $F(x)=e^{g(x)}$}{05}
+%%SOL
+\begin{enumerate}
+    \item \textbf{القراءة البيانية ($1$ ن):}
+    \begin{itemize}
+        \item $\lim\limits_{x\to -\infty}g(x) = 0$ و$\lim\limits_{x\to +\infty}g(x) = 0$ \textbf{($0{,}25$ ن)}.
+        \item $g$ متناقصة تماماً على $]-\infty\,;-2]$ وعلى $[2\,;+\infty[$ ومتزايدة تماماً على $[-2\,;2]$، ومنه $g'(x) < 0$ على $]-\infty\,;-2[\cup]2\,;+\infty[$، و$g'(x) > 0$ على $]-2\,;2[$، و$g'(-2)=g'(2)=0$ \textbf{($0{,}5$ ن)}.
+        \item $g'(0)$ هو معامل توجيه المماس $(T)$ المارّ بـ $O(0\,;0)$ و$E(1\,;2)$: $g'(0) = \dfrac{2-0}{1-0} = 2$ \textbf{($0{,}25$ ن)}.
+    \end{itemize}
+    \item \textbf{نهايات وتغيّرات $F$ ($1{,}25$ ن):}
+    \begin{enumerate}
+        \item بتركيب الدالتين: $\lim\limits_{x\to -\infty}F(x) = e^0 = 1$ و$\lim\limits_{x\to +\infty}F(x) = e^0 = 1$. هندسياً: المستقيم ذو المعادلة $y = 1$ \textbf{مقارب أفقيّ} لـ $(\mathcal{C}_F)$ بجوار $-\infty$ و$+\infty$ \textbf{($0{,}5$ ن)}.
+        \item لكلّ $x\in\mathbb{R}$: $F'(x) = g'(x)e^{g(x)}$. لأنّ $e^{g(x)} > 0$، إشارة $F'(x)$ هي إشارة $g'(x)$، ولدينا $F(-2)=e^{-2}$ و$F(2)=e^2$ \textbf{($0{,}75$ ن)}.
+        \begin{center}
+        \begin{LTR}
+        \begin{tikzpicture}[x=1cm, y=1cm]
+            \draw[thick, black] (0,0) rectangle (7.4, 2.0);
+            \draw[thick, black] (0,1.50) -- (7.4,1.50);
+            \draw[gray] (0,1.00) -- (7.4,1.00);
+            \draw[thick, black] (1.15,0) -- (1.15,2.0);
+            \node[font=\scriptsize\bfseries] at (0.57, 1.75) {$x$};
+            \node[font=\scriptsize\bfseries] at (0.57, 1.25) {$F'(x)$};
+            \node[font=\scriptsize\bfseries, blue] at (0.57, 0.50) {$F(x)$};
+            \node[font=\tiny] at (1.55, 1.75) {$-\infty$};
+            \node[font=\tiny\bfseries] at (3.20, 1.75) {$-2$};
+            \node[font=\tiny\bfseries] at (5.15, 1.75) {$2$};
+            \node[font=\tiny] at (6.95, 1.75) {$+\infty$};
+            \node[font=\tiny\bfseries, red] at (2.38, 1.25) {$-$};
+            \node[font=\tiny\bfseries] at (3.20, 1.25) {$0$};
+            \node[font=\tiny\bfseries, teal] at (4.18, 1.25) {$+$};
+            \node[font=\tiny\bfseries] at (5.15, 1.25) {$0$};
+            \node[font=\tiny\bfseries, red] at (6.05, 1.25) {$-$};
+            \node[font=\tiny] (n1) at (1.55, 0.62) {$1$};
+            \node[font=\tiny\bfseries, blue] (n2) at (3.20, 0.20) {$e^{-2}$};
+            \node[font=\tiny\bfseries, blue] (n3) at (5.15, 0.82) {$e^2$};
+            \node[font=\tiny] (n4) at (6.95, 0.42) {$1$};
+            \draw[->, thick, blue] (n1) -- (n2);
+            \draw[->, thick, blue] (n2) -- (n3);
+            \draw[->, thick, blue] (n3) -- (n4);
+        \end{tikzpicture}
+        \end{LTR}
+        \end{center}
+    \end{enumerate}
+    \item \textbf{المماس $(\Delta)$ عند $0$ ($0{,}75$ ن):} لدينا $F(0) = e^{g(0)} = e^0 = 1$ و$F'(0) = g'(0)e^{g(0)} = 2\times 1 = 2$. معادلة المماس هي:
+    $$(\Delta):\; y = 2(x - 0) + 1 = 2x + 1.$$
+    \item \textbf{مناقشة عدد حلول $F(x)=k$ ($1{,}25$ ن):} على $]-\infty\,;-2[$ تأخذ $F$ قيمها في $]e^{-2}\,;1[$ (ولا تبلغ $1$)؛ وعلى $[-2\,;2]$ تزداد تماماً من $e^{-2}$ إلى $e^2$ مارّةً بـ $F(0)=1$؛ وعلى $]2\,;+\infty[$ تأخذ قيمها في $]1\,;e^2[$ (ولا تبلغ $1$). إذن:
+    \begin{itemize}
+        \item إذا $k \in ]-\infty\,;e^{-2}[ \cup ]e^2\,;+\infty[$: \textbf{لا يوجد أيّ حلّ}؛
+        \item إذا $k \in \{e^{-2}\,;1\,;e^2\}$: \textbf{حلّ وحيد} ($-2$، $0$، $2$ على الترتيب)؛
+        \item إذا $k \in ]e^{-2}\,;1[ \cup ]1\,;e^2[$: \textbf{حلّان متمايزان}.
+    \end{itemize}
+    \item \textbf{نفي كون $F$ حلاً لـ $y'=ay+b$ ($0{,}75$ ن):} نفرض وجود $a\neq 0$ و$b$ بحيث $F'(x)=aF(x)+b$ لكلّ $x\in\mathbb{R}$. بالتعويض عند $x=-2$ و$x=2$ حيث $F'(-2)=F'(2)=0$ نجد $ae^{-2}+b=0$ و$ae^2+b=0$. بالطرح نحصل على $a(e^2-e^{-2})=0$، ولأنّ $e^2\neq e^{-2}$ يلزم $a=0$، وهذا تناقض. (تُقبل كذلك الحجّة: كل حلّ غير ثابت لـ $y'=ay+b$ رتيب تماماً على $\mathbb{R}$ بينما $F$ غير رتيبة.)
+\end{enumerate}
+%%ENDSOL
+\ArchSolEnd
+\fi
+
+% ----------------------------------------------------------------------
+% التمرين الثاني (05 نقاط — 5 أسئلة)
+% ----------------------------------------------------------------------
+\DocCard{02}{معادلةٌ تفاضليّةٌ، الجذرُ التّكعيبيّ وخوارزميّةُ التّنصيف}{05}{DOC-02}
+\ClueCard{ب}{تُحرَّر خطواتُ المتطابقات الجبريّة، المرافقِ التّكعيبيّ، وشروطِ مبرهنة القيم المتوسّطة كاملةً}
+
+%%EXO points=05 title="معادلة تفاضلية والجذر التكعيبي والتنصيف" idea="حل معادلة تفاضلية وربطها بالجذر التكعيبي للعدد e ومتراجحة أسية ثم استمرارية ونهاية بالمرافق التكعيبي وتنصيف يدوي"
+\textbf{الجزء الأوّل:} نعتبر المعادلة التفاضلية $(E): 3y' + y = 2$ على $\mathbb{R}$.
+\begin{enumerate}
+    \item حلّ المعادلة التفاضلية $(E)$ على $\mathbb{R}$، ثم عيّن الحلّ الوحيد $h$ الذي يشمل تمثيله البياني النقطة $A(0\,;5)$.
+    \item أثبت أنه من أجل كلّ $x\in\mathbb{R}$:
+    $$h(x+1) - 2 = \frac{h(x) - 2}{\sqrt[3]{e}}$$
+    ثم حلّ في $\mathbb{R}$ المتراجحة $h(x) \ge 2 + \dfrac{3}{e}$.
+\end{enumerate}
+
+\textbf{الجزء الثاني:} نعتبر الدالة $w$ المعرّفة على $[0\,;+\infty[$ كما يلي (حيث $m\in\mathbb{R}$):
+$$w(x) = \begin{cases} \dfrac{\sqrt[3]{x} - 2}{x - 8} & ;\; x \neq 8 \\[6pt] m & ;\; x = 8 \end{cases}$$
+\begin{enumerate}
+    \setcounter{enumi}{2}
+    \item باستعمال المتطابقة $A^3 - B^3 = (A-B)(A^2 + AB + B^2)$، بسّط عبارة $w(x)$ من أجل $x\neq 8$، ثم عيّن قيمة $m$ حتى تكون الدالة $w$ مستمرّة عند $8$.
+    \item احسب النهاية التالية باستعمال المرافق التكعيبي:
+    $$L = \lim_{x\to +\infty}\left(\sqrt[3]{x^3 + 3x^2} - x\right).$$
+    \item نضع $p(x) = x^3 + 2x - 4$ على $\mathbb{R}$. أثبت أن المعادلة $p(x) = 0$ تقبل حلاً وحيداً $\alpha$ في المجال $]1\,;2[$، ثم نفّذ يدوياً \textbf{خطوتين} من خوارزمية التنصيف لإيجاد حصر للعدد $\alpha$ سعته $0{,}25$.
+\end{enumerate}
+%%ENDEXO
+
+\ifdefined\BayanSol
+\ArchSolStart{02}{المعادلة التفاضلية، الجذر التكعيبي والتنصيف}{05}
+%%SOL
+\begin{enumerate}
+    \item \textbf{حلّ المعادلة التفاضلية ($1$ ن):} المعادلة $(E)$ تكافئ $y' = -\dfrac{1}{3}y + \dfrac{2}{3}$، ومنه $a=-\dfrac{1}{3}$ و$-\dfrac{b}{a}=2$. الحلول العامّة على $\mathbb{R}$ هي $y(x) = Ce^{-\frac{1}{3}x} + 2$ ($C\in\mathbb{R}$) \textbf{($0{,}5$ ن)}. الشرط $h(0)=5$ يعطي $C+2=5 \implies C=3$، ومنه $h(x) = 3e^{-\frac{1}{3}x} + 2$ \textbf{($0{,}5$ ن)}.
+    \item \textbf{علاقة الجذر التكعيبي والمتراجحة ($1$ ن):}
+    \begin{itemize}
+        \item لدينا $h(x)-2 = 3e^{-\frac{1}{3}x}$، ومنه:
+        $$h(x+1)-2 = 3e^{-\frac{x+1}{3}} = \frac{3e^{-\frac{1}{3}x}}{e^{\frac{1}{3}}} = \frac{h(x)-2}{\sqrt[3]{e}}. \qquad \textbf{($0{,}5$ ن)}$$
+        \item المتراجحة تكافئ $3e^{-\frac{1}{3}x} \ge 3e^{-1} \iff e^{-\frac{1}{3}x} \ge e^{-1}$. لأنّ الأسية متزايدة تماماً على $\mathbb{R}$، نجد $-\dfrac{1}{3}x \ge -1 \iff x \le 3$، أي $S = ]-\infty\,;3]$ \textbf{($0{,}5$ ن)}.
+    \end{itemize}
+    \item \textbf{التحليل واستمرارية $w$ ($1$ ن):} بوضع $A=\sqrt[3]{x}$ و$B=2$:
+    $$x - 8 = (\sqrt[3]{x} - 2)\big((\sqrt[3]{x})^2 + 2\sqrt[3]{x} + 4\big).$$
+    من أجل $x\neq 8$ نختزل فنجد $w(x) = \dfrac{1}{(\sqrt[3]{x})^2 + 2\sqrt[3]{x} + 4}$ \textbf{($0{,}5$ ن)}. منه $\lim\limits_{x\to 8}w(x) = \dfrac{1}{4+4+4} = \dfrac{1}{12}$، فتكون $w$ مستمرّة عند $8$ من أجل $m = \dfrac{1}{12}$ \textbf{($0{,}5$ ن)}.
+    \item \textbf{حساب النهاية بالمرافق التكعيبي ($1$ ن):} بوضع $A=\sqrt[3]{x^3+3x^2}$ و$B=x$، نجد $A^3-B^3 = 3x^2$، وبقسمة البسط والمقام على $x^2 > 0$:
+    \begin{align*}
+        A - B &= \frac{3x^2}{\sqrt[3]{(x^3+3x^2)^2} + x\sqrt[3]{x^3+3x^2} + x^2} \\
+              &= \frac{3}{\sqrt[3]{\left(1+\frac{3}{x}\right)^2} + \sqrt[3]{1+\frac{3}{x}} + 1} \xrightarrow[x\to+\infty]{} \frac{3}{1+1+1} = 1.
+    \end{align*}
+    \item \textbf{م.ق.م والتنصيف ($1$ ن):} $p$ كثير حدود مستمرّ على $[1\,;2]$، و$p'(x)=3x^2+2>0$ فهي متزايدة تماماً؛ ومع $p(1)=-1<0$ و$p(2)=8>0$، يوجد بم.ق.م حلّ وحيد $\alpha\in]1\,;2[$ \textbf{($0{,}5$ ن)}.
+    \begin{itemize}
+        \item الخطوة 1: $c_1=1{,}5$، $p(1{,}5)=3{,}375+3-4=2{,}375>0 \implies \alpha\in]1\,;1{,}5[$ (السعة $0{,}5$).
+        \item الخطوة 2: $c_2=1{,}25$، $p(1{,}25)=\dfrac{125}{64}+2{,}5-4=\dfrac{29}{64}>0 \implies \alpha\in]1\,;1{,}25[$ (السعة $0{,}25$) \textbf{($0{,}5$ ن)}.
+    \end{itemize}
+\end{enumerate}
+%%ENDSOL
+\ArchSolEnd
+\fi
+
+\end{multicols}
+
+% فاصل صفحة دقيق يضمن بقاء الموضوع (دون حلول) في صفحتين A4 بالضبط
+\ifdefined\BayanSol
+\else
+\newpage
+\fi
+
+% ======================================================================
+% الصفحة الثانية: المسألة الشاملة — وثيقة 03 (10 نقاط — 10 أسئلة)
+% ======================================================================
+\DocCard{03}{المسألة الشّاملة: دراسةُ الدّالّة الجذريّة، التّناظر، المقاربات واستنتاج منحنى ثانٍ}{10}{DOSSIER-03}
+\ClueCard{ج}{تُنجَزُ الإنشاءات البيانيّة في معلم متعامد ومتجانس وحدته $1\text{ cm}$، وتُستغَلّ خواصّ التّناظر والمرافق بعناية في كلّ مرحلة}
+
+\begin{multicols}{2}
+
+%%EXO points=10 title="الدالة الجذرية والتناظر والمقاربات واستنتاج منحنى ثان" idea="دراسة كاملة لدالة جذرية بمجموعتي تعريف متناظرتين ونصف مماس عمودي ومقاربين مائلين بالمرافق ونفي مماس مواز ومناقشة مائلة واستنتاج منحنى زوجي"
+نعتبر الدالة العددية $f$ المعرّفة بالعبارة:
+$$f(x) = \sqrt{x^2 - 2x - 8}$$
+ونسمّي $(\mathcal{C}_f)$ تمثيلها البياني في معلم متعامد ومتجانس $(O\,;\vec{i},\vec{j})$ حيث $\|\vec{i}\| = \|\vec{j}\| = 1\text{ cm}$.
+
+\begin{enumerate}
+    \item تحقّق أنه من أجل كلّ عدد حقيقي $x$:
+    $$x^2 - 2x - 8 = (x + 2)(x - 4) = (x - 1)^2 - 9$$
+    ثم عيّن مجموعة التعريف $\mathcal{D}_f$ للدالة $f$.
+
+    \item أثبت أن المستقيم $(d)$ ذا المعادلة $x = 1$ هو \textbf{محور تناظر} للمنحنى $(\mathcal{C}_f)$ (مع تبرير شرط تناظر مجموعة التعريف)، وعلّل لماذا يكفي دراسة الدالة $f$ على المجال $I = [4\,;+\infty[$.
+
+    \item احسب $\lim\limits_{x\to +\infty}f(x)$، ثم ادرس قابلية اشتقاق الدالة $f$ عند العدد $4$ على اليمين، وفسّر النتيجة المحصّل عليها هندسياً.
+
+    \item \begin{enumerate}
+        \item باستعمال المرافق، أثبت أن المستقيم $(\Delta_1)$ ذا المعادلة $y = x - 1$ مقارب مائل للمنحنى $(\mathcal{C}_f)$ بجوار $+\infty$.
+        \item ادرس الوضع النسبي للمنحنى $(\mathcal{C}_f)$ بالنسبة إلى $(\Delta_1)$ على المجال $I$.
+        \item استنتج، اعتماداً على التناظر، معادلة المستقيم المقارب المائل $(\Delta_2)$ لـ $(\mathcal{C}_f)$ بجوار $-\infty$ ووضعه النسبي بالنسبة إلى $(\mathcal{C}_f)$ على $]-\infty\,;-2]$.
+    \end{enumerate}
+
+    \item بيّن أن الدالة $f$ قابلة للاشتقاق على $]4\,;+\infty[$ واحسب $f'(x)$، ثم استنتج اتجاه تغيّر $f$ على $I$ وشكّل جدول تغيّراتها الكامل على $\mathcal{D}_f$.
+
+    \item احسب $f(6)$، ثم عيّن المعادلة المختصرة للمماس $(T)$ للمنحنى $(\mathcal{C}_f)$ عند النقطة $M$ ذات الفاصلة $6$.
+
+    \item أثبت أنه من أجل كلّ $x \in ]4\,;+\infty[$، فإنّ $f'(x) > 1$. هل يقبل المنحنى $(\mathcal{C}_f)$ مماساً يوازي المستقيم المقارب $(\Delta_1)$؟ علّل إجابتك على كامل $\mathcal{D}_f$.
+
+    \item أنشئ بعناية في المعلم $(O\,;\vec{i},\vec{j})$ كلاً من محور التناظر $(d)$، والمقاربين $(\Delta_1)$ و$(\Delta_2)$، ونصفي المماسين العموديين عند $A(-2\,;0)$ و$B(4\,;0)$، والمماس $(T)$، والمنحنى $(\mathcal{C}_f)$.
+
+    \item ناقش بيانياً، حسب قيم الوسيط الحقيقي $m$، عدد حلول المعادلة ذات المجهول $x\in\mathcal{D}_f$:
+    $$f(x) = x - 1 + m$$
+    (حدّد عند وجود حلّ، المجال الذي ينتمي إليه من بين $]-\infty\,;-2]$ أو $[4\,;+\infty[$).
+
+    \item نعتبر الدالة $k$ المعرّفة بالعبارة $k(x) = \sqrt{x^2 - 2|x| - 8}$ ونسمّي $(\mathcal{C}_k)$ تمثيلها البياني في نفس المعلم.
+    \begin{enumerate}
+        \item تحقّق أن $k(x) = f(|x|)$، ثم عيّن مجموعة التعريف $\mathcal{D}_k$ للدالة $k$ وأثبت أنّها دالة زوجية.
+        \item اشرح كيف يُستنتج المنحنى $(\mathcal{C}_k)$ انطلاقاً من $(\mathcal{C}_f)$ دون إعادة الدراسة، ثم مثّله بلون مغاير أو خطّ متقطّع في نفس المعلم.
+    \end{enumerate}
+\end{enumerate}
+%%ENDEXO
+
+\ifdefined\BayanSol
+\ArchSolStart{03}{المسألة الشاملة: الدّالّة الجذريّة $(\mathcal{C}_f)$ و$(\mathcal{C}_k)$}{10}
+%%SOL
+\begin{enumerate}
+    \item \textbf{المتطابقتان ومجموعة التعريف ($0{,}75$ ن):}
+    بالنشر نجد $(x+2)(x-4)=x^2-2x-8$ و$(x-1)^2-9=x^2-2x+1-9=x^2-2x-8$ \textbf{($0{,}25$ ن)}.\\
+    الدالة $f$ معرّفة إذا وفقط إذا كان $(x+2)(x-4)\ge 0$، ومنه $\mathcal{D}_f = ]-\infty\,;-2]\cup[4\,;+\infty[$ \textbf{($0{,}5$ ن)}.
+
+    \item \textbf{محور التناظر ($1$ ن):}
+    \begin{itemize}
+        \item من أجل كلّ $x\in\mathcal{D}_f$: إذا كان $x\le -2$ فإنّ $2-x\ge 4$، وإذا كان $x\ge 4$ فإنّ $2-x\le -2$؛ إذن $2-x\in\mathcal{D}_f$ \textbf{($0{,}5$ ن)}.
+        \item $f(2-x) = \sqrt{((2-x)-1)^2 - 9} = \sqrt{(1-x)^2 - 9} = \sqrt{(x-1)^2 - 9} = f(x)$ \textbf{($0{,}25$ ن)}.
+        \item إذن $(d): x=1$ محور تناظر لـ $(\mathcal{C}_f)$، وتكفي الدراسة على $I=[4\,;+\infty[$ ثم الإتمام بالتناظر \textbf{($0{,}25$ ن)}.
+    \end{itemize}
+
+    \item \textbf{النهاية وقابلية الاشتقاق عند $4^+$ ($1$ ن):}
+    \begin{itemize}
+        \item $\lim\limits_{x\to+\infty}(x^2-2x-8)=+\infty \implies \lim\limits_{x\to+\infty}f(x)=+\infty$ \textbf{($0{,}25$ ن)}.
+        \item لدينا $f(4)=0$، ومن أجل $x>4$:
+        $$\frac{f(x)-f(4)}{x-4} = \frac{\sqrt{(x-4)(x+2)}}{x-4} = \sqrt{\frac{x+2}{x-4}} \xrightarrow[x\to 4^+]{} +\infty.$$
+        إذن $f$ غير قابلة للاشتقاق على يمين $4$، ويقبل $(\mathcal{C}_f)$ عند $B(4\,;0)$ \textbf{نصف مماس عموديّ موجّه نحو الأعلى} ($x=4$ مع $y\ge 0$) \textbf{($0{,}75$ ن)}.
+    \end{itemize}
+
+    \item \textbf{المقاربان المائلان والوضع النسبي ($1{,}5$ ن):}
+    \begin{enumerate}
+        \item من أجل $x\ge 4$، نضرب في المرافق الموجب تماماً $\sqrt{x^2-2x-8}+(x-1)$:
+        \begin{align*}
+            f(x)-(x-1) &= \frac{\big((x-1)^2-9\big)-(x-1)^2}{\sqrt{x^2-2x-8}+x-1} \\
+                       &= \frac{-9}{\sqrt{x^2-2x-8}+x-1}.
+        \end{align*}
+        لما $x\to+\infty$، المقام يؤول إلى $+\infty$، ومنه $\lim\limits_{x\to+\infty}[f(x)-(x-1)]=0$: فالمستقيم $(\Delta_1): y=x-1$ مقارب مائل عند $+\infty$ \textbf{($0{,}75$ ن)}.
+        \item على $I=[4\,;+\infty[$، البسط $-9<0$ والمقام موجب تماماً، إذن $f(x)-(x-1)<0$: يقع $(\mathcal{C}_f)$ \textbf{تماماً تحت} $(\Delta_1)$ \textbf{($0{,}25$ ن)}.
+        \item بالتناظر بالنسبة إلى $x=1$ (نعوّض $x$ بـ $2-x$): نظير $(\Delta_1)$ هو $(\Delta_2): y = (2-x)-1 = -x+1$، وهو مقارب مائل عند $-\infty$ ويقع $(\mathcal{C}_f)$ \textbf{تماماً تحته} على $]-\infty\,;-2]$ \textbf{($0{,}5$ ن)}.
+    \end{enumerate}
+
+    \item \textbf{المشتقة وجدول التغيّرات الكامل ($1$ ن):}
+    على $]4\,;+\infty[$، $x^2-2x-8>0$ فالدالة $f$ قابلة للاشتقاق ومشتقتها هي:
+    $$f'(x) = \frac{2x-2}{2\sqrt{x^2-2x-8}} = \frac{x-1}{\sqrt{x^2-2x-8}} > 0. \qquad \textbf{($0{,}5$ ن)}$$
+    إذن $f$ متزايدة تماماً على $[4\,;+\infty[$، وبالتناظر متناقصة تماماً على $]-\infty\,;-2]$ \textbf{($0{,}5$ ن)}.
+    \begin{center}
+    \begin{LTR}
+    \begin{tikzpicture}[x=1cm, y=1cm]
+        \draw[thick, black] (0,0) rectangle (7.4, 2.0);
+        \draw[thick, black] (0,1.50) -- (7.4,1.50);
+        \draw[gray] (0,1.00) -- (7.4,1.00);
+        \draw[thick, black] (1.15,0) -- (1.15,2.0);
+        % منطقة عدم التعريف ]-2 ; 4[ مظلّلة بوضوح
+        \fill[gray!28] (3.35, 0) rectangle (5.15, 1.50);
+        \draw[thick, red] (3.35, 0) -- (3.35, 1.50);
+        \draw[thick, red] (5.15, 0) -- (5.15, 1.50);
+        \draw[thick, red] (3.43, 1.00) -- (3.43, 1.50);
+        \draw[thick, red] (5.07, 1.00) -- (5.07, 1.50);
+
+        \node[font=\scriptsize\bfseries] at (0.57, 1.75) {$x$};
+        \node[font=\scriptsize\bfseries] at (0.57, 1.25) {$f'(x)$};
+        \node[font=\scriptsize\bfseries, blue] at (0.57, 0.50) {$f(x)$};
+        \node[font=\tiny] at (1.55, 1.75) {$-\infty$};
+        \node[font=\tiny\bfseries, red] at (3.35, 1.75) {$-2$};
+        \node[font=\tiny\bfseries, red] at (5.15, 1.75) {$4$};
+        \node[font=\tiny] at (6.95, 1.75) {$+\infty$};
+        \node[font=\tiny\bfseries, red] at (2.40, 1.25) {$-$};
+        \node[font=\tiny\bfseries, teal] at (6.08, 1.25) {$+$};
+        \node[font=\tiny] (m1) at (1.55, 0.80) {$+\infty$};
+        \node[font=\tiny\bfseries, blue] (m2) at (3.12, 0.20) {$0$};
+        \node[font=\tiny\bfseries, blue] (m3) at (5.38, 0.20) {$0$};
+        \node[font=\tiny] (m4) at (6.95, 0.80) {$+\infty$};
+        \draw[->, thick, blue] (m1) -- (m2);
+        \draw[->, thick, blue] (m3) -- (m4);
+    \end{tikzpicture}
+    \end{LTR}
+    \end{center}
+
+    \item \textbf{المماس $(T)$ عند $x_0=6$ ($0{,}75$ ن):}
+    لدينا $f(6)=\sqrt{36-12-8}=\sqrt{16}=4$ و$f'(6)=\dfrac{6-1}{4}=\dfrac{5}{4}$ \textbf{($0{,}5$ ن)}. معادلة $(T)$:
+    $$y = \frac{5}{4}(x-6)+4 = \frac{5}{4}x - \frac{7}{2}. \qquad \textbf{($0{,}25$ ن)}$$
+
+    \item \textbf{إثبات $f'(x) > 1$ ونفي المماس الموازي ($0{,}75$ ن):}
+    من أجل كلّ $x>4$، لدينا $x-1 > 3 > 0$ و$0 < (x-1)^2-9 < (x-1)^2$. بأخذ الجذر التربيعي نجد $0 < \sqrt{(x-1)^2-9} < x-1$، وبقسمة الطرفين على $\sqrt{(x-1)^2-9} > 0$:
+    $$f'(x) = \frac{x-1}{\sqrt{(x-1)^2-9}} > 1. \qquad \textbf{($0{,}5$ ن)}$$
+    وعلى $]-\infty\,;-2[$ لدينا $f'(x) < 0 < 1$. إذن المعادلة $f'(x)=1$ لا تقبل أيّ حلّ في $]-\infty\,;-2[\cup]4\,;+\infty[$، ومنه \textbf{لا يقبل $(\mathcal{C}_f)$ أيّ مماس يوازي $(\Delta_1)$} \textbf{($0{,}25$ ن)}.
+
+    \item \textbf{الإنشاء البياني للمنحنيين $(\mathcal{C}_f)$ و$(\mathcal{C}_k)$ ($1{,}25$ ن):}
+    \begin{center}
+    \begin{LTR}
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=7.75cm, height=4.55cm,
+        axis lines=middle,
+        axis line style={->, thick, black},
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-6.3, xmax=7.3, ymin=-0.75, ymax=5.85,
+        xtick={-4,-2,1,4,6}, ytick={1,2,3,4,5},
+        grid=both, grid style={gray!26, thin},
+        tick label style={font=\scriptsize}
+    ]
+        % محور التناظر (d): x=1
+        \draw[dashed, thick, gray] (axis cs:1,-0.75) -- (axis cs:1,5.75);
+        % المقاربان المائلان
+        \addplot[orange, thick, dashed, domain=1:6.8, samples=2] {x - 1};
+        \addplot[orange, thick, dashed, domain=-4.8:1, samples=2] {-x + 1};
+        % المماس (T) عند M(6;4)
+        \addplot[teal, thick, dashed, domain=3.8:7.1, samples=2] {1.25*x - 3.5};
+        % المنحنى (Cf) بفرعيه
+        \addplot[blue, very thick, domain=4:7.0, samples=75] {sqrt(x^2 - 2*x - 8)};
+        \addplot[blue, very thick, domain=-5.0:-2, samples=75] {sqrt(x^2 - 2*x - 8)};
+        % الفرع الأيسر لـ (Ck) على ]-infty ; -4]
+        \addplot[red, very thick, dotted, domain=-6.2:-4, samples=60] {sqrt(x^2 + 2*x - 8)};
+        % نصفا المماسين العموديين عند A و B
+        \draw[->, very thick, red] (axis cs:4,0) -- (axis cs:4,1.35);
+        \draw[->, very thick, red] (axis cs:-2,0) -- (axis cs:-2,1.35);
+        % النقاط المميزة
+        \filldraw[red] (axis cs:-2,0) circle (1.8pt);
+        \filldraw[red] (axis cs:4,0) circle (1.8pt);
+        \filldraw[teal] (axis cs:6,4) circle (1.9pt);
+        % تسميات خالية من التراكب
+        \node[red, font=\tiny\bfseries] at (axis cs:-2.0, -0.48) {$A$};
+        \node[red, font=\tiny\bfseries] at (axis cs:4.0, -0.48) {$B$};
+        \node[teal, font=\tiny\bfseries] at (axis cs:6.55, 3.65) {$M$};
+        \node[orange, font=\tiny\bfseries] at (axis cs:4.4, 4.35) {$(\Delta_1)$};
+        \node[orange, font=\tiny\bfseries] at (axis cs:-2.35, 4.35) {$(\Delta_2)$};
+        \node[teal, font=\tiny\bfseries] at (axis cs:4.6, 2.75) {$(T)$};
+        \node[blue, font=\tiny\bfseries] at (axis cs:5.85, 2.25) {$(\mathcal{C}_f)$};
+        \node[red, font=\tiny\bfseries] at (axis cs:-5.55, 1.95) {$(\mathcal{C}_k)$};
+        \node[gray, font=\tiny\bfseries] at (axis cs:1.48, 5.35) {$(d)$};
+    \end{axis}
+    \end{tikzpicture}
+    \end{LTR}
+    \end{center}
+
+    \item \textbf{المناقشة البيانية لـ $f(x)=x-1+m$ ($1$ ن):}
+    الحلول هي فواصل نقط تقاطع $(\mathcal{C}_f)$ مع المستقيم $(D_m): y = x - 1 + m$ الموازي لـ $(\Delta_1)$ (يمرّ بـ $B(4\,;0)$ عند $m=-3$، وينطبق على $(\Delta_1)$ عند $m=0$، ويمرّ بـ $A(-2\,;0)$ عند $m=3$):
+    \begin{itemize}
+        \item إذا $m \in ]-\infty\,;-3[ \cup [0\,;3[$: \textbf{لا يوجد أيّ حلّ}؛
+        \item إذا $m \in [-3\,;0[$: \textbf{حلّ وحيد} ينتمي إلى المجال $[4\,;+\infty[$؛
+        \item إذا $m \in [3\,;+\infty[$: \textbf{حلّ وحيد} ينتمي إلى المجال $]-\infty\,;-2]$.
+    \end{itemize}
+
+    \item \textbf{دراسة الدالة $k$ واستنتاج $(\mathcal{C}_k)$ ($1$ ن):}
+    \begin{enumerate}
+        \item لأنّ $|x|^2=x^2$ فإنّ $k(x)=\sqrt{|x|^2-2|x|-8}=f(|x|)$. تكون $k$ معرّفة إذا وفقط إذا كان $|x|\in\mathcal{D}_f$، أي $|x|\le -2$ (مستحيل) أو $|x|\ge 4$، ومنه $\mathcal{D}_k = ]-\infty\,;-4]\cup[4\,;+\infty[$ \textbf{($0{,}5$ ن)}.\\
+        المجموعة $\mathcal{D}_k$ متناظرة بالنسبة إلى $0$ و$k(-x)=f(|-x|)=k(x)$، إذن $k$ \textbf{زوجيّة} \textbf{($0{,}25$ ن)}.
+        \item على $[4\,;+\infty[$ ينطبق $(\mathcal{C}_k)$ على $(\mathcal{C}_f)$، وعلى $]-\infty\,;-4]$ نُكمل رسم $(\mathcal{C}_k)$ بالتناظر بالنسبة إلى \textbf{محور التراتيب $(Oy)$} (انظر الخطّ الأحمر المتقطّع في الرسم أعلاه) \textbf{($0{,}25$ ن)}.
+    \end{enumerate}
+\end{enumerate}
+%%ENDSOL
+\ArchSolEnd
+\fi
+
+\end{multicols}
+
+% ختم إغلاق الملفّ الأرشيفي في أسفل الصفحة الثانية (عند الطباعة دون حلول)
+\ifdefined\BayanSol
+\else
+\vspace{0.10cm}
+\begin{tcolorbox}[enhanced, colback=manilapaper, colframe=archink, boxrule=0.85pt, sharp corners,
+                  left=6pt, right=6pt, top=3.5pt, bottom=3.5pt, before=\noindent, after=\par]
+    \footnotesize
+    \colorbox{stampred}{\textbf{\scriptsize\textcolor{white}{\;\faIcon{stamp}\; نهايةُ الملفّ\;}}}
+    \;\;{\textcolor{archink}{تُراعى دقّةُ التّعليل، احترامُ شروط المبرهنات، ونظافةُ الإنشاءات البيانيّة.}}
+    \hfill
+    {\LRE{\archmono\scriptsize\textbf{FIN DOSSIER // 20 / 20}}}
+\end{tcolorbox}
+\fi
+
+\end{document}

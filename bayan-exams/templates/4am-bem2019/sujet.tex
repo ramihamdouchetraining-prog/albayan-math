@@ -1,0 +1,153 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[cadre]{bayan-exam}
+
+\etablissement{الديوان الوطني للامتحانات والمسابقات}
+\enseignant{شهادة التعليم المتوسط — موضوع رسمي}
+\anneescolaire{2019/2018}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعتان}
+\titre{شهادة التعليم المتوسط — دورة جوان 2019 — مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{center}\bfseries\large الجزء الأول (12 نقطة)\end{center}
+
+\begin{exercice}[2.5][الحساب على الكسور والجذور والتنطيق]
+ليكن العددان الحقيقيان $A$ و $B$ حيث:
+\[
+A = \frac{9}{7} \times \left(\frac{10}{3} - 1\right) \quad\text{و}\quad B = 5\sqrt{3} + 3\sqrt{12} - \sqrt{48}
+\]
+\begin{questions}
+  \item بيّن أنّ $A$ عدد طبيعي.
+  \item اكتب العدد $B$ على الشكل $a\sqrt{3}$ حيث $a$ عدد طبيعي.
+  \item اكتب $\dfrac{A}{B}$ على شكل نسبة مقامها عدد ناطق.
+\end{questions}
+\begin{solution}
+  \khatwa{1. إثبات أنّ $A$ عدد طبيعي:}
+  $A = \dfrac{9}{7} \times \left(\dfrac{10}{3} - \dfrac{3}{3}\right) = \dfrac{9}{7} \times \dfrac{7}{3} = \dfrac{9}{3} = 3 \in \N$. \pts{1.0}\\
+  \khatwa{2. كتابة $B$ على الشكل $a\sqrt{3}$:}
+  $B = 5\sqrt{3} + 3\sqrt{4 \times 3} - \sqrt{16 \times 3} = 5\sqrt{3} + 6\sqrt{3} - 4\sqrt{3} = 7\sqrt{3}$ (حيث $a = 7$). \pts{1.0}\\
+  \khatwa{3. تنطيق مقام $\dfrac{A}{B}$:}
+  $\dfrac{A}{B} = \dfrac{3}{7\sqrt{3}} = \dfrac{3\sqrt{3}}{7(\sqrt{3})^2} = \dfrac{3\sqrt{3}}{21} = \dfrac{\sqrt{3}}{7}$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][النشر والتحليل وحلّ المتراجحة]
+لتكن العبارة $E$ حيث: $E = (x + 1)^2 - (x + 1)(2x - 3)$.
+\begin{questions}
+  \item انشر ثمّ بسّط العبارة $E$.
+  \item حلّل العبارة $E$ إلى جداء عاملين من الدرجة الأولى.
+  \item حلّ المتراجحة: $3x + 4 \ge 6x - 2$.
+\end{questions}
+\begin{solution}
+  \khatwa{1. نشر وتبسيط العبارة $E$:}
+  $E = (x^2 + 2x + 1) - (2x^2 - 3x + 2x - 3) = x^2 + 2x + 1 - 2x^2 + x + 3 = -x^2 + 3x + 4$. \pts{1.0}\\
+  \khatwa{2. تحليل العبارة $E$:}
+  $E = (x + 1)\big[(x + 1) - (2x - 3)\big] = (x + 1)(x + 1 - 2x + 3) = (x + 1)(-x + 4)$. \pts{1.0}\\
+  \khatwa{3. حلّ المتراجحة $3x + 4 \ge 6x - 2$:}
+  $3x - 6x \ge -2 - 4 \implies -3x \ge -6 \implies x \le \dfrac{-6}{-3} \implies x \le 2$.\\
+  حلول المتراجحة هي كلّ الأعداد الحقيقية الأصغر من أو تساوي $2$. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][النسب المثلثية وفيثاغورس وطالس]
+$RST$ مثلث قائم في $R$ حيث: $\sin\widehat{RTS} = 0{,}8$ و $RS = 8\,\mathrm{cm}$.
+\begin{questions}
+  \item احسب الطولين $ST$ و $TR$.
+  \item لتكن $M$ نقطة من $[TR]$ حيث $TM = 4\,\mathrm{cm}$، المستقيم $(\Delta)$ العمودي على $(TR)$ في النقطة $M$ يقطع $[TS]$ في النقطة $N$. احسب الطول $MN$ بالتدوير إلى الوحدة من السنتيمتر.
+\end{questions}
+\begin{solution}
+  \khatwa{1. حساب الطولين $ST$ و $TR$:}
+  في المثلث $RST$ القائم في $R$: $\sin\widehat{RTS} = \dfrac{RS}{ST} \implies 0{,}8 = \dfrac{8}{ST} \implies ST = \dfrac{8}{0{,}8} = 10\,\mathrm{cm}$. \pts{0.75}\\
+  وبخاصية فيثاغورس: $TR^2 = ST^2 - RS^2 = 10^2 - 8^2 = 36 \implies TR = 6\,\mathrm{cm}$. \pts{1.0}\\
+  \khatwa{2. حساب الطول $MN$ بالتدوير إلى الوحدة:}
+  بما أنّ $(MN) \perp (TR)$ و $(RS) \perp (TR)$ فإنّ $(MN) \parallel (RS)$.\\
+  بتطبيق خاصية طالس في المثلث $TRS$ ($M \in [TR]$، $N \in [TS]$):\\
+  $\dfrac{TM}{TR} = \dfrac{MN}{RS} \implies \dfrac{4}{6} = \dfrac{MN}{8} \implies MN = \dfrac{32}{6} = \dfrac{16}{3} \approx 5\,\mathrm{cm}$. \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3.5][المعالم والدوران وإثبات المربّع]
+المستوي منسوب إلى معلم متعامد ومتجانس $(O\,;\,\vec{i},\vec{j})$.
+\begin{questions}
+  \item علّم النقط: $A(-1\,;\,5)$، $B(2\,;\,2)$، $C(-1\,;\,-1)$.
+  \item احسب الطولين $AB$ و $BC$.
+  \item $F$ منتصف $[AC]$، عيّن النقطة $D$ صورة النقطة $B$ بالدوران الذي مركزه $F$ وزاويته $180^\circ$. استنتج من الشكل إحداثيّتَي النقطة $D$.
+  \item بيّن طبيعة الرباعي $ABCD$.
+\end{questions}
+\begin{solution}
+  \khatwa{1 و 3. التعليم في المعلم وإيجاد $F$ و $D$:}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.35,line cap=round]
+    \rAxes{-4.6}{2.8}{-1.6}{5.6}
+    \coordinate (A) at (-1,5);
+    \coordinate (B) at (2,2);
+    \coordinate (C) at (-1,-1);
+    \coordinate (D) at (-4,2);
+    \coordinate (F) at (-1,2);
+    \draw[bxmain,thick] (A)--(B)--(C)--(D)--cycle;
+    \draw[bxsol,dashed] (A)--(C) (B)--(D);
+    \rPt[bxmain]{A}{above}{A}
+    \rPt[bxmain]{B}{right}{B}
+    \rPt[bxmain]{C}{below}{C}
+    \rPt[bxpts]{D}{left}{D}
+    \rPt[bxsol]{F}{above right}{F}
+  \end{tikzpicture}
+  \end{figltr}
+  تعليم النقط $A(-1\,;\,5)$، $B(2\,;\,2)$، $C(-1\,;\,-1)$. \pts{0.75}\\
+  \khatwa{2. حساب الطولين $AB$ و $BC$:}
+  $AB = \sqrt{(2 + 1)^2 + (2 - 5)^2} = \sqrt{9 + 9} = \sqrt{18} = 3\sqrt{2}$؛\\
+  $BC = \sqrt{(-1 - 2)^2 + (-1 - 2)^2} = \sqrt{9 + 9} = \sqrt{18} = 3\sqrt{2}$. \pts{1.25}\\
+  \khatwa{3. تعيين $F$ واستنتاج $D$:}
+  $F\!\left(\dfrac{-1 - 1}{2}\,;\,\dfrac{5 - 1}{2}\right) = F(-1\,;\,2)$. من الشكل $D(-4\,;\,2)$. \pts{0.5}\\
+  \khatwa{4. طبيعة الرباعي $ABCD$:}
+  القطران $[AC]$ و $[BD]$ متناصفان في $F$ (متوازي أضلاع) ومتقايسان ($AC = 5 - (-1) = 6$ و $BD = 2 - (-4) = 6$)، إذن $ABCD$ مستطيل؛ وبما أنّ فيه ضلعين متتاليين متقايسين ($AB = BC = 3\sqrt{2}$) فهو مربّع. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{center}\bfseries\large الجزء الثاني: الوضعية الإدماجية (08 نقاط)\end{center}
+
+\begin{exercice}[8][الدالة الخطية والتآلفية: المسبح البلدي]
+يقترح مدير المسبح البلدي على السبّاحين التسعيرتين الآتيتين:
+\begin{itemize}[nosep]
+  \item \textbf{التسعيرة الأولى:} $100\,\mathrm{DA}$ للحصّة الواحدة لغير المنخرطين.
+  \item \textbf{التسعيرة الثانية:} $80\,\mathrm{DA}$ للحصّة الواحدة مع اشتراك شهري قدره $400\,\mathrm{DA}$.
+\end{itemize}
+\begin{questions}
+  \item ما هو عدد الحصص التي يمكنك الحصول عليها في كلّ تسعيرة إذا دفعت مبلغ $2800\,\mathrm{DA}$؟
+  \item باعتبار $x$ عدد الحصص في الشهر وبالاستعانة بتمثيل بياني، أعطِ أفضل التسعيرتين حسب عدد الحصص خلال شهر واحد. يمكنك أخذ: ($1\,\mathrm{cm}$ على محور الفواصل يمثّل $4$ حصص، و $1\,\mathrm{cm}$ على محور التراتيب يمثّل $400\,\mathrm{DA}$).
+\end{questions}
+\begin{solution}
+  \khatwa{1. عدد الحصص مقابل $2800\,\mathrm{DA}$:}
+  التسعيرة الأولى: $2800 \div 100 = 28$ حصّة.\\
+  التسعيرة الثانية: $(2800 - 400) \div 80 = 2400 \div 80 = 30$ حصّة. \pts{2.0}\\
+  \khatwa{2. التعبير بالدوال والتمثيل البياني وتحديد الأفضلية:}
+  نعبّر بدلالة $x$: $f(x) = 100x$ و $g(x) = 80x + 400$. \pts{2.0}
+  \begin{figltr}
+  \begin{tikzpicture}
+  \begin{axis}[
+    width=6.4cm,height=4.0cm,
+    axis lines=middle,xlabel={$x$},ylabel={$y\;(\mathrm{DA})$},
+    xmin=0,xmax=32,ymin=0,ymax=3200,
+    xtick={0,4,8,12,16,20,24,28},ytick={0,400,800,1200,1600,2000,2400,2800},
+    scaled y ticks=false,tick label style={font=\tiny},
+    grid=both,grid style={bxgrid,very thin}
+  ]
+    \addplot[bxmain,line width=1.2pt,domain=0:30]{100*x};
+    \addplot[bxpts,line width=1.2pt,domain=0:30]{80*x+400};
+    \draw[bxsol,dashed,thin](axis cs:20,0)|-(axis cs:0,2000);
+    \fill[bxsol](axis cs:20,2000)circle(2pt);
+    \node[bxmain,font=\tiny\bfseries]at(axis cs:26,2850){$f$};
+    \node[bxpts,font=\tiny\bfseries]at(axis cs:27,2300){$g$};
+  \end{axis}
+  \end{tikzpicture}
+  \end{figltr}
+  يتقاطع المستقيمان في النقطة $(20\,;\,2000)$: لأقلّ من $20$ حصّة التسعيرة الأولى أفضل، وعند $20$ حصّة تتساوى التسعيرتان ($2000\,\mathrm{DA}$)، ولأكثر من $20$ حصّة التسعيرة الثانية أفضل. \pts{2.0}\\
+  انسجام الإجابة ($1{,}0$) وتنظيم وتقديم الورقة ($1{,}0$). \pts{2.0}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

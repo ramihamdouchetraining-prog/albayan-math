@@ -1,0 +1,200 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[cadre]{bayan-exam}
+
+\etablissement{الديوان الوطني للامتحانات والمسابقات}
+\enseignant{شهادة التعليم المتوسط — موضوع رسمي}
+\anneescolaire{2024/2023}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعتان}
+\titre{شهادة التعليم المتوسط — دورة جوان 2024 — مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{center}\bfseries\large الجزء الأول (12 نقطة)\end{center}
+
+\begin{exercice}[3][النشر والتحليل وحلّ معادلة جداء معدوم]
+تعطى العبارة: $E = 49x^2 - 16 + (x + 3)(7x - 4)$.
+\begin{questions}
+  \item تحقّق بالنشر والتبسيط أنّ: $E = 56x^2 + 17x - 28$.
+  \item حلّل العبارة $49x^2 - 16$ إلى جداء عاملين ثمّ استنتج تحليل العبارة $E$.
+  \item حلّ المعادلة: $(8x + 7)(7x - 4) = 0$.
+\end{questions}
+\begin{solution}
+  \khatwa{1. التحقّق بالنشر والتبسيط من $E = 56x^2 + 17x - 28$:}
+  $E = 49x^2 - 16 + (7x^2 - 4x + 21x - 12) = 56x^2 + 17x - 28$. \pts{1.0}\\
+  \khatwa{2. تحليل $49x^2 - 16$ واستنتاج تحليل $E$:}
+  $49x^2 - 16 = (7x)^2 - 4^2 = (7x + 4)(7x - 4)$. \pts{0.5}\\
+  بالتعويض وإخراج العامل المشترك: $E = (7x + 4)(7x - 4) + (x + 3)(7x - 4) = (7x - 4)(8x + 7)$. \pts{0.5}\\
+  \khatwa{3. حلّ المعادلة $(8x + 7)(7x - 4) = 0$:}
+  إمّا $7x - 4 = 0 \implies x = \dfrac{4}{7}$، أو $8x + 7 = 0 \implies x = -\dfrac{7}{8}$.\\
+  للمعادلة حلّان هما: $\dfrac{4}{7}$ و $-\dfrac{7}{8}$. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][القواسم والقاسم المشترك: قطعة قماش]
+يملك خيّاط قطعة قماش مستطيلة الشكل عرضها $270\,\mathrm{cm}$ وطولها $378\,\mathrm{cm}$، يريد تجزئة هذه القطعة إلى مربّعات متقايسة دون ضياع.
+\begin{questions}
+  \item هل يمكن أن يكون طول ضلع كلّ مربّع $10\,\mathrm{cm}$؟ $18\,\mathrm{cm}$؟ برّر إجابتك.
+  \item أوجد عدد المربّعات التي يمكن للخيّاط تشكيلها حيث يكون طول ضلع كلّ مربّع أكبر ما يمكن.
+\end{questions}
+\begin{solution}
+  \khatwa{1. اختبار طول الضلع $10\,\mathrm{cm}$ و $18\,\mathrm{cm}$:}
+  لا يمكن أن يكون طول ضلع المربّع $10\,\mathrm{cm}$ لأنّ $378$ لا يقبل القسمة على $10$ (رقم آحاده $8$). \pts{0.5}\\
+  يمكن أن يكون طول ضلع المربّع $18\,\mathrm{cm}$ لأنّ $378 = 18 \times 21$ و $270 = 18 \times 15$ (كلا البُعْدين يقبل القسمة على $18$). \pts{0.75}\\
+  \khatwa{2. أكبر طول ضلع وعدد المربّعات:}
+  نحسب $\PGCD(378\,;\,270)$ بخوارزمية إقليدس: $378 = 270 \times 1 + 108$؛ $270 = 108 \times 2 + 54$؛ $108 = 54 \times 2 + 0$.\\
+  إذن أكبر طول ضلع ممكن هو $\PGCD(378\,;\,270) = 54\,\mathrm{cm}$. \pts{1.0}\\
+  عدد المربّعات: $(378 \div 54) \times (270 \div 54) = 7 \times 5 = 35$ مربّعاً. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][المعالم والمسافة والنسب المثلثية]
+\begin{questions}
+  \item علّم النقط: $R(5\,;\,6)$، $S(1\,;\,-2)$ و $T(-5\,;\,1)$ في المستوي المزوّد بمعلم متعامد ومتجانس.
+  \item بيّن أنّ: $TR = 5\sqrt{5}$ و $TS = 3\sqrt{5}$.
+  \item احسب قيس الزاوية $\widehat{TRS}$ بالتدوير إلى الدرجة علماً أنّ المثلث $RST$ قائم في $S$.
+\end{questions}
+\begin{solution}
+  \khatwa{1. التعليم في المعلم:}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.33,line cap=round]
+    \rAxes{-6}{6}{-3}{7}
+    \coordinate (R) at (5,6);
+    \coordinate (S) at (1,-2);
+    \coordinate (T) at (-5,1);
+    \draw[bxmain,thick] (R)--(S)--(T)--cycle;
+    \rRight{R}{S}{T}
+    \rPt[bxmain]{R}{right}{R}
+    \rPt[bxmain]{S}{below right}{S}
+    \rPt[bxmain]{T}{left}{T}
+  \end{tikzpicture}
+  \end{figltr}
+  تعليم النقط $R$، $S$، $T$ بدقّة على المعلم. \pts{0.75}\\
+  \khatwa{2. تبيان أنّ $TR = 5\sqrt{5}$ و $TS = 3\sqrt{5}$:}
+  $TR = \sqrt{(5 - (-5))^2 + (6 - 1)^2} = \sqrt{10^2 + 5^2} = \sqrt{125} = 5\sqrt{5}$. \pts{0.75}\\
+  $TS = \sqrt{(1 - (-5))^2 + (-2 - 1)^2} = \sqrt{6^2 + (-3)^2} = \sqrt{45} = 3\sqrt{5}$. \pts{0.75}\\
+  \khatwa{3. حساب قيس الزاوية $\widehat{TRS}$:}
+  في المثلث $RST$ القائم في $S$: $\sin\widehat{TRS} = \dfrac{TS}{TR} = \dfrac{3\sqrt{5}}{5\sqrt{5}} = \dfrac{3}{5} = 0{,}6 \implies \widehat{TRS} \approx 37^\circ$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][جملة معادلتين وخاصية طالس]
+\cotecote{0.60}{%
+\begin{questions}
+  \item حلّ الجملة التالية:
+        \[
+        \begin{cases}
+        x + y = 90 \\
+        x - 1{,}5y = 0
+        \end{cases}
+        \]
+  \item الشكل المقابل مرسوم بأطوال غير حقيقية (لا يُطلب إعادة رسمه).\\
+        المستقيمان $(AB)$ و $(CD)$ متقاطعان في النقطة $O$ والمستقيمان $(AC)$ و $(BD)$ متوازيان.\\
+        تُعطى الأطوال: $AB = 90\,\mathrm{mm}$، $OD = 44\,\mathrm{mm}$ و $OC = 66\,\mathrm{mm}$.\\
+        أوجد $OA + OB$ و $\dfrac{OA}{OB}$ ثمّ استنتج الطولين $OA$ و $OB$ (يمكنك الاستعانة بالسؤال 1).
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.72,line cap=round,line join=round]
+  \coordinate (O) at (0.35,0);
+  \coordinate (A) at (-1.75,1.05);
+  \coordinate (C) at (-1.75,-0.84);
+  \coordinate (B) at (1.75,-0.70);
+  \coordinate (D) at (1.75,0.56);
+  \draw[bxmain,thick] (-2.15,1.25)--(2.15,-0.90);
+  \draw[bxmain,thick] (-2.15,-1.03)--(2.15,0.75);
+  \draw[bxsol,thick] (-1.75,-1.20)--(-1.75,1.40);
+  \draw[bxsol,thick] (1.75,-1.05)--(1.75,0.95);
+  \node[left,font=\scriptsize\bfseries,bxmain] at (A) {$A$};
+  \node[left,font=\scriptsize\bfseries,bxmain] at (C) {$C$};
+  \node[above,font=\scriptsize\bfseries,bxmain] at (0.35,0.12) {$O$};
+  \node[right,font=\scriptsize\bfseries,bxmain] at (D) {$D$};
+  \node[right,font=\scriptsize\bfseries,bxmain] at (B) {$B$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  \khatwa{1. حلّ الجملة:}
+  من $(1)$: $x = 90 - y$. بالتعويض في $(2)$: $(90 - y) - 1{,}5y = 0 \implies 90 = 2{,}5y \implies y = 36$، ومنه $x = 90 - 36 = 54$.\\
+  حلّ الجملة هو الثنائية $(54\,;\,36)$. \pts{1.5}\\
+  \khatwa{2. إيجاد $OA + OB$ و $\dfrac{OA}{OB}$ واستنتاج $OA$ و $OB$:}
+  بما أنّ $O \in [AB]$ فإنّ $OA + OB = AB = 90\,\mathrm{mm}$. \pts{0.25}\\
+  المستقيمان $(AB)$ و $(CD)$ متقاطعان في $O$ و $(AC) \parallel (BD)$، فحسب خاصية طالس: $\dfrac{OA}{OB} = \dfrac{OC}{OD} = \dfrac{66}{44} = 1{,}5$. \pts{0.5}\\
+  ومنه $OA - 1{,}5\,OB = 0$. فالثنائية $(OA\,;\,OB)$ تحقّق الجملة السابقة، ومن السؤال الأوّل: $OA = 54\,\mathrm{mm}$ و $OB = 36\,\mathrm{mm}$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{center}\bfseries\large الجزء الثاني: الوضعية الإدماجية (08 نقاط)\end{center}
+
+\begin{exercice}[8][الدوال والتمثيل: استئجار الكتب]
+يقترح صاحب مكتبة على زبائنه ثلاثة عروض لاستئجار الكتب خلال سنة واحدة:
+\begin{itemize}[nosep]
+  \item \textbf{العرض 1:} دفع $45\,\mathrm{DA}$ لاستئجار كتاب واحد.
+  \item \textbf{العرض 2:} دفع $15\,\mathrm{DA}$ لاستئجار كتاب واحد مع شراء بطاقة انخراط بـ: $600\,\mathrm{DA}$.
+  \item \textbf{العرض 3:} دفع مبلغ جزافي $1350\,\mathrm{DA}$ مهما كان عدد الكتب المستأجرة.
+\end{itemize}
+\begin{questions}
+  \item انقل وأتمم الجدول التالي:
+        \begin{center}
+        \scriptsize\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{5pt}
+        \begin{tabular}{|r|c|c|c|}
+        \hline
+        عدد الكتب المستأجرة خلال سنة & $20$ & & \\\hline
+        المبلغ المدفوع حسب العرض 1 بـ $(\mathrm{DA})$ & & $1260$ & \\\hline
+        المبلغ المدفوع حسب العرض 2 بـ $(\mathrm{DA})$ & & & $1350$ \\\hline
+        المبلغ المدفوع حسب العرض 3 بـ $(\mathrm{DA})$ & $1350$ & & \\\hline
+        \end{tabular}
+        \end{center}
+  \item ليكن $x$ عدد الكتب المستأجرة خلال سنة واحدة.
+        \begin{harfs}
+          \item عبّر بدلالة $x$ عن المبالغ $f(x)$، $g(x)$ و $h(x)$ المدفوعة حسب العروض 1، 2 و 3 على الترتيب.
+          \item مثّل بيانياً الدوال $f$، $g$ و $h$ في المستوي المزوّد بمعلم متعامد ومتجانس (على محور الفواصل كلّ $1\,\mathrm{cm}$ يمثّل $4$ كتب وعلى محور التراتيب كلّ $1\,\mathrm{cm}$ يمثّل $150\,\mathrm{DA}$).
+          \item أوجد بيانياً عدد الكتب المستأجرة خلال سنة حتّى يكون العرض 2 هو الأفضل للزبون من بين العروض الثلاثة.
+        \end{harfs}
+\end{questions}
+\begin{solution}
+  \khatwa{1. إتمام الجدول:}
+  \begin{center}
+  \scriptsize\renewcommand{\arraystretch}{1.16}\setlength{\tabcolsep}{5pt}
+  \begin{tabular}{|r|c|c|c|}
+  \hline
+  \rowcolor{bxmain} \hd{عدد الكتب المستأجرة} & \hd{$20$} & \hd{$28$} & \hd{$50$} \\\hline
+  العرض 1 ($\mathrm{DA}$) & $900$ & $1260$ & $2250$ \\\hline
+  العرض 2 ($\mathrm{DA}$) & $900$ & $1020$ & $1350$ \\\hline
+  العرض 3 ($\mathrm{DA}$) & $1350$ & $1350$ & $1350$ \\\hline
+  \end{tabular}
+  \end{center}
+  إتمام جميع خانات الجدول بالنتائج الصحيحة. \pts{2.0}\\
+  \khatwa{2. أ) التعبير عن الدوال بدلالة $x$:}
+  $f(x) = 45x$؛ \quad $g(x) = 15x + 600$؛ \quad $h(x) = 1350$. \pts{1.0}\\
+  \khatwa{2. ب) التمثيل البياني للدوال $f$، $g$، $h$:}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.58,line cap=round]
+    \draw[bxgrid!60,very thin] (0,0) grid[step=0.5] (8,6);
+    \draw[->,bxgrid!60!black,line width=0.8pt] (0,0)--(8.4,0) node[right,font=\scriptsize]{$x$};
+    \draw[->,bxgrid!60!black,line width=0.8pt] (0,0)--(0,6.4) node[above,font=\scriptsize]{$y$};
+    \foreach \x/\lbl in {1/8, 2/16, 3/24, 4/32, 5/40, 6/48, 7/56} {
+      \draw[bxgrid!60!black] (\x,0)--(\x,-0.12) node[below,font=\tiny]{\lbl};
+    }
+    \foreach \y/\lbl in {1/300, 2/600, 3/900, 4/1200, 5/1500, 6/1800} {
+      \draw[bxgrid!60!black] (0,\y)--(-0.12,\y) node[left,font=\tiny]{\lbl};
+    }
+    \fill[bxmain!10] (2.5,0) rectangle (6.25,4.5);
+    \draw[bxpts,thick] (0,0)--(5.0,6.0) node[above right,font=\tiny\bfseries]{$f(x)=45x$};
+    \draw[bxmain,thick] (0,2)--(7.5,5.0) node[above,font=\tiny\bfseries]{$g(x)=15x+600$};
+    \draw[bxsol,thick] (0,4.5)--(7.8,4.5) node[below right,font=\tiny\bfseries]{$h(x)=1350$};
+    \draw[bxaccent,dashed,thick] (2.5,3)--(2.5,0) node[below,font=\tiny\bfseries,fill=white,inner sep=1pt]{$20$};
+    \draw[bxaccent,dashed,thick] (2.5,3)--(0,3);
+    \draw[bxaccent,dashed,thick] (6.25,4.5)--(6.25,0) node[below,font=\tiny\bfseries,fill=white,inner sep=1pt]{$50$};
+    \fill[bxmain] (2.5,3) circle (2.6pt) (6.25,4.5) circle (2.6pt);
+  \end{tikzpicture}
+  \end{figltr}
+  رسم المعلم وتمثيل الدوال الثلاث باحترام السلم. \pts{2.0}\\
+  \khatwa{2. ج) القراءة البيانية لأفضلية العرض 2:}
+  يقع منحنى $g$ تحت كلّ من $f$ و $h$ من أجل الفواصل المحصورة تماماً بين $20$ و $50$؛ إذن العرض 2 هو الأفضل عندما يكون عدد الكتب المستأجرة $20 < x < 50$ (من $21$ إلى $49$ كتاباً). \pts{1.0}\\
+  انسجام الإجابة ($1{,}0$) وتنظيم وتقديم الورقة ($1{,}0$). \pts{2.0}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

@@ -1,0 +1,99 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[moderne]{bayan-exam}
+\theme[00838F]{0B2545}
+
+\etablissement{..............................}
+\enseignant{أستاذ المادة}
+\anneescolaire{2027/2026}
+\niveau{السنة الثالثة ثانوي — رياضيات}
+\duree{4 ساعات}
+\titre{اختبار الفصل الثاني في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{exercice}[4][كثير حدود في $\mathbb{C}$]
+نعتبر كثير الحدود: $P(z)=z^3-2z^2+4z-8$، حيث $z$ عدد مركب.
+\begin{questions}
+  \item تحقّق أن $P(2)=0$، ثم عيّن العددين الحقيقيين $a$ و $b$ بحيث $P(z)=(z-2)\left(z^2+az+b\right)$.
+  \item حل في $\mathbb{C}$ المعادلة $P(z)=0$.
+  \item في المستوي المركب، $A$ ، $B$ ، $C$ النقط ذات اللواحق $z_A=2$ ، $z_B=2i$ ، $z_C=-2i$. احسب $\dfrac{z_C-z_A}{z_B-z_A}$.
+  \item استنتج طبيعة المثلث $ABC$.
+\end{questions}
+\begin{solution}
+  $P(2)=8-8+8-8=0$ \pts{0.5}؛ بالنشر: $z^3+(a-2)z^2+(b-2a)z-2b$، ومنه $a=0$ و $b=4$. \pts{1}\\
+  $(z-2)\left(z^2+4\right)=0$: الحلول $2$ ، $2i$ ، $-2i$. \pts{1}\\
+  $\dfrac{-2-2i}{-2+2i}=\dfrac{(-2-2i)(-2-2i)}{8}=\dfrac{8i}{8}=i$ \pts{0.75}\\
+  $\left|i\right|=1$ و $\arg i=\dfrac{\pi}{2}$: $AC=AB$ و $\left(\overrightarrow{AB},\overrightarrow{AC}\right)=\dfrac{\pi}{2}$، فالمثلث قائم ومتساوي الساقين في $A$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5][الشكل الأسي والدوران]
+نعتبر العددين المركبين: $z_1=1+i\sqrt3$ و $z_2=1-i$.
+\begin{questions}
+  \item اكتب $z_1$ و $z_2$ على الشكل الأسي.
+  \item استنتج الشكل الأسي للعدد $Z=\dfrac{z_1}{z_2}$.
+  \item اكتب $Z$ على الشكل الجبري.
+  \item استنتج القيمتين المضبوطتين لـ $\cos\dfrac{7\pi}{12}$ و $\sin\dfrac{7\pi}{12}$.
+  \item $r$ الدوران الذي مركزه $O$ وزاويته $\dfrac{\pi}{3}$. عيّن لاحقة النقطة $E'$ صورة النقطة $E$ ذات اللاحقة $z_2$ بالدوران $r$.
+\end{questions}
+\begin{solution}
+  $z_1=2e^{i\frac{\pi}{3}}$ و $z_2=\sqrt2\,e^{-i\frac{\pi}{4}}$ \pts{1}\\
+  $Z=\dfrac{2}{\sqrt2}e^{i\left(\frac{\pi}{3}+\frac{\pi}{4}\right)}=\sqrt2\,e^{i\frac{7\pi}{12}}$ \pts{1}\\
+  $Z=\dfrac{\left(1+i\sqrt3\right)(1+i)}{2}=\dfrac{1-\sqrt3}{2}+i\,\dfrac{1+\sqrt3}{2}$ \pts{1}\\
+  بالمطابقة: $\cos\dfrac{7\pi}{12}=\dfrac{1-\sqrt3}{2\sqrt2}=\dfrac{\sqrt2-\sqrt6}{4}$ و $\sin\dfrac{7\pi}{12}=\dfrac{\sqrt2+\sqrt6}{4}$. \pts{1}\\
+  $z_{E'}=e^{i\frac{\pi}{3}}z_2=\left(\dfrac12+i\dfrac{\sqrt3}{2}\right)(1-i)=\dfrac{1+\sqrt3}{2}+i\,\dfrac{\sqrt3-1}{2}$ \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4][متتالية ولوغاريتم]
+$(u_n)$ المتتالية المعرّفة بـ: $u_0=e^2$ ومن أجل كل عدد طبيعي $n$: $u_{n+1}=\sqrt{e\,u_n}$. نضع $v_n=\ln u_n-1$.
+\begin{questions}
+  \item احسب $u_1$.
+  \item بيّن أن $(v_n)$ متتالية هندسية أساسها $\dfrac12$.
+  \item اكتب $v_n$ ثم $u_n$ بدلالة $n$.
+  \item احسب $\lim\limits_{n\to+\infty}u_n$.
+  \item احسب بدلالة $n$ المجموع $S_n=\ln u_0+\ln u_1+\dots+\ln u_n$.
+\end{questions}
+\begin{solution}
+  $u_1=\sqrt{e\times e^2}=e^{\frac32}$ \pts{0.5}\\
+  $\ln u_{n+1}=\dfrac12\left(1+\ln u_n\right)$، ومنه $v_{n+1}=\dfrac12\ln u_n-\dfrac12=\dfrac12v_n$، و $v_0=1$. \pts{1}\\
+  $v_n=\left(\dfrac12\right)^n$ و $u_n=e^{1+\left(\frac12\right)^n}$ \pts{1}\\
+  $\lim\left(\dfrac12\right)^n=0$، إذن $\lim u_n=e$. \pts{0.5}\\
+  $S_n=\sum_{k=0}^{n}\left(1+v_k\right)=(n+1)+2\left[1-\left(\dfrac12\right)^{n+1}\right]=n+3-\left(\dfrac12\right)^n$ \pts{1}
+\end{solution}
+\end{exercice}
+
+\newpage
+\begin{exercice}[7][دراسة دالة أسية وحساب مساحة]
+$f$ الدالة المعرّفة على $\mathbb{R}$ بـ: $f(x)=(2-x)e^x-2$، و $(C_f)$ منحناها في معلم متعامد ومتجانس.
+\begin{questions}
+  \item احسب $\lim\limits_{x\to-\infty}f(x)$، وفسّر النتيجة بيانياً.
+  \item احسب $\lim\limits_{x\to+\infty}f(x)$.
+  \item بيّن أن $f'(x)=(1-x)e^x$، ثم شكّل جدول تغيرات $f$.
+  \item بيّن أن المعادلة $f(x)=0$ تقبل حلين: $0$ وعدداً $\alpha$ حيث $1{,}59<\alpha<1{,}6$.
+  \item اكتب معادلة المماس $(T)$ للمنحنى $(C_f)$ عند المبدأ.
+  \item بيّن أن الدالة $F(x)=(3-x)e^x-2x$ دالة أصلية للدالة $f$ على $\mathbb{R}$.
+  \item احسب مساحة الحيز المحدد بـ $(C_f)$ ومحور الفواصل والمستقيمين $x=0$ و $x=1$.
+\end{questions}
+\begin{solution}
+  \khatwa{النهاية عند $-\infty$:}
+  $\lim\limits_{x\to-\infty}xe^x=0$ و $\lim\limits_{x\to-\infty}e^x=0$، إذن $\lim f(x)=-2$: المستقيم $y=-2$ مقارب أفقي. \pts{0.75}
+  \khatwa{النهاية عند $+\infty$:}
+  $2-x\to-\infty$ و $e^x\to+\infty$، إذن $\lim f(x)=-\infty$. \pts{0.5}
+  \khatwa{التغيرات:}
+  $f'(x)=-e^x+(2-x)e^x=(1-x)e^x$؛ $f$ متزايدة على $]-\infty;1]$ ومتناقصة على $[1;+\infty[$، و $f(1)=e-2\approx0{,}72$. \pts{1.5}
+  \khatwa{الحلان:}
+  $f(0)=0$. على $[1;+\infty[$: $f$ مستمرة ومتناقصة تماماً، $f(1{,}59)\approx0{,}010>0$ و $f(1{,}6)\approx-0{,}019<0$ \pts{0.75}؛ وعلى $]-\infty;1]$ تنعدم مرة واحدة فقط (متزايدة تماماً)، عند $0$. \pts{0.5}
+  \khatwa{المماس:}
+  $f(0)=0$ و $f'(0)=1$، إذن $(T):\ y=x$. \pts{1}
+  \khatwa{الدالة الأصلية:}
+  $F'(x)=-e^x+(3-x)e^x-2=(2-x)e^x-2=f(x)$ \pts{1}
+  \khatwa{المساحة:}
+  $f\ge0$ على $[0;1]$ (متزايدة و $f(0)=0$)، إذن $\mathcal{A}=F(1)-F(0)=(2e-2)-3=2e-5\approx0{,}44\ \mathrm{u.a}$ \pts{1}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

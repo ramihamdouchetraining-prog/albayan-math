@@ -1,0 +1,175 @@
+% مكتبة البيان للمواضيع — سلسلة تمارين — صرّف بـ XeLaTeX
+% لإظهار عناصر الحل والتنبيهات: صرّف الملف corrige.tex
+\documentclass[serie,couleur]{bayan-exam}
+\theme[FF7043]{00695C}
+
+\etablissement{ثانوية ....................................}
+\enseignant{الأستاذ ..............................}
+\anneescolaire{2026/2025}
+\niveau{2 علوم تجريبية / رياضيات / تقني رياضي}
+\axe{المرجح في المستوي وتطبيقاته}
+\titre{سلسلة التمارين رقم 2: المرجح في المستوي}
+
+\begin{document}
+\entete
+
+\begin{encadre}
+\textbf{سلّم التدرج البيداغوجي للسلسلة:}
+$\bigstar$ المستوى 1: شروط الوجود والإنشاء الشعاعي للمرجح \quad
+$\bigstar\bigstar$ المستوى 2: الخاصية التجميعية واستقامية النقط \\
+$\bigstar\bigstar\bigstar$ المستوى 3: الاختزال الشعاعي والإحداثيات التحليلية \quad
+$\bigstar\bigstar\bigstar\bigstar$ المستوى 4: مجموعات النقط والمصائد الهندسية
+\end{encadre}
+
+%% =================================================================== المستوى 1
+\begin{exercice}[][$\bigstar$ المستوى 1: شروط الوجود والإنشاء الشعاعي]
+$A$ و $B$ نقطتان متمايزتان من المستوي حيث $AB = 6\,\text{cm}$.
+\begin{questions}
+  \item هل يوجد مرجح للنقطتين المثقلتين $(A; 3)$ و $(B; -3)$؟ علل.
+  \item أنشئ النقطة $G_1$ مرجح الجملة $\{(A; 1), (B; 2)\}$.
+  \item بيّن أن النقطة $G_2$ مرجح الجملة $\{(A; 3), (B; -1)\}$ تحقق $\vect{AG_2} = -\frac{1}{2}\vect{AB}$، ثم أنشئها.
+  \item لتكن النقطة $C$ بحيث يكون المثلث $ABC$ كيفياً. أنشئ النقطة $G$ مرجح الجملة $\{(A; 1), (B; 2), (C; 1)\}$.
+\end{questions}
+\begin{solution}
+  \tadhkir{يقبل النظام المثقل $\{(A; \alpha), (B; \beta)\}$ مرجحاً وحيداً $G$ إذا وفقط إذا كان $\alpha + \beta \neq 0$.}
+  \khatwa{1) شرط وجود المرجح:}
+  مجموع المعاملات: $3 + (-3) = 0$. إذن لا وجود لمرجح لهذه الجملة. \pts{0.5}
+
+  \khatwa{2) إنشاء النقطة $G_1$:}
+  $\vect{AG_1} = \frac{2}{1+2}\vect{AB} = \frac{2}{3}\vect{AB}$.
+  بما أن $AB = 6\,\text{cm}$ فإن $AG_1 = \frac{2}{3} \times 6 = 4\,\text{cm}$ وتكون $G_1 \in [AB]$. \pts{0.5}
+
+  \khatwa{3) النقطة $G_2$:}
+  $\vect{AG_2} = \frac{-1}{3 - 1}\vect{AB} = -\frac{1}{2}\vect{AB}$.
+  النقطة $G_2$ تقع في الجهة المعاكسة للشعاع $\vect{AB}$ على بعد $3\,\text{cm}$ من $A$. \pts{0.5}
+
+  \khatwa{4) إنشاء النقطة $G$ لثلاث نقط:}
+  مجموع المعاملات $1+2+1=4 \neq 0$. بالخاصية التجميعية: مرجح $\{(A; 1), (C; 1)\}$ هو $I$ منتصف $[AC]$ بوزن $2$.
+  إذن $G$ هو مرجح $\{(I; 2), (B; 2)\}$، أي $G$ هو منتصف القطعة $[IB]$. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+%% =================================================================== المستوى 2
+\begin{exercice}[][$\bigstar\bigstar$ المستوى 2: الخاصية التجميعية واستقامية النقط]
+$ABC$ مثلث. لتكن $I$ منتصف القطعة $[AB]$، و $J$ النقطة المعرفة بـ: $\vect{AJ} = \frac{2}{3}\vect{AC}$،
+و $K$ النقطة المعرفة بـ: $\vect{KB} + 2\vect{KC} = \vec{0}$.
+\begin{questions}
+  \item عبّر عن كل من النقط $I, J, K$ كمرجح لنقطتين يطلب تعيين معامليها.
+  \item نعتبر النقطة $G$ مرجح الجملة المثقلة $\{(A; 1), (B; 1), (C; 2)\}$. بيّن أن $G \in (IC)$ و $G \in (AK)$.
+  \item ماذا تستنتج بالنسبة إلى المستقيمين $(IC)$ و $(AK)$؟
+  \item بيّن أن النقط $B, G, J$ على استقامة واحدة.
+\end{questions}
+\begin{solution}
+  \tadhkir{الخاصية التجميعية: لا يتغير مرجح عدة نقط إذا عوّضنا بعضاً منها بمرجحها الجزئي مثقلاً بمجموع معاملاتها.}
+  \khatwa{1) التعبير بالمرجح:}
+  \begin{itemize}[leftmargin=*]
+    \item $I$ منتصف $[AB] \implies I$ مرجح $\{(A; 1), (B; 1)\}$.
+    \item $\vect{AJ} = \frac{2}{3}\vect{AC} \iff 3\vect{AJ} = 2\vect{AJ} + 2\vect{JC} \iff \vect{JA} + 2\vect{JC} = \vec{0} \implies J$ مرجح $\{(A; 1), (C; 2)\}$.
+    \item $\vect{KB} + 2\vect{KC} = \vec{0} \implies K$ مرجح $\{(B; 1), (C; 2)\}$.
+  \end{itemize} \pts{1.0}
+
+  \khatwa{2) انتماء النقطة $G$ للمستقيمات:}
+  بالتجميع: $G$ مرجح $\{(I; 2), (C; 2)\}$، إذن $G$ هو منتصف $[IC]$، وبالتالي $G \in (IC)$.
+  وكذلك $G$ مرجح $\{(A; 1), (K; 3)\}$، إذن $\vect{AG} = \frac{3}{4}\vect{AK}$، وبالتالي $G \in (AK)$. \pts{1.0}
+
+  \khatwa{3) الاستنتاج:}
+  المستقيمان $(IC)$ و $(AK)$ يتقاطعان في النقطة $G$. \pts{0.5}
+
+  \khatwa{4) استقامية $B, G, J$:}
+  بالخاصية التجميعية على النقطتين $A$ و $C$: نعوضهما بمرجحهما $J(3)$.
+  فيصبح $G$ مرجح $\{(B; 1), (J; 3)\}$.
+  ومنه: $\vect{BG} = \frac{3}{4}\vect{BJ}$، وهذا يثبت أن النقط $B, G, J$ على استقامة واحدة، والمستقيمات الثلاثة تتقاطع في $G$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+%% =================================================================== المستوى 3
+\begin{exercice}[][$\bigstar\bigstar\bigstar$ المستوى 3: الاختزال الشعاعي والحساب التحليلي]
+في المستوي المنسوب إلى معلم متعامد ومتجانس $(O; \vec{i}, \vec{j})$، نعتبر النقط: $A(2; 3)$ ، $B(-1; 1)$ ، $C(4; -2)$.
+\begin{questions}
+  \item احسب إحداثيات النقطة $G$ مرجح الجملة $\{(A; 2), (B; 1), (C; 1)\}$.
+  \item من أجل كل نقطة $M$ من المستوي، اختزل المجموع الشعاعي: $\vect{V} = 2\vect{MA} + \vect{MB} + \vect{MC}$.
+  \item احسب الطولين $GA$ و $GB$.
+  \item عيّن إحداثيات النقطة $D$ بحيث يكون $A$ مرجح الجملة $\{(B; 2), (C; -1), (D; 1)\}$.
+\end{questions}
+\begin{solution}
+  \khatwa{1) إحداثيات المرجح $G$:}
+  مجموع المعاملات $\sum \alpha_i = 2 + 1 + 1 = 4$.
+  $x_G = \frac{2(2) + 1(-1) + 1(4)}{4} = \frac{4 - 1 + 4}{4} = \frac{7}{4}$. \pts{0.5}\\
+  $y_G = \frac{2(3) + 1(1) + 1(-2)}{4} = \frac{6 + 1 - 2}{4} = \frac{5}{4}$.
+  إذن: $G\left(\frac{7}{4}; \frac{5}{4}\right)$. \pts{0.5}
+
+  \khatwa{2) الاختزال الشعاعي:}
+  بإدخال النقطة $G$ بعلاقة شال:
+  $\vect{V} = 2(\vect{MG} + \vect{GA}) + (\vect{MG} + \vect{GB}) + (\vect{MG} + \vect{GC}) = 4\vect{MG} + \underbrace{(2\vect{GA} + \vect{GB} + \vect{GC})}_{=\vec{0}} = 4\vect{MG}$. \pts{0.5}
+
+  \khatwa{3) حساب الأطوال:}
+  $\vect{GA}\left(2 - \frac{7}{4}; 3 - \frac{5}{4}\right) = \vect{GA}\left(\frac{1}{4}; \frac{7}{4}\right) \implies GA = \sqrt{\frac{1}{16} + \frac{49}{16}} = \frac{\sqrt{50}}{4} = \frac{5\sqrt{2}}{4}$. \pts{0.5}\\
+  $\vect{GB}\left(-1 - \frac{7}{4}; 1 - \frac{5}{4}\right) = \vect{GB}\left(-\frac{11}{4}; -\frac{1}{4}\right) \implies GB = \sqrt{\frac{121}{16} + \frac{1}{16}} = \frac{\sqrt{122}}{4}$. \pts{0.5}
+
+  \khatwa{4) إحداثيات النقطة $D$:}
+  $A$ مرجح الجملة معناه: $2\vect{AB} - \vect{AC} + \vect{AD} = \vec{0} \iff \vect{AD} = -2\vect{AB} + \vect{AC}$.
+  $\vect{AB}(-3; -2)$ و $\vect{AC}(2; -5)$.
+  إذن: $\vect{AD} = -2(-3; -2) + (2; -5) = (6+2; 4-5) = (8; -1)$.
+  ومنه: $x_D - 2 = 8 \implies x_D = 10$ ، $y_D - 3 = -1 \implies y_D = 2$. النقطة هي $D(10; 2)$. \pts{0.5}
+  \tahaqquq{التحقق السريع: $2\vect{AB} - \vect{AC} + \vect{AD} = 2(-3;-2) - (2;-5) + (8;-1) = (-6-2+8; -4+5-1) = (0; 0) = \vec{0}$.}
+\end{solution}
+\end{exercice}
+
+%% =================================================================== المستوى 4
+\begin{exercice}[][$\bigstar\bigstar\bigstar\bigstar$ المستوى 4: مجموعات النقط في المستوي]
+$ABC$ مثلث متقايس الأضلاع طول ضلعه $4\,\text{cm}$. لتكن $I$ منتصف $[BC]$ و $G$ مركز ثقل المثلث.
+عيّن وأنشئ المحل الهندسي للنقطة $M$ في كل حالة من الحالات التالية:
+\begin{questions}
+  \item $(\Gamma_1)$ مجموعة النقط $M$ بحيث: $\|\vect{MA} + \vect{MB} + \vect{MC}\| = 6$.
+  \item $(\Gamma_2)$ مجموعة النقط $M$ بحيث: $\|\vect{MA} + \vect{MB} + \vect{MC}\| = 3\|\vect{MB} + \vect{MC}\|$.
+  \item $(\Gamma_3)$ مجموعة النقط $M$ بحيث: $\|\vect{MA} + \vect{MB} + \vect{MC}\| = \|\vect{MA} - 2\vect{MB} + \vect{MC}\|$.
+\end{questions}
+\begin{solution}
+  \fakh{في الحالة 3، مجموع المعاملات $1 - 2 + 1 = 0$، وبالتالي الشعاع مستقل تماماً عن النقطة $M$ وهو شعاع ثابت!}
+  \khatwa{1) المجموعة $(\Gamma_1)$:}
+  لدينا $\vect{MA} + \vect{MB} + \vect{MC} = 3\vect{MG}$.
+  $\|\vect{MA} + \vect{MB} + \vect{MC}\| = 6 \iff \|3\vect{MG}\| = 6 \iff 3 MG = 6 \iff MG = 2$.
+  إذن $(\Gamma_1)$ هي الدائرة التي مركزها $G$ ونصف قطرها $R = 2\,\text{cm}$. \pts{1.0}
+
+  \khatwa{2) المجموعة $(\Gamma_2)$:}
+  $\vect{MB} + \vect{MC} = 2\vect{MI}$ لأن $I$ منتصف $[BC]$.
+  $\|3\vect{MG}\| = 3\|2\vect{MI}\| \iff 3 MG = 6 MI \iff MG = 2 MI$.
+  $(\Gamma_2)$ هي دائرة أبولونيوس التي تقبل قطراً طرفاه النقطتان اللتان تقسمان القطعة المستقيمة $[GI]$ بنسبة $2$ داخلياً وخارجياً. \pts{1.0}
+
+  \khatwa{3) المجموعة $(\Gamma_3)$:}
+  الشعاع الثاني: $\vect{MA} - 2\vect{MB} + \vect{MC} = \vect{MA} - 2(\vect{MA} + \vect{AB}) + (\vect{MA} + \vect{AC}) = \vect{AC} - 2\vect{AB} = \vec{U}$ (شعاع ثابت مستقل عن $M$).
+  إذن الشرط يكافئ: $3 MG = \|\vec{U}\| \iff MG = \frac{1}{3}\|\vec{U}\|$.
+  إذن $(\Gamma_3)$ هي دائرة مركزها $G$ ونصف قطرها ثابت $R = \frac{1}{3}\|\vect{AC} - 2\vect{AB}\|$. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+%% =================================================================== المستوى 4 (تطبيق هندسي)
+\begin{exercice}[][$\bigstar\bigstar\bigstar\bigstar$ المستوى 4: المسائل التركيبية والمجموعات الدائرية]
+$ABC$ مثلث قائم في $A$ حيث $AB = 3\,\text{cm}$ و $AC = 4\,\text{cm}$. لتكن $H$ النقطة المعرفة بـ: $2\vect{HA} + \vect{HB} = \vec{0}$.
+\begin{questions}
+  \item بيّن أن النقطة $H$ تقع على القطعة $[AB]$ واحسب المسافة $AH$.
+  \item لتكن $(\mathcal{D})$ مجموعة النقط $M$ التي تحقق: $\|2\vect{MA} + \vect{MB}\| = 3\|\vect{MA} - \vect{MB}\|$.
+        عيّن طبيعة المجموعة $(\mathcal{D})$ ونصف قطرها.
+  \item هل النقطة $C$ تنتمي إلى المجموعة $(\mathcal{D})$؟ برّر إجابتك بحساب المسافات.
+\end{questions}
+\begin{solution}
+  \limadha{استعمال المرجح يختزل المجموع الشعاعي $2\vect{MA} + \vect{MB}$ إلى شعاع واحد $3\vect{MH}$، بينما الفرق $\vect{MA} - \vect{MB}$ يعطي الشعاع الثابت $\vect{BA}$.}
+  \khatwa{1) موقع النقطة $H$ والمسافة $AH$:}
+  $2\vect{HA} + \vect{HB} = \vec{0} \iff \vect{AH} = \frac{1}{3}\vect{AB}$.
+  إذن $H \in [AB]$ و $AH = \frac{1}{3} \times 3 = 1\,\text{cm}$. \pts{0.5}
+
+  \khatwa{2) طبيعة المجموعة $(\mathcal{D})$:}
+  الطرف الأول: $2\vect{MA} + \vect{MB} = 3\vect{MH}$ لأن $H$ مرجح $\{(A; 2), (B; 1)\}$.
+  الطرف الثاني: $\vect{MA} - \vect{MB} = \vect{BA}$.
+  إذن: $\|3\vect{MH}\| = 3\|\vect{BA}\| \iff 3 MH = 3 BA \iff MH = BA = 3\,\text{cm}$.
+  إذن المجموعة $(\mathcal{D})$ هي الدائرة التي مركزها $H$ ونصف قطرها $R = 3\,\text{cm}$. \pts{1.0}
+
+  \khatwa{3) فحص انتماء $C$:}
+  المثلث $ABC$ قائم في $A$، وبما أن $H \in [AB]$ فإن المثلث $AHC$ قائم في $A$.
+  بحساب مبرهنة فيثاغورس: $CH^2 = AH^2 + AC^2 = 1^2 + 4^2 = 1 + 16 = 17 \implies CH = \sqrt{17}\,\text{cm} \approx 4.12 \neq 3$.
+  إذن النقطة $C$ لا تنتمي إلى الدائرة $(\mathcal{D})$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

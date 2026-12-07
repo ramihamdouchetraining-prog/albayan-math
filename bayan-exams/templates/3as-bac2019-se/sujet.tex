@@ -1,0 +1,219 @@
+% =====================================================================
+% مكتبة البيان للمواضيع — أرشيف الشهادات
+% بكالوريا 2019، شعبة علوم تجريبية: نص الموضوع الرسمي (الديوان الوطني للامتحانات والمسابقات)
+% مرقوناً بـ LaTeX، مع حل مفصّل وسلّم تنقيط من إعداد البيان (ليس التصحيح الرسمي).
+% صرّف بـ XeLaTeX. الحل: صرّف corrige.tex
+% =====================================================================
+\documentclass[bac]{bayan-exam}
+
+\session{2019}
+\niveau{علوم تجريبية}
+\duree{03 سا و30 د}
+\titre{اختبار في مادة: الرياضيات}
+
+% ترويسة الموضوع الرسمي (بدل ترويسة «البكالوريا التجريبية» في الصنف)
+\makeatletter
+\def\bx@entete@bac{%
+  {\centering\large\bfseries\bx@republique\par\bx@ministere\par الديوان الوطني للامتحانات والمسابقات\par}\vspace{3pt}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries امتحان بكالوريا التعليم الثانوي}{\bfseries الدورة: \bx@session}
+  \bx@bacline{\bfseries الشعبة: \bx@niveau}{}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries\bx@titre}{\bfseries\bx@lblduree: \bx@duree}
+  \hrule height 1.2pt\vspace{3pt}
+  {\centering\small نص الموضوع الرسمي مرقوناً%
+    \ifbx@sol\ — \textbf{الحل وسلّم التنقيط من إعداد منصة البيان، وليسا التصحيح الرسمي}\fi\par}
+  \vspace{4pt}
+  {\centering\bfseries على المترشح أن يختار أحد الموضوعين الآتيين:\par}\vspace{4pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\bx@titre\ / الشعبة: \bx@niveau\ / بكالوريا \bx@session\fi}
+\makeatother
+
+\begin{document}
+\entete
+
+%% =================================================================== الموضوع الأول
+\sujetbac{الأول}
+
+\begin{exercice}[4]
+$(u_n)$ المتتالية العددية المعرفة بـ: $u_0=13$ ومن أجل كل عدد طبيعي $n$ ، $u_{n+1}=\dfrac15u_n+\dfrac45$.
+\begin{questions}
+  \item أ) برهن بالتراجع أنه: من أجل كل عدد طبيعي $n$ ، $u_n>1$. \quad ب) أدرس اتجاه تغير المتتالية $(u_n)$ واستنتج أنها متقاربة.
+  \item $(v_n)$ المتتالية العددية المعرفة على $\N$ بـ: $v_n=\ln\left(u_n-1\right)$. أثبت أنّ $(v_n)$ متتالية حسابية يطلب تعيين أساسها وحدها الأول.
+  \item اكتب $v_n$ بدلالة $n$ ثم بين أنه: من أجل كل عدد طبيعي $n$ ، $u_n=1+\dfrac{12}{5^n}$ واحسب عندئذ $\lim\limits_{n\to+\infty}u_n$.
+  \item بيّن أنّه: من أجل كل عدد طبيعي $n$ ، $\left(u_0-1\right)\left(u_1-1\right)\times\dots\times\left(u_n-1\right)=\left(\dfrac{12}{5^{\frac n2}}\right)^{n+1}$.
+\end{questions}
+\begin{solution}
+  $u_0=13>1$ ؛ إذا كان $u_n>1$ فإن $u_{n+1}>\frac15+\frac45=1$. \pts{0.5}
+  $u_{n+1}-u_n=\dfrac45\left(1-u_n\right)<0$: متناقصة ومحدودة من الأسفل بـ $1$ فهي متقاربة. \pts{0.75}
+  $u_{n+1}-1=\dfrac15\left(u_n-1\right)$ ومنه $v_{n+1}=v_n-\ln5$: حسابية أساسها $-\ln5$ وحدها الأول $v_0=\ln12$. \pts{1}
+  $v_n=\ln12-n\ln5$ ، $u_n=1+\e^{v_n}=1+\dfrac{12}{5^n}$ و $\lim u_n=1$. \pts{1}
+  $\prod\limits_{k=0}^{n}\dfrac{12}{5^k}=\dfrac{12^{n+1}}{5^{\frac{n(n+1)}2}}=\left(\dfrac{12}{5^{\frac n2}}\right)^{n+1}$ \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+يحتوي كيس على خمس كريات حمراء منها أربع كريات تحمل الرقم $1$ وكرية واحدة تحمل الرقم $2$ وسبع كريات خضراء منها أربع كريات تحمل الرقم $2$ وثلاث كريات تحمل الرقم $1$ (كل الكريات متماثلة لا نفرق بينها عند اللمس). نسحب عشوائياً كريتين من الكيس في آن واحد ونعتبر الحادثتين $A$ و $B$ حيث: $A$: «سحب كريتين من نفس اللون» ، $B$: «سحب كريتين تحملان نفس الرقم».
+\begin{questions}
+  \item بيّن أنّ احتمال الحادثة $A$ هو $P(A)=\dfrac{31}{66}$ واحسب احتمال الحادثة $B$.
+  \item علماً أنّ الكريتين المسحوبتين من نفس اللون، ما احتمال أن تحملا نفس الرقم؟
+  \item ليكن $X$ المتغير العشوائي الذي يرفق بكل عملية سحب عدد الكريات الحمراء المتبقية في الكيس. عرّف قانون الاحتمال للمتغير العشوائي $X$ واحسب أمله الرياضياتي $E(X)$.
+\end{questions}
+\begin{solution}
+  $\binom{12}2=66$ ؛ $P(A)=\dfrac{\binom52+\binom72}{66}=\dfrac{10+21}{66}=\dfrac{31}{66}$ \pts{0.75}
+  الرقم $1$ على $7$ كريات و $2$ على $5$: $P(B)=\dfrac{\binom72+\binom52}{66}=\dfrac{31}{66}$ \pts{0.75}
+  نفس اللون ونفس الرقم: $\binom42+\binom42+\binom32=15$ ، ومنه $P_A(B)=\dfrac{15}{31}$ \pts{1}
+  $P(X=5)=\dfrac{\binom72}{66}=\dfrac{21}{66}$ ، $P(X=4)=\dfrac{5\times7}{66}=\dfrac{35}{66}$ ، $P(X=3)=\dfrac{10}{66}$ ؛ $E(X)=\dfrac{105+140+30}{66}=\dfrac{25}6$ \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5]
+\textbf{I.} حل في مجموعة الأعداد المركبة $\C$ المعادلة ذات المجهول $z$ التالية: $(z-\im)\left(z^2-4z+5\right)=0$.\par
+\textbf{II.} نعتبر في المستوي المركب المنسوب إلى المعلم المتعامد والمتجانس $\repereortho$ ، النقط $A$ ، $B$ و $C$ التي لاحقاتها $\im$ ، $2-\im$ و $2+\im$ على الترتيب.
+\begin{questions}
+  \item اكتب العدد المركب $\dfrac{z_C-z_A}{z_C-z_B}$ على الشكل الأسي، ثم استنتج طبيعة المثلث $ABC$.
+  \item من أجل كل عدد مركب $z$ يختلف عن $2+\im$ نضع: $f(z)=\dfrac{\im z-1-2\im}{2z-4-2\im}$.\par
+        أ) عين المجموعة $(E)$ للنقط $M$ من المستوي ذات اللاحقة $z$ التي تحقق: $\left|f(z)\right|=\dfrac12$. \quad ب) بيّن أن العدد $\left[f(\im)\right]^{1440}$ حقيقي موجب.
+  \item نعتبر الدوران $r$ الذي مركزه $C$ و زاويته $\dfrac\pi2$.\par
+        أ) عيّن لاحقة $D$ صورة $B$ بالدوران $r$ وبيّن أنّ النقط $D$ ، $A$ و $C$ في استقامية.\par
+        ب) استنتج أنّ $D$ هي صورة النقطة $A$ بتحويل نقطي بسيط يطلب تحديد طبيعته وعناصره.
+\end{questions}
+\begin{solution}
+  $z=\im$ أو $z^2-4z+5=0$ ، $\Delta=-4$: $z=2\pm\im$. \pts{0.75}
+  $\dfrac{z_C-z_A}{z_C-z_B}=\dfrac2{2\im}=-\im=\e^{-\im\frac\pi2}$: $CA=CB$ و $\left(\overrightarrow{CB},\overrightarrow{CA}\right)=-\frac\pi2$: $ABC$ قائم ومتساوي الساقين في $C$. \pts{1}
+  $f(z)=\dfrac{\im\left(z-z_B\right)}{2\left(z-z_C\right)}$ ، ومنه $|f(z)|=\dfrac12\iff MB=MC$: $(E)$ محور القطعة $[BC]$ ، أي محور الفواصل. \pts{1}
+  $f(\im)=\dfrac\im2\times\dfrac{-2+2\im}{-2}=\dfrac{1+\im}2=\dfrac{\sqrt2}2\e^{\im\frac\pi4}$ ، و $\left[f(\im)\right]^{1440}=\left(\dfrac{\sqrt2}2\right)^{1440}\e^{\im360\pi}=\dfrac1{2^{720}}>0$ \pts{0.75}
+  $z_D-z_C=\im\left(z_B-z_C\right)=\im(-2\im)=2$: $z_D=4+\im$ ؛ النقط $A(0;1)$ ، $C(2;1)$ ، $D(4;1)$ على المستقيم $y=1$. \pts{1}
+  $z_C=\dfrac{z_A+z_D}2$: $D$ صورة $A$ بالتناظر المركزي الذي مركزه $C$ (أو بالانسحاب الذي شعاعه لاحقته $4$). \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+$f$ الدالة العددية المعرفة على $]0;2[\cup]2;+\infty[$ بـ: $f(x)=\dfrac1{x-2}+\ln x$ ، و $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد والمتجانس $\repere$.
+\begin{questions}
+  \item أ) احسب $\lim\limits_{x\to0}f(x)$ ، $\lim\limits_{\substack{x\to2\\x<2}}f(x)$ و $\lim\limits_{\substack{x\to2\\x>2}}f(x)$ ثم فسّر النتائج بيانيا. \quad ب) احسب $\lim\limits_{x\to+\infty}f(x)$.
+  \item ادرس اتجاه تغيّر الدّالة $f$ على $]0;2[\cup]2;+\infty[$ وشكّل جدول تغيُّراتها.
+  \item نسمي $(\Gamma)$ المنحنى البياني للدّالة اللّوغاريتمية النّيبيرية «$\ln$» في المعلم السابق.\par
+        أ) احسب $\lim\limits_{x\to+\infty}\left(f(x)-\ln x\right)$ ثم فسّر النّتيجة بيانياً. \quad ب) ادرس وضعية المنحنى $(C_f)$ بالنّسبة إلى المنحنى $(\Gamma)$.
+  \item ارسم بعناية المنحنى $(\Gamma)$ ثمَّ المنحنى $(C_f)$.
+  \item $H$ الدّالة المعرفة على المجال $[3;+\infty[$ بـ: $H(x)=\displaystyle\int_3^x\ln(t)\,dt$ حيث $t$ متغيّر حقيقي موجب تماما.\par
+        أ) باستعمال المكاملة بالتّجزئة، عيّن عبارة $H(x)$ بدلالة $x$.\par
+        ب) احسب $\mathcal A$ مساحة الحيّز المستوي المحدَّد بالمنحنى $(C_f)$ وحامل محور الفواصل والمستقيمين ذوي المعادلتين: $x=3$ و $x=4$.
+  \item $g$ الدّالة المعرّفة على $]-\infty;-1[\cup]-1;0[$ بـ: $g(x)=f(-2x)$. دون حساب عبارة $g(x)$ حدّد اتجاه تغيّر الدالة $g$ على مجموعة تعريفها.
+\end{questions}
+\begin{solution}
+  $\lim\limits_{0^+}f=-\infty$ ، $\lim\limits_{2^-}f=-\infty$ ، $\lim\limits_{2^+}f=+\infty$: المستقيمان $x=0$ و $x=2$ مقاربان عموديان ؛ $\lim\limits_{+\infty}f=+\infty$. \pts{1}
+  $f'(x)=-\dfrac1{(x-2)^2}+\dfrac1x=\dfrac{(x-1)(x-4)}{x(x-2)^2}$: $f$ متزايدة على $]0;1]$ و $[4;+\infty[$ ، متناقصة على $[1;2[$ و $]2;4]$ ؛ $f(1)=-1$ ، $f(4)=\frac12+\ln4\approx1{,}89$. \pts{1.25}
+  $f(x)-\ln x=\dfrac1{x-2}\xrightarrow[x\to+\infty]{}0$: $(C_f)$ و $(\Gamma)$ متقاربان عند $+\infty$. \pts{0.5}
+  $(C_f)$ تحت $(\Gamma)$ على $]0;2[$ وفوقه على $]2;+\infty[$. \pts{0.5}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.55]
+    \bxrepere{-1}{8}{-6}{6}
+    \draw[thick,dashed] (2,-6)--(2,6);
+    \draw[thick,dotted,bxaccent,domain=0.05:8,samples=80] plot (\x,{max(-6,ln(\x))}) node[above,font=\scriptsize]{$(\Gamma)$};
+    \draw[bx curve,domain=0.05:1.84,samples=100] plot (\x,{max(-6,1/(\x-2)+ln(\x))});
+    \draw[bx curve,domain=2.17:8,samples=100] plot (\x,{min(6,1/(\x-2)+ln(\x))});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1}
+  $u=\ln t$ ، $v'=1$: $H(x)=\left[t\ln t\right]_3^x-\displaystyle\int_3^x dt=x\ln x-x-3\ln3+3$ \pts{1}
+  $f>0$ على $[3;4]$ ($f\ge f(4)>0$): $\mathcal A=\left[\ln(x-2)\right]_3^4+H(4)=\ln2+4\ln4-1-3\ln3=9\ln2-3\ln3-1\approx1{,}94$ وحدة مساحة. \pts{1}
+  $g'(x)=-2f'(-2x)$: $g$ متناقصة على $]-\infty;-2]$ ، متزايدة على $[-2;-1[$ و $\left]-1;-\frac12\right]$ ، متناقصة على $\left[-\frac12;0\right[$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\finsujetbac{الأول}
+
+%% =================================================================== الموضوع الثاني
+\sujetbac{الثاني}
+
+\begin{exercice}[4]
+يحتوي صندوق على $10$ كريات لا نفرق بينها عند اللّمس منها كريتان تحملان الرقم $0$ وثلاث تحمل الرقم $1$ والكريات الأخرى تحمل الرقم $2$. نسحب عشوائياً وفي آنٍ واحدٍ ثلاث كريات من الصندوق.
+ليكن $X$ المتغيّر العشوائي الذي يرفق بكل سحب، جداء الأرقام المسجّلة على الكريات المسحوبة.
+\begin{questions}
+  \item عرّف قانون الاحتمال للمتغير العشوائي $X$ ثم احسب أمله الرياضياتي $E(X)$.
+  \item بيّن أنّ احتمال الحصول على ثلاث كريات كل منها تحمل رقماً زوجياً هو $\dfrac7{24}$.
+  \item نسحب الآن من الصندوق كريتين على التوالي دون إرجاع. ما احتمال الحصول على كريتين تحملان رقمين مجموعهما فردي علماً أن جداءهما زوجي؟
+\end{questions}
+\begin{solution}
+  $\binom{10}3=120$ ؛ $X=0$ إذا سُحبت كرية $0$ على الأقل: $P(X=0)=1-\dfrac{\binom83}{120}=\dfrac{64}{120}$ ؛
+  ودون الصفر الجداء $2^k$ ($k$ عدد الكريات $2$): $P(X=1)=\dfrac1{120}$ ، $P(X=2)=\dfrac{15}{120}$ ، $P(X=4)=\dfrac{30}{120}$ ، $P(X=8)=\dfrac{10}{120}$ \pts{1.5}
+  $E(X)=\dfrac{1+30+120+80}{120}=\dfrac{231}{120}=\dfrac{77}{40}$ \pts{0.5}
+  الأرقام الزوجية ($0$ و $2$) على $7$ كريات: $\dfrac{\binom73}{120}=\dfrac{35}{120}=\dfrac7{24}$ \pts{0.75}
+  الجداء زوجي إذا كانت إحدى الكريتين زوجية الرقم: $1-\dfrac{3\times2}{10\times9}=\dfrac{84}{90}$ ؛ المجموع فردي: رقم فردي ورقم زوجي: $\dfrac{2\times3\times7}{90}=\dfrac{42}{90}$ ، وهو يقتضي جداءً زوجياً؛
+  الاحتمال المطلوب $\dfrac{42}{84}=\dfrac12$. \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+$f$ الدّالة المعرّفة على المجال $[4;7[$ بـ: $f(x)=\sqrt{x+2}+4$.
+\begin{questions}
+  \item أ) بيّن أنّ الدالة $f$ متزايدة تماماً على المجال $[4;7[$. \quad ب) استنتج أنّه: من أجل كل عدد حقيقي $x$ من المجال $[4;7[$ فإنّ $f(x)\in[4;7[$.
+  \item برهن أنّه: من أجل كل عدد حقيقي $x$ من المجال $[4;7[$ فإنّ $f(x)-x=\dfrac{-x^2+9x-14}{x-4+\sqrt{x+2}}$ ، ثم استنتج أنّه: من أجل كل عدد حقيقي $x$ من المجال $[4;7[$ فإنّ $f(x)-x>0$.
+  \item $(u_n)$ المتتالية العددية المعرّفة بـ: $u_0=4$ ومن أجل كلّ عدد طبيعي $n$ ، $u_{n+1}=f\left(u_n\right)$.\par
+        أ) برهن بالتّراجع أنّه: من أجل كل عدد طبيعي $n$ ، $4\le u_n<7$. \quad ب) استنتج اتجاه تغيّر المتتالية $(u_n)$ ثمّ بيّن أنّها متقاربة.
+  \item أ) بيّن أنّه: من أجل كلّ عدد طبيعي $n$ ، $7-u_{n+1}<\dfrac14\left(7-u_n\right)$.\par
+        ب) استنتج أنّه: من أجل كلّ عدد طبيعي $n$ ، $0<7-u_n<3\left(\dfrac14\right)^n$ ، ثمّ احسب نهاية المتتالية $(u_n)$.
+\end{questions}
+\begin{solution}
+  $f'(x)=\dfrac1{2\sqrt{x+2}}>0$ ؛ $f(4)=4+\sqrt6\ge4$ و $f(7)=7$: $f\left([4;7[\right)=[4+\sqrt6;7[\subset[4;7[$. \pts{0.75}
+  بالضرب في المرافق: $\sqrt{x+2}-(x-4)=\dfrac{(x+2)-(x-4)^2}{\sqrt{x+2}+x-4}=\dfrac{-x^2+9x-14}{x-4+\sqrt{x+2}}$ ؛
+  $-x^2+9x-14=(x-2)(7-x)>0$ والمقام موجب: $f(x)-x>0$. \pts{1}
+  $u_0=4$ ، والخاصية تنتقل لأن $f\left([4;7[\right)\subset[4;7[$ ؛ $u_{n+1}-u_n=f\left(u_n\right)-u_n>0$: متزايدة ومحدودة فهي متقاربة. \pts{1}
+  $7-u_{n+1}=3-\sqrt{u_n+2}=\dfrac{7-u_n}{3+\sqrt{u_n+2}}$ و $3+\sqrt{u_n+2}>4$. \pts{0.5}
+  بالتراجع: $7-u_n\le\left(\frac14\right)^n\left(7-u_0\right)=3\left(\frac14\right)^n$ (بمساواة عند $n=0$ فقط)، و $7-u_n>0$ ؛ ومنه $\lim u_n=7$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5]
+المستوي المركب منسوب إلى المعلم المتعامد والمتجانس $\repereortho$. نعتبر النقط $A$ ، $B$ و $C$ التي لاحقاتها $z_A$ ، $z_B$ و $z_C$ على الترتيب حيث: $z_A=\sqrt2+\im\sqrt6$ ، $z_B=\overline{z_A}$ و $z_C=-2z_A$.
+\begin{questions}
+  \item أ) اكتب العدد المركب $z_A$ على الشكل الأسي. \quad ب) احسب العدد $\left(\dfrac{z_A}{2\sqrt2}\right)^{2019}+\left(\dfrac{z_B}{2\sqrt2}\right)^{2019}$.
+  \item أ) $T$ الانسحاب الذي يحوِّل $A$ إلى $C$ ، عيّن $z_D$ لاحقة النقطة $D$ صورة $B$ بالانسحاب $T$. \quad ب) استنتج طبيعة الرّباعي $ABDC$.
+  \item اكتب العدد المركب $z_C-z_A$ على الشكل الأسي.
+  \item جد قيم العدد الطّبيعي $n$ التي يكون من أجلها العدد المركب $\left(\dfrac{-6\sqrt2}{z_C-z_A}\right)^n$ عدداً حقيقياً.
+  \item لتكن $M$ نقطة كيفيّة من المستوي لاحقتها $z$ حيث $M$ تختلف عن $A$ وتختلف عن $C$. عيّن $(E)$ مجموعة النّقط $M$ التي يكون من أجلها $\dfrac{z_A-z}{z_C-z}$ عدداً حقيقياً موجباً تماما.
+\end{questions}
+\begin{solution}
+  $\left|z_A\right|=\sqrt{2+6}=2\sqrt2$ ، $\cos\theta=\frac12$ و $\sin\theta=\frac{\sqrt3}2$: $z_A=2\sqrt2\,\e^{\im\frac\pi3}$ \pts{0.75}
+  $\e^{\im\frac{2019\pi}3}+\e^{-\im\frac{2019\pi}3}=2\cos(673\pi)=-2$ \pts{0.75}
+  $z_D=z_B+\left(z_C-z_A\right)=z_B-3z_A=-2\sqrt2-4\im\sqrt6$ \pts{0.75}
+  $\overrightarrow{AC}=\overrightarrow{BD}$ (أي $\overrightarrow{AB}=\overrightarrow{CD}$): $ABDC$ متوازي أضلاع. \pts{0.5}
+  $z_C-z_A=-3z_A=6\sqrt2\,\e^{\im\left(\frac\pi3+\pi\right)}=6\sqrt2\,\e^{-\im\frac{2\pi}3}$ \pts{0.75}
+  $\dfrac{-6\sqrt2}{6\sqrt2\,\e^{-\im\frac{2\pi}3}}=\e^{\im\pi}\e^{\im\frac{2\pi}3}=\e^{-\im\frac\pi3}$ ؛ قوته $n$ حقيقية إذا وفقط إذا كان $\frac{n\pi}3\equiv0\,[\pi]$ أي $n=3k$ ، $k\in\N$. \pts{0.75}
+  $\dfrac{z_A-z}{z_C-z}>0$ يعني أنّ $\overrightarrow{MA}$ و $\overrightarrow{MC}$ مرتبطان خطياً ولهما نفس الاتجاه: $(E)$ هو المستقيم $(AC)$ ماعدا القطعة $[AC]$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+المستوي منسوب إلى المعلم المتعامد والمتجانس $\repere$. تُؤخذ وحدة الطول $2\,\mathrm{cm}$. $(C_f)$ و $(C_g)$ التمثيلان البيانيان للدالتين $f$ و $g$ المعرّفتين على $\R$ كما يلي: $f(x)=\e^x-\dfrac12\e x^2$ و $g(x)=\e^x-\e x$.
+\begin{questions}
+  \item أ) ادرس اتجاه تغير الدالة $g$. \quad ب) استنتج إشارة $g(x)$ حسب قيم $x$ الحقيقية.
+  \item ادرس اتجاه تغيّر الدالة $f$.
+  \item احسب كلاً من $\lim\limits_{x\to-\infty}f(x)$ و $\lim\limits_{x\to+\infty}f(x)$ ؛ ثمّ شكّل جدول تغيّرات الدالة $f$.
+  \item ادرس الوضع النسبي للمنحنيين $(C_f)$ و $(C_g)$ على $\R$.
+  \item ارسم على المجال $[0;2]$ المنحنيين $(C_f)$ و $(C_g)$ في نفس المعلم $\repere$. (يُعطى $\e^2-2\e\approx2$)
+  \item احسب بالسنتمتر المربّع، مساحة الحيّز المستوي المحدّد بالمنحنيين $(C_f)$ و $(C_g)$.
+  \item $h$ الدالة المعرّفة على المجال $[-2;2]$ كما يلي: $h(x)=\dfrac12\e x^2-\e^{|x|}$ و ليكن $(\Gamma)$ تمثيلها البياني في المعلم السابق.\par
+        أ) بيّن أنّ $h$ دالة زوجية. \quad ب) من أجل $x\in[0;2]$ احسب $h(x)+f(x)$ ثم استنتج كيفية رسم $(\Gamma)$ انطلاقا من $(C_f)$ ثم ارسمه.
+\end{questions}
+\begin{solution}
+  $g'(x)=\e^x-\e$: $g$ متناقصة على $]-\infty;1]$ ومتزايدة على $[1;+\infty[$ ، وقيمتها الصغرى $g(1)=0$. \pts{0.75}
+  $g(x)\ge0$ على $\R$ وتنعدم عند $1$ فقط. \pts{0.5}
+  $f'(x)=\e^x-\e x=g(x)\ge0$: $f$ متزايدة تماماً على $\R$. \pts{0.75}
+  $\lim\limits_{-\infty}f=-\infty$ ($\e^x\to0$) ؛ $f(x)=\e^x\left(1-\frac\e2\cdot\frac{x^2}{\e^x}\right)\xrightarrow[x\to+\infty]{}+\infty$ \pts{1}
+  $f(x)-g(x)=\e x-\dfrac\e2x^2=\dfrac\e2x(2-x)$: $(C_f)$ فوق $(C_g)$ على $]0;2[$ ، تحته على $]-\infty;0[\cup]2;+\infty[$ ، ويتقاطعان عند $0$ و $2$. \pts{1}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=1.2]
+    \bxrepere{-1}{3}{-1}{3}
+    \draw[bx curve,domain=-0.6:2.25,samples=100] plot (\x,{exp(\x)-0.5*exp(1)*\x*\x}) node[right,font=\scriptsize]{$(C_f)$};
+    \draw[thick,dashed,bxaccent,domain=-0.6:2.25,samples=100] plot (\x,{exp(\x)-exp(1)*\x}) node[above,font=\scriptsize]{$(C_g)$};
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1}
+  $\mathcal A=\dfrac\e2\displaystyle\int_0^2\left(2x-x^2\right)dx=\dfrac\e2\times\dfrac43=\dfrac{2\e}3$ وحدة مساحة، أي $4\times\dfrac{2\e}3=\dfrac{8\e}3\approx7{,}25\,\mathrm{cm}^2$ \pts{1}
+  $h(-x)=h(x)$ \pts{0.25} ؛ لـ $x\in[0;2]$: $h(x)+f(x)=0$ ، فـ $(\Gamma)$ على $[0;2]$ نظير $(C_f)$ بالنسبة إلى محور الفواصل، ثم نكمله بالتناظر بالنسبة إلى محور التراتيب. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\finsujetbac[]{الثاني}
+\end{document}

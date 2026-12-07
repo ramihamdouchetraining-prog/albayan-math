@@ -1,0 +1,79 @@
+%% =====================================================================
+%%  مكتبة البيان للمواضيع — اختبار تجريبي للسنة الأولى ثانوي (الفصل الثاني)
+%%  المصدر: كتاب «البيان» للسنة الأولى ثانوي — الفصل الثاني، الموضوع التجريبي 3
+%%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+%%  غيّر اسم المؤسسة واسمك أدناه؛ والتصميم من خيارات \documentclass:
+%%    classique | couleur | cadre | colonnes | bac   (و \theme{HEX} للون)
+%% =====================================================================
+%% الحل المفصّل (بيئة hall) يظهر في التصحيح فقط، وكذلك علامات \nuqta.
+\documentclass[classique]{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{جذع مشترك علوم وتكنولوجيا}
+\duree{ساعتان}
+\titre{الاختبار التجريبي الثالث — الفصل الثاني}
+
+\begin{document}
+\entete
+
+\begin{exercice}[6][العبارات الجبرية والمعادلات]
+\begin{enumerate}
+\item حلّل $A(x)=(x+3)^2-4x^2$. \nuqta{1.5}
+\item حل $A(x)=0$. \nuqta{1}
+\item حل $3x^2-2x-8=0$. \nuqta{2}
+\item حل $\dfrac{x-2}{x+3}=\dfrac12$. \nuqta{1.5}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[8][الهندسة التحليلية]
+المعلم متعامد ومتجانس. $A\xy02$ و $B\xy40$ و $C\xy64$.
+\begin{enumerate}
+\item بيّن أن $ABC$ قائم ومتساوي الساقين. \nuqta{2}
+\item عيّن $D$ ليكون $ABCD$ متوازي أضلاع، واستنتج طبيعته. \nuqta{1.5}
+\item اكتب معادلة $(AC)$. \nuqta{1.5}
+\item اكتب معادلة $(BD)$. \nuqta{1.5}
+\item عيّن نقطة تقاطع $(AC)$ و $(BD)$ وتحقق أنها منتصف $[AC]$. \nuqta{1.5}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[6][الدائرة المثلثية]
+\begin{enumerate}
+\item علّم على الدائرة المثلثية $M\left(\frac{2\pi}3\right)$ و $N\left(-\frac\pi4\right)$. \nuqta{1}
+\item احسب $\cos\frac{2\pi}3$ و $\sin\frac{2\pi}3$ و $\cos\left(-\frac\pi4\right)$. \nuqta{1.5}
+\item بسّط $B(x)=\cos\left(\frac\pi2-x\right)-\sin(\pi+x)$. \nuqta{1.5}
+\item قارن دون حاسبة $\cos\frac\pi5$ و $\cos\frac{2\pi}5$. \nuqta{2}
+\end{enumerate}
+\end{exercice}
+
+\finsujet
+
+\begin{hall}[الحل المفصل للموضوع التجريبي الثالث]
+\khatwa{التمرين الأول (06 نقاط):}
+\begin{enumerate}
+\item $A(x)=(x+3-2x)(x+3+2x)=(3-x)(3x+3)=3(3-x)(x+1)$. \radarnuqta{1.5}
+\item $A(x)=0\iff x=3$ أو $x=-1$. \radarnuqta{1}
+\item $\Delta=4+96=100$، $x=\frac{2\pm10}{6}$: $x=2$ أو $x=-\frac43$. \radarnuqta{2}
+\item $x\neq-3$. $2(x-2)=x+3\iff x=7$ (مقبول). \radarnuqta{1.5}
+\end{enumerate}
+\khatwa{التمرين الثاني (08 نقاط):}
+\begin{enumerate}
+\item $AB^2=16+4=20$ و $BC^2=4+16=20$ و $AC^2=36+4=40$. \radarnuqta{1} $AB=BC$ و $AB^2+BC^2=AC^2$: قائم ومتساوي الساقين في $B$. \radarnuqta{1}
+\item $\vect{AB}=\vect{DC}$: $D\xy{6-4}{4+2}=\xy26$. متوازي أضلاع بزاوية قائمة وضلعين متتاليين متساويين: مربع. \radarnuqta{1.5}
+\item $m=\frac{4-2}{6-0}=\frac13$ و $p=2$: $(AC):\ y=\frac13x+2$. \radarnuqta{1.5}
+\item $m=\frac{6-0}{2-4}=-3$ و $0=-12+p$: $(BD):\ y=-3x+12$. \radarnuqta{1.5}
+\item $\frac13x+2=-3x+12$ فـ $\frac{10}3x=10$ و $x=3$ و $y=3$. ومنتصف $[AC]$ هو $\xy33$ $\checkmark$. \radarnuqta{1.5}
+\end{enumerate}
+\khatwa{التمرين الثالث (06 نقاط):}
+\begin{enumerate}
+\item $M$ في الربع الثاني بزاوية $120^\circ$، و $N$ في الربع الرابع بزاوية $-45^\circ$. \radarnuqta{1}
+\item $\cos\frac{2\pi}3=-\frac12$ و $\sin\frac{2\pi}3=\frac{\sqrt3}2$ (لأن $\frac{2\pi}3=\pi-\frac\pi3$) و $\cos\left(-\frac\pi4\right)=\frac{\sqrt2}2$. \radarnuqta{1.5}
+\item $B(x)=\sin x-(-\sin x)=2\sin x$. \radarnuqta{1.5}
+\item $0<\frac\pi5<\frac{2\pi}5<\pi$ و $\cos$ متناقصة على $[0;\pi]$: $\cos\frac\pi5>\cos\frac{2\pi}5$. \radarnuqta{2}
+\end{enumerate}
+\begin{masyada}
+في (4) ينال التلميذ النقطة كاملة بذكر المجال واتجاه التغير معاً. الحساب بالحاسبة وحده لا يُعدّ مقارنة «دون حاسبة».
+\end{masyada}
+\end{hall}
+\end{document}

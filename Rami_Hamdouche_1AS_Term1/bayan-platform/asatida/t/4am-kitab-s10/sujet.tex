@@ -1,0 +1,1149 @@
+% مكتبة البيان للمواضيع — سلسلة تمارين — صرّف بـ XeLaTeX
+\documentclass[serie,colonnes]{bayan-exam}
+\theme[C8892B]{14365D}
+
+\etablissement{متوسطة ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{السنة الرابعة متوسط}
+\axe{الدالة التآلفية وحلّ جملة معادلتين بيانياً}
+\titre{السلسلة 10: الدالة التآلفية وحلّ جملة معادلتين بيانياً}
+
+\begin{document}
+\entete
+
+\souspartie{أولاً: التمارين}
+
+\begin{exercice}[][التمييز بين الدوال التآلفية وغيرها]
+هل الدوال التالية دوال تآلفية؟ في حالة الإيجاب عيّن المعاملَين:
+\begin{gather*}
+f: x \mapsto 2\pi x + 1 \quad\text{؛}\quad g: x \mapsto 4x + \sqrt{3} \\
+h: x \mapsto x^2 + 1
+\end{gather*}
+\begin{solution}
+\begin{itemize}
+\item $f: x \mapsto 2\pi x + 1$ \colorbox{bxsol!15}{\textbf{دالة تآلفية}} معاملها $a = 2\pi$ و $b = 1$.
+\item $g: x \mapsto 4x + \sqrt{3}$ \colorbox{bxsol!15}{\textbf{دالة تآلفية}} معاملها $a = 4$ و $b = \sqrt{3}$.
+\item $h: x \mapsto x^2 + 1$ \textbf{ليست تآلفية} لأنّها تتضمّن $x^2$ ولا تُكتب على الشكل $ax+b$.
+\end{itemize}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][حساب الصور والسوابق لدالة تآلفية]
+$f$ هي الدالة التآلفية حيث: $f(x) = 1 - 2x$.
+\begin{questions}
+\item عيّن معاملَي الدالة $f$.
+\item احسب $f(0)$، $f(-5)$، $f(-1)$.
+\item احسب صورة كلّ عدد ممّا يلي: $2$، $-4$، $\sqrt{3}$.
+\item عيّن العدد الذي صورته هي $-3$ بالدالة $f$.
+\end{questions}
+\begin{solution}
+\khatwa{1. معاملا الدالة $f$}
+نرتّب العبارة: $f(x) = -2x + 1$، إذن $a = -2$ و $b = 1$.
+\khatwa{2. حساب $f(0)$، $f(-5)$، $f(-1)$}
+\begin{itemize}
+\item $f(0) = 1 - 2(0) = 1$.
+\item $f(-5) = 1 - 2(-5) = 1 + 10 = 11$.
+\item $f(-1) = 1 - 2(-1) = 1 + 2 = 3$.
+\end{itemize}
+\khatwa{3. صور $2$، $-4$، $\sqrt{3}$}
+\begin{itemize}
+\item $f(2) = 1 - 2(2) = -3$.
+\item $f(-4) = 1 - 2(-4) = 1 + 8 = 9$.
+\item $f(\sqrt{3}) = 1 - 2\sqrt{3}$.
+\end{itemize}
+\khatwa{4. العدد الذي صورته $-3$}
+\[
+1 - 2x = -3 \implies -2x = -4 \implies x = 2
+\]
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][التمثيل البياني لدوال تآلفية]
+مثّل بيانياً الدوال التالية:
+\begin{gather*}
+f: x \mapsto 3x - 1 \quad\text{؛}\quad g: x \mapsto -x + 2 \\
+h: x \mapsto -5 - x
+\end{gather*}
+\begin{solution}
+نختار نقطتين لكلّ مستقيم:
+\begin{itemize}
+\item $(D_f)$ لـ $f(x)=3x-1$: يشمل $(0\,;\,-1)$ و $(1\,;\,2)$.
+\item $(D_g)$ لـ $g(x)=-x+2$: يشمل $(0\,;\,2)$ و $(2\,;\,0)$.
+\item $(D_h)$ لـ $h(x)=-x-5$: يشمل $(0\,;\,-5)$ و $(-5\,;\,0)$ (أو $(-2\,;\,-3)$).
+\end{itemize}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.4cm,height=4.8cm,
+  axis lines=middle,xlabel={$x$},ylabel={$y$},
+  xmin=-5.5,xmax=3.5,ymin=-5.8,ymax=5.0,
+  xtick={-5,-4,-2,0,1,2,3},ytick={-5,-4,-2,-1,0,2,4},
+  tick label style={font=\tiny},grid=both,grid style={gray!25,very thin}
+]
+  \addplot[ramiNavy,line width=1.2pt,domain=-1.5:1.9]{3*x-1};
+  \addplot[ramiRed,line width=1.2pt,domain=-2.8:3.3]{-x+2};
+  \addplot[ramiTeal,line width=1.2pt,domain=-5.3:0.5]{-x-5};
+  \node[ramiNavy,font=\tiny\bfseries]at(axis cs:1.4,4.2){$(D_f)$};
+  \node[ramiRed,font=\tiny\bfseries]at(axis cs:-1.8,4.2){$(D_g)$};
+  \node[ramiTeal,font=\tiny\bfseries]at(axis cs:-3.5,-2.5){$(D_h)$};
+\end{axis}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تعيين دالة تآلفية من نقطتين]
+\begin{questions}
+\item عيّن الدالة التآلفية $f$ التي تمثيلها البياني يشمل النقطتين $M(2\,;\,5)$ و $N(-1\,;\,-4)$.
+\item هل النقطة $H(4\,;\,11)$ تنتمي إلى هذا التمثيل؟
+\item أوجد العدد الذي صورته $5$ بالدالة $f$.
+\item أوجد صورة العدد $-2$ بالدالة $f$.
+\end{questions}
+\begin{solution}
+\khatwa{1. تعيين الدالة التآلفية $f$}
+$f(x) = ax + b$ حيث $f(2)=5$ و $f(-1)=-4$:
+\[
+a = \frac{5 - (-4)}{2 - (-1)} = \frac{9}{3} = 3
+\]
+ومنه $f(x) = 3x + b$. من $f(2)=5$ نجد $3(2)+b=5 \implies b=-1$.\\
+إذن $f(x) = 3x - 1$.
+\khatwa{2. انتماء النقطة $H(4\,;\,11)$}
+نحسب $f(4) = 3(4) - 1 = 12 - 1 = 11 = y_H$. نعم، $H$ \colorbox{bxsol!15}{\textbf{تنتمي}} إلى التمثيل البياني للدالة $f$.
+\khatwa{3 و 4. سابقة $5$ وصورة $-2$}
+\begin{itemize}
+\item $f(x) = 5$ أي $3x - 1 = 5$، ومنه $3x = 6$، إذن $x = 2$.
+\item $f(-2) = 3(-2) - 1 = -7$.
+\end{itemize}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الدالة التآلفية واستقامية ثلاث نقط]
+لتكن النقاط $E(3\,;\,-3)$ ؛ $F(0\,;\,3)$ ؛ $M(1\,;\,1)$.
+\begin{questions}
+\item أوجد الدالة التآلفية التي تمثيلها البياني هو المستقيم $(EF)$.
+\item برهن أنّ النقاط $E$، $F$، $M$ على استقامة واحدة.
+\end{questions}
+\begin{solution}
+\khatwa{1. الدالة الممثّلة للمستقيم $(EF)$}
+لدينا $f(0) = 3 \implies b = 3$، ومعامل التوجيه:
+\[
+a = \frac{3 - (-3)}{0 - 3} = \frac{6}{-3} = -2
+\]
+إذن $f(x) = -2x + 3$.
+\khatwa{2. إثبات استقامية $E$، $F$، $M$}
+نحسب صورة فاصلة $M(1\,;\,1)$ بالدالة $f$:
+\[
+f(1) = -2(1) + 3 = 1 = y_M
+\]
+إذن النقطة $M$ تنتمي إلى المستقيم $(EF)$، وبالتالي النقاط $E$، $F$، $M$ \colorbox{bxsol!15}{\textbf{على استقامة واحدة}}.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تعيين معامل التوجيه والعبارة الجبرية]
+التمثيل البياني $(T)$ لدالة تآلفية $h$ يمرّ بالنقطتين $A(2\,;\,-3)$ و $B(-1\,;\,8)$.
+\begin{questions}
+\item عيّن معامل توجيه المستقيم $(T)$.
+\item عبّر عن $h(x)$ بدلالة $x$.
+\end{questions}
+\begin{solution}
+\khatwa{1. معامل التوجيه}
+\[
+a = \frac{8 - (-3)}{-1 - 2} = \frac{11}{-3} = -\frac{11}{3}
+\]
+\khatwa{2. العبارة الجبرية $h(x)$}
+من $h(2) = -3$:
+\[
+-\frac{11}{3}(2) + b = -3 \implies b = -3 + \frac{22}{3} = \frac{13}{3}
+\]
+إذن $h(x) = -\dfrac{11}{3}x + \dfrac{13}{3}$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][معامل التوجيه ونقطة معلومة]
+$f$ هي الدالة التآلفية حيث تمثيلها البياني هو مستقيم $(P)$ معامل توجيهه $3$.
+\begin{itemize}
+\item عبّر عن $f(x)$ بدلالة $x$ إذا علمت أنّ $f(2) = 5$.
+\end{itemize}
+\begin{solution}
+لدينا $f(x) = 3x + b$. وبما أنّ $f(2) = 5$:
+\[
+3(2) + b = 5 \implies 6 + b = 5 \implies b = -1
+\]
+إذن $f(x) = 3x - 1$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تقاطع مستقيمين وحلّ الجملة بيانياً]
+أنشئ المستقيمين $(D_1)$ و $(D_2)$ في المعلم المتعامد والمتجانس $(O\,;\,\vec{i},\vec{j})$ بحيث: $(D_1)$ معادلته $y = -x + 1$، و $(D_2)$ معادلته $y = 2x + 4$.
+\begin{questions}
+\item عيّن بيانياً إحداثيّي $M$ نقطة تقاطع $(D_1)$ و $(D_2)$.
+\item استنتج الحلّ البياني للجملة الآتية:
+\[
+\begin{cases} x + y = 1 \\ 2x - y = -4 \end{cases}
+\]
+\end{questions}
+\begin{solution}
+لإنشاء $(D_1): y = -x+1$ نأخذ $(0\,;\,1)$ و $(1\,;\,0)$؛ ولإنشاء $(D_2): y = 2x+4$ نأخذ $(0\,;\,4)$ و $(-2\,;\,0)$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.0cm,height=4.4cm,
+  axis lines=middle,xlabel={$x$},ylabel={$y$},
+  xmin=-3.2,xmax=2.6,ymin=-1.5,ymax=5.0,
+  xtick={-3,-2,-1,0,1,2},ytick={-1,0,1,2,3,4},
+  tick label style={font=\tiny},grid=both,grid style={gray!25,very thin}
+]
+  \addplot[ramiBlue,line width=1.2pt,domain=-2.8:2.2]{-x+1};
+  \addplot[ramiRed,line width=1.2pt,domain=-2.5:0.4]{2*x+4};
+  \draw[ramiTeal,dashed,thin](axis cs:-1,0)|-(axis cs:0,2);
+  \fill[ramiTeal](axis cs:-1,2)circle(2pt) node[above right,font=\scriptsize\bfseries,ramiTeal]{$M(-1\,;\,2)$};
+  \node[ramiBlue,font=\tiny\bfseries]at(axis cs:1.6,-0.2){$(D_1)$};
+  \node[ramiRed,font=\tiny\bfseries]at(axis cs:-2.1,-0.8){$(D_2)$};
+\end{axis}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{questions}
+\item بيانياً، يتقاطع المستقيمان $(D_1)$ و $(D_2)$ في النقطة $M(-1\,;\,2)$.
+\item الجملة $\begin{cases} x + y = 1 \\ 2x - y = -4 \end{cases}$ تكافئ $\begin{cases} y = -x + 1 \\ y = 2x + 4 \end{cases}$، وهي معادلتا $(D_1)$ و $(D_2)$ بالذات! إذن الحلّ البياني للجملة هو الثنائية $(-1\,;\,2)$.
+\end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][إثبات استقامية ثلاث نقط]
+المستوي منسوب إلى معلم متعامد ومتجانس.
+\begin{itemize}
+\item برهن أنّ النقط $A(11\,;\,-17)$ و $B(0\,;\,5)$ و $C(-8\,;\,21)$ على استقامة واحدة.
+\end{itemize}
+\begin{solution}
+نعيّن الدالة التآلفية $f$ الممثّلة للمستقيم $(AB)$: بما أنّ $B(0\,;\,5)$ فـ $b = 5$، و:
+\[
+a = \frac{5 - (-17)}{0 - 11} = \frac{22}{-11} = -2 \implies f(x) = -2x + 5
+\]
+نختبر انتماء النقطة $C(-8\,;\,21)$:
+\[
+f(-8) = -2(-8) + 5 = 16 + 5 = 21 = y_C
+\]
+إذن $C \in (AB)$، وبالتالي النقط $A$، $B$، $C$ \colorbox{bxsol!15}{\textbf{على استقامة واحدة}}.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][حلّ الجمل جبرياً والتحقّق بيانياً]
+حلّ جبرياً كلّاً من الجملتين ثمّ تحقّق بيانياً:
+\[
+\begin{cases} x - 7y = 4 \\ 6x - 3y = 3 \end{cases}
+\quad\text{؛}\quad
+\begin{cases} 5x - 3y = -1 \\ x + y = 3 \end{cases}
+\]
+\begin{solution}
+\khatwa{1. الجملة الأولى: $\begin{cases} x - 7y = 4 & (1) \\ 6x - 3y = 3 & (2) \end{cases}$}
+بقسمة $(2)$ على $3$: $2x - y = 1 \implies y = 2x - 1$. بالتعويض في $(1)$:
+\[
+x - 7(2x - 1) = 4 \implies -13x = -3 \implies x = \frac{3}{13}
+\]
+ومنه $y = 2\left(\dfrac{3}{13}\right) - 1 = -\dfrac{7}{13}$. الحلّ هو $\left(\dfrac{3}{13}\,;\,-\dfrac{7}{13}\right) \approx (0{,}23\,;\,-0{,}54)$.
+\khatwa{2. الجملة الثانية: $\begin{cases} 5x - 3y = -1 & (1) \\ x + y = 3 & (2) \end{cases}$}
+من $(2)$: $y = 3 - x$. نعوّض في $(1)$:
+\[
+5x - 3(3 - x) = -1 \implies 8x = 8 \implies x = 1
+\]
+ومنه $y = 3 - 1 = 2$. الحلّ هو $(1\,;\,2)$.
+\khatwa{3. التحقّق البياني}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}
+\begin{axis}[width=4.3cm,height=3.4cm,axis lines=middle,xmin=-1.2,xmax=2.2,ymin=-1.4,ymax=1.4,xtick={-1,0,1,2},ytick={-1,0,1},tick label style={font=\tiny},grid=both,grid style={gray!25,very thin},title={\tiny\RL{الجملة (1)}}]
+  \addplot[ramiBlue,thick,domain=-1:2]{(x-4)/7};
+  \addplot[ramiRed,thick,domain=-0.4:1.3]{2*x-1};
+  \fill[ramiTeal](axis cs:0.2308,-0.5385)circle(1.8pt);
+\end{axis}
+\end{tikzpicture}\hspace{3pt}%
+\begin{tikzpicture}
+\begin{axis}[width=4.3cm,height=3.4cm,axis lines=middle,xmin=-0.8,xmax=3.5,ymin=-0.8,ymax=3.8,xtick={0,1,2,3},ytick={0,1,2,3},tick label style={font=\tiny},grid=both,grid style={gray!25,very thin},title={\tiny\RL{الجملة (2)}}]
+  \addplot[ramiBlue,thick,domain=-0.5:2.2]{(5*x+1)/3};
+  \addplot[ramiRed,thick,domain=-0.5:3.3]{3-x};
+  \draw[ramiTeal,dashed,thin](axis cs:1,0)|-(axis cs:0,2);
+  \fill[ramiTeal](axis cs:1,2)circle(1.8pt);
+\end{axis}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الدالة التآلفية والخطية في نفس المعلم]
+لتكن $f$ الدالة التآلفية معرّفة كما يلي: $f(x) = 2x - 1$.
+\begin{questions}
+\item احسب $f(1)$ ؛ $f(-1)$.
+\item هل النقطتان $A(0\,;\,-1)$ و $B\left(\dfrac{1}{4}\,;\,-\dfrac{1}{2}\right)$ تنتميان إلى $(\Delta)$ التمثيل البياني للدالة $f$؟
+\item أنشئ المستقيم $(\Delta)$ في معلم متعامد ومتجانس $(O\,;\,\vec{i},\vec{j})$.
+\item $g$ دالة خطية تمثيلها البياني يشمل النقطة $B$.
+\item مثّل بيانياً $g$ في نفس المعلم $(O\,;\,\vec{i},\vec{j})$.
+\item انطلاقاً من التمثيل البياني للدالة $g$، أعطِ العبارة الجبرية للدالة $g$.
+\end{questions}
+\begin{solution}
+\begin{itemize}
+\item[\textbf{1)}] $f(1) = 2(1) - 1 = 1$، و $f(-1) = 2(-1) - 1 = -3$.
+\item[\textbf{2)}] $f(0) = 2(0)-1 = -1 = y_A$ إذن $A \in (\Delta)$؛ وكذلك:
+  \[
+  f\left(\frac{1}{4}\right) = 2\left(\frac{1}{4}\right) - 1 = -\frac{1}{2} = y_B
+  \]
+  إذن $B \in (\Delta)$. كلتا النقطتين \colorbox{bxsol!15}{\textbf{تنتميان}} إلى $(\Delta)$.
+\item[\textbf{3 و 5)}] يمرّ $(\Delta)$ من $A(0\,;\,-1)$ و $(1\,;\,1)$، ويمرّ $(D_g)$ من المبدأ $O(0\,;\,0)$ والنقطة $B\left(\dfrac{1}{4}\,;\,-\dfrac{1}{2}\right)$ (وكذلك $(1\,;\,-2)$).
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}
+\begin{axis}[
+  width=5.6cm,height=4.2cm,
+  axis lines=middle,xlabel={$x$},ylabel={$y$},
+  xmin=-1.6,xmax=2.2,ymin=-3.4,ymax=2.6,
+  xtick={-1,0,1,2},ytick={-3,-2,-1,0,1,2},
+  tick label style={font=\tiny},grid=both,grid style={gray!25,very thin}
+]
+  \addplot[ramiBlue,line width=1.2pt,domain=-1.2:1.8]{2*x-1};
+  \addplot[ramiRed,line width=1.2pt,domain=-1.2:1.6]{-2*x};
+  \fill[ramiNavy](axis cs:0,-1)circle(1.8pt)node[right,font=\tiny\bfseries]{$A$};
+  \fill[ramiTeal](axis cs:0.25,-0.5)circle(1.8pt)node[right,font=\tiny\bfseries]{$B$};
+  \fill[ramiRed](axis cs:1,-2)circle(1.6pt);
+  \node[ramiBlue,font=\tiny\bfseries]at(axis cs:1.5,1.4){$(\Delta)$};
+  \node[ramiRed,font=\tiny\bfseries]at(axis cs:-1.0,1.6){$(D_g)$};
+\end{axis}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\item[\textbf{6)}] بما أنّ $(D_g)$ يشمل $O(0\,;\,0)$ و $(1\,;\,-2)$ (أو من $B$: $a = \dfrac{-1/2}{1/4} = -2$)، فإنّ العبارة الجبرية هي $g(x) = -2x$.
+\end{itemize}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تعيين الدالة التآلفية والاستقامية (BEM 2016)]
+$f$ دالة تآلفية تمثيلها البياني في مستوٍ منسوب إلى معلم متعامد ومتجانس $(O\,;\,\vec{i},\vec{j})$ يشمل النقطتين $A(2\,;\,5)$ و $B(-1\,;\,-4)$.
+\begin{questions}
+\item بيّن أنّ العبارة الجبرية للدالة التآلفية $f$ هي: $f(x) = 3x - 1$.
+\item لتكن النقطة $C(4\,;\,11)$ من المستوي، هل النقط $A$، $B$، $C$ على استقامة واحدة؟
+\item أوجد العدد الذي صورته $29$ بالدالة $f$.
+\end{questions}
+\begin{solution}
+\khatwa{1. تبيان أنّ $f(x) = 3x - 1$}
+$f(x) = ax + b$ حيث $f(2)=5$ و $f(-1)=-4$:
+\[
+a = \frac{5 - (-4)}{2 - (-1)} = \frac{9}{3} = 3
+\]
+ومنه $f(x) = 3x + b$. بالتعويض بـ $A(2\,;\,5)$: $3(2)+b=5 \implies b=-1$. إذن $f(x)=3x-1$.
+\khatwa{2. استقامية النقط $A$، $B$، $C$}
+نحسب $f(4) = 3(4) - 1 = 12 - 1 = 11 = y_C$. بما أنّ $C$ تنتمي إلى المستقيم $(AB)$، فالنقط $A$، $B$، $C$ \colorbox{bxsol!15}{\textbf{على استقامة واحدة}}.
+\khatwa{3. العدد الذي صورته $29$}
+\[
+3x - 1 = 29 \implies 3x = 30 \implies x = 10
+\]
+\end{solution}
+\end{exercice}
+
+\souspartie{ثانياً: الوضعيات الإدماجية}
+
+\begin{exercice}[][عروض النادي الرياضي]
+يعرض نادي رياضي على زبائنه عرضين للدفع كالآتي:
+\begin{itemize}
+\item \textbf{العرض الأوّل:} دفع $100\,\mathrm{DA}$ مقابل كلّ حصّة.
+\item \textbf{العرض الثاني:} دفع اشتراك شهري قدره $400\,\mathrm{DA}$ ثمّ دفع $50\,\mathrm{DA}$ مقابل كلّ حصّة.
+\end{itemize}
+\textbf{الجزء الأوّل:}
+\begin{questions}
+\item يريد السيّد أحمد المشاركة في $10$ حصص في الشهر، كم سيدفع حسب كلّ عرض؟
+\item ليكن $x$ عدد الحصص في الشهر. عبّر بدلالة $x$ عن $y_1$ المبلغ المدفوع في العرض الأوّل وعن $y_2$ المبلغ المدفوع في العرض الثاني.
+\end{questions}
+\textbf{الجزء الثاني:}
+\begin{questions}
+\item في المستوي المنسوب إلى المعلم المتعامد والمتجانس $(O\,;\,\vec{i},\vec{j})$، ارسم المستقيمين $(d_1)$ و $(d_2)$ ممثّلا الدالتين $f$ و $g$ حيث: $f(x) = 100x$ و $g(x) = 50x + 400$ (نأخذ: $1\,\mathrm{cm}$ على محور الفواصل يمثّل حصّة، $1\,\mathrm{cm}$ على محور التراتيب يمثّل $100\,\mathrm{DA}$).
+\item حلّ جملة المعادلتين التالية: $\begin{cases} y = 100x \\ y = 50x + 400 \end{cases}$، ثمّ أعطِ تفسيراً بيانياً لهذا الحلّ.
+\item اشرح من البيان للسيّد أحمد العرض الأفضل بالنسبة إليه على حسب عدد الحصص.
+\end{questions}
+\begin{solution}
+\khatwa{الجزء الأوّل: الحساب والتعبير بدلالة $x$}
+\begin{itemize}
+\item لـ $10$ حصص: العرض الأوّل $10\times 100=1000\,\mathrm{DA}$؛ العرض الثاني $50\times 10 + 400=900\,\mathrm{DA}$.
+\item بدلالة $x$: $y_1 = 100x$ و $y_2 = 50x + 400$.
+\end{itemize}
+\khatwa{الجزء الثاني: التمثيل البياني، حلّ الجملة والمقارنة}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.2cm,height=4.3cm,
+  axis lines=middle,xlabel={$x$},ylabel={$y\;(\mathrm{DA})$},
+  xmin=0,xmax=13,ymin=0,ymax=1300,
+  xtick={0,2,4,6,8,10,12},ytick={0,200,400,600,800,1000,1200},
+  scaled y ticks=false,tick label style={font=\tiny},
+  grid=both,grid style={gray!25,very thin}
+]
+  \addplot[ramiBlue,line width=1.2pt,domain=0:12]{100*x};
+  \addplot[ramiRed,line width=1.2pt,domain=0:12]{50*x+400};
+  \draw[ramiTeal,dashed,thin](axis cs:8,0)|-(axis cs:0,800);
+  \fill[ramiTeal](axis cs:8,800)circle(2pt);
+  \node[ramiBlue,font=\tiny\bfseries]at(axis cs:10.5,1180){$(d_1)$};
+  \node[ramiRed,font=\tiny\bfseries]at(axis cs:10.8,840){$(d_2)$};
+\end{axis}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{itemize}
+\item حلّ الجملة: $100x = 50x + 400$، ومنه $50x = 400$، أي $x = 8$ و $y = 800$. الحلّ هو $(8\,;\,800)$ وهو يمثّل نقطة تقاطع $(d_1)$ و $(d_2)$ (تساوي التكلفة عند $8$ حصص بـ $800\,\mathrm{DA}$).
+\item \textbf{المقارنة:} لأقلّ من $8$ حصص العرض \textbf{الأوّل} أفضل؛ لـ $8$ حصص العرضان متساويان؛ ولأكثر من $8$ حصص العرض \textbf{الثاني} أفضل.
+\end{itemize}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][عروض شركة الإنترنت]
+تقدّم إحدى الشركات المتخصّصة في خدمات الإنترنت العروض الآتية:
+\begin{itemize}
+\item \textbf{العرض الأوّل:} كلّ $1\,\mathrm{MO}$ بـ $2\,\mathrm{DA}$.
+\item \textbf{العرض الثاني:} كلّ $1\,\mathrm{MO}$ بـ $1\,\mathrm{DA}$ مع اشتراك شهري بمبلغ غير مسترجع قدره $150\,\mathrm{DA}$.
+\end{itemize}
+\textbf{الجزء الأوّل:}
+\begin{questions}
+\item أكمل الجدول التالي بحساب المبلغ اللازم حسب كلّ عرض موضّحاً مراحل الحساب:
+\begin{shakl}
+\begin{bxfit}
+\scriptsize
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{العروض / السعة} & \textbf{\RL{تحميل شريط علمي ($100\,\mathrm{MO}$)}} & \textbf{\RL{تحميل سور قرآنية ($250\,\mathrm{MO}$)}} \\
+\hline
+العرض 1 & & \\
+\hline
+العرض 2 & & \\
+\hline
+\end{tabular}
+\end{bxfit}
+\end{shakl}
+\item ليكن $x$ سعة الإنترنت المستهلكة، $y_1$ هو المبلغ حسب العرض الأوّل و $y_2$ هو المبلغ حسب العرض الثاني. عبّر عن $y_1$ و $y_2$ بدلالة $x$.
+\end{questions}
+\textbf{الجزء الثاني:}
+\begin{questions}
+\item في مستوٍ منسوب إلى المعلم المتعامد والمتجانس $(O\,;\,\vec{i},\vec{j})$، مثّل بيانياً الدالتين $f(x) = 2x$ و $g(x) = x + 150$ ($1\,\mathrm{cm}$ على محور الفواصل يمثّل $50\,\mathrm{MO}$، $1\,\mathrm{cm}$ على محور التراتيب يمثّل $50\,\mathrm{DA}$).
+\item حلّ جملة المعادلتين $\begin{cases} y = 2x \\ y = x + 150 \end{cases}$ وأعطِ التفسير البياني لهذا الحلّ.
+\item بقراءة بيانية، ما هو العرض المناسب لتحميل شريط أناشيد سعته $200\,\mathrm{MO}$؟
+\end{questions}
+\textbf{الجزء الثالث:} خلال شهر رمضان الكريم أعلنت نفس الشركة لزبائنها أنّهم بإمكانهم الاستفادة من $20\%$ سعة إنترنت إضافية مجّاناً عند كلّ شراء. ما هي سعة الإنترنت الواجب شراؤها للحصول على سعة قدرها $4800\,\mathrm{MO}$؟
+\begin{solution}
+\khatwa{الجزء الأوّل: الجدول والتعبير}
+\begin{itemize}
+\item لـ $100\,\mathrm{MO}$: العرض 1 $= 2\times 100 = 200\,\mathrm{DA}$؛ العرض 2 $= 100 + 150 = 250\,\mathrm{DA}$.
+\item لـ $250\,\mathrm{MO}$: العرض 1 $= 2\times 250 = 500\,\mathrm{DA}$؛ العرض 2 $= 250 + 150 = 400\,\mathrm{DA}$.
+\item بدلالة $x$: $y_1 = 2x$ و $y_2 = x + 150$.
+\end{itemize}
+\khatwa{الجزء الثاني: التمثيل، الحلّ واختيار العرض}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.2cm,height=4.2cm,
+  axis lines=middle,xlabel={$x\;(\mathrm{MO})$},ylabel={$y\;(\mathrm{DA})$},
+  xmin=0,xmax=280,ymin=0,ymax=560,
+  xtick={0,50,100,150,200,250},ytick={0,100,200,300,400,500},
+  tick label style={font=\tiny},grid=both,grid style={gray!25,very thin}
+]
+  \addplot[ramiBlue,line width=1.2pt,domain=0:260]{2*x};
+  \addplot[ramiRed,line width=1.2pt,domain=0:260]{x+150};
+  \draw[ramiTeal,dashed,thin](axis cs:150,0)|-(axis cs:0,300);
+  \fill[ramiTeal](axis cs:150,300)circle(2pt);
+  \node[ramiBlue,font=\tiny\bfseries]at(axis cs:215,490){$f$};
+  \node[ramiRed,font=\tiny\bfseries]at(axis cs:235,345){$g$};
+\end{axis}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{itemize}
+\item حلّ الجملة: $2x = x + 150 \implies x = 150$ و $y = 300$. الحلّ $(150\,;\,300)$ هو نقطة تقاطع التمثيلين.
+\item لتحميل $200\,\mathrm{MO}$ ($200 > 150$): المنحنى الممثّل للعرض الثاني يقع أسفل، إذن \colorbox{bxsol!15}{\textbf{العرض الثاني}} هو الأنسب ($350\,\mathrm{DA}$ مقابل $400\,\mathrm{DA}$).
+\end{itemize}
+\khatwa{الجزء الثالث: السعة الواجب شراؤها}
+نفرض $s$ السعة المشتراة: $s\left(1+\dfrac{20}{100}\right) = 4800$، ومنه $1{,}2s = 4800$، أي $s = 4000\,\mathrm{MO}$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تسعيرتا سيارات الأجرة (BEM 2007)]
+تقترح شركة لسيارات الأجرة التسعيرتين التاليتين:
+\begin{itemize}
+\item \textbf{التسعيرة الأولى:} $15\,\mathrm{DA}$ للكيلومتر الواحد لغير المنخرطين.
+\item \textbf{التسعيرة الثانية:} $12\,\mathrm{DA}$ للكيلومتر الواحد مع مشاركة شهرية قدرها $900\,\mathrm{DA}$.
+\end{itemize}
+\begin{questions}
+\item انقل الجدول على ورقة الإجابة ثمّ أكمله:
+\begin{shakl}
+\begin{bxfit}
+\scriptsize
+\begin{tabular}{|c|c|c|c|}
+\hline
+المسافة \textenglish{(km)} & $60$ & & \\
+\hline
+التسعيرة الأولى \textenglish{(DA)} & & & $5100$ \\
+\hline
+التسعيرة الثانية \textenglish{(DA)} & & $3060$ & \\
+\hline
+\end{tabular}
+\end{bxfit}
+\end{shakl}
+\item ليكن $x$ عدد الكيلومترات للمسافات المقطوعة، $y_1$ المبلغ حسب التسعيرة الأولى، و $y_2$ المبلغ حسب التسعيرة الثانية.
+  \begin{harfs}
+  \item عبّر عن $y_1$ و $y_2$ بدلالة $x$.
+  \item حلّ المتراجحة: $15x > 12x + 900$.
+  \end{harfs}
+\item في المستوي المنسوب إلى معلم متعامد ومتجانس $(O\,;\,\vec{i},\vec{j})$:
+  \begin{harfs}
+  \item مثّل بيانياً الدالتين $f$ و $g$ حيث $f(x) = 15x$ و $g(x) = 12x + 900$ ($1\,\mathrm{cm}$ على محور الفواصل يمثّل $50\,\mathrm{km}$، و $1\,\mathrm{cm}$ على محور التراتيب يمثّل $500\,\mathrm{DA}$).
+  \item استعمل التمثيل البياني لتحديد أفضل تسعيرة مع الشرح.
+  \end{harfs}
+\end{questions}
+\begin{solution}
+\khatwa{1. إتمام الجدول}
+\begin{itemize}
+\item عند $x=60$: $y_1 = 15\times 60 = 900$، $y_2 = 12\times 60 + 900 = 1620$.
+\item عند $y_2=3060$: $12x + 900 = 3060 \implies x = \dfrac{2160}{12} = 180$، ومنه $y_1 = 15\times 180 = 2700$.
+\item عند $y_1=5100$: $15x = 5100 \implies x = 340$، ومنه $y_2 = 12\times 340 + 900 = 4980$.
+\end{itemize}
+\begin{shakl}
+\begin{bxfit}
+\scriptsize
+\begin{tabular}{|c|c|c|c|}
+\hline
+\rowcolor{ramiNavy} \hd{المسافة \textenglish{(km)}} & \hd{$60$} & \hd{$180$} & \hd{$340$} \\
+\hline
+التسعيرة الأولى \textenglish{(DA)} & $900$ & $2700$ & $5100$ \\
+\hline
+التسعيرة الثانية \textenglish{(DA)} & $1620$ & $3060$ & $4980$ \\
+\hline
+\end{tabular}
+\end{bxfit}
+\end{shakl}
+\khatwa{2. العبارتان والمتراجحة}
+$y_1 = 15x$ و $y_2 = 12x + 900$.\\
+المتراجحة: $15x > 12x + 900 \implies 3x > 900 \implies x > 300$.
+\khatwa{3. التمثيل البياني وأفضل تسعيرة}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.4cm,height=4.4cm,
+  axis lines=middle,xlabel={$x\;(\mathrm{km})$},ylabel={$y\;(\mathrm{DA})$},
+  xmin=0,xmax=420,ymin=0,ymax=6200,
+  xtick={0,100,200,300,400},ytick={0,1500,3000,4500,6000},
+  scaled y ticks=false,tick label style={font=\tiny},
+  grid=both,grid style={gray!25,very thin}
+]
+  \addplot[ramiBlue,line width=1.2pt,domain=0:390]{15*x};
+  \addplot[ramiRed,line width=1.2pt,domain=0:390]{12*x+900};
+  \draw[ramiTeal,dashed,thin](axis cs:300,0)|-(axis cs:0,4500);
+  \fill[ramiTeal](axis cs:300,4500)circle(2pt);
+  \node[ramiBlue,font=\tiny\bfseries]at(axis cs:340,5650){$f$};
+  \node[ramiRed,font=\tiny\bfseries]at(axis cs:365,4800){$g$};
+\end{axis}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+يتقاطع المستقيمان في $(300\,;\,4500)$. من البيان: لأقلّ من $300\,\mathrm{km}$ التسعيرة \textbf{الأولى} أفضل؛ عند $300\,\mathrm{km}$ متساويتان ($4500\,\mathrm{DA}$)، ولأكثر من $300\,\mathrm{km}$ التسعيرة \textbf{الثانية} أفضل.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][صيغ التسديد الهاتفي (BEM 2011)]
+تقترح وكالة تجارية للاتّصالات الهاتفية للتسديد الشهري الصيغ الثلاث الآتية:
+\begin{itemize}
+\item \textbf{الصيغة (أ):} دفع $11$ ديناراً للدقيقة.
+\item \textbf{الصيغة (ب):} دفع $600$ دينار اشتراكاً و $5$ دنانير للدقيقة.
+\item \textbf{الصيغة (ج):} دفع $1200$ دينار اشتراكاً و $3$ دنانير للدقيقة.
+\end{itemize}
+\begin{questions}
+\item احسب تكلفة المكالمات التي مدّتها $100$ دقيقة في كلّ من الصيغ الثلاث.
+\item $y$ يمثّل الكلفة بالدنانير، $x$ يمثّل المدّة بالدقائق. اكتب $y$ بدلالة $x$ في كلّ من الصيغ الثلاث، وفي نفس المعلم، مثّل بيانياً الصيغ الثلاث واستنتج الفترة الزمنية التي تكون خلالها الصيغة (ب) أقلّ تكلفة. (يمكنك اختيار المعلم بحيث $1\,\mathrm{cm}$ يمثّل $50$ دقيقة على محور الفواصل و $1\,\mathrm{cm}$ يمثّل $200\,\mathrm{DA}$ على محور التراتيب).
+\end{questions}
+\begin{solution}
+\khatwa{1. التكلفة لـ $100$ دقيقة}
+الصيغة (أ): $11\times 100=1100\,\mathrm{DA}$؛ الصيغة (ب): $5\times 100+600=1100\,\mathrm{DA}$؛ الصيغة (ج): $3\times 100+1200=1500\,\mathrm{DA}$.
+\khatwa{2. الدوال، التمثيل البياني واستنتاج الفترة}
+$y_A = 11x$، $y_B = 5x + 600$، $y_C = 3x + 1200$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.4cm,height=4.4cm,
+  axis lines=middle,xlabel={$x\;(\mathrm{min})$},ylabel={$y\;(\mathrm{DA})$},
+  xmin=0,xmax=360,ymin=0,ymax=3200,
+  xtick={0,50,100,200,300,350},ytick={0,600,1100,1600,2100,2600},
+  scaled y ticks=false,tick label style={font=\tiny},
+  grid=both,grid style={gray!25,very thin}
+]
+  \addplot[ramiBlue,line width=1.1pt,domain=0:280]{11*x};
+  \addplot[ramiTeal,line width=1.2pt,domain=0:350]{5*x+600};
+  \addplot[ramiOrange,line width=1.1pt,domain=0:350]{3*x+1200};
+  \draw[ramiGray,dashed,thin](axis cs:100,0)|-(axis cs:0,1100);
+  \draw[ramiGray,dashed,thin](axis cs:300,0)|-(axis cs:0,2100);
+  \fill[ramiNavy](axis cs:100,1100)circle(1.8pt)(axis cs:300,2100)circle(1.8pt);
+  \node[ramiBlue,font=\tiny\bfseries]at(axis cs:230,2900){(أ)};
+  \node[ramiTeal,font=\tiny\bfseries]at(axis cs:220,1450){(ب)};
+  \node[ramiOrange,font=\tiny\bfseries]at(axis cs:110,1750){(ج)};
+\end{axis}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+يتقاطع (أ) و(ب) عند $(100\,;\,1100)$، ويتقاطع (ب) و(ج) عند $(300\,;\,2100)$. في البيان، يكون منحنى الصيغة (ب) في الأسفل تماماً عندما يكون $100 < x < 300\text{ دقيقة}$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][صيغتا اقتناء الجريدة (BEM 2012)]
+يقترح مدير صحيفة يومية على زبائنه صيغتين لاقتناء الجريدة:
+\begin{itemize}
+\item \textbf{الصيغة الأولى:} ثمن الجريدة $10\,\mathrm{DA}$.
+\item \textbf{الصيغة الثانية:} ثمن الجريدة $8\,\mathrm{DA}$ مع اشتراك سنوي قدره $500\,\mathrm{DA}$.
+\end{itemize}
+\begin{questions}
+\item انقل وأتمم الجدول:
+\begin{shakl}
+\begin{bxfit}
+\scriptsize
+\begin{tabular}{|c|c|c|c|}
+\hline
+عدد الجرائد المشتراة & $50$ & & \\
+\hline
+مبلغ الصيغة الأولى بـ $\mathrm{DA}$ & & $1000$ & \\
+\hline
+مبلغ الصيغة الثانية بـ $\mathrm{DA}$ & & & $3300$ \\
+\hline
+\end{tabular}
+\end{bxfit}
+\end{shakl}
+\item ليكن $x$ عدد الجرائد المشتراة. نسمّي $f(x)$ الثمن المدفوع بالصيغة الأولى و $g(x)$ الثمن المدفوع بالصيغة الثانية. عبّر عن $f(x)$ و $g(x)$ بدلالة $x$.
+\item مثّل بيانياً الدالتين $f(x)$ و $g(x)$ في معلم متعامد ومتجانس $(O\,;\,\vec{i},\vec{j})$ حيث $2\,\mathrm{cm}$ على محور الفواصل يمثّل $50$ جريدة و $2\,\mathrm{cm}$ على محور التراتيب يمثّل $500\,\mathrm{DA}$.
+\item حلّ المعادلة $f(x) = g(x)$ وماذا يمثّل الحلّ؟
+\item ما هي الصيغة الأفضل في الحالتين التاليتين: عند اقتناء $150$ جريدة؛ عند اقتناء $270$ جريدة.
+\end{questions}
+\begin{solution}
+\khatwa{1 و 2. الجدول والعبارتان}
+\begin{shakl}
+\begin{bxfit}
+\scriptsize
+\begin{tabular}{|c|c|c|c|}
+\hline
+\rowcolor{ramiNavy} \hd{عدد الجرائد} & \hd{$50$} & \hd{$100$} & \hd{$350$} \\
+\hline
+\RL{الصيغة الأولى ($\mathrm{DA}$)} & $500$ & $1000$ & $3500$ \\
+\hline
+\RL{الصيغة الثانية ($\mathrm{DA}$)} & $900$ & $1300$ & $3300$ \\
+\hline
+\end{tabular}
+\end{bxfit}
+\end{shakl}
+$f(x) = 10x$ و $g(x) = 8x + 500$.
+\khatwa{3 و 4. التمثيل وحلّ المعادلة $f(x)=g(x)$}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.2cm,height=4.2cm,
+  axis lines=middle,xlabel={$x$},ylabel={$y\;(\mathrm{DA})$},
+  xmin=0,xmax=370,ymin=0,ymax=3700,
+  xtick={0,50,150,250,350},ytick={0,500,1500,2500,3500},
+  scaled y ticks=false,tick label style={font=\tiny},
+  grid=both,grid style={gray!25,very thin}
+]
+  \addplot[ramiBlue,line width=1.2pt,domain=0:350]{10*x};
+  \addplot[ramiRed,line width=1.2pt,domain=0:350]{8*x+500};
+  \draw[ramiTeal,dashed,thin](axis cs:250,0)|-(axis cs:0,2500);
+  \fill[ramiTeal](axis cs:250,2500)circle(2pt);
+  \node[ramiBlue,font=\tiny\bfseries]at(axis cs:310,3400){$f$};
+  \node[ramiRed,font=\tiny\bfseries]at(axis cs:320,2800){$g$};
+\end{axis}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+$10x = 8x + 500 \implies 2x = 500 \implies x = 250$؛ يمثّل عدد الجرائد التي يتساوى عندها ثمن الصيغتين ($2500\,\mathrm{DA}$).
+\khatwa{5. الصيغة الأفضل}
+\begin{itemize}
+\item عند $150$ جريدة ($150 < 250$): الصيغة \textbf{الأولى} أفضل ($1500\,\mathrm{DA} < 1700\,\mathrm{DA}$).
+\item عند $270$ جريدة ($270 > 250$): الصيغة \textbf{الثانية} أفضل ($2660\,\mathrm{DA} < 2700\,\mathrm{DA}$).
+\end{itemize}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][عروض كراء سيارة لحفل زفاف (BEM 2013)]
+لإقامة حفل زفاف قرّرت عائلة كراء سيارة فاخرة فاتّصل الأب محمّد بثلاث وكالات فقدّموا له عروضاً حسب المعطيات المقابلة:
+\begin{itemize}
+\item \textbf{عرض الوكالة الأولى:} دفع مبلغ $4000\,\mathrm{DA}$ لليوم الواحد.
+\item \textbf{عرض الوكالة الثانية:} دفع مبلغ $3000\,\mathrm{DA}$ لليوم الواحد يضاف إليه ضمان غير مسترجع قدره $1000\,\mathrm{DA}$.
+\item \textbf{عرض الوكالة الثالثة:} دفع مبلغ $16000\,\mathrm{DA}$ لمدّة لا تتعدّى أسبوعاً واحداً.
+\end{itemize}
+لو كنت في مكان سمير ساعد الأب محمّد في:
+\begin{questions}
+\item اختيار العرض الأنسب والأقلّ تكلفة لكراء سيارة لمدّة $7$ أيّام.
+\item $x$ عدد الأيّام التي يستغلّ فيها الأب محمّد السيارة.
+  \begin{harfs}
+  \item عبّر، بدلالة $x$، عن العرض الأوّل بالدالة $f(x)$ وعن العرض الثاني بالدالة $g(x)$ وعن العرض الثالث بالدالة $h(x)$.
+  \item مثّل بيانياً في معلم متعامد ومتجانس $(O\,;\,\vec{i},\vec{j})$ الدوال $f$، $g$ و $h$ (حيث كلّ $2\,\mathrm{cm}$ من محور الفواصل يمثّل يوماً واحداً وكلّ $1\,\mathrm{cm}$ من محور التراتيب يمثّل $2000\,\mathrm{DA}$).
+  \end{harfs}
+\item اعتماداً على البيان املأ الجدول الآتي:
+\begin{shakl}
+\begin{bxfit}
+\scriptsize
+\begin{tabular}{|c|c|c|c|}
+\hline
+الأيّام / العروض & اليوم الأوّل & اليوم الرابع & اليوم الخامس \\
+\hline
+العرض 1 & & & \\
+\hline
+العرض 2 & & & \\
+\hline
+العرض 3 & & & \\
+\hline
+\end{tabular}
+\end{bxfit}
+\end{shakl}
+\item
+  \begin{harfs}
+  \item حلّ المعادلات الآتية لإيجاد $x$ عدد الأيّام المستغلّة: $f(x)=g(x)$ ؛ $f(x)=h(x)$ ؛ $g(x)=h(x)$.
+  \item ماذا يمثّل حلّ كلّ معادلة؟
+  \end{harfs}
+\end{questions}
+\begin{solution}
+\khatwa{1. العرض الأنسب لـ $7$ أيّام}
+العرض 1: $4000\times 7 = 28000\,\mathrm{DA}$؛ العرض 2: $3000\times 7+1000 = 22000\,\mathrm{DA}$؛ العرض 3: $16000\,\mathrm{DA}$. إذن \colorbox{bxsol!15}{\textbf{العرض الثالث}} هو الأقلّ تكلفة.
+\khatwa{2 و 3. الدوال، البيان والجدول}
+$f(x) = 4000x$، $g(x) = 3000x + 1000$، $h(x) = 16000$ ($0 \le x \le 7$).
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.4cm,height=4.3cm,
+  axis lines=middle,xlabel={$x$},ylabel={$y\;(\mathrm{DA})$},
+  xmin=0,xmax=7.5,ymin=0,ymax=29000,
+  xtick={0,1,2,3,4,5,6,7},ytick={0,4000,8000,12000,16000,20000,24000,28000},
+  scaled y ticks=false,tick label style={font=\tiny},
+  grid=both,grid style={gray!25,very thin}
+]
+  \addplot[ramiBlue,line width=1.1pt,domain=0:7]{4000*x};
+  \addplot[ramiTeal,line width=1.1pt,domain=0:7]{3000*x+1000};
+  \addplot[ramiRed,line width=1.1pt,domain=0:7]{16000};
+  \fill[ramiNavy](axis cs:1,4000)circle(1.8pt)(axis cs:4,16000)circle(1.8pt)(axis cs:5,16000)circle(1.8pt);
+  \node[ramiBlue,font=\tiny\bfseries]at(axis cs:6.3,27000){$f$};
+  \node[ramiTeal,font=\tiny\bfseries]at(axis cs:6.5,19500){$g$};
+  \node[ramiRed,font=\tiny\bfseries]at(axis cs:1.8,17500){$h$};
+\end{axis}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{shakl}
+\begin{bxfit}
+\scriptsize
+\begin{tabular}{|c|c|c|c|}
+\hline
+\rowcolor{ramiNavy} \hd{الأيّام / العروض} & \hd{اليوم الأوّل} & \hd{اليوم الرابع} & \hd{اليوم الخامس} \\
+\hline
+العرض 1 ($f$) & $4000$ & $16000$ & $20000$ \\
+\hline
+العرض 2 ($g$) & $4000$ & $13000$ & $16000$ \\
+\hline
+العرض 3 ($h$) & $16000$ & $16000$ & $16000$ \\
+\hline
+\end{tabular}
+\end{bxfit}
+\end{shakl}
+\khatwa{4. حلّ المعادلات ومعناها}
+\begin{itemize}
+\item $f(x)=g(x)$ أي $4000x = 3000x + 1000$ ومنه $x = 1$ (تساوي العرضين 1 و 2 في اليوم الأوّل بـ $4000\,\mathrm{DA}$).
+\item $f(x)=h(x)$ أي $4000x = 16000$ ومنه $x = 4$ (تساوي العرضين 1 و 3 في اليوم الرابع بـ $16000\,\mathrm{DA}$).
+\item $g(x)=h(x)$ أي $3000x + 1000 = 16000$ ومنه $x = 5$ (تساوي العرضين 2 و 3 في اليوم الخامس بـ $16000\,\mathrm{DA}$).
+\end{itemize}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][عرضا الرسائل القصيرة (\textenglish{SMS})]
+بمناسبة عيد الأضحى قدّمت مؤسّسة للهاتف النقّال عرضين لمدّة أسبوع للتواصل وتبادل التهاني بواسطة الرسائل القصيرة (\textenglish{SMS}):
+\begin{itemize}
+\item \textbf{العرض الأوّل:} $3\,\mathrm{DA}$ للرسالة الواحدة.
+\item \textbf{العرض الثاني:} $1{,}5\,\mathrm{DA}$ للرسالة الواحدة مع اقتطاع مبلغ جزافي قدره $30\,\mathrm{DA}$ من الرصيد.
+\end{itemize}
+\begin{questions}
+\item انقل وأكمل الجدول:
+\begin{shakl}
+\begin{bxfit}
+\scriptsize
+\begin{tabular}{|c|c|c|c|}
+\hline
+\RL{عدد الرسائل (\textenglish{SMS})} & $10$ & & \\
+\hline
+\RL{المبلغ حسب العرض الأوّل بـ $\mathrm{DA}$} & & $45$ & \\
+\hline
+\RL{المبلغ حسب العرض الثاني بـ $\mathrm{DA}$} & & & $90$ \\
+\hline
+\end{tabular}
+\end{bxfit}
+\end{shakl}
+\item $x$ يعبّر عن عدد الرسائل المرسلة. $y_1$ هو المبلغ حسب العرض الأوّل و $y_2$ هو المبلغ حسب العرض الثاني. عبّر عن $y_1$ و $y_2$ بدلالة $x$.
+\item $f$ و $g$ دالتان حيث: $f(x) = 3x$ و $g(x) = 1{,}5x + 30$. مثّل بيانياً الدالتين $f$ و $g$ في نفس المعلم المتعامد والمتجانس حيث $1\,\mathrm{cm}$ على محور الفواصل يمثّل $5$ رسائل \textenglish{SMS} و $1\,\mathrm{cm}$ على محور التراتيب يمثّل $10\,\mathrm{DA}$.
+\item يريد الأخوان زينب وكريم استغلال هذين العرضين لهذه المناسبة، في رصيد كريم $120\,\mathrm{DA}$ ويريد تهنئة أكبر عدد من الأشخاص، أمّا زينب فتريد تهنئة زميلاتها في الدراسة وعددهنّ $15$. بقراءة بيانية، ما هو العرض المناسب لكلّ منهما؟ (مع الشرح).
+\end{questions}
+\begin{solution}
+\khatwa{1 و 2. الجدول والعبارتان}
+\begin{shakl}
+\begin{bxfit}
+\scriptsize
+\begin{tabular}{|c|c|c|c|}
+\hline
+\rowcolor{ramiNavy} \hd{\RL{عدد الرسائل (\textenglish{SMS})}} & \hd{$10$} & \hd{$15$} & \hd{$40$} \\
+\hline
+\RL{العرض الأوّل ($\mathrm{DA}$)} & $30$ & $45$ & $120$ \\
+\hline
+\RL{العرض الثاني ($\mathrm{DA}$)} & $45$ & $52{,}5$ & $90$ \\
+\hline
+\end{tabular}
+\end{bxfit}
+\end{shakl}
+$y_1 = 3x$ و $y_2 = 1{,}5x + 30$.
+\khatwa{3 و 4. التمثيل والقراءة البيانية}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.4cm,height=4.3cm,
+  axis lines=middle,xlabel={$x$},ylabel={$y\;(\mathrm{DA})$},
+  xmin=0,xmax=64,ymin=0,ymax=135,
+  xtick={0,10,15,20,30,40,50,60},ytick={0,30,60,90,120},
+  tick label style={font=\tiny},grid=both,grid style={gray!25,very thin}
+]
+  \addplot[ramiBlue,line width=1.2pt,domain=0:44]{3*x};
+  \addplot[ramiRed,line width=1.2pt,domain=0:62]{1.5*x+30};
+  \draw[ramiTeal,dashed,thin](axis cs:20,0)|-(axis cs:0,60);
+  \draw[ramiGray,dashed,thin](axis cs:0,120)--(axis cs:60,120)--(axis cs:60,0);
+  \fill[ramiTeal](axis cs:20,60)circle(2pt);
+  \fill[ramiRed](axis cs:60,120)circle(2pt);
+  \node[ramiBlue,font=\tiny\bfseries]at(axis cs:36,125){$f$};
+  \node[ramiRed,font=\tiny\bfseries]at(axis cs:53,98){$g$};
+\end{axis}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{itemize}
+\item \textbf{كريم ($120\,\mathrm{DA}$):} نرسم المستقيم الأفقي $y=120$؛ في العرض الأوّل يرسل $40$ رسالة وفي العرض الثاني يرسل $60$ رسالة. إذن \colorbox{bxsol!15}{\textbf{العرض الثاني}} أنسب لكريم.
+\item \textbf{زينب ($15$ رسالة):} عند الفاصلة $x=15$ نجد $f(15)=45\,\mathrm{DA}$ أقلّ من $g(15)=52{,}5\,\mathrm{DA}$ (منحنى $f$ أسفل). إذن \colorbox{bxsol!15}{\textbf{العرض الأوّل}} أنسب لزينب.
+\end{itemize}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][قطعة أرض عمّي أحمد (BEM 2015)]
+\textbf{I)} لعمّي أحمد قطعة أرض مستطيلة الشكل مساحتها $1000\,\mathrm{m}^2$، عرضها خُمْسا $\left(\dfrac{2}{5}\right)$ طولها. أوجد بُعْدَي هذه القطعة.\\
+\textbf{II)} تنازل عمّي أحمد لأخيه عن جزء من هذه القطعة مساحته $100\,\mathrm{m}^2$ وخصّص الجزء الباقي منها لاستغلاله مشتلة للورود والأشجار، لهذا الغرض قسّم هذا الجزء عشوائياً إلى قطعتين كما هو موضّح في الشكل:
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.105,line cap=round,line join=round]
+  \coordinate (A) at (0,20);
+  \coordinate (B) at (40,20);
+  \coordinate (C) at (50,0);
+  \coordinate (D) at (0,0);
+  \coordinate (M) at (12,0);
+  \fill[ramiGreen!55] (A)--(B)--(M)--(D)--cycle;
+  \fill[ramiPurple!35] (B)--(C)--(M)--cycle;
+  \draw[ramiNavy,line width=1.1pt] (A)--(B)--(C)--(D)--cycle (B)--(M);
+  \rRight{A}{D}{M}
+  \node[above left,font=\scriptsize\bfseries] at (A) {$A$};
+  \node[above right,font=\scriptsize\bfseries] at (B) {$B$};
+  \node[below right,font=\scriptsize\bfseries] at (C) {$C$};
+  \node[below left,font=\scriptsize\bfseries] at (D) {$D$};
+  \node[below,font=\scriptsize\bfseries] at (M) {$M$};
+  \node[font=\scriptsize\bfseries,ramiNavy] at (16,10) {\RL{الأشجار}};
+  \node[font=\scriptsize\bfseries,ramiNavy] at (36,6) {\RL{الورود}};
+  \draw[<->,ramiRed,thin] (0,23.5) -- (40,23.5) node[midway,above,font=\tiny\bfseries] {$40\,\mathrm{m}$};
+  \draw[<->,ramiRed,thin] (-4,0) -- (-4,20) node[midway,left,font=\tiny\bfseries] {$20\,\mathrm{m}$};
+  \draw[<->,ramiRed,thin] (0,-4.5) -- (50,-4.5) node[midway,below,font=\tiny\bfseries] {$50\,\mathrm{m}$};
+  \node[below,font=\tiny\bfseries,ramiRed] at (6,-0.5) {$x$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+نضع $DM = x$ ($M$ نقطة من $[DC]$ مع $0 \le x \le 50$). لتكن $f(x)$ مساحة المثلث $BCM$ و $g(x)$ مساحة الرباعي $ABMD$.
+\begin{questions}
+\item
+  \begin{harfs}
+  \item عبّر عن $f(x)$ و $g(x)$ بدلالة $x$.
+  \item ساعِد عمّي أحمد لإيجاد الطول $DM$ حتّى تكون لقطعتي الأرض نفس المساحة.
+  \end{harfs}
+\item
+  \begin{harfs}
+  \item في المستوي المنسوب إلى المعلم المتعامد والمتجانس $(O\,;\,\vec{i},\vec{j})$، مثّل بيانياً الدالتين: $f(x) = 500 - 10x$ و $g(x) = 10x + 400$ ($1\,\mathrm{cm}$ على محور الفواصل يمثّل $2\,\mathrm{m}$ و $1\,\mathrm{cm}$ على محور التراتيب يمثّل $50\,\mathrm{m}^2$).
+  \item فسّر بيانياً مساعدتك السابقة لعمّي أحمد، مع تحديد قيمة المساحة في هذه الحالة.
+  \end{harfs}
+\end{questions}
+\begin{solution}
+\khatwa{الجزء I: بُعْدا المستطيل}
+نفرض الطول $L$، فيكون العرض $\dfrac{2}{5}L$:
+\[
+L \times \frac{2}{5}L = 1000 \implies L^2 = 2500 \implies L = 50\,\mathrm{m}
+\]
+ومنه العرض: $l = \dfrac{2}{5} \times 50 = 20\,\mathrm{m}$.
+\khatwa{الجزء II — 1. التعبير والمساواة}
+\begin{harfs}
+\item $MC = 50 - x$؛ إذن مساحة المثلث $BCM$:
+  \begin{align*}
+  f(x) &= \frac{AD \times MC}{2} \\
+       &= \frac{20(50-x)}{2} = 500 - 10x
+  \end{align*}
+  ومساحة شبه المنحرف $ABMD$:
+  \begin{align*}
+  g(x) &= \frac{(AB + DM)\times AD}{2} \\
+       &= \frac{(40+x)\times 20}{2} = 10x + 400
+  \end{align*}
+\item $f(x) = g(x)$ أي $500 - 10x = 10x + 400$، ومنه $20x = 100$، إذن $DM = x = 5\,\mathrm{m}$.
+\end{harfs}
+\khatwa{الجزء II — 2. التمثيل والتفسير البياني}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.2cm,height=4.0cm,
+  axis lines=middle,xlabel={$x\;(\mathrm{m})$},ylabel={$y\;(\mathrm{m}^2)$},
+  xmin=0,xmax=52,ymin=0,ymax=950,
+  xtick={0,5,10,20,30,40,50},ytick={0,200,450,600,800},
+  tick label style={font=\tiny},grid=both,grid style={gray!25,very thin}
+]
+  \addplot[ramiPurple,line width=1.2pt,domain=0:50]{500-10*x};
+  \addplot[ramiGreen!80!black,line width=1.2pt,domain=0:50]{10*x+400};
+  \draw[ramiTeal,dashed,thin](axis cs:5,0)|-(axis cs:0,450);
+  \fill[ramiTeal](axis cs:5,450)circle(2pt);
+  \node[ramiPurple,font=\tiny\bfseries]at(axis cs:32,250){$f$};
+  \node[ramiGreen!75!black,font=\tiny\bfseries]at(axis cs:34,820){$g$};
+\end{axis}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+نقطة التقاطع هي $(5\,;\,450)$؛ يعني عندما يكون $DM = 5\,\mathrm{m}$ تتساوى مساحتا القطعتين وتبلغ مساحة كلّ منهما $450\,\mathrm{m}^2$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][قطعة أرض أحمد وفاطمة (BEM 2017)]
+$ABCD$ قطعة أرض مربّعة الشكل مساحتها $324\,\mathrm{m}^2$ ملك للأخوين أحمد وفاطمة ومجزّأة حسب المخطّط المقابل:
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.16,line cap=round,line join=round]
+  \coordinate (D) at (0,0); \coordinate (C) at (18,0);
+  \coordinate (B) at (18,18); \coordinate (A) at (0,18);
+  \coordinate (E) at (6,18); \coordinate (M) at (18,9);
+  \fill[ramiOrange!65] (A)--(E)--(M)--(C)--(D)--cycle;
+  \fill[ramiGold!35] (E)--(B)--(M)--cycle;
+  \draw[ramiNavy,line width=1.1pt] (A)--(B)--(C)--(D)--cycle (E)--(M);
+  \node[above left,font=\scriptsize\bfseries] at (A) {$A$};
+  \node[above right,font=\scriptsize\bfseries] at (B) {$B$};
+  \node[below right,font=\scriptsize\bfseries] at (C) {$C$};
+  \node[below left,font=\scriptsize\bfseries] at (D) {$D$};
+  \node[above,font=\scriptsize\bfseries] at (E) {$E$};
+  \node[right,font=\scriptsize\bfseries] at (M) {$M$};
+  \node[above,font=\tiny\bfseries,ramiRed] at (12,18) {$12\,\mathrm{m}$};
+  \node[right,font=\tiny\bfseries,ramiRed] at (18,13.5) {$x$};
+  \node[left,font=\tiny\bfseries,ramiNavy] at (0,9) {$a$};
+  \node[font=\scriptsize\bfseries,ramiNavy] at (14,15) {$S_1$};
+  \node[font=\scriptsize\bfseries,ramiNavy] at (7,8) {$S_2$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\textbf{الجزء الأوّل:}
+\begin{questions}
+\item احسب $a$ طول ضلع هذه القطعة.
+\item $M$ نقطة متحرّكة على الضلع $[BC]$ حيث $BM = x$، و $E$ نقطة من $[BA]$ حيث $BE = 12\,\mathrm{m}$. الجزء $EBM$ تملكه فاطمة والجزء $AEMCD$ يملكه أحمد.
+  \begin{harfs}
+  \item ليكن $S_1$ مساحة الجزء $EBM$ و $S_2$ مساحة الجزء $AEMCD$. اكتب بدلالة $x$ كلّاً من المساحتين $S_1$ و $S_2$.
+  \item ساعد الأخوين على تحديد موضع النقطة $M$ بحيث تكون مساحة قطعة أحمد ضعف مساحة قطعة فاطمة.
+  \end{harfs}
+\end{questions}
+\textbf{الجزء الثاني:} المستوي منسوب إلى معلم متعامد ومتجانس $(O\,;\,I\,;\,J)$.
+\begin{questions}
+\item مثّل بيانياً الدالتين $f$ و $g$ حيث: $f(x) = 12x$ و $g(x) = -6x + 324$ ($1\,\mathrm{cm}$ على محور الفواصل يمثّل $2\,\mathrm{m}$ و $1\,\mathrm{cm}$ على محور التراتيب يمثّل $36\,\mathrm{m}^2$).
+\item بقراءة بيانية فسّر مساعدتك السابقة للأخوين حول تحديد موضع النقطة $M$ مع إيجاد مساحة كلّ من القطعتين.
+\end{questions}
+\begin{solution}
+\khatwa{الجزء الأوّل: طول الضلع والمساحتان}
+\begin{questions}
+\item $a^2 = 324 \implies a = \sqrt{324} = 18\,\mathrm{m}$.
+\item
+  \begin{harfs}
+  \item المثلث $EBM$ قائم في $B$: $S_1 = \dfrac{BE \times BM}{2} = \dfrac{12x}{2} = 6x$؛ ومساحة أحمد: $S_2 = 324 - 6x$.
+  \item $S_2 = 2S_1$ أي $324 - 6x = 12x$، ومنه $18x = 324$، إذن $x = 18\,\mathrm{m}$ (أي تنطبق $M$ على الرأس $C$).
+  \end{harfs}
+\end{questions}
+\khatwa{الجزء الثاني: التمثيل والقراءة البيانية}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.2cm,height=4.0cm,
+  axis lines=middle,xlabel={$x\;(\mathrm{m})$},ylabel={$y\;(\mathrm{m}^2)$},
+  xlabel style={font=\tiny,right},ylabel style={font=\tiny,above},
+  xmin=0,xmax=20,ymin=0,ymax=360,
+  xtick={0,4,8,12,16,18},ytick={0,72,144,216,288,324},
+  tick label style={font=\tiny},grid=both,grid style={gray!25,very thin}
+]
+  \addplot[ramiBlue,line width=1.2pt,domain=0:18]{12*x};
+  \addplot[ramiRed,line width=1.2pt,domain=0:18]{-6*x+324};
+  \draw[ramiTeal,dashed,thin](axis cs:18,0)|-(axis cs:0,216);
+  \fill[ramiTeal](axis cs:18,216)circle(2pt);
+  \node[ramiBlue,font=\tiny\bfseries]at(axis cs:11,165){$f$};
+  \node[ramiRed,font=\tiny\bfseries]at(axis cs:8.5,305){$g$};
+\end{axis}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+نقطة التقاطع هي $(18\,;\,216)$؛ عندما $BM = 18\,\mathrm{m}$ ($M$ منطبقة على $C$) تكون مساحة قطعة أحمد $S_2 = 216\,\mathrm{m}^2$ ومساحة قطعة فاطمة $S_1 = \dfrac{216}{2} = 108\,\mathrm{m}^2$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][راتبا عبد الله ومحمّد (BEM 2018)]
+عبد الله ومحمّد عاملان في مؤسّسة لصناعة ألعاب الأطفال، راتبهما الشهري على النحو التالي:
+\begin{itemize}
+\item \textbf{عبد الله راتبه:} $20000\,\mathrm{DA}$ إضافة إلى $200\,\mathrm{DA}$ لكلّ لعبة يتمّ صنعها.
+\item \textbf{محمّد راتبه:} $30000\,\mathrm{DA}$ إضافة إلى $100\,\mathrm{DA}$ لكلّ لعبة يتمّ صنعها.
+\end{itemize}
+\textbf{الجزء الأوّل:}
+\begin{questions}
+\item ما هو الراتب الشهري الذي يتقاضاه كلّ منهما إذا تمّ صنع $120$ لعبة؟
+\item ليكن $x$ عدد اللعب المصنوعة في مدّة شهر. عبّر بدلالة $x$ عن $y_1$ راتب عبد الله وعن $y_2$ راتب محمّد.
+\end{questions}
+\textbf{الجزء الثاني:}
+\begin{questions}
+\item في المستوي المنسوب إلى المعلم المتعامد والمتجانس $(O\,;\,I\,;\,J)$، ارسم المستقيمين $(D_1)$ و $(D_2)$ ممثّلا الدالتين $g$ و $h$ حيث $g(x) = 200x + 20000$ و $h(x) = 100x + 30000$ ($1\,\mathrm{cm}$ على محور الفواصل يمثّل $50$ لعبة، $1\,\mathrm{cm}$ على محور التراتيب يمثّل $5000\,\mathrm{DA}$).
+\item حلّ جملة المعادلتين $\begin{cases} y = 200x + 20000 \\ y = 100x + 30000 \end{cases}$، ثمّ أعطِ تفسيراً بيانياً لهذا الحلّ. بقراءة بيانية متى يكون راتب عبد الله أكبر من راتب محمّد؟
+\end{questions}
+\begin{solution}
+\khatwa{الجزء الأوّل}
+عند $120$ لعبة: راتب عبد الله $200(120)+20000=44000\,\mathrm{DA}$، وراتب محمّد $100(120)+30000=42000\,\mathrm{DA}$.\\
+بدلالة $x$: $y_1 = 200x + 20000$ و $y_2 = 100x + 30000$.
+\khatwa{الجزء الثاني}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.2cm,height=4.0cm,
+  axis lines=middle,xlabel={$x$},ylabel={$y\;(\mathrm{DA})$},
+  xmin=0,xmax=160,ymin=0,ymax=52000,
+  xtick={0,50,100,150},ytick={0,10000,20000,30000,40000,50000},
+  scaled y ticks=false,tick label style={font=\tiny},
+  grid=both,grid style={gray!25,very thin}
+]
+  \addplot[ramiBlue,line width=1.2pt,domain=0:150]{200*x+20000};
+  \addplot[ramiRed,line width=1.2pt,domain=0:150]{100*x+30000};
+  \draw[ramiTeal,dashed,thin](axis cs:100,0)|-(axis cs:0,40000);
+  \fill[ramiTeal](axis cs:100,40000)circle(2pt);
+  \node[ramiBlue,font=\tiny\bfseries]at(axis cs:138,49500){$(D_1)$};
+  \node[ramiRed,font=\tiny\bfseries]at(axis cs:138,40500){$(D_2)$};
+\end{axis}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+حلّ الجملة: $200x+20000 = 100x+30000$، ومنه $100x = 10000$، أي $x = 100$ و $y = 40000$.\\
+تقاطع المستقيمين عند $(100\,;\,40000)$ يعني تساوي الراتبين عند صنع $100$ لعبة. ويكون راتب عبد الله أكبر من راتب محمّد عندما يفوق عدد اللعب $100\text{ لعبة}$ (منحنى $(D_1)$ فوق $(D_2)$).
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تسعيرتا المسبح البلدي (BEM 2019)]
+يقترح مدير المسبح البلدي على السبّاحين التسعيرتين الآتيتين:
+\begin{itemize}
+\item \textbf{التسعيرة الأولى:} $100\,\mathrm{DA}$ للحصّة الواحدة لغير المنخرطين.
+\item \textbf{التسعيرة الثانية:} $80\,\mathrm{DA}$ للحصّة الواحدة مع اشتراك شهري قدره $400\,\mathrm{DA}$.
+\end{itemize}
+\begin{questions}
+\item ما هو عدد الحصص التي يمكنك الحصول عليها في كلّ تسعيرة إذا دفعت مبلغ $2800\,\mathrm{DA}$؟
+\item باعتبار $x$ عدد الحصص في الشهر وبالاستعانة بتمثيل بياني، أعطِ أفضل التسعيرتين حسب عدد الحصص خلال شهر واحد. يمكنك أخذ: ($1\,\mathrm{cm}$ على محور الفواصل يمثّل $4$ حصص، $1\,\mathrm{cm}$ على محور التراتيب يمثّل $400\,\mathrm{DA}$).
+\end{questions}
+\begin{solution}
+\khatwa{1. عدد الحصص مقابل $2800\,\mathrm{DA}$}
+\begin{itemize}
+\item التسعيرة الأولى: $2800 \div 100 = 28\text{ حصّة}$.
+\item التسعيرة الثانية: $(2800 - 400) \div 80 = 2400 \div 80 = 30\text{ حصّة}$.
+\end{itemize}
+\khatwa{2. التمثيل البياني واختيار الأفضل}
+نعبّر بدلالة $x$: $f(x) = 100x$ و $g(x) = 80x + 400$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.2cm,height=4.0cm,
+  axis lines=middle,xlabel={$x$},ylabel={$y\;(\mathrm{DA})$},
+  xmin=0,xmax=32,ymin=0,ymax=3200,
+  xtick={0,4,8,12,16,20,24,28},ytick={0,400,800,1200,1600,2000,2400,2800},
+  scaled y ticks=false,tick label style={font=\tiny},
+  grid=both,grid style={gray!25,very thin}
+]
+  \addplot[ramiBlue,line width=1.2pt,domain=0:30]{100*x};
+  \addplot[ramiRed,line width=1.2pt,domain=0:30]{80*x+400};
+  \draw[ramiTeal,dashed,thin](axis cs:20,0)|-(axis cs:0,2000);
+  \fill[ramiTeal](axis cs:20,2000)circle(2pt);
+  \node[ramiBlue,font=\tiny\bfseries]at(axis cs:26,2850){$f$};
+  \node[ramiRed,font=\tiny\bfseries]at(axis cs:27,2300){$g$};
+\end{axis}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+يتقاطع المستقيمان في $(20\,;\,2000)$: لأقلّ من $20$ حصّة التسعيرة \textbf{الأولى} أفضل؛ عند $20$ حصّة متساويتان ($2000\,\mathrm{DA}$)، ولأكثر من $20$ حصّة التسعيرة \textbf{الثانية} أفضل.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][السيارة والدرّاجة النارية بين القرية والمدينة]
+انطلقت درّاجة نارية من القرية في اتّجاه المدينة على الساعة $8\,\mathrm{h}$ بسرعة ثابتة قدرها $30\,\mathrm{km/h}$. وانطلقت سيارة من نفس القرية في اتّجاه نفس المدينة على الساعة $10\,\mathrm{h}$ بسرعة ثابتة قدرها $50\,\mathrm{km/h}$. المسافة بين القرية والمدينة هي $200\,\mathrm{km}$. بعد مدّة $t$ قطعت السيارة المسافة $f(t)$ وقطعت الدرّاجة النارية المسافة $g(t)$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.82,line cap=round]
+  \draw[ramiNavy,line width=2pt] (0,0) -- (6.8,0);
+  \fill[ramiGreen!20,draw=ramiGreen!75!black,thick,rounded corners=4pt] (-0.9,-0.32) rectangle (0.3,0.32);
+  \node[font=\scriptsize\bfseries,ramiNavy] at (-0.3,0) {\RL{القرية}};
+  \fill[ramiGold!30,draw=ramiOrange,thick,rounded corners=4pt] (6.5,-0.32) rectangle (7.8,0.32);
+  \node[font=\scriptsize\bfseries,ramiNavy] at (7.15,0) {\RL{المدينة}};
+  \draw[rvec,ramiBlue] (1.2,0.35) -- (2.8,0.35) node[midway,above,font=\tiny\bfseries,ramiBlue] {\RL{سيارة $50\,\mathrm{km/h}$ ($10\,\mathrm{h}$)}};
+  \draw[rvec,ramiRed] (3.4,-0.35) -- (5.0,-0.35) node[midway,below,font=\tiny\bfseries,ramiRed] {\RL{درّاجة $30\,\mathrm{km/h}$ ($8\,\mathrm{h}$)}};
+  \node[above,font=\tiny\bfseries,ramiGray] at (5.7,0.05) {$200\,\mathrm{km}$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{questions}
+\item عبّر عن كلّ من $f(t)$ و $g(t)$ بدلالة $t$.
+\item متى تلتحق السيارة بالدرّاجة النارية؟ حدّد عندئذ المسافة المقطوعة.
+\end{questions}
+\begin{solution}
+\khatwa{1. التعبير عن $f(t)$ و $g(t)$ بدلالة $t$}
+نعتبر $t$ المدّة الزمنية بالساعات انطلاقاً من لحظة انطلاق السيارة ($10\,\mathrm{h}$)، فتكون الدرّاجة النارية قد سارت قبلها بساعتين ($10 - 8 = 2\,\mathrm{h}$):
+\begin{itemize}
+\item المسافة التي تقطعها السيارة: $f(t) = 50t$.
+\item المسافة التي تقطعها الدرّاجة النارية: $g(t) = 30(t + 2) = 30t + 60$.
+\end{itemize}
+\khatwa{2. لحظة الالتحاق والمسافة المقطوعة}
+تلتحق السيارة بالدرّاجة النارية عندما تتساوى المسافتان:
+\begin{align*}
+f(t) = g(t) &\implies 50t = 30t + 60 \\
+&\implies 20t = 60 \implies t = 3\,\mathrm{h}
+\end{align*}
+\begin{itemize}
+\item \textbf{لحظة الالتحاق:} $10\,\mathrm{h} + 3\,\mathrm{h} = 13\,\mathrm{h}$ (الواحدة بعد الظهر).
+\item \textbf{المسافة المقطوعة:} $f(3) = 50 \times 3 = 150\,\mathrm{km}$ (وهي أصغر من $200\,\mathrm{km}$، أي قبل الوصول إلى المدينة).
+\end{itemize}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.0cm,height=3.6cm,
+  axis lines=middle,xlabel={$t\;(\mathrm{h})$},ylabel={$d\;(\mathrm{km})$},
+  xmin=0,xmax=4.4,ymin=0,ymax=215,
+  xtick={0,1,2,3,4},ytick={0,60,100,150,200},
+  tick label style={font=\tiny},grid=both,grid style={gray!25,very thin}
+]
+  \addplot[ramiBlue,line width=1.2pt,domain=0:4]{50*x};
+  \addplot[ramiRed,line width=1.2pt,domain=0:4]{30*x+60};
+  \draw[ramiTeal,dashed,thin](axis cs:3,0)|-(axis cs:0,150);
+  \fill[ramiTeal](axis cs:3,150)circle(2pt);
+  \node[ramiBlue,font=\tiny\bfseries]at(axis cs:3.25,195){$f(t)$};
+  \node[ramiRed,font=\tiny\bfseries]at(axis cs:1.3,125){$g(t)$};
+\end{axis}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\tariqaukhra{إذا اعتبرنا $t'$ الزمن انطلاقاً من $8\,\mathrm{h}$ ($t'\ge 2$): $g(t')=30t'$ و $f(t')=50(t'-2)$، وبمساواتهما نجد $t'=5\,\mathrm{h}$، أي $8\,\mathrm{h}+5\,\mathrm{h}=13\,\mathrm{h}$ والمسافة $150\,\mathrm{km}$ نفسها.}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

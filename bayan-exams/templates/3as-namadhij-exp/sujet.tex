@@ -1,0 +1,796 @@
+%% =====================================================================
+%%  مكتبة البيان للمواضيع — سلسلة نماذج البكالوريا — الدالة الأسية
+%%  المصدر: كتاب «البيان في رياضيات البكالوريا»، قسم النماذج المعيارية
+%%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+%%  غيّر اسم المؤسسة واسمك أدناه؛ والتصميم من خيارات \documentclass:
+%%    classique | couleur | cadre | colonnes | bac   (و \theme{HEX} للون)
+%% =====================================================================
+%% كل تمرين: نص بكالوريا سابقة (مذكور مصدره) + حل مفصّل يظهر في corrige.pdf فقط.
+\documentclass[serie,couleur]{bayan-exam}
+\theme[E9A93B]{A4462A}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{3 ثانوي — علوم تجريبية / رياضيات / تقني رياضي}
+\duree{}
+\axe{الدالة الأسية}
+\titre{سلسلة نماذج البكالوريا: الدالة الأسية}
+
+\begin{document}
+\entete
+
+%% ---------------------------------------------------------- bac26s2e4
+\begin{exercice}[][دراسة شاملة لدالة أسية ناطقة وحساب تكاملي]
+{\small\color{ramiGray}\textbf{المصدر:} علوم تجريبية · بكالوريا 2026 م2 — نص التمرين الرابع (07 نقاط)}\par\smallskip
+$f$ الدالة المعرّفة على $\R^*$ بـ: $f(x)=1+\dfrac{5-4\e^x}{\e^{2x}-1}$، و $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد والمتجانس $(O;\vec\imath,\vec\jmath)$.
+\par 1) احسب النهايات: $\lim\limits_{x\to-\infty}f(x)$ ، $\lim\limits_{x\to0^-}f(x)$ ، $\lim\limits_{x\to0^+}f(x)$ ، $\lim\limits_{x\to+\infty}f(x)$، ثم فسّر النتائج هندسيًا.
+\par 2) \par
+أ) بيّن أنه من أجل كل $x$ من $\R^*$: $f'(x)=\dfrac{2\e^x(\e^x-2)(2\e^x-1)}{(\e^{2x}-1)^2}$. \quad \par
+ب) استنتج اتجاه تغيّر الدالة $f$، ثم شكّل جدول تغيّراتها.
+\par 3) بيّن أنه من أجل كل $x$ من $\R^*$: $f(-x)+f(x)=-3$، وفسّر النتيجة هندسيًا، ثم ارسم المنحنى $(C_f)$.
+\par 4) \par
+أ) تحقّق أنه من أجل كل $x$ من $\R^*$: $f(x)=-4+\dfrac12\left(\dfrac{9\e^x}{1+\e^x}-\dfrac{\e^x}{1-\e^x}\right)$.
+\par ب) احسب بدلالة $\lambda$ المساحة $\mathcal{A}(\lambda)$ للحيّز المستوي المحدّد بـ $(C_f)$ والمستقيمات التي معادلاتها: $y=-4$ ، $x=\lambda$ و $x=-\ln2$، حيث $\lambda<-\ln2$، ثم احسب $\lim\limits_{\lambda\to-\infty}\mathcal{A}(\lambda)$.
+\par 5) $g$ الدالة المعرّفة على المجال $]1,+\infty[$ بـ: $g(x)=f(\ln x)$. \par
+تحقّق أنه من أجل كل $x>1$: $g(x)=\dfrac{(x-2)^2}{x^2-1}$، وحدّد اتجاه تغيّر الدالة $g$، ثم شكّل جدول تغيّراتها.
+\begin{solution}
+\tadhkir{تغيير المتغير ومركز التناظر: بوضع $X = \e^x$ تتحول الدالة الأسية إلى كسر ناطق في $X$. وتكون النقطة $\Omega(a, b)$ مركز تناظر للمنحنى $(C_f)$ إذا وفقط إذا كان لكل $x \in D_f$ فإن $(2a - x) \in D_f$ و $f(2a - x) + f(x) = 2b$. وفي المكاملة اللوغاريتمية، كل كسر من الشكل $\frac{u'(x)}{u(x)}$ دالته الأصلية هي $\ln|u(x)|$.}
+
+\khatwa{1) حساب النهايات والتفسير الهندسي}
+مجموعة التعريف هي $D_f = \R^* = ]-\infty, 0[\ \cup\ ]0, +\infty[$.
+\begin{itemize}
+\item \textbf{عند $-\infty$:} لدينا $\limx{-\infty}\e^x = 0$ و $\limx{-\infty}\e^{2x} = 0$.
+ومن بالتعويض المباشر:
+\[\limx{-\infty}f(x) = 1 + \frac{5 - 4(0)}{0 - 1} = 1 + \frac{5}{-1} = 1 - 5 = -4.\]
+\textbf{التفسير الهندسي:} المستقيم ذو المعادلة $y = -4$ \textbf{مستقيم مقارب أفقي} للمنحنى $(C_f)$ بجوار $-\infty$.
+
+\item \textbf{عند $0^-$:} لدينا $\limx{0^-}(5 - 4\e^x) = 5 - 4 = 1 > 0$.
+ولما كان $x < 0$ فإن $2x < 0 \implies \e^{2x} < 1 \implies \e^{2x} - 1 < 0$، إذن $\limx{0^-}(\e^{2x}-1) = 0^-$.
+ومنه:
+\[\limx{0^-}f(x) = 1 + \frac{1}{0^-} = -\infty.\]
+
+\item \textbf{عند $0^+$:} لما كان $x > 0$ فإن $\e^{2x} - 1 > 0$، إذن $\limx{0^+}(\e^{2x}-1) = 0^+$.
+ومنه:
+\[\limx{0^+}f(x) = 1 + \frac{1}{0^+} = +\infty.\]
+\textbf{التفسير الهندسي:} المستقيم ذو المعادلة $x = 0$ (محور التراتيب) \textbf{مستقيم مقارب عمودي} للمنحنى $(C_f)$.
+
+\item \textbf{عند $+\infty$:} حالة عدم تعيين من الشكل $\left[\frac{\infty}{\infty}\right]$. نرفعها بإخراج العامل المشترك $\e^{2x}$:
+\[\frac{5 - 4\e^x}{\e^{2x} - 1} = \frac{\e^{2x}\left(5\e^{-2x} - 4\e^{-x}\right)}{\e^{2x}\left(1 - \e^{-2x}\right)} = \frac{5\e^{-2x} - 4\e^{-x}}{1 - \e^{-2x}}.\]
+بما أن $\limx{+\infty}\e^{-x} = 0$ و $\limx{+\infty}\e^{-2x} = 0$، فإن هذا الكسر يؤول إلى $\frac{0}{1} = 0$.
+إذن:
+\[\limx{+\infty}f(x) = 1 + 0 = 1.\]
+\textbf{التفسير الهندسي:} المستقيم ذو المعادلة $y = 1$ \textbf{مستقيم مقارب أفقي} للمنحنى $(C_f)$ بجوار $+\infty$.
+\end{itemize}
+
+\fakh{تنبيه في إشارة المقام: انتبه إلى أن $\e^{2x}-1$ تنعدم عند $x=0$ وتغير إشارتها: سالبة تمامًا بقيم أصغر وموجبة تمامًا بقيم أكبر؛ فلا تخلط بين $0^-$ و $0^+$ فتنعكس نهايتا المالانهاية.}
+
+\khatwa{2 — أ) حساب الدالة المشتقة $f'(x)$}
+الدالة $f$ قابلة للاشتقاق على كل من المجالين $]-\infty, 0[$ و $]0, +\infty[$ كحاصل قسمة ومجموع دوال قابلة للاشتقاق:
+مشتقة الكسر $\dfrac{u}{v}$ حيث $u(x) = 5 - 4\e^x \implies u'(x) = -4\e^x$ و $v(x) = \e^{2x} - 1 \implies v'(x) = 2\e^{2x}$:
+\begin{align*}
+f'(x) &= \frac{-4\e^x(\e^{2x}-1) - (5 - 4\e^x)(2\e^{2x})}{(\e^{2x}-1)^2} \\
+&= \frac{-4\e^{3x} + 4\e^x - 10\e^{2x} + 8\e^{3x}}{(\e^{2x}-1)^2} \\
+&= \frac{4\e^{3x} - 10\e^{2x} + 4\e^x}{(\e^{2x}-1)^2} = \frac{2\e^x\left(2\e^{2x} - 5\e^x + 2\right)}{(\e^{2x}-1)^2}.
+\end{align*}
+نحلل ثلاثي الحدود $2X^2 - 5X + 2$ حيث $X = \e^x$:
+مميزه $\Delta = (-5)^2 - 4(2)(2) = 25 - 16 = 9 > 0$.
+وجذراه هما $X_1 = \dfrac{5-3}{4} = \dfrac{1}{2}$ و $X_2 = \dfrac{5+3}{4} = 2$.
+إذن:
+\[2X^2 - 5X + 2 = 2\left(X - \frac{1}{2}\right)(X - 2) = (2X - 1)(X - 2).\]
+بتعويض $X = \e^x$:
+\[f'(x) = \frac{2\e^x(\e^x - 2)(2\e^x - 1)}{(\e^{2x}-1)^2}.\]
+وهي العبارة المطلوبة تمامًا.
+
+\khatwa{ب) اتجاه تغيّر الدالة $f$ وجدول تغيّراتها}
+بما أن $2\e^x > 0$ والمقام مربع تام موجبان تمامًا على $\R^*$، فإن إشارة $f'(x)$ تتحدد بإشارة الجداء $(\e^x - 2)(2\e^x - 1)$:
+\begin{itemize}
+\item $\e^x - 2 = 0 \iff \e^x = 2 \iff x = \ln 2 \approx 0.693$.
+\item $2\e^x - 1 = 0 \iff \e^x = \frac{1}{2} \iff x = \ln\left(\frac{1}{2}\right) = -\ln 2 \approx -0.693$.
+\end{itemize}
+ندرس إشارة العاملين:
+\begin{itemize}
+\item على المجالين $]-\infty, -\ln 2[$ و $]\ln 2, +\infty[$: العاملان من نفس الإشارة، فالجداء موجب؛ إذن $f'(x) > 0$. ومنه الدالة $f$ \textbf{متزايدة تمامًا} على كل من المجالين $]-\infty, -\ln 2]$ و $[\ln 2, +\infty[$.
+\item على المجالين $]-\ln 2, 0[$ و $]0, \ln 2[$: العاملان من إشارتين متعاكستين، فالجداء سالب؛ إذن $f'(x) < 0$. ومنه الدالة $f$ \textbf{متناقصة تمامًا} على كل من المجالين $[-\ln 2, 0[$ و $]0, \ln 2]$.
+\end{itemize}
+\textbf{القيم الحدية المحلية:}
+\begin{itemize}
+\item $f(-\ln 2) = 1 + \dfrac{5 - 4\left(\frac{1}{2}\right)}{\left(\frac{1}{2}\right)^2 - 1} = 1 + \dfrac{5 - 2}{\frac{1}{4} - 1} = 1 + \dfrac{3}{-\frac{3}{4}} = 1 - 4 = -3$ (قيمة حدية عظمى محلية).
+\item $f(\ln 2) = 1 + \dfrac{5 - 4(2)}{2^2 - 1} = 1 + \dfrac{5 - 8}{4 - 1} = 1 + \dfrac{-3}{3} = 1 - 1 = 0$ (قيمة حدية صغرى محلية).
+\end{itemize}
+
+\begin{shakl}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.8,espcl=2.1]{$x$/1,$f'(x)$/1,$f(x)$/2.2}{$-\infty$,$-\ln2$,$0$,$\ln2$,$+\infty$}
+\tkzTabLine{,+,z,-,d,-,z,+,}
+\tkzTabVar{-/$-4$,+/$-3$,-D+/$-\infty$/$+\infty$,-/$0$,+/$1$}
+\end{tikzpicture}
+\end{shakl}
+
+\khatwa{3) إثبات مركز التناظر والتمثيل البياني}
+نحسب $f(-x) + f(x)$ من أجل كل $x \in \R^*$:
+لدينا:
+\begin{align*}
+f(-x) &= 1 + \frac{5 - 4\e^{-x}}{\e^{-2x} - 1} = 1 + \frac{5 - \frac{4}{\e^x}}{\frac{1}{\e^{2x}} - 1} \\
+&= 1 + \frac{\frac{5\e^x - 4}{\e^x}}{\frac{1 - \e^{2x}}{\e^{2x}}} = 1 + \frac{\e^{2x}(5\e^x - 4)}{\e^x(1 - \e^{2x})} \\
+&= 1 + \frac{\e^x(5\e^x - 4)}{1 - \e^{2x}} = 1 - \frac{5\e^{2x} - 4\e^x}{\e^{2x} - 1}.
+\end{align*}
+بالجمع مع $f(x)$:
+\begin{align*}
+f(-x) + f(x) &= \left(1 - \frac{5\e^{2x} - 4\e^x}{\e^{2x}-1}\right) + \left(1 + \frac{5 - 4\e^x}{\e^{2x}-1}\right) \\
+&= 2 + \frac{5 - 4\e^x - 5\e^{2x} + 4\e^x}{\e^{2x}-1} = 2 + \frac{5(1 - \e^{2x})}{\e^{2x}-1} = 2 - 5 = -3.
+\end{align*}
+\textbf{التفسير الهندسي:}
+بما أن مجموعة التعريف متناظرة بالنسبة إلى الصفر، ولدينا $f(2(0) - x) + f(x) = 2\left(-\frac{3}{2}\right) = -3$؛
+نستنتج أن النقطة $\Omega\left(0, -\frac{3}{2}\right)$ هي \textbf{مركز تناظر} للمنحنى البياني $(C_f)$.
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[
+  width=11.5cm, height=7.5cm,
+  axis lines=middle,
+  xmin=-5.5, xmax=5.5,
+  ymin=-6.5, ymax=3.5,
+  grid=both,
+  grid style={ramiGray!25, dashed},
+  tick label style={font=\scriptsize},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1)}, anchor=north west},
+  ylabel style={at={(ticklabel* cs:1)}, anchor=south west},
+  xtick={-5,-4,-3,-2,-1,0,1,2,3,4,5},
+  ytick={-6,-5,-4,-3,-2,-1,0,1,2,3}
+]
+% المساحة المظللة بين المنحنى و y = -4
+\addplot[fill=ramiTeal!25, draw=none, domain=-3.5:-0.6931, samples=60]
+  {1 + (5 - 4*exp(x))/(exp(2*x) - 1)} \closedcycle;
+\addplot[fill=white, draw=none, domain=-3.5:-0.6931] {-4} \closedcycle;
+
+% المستقيمات المقاربة الأفقية
+\addplot[ramiRed, dashed, line width=0.9pt, domain=-5.5:5.5] {-4} node[pos=0.08, above, font=\scriptsize] {$y=-4$};
+\addplot[ramiRed, dashed, line width=0.9pt, domain=-5.5:5.5] {1} node[pos=0.92, above, font=\scriptsize] {$y=1$};
+
+% الفرع الأيسر (x < 0)
+\addplot[ramiBlue, line width=1.4pt, domain=-5.5:-0.06, samples=150] {1 + (5 - 4*exp(x))/(exp(2*x) - 1)};
+
+% الفرع الأيمن (x > 0)
+\addplot[ramiBlue, line width=1.4pt, domain=0.075:5.5, samples=150] {1 + (5 - 4*exp(x))/(exp(2*x) - 1)};
+
+% النقاط المميزة
+\addplot[only marks, mark=*, mark size=2.2pt, fill=ramiNavy] coordinates {
+  (-0.6931, -3) (0.6931, 0) (0, -1.5)
+};
+
+\node[above left, font=\scriptsize] at (axis cs:-0.69, -3.0) {$(- \ln 2, -3)$};
+\node[above right, font=\scriptsize] at (axis cs:0.69, 0.05) {$(\ln 2, 0)$};
+\node[right, font=\scriptsize, ramiRed] at (axis cs:0.1, -1.5) {$\Omega(0, -1.5)$};
+\node[ramiBlue, font=\small\bfseries] at (axis cs:2.8, 1.8) {$(C_f)$};
+\node[ramiTeal!80!black, font=\scriptsize] at (axis cs:-2.2, -3.4) {$\mathcal{A}(\lambda)$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+
+\khatwa{4 — أ) التحقق من العبارة المفككة للدالة $f$}
+نحسب الطرف الأيمن:
+\begin{align*}
+-4 + \frac{1}{2}\left(\frac{9\e^x}{1+\e^x} - \frac{\e^x}{1-\e^x}\right) &= -4 + \frac{1}{2}\left[\frac{9\e^x(1-\e^x) - \e^x(1+\e^x)}{(1+\e^x)(1-\e^x)}\right] \\
+&= -4 + \frac{1}{2}\left[\frac{9\e^x - 9\e^{2x} - \e^x - \e^{2x}}{1 - \e^{2x}}\right] \\
+&= -4 + \frac{1}{2}\left[\frac{8\e^x - 10\e^{2x}}{1 - \e^{2x}}\right] = -4 + \frac{4\e^x - 5\e^{2x}}{1 - \e^{2x}} \\
+&= -4 + \frac{5\e^{2x} - 4\e^x}{\e^{2x} - 1} = \frac{-4(\e^{2x}-1) + 5\e^{2x} - 4\e^x}{\e^{2x}-1} \\
+&= \frac{\e^{2x} - 4\e^x + 4}{\e^{2x}-1} = \frac{(\e^x - 2)^2}{\e^{2x}-1} \\
+&= \frac{(\e^{2x}-1) + 5 - 4\e^x}{\e^{2x}-1} = 1 + \frac{5 - 4\e^x}{\e^{2x}-1} = f(x). \quad\checkmark
+\end{align*}
+
+\limadha{لماذا هذا التفكيك النموذجي؟ لأن كل كسر فيه يمثل مشتقة لوغاريتمية تامة:
+$\dfrac{\e^x}{1+\e^x} = \dfrac{(1+\e^x)'}{1+\e^x}$ و $\dfrac{-\e^x}{1-\e^x} = \dfrac{(1-\e^x)'}{1-\e^x}$، مما يجعل حساب الدالة الأصلية أمرًا فوريًا دون الحاجة إلى طرق تكامل معقدة.}
+
+\khatwa{ب) حساب المساحة $\mathcal{A}(\lambda)$ ونهايتها}
+على المجال $]-\infty, -\ln 2]$ لدينا $f(x) \ge -4$، إذن المنحنى $(C_f)$ يقع فوق المقارب $y = -4$.
+المساحة هي:
+\[\mathcal{A}(\lambda) = \int_\lambda^{-\ln 2}[f(x) - (-4)]\dd x = \int_\lambda^{-\ln 2}[f(x) + 4]\dd x.\]
+باستعمال التفكيك السابق: $f(x) + 4 = \dfrac{1}{2}\left(\dfrac{9\e^x}{1+\e^x} + \dfrac{-\e^x}{1-\e^x}\right)$.
+الدالة الأصلية على المجال $]-\infty, 0[$ (حيث $1-\e^x > 0$ و $1+\e^x > 0$) هي:
+\[F(x) = \frac{1}{2}\left[9\ln(1+\e^x) + \ln(1-\e^x)\right].\]
+إذن:
+\[\mathcal{A}(\lambda) = F(-\ln 2) - F(\lambda).\]
+عند $x = -\ln 2$: $\e^{-\ln 2} = \frac{1}{2}$.
+\begin{align*}
+F(-\ln 2) &= \frac{1}{2}\left[9\ln\left(1+\frac{1}{2}\right) + \ln\left(1-\frac{1}{2}\right)\right] = \frac{1}{2}\left[9\ln\left(\frac{3}{2}\right) + \ln\left(\frac{1}{2}\right)\right] \\
+&= \frac{1}{2}\left[9(\ln 3 - \ln 2) - \ln 2\right] = \frac{1}{2}[9\ln 3 - 10\ln 2] = \frac{9}{2}\ln 3 - 5\ln 2.
+\end{align*}
+وعليه:
+\[\mathcal{A}(\lambda) = \frac{9}{2}\ln 3 - 5\ln 2 - \frac{1}{2}\left[9\ln(1+\e^\lambda) + \ln(1-\e^\lambda)\right]\ \text{u.a}.\]
+\textbf{حساب النهاية لما $\lambda \to -\infty$:}
+بما أن $\lim_{\lambda\to-\infty}\e^\lambda = 0$، فإن $\ln(1+\e^\lambda) \to \ln 1 = 0$ و $\ln(1-\e^\lambda) \to \ln 1 = 0$.
+إذن:
+\[\lim_{\lambda\to-\infty}\mathcal{A}(\lambda) = \left(\frac{9}{2}\ln 3 - 5\ln 2\right)\ \text{u.a} \approx 1.48\ \text{u.a}.\]
+
+\khatwa{5) دراسة الدالة المركّبة $g(x) = f(\ln x)$}
+من أجل $x \in ]1, +\infty[$: لدينا $\ln x > 0$، إذن $\ln x \in D_f$ والدالة $g$ معرفة تمامًا.
+نعلم من السؤال (4 أ) أن $f(t) = \dfrac{(\e^t - 2)^2}{\e^{2t}-1}$.
+بتعويض $t = \ln x$ وحيث أن $\e^{\ln x} = x$ و $\e^{2\ln x} = x^2$:
+\[g(x) = f(\ln x) = \frac{(x - 2)^2}{x^2 - 1}.\]
+\textbf{اتجاه التغيّر وجدول تغيّرات $g$:}
+بما أن $g$ هي مركب الدالة اللوغاريتمية النيبيرية (وهي متزايدة تمامًا وتأخذ قيمها في $]0,+\infty[$) مع الدالة $f$:
+فإن اتجاه تغيّر $g$ على $]1, +\infty[$ يتطابق تمامًا مع اتجاه تغيّر $f$ على $]0, +\infty[$:
+\begin{itemize}
+\item على المجال $]1, 2]$: بما أن $\ln x \in ]0, \ln 2]$ والدالة $f$ متناقصة تمامًا على هذا المجال، فإن الدالة $g$ \textbf{متناقصة تمامًا}.
+\item على المجال $[2, +\infty[$: بما أن $\ln x \in [\ln 2, +\infty[$ والدالة $f$ متزايدة تمامًا على هذا المجال، فإن الدالة $g$ \textbf{متزايدة تمامًا}.
+\end{itemize}
+النهايات والقيم:
+\[\lim_{x\to 1^+}g(x) = \lim_{t\to 0^+}f(t) = +\infty, \qquad \lim_{x\to +\infty}g(x) = \lim_{t\to +\infty}f(t) = 1, \qquad g(2) = f(\ln 2) = 0.\]
+
+\begin{shakl}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.8,espcl=2.6]{$x$/1,$g'(x)$/1,$g(x)$/2}{$1$,$2$,$+\infty$}
+\tkzTabLine{d,-,z,+,}
+\tkzTabVar{D+/$+\infty$,-/$0$,+/$1$}
+\end{tikzpicture}
+\end{shakl}
+
+\tahaqquq{تحقّق مشتقة الدالة المركّبة: $g'(x) = \frac{1}{x}f'(\ln x) = \frac{1}{x}\frac{2x(x-2)(2x-1)}{(x^2-1)^2} = \frac{2(x-2)(2x-1)}{(x^2-1)^2}$. وعلى المجال $]1,+\infty[$ العامل $2x-1 > 1 > 0$ موجب تمامًا، فإشارة $g'(x)$ هي بدقة إشارة $x-2$. تتطابق مع جدول التغيّرات تمامًا! \checkmark}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- FRF01
+\begin{exercice}[][المساحة بين منحنيين أسيين والمناقشة المستوية للمسافة الأفقية]
+{\small\color{ramiGray}\textbf{الامتحان:} بكالوريا فرنسا، شعبة \LR{S} — بولينيزيا — جوان 2006؛ التمرين 4}\par\smallskip
+\textbf{الجزء \LR{A}:} دالة $f$ قابلة للاشتقاق على $\R$؛ تتناقص على $]-\infty, 0]$ من $+\infty$ إلى $f(0) = 0$، ثم تتزايد على $[0, 2]$ إلى $f(2) = 4\e^{-2}$، ثم تتناقص على $[2, +\infty[$ إلى $0$ عند $+\infty$.
+\par نضع من أجل كل $x\in\R$: $F(x) = \displaystyle\int_2^x f(t)\,\dd t$.
+\begin{enumerate}
+\item حدّد اتجاه تغيّر الدالة $F$ على $\R$.
+\item أثبت أن: $0 \le F(3) \le 4\e^{-2}$.
+\end{enumerate}
+
+\textbf{الجزء \LR{B}:} الدالة السابقة هي $f(x) = x^2\e^{-x}$، ونعتبر الدالة $g(x) = \e^{-x}$ المعرفة على $\R$؛ وليكن $(C)$ و $(\Gamma)$ تمثيلاهما البيانيان في معلم متعامد.
+\begin{enumerate}
+\item أ) أثبت حسابيًا تغيرات الدالة $f$ المذكورة سابقًا.
+\par ب) ادرس الوضع النسبي للمنحنيين $(C)$ و $(\Gamma)$.
+\item نضع $h(x) = (x^2 - 1)\e^{-x}$ و $H(x) = (-x^2 - 2x - 1)\e^{-x}$.
+\par أ) أثبت أن $H$ دالة أصلية للدالة $h$ على $\R$.
+\par ب) من أجل كل $\alpha \ge 1$، احسب المساحة $\mathcal{A}(\alpha)$ للحيّز المستوي المحصور بين المنحنيين $(C)$ و $(\Gamma)$ والمستقيمين $x = 1$ و $x = \alpha$.
+\par جـ) احسب $\lim\limits_{\alpha\to+\infty}\mathcal{A}(\alpha)$.
+\item نقبل أنه من أجل كل $m > 4\e^{-2}$، يقطع المستقيم ذو المعادلة $y = m$ كلاً من المنحنيين $(C)$ و $(\Gamma)$ في النقطتين $P(x_P, m)$ و $Q(x_Q, m)$ على الترتيب. نبحث عن قيمة وحيدة $x_P \le -1$ تحقق $PQ = 1$.
+\par أ) عبّر عن المسافة $PQ$ بدلالة $x_P$ و $x_Q$، وأثبت أن: $f(x_P) = g(x_Q)$.
+\par ب) احسب القيمة المضبوطة لـ $x_P$.
+\item مثّل بيانيًا المنحنيين $(C)$ و $(\Gamma)$ مع تظليل المساحة وإبراز القطعة الأفقية $[PQ]$.
+\end{enumerate}
+\begin{solution}
+\tadhkir{المساحة بين منحنيين والتكامل بالأجزاء: إذا كان $f(x) \ge g(x)$ على مجال $[a, b]$، فإن مساحة الحيّز المحصور بين المنحنيين هي $\int_a^b [f(x) - g(x)]\dd x$. ونقطتا تقاطع منحنيين مع مستقيم أفقي $y = m$ تكون لهما نفس الترتيبة $y_P = y_Q = m$، والمسافة الأفقية بينهما هي $PQ = |x_P - x_Q|$.}
+
+\khatwa{الجزء \LR{A}: دراسة الدالة التكاملية $F(x) = \int_2^x f(t)\,\dd t$}
+\textbf{1) اتجاه تغيّر الدالة $F$ على $\R$:}
+بما أن $f$ دالة مستمرة على $\R$، فإن الدالة $F(x) = \int_2^x f(t)\,\dd t$ قابلة للاشتقاق على $\R$، ودالتها المشتقة هي:
+\[F'(x) = f(x).\]
+من جدول تغيّرات الدالة $f$ المعطى: نلاحظ أن $f(x) \ge 0$ من أجل كل $x \in \R$ وتنعدم فقط عند نقطة وحيدة معزولة $x = 0$.
+بما أن $F'(x) = f(x) \ge 0$ على $\R$ مع انعدام معزول، نستنتج أن:
+الدالة $F$ \textbf{متزايدة تمامًا} على $\R$.
+
+\textbf{2) إثبات الحصر $0 \le F(3) \le 4\e^{-2}$:}
+لدينا $F(3) = \int_2^3 f(t)\,\dd t$.
+على المجال $[2, 3]$: بما أن الدالة $f$ متناقصة على $[2, +\infty[$ وموجبة، فإن قيمتها العظمى هي $f(2) = 4\e^{-2}$، وقيمها موجبة، أي:
+\[0 \le f(t) \le 4\e^{-2} \quad \text{من أجل كل } t \in [2, 3].\]
+بالمكاملة على المجال $[2, 3]$ الذي طوله $3 - 2 = 1$:
+\[\int_2^3 0\,\dd t \le \int_2^3 f(t)\,\dd t \le \int_2^3 4\e^{-2}\,\dd t \iff 0 \le F(3) \le 4\e^{-2}(3 - 2) = 4\e^{-2}.\]
+إذن الحصر مثبت تمامًا.
+
+\khatwa{الجزء \LR{B}: 1 — أ) إثبات تغيّرات الدالة $f(x) = x^2\e^{-x}$}
+الدالة $f$ قابلة للاشتقاق على $\R$ كجداء دالتين قابلتين للاشتقاق:
+\[f'(x) = (x^2)'\e^{-x} + x^2(\e^{-x})' = 2x\e^{-x} - x^2\e^{-x} = x(2 - x)\e^{-x}.\]
+بما أن $\e^{-x} > 0$ تمامًا من أجل كل $x \in \R$، فإن إشارة $f'(x)$ من نفس إشارة الجداء $x(2 - x)$:
+\begin{itemize}
+\item تنعدم المشتقة عند $x = 0$ وعند $x = 2$.
+\item على المجالين $]-\infty, 0[$ و $]2, +\infty[$: لدينا $x(2-x) < 0$، إذن $f'(x) < 0$؛ ومنه فالدالة $f$ \textbf{متناقصة تمامًا}.
+\item على المجال $[0, 2]$: لدينا $x(2-x) > 0$، إذن $f'(x) > 0$؛ ومنه فالدالة $f$ \textbf{متزايدة تمامًا}.
+\item الصور: $f(0) = 0^2\e^0 = 0$ و $f(2) = 2^2\e^{-2} = 4\e^{-2}$.
+\end{itemize}
+وهذا يطابق تمامًا المعطيات في نص الجزء \LR{A}.
+
+\begin{shakl}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.8,espcl=2.2]{$x$/1,$f'(x)$/1,$f(x)$/2}{$-\infty$,$0$,$2$,$+\infty$}
+\tkzTabLine{,-,z,+,z,-,}
+\tkzTabVar{+/$+\infty$,-/$0$,+/$4\e^{-2}$,-/$0$}
+\end{tikzpicture}
+\end{shakl}
+
+\khatwa{ب) دراسة الوضع النسبي للمنحنيين $(C)$ و $(\Gamma)$}
+ندرس إشارة الفرق $f(x) - g(x)$ من أجل كل $x\in\R$:
+\[f(x) - g(x) = x^2\e^{-x} - \e^{-x} = (x^2 - 1)\e^{-x} = (x - 1)(x + 1)\e^{-x}.\]
+بما أن $\e^{-x} > 0$ تمامًا، فإن إشارة الفرق تتحدد بإشارة $(x^2 - 1)$:
+\begin{itemize}
+\item يتقاطع المنحنيان $(C)$ و $(\Gamma)$ عند $x = -1$ وعند $x = 1$ في النقطتين $A(-1, \e)$ و $B(1, \e^{-1})$.
+\item على المجالين $]-\infty, -1[$ و $]1, +\infty[$: لدينا $x^2 - 1 > 0$، إذن المنحنى $(C)$ يقع تمامًا \textbf{فوق} المنحنى $(\Gamma)$.
+\item على المجال $]-1, 1[$: لدينا $x^2 - 1 < 0$، إذن المنحنى $(C)$ يقع تمامًا \textbf{تحت} المنحنى $(\Gamma)$.
+\end{itemize}
+
+\begin{shakl}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2.4,espcl=2.2]{$x$/1,$f(x)-g(x)$/1,\RL{الوضع النسبي}/1.2}{$-\infty$,$-1$,$1$,$+\infty$}
+\tkzTabLine{,+,z,-,z,+,}
+\tkzTabLine{,{\text{\RL{$(C)$ فوق $(\Gamma)$}}},t,{\text{\RL{$(C)$ تحت $(\Gamma)$}}},t,{\text{\RL{$(C)$ فوق $(\Gamma)$}}},}
+\end{tikzpicture}
+\end{shakl}
+
+\khatwa{2 — أ) التحقق من الدالة الأصلية $H$}
+الدالة $H$ قابلة للاشتقاق على $\R$ كجداء دالتين:
+\begin{align*}
+H'(x) &= (-x^2 - 2x - 1)'\e^{-x} + (-x^2 - 2x - 1)(\e^{-x})' \\
+&= (-2x - 2)\e^{-x} - (-x^2 - 2x - 1)\e^{-x} \\
+&= \left(-2x - 2 + x^2 + 2x + 1\right)\e^{-x} \\
+&= (x^2 - 1)\e^{-x} = h(x). \quad\checkmark
+\end{align*}
+إذن الدالة $H$ دالة أصلية للدالة $h$ على $\R$.
+
+\khatwa{ب) حساب المساحة $\mathcal{A}(\alpha)$ ونهايتها}
+بما أن $\alpha \ge 1$، فإنه على المجال $[1, \alpha]$ يكون المنحنى $(C)$ فوق المنحنى $(\Gamma)$، إذن:
+\begin{align*}
+\mathcal{A}(\alpha) &= \int_1^\alpha [f(x) - g(x)]\dd x = \int_1^\alpha h(x)\dd x = [H(x)]_1^\alpha = H(\alpha) - H(1).
+\end{align*}
+نحسب $H(1)$:
+\[H(1) = (-(1)^2 - 2(1) - 1)\e^{-1} = -4\e^{-1} = -\frac{4}{\e}.\]
+ولدينا $H(\alpha) = -(\alpha^2 + 2\alpha + 1)\e^{-\alpha} = -(\alpha + 1)^2\e^{-\alpha}$.
+إذن:
+\[\mathcal{A}(\alpha) = -(\alpha + 1)^2\e^{-\alpha} - \left(-\frac{4}{\e}\right) = \frac{4}{\e} - (\alpha + 1)^2\e^{-\alpha}\ \text{u.a}.\]
+\textbf{جـ) حساب النهاية لما $\alpha \to +\infty$:}
+ننشر العبارة: $(\alpha+1)^2\e^{-\alpha} = \alpha^2\e^{-\alpha} + 2\alpha\e^{-\alpha} + \e^{-\alpha}$.
+بالتزايد المقارن: $\lim_{\alpha\to+\infty}\alpha^2\e^{-\alpha} = 0$ و $\lim_{\alpha\to+\infty}\alpha\e^{-\alpha} = 0$ و $\lim_{\alpha\to+\infty}\e^{-\alpha} = 0$.
+إذن:
+\[\lim_{\alpha\to+\infty}\mathcal{A}(\alpha) = \frac{4}{\e}\ \text{u.a} \approx 1.472\ \text{u.a}.\]
+
+\khatwa{3) تعيين النقطتين $P$ و $Q$ وحساب القيمة المضبوطة لـ $x_P$}
+\textbf{أ) التعبير عن المسافة وإثبات العلاقة:}
+النقطة $P(x_P, m)$ تنتمي إلى المنحنى $(C)$، إذن $f(x_P) = m$.
+النقطة $Q(x_Q, m)$ تنتمي إلى المنحنى $(\Gamma)$، إذن $g(x_Q) = m$.
+نستنتج أن:
+\[f(x_P) = g(x_Q) = m.\]
+بما أن للنقطتين نفس الترتيبة $m$، فإن المسافة الأفقية بينهما هي:
+\[PQ = |x_P - x_Q|.\]
+وحيث أن $x_P \le -1$، فإنه على هذا المجال لدينا $f(x) \ge g(x) > 0$. وبما أن الدالة $g(x) = \e^{-x}$ متناقصة تمامًا، فإن الحصول على نفس الترتيبة $g(x_Q) = f(x_P) \ge g(x_P)$ يقتضي بالضرورة أن $x_Q \le x_P$.
+وعليه:
+\[PQ = x_P - x_Q.\]
+
+\textbf{ب) حساب القيمة المضبوطة لـ $x_P$:}
+بما أن $PQ = 1 \iff x_P - x_Q = 1 \iff x_Q = x_P - 1$.
+نعوض في المساواة $f(x_P) = g(x_Q)$:
+\[x_P^2\e^{-x_P} = \e^{-x_Q} \iff x_P^2\e^{-x_P} = \e^{-(x_P - 1)} = \e^{-x_P + 1} = \e^{-x_P}\cdot \e^1.\]
+بقسمة الطرفين على المقدار الموجب تمامًا $\e^{-x_P}$:
+\[x_P^2 = \e.\]
+المعادلة تقبل حلين: $x_P = \sqrt{\e}$ أو $x_P = -\sqrt{\e}$.
+بما أن الشرط المعطى يفرض $x_P \le -1$، وبما أن $-\sqrt{\e} \approx -1.649 \le -1$، فإن:
+\[x_P = -\sqrt{\e}.\]
+وتكون فاصلة $Q$ هي $x_Q = -\sqrt{\e} - 1 \approx -2.649$.
+
+\limadha{لماذا القسمة على $\e^{-x_P}$ مشروعة ومبسطة؟ لأن الدالة الأسية موجبة تمامًا دومًا على $\R$ فلا يمكن أن تنعدم، وقسمة طرفي المساواة عليها تحول المعادلة المتسامية المعقدة إلى معادلة جبرية بسيطة من الدرجة الثانية $x_P^2=\e$ تُحل مباشرة.}
+
+\khatwa{4) التمثيل البياني المعياري فائق الدقة}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[
+  width=10.50cm, height=7.5cm,
+  axis lines=middle,
+  xmin=-3.2, xmax=4.5,
+  ymin=-0.5, ymax=6.5,
+  grid=both,
+  grid style={ramiGray!25, dashed},
+  tick label style={font=\scriptsize},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1)}, anchor=north west},
+  ylabel style={at={(ticklabel* cs:1)}, anchor=south west},
+  xtick={-3,-2,-1,0,1,2,3,4},
+  ytick={0,1,2,3,4,5,6}
+]
+% المساحة المظللة بين المنحنيين من 1 إلى 3.5
+\addplot[fill=ramiTeal!25, draw=none, domain=1:3.5, samples=80]
+  {x^2*exp(-x)} \closedcycle;
+\addplot[fill=white, draw=none, domain=1:3.5, samples=80]
+  {exp(-x)} \closedcycle;
+
+% منحنى g(x) = exp(-x)
+\addplot[ramiOrange, line width=1.2pt, domain=-1.8:4.2, samples=120] {exp(-x)} node[pos=0.15, above right, font=\scriptsize] {$(\Gamma)$};
+
+% منحنى f(x) = x^2 * exp(-x)
+\addplot[ramiBlue, line width=1.4pt, domain=-1.8:4.2, samples=150] {x^2*exp(-x)} node[pos=0.9, above left, font=\scriptsize] {$(C)$};
+
+% خط المستوى الأفقي m = 4.5
+\addplot[ramiRed, dashed, line width=0.8pt, domain=-2.8:0.5] {4.5} node[pos=0.95, above, font=\tiny] {$y=m$};
+
+% النقطتان P و Q على خط المستوى
+\addplot[ramiTeal, line width=2pt] coordinates {(-2.504, 4.5) (-1.504, 4.5)};
+\addplot[only marks, mark=*, mark size=2pt, fill=ramiNavy] coordinates {(-1.504, 4.5) (-2.504, 4.5)};
+\node[above, font=\scriptsize] at (axis cs:-1.504, 4.55) {$P$};
+\node[above, font=\scriptsize] at (axis cs:-2.504, 4.55) {$Q$};
+
+% نقاط التقاطع بين المنحنيين
+\addplot[only marks, mark=square*, mark size=2pt, fill=ramiRed] coordinates {(-1, 2.718) (1, 0.368)};
+\node[below left, font=\tiny] at (axis cs:-1, 2.72) {$A(-1,\mathrm{e})$};
+\node[below, font=\tiny] at (axis cs:1, 0.37) {$B(1,\mathrm{e}^{-1})$};
+\node[ramiTeal!80!black, font=\scriptsize] at (axis cs:2.0, 0.5) {$\mathcal{A}(\alpha)$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+
+\fakh{فخ الإشارة في $x_P$: لا تختر الجذر الموجب $x_P = \sqrt{\e} \approx 1.65$، لأن نص المسألة حدّد صراحة المجال $x_P \le -1$. وكذلك انتبه لحساب المسافة الموجبة $PQ = x_P - x_Q$ دون قلب الترتيب.}
+
+\tahaqquq{تحقّق دقيق: عند $x_P = -\sqrt{\e}$ نجد $f(-\sqrt{\e}) = (-\sqrt{\e})^2\e^{\sqrt{\e}} = \e\cdot \e^{\sqrt{\e}} = \e^{1+\sqrt{\e}}$. وعند $x_Q = -\sqrt{\e}-1$ نجد $g(x_Q) = \e^{-(-\sqrt{\e}-1)} = \e^{1+\sqrt{\e}}$. النتيجتان متطابقتان والمسافة $x_P - x_Q = -\sqrt{\e} - (-\sqrt{\e}-1) = 1$. \checkmark}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- FRF05
+\begin{exercice}[][خوارزمية النقطة الثابتة وحل معادلة أسية بمتتالية متقاربة]
+{\small\color{ramiGray}\textbf{الامتحان:} بكالوريا فرنسا، شعبة \LR{S} — الجزائر — جوان 2007؛ التمرين 4}\par\smallskip
+الهدف من المسألة هو إثبات أن المعادلة $(E): \e^x = \dfrac{1}{x}$ تقبل حلاً وحيدًا $\alpha$ في $\R$، ثم بناء متتالية عددية تتقارب نحوه بسرعة فائقة.
+\par
+\textbf{الجزء \LR{I}:} نعتبر الدالة $f$ المعرّفة على $\R$ بـ: $f(x) = x - \e^{-x}$.
+\begin{enumerate}
+\item أثبت أنه من أجل كل $x > 0$: $\e^x = \dfrac{1}{x} \iff f(x) = 0$.
+\item أ) ادرس اتجاه تغيّر الدالة $f$ على $\R$ واحسب نهاياتها عند $-\infty$ و $+\infty$.
+\par ب) أثبت أن المعادلة $f(x) = 0$ تقبل حلاً وحيدًا $\alpha$ في $\R$.
+\par جـ) تحقّق أن: $\alpha \in \left[\dfrac{1}{2}, 1\right]$.
+\par د) استنتج إشارة $f(x)$ على المجال $[0, \alpha]$.
+\end{enumerate}
+
+\textbf{الجزء \LR{II}:} نعتبر الدالة $g$ المعرّفة على المجال $[0, 1]$ بـ: $g(x) = \dfrac{1+x}{1+\e^x}$.
+\begin{enumerate}
+\item أثبت أنه من أجل كل $x \in [0, 1]$: $f(x) = 0 \iff g(x) = x$.
+\item استنتج أن $\alpha$ هي النقطة الثابتة الوحيدة للدالة $g$ على المجال $[0, 1]$.
+\item احسب $g'(x)$، وأثبت أن الدالة $g$ متزايدة تمامًا على المجال $[0, \alpha]$.
+\end{enumerate}
+
+\textbf{الجزء \LR{III}:} نعتبر المتتالية العددية $(u_n)$ المعرّفة بـ: $u_0 = 0$ ومن أجل كل عدد طبيعي $n$: $u_{n+1} = g(u_n)$.
+\begin{enumerate}
+\item برهن بالاستقراء الرياضي (التراجع) أنه من أجل كل $n \in \N$: $0 \le u_n \le u_{n+1} \le \alpha$.
+\item استنتج أن المتتالية $(u_n)$ متقاربة، وسمّ نهايتها $\ell$.
+\item برّر أن $g(\ell) = \ell$، ثم استنتج القيمة الدقيقة لـ $\ell$.
+\item احسب الحدود $u_1, u_2, u_3, u_4$، وأعطِ تقريبًا للعدد $\alpha$ إلى $10^{-6}$.
+\item مثّل بيانيًا سلم التقارب المتدرج \LR{(Cobweb)} لمخطط النقطة الثابتة.
+\end{enumerate}
+\begin{solution}
+\tadhkir{خوارزمية النقطة الثابتة \LR{(Point Fixe)}: تُستعمل لتحويل معادلة غير خطية $f(x) = 0$ يصعب حلها جبريًا إلى معادلة مكافئة $g(x) = x$. وتوليد المتتالية التكرارية $u_{n+1} = g(u_n)$ يضمن تقاربًا رتيبًا فائق السرعة إذا كانت $g$ مستمرة ومتزايدة ومستقرة على المجال $(g([a, b]) \subset [a, b])$.}
+
+\khatwa{الجزء \LR{I}: دراسة الدالة $f(x) = x - \e^{-x}$ وإثبات وجود وحيد للحل $\alpha$}
+\textbf{1) إثبات التكافؤ المنطقي:}
+من أجل كل $x > 0$:
+\[\e^x = \frac{1}{x} \iff x\e^x = 1 \iff x = \frac{1}{\e^x} = \e^{-x} \iff x - \e^{-x} = 0 \iff f(x) = 0.\]
+وبالعكس: إذا كان $f(x) = 0$ فإن $x = \e^{-x}$، وبما أن الدالة الأسية موجبة تمامًا فإن $x > 0$ قطعًا، فالقسمة على $x$ مشروعة دومًا.
+
+\textbf{2 — أ) تغيّرات الدالة $f$:}
+الدالة $f$ قابلة للاشتقاق على $\R$ كمجموع دالتين قابلتين للاشتقاق:
+\[f'(x) = 1 - (-\e^{-x}) = 1 + \e^{-x}.\]
+بما أن $\e^{-x} > 0$ تمامًا على $\R$، فإن $f'(x) > 1 > 0$ موجب تمامًا.
+إذن الدالة $f$ \textbf{متزايدة تمامًا} على $\R$.
+\begin{itemize}
+\item $\limx{-\infty}f(x) = \limx{-\infty}(x - \e^{-x}) = -\infty - (+\infty) = -\infty$.
+\item $\limx{+\infty}f(x) = \limx{+\infty}(x - \e^{-x}) = +\infty - 0 = +\infty$.
+\end{itemize}
+
+\textbf{ب) وجود ووحدانية الحل $\alpha$:}
+بما أن الدالة $f$ مستمرة ومتزايدة تمامًا على $\R$ وتأخذ قيمها في $]-\infty, +\infty[$، فإن المعادلة $f(x) = 0$ تقبل حلاً وحيدًا $\alpha \in \R$ حسب مبرهنة القيم المتوسطة ونظريتها للرتابة التامة.
+
+\textbf{جـ) التحقق من الحصر $\alpha \in \left[\frac{1}{2}, 1\right]$:}
+\begin{align*}
+f(1/2) &= \frac{1}{2} - \e^{-1/2} = 0.5 - \frac{1}{\sqrt{\e}} \approx 0.5 - 0.6065 = -0.1065 < 0. \\
+f(1) &= 1 - \e^{-1} = 1 - \frac{1}{\e} \approx 1 - 0.3679 = +0.6321 > 0.
+\end{align*}
+بما أن $f(1/2) \times f(1) < 0$ والدالة $f$ متزايدة تمامًا، فإن $\frac{1}{2} < \alpha < 1$.
+
+\textbf{د) إشارة $f(x)$ على المجال $[0, \alpha]$:}
+بما أن الدالة $f$ متزايدة تمامًا على $[0, \alpha]$ وتنعدم عند $\alpha$ $(f(\alpha) = 0)$:
+فإنه من أجل كل $x \in [0, \alpha]$:
+\[f(x) \le f(\alpha) = 0.\]
+مع المساواة فقط عند $x = \alpha$.
+
+\begin{shakl}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.8,espcl=2.5]{$x$/1,$f'(x)$/1,$f(x)$/2}{$-\infty$,$\alpha$,$+\infty$}
+\tkzTabLine{,+,t,+,}
+\tkzTabVar{-/$-\infty$,R/ ,+/$+\infty$}
+\tkzTabIma[draw]{1}{3}{2}{$0$}
+\end{tikzpicture}
+\end{shakl}
+
+\khatwa{الجزء \LR{II}: دراسة دالة النقطة الثابتة $g(x) = \dfrac{1+x}{1+\e^x}$}
+\textbf{1) إثبات التكافؤ $f(x) = 0 \iff g(x) = x$:}
+من أجل كل $x \in [0, 1]$:
+\begin{align*}
+g(x) = x &\iff \frac{1+x}{1+\e^x} = x \iff 1+x = x(1+\e^x) \\
+&\iff 1+x = x + x\e^x \iff x\e^x = 1 \iff x - \e^{-x} = 0 \iff f(x) = 0.
+\end{align*}
+
+\textbf{2) استنتاج النقطة الثابتة الوحيدة:}
+بما أن المعادلة $f(x) = 0$ تقبل $\alpha$ كحل وحيد على $\R$ (وينتمي إلى $[1/2, 1] \subset [0, 1]$)، وبما أن $g(x) = x \iff f(x) = 0$،
+نستنتج أن $\alpha$ هي \textbf{النقطة الثابتة الوحيدة} للدالة $g$ على المجال $[0, 1]$ (أي $g(\alpha) = \alpha$).
+
+\textbf{3) حساب $g'(x)$ ودراسة تزايد $g$ على $[0, \alpha]$:}
+الدالة $g$ قابلة للاشتقاق على $[0, 1]$:
+\begin{align*}
+g'(x) &= \frac{(1+x)'(1+\e^x) - (1+x)(1+\e^x)'}{(1+\e^x)^2} = \frac{1(1+\e^x) - (1+x)\e^x}{(1+\e^x)^2} \\
+&= \frac{1 + \e^x - \e^x - x\e^x}{(1+\e^x)^2} = \frac{1 - x\e^x}{(1+\e^x)^2}.
+\end{align*}
+بما أن المقام مربع موجب تمامًا، فإن إشارة $g'(x)$ من إشارة البسط $1 - x\e^x$.
+على المجال $[0, \alpha]$: لدينا حسب الجزء \LR{I} (السؤال 2 د) أن $f(x) \le 0 \iff x - \e^{-x} \le 0 \iff x \le \e^{-x} \iff x\e^x \le 1$.
+ومنه:
+\[1 - x\e^x \ge 0.\]
+إذن $g'(x) \ge 0$ على المجال $[0, \alpha]$ (وتنعدم فقط عند $x = \alpha$).
+نستنتج أن الدالة $g$ \textbf{متزايدة تمامًا} على المجال $[0, \alpha]$.
+
+\begin{shakl}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.8,espcl=2.8]{$x$/1,$g'(x)$/1,$g(x)$/2}{$0$,$\alpha$}
+\tkzTabLine{,+,z}
+\tkzTabVar{-/$\frac{1}{2}$,+/$\alpha$}
+\end{tikzpicture}
+\end{shakl}
+
+\limadha{لماذا اختيار الدالة $g(x)=\frac{1+x}{1+\e^x}$ عبقري؟ لأن التكرار البسيط $x_{n+1}=\e^{-x_n}$ يكون متباعدًا أو متذبذبًا ببطء شديد، بينما الدالة $g$ مشتقتها تقترب من الصفر عند النقطة الثابتة $(g'(\alpha) \approx 0.16)$ مما يجعل التكرار ينضغط بسرعة هائلة نحو $\alpha$!}
+
+\khatwa{الجزء \LR{III}: المتتالية $(u_n)$ وحساب النهاية والتقريب}
+\textbf{1) البرهان بالتراجع: $0 \le u_n \le u_{n+1} \le \alpha$:}
+نضع الخاصية $P(n)$: «$0 \le u_n \le u_{n+1} \le \alpha$».
+\begin{itemize}
+\item \textbf{التحقق:} من أجل $n = 0$: لدينا $u_0 = 0$.
+\[u_1 = g(u_0) = g(0) = \frac{1+0}{1+\e^0} = \frac{1}{2} = 0.5.\]
+بما أن $\alpha \ge 0.5$ (حسب الجزء \LR{I})، فإن:
+\[0 \le 0 \le 0.5 \le \alpha \iff 0 \le u_0 \le u_1 \le \alpha.\]
+إذن الخاصية $P(0)$ محققة.
+\item \textbf{الوراثة:} نفرض صحة $P(n)$، أي نفرض $0 \le u_n \le u_{n+1} \le \alpha$.
+بما أن الدالة $g$ متزايدة تمامًا على $[0, \alpha]$، فإن تطبيقها يحافظ على الترتيب:
+\[g(0) \le g(u_n) \le g(u_{n+1}) \le g(\alpha).\]
+وحيث أن $g(0) = \frac{1}{2} \ge 0$، و $g(u_n) = u_{n+1}$، و $g(u_{n+1}) = u_{n+2}$، و $g(\alpha) = \alpha$، ينتج أن:
+\[0 \le u_{n+1} \le u_{n+2} \le \alpha.\]
+إذن الخاصية $P(n+1)$ وراثية وصحيحة.
+\item \textbf{الخلاصة:} من أجل كل عدد طبيعي $n$:
+\[0 \le u_n \le u_{n+1} \le \alpha.\]
+\end{itemize}
+
+\textbf{2) إثبات تقارب المتتالية $(u_n)$:}
+بما أن $u_n \le u_{n+1}$، فالمتتالية $(u_n)$ متزايدة.
+وبما أن $u_n \le \alpha$، فالمتتالية $(u_n)$ محدودة من الأعلى بالعدد $\alpha$.
+إذن المتتالية $(u_n)$ \textbf{متقاربة} نحو نهاية حقيقية $\ell \in [0, \alpha]$.
+
+\textbf{3) تعيين النهاية $\ell$:}
+بما أن الدالة $g$ مستمرة على $[0, 1]$، فإن النهاية تحقق:
+\[g(\ell) = \ell.\]
+وبما أن $\alpha$ هي النقطة الثابتة الوحيدة للدالة $g$ على المجال $[0, 1]$ (الجزء \LR{II}، السؤال 2)،
+نستنتج حتمًا أن:
+\[\ell = \alpha.\]
+
+\khatwa{4) الحساب الدقيق للحدود والتقريب العشري}
+نحسب الحدود باستعمال الدستور التكراري $u_{n+1} = \dfrac{1+u_n}{1+\e^{u_n}}$:
+\begin{align*}
+u_0 &= 0 \\
+u_1 &= g(0) = \frac{1}{2} = 0.5 \\
+u_2 &= g(0.5) = \frac{1+0.5}{1+\e^{0.5}} = \frac{1.5}{1+1.64872127} \approx 0.566311003 \\
+u_3 &= g(u_2) = \frac{1+0.56631100}{1+\e^{0.56631100}} \approx 0.567143165 \\
+u_4 &= g(u_3) = \frac{1+0.567143165}{1+\e^{0.567143165}} \approx 0.567143290
+\end{align*}
+نلاحظ أن الحدين $u_3$ و $u_4$ يتطابقان حتى المرتبة العشرية السادسة!
+إذن التقريب المقرب إلى $10^{-6}$ هو:
+\[\alpha \approx 0.567143.\]
+
+\khatwa{5) التمثيل البياني المعياري لمخطط السلم السريع \LR{(Cobweb Plot)}}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[
+  width=10.5cm, height=7.2cm,
+  axis lines=middle,
+  xmin=-0.08, xmax=1.1,
+  ymin=-0.08, ymax=1.1,
+  grid=both,
+  grid style={ramiGray!25, dashed},
+  tick label style={font=\scriptsize},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1)}, anchor=north west},
+  ylabel style={at={(ticklabel* cs:1)}, anchor=south west},
+  xtick={0,0.2,0.4,0.6,0.8,1.0},
+  ytick={0,0.2,0.4,0.6,0.8,1.0}
+]
+% المنصف الأول
+\addplot[ramiRed, line width=0.9pt, domain=0:1.05] {x} node[pos=0.85, above left, font=\scriptsize] {$(\Delta): y=x$};
+
+% منحنى الدالة g(x)
+\addplot[ramiBlue, line width=1.4pt, domain=0:1.05, samples=120] {(1+x)/(1+exp(x))} node[pos=0.95, below right, font=\scriptsize] {$(C_g)$};
+
+% مسار سلم النقطة الثابتة
+\addplot[ramiTeal, line width=1.1pt] coordinates {
+  (0, 0)
+  (0, 0.5)
+  (0.5, 0.5)
+  (0.5, 0.5663)
+  (0.5663, 0.5663)
+  (0.5663, 0.5671)
+  (0.5671, 0.5671)
+};
+
+% إسقاط الحدود على محور الفواصل
+\addplot[ramiTeal, dashed, line width=0.7pt] coordinates {(0.5, 0.5) (0.5, 0)};
+\addplot[ramiTeal, dashed, line width=0.7pt] coordinates {(0.5663, 0.5663) (0.5663, 0)};
+
+% نقاط الحدود
+\addplot[only marks, mark=*, mark size=2pt, fill=ramiNavy] coordinates {
+  (0, 0) (0.5, 0) (0.5671, 0)
+};
+
+\node[below, font=\scriptsize] at (axis cs:0, -0.02) {$u_0=0$};
+\node[below, font=\scriptsize] at (axis cs:0.48, -0.02) {$u_1=0.5$};
+\node[below, font=\scriptsize, ramiGreen!60!black] at (axis cs:0.65, -0.02) {$\alpha \approx 0.567$};
+
+% نقطة التقاطع الثابتة
+\addplot[only marks, mark=square*, mark size=2.5pt, fill=ramiRed] coordinates {(0.567143, 0.567143)};
+\node[above left, font=\scriptsize] at (axis cs:0.567, 0.575) {$(\alpha,\alpha)$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+
+\fakh{شرط الاستمرارية: لا يكفي أن تكتب «بما أن $u_n \to \ell$ فإن $g(\ell)=\ell$» دون ذكر صريح لاستمرارية الدالة $g$ عند $\ell$؛ فالاستمرارية هي المبرر الرياضي الوحيد الذي يسمح بإدخال النهاية داخل الدالة: $\lim g(u_n) = g(\lim u_n)$.}
+
+\tahaqquq{تحقّق المعادلة الأصلية: نعوض $\alpha \approx 0.56714329$: نجد $\e^\alpha \approx \e^{0.56714329} \approx 1.7632228$. ومن جهة أخرى $\frac{1}{\alpha} = \frac{1}{0.56714329} \approx 1.7632228$. الطرفان متطابقان إلى 7 مراتب عشرية! \checkmark}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- FRF07
+\begin{exercice}[][دالة الكثافة الأسية وتجزئة المساحة بالتنصيف الوسيطي]
+{\small\color{ramiGray}\textbf{الامتحان:} بكالوريا فرنسا، شعبة \LR{S} — لبنان — جوان 2014؛ التمرين 3}\par\smallskip
+نعتبر الدالة العددية $f$ المعرّفة على المجال $[0, +\infty[$ بـ:
+\[f(x) = x\e^{-x}\]
+وليكن $(C)$ تمثيلها البياني في معلم متعامد ومتجانس.
+\par
+\textbf{الجزء \LR{A}:}
+\begin{enumerate}
+\item احسب $f'(x)$ من أجل كل $x \ge 0$، واستنتج اتجاه تغيّر الدالة $f$ ثم شكّل جدول تغيّراتها.
+\item احسب $\lim\limits_{x\to+\infty}f(x)$ وفسّر النتيجة هندسيًا.
+\end{enumerate}
+
+\textbf{الجزء \LR{B}:} من أجل كل $t \ge 0$، نرمز بـ $\mathcal{A}(t)$ إلى مساحة الحيّز المستوي المحدّد بالمنحنى $(C)$، ومحور الفواصل، والمستقيمين اللذين معادلتاهما $x = 0$ و $x = t$.
+\begin{enumerate}
+\item حدّد اتجاه تغيّر الدالة $\mathcal{A}$ على المجال $[0, +\infty[$.
+\item نقبل أن المساحة الإجمالية غير المحدودة تحت المنحنى $(C)$ تساوي وحدة مساحة واحدة $(\lim\limits_{t\to+\infty}\mathcal{A}(t) = 1)$؛ ماذا تستنتج بالنسبة لمجموعة قيم الدالة $\mathcal{A}$؟
+\item أ) أثبت أن المعادلة $\mathcal{A}(t) = \dfrac{1}{2}$ تقبل حلاً وحيدًا $\alpha$ في المجال $[0, +\infty[$.
+\par ب) في التمثيل البياني المعياري، ميّز بين منحنى الكثافة $(C)$ ومنحنى المساحة التراكمية $(\Gamma)$، واقرأ قيمة تقريبية للعدد $\alpha$ عند تقاطع $(\Gamma)$ مع المستقيم $y = \dfrac{1}{2}$، ثم ظلّل الحيّز الموافق للمساحة النصفية $\mathcal{A}(\alpha)$.
+\item نعتبر الدالة $g$ المعرّفة على $[0, +\infty[$ بـ: $g(x) = (x + 1)\e^{-x}$.
+\par أ) احسب $g'(x)$، واستنتج دالة أصلية للدالة $f$ على $[0, +\infty[$.
+\par ب) استنتج العبارة التحليلية لـ $\mathcal{A}(t)$ بدلالة $t$.
+\par جـ) احسب القيمة المقربة إلى $10^{-2}$ للمساحة $\mathcal{A}(6)$.
+\end{enumerate}
+\begin{solution}
+\tadhkir{دالة الكثافة ودالة التوزيع التراكمي \LR{(Density \& Cumulative Area)}: في الحساب التكاملي والاحتمالات المستمرة، الدالة $f \ge 0$ التي يحقق تكاملها الإجمالي $\int_0^{+\infty} f(x)\dd x = 1$ تمثل دالة كثافة. والدالة التراكمية $\mathcal{A}(t) = \int_0^t f(x)\dd x$ مشتقتها هي الدالة الأصلية $\mathcal{A}'(t) = f(t)$. وحل المعادلة $\mathcal{A}(\alpha) = 1/2$ يُسمى «الوسيط الرياضي» \LR{(Médiane)} الذي يقسم المساحة الكلية إلى نصفين متساويين تمامًا.}
+
+\khatwa{الجزء \LR{A}: دراسة دالة الكثافة الأسية $f(x) = x\e^{-x}$}
+\textbf{1) حساب $f'(x)$ وتشكيل جدول التغيّرات:}
+الدالة $f$ قابلة للاشتقاق على $[0, +\infty[$ كجداء دالتين:
+\[f'(x) = (x)'\e^{-x} + x(\e^{-x})' = 1\cdot\e^{-x} - x\e^{-x} = (1 - x)\e^{-x}.\]
+بما أن $\e^{-x} > 0$ تمامًا من أجل كل $x \ge 0$، فإن إشارة $f'(x)$ من إشارة $(1 - x)$:
+\begin{itemize}
+\item تنعدم المشتقة عند $x = 1$.
+\item من أجل $x \in [0, 1[$: لدينا $1 - x > 0 \implies f'(x) > 0$؛ إذن الدالة $f$ \textbf{متزايدة تمامًا} على $[0, 1]$.
+\item من أجل $x \in ]1, +\infty[$: لدينا $1 - x < 0 \implies f'(x) < 0$؛ إذن الدالة $f$ \textbf{متناقصة تمامًا} على $[1, +\infty[$.
+\item القيمة الحدية العظمى: $f(1) = 1\cdot\e^{-1} = \dfrac{1}{\e} \approx 0.368$.
+\item القيمة الابتدائية: $f(0) = 0\cdot\e^0 = 0$.
+\end{itemize}
+
+\textbf{2) حساب النهاية والتفسير الهندسي:}
+لدينا $f(x) = \dfrac{x}{\e^x}$. بالتزايد المقارن الشهير:
+\[\lim_{x\to+\infty}f(x) = \lim_{x\to+\infty}\frac{x}{\e^x} = 0.\]
+\textbf{التفسير الهندسي:} المستقيم ذو المعادلة $y = 0$ (محور الفواصل) \textbf{مستقيم مقارب أفقي} للمنحنى $(C)$ بجوار $+\infty$.
+
+\begin{shakl}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.8,espcl=2.6]{$x$/1,$f'(x)$/1,$f(x)$/2}{$0$,$1$,$+\infty$}
+\tkzTabLine{,+,z,-,}
+\tkzTabVar{-/$0$,+/$\frac{1}{\e}$,-/$0$}
+\end{tikzpicture}
+\end{shakl}
+
+\khatwa{الجزء \LR{B}: دراسة دالة المساحة التراكمية $\mathcal{A}(t)$}
+\textbf{1) اتجاه تغيّر الدالة $\mathcal{A}$:}
+بما أن $f$ دالة مستمرة وغير سالبة على $[0, +\infty[$، فإن دالة المساحة $\mathcal{A}(t) = \int_0^t f(x)\dd x$ قابلة للاشتقاق على $[0, +\infty[$ ومشتقتها هي:
+\[\mathcal{A}'(t) = f(t) = t\e^{-t}.\]
+بما أن $f(t) > 0$ من أجل كل $t > 0$ وتنعدم فقط عند $t = 0$، ومنه فإن $\mathcal{A}'(t) > 0$،
+نستنتج أن الدالة $\mathcal{A}$ \textbf{متزايدة تمامًا} على المجال $[0, +\infty[$.
+
+\textbf{2) استنتاج مجموعة قيم الدالة $\mathcal{A}$:}
+لدينا $\mathcal{A}(0) = \int_0^0 f(x)\dd x = 0$، وبما أن المساحة الإجمالية تساوي $1$، أي $\lim_{t\to+\infty}\mathcal{A}(t) = 1$،
+وحيث أن الدالة $\mathcal{A}$ مستمرة ومتزايدة تمامًا على $[0, +\infty[$،
+نستنتج أن مجموعة قيم الدالة $\mathcal{A}$ هي المجال نصف المفتوح:
+\[\mathcal{A}([0, +\infty[) = [0, 1[.\]
+
+\textbf{3 — أ) إثبات وجود حل وحيد للمعادلة $\mathcal{A}(t) = \frac{1}{2}$:}
+بما أن الدالة $\mathcal{A}$ مستمرة ومتزايدة تمامًا على $[0, +\infty[$، وبما أن القيمة $\dfrac{1}{2}$ تنتمي تمامًا إلى مجال القيم $[0, 1[$ (حيث $0 < \frac{1}{2} < 1$)؛
+فإنه حسب مبرهنة القيم المتوسطة ونظريتها للرتابة التامة، توجد قيمة حقيقية وحيدة $\alpha \in ]0, +\infty[$ تحقق:
+\[\mathcal{A}(\alpha) = \frac{1}{2}.\]
+
+\textbf{ب) التمييز البياني وتحديد $\alpha$ وتظليل المساحة:}
+\begin{itemize}
+\item المنحنى $(C)$ هو منحنى الكثافة، يصعد من $0$ إلى الذروة $\frac{1}{\e} \approx 0.37$ ثم يقترب مقاربًا من محور الفواصل.
+\item المنحنى $(\Gamma)$ هو منحنى المساحة التراكمية، يصعد باستمرار من $(0, 0)$ متزايدًا نحو المستقيم المقارب الأفقي $y = 1$.
+\item برسم المستقيم الأفقي $y = \frac{1}{2}$، يتقاطع مع المنحنى $(\Gamma)$ في نقطة واحدة فاصلتها بالتقريب:
+\[\alpha \approx 1.68 \approx 1.7.\]
+\item الحيّز المظلل الموافق لـ $\mathcal{A}(\alpha)$ هو المنطقة المحصورة \textbf{تحت منحنى الكثافة $(C)$} وفوق محور الفواصل بين المستقيمين $x = 0$ و $x = \alpha$ (وليس تحت المنحنى $(\Gamma)$!).
+\end{itemize}
+
+\khatwa{4 — أ) حساب مشتقة $g(x) = (x+1)\e^{-x}$ وتعيين الدالة الأصلية}
+الدالة $g$ قابلة للاشتقاق على $[0, +\infty[$:
+\[g'(x) = 1\cdot\e^{-x} + (x+1)(-\e^{-x}) = \e^{-x} - (x+1)\e^{-x} = (1 - x - 1)\e^{-x} = -x\e^{-x} = -f(x).\]
+بما أن $g'(x) = -f(x) \iff (-g)'(x) = f(x)$،
+نستنتج أن الدالة $F(x) = -g(x) = -(x+1)\e^{-x}$ هي \textbf{دالة أصلية} للدالة $f$ على $[0, +\infty[$.
+
+\khatwa{ب) العبارة التحليلية لـ $\mathcal{A}(t)$ بدلالة $t$}
+باستعمال الدالة الأصلية المحصل عليها:
+\begin{align*}
+\mathcal{A}(t) &= \int_0^t f(x)\dd x = \Big[-(x+1)\e^{-x}\Big]_0^t = -(t+1)\e^{-t} - \left(-(0+1)\e^0\right) \\
+&= -(t+1)\e^{-t} + 1 = 1 - (t+1)\e^{-t}.
+\end{align*}
+إذن من أجل كل $t \ge 0$:
+\[\mathcal{A}(t) = 1 - (t+1)\e^{-t}\ \text{u.a}.\]
+
+\khatwa{جـ) حساب القيمة المقربة للمساحة $\mathcal{A}(6)$}
+نعوض $t = 6$ في العبارة:
+\[\mathcal{A}(6) = 1 - (6+1)\e^{-6} = 1 - 7\e^{-6}.\]
+باستعمال الآلة الحاسبة: $\e^{-6} \approx 0.00247875$.
+\[\mathcal{A}(6) = 1 - 7(0.00247875) = 1 - 0.017351 = 0.982649.\]
+بالتدوير إلى $10^{-2}$ نجد:
+\[\mathcal{A}(6) \approx 0.98\ \text{u.a}.\]
+وهذا يفسّر أن المساحة تحت المنحنى من $0$ إلى $6$ قد استوعبت بالفعل $98\%$ من المساحة الكلية الممكنة.
+
+\khatwa{التمثيل البياني المعياري المزدوج: الكثافة والمساحة التراكمية}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[
+  width=11.5cm, height=7.5cm,
+  axis lines=middle,
+  xmin=-0.3, xmax=6.5,
+  ymin=-0.1, ymax=1.2,
+  grid=both,
+  grid style={ramiGray!25, dashed},
+  tick label style={font=\scriptsize},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1)}, anchor=north west},
+  ylabel style={at={(ticklabel* cs:1)}, anchor=south west},
+  xtick={0,1,1.68,2,3,4,5,6},
+  xticklabels={$0$,$1$,$\alpha$,$2$,$3$,$4$,$5$,$6$},
+  ytick={0,0.368,0.5,1.0},
+  yticklabels={$0$,$\frac{1}{\mathrm{e}}$,$\frac{1}{2}$,$1$}
+]
+% المساحة النصفية المظللة تحت منحنى الكثافة f(x) من 0 إلى ألفا
+\addplot[fill=ramiTeal!25, draw=none, domain=0:1.6783, samples=80]
+  {x*exp(-x)} \closedcycle;
+
+% منحنى الكثافة f(x) = x * exp(-x)
+\addplot[ramiBlue, line width=1.5pt, domain=0:6.3, samples=150] {x*exp(-x)} node[pos=0.45, above, font=\scriptsize] {$(C): y=f(x)$};
+
+% منحنى المساحة التراكمية A(t) = 1 - (t+1)*exp(-t)
+\addplot[ramiOrange, line width=1.4pt, domain=0:6.3, samples=150] {1 - (x+1)*exp(-x)} node[pos=0.85, above left, font=\scriptsize] {$(\Gamma): y=\mathcal{A}(t)$};
+
+% المقارب الأفقي y = 1 لمنحنى المساحة التراكمية
+\addplot[ramiRed, dashed, line width=0.8pt, domain=0:6.3] {1} node[pos=0.1, above, font=\tiny] {$y=1$};
+
+% مستقيم التنصيف y = 1/2
+\addplot[ramiTeal, dashed, line width=0.8pt, domain=0:6.3] {0.5} node[pos=0.95, above, font=\tiny] {$y=\frac{1}{2}$};
+
+% خط إسقاط ألفا
+\addplot[ramiTeal, dotted, line width=1pt] coordinates {(1.6783, 0.5) (1.6783, 0)};
+
+% النقطة ألفا على منحنى التراكم
+\addplot[only marks, mark=*, mark size=2.2pt, fill=ramiRed] coordinates {(1.6783, 0.5)};
+\node[above left, font=\scriptsize] at (axis cs:1.6783, 0.52) {$M(\alpha, 0.5)$};
+
+% ذروة الكثافة
+\addplot[only marks, mark=square*, mark size=2pt, fill=ramiNavy] coordinates {(1, 0.3679)};
+\node[above right, font=\tiny] at (axis cs:1, 0.37) {$(1, \frac{1}{\mathrm{e}})$};
+
+\node[ramiTeal!80!black, font=\scriptsize\bfseries] at (axis cs:0.7, 0.1) {$\mathcal{A}(\alpha)=\frac{1}{2}$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+
+\limadha{لماذا نبحث عن $\alpha$ على منحنى $\mathcal{A}(t)$ بينما التظليل تحت منحنى $f(x)$؟ لأن القيمة $\alpha$ تمثل الحد الأعلى للتكامل الذي يجعل المساحة مساوية للنصف؛ فقراءتها تكون مباشرة كتقاطع لمنحنى الدالة التراكمية $(\Gamma)$ مع الخط $y=1/2$، بينما المساحة الفيزيائية المحسوبة تقع هندسيًا تحت منحنى دالة الكثافة $(C)$.}
+
+\fakh{فخ التظليل: يقع العديد من الطلاب في فخ تظليل المنطقة الواقعة تحت المنحنى التراكمي $(\Gamma)$، وهو خطأ جسيم لأن دالة التراكم تعطي قيمة المساحة فقط كإحداثية ترتيبية، بينما المساحة كشكل هندسي مستوٍ تقع تحت منحنى الدالة الأصلية $(C)$.}
+
+\tahaqquq{تحقّق الحساب العددي للوسيط $\alpha$: بالتعويض بـ $\alpha \approx 1.6783$:
+\[\mathcal{A}(1.6783) = 1 - (2.6783)\e^{-1.6783} \approx 1 - 2.6783 \times 0.18669 \approx 1 - 0.50001 = 0.49999 \approx 0.50.\]
+التنصيف دقيق تمامًا إلى أربعة أرقام بعد الفاصلة! \checkmark}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

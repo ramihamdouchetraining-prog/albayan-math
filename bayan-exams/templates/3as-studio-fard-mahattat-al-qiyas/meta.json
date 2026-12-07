@@ -1,0 +1,22 @@
+{
+  "lang": "ar",
+  "difficulty": 2,
+  "design": "moderne",
+  "duration": "ساعة",
+  "id": "3as-studio-fard-mahattat-al-qiyas",
+  "title": "فرض الفصل الأول — محطة القياس: الاستمرارية والقيم المتوسطة",
+  "level": "3AS",
+  "stream": "علوم تجريبية",
+  "term": 1,
+  "type": "فرض",
+  "chapters": [
+    "النهايات والاستمرارية",
+    "الاشتقاقية ودراسة الدوال"
+  ],
+  "summary": "بتصميم لوحة قياس: قراءة منحنى متقطع وحدود مبرهنة القيم المتوسطة، تعليل التنصيف وتنفيذه، ثم دالة ناطقة بمقارب مائل ومناقشة.",
+  "open": true,
+  "main": "sujet.tex",
+  "engine": "xelatex",
+  "reviewed": true,
+  "corrigeToggle": "\\def\\BayanSol{1}"
+}

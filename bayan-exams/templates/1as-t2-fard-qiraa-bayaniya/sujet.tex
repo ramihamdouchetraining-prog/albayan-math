@@ -1,0 +1,109 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+% التصميم: couleur (جرّب classique أو cadre)، واللون: \theme{...}
+\documentclass[couleur]{bayan-exam}
+\theme[E9A93B]{0E7C86}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{1 ج م علوم وتكنولوجيا}
+\duree{ساعة واحدة}
+\titre{الفرض الثاني للفصل الثاني في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+%% ===================================================================
+\begin{exercice}[12][قراءة بيانية]
+\cotecote{0.5}{%
+المنحنى $(C_f)$ المقابل هو التمثيل البياني لدالة $f$ في معلم متعامد ومتجانس $\repere$.\par\smallskip
+\textbf{بقراءة بيانية:}
+\begin{questions}
+  \item عيّن مجموعة تعريف الدالة $f$.
+  \item عيّن صور الأعداد: $-4$ ، $-1$ ، $2$ و $3$.
+  \item عيّن سوابق العدد $0$، ثم سوابق العدد $3$.
+  \item ما عدد حلول المعادلة $f(x)=1$؟ وما عدد سوابق العدد $-1$؟
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.52]
+  \bxrepere{-5}{5}{-3}{4}
+  \draw[bx curve] (-4,-2) .. controls (-3.667,-1.2) and (-3.333,-0.7) .. (-3,0)
+    .. controls (-2.333,1.4) and (-1.667,3) .. (-1,3)
+    .. controls (0,3) and (1,1.4) .. (2,0)
+    .. controls (2.333,-0.467) and (2.667,-1) .. (3,-1)
+    .. controls (3.333,-1) and (3.667,-0.5) .. (4,0);
+  \fill[bxmain] (-4,-2) circle (3.5pt) (4,0) circle (3.5pt);
+  \node[bxmain,font=\small] at (-2.6,2.6){$(C_f)$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{questions}[start=5]
+  \item حلّ بيانياً كلاً من المتراجحتين: \ $f(x)>0$ \ و \ $f(x)\leqslant0$.
+  \item شكّل جدول تغيّرات الدالة $f$، ثم عيّن القيمة الحدية العظمى والقيمة الحدية الصغرى لـ $f$ على مجموعة تعريفها.
+  \item دون حساب، قارن بين: \ $f(-3{,}5)$ و $f(-2)$ \ ؛ \ $f(0)$ و $f(1)$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $D_f=[-4;4]$ \pts{0.5}
+    \item $f(-4)=-2$ ، $f(-1)=3$ ، $f(2)=0$ ، $f(3)=-1$ \pts{2}
+    \item سوابق $0$: $-3$ ، $2$ و $4$. \quad للعدد $3$ سابقة وحيدة: $-1$. \pts{1.5}
+    \item المستقيم $y=1$ يقطع $(C_f)$ في نقطتين: للمعادلة $f(x)=1$ حلان. \pts{0.75}\\
+          المستقيم $y=-1$ يقطع $(C_f)$ في نقطتين (إحداهما $x=3$): للعدد $-1$ سابقتان. \pts{0.75}
+    \item $f(x)>0$: \ $S=]-3;2[$ \pts{1}\\
+          $f(x)\leqslant0$: \ $S=[-4;-3]\cup[2;4]$ \pts{1}
+    \item جدول التغيّرات:
+          \begin{figltr}
+          \begin{tikzpicture}[scale=0.8]
+            \tkzTabInit[lgt=1.4,espcl=2.2]{$x$/0.7,$f(x)$/1.5}{$-4$,$-1$,$3$,$4$}
+            \tkzTabVar{-/$-2$,+/$3$,-/$-1$,+/$0$}
+          \end{tikzpicture}
+          \end{figltr}
+          \pts{1.5}\\
+          القيمة الحدية العظمى $3$ عند $-1$، والصغرى $-2$ عند $-4$. \pts{1}
+    \item $f$ متزايدة على $[-4;-1]$ و $-3{,}5<-2$ ومنه $f(-3{,}5)<f(-2)$. \pts{1}\\
+          $f$ متناقصة على $[-1;3]$ و $0<1$ ومنه $f(0)>f(1)$. \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+%% ===================================================================
+\begin{exercice}[8][إحصاء]
+يمثّل الجدول التالي توزيع علامات $30$ تلميذاً في اختبار الرياضيات:
+\begin{center}
+\renewcommand\arraystretch{1.35}
+\begin{tabular}{|>{\columncolor{bxmain!10}}c|c|c|c|c|c|}\hline
+  \textbf{الفئة} & $[0;4[$ & $[4;8[$ & $[8;12[$ & $[12;16[$ & $[16;20[$\\\hline
+  \textbf{التكرار $n_i$} & $3$ & $6$ & $10$ & $8$ & $3$\\\hline
+\end{tabular}
+\end{center}
+\begin{questions}
+  \item ما هي الفئة المنوالية؟ عيّن مراكز الفئات.
+  \item احسب الوسط الحسابي $\overline{x}$ لهذه السلسلة (يُدوّر إلى $0{,}01$).
+  \item عيّن التكرارات المجمّعة الصاعدة، ثم الفئة التي تحتوي على الوسيط.
+  \item ما النسبة المئوية للتلاميذ الذين تحصلوا على علامة أكبر من أو تساوي $12$؟
+  \item مثّل هذه السلسلة بمدرّج تكراري.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item الفئة المنوالية $[8;12[$ (أكبر تكرار). المراكز: $2$ ، $6$ ، $10$ ، $14$ ، $18$. \pts{1}
+    \item $\overline{x}=\dfrac{3\times2+6\times6+10\times10+8\times14+3\times18}{30}=\dfrac{308}{30}\approx10{,}27$ \pts{2}
+    \item التكرارات المجمّعة الصاعدة: $3$ ، $9$ ، $19$ ، $27$ ، $30$. نصف التكرار الكلي $15$ يقع في الفئة $[8;12[$. \pts{2}
+    \item $\dfrac{8+3}{30}\times100\approx36{,}7\%$ \pts{1}
+    \item المدرج التكراري:
+          \begin{figltr}
+          \begin{tikzpicture}[xscale=0.42,yscale=0.32]
+            \foreach \a/\n in {0/3,4/6,8/10,12/8,16/3}
+              \draw[fill=bxmain!35,draw=bxmain] (\a,0) rectangle ++(4,\n) node[pos=1,above left,font=\tiny]{};
+            \draw[bx axes] (0,0)--(21,0) node[below,font=\scriptsize]{العلامة};
+            \draw[bx axes] (0,0)--(0,11.5) node[left,font=\scriptsize]{$n_i$};
+            \foreach \x in {0,4,...,20}\node[below,font=\tiny] at (\x,0){$\x$};
+            \foreach \y in {2,4,...,10}\node[left,font=\tiny] at (0,\y){$\y$};
+          \end{tikzpicture}
+          \end{figltr}
+          \pts{2}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

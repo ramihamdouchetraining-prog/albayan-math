@@ -1,0 +1,162 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[cadre]{bayan-exam}
+
+\etablissement{الديوان الوطني للامتحانات والمسابقات}
+\enseignant{شهادة التعليم المتوسط — موضوع رسمي}
+\anneescolaire{2018/2017}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعتان}
+\titre{شهادة التعليم المتوسط — دورة ماي 2018 — مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{center}\bfseries\large الجزء الأول (12 نقطة)\end{center}
+
+\begin{exercice}[3][الجذور التربيعية وتبسيط نسبة]
+$A$ و $B$ عددان حيث: $A = 3\sqrt{8} \times \sqrt{2}$ \quad و \quad $B = 2\sqrt{27} - 2\sqrt{3} + \sqrt{12}$.
+\begin{questions}
+  \item بيّن أنّ $A$ عدد طبيعي.
+  \item اكتب العدد $B$ على شكل $a\sqrt{3}$ حيث $a$ عدد طبيعي.
+  \item بيّن أنّ: $\dfrac{A}{B} = \dfrac{2\sqrt{3}}{3}$.
+\end{questions}
+\begin{solution}
+  \khatwa{1. إثبات أنّ $A$ عدد طبيعي:}
+  $A = 3\sqrt{8 \times 2} = 3\sqrt{16} = 3 \times 4 = 12 \in \N$. \pts{1.0}\\
+  \khatwa{2. كتابة $B$ على الشكل $a\sqrt{3}$:}
+  $B = 2\sqrt{9 \times 3} - 2\sqrt{3} + \sqrt{4 \times 3} = 6\sqrt{3} - 2\sqrt{3} + 2\sqrt{3} = 6\sqrt{3}$ (حيث $a = 6$). \pts{1.0}\\
+  \khatwa{3. إثبات أنّ $\dfrac{A}{B} = \dfrac{2\sqrt{3}}{3}$:}
+  $\dfrac{A}{B} = \dfrac{12}{6\sqrt{3}} = \dfrac{2}{\sqrt{3}} = \dfrac{2\sqrt{3}}{(\sqrt{3})^2} = \dfrac{2\sqrt{3}}{3}$. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][النشر والتحليل وحلّ المتراجحة]
+\begin{questions}
+  \item تحقّق من المساواة الآتية: $(3x + 1)(x - 4) = 3x^2 - 11x - 4$.
+  \item حلّل إلى جداء عاملين العبارة: $E = 3x^2 - 11x - 4 + (3x + 1)^2$.
+  \item حلّ المتراجحة: $(3x + 1)(x - 4) \le 3x^2 + 7$.
+\end{questions}
+\begin{solution}
+  \khatwa{1. التحقّق من المساواة:}
+  $(3x + 1)(x - 4) = 3x^2 - 12x + x - 4 = 3x^2 - 11x - 4$. \pts{1.0}\\
+  \khatwa{2. تحليل العبارة $E$:}
+  $E = (3x + 1)(x - 4) + (3x + 1)^2 = (3x + 1)\big[(x - 4) + (3x + 1)\big] = (3x + 1)(4x - 3)$. \pts{1.0}\\
+  \khatwa{3. حلّ المتراجحة:}
+  $3x^2 - 11x - 4 \le 3x^2 + 7 \implies -11x \le 11 \implies x \ge -1$.\\
+  حلول المتراجحة هي كلّ الأعداد الحقيقية الأكبر من أو تساوي $-1$. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][فيثاغورس وعكس طالس والنسب المثلثية]
+\cotecote{0.62}{%
+$ABCD$ مستطيل حيث: $AD = 6$ و $DC = 8$ (وحدة الطول هي السنتمتر).
+\begin{questions}
+  \item احسب الطول $AC$.
+  \item $E$ و $F$ نقطتان من الضلعين $[AB]$ و $[BC]$ على الترتيب حيث: $BE = 2$ و $BF = 1{,}5$. بيّن أنّ $(AC)$ يوازي $(EF)$.
+  \item احسب قيس الزاوية $\widehat{BEF}$ بالتدوير إلى الوحدة.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.45,line cap=round,line join=round]
+  \coordinate (D) at (0,0);
+  \coordinate (C) at (5.2,0);
+  \coordinate (B) at (5.2,3.6);
+  \coordinate (A) at (0,3.6);
+  \coordinate (E) at (3.6,3.6);
+  \coordinate (F) at (5.2,2.4);
+  \fill[bxmain!6] (A)--(B)--(C)--(D)--cycle;
+  \fill[bxsol!14] (E)--(B)--(F)--cycle;
+  \draw[bxmain,thick] (A)--(B)--(C)--(D)--cycle (A)--(C);
+  \draw[bxsol,thick] (E)--(F);
+  \rRight{A}{B}{C} \rRight{A}{D}{C}
+  \rPt[bxmain]{A}{above left}{A}
+  \rPt[bxmain]{B}{above right}{B}
+  \rPt[bxmain]{C}{below right}{C}
+  \rPt[bxmain]{D}{below left}{D}
+  \rPt[bxsol]{E}{above left}{E}
+  \rPt[bxsol]{F}{below left}{F}
+  \node[left,font=\scriptsize,bxmain] at (-0.05,1.8) {$6$};
+  \node[below,font=\scriptsize,bxmain] at (2.6,-0.05) {$8$};
+  \node[above,font=\scriptsize,bxsol] at (4.4,3.65) {$2$};
+  \node[right,font=\scriptsize,bxsol] at (5.25,3.0) {$1{,}5$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  \khatwa{1. حساب الطول $AC$:}
+  في المثلث $ADC$ القائم في $D$: $AC^2 = AD^2 + DC^2 = 6^2 + 8^2 = 36 + 64 = 100 \implies AC = 10\,\mathrm{cm}$. \pts{1.0}\\
+  \khatwa{2. تبيان أنّ $(AC) \parallel (EF)$:}
+  النقط $B, E, A$ والنقط $B, F, C$ على استقامية وبنفس الترتيب، ولدينا:\\
+  $\dfrac{BE}{BA} = \dfrac{2}{8} = \dfrac{1}{4}$ و $\dfrac{BF}{BC} = \dfrac{1{,}5}{6} = \dfrac{1}{4}$؛ إذن حسب الخاصية العكسية لطالس فإنّ $(EF) \parallel (AC)$. \pts{1.25}\\
+  \khatwa{3. حساب قيس الزاوية $\widehat{BEF}$:}
+  في المثلث $EBF$ القائم في $B$: $\tan\widehat{BEF} = \dfrac{BF}{BE} = \dfrac{1{,}5}{2} = 0{,}75 \implies \widehat{BEF} \approx 37^\circ$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][عكس فيثاغورس والمساحة والارتفاع]
+(وحدة الطول هي $\mathrm{cm}$). $TIC$ مثلث فيه: $CI = 13$ ؛ $TI = 5$ ؛ $TC = 12$.
+\begin{questions}
+  \item بيّن أنّ المثلث $TIC$ قائم ثمّ احسب مساحته.
+  \item لتكن $H$ المسقط العمودي للنقطة $T$ على الضلع $[CI]$. احسب الطول $TH$ بالتدوير إلى $0{,}1$.
+\end{questions}
+\begin{solution}
+  \khatwa{1. إثبات أنّ المثلث $TIC$ قائم وحساب مساحته:}
+  أطول ضلع هو $[CI] = 13\,\mathrm{cm}$. لدينا $CI^2 = 13^2 = 169$ و $TI^2 + TC^2 = 5^2 + 12^2 = 25 + 144 = 169$.\\
+  بما أنّ $CI^2 = TI^2 + TC^2$، فحسب الخاصية العكسية لفيثاغورس المثلث $TIC$ قائم في $T$. \pts{1.0}\\
+  مساحته: $\mathcal{A}_{TIC} = \dfrac{TI \times TC}{2} = \dfrac{5 \times 12}{2} = 30\,\mathrm{cm}^2$. \pts{0.75}\\
+  \khatwa{2. حساب الارتفاع $TH$ بالتدوير إلى $0{,}1$:}
+  $\mathcal{A}_{TIC} = \dfrac{CI \times TH}{2} \implies 30 = \dfrac{13 \times TH}{2} \implies TH = \dfrac{60}{13} \approx 4{,}6\,\mathrm{cm}$. \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\begin{center}\bfseries\large الجزء الثاني: الوضعية الإدماجية (08 نقاط)\end{center}
+
+\begin{exercice}[8][الدوال التآلفية وجملة معادلتين]
+عبد الله ومحمّد عاملان في مؤسّسة لصناعة ألعاب الأطفال، راتبهما الشهري على النحو التالي:
+\begin{itemize}[nosep]
+  \item \textbf{عبد الله راتبه:} $20000\,\mathrm{DA}$ إضافة إلى $200\,\mathrm{DA}$ لكلّ لعبة يتمّ صنعها.
+  \item \textbf{محمّد راتبه:} $30000\,\mathrm{DA}$ إضافة إلى $100\,\mathrm{DA}$ لكلّ لعبة يتمّ صنعها.
+\end{itemize}
+\textbf{الجزء الأوّل:}
+\begin{questions}
+  \item ما هو الراتب الشهري الذي يتقاضاه كلّ منهما إذا تمّ صنع $120$ لعبة؟
+  \item ليكن $x$ عدد اللعب المصنوعة في مدّة شهر. عبّر بدلالة $x$ عن $y_1$ راتب عبد الله وعن $y_2$ راتب محمّد.
+\end{questions}
+\textbf{الجزء الثاني:}
+\begin{questions}
+  \item في المستوي المنسوب إلى المعلم المتعامد والمتجانس $(O\,;\,I\,;\,J)$، ارسم المستقيمين $(D_1)$ و $(D_2)$ ممثّلا الدالتين $g$ و $h$ حيث $g(x) = 200x + 20000$ و $h(x) = 100x + 30000$ ($1\,\mathrm{cm}$ على محور الفواصل يمثّل $50$ لعبة، و $1\,\mathrm{cm}$ على محور التراتيب يمثّل $5000\,\mathrm{DA}$).
+  \item حلّ جملة المعادلتين $\begin{cases} y = 200x + 20000 \\ y = 100x + 30000 \end{cases}$، ثمّ أعطِ تفسيراً بيانياً لهذا الحلّ. بقراءة بيانية متى يكون راتب عبد الله أكبر من راتب محمّد؟
+\end{questions}
+\begin{solution}
+  \khatwa{الجزء الأوّل:}
+  1. عند $120$ لعبة: راتب عبد الله $200(120) + 20000 = 44000\,\mathrm{DA}$، وراتب محمّد $100(120) + 30000 = 42000\,\mathrm{DA}$. \pts{1.5}\\
+  2. التعبير بدلالة $x$: $y_1 = 200x + 20000$ و $y_2 = 100x + 30000$. \pts{1.0}\\
+  \khatwa{الجزء الثاني — 1. التمثيل البياني للمستقيمين $(D_1)$ و $(D_2)$:}
+  \begin{figltr}
+  \begin{tikzpicture}
+  \begin{axis}[
+    width=6.4cm,height=4.0cm,
+    axis lines=middle,xlabel={$x$},ylabel={$y\;(\mathrm{DA})$},
+    xmin=0,xmax=160,ymin=0,ymax=52000,
+    xtick={0,50,100,150},ytick={0,10000,20000,30000,40000,50000},
+    scaled y ticks=false,tick label style={font=\tiny},
+    grid=both,grid style={bxgrid,very thin}
+  ]
+    \addplot[bxmain,line width=1.2pt,domain=0:150]{200*x+20000};
+    \addplot[bxpts,line width=1.2pt,domain=0:150]{100*x+30000};
+    \draw[bxsol,dashed,thin](axis cs:100,0)|-(axis cs:0,40000);
+    \fill[bxsol](axis cs:100,40000)circle(2pt);
+    \node[bxmain,font=\tiny\bfseries]at(axis cs:138,49500){$(D_1)$};
+    \node[bxpts,font=\tiny\bfseries]at(axis cs:138,40500){$(D_2)$};
+  \end{axis}
+  \end{tikzpicture}
+  \end{figltr}
+  رسم $(D_1)$ و $(D_2)$ باحترام السلم: $(D_1)$ يشمل $(0\,;\,20000)$ و $(100\,;\,40000)$، و $(D_2)$ يشمل $(0\,;\,30000)$ و $(100\,;\,40000)$. \pts{1.5}\\
+  \khatwa{2. حلّ الجملة والتفسير والقراءة البيانية:}
+  $200x + 20000 = 100x + 30000 \implies 100x = 10000 \implies x = 100$ و $y = 40000$.\\
+  تقاطع $(D_1)$ و $(D_2)$ في $(100\,;\,40000)$ يعني تساوي الراتبين عند $100$ لعبة، ويكون راتب عبد الله أكبر من راتب محمّد عندما يفوق عدد اللعب $100$ لعبة ($x > 100$). \pts{2.5}\\
+  انسجام الإجابة ($1{,}0$) وتنظيم وتقديم الورقة ($0{,}5$). \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

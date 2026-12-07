@@ -1,0 +1,256 @@
+% =====================================================================
+% مكتبة البيان للمواضيع — أرشيف الشهادات
+% بكالوريا 2021، شعبة تسيير واقتصاد: نص الموضوع الرسمي (الديوان الوطني للامتحانات والمسابقات)
+% مرقوناً بـ LaTeX، مع حل مفصّل وسلّم تنقيط من إعداد البيان (ليس التصحيح الرسمي).
+% الشكل في التمرين الثاني من الموضوع الأول أُعيد رسمه بـ TikZ (منحنى الدالة x³−3x²+2 الذي يطابق الشكل الأصلي).
+% صرّف بـ XeLaTeX. الحل: صرّف corrige.tex
+% =====================================================================
+\documentclass[bac]{bayan-exam}
+
+\session{2021}
+\niveau{تسيير واقتصاد}
+\duree{03 سا و30 د}
+\titre{اختبار في مادة: الرياضيات}
+
+% ترويسة الموضوع الرسمي (بدل ترويسة «البكالوريا التجريبية» في الصنف)
+\makeatletter
+\def\bx@entete@bac{%
+  {\centering\large\bfseries\bx@republique\par\bx@ministere\par الديوان الوطني للامتحانات والمسابقات\par}\vspace{3pt}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries امتحان بكالوريا التعليم الثانوي}{\bfseries الدورة: \bx@session}
+  \bx@bacline{\bfseries الشعبة: \bx@niveau}{}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries\bx@titre}{\bfseries\bx@lblduree: \bx@duree}
+  \hrule height 1.2pt\vspace{3pt}
+  {\centering\small نص الموضوع الرسمي مرقوناً%
+    \ifbx@sol\ — \textbf{الحل وسلّم التنقيط من إعداد منصة البيان، وليسا التصحيح الرسمي}\fi\par}
+  \vspace{4pt}
+  {\centering\bfseries على المترشح أن يختار أحد الموضوعين الآتيين:\par}\vspace{4pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\bx@titre\ / الشعبة: \bx@niveau\ / بكالوريا \bx@session\fi}
+\makeatother
+
+\begin{document}
+\entete
+
+%% =================================================================== الموضوع الأول
+\sujetbac{الأول}
+
+\begin{exercice}[4]
+المتتالية العددية $(u_n)$ معرّفة من أجل كلّ عدد طبيعي $n$ بـ: $u_n=2\left(\dfrac14\right)^n+1$.
+\begin{questions}
+  \item أ) احسب الحدود $u_0$ ، $u_1$ و $u_2$.\par
+        ب) تحقّق أنه من أجل كلّ عدد طبيعي $n$ ، $u_{n+1}-u_n=-\dfrac32\left(\dfrac14\right)^n$.\par
+        جـ) استنتج اتجاه تغيّر المتتالية $(u_n)$.
+  \item من أجل كلّ عدد طبيعي $n$ نضع: $v_n=u_n-1$.\par
+        أ) احسب $v_0$ ثم اكتب عبارة $v_n$ بدلالة $n$. \quad ب) بيّن أن $(v_n)$ متتالية هندسية أساسها $\dfrac14$.
+  \item من أجل كلّ عدد طبيعي $n$ نضع: $S_n=v_0+v_1+\dots+v_n$ و $S'_n=u_0+u_1+\dots+u_n$.\par
+        أ) احسب بدلالة $n$ عبارة $S_n$. \quad ب) استنتج أنه من أجل كلّ عدد طبيعي $n$ ، $S'_n=n+\dfrac{11}3-\dfrac83\left(\dfrac14\right)^{n+1}$.
+\end{questions}
+\begin{solution}
+  $u_0=3$ ، $u_1=\dfrac32$ ، $u_2=\dfrac98$ \pts{0.75}
+  $u_{n+1}-u_n=2\left(\frac14\right)^n\left(\frac14-1\right)=-\dfrac32\left(\dfrac14\right)^n$ \pts{0.5}
+  الفرق سالب تماماً: $(u_n)$ متناقصة تماماً. \pts{0.5}
+  $v_0=2$ و $v_n=2\left(\dfrac14\right)^n$ \pts{0.5}
+  $v_{n+1}=\dfrac14v_n$: هندسية أساسها $\dfrac14$. \pts{0.5}
+  $S_n=2\times\dfrac{1-\left(\frac14\right)^{n+1}}{1-\frac14}=\dfrac83\left[1-\left(\dfrac14\right)^{n+1}\right]$ \pts{0.75}
+  $S'_n=S_n+(n+1)=n+\dfrac{11}3-\dfrac83\left(\dfrac14\right)^{n+1}$ \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+\cotecote{0.6}{%
+الدالة العددية $g$ معرّفة على $[0;+\infty[$ بتمثيلها البياني $(C)$. $(T)$ المماس للمنحنى $(C)$ في النقطة $A(1;0)$ (الشكل المقابل).\par
+\textbf{أجب بصحّ أو خطأ مع التبرير في كلّ حالة من الحالات التالية:}
+\begin{questions}
+  \item العددان $g(2)$ و $g(3)$ مختلفان في الإشارة.
+  \item من أجل كلّ عدد حقيقي $x$ من المجال $]0;2[$: $g'(x)>0$.
+  \item معامل توجيه المماس $(T)$ يساوي: $-3$.
+  \item كلّ دالة أصلية $G$ للدالة $g$ على $[0;+\infty[$ متزايدة تماماً على $[0;2]$.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.9]
+  \draw[gray!25,step=0.5] (-0.2,-2.3) grid (3.4,3.3);
+  \draw[->] (-0.2,0)--(3.5,0); \draw[->] (0,-2.3)--(0,3.4);
+  \foreach \t in {1,2,3} \node[below,font=\tiny] at (\t,0){$\t$};
+  \foreach \t in {-2,-1,1,2,3} \node[left,font=\tiny] at (0,\t){$\t$};
+  \node[below left,font=\tiny] at (0,0){$0$};
+  \draw[very thick,bxmain,domain=0:3.08,samples=100] plot (\x,{\x*\x*\x-3*\x*\x+2}) node[left,font=\scriptsize]{$(C)$};
+  \draw[thick,bxaccent,domain=0:1.75] plot (\x,{-3*\x+3}) node[left,font=\scriptsize]{$(T)$};
+  \fill (1,0) circle (1.5pt) node[above right,font=\scriptsize]{$A$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  \textbf{صحيح:} من الشكل $g(2)=-2<0$ و $g(3)=2>0$. \pts{1}
+  \textbf{خطأ:} $(C)$ نازل على $]0;2[$ ، فـ $g'(x)<0$ على هذا المجال. \pts{1}
+  \textbf{صحيح:} $(T)$ يشمل $(0;3)$ و $(1;0)$ ، ومعامل توجيهه $\dfrac{0-3}{1-0}=-3$. \pts{1}
+  \textbf{خطأ:} $G'=g$ ، و $g(x)<0$ على $]1;2[$ ، فـ $G$ متناقصة تماماً على $[1;2]$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+لكلّ سؤال جواب واحد فقط صحيح من بين الأجوبة الثلاثة المقترحة، عيّنه مع التبرير.
+\begin{questions}
+  \item $\lim\limits_{x\to+\infty}\left(\dfrac{-2x+1}{1+x+x^2}\right)$ هي: \quad أ) $0$ \qquad ب) $-2$ \qquad جـ) $1$
+  \item عبارة الحدّ العام للمتتالية الحسابية $(u_n)$ المعرّفة على $\N$ بحدّها الأول $2$ وأساسها $\dfrac12$ هي:\par
+        أ) $2\left(\frac12\right)^n$ \qquad ب) $2+\dfrac12n$ \qquad جـ) $2+\left(\frac12\right)^n$
+  \item الدالة العددية $h$ معرّفة على $]0;+\infty[$ بـ: $h(x)=2x-1+\dfrac3x$ ، تمثيلها البياني $(C)$ في مستوٍ منسوب إلى معلم يقبل مستقيماً مقارباً مائلاً معادلته هي:\par
+        أ) $y=2x-1$ \qquad ب) $y=2x$ \qquad جـ) $y=2x+1$
+  \item الدالة العددية $g$ معرّفة على $]0;+\infty[$ بـ: $g(x)=2x+1-\dfrac1{x^2}$. الدالة الأصلية $G$ على $]0;+\infty[$ التي تنعدم من أجل القيمة $1$ معرّفة بـ:\par
+        أ) $G(x)=x^2+x-\dfrac1x$ \qquad ب) $G(x)=x^2+x-1-\dfrac1x$ \qquad جـ) $G(x)=x^2+x+\dfrac1x-3$
+\end{questions}
+\begin{solution}
+  \textbf{أ)} نهاية دالة ناطقة عند $+\infty$ هي نهاية $\dfrac{-2x}{x^2}=-\dfrac2x$ ، أي $0$. \pts{1}
+  \textbf{ب)} $u_n=u_0+nr=2+\dfrac12n$. \pts{1}
+  \textbf{أ)} $h(x)-(2x-1)=\dfrac3x\xrightarrow[x\to+\infty]{}0$. \pts{1}
+  \textbf{جـ)} الدوال الأصلية: $x^2+x+\dfrac1x+c$ ، و $G(1)=3+c=0$ ومنه $c=-3$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[8]
+الدالة العددية $f$ معرّفة على $\R$ بـ: $f(x)=\dfrac{x^2-4}{x^2+1}$ ، و $(C)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد المتجانس $\repere$.
+\begin{questions}
+  \item أ) بيّن أن $f$ دالة زوجية.\par
+        ب) احسب $\lim\limits_{x\to+\infty}f(x)$ ثم استنتج $\lim\limits_{x\to-\infty}f(x)$ وفسّر النتيجتين هندسياً.\par
+        جـ) ادرس وضعية $(C)$ بالنسبة إلى المستقيم $(\Delta)$ ذي المعادلة $y=1$.
+  \item أ) بيّن أنه من أجل كلّ عدد حقيقي $x$: $f'(x)=\dfrac{10x}{\left(x^2+1\right)^2}$.\par
+        ب) استنتج أن $f$ متناقصة تماماً على $]-\infty;0]$ ومتزايدة تماماً على $[0;+\infty[$ ثم شكّل جدول تغيّراتها.
+  \item أ) اكتب معادلة للمماس $(T)$ للمنحنى $(C)$ في النقطة التي فاصلتها $2$.\par
+        ب) جِد إحداثيات نقطتي تقاطع $(C)$ مع حامل محور الفواصل.
+  \item ارسم $(\Delta)$ ، $(T)$ و $(C)$.
+  \item الدالة العددية $g$ معرّفة على $\R$ بـ: $g(x)=\dfrac{\left|x^2-4\right|}{x^2+1}$ ، $(C_g)$ تمثيلها البياني في المعلم السابق.\par
+        أ) بيّن أنّ: من أجل كلّ $x$ من $]-\infty;-2]\cup[2;+\infty[$ ، $g(x)=f(x)$ و من أجل كلّ $x$ من $[-2;2]$ ، $g(x)=-f(x)$.\par
+        ب) شكّل جدول تغيّرات الدالة $g$.
+\end{questions}
+\begin{solution}
+  $\R$ متناظرة بالنسبة إلى $0$ و $f(-x)=f(x)$: $f$ زوجية. \pts{0.5}
+  $\lim\limits_{+\infty}f=\lim\dfrac{x^2}{x^2}=1$ ، وبالتناظر $\lim\limits_{-\infty}f=1$: المستقيم $y=1$ مقارب أفقي عند $\pm\infty$. \pts{1}
+  $f(x)-1=\dfrac{-5}{x^2+1}<0$: $(C)$ تحت $(\Delta)$ على $\R$. \pts{0.75}
+  $f'(x)=\dfrac{2x\left(x^2+1\right)-2x\left(x^2-4\right)}{\left(x^2+1\right)^2}=\dfrac{10x}{\left(x^2+1\right)^2}$ \pts{0.75}
+  إشارة $f'$ هي إشارة $x$ ؛ $f(0)=-4$ قيمة حدية صغرى، و $f$ تؤول إلى $1$ عند $\pm\infty$. \pts{1}
+  $f(2)=0$ و $f'(2)=\dfrac{20}{25}=\dfrac45$: $(T):\ y=\dfrac45x-\dfrac85$ \pts{1}
+  $f(x)=0\iff x^2=4$: النقطتان $(-2;0)$ و $(2;0)$. \pts{0.5}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.55]
+    \bxrepere{-6}{6}{-5}{2}
+    \draw[thick,dashed,bxaccent] (-6,1)--(6,1) node[right,font=\scriptsize]{$(\Delta)$};
+    \draw[thick,dashed,domain=0.5:4.6] plot (\x,{0.8*\x-1.6}) node[right,font=\scriptsize]{$(T)$};
+    \draw[bx curve,domain=-6:6,samples=150] plot (\x,{(\x*\x-4)/(\x*\x+1)});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1}
+  $\left|x^2-4\right|=x^2-4$ عندما $|x|\ge2$ ، و $=-(x^2-4)$ عندما $|x|\le2$. \pts{0.5}
+  $g$ متناقصة على $]-\infty;-2]$ ، متزايدة على $[-2;0]$ ، متناقصة على $[0;2]$ ، متزايدة على $[2;+\infty[$ ؛ $g(\pm2)=0$ ، $g(0)=4$ ، والنهايتان $1$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\finsujetbac{الأول}
+
+%% =================================================================== الموضوع الثاني
+\sujetbac{الثاني}
+
+\begin{exercice}[4]
+المتتالية العددية $(u_n)$ معرّفة على $\N$ بحدّها الأول $u_0$ حيث: $u_0=5$ و $u_{n+1}=\dfrac13u_n+2$.
+\begin{questions}
+  \item أ) برهن بالتراجع أنه من أجل كلّ عدد طبيعي $n$ ، $u_n=2\left(\dfrac13\right)^n+3$.\par
+        ب) بيّن أنه من أجل كلّ عدد طبيعي $n$ ، $u_{n+1}-u_n=-\dfrac43\left(\dfrac13\right)^n$. \quad جـ) استنتج اتجاه تغيّر المتتالية $(u_n)$.
+  \item من أجل كلّ عدد طبيعي $n$ نضع: $v_n=u_n-3$.\par
+        أ) احسب $v_0$ ثم اكتب عبارة $v_n$ بدلالة $n$. \quad ب) بيّن أن المتتالية $(v_n)$ هندسية أساسها $\dfrac13$.
+  \item من أجل كلّ عدد طبيعي $n$ نضع: $S_n=v_0+v_1+\dots+v_n$ و $S'_n=u_0+u_1+\dots+u_n$.\par
+        أ) احسب بدلالة $n$ عبارة $S_n$. \quad ب) استنتج أنه من أجل كلّ عدد طبيعي $n$ ، $S'_n=3n+6-\left(\dfrac13\right)^n$.
+\end{questions}
+\begin{solution}
+  $u_0=2+3=5$ ؛ إذا كان $u_n=2\left(\frac13\right)^n+3$ فإن $u_{n+1}=\frac23\left(\frac13\right)^n+1+2=2\left(\frac13\right)^{n+1}+3$. \pts{0.75}
+  $u_{n+1}-u_n=2\left(\frac13\right)^n\left(\frac13-1\right)=-\dfrac43\left(\dfrac13\right)^n$ \pts{0.5}
+  الفرق سالب: $(u_n)$ متناقصة تماماً. \pts{0.5}
+  $v_0=2$ و $v_n=2\left(\dfrac13\right)^n$ \pts{0.5}
+  $v_{n+1}=\dfrac13v_n$ \pts{0.5}
+  $S_n=2\times\dfrac{1-\left(\frac13\right)^{n+1}}{\frac23}=3-\left(\dfrac13\right)^n$ \pts{0.75}
+  $S'_n=S_n+3(n+1)=3n+6-\left(\dfrac13\right)^n$ \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+\cotecote{0.55}{%
+الدالة $f$ المعرّفة على $]-\infty;0[\cup]0;+\infty[$ بجدول تغيّراتها المقابل. $(C)$ تمثيلها البياني في مستوٍ منسوب إلى معلم.\par
+\textbf{أجب بصحّ أو خطأ مع التبرير في كلّ حالة من الحالات التالية:}
+\begin{questions}
+  \item $y=-1$ هي معادلة للمستقيم المقارب للمنحنى $(C)$ عند $+\infty$.
+  \item معامل توجيه المماس $(T)$ للمنحنى $(C)$ في النقطة $A$ ذات الفاصلة $1$ يساوي $0$.
+  \item النقطة $B(3;1)$ تنتمي إلى $(C)$.
+  \item $f(1442)<f(2021)$.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.8]
+  \tkzTabInit[lgt=1.2,espcl=1.6]{$x$/0.8,$f'(x)$/0.8,$f(x)$/1.6}{$-\infty$,$0$,$1$,$+\infty$}
+  \tkzTabLine{,+,d,-,z,+,}
+  \tkzTabVar{-/ $-1$, +D+/ $+\infty$ / $+\infty$, -/ $2$, +/ $+\infty$}
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  \textbf{خطأ:} $\lim\limits_{+\infty}f=+\infty$ ؛ المستقيم $y=-1$ مقارب عند $-\infty$. \pts{1}
+  \textbf{صحيح:} $f'(1)=0$ ، فالمماس عند $A$ أفقي. \pts{1}
+  \textbf{خطأ:} على $]0;+\infty[$ القيمة الصغرى لـ $f$ هي $2$ ، فـ $f(3)\ge2\neq1$. \pts{1}
+  \textbf{صحيح:} $f$ متزايدة تماماً على $[1;+\infty[$ و $1442<2021$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+لكلّ سؤال جواب واحد فقط صحيح من بين الأجوبة الثلاثة المقترحة، عيّنه مع التبرير.
+\begin{questions}
+  \item الدالة العددية $f$ المعرّفة على $]-2;+\infty[$ بـ: $f(x)=\dfrac{2x+1}{x+2}$ ، دالتها المشتقة $f'$ معرّفة بـ:\par
+        أ) $f'(x)=\dfrac{-3}{(x+2)^2}$ \qquad ب) $f'(x)=\dfrac5{(x+2)^2}$ \qquad جـ) $f'(x)=\dfrac3{(x+2)^2}$
+  \item الدالة العددية $g$ معرّفة على المجال $]2;+\infty[$ بـ: $g(x)=1+\dfrac3{x-2}$ و $(C_g)$ تمثيلها البياني في مستوٍ منسوب إلى معلم. معادلة المماس لـ $(C_g)$ في النقطة ذات الفاصلة $3$ هي:\par
+        أ) $y=3x-5$ \qquad ب) $y=-3x+13$ \qquad جـ) $y=-3x+5$
+  \item $a$ عدد حقيقي، الأعداد $a$ ، $a+2$ ، $a+6$ بهذا الترتيب هي حدود متتابعة لمتتالية هندسية من أجل:\par
+        أ) $a=2$ \qquad ب) $a=-2$ \qquad جـ) $a=4$
+  \item المتتالية الحسابية $(v_n)$ معرّفة على $\N$ بـ: $v_n=2n+1$ ، نضع: $S_n=v_0+v_1+\dots+v_n$. من أجل كلّ عدد طبيعي $n$ المجموع $S_n$ يساوي:\par
+        أ) $n^2$ \qquad ب) $(n+1)^2$ \qquad جـ) $\dfrac{n(n+1)}2$
+\end{questions}
+\begin{solution}
+  \textbf{جـ)} $f'(x)=\dfrac{2(x+2)-(2x+1)}{(x+2)^2}=\dfrac3{(x+2)^2}$ \pts{1}
+  \textbf{ب)} $g(3)=4$ و $g'(x)=\dfrac{-3}{(x-2)^2}$ ، $g'(3)=-3$: $y=-3(x-3)+4=-3x+13$. \pts{1}
+  \textbf{أ)} $(a+2)^2=a(a+6)$ يعطي $4a+4=6a$ أي $a=2$ (الحدود $2,4,8$). \pts{1}
+  \textbf{ب)} $S_n=\dfrac{(n+1)\left(v_0+v_n\right)}2=\dfrac{(n+1)(2n+2)}2=(n+1)^2$ \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[8]
+الدالة العددية $f$ معرّفة على $\R$ بـ: $f(x)=\dfrac{x^2-x+4}{x^2+x+2}$ و $(C)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد المتجانس $\repere$ (الوحدة $2\,\mathrm{cm}$).
+\begin{questions}
+  \item احسب $\lim\limits_{x\to-\infty}f(x)$ و $\lim\limits_{x\to+\infty}f(x)$ ، ثم فسّر النتيجتين هندسياً.
+  \item من أجل كلّ $x$ من $\R$ نضع: $g(x)=f(x)-1$.\par
+        أ) ادرس حسب قيم العدد الحقيقي $x$ إشارة $g(x)$. \quad ب) استنتج وضعية $(C)$ بالنسبة إلى المستقيم $(\Delta)$ ذي المعادلة $y=1$.
+  \item أ) بيّن أنه من أجل كلّ عدد حقيقي $x$: $f'(x)=\dfrac{2(x+1)(x-3)}{\left(x^2+x+2\right)^2}$.\par
+        ب) بيّن أن $f$ متزايدة تماماً على كلّ من $]-\infty;-1]$ و $[3;+\infty[$ ومتناقصة تماماً على $[-1;3]$. \quad جـ) شكّل جدول تغيّرات الدالة $f$.
+  \item أ) اكتب معادلة لـ $(T)$ مماس المنحنى $(C)$ في النقطة التي فاصلتها $1$.\par
+        ب) تحقّق أن $(T)$ يقطع $(C)$ في النقطة $A\left(-2;\dfrac52\right)$.
+  \item ارسم $(\Delta)$ ، $(T)$ و $(C)$.
+  \item الدالة $h$ المعرّفة على $\R$ بـ: $h(x)=\dfrac{x^2-|x|+4}{x^2+|x|+2}$ ، $(C_h)$ تمثيلها البياني في المعلم السابق.\par
+        أ) بيّن أن الدالة $h$ زوجية. \quad ب) تحقّق أنه من أجل كلّ $x$ من المجال $[0;+\infty[$: $h(x)=f(x)$.\par
+        جـ) اشرح كيفية رسم $(C_h)$ انطلاقاً من $(C)$ و ارسمه.
+\end{questions}
+\begin{solution}
+  $\lim\limits_{\pm\infty}f=\lim\dfrac{x^2}{x^2}=1$: المستقيم $y=1$ مقارب أفقي عند $\pm\infty$. \pts{1}
+  $g(x)=\dfrac{-2(x-1)}{x^2+x+2}$ والمقام موجب تماماً (مميزه $-7<0$): $g(x)>0$ لـ $x<1$ ، $g(1)=0$ ، $g(x)<0$ لـ $x>1$. \pts{1}
+  $(C)$ فوق $(\Delta)$ على $]-\infty;1[$ ، تحته على $]1;+\infty[$ ، ويقطعه في $(1;1)$. \pts{0.5}
+  البسط: $(2x-1)\left(x^2+x+2\right)-(2x+1)\left(x^2-x+4\right)=2x^2-4x-6=2(x+1)(x-3)$ \pts{1}
+  إشارة $f'$ هي إشارة $(x+1)(x-3)$ ؛ $f(-1)=3$ و $f(3)=\dfrac57$. \pts{1}
+  $f(1)=1$ و $f'(1)=-\dfrac12$: $(T):\ y=-\dfrac12x+\dfrac32$ \pts{0.75}
+  $f(-2)=\dfrac{10}4=\dfrac52$ و $-\dfrac12(-2)+\dfrac32=\dfrac52$: $A$ مشتركة بين $(T)$ و $(C)$. \pts{0.5}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.55]
+    \bxrepere{-7}{7}{-1}{4}
+    \draw[thick,dashed,bxaccent] (-7,1)--(7,1) node[right,font=\scriptsize]{$(\Delta)$};
+    \draw[thick,dashed,domain=-3:5] plot (\x,{-0.5*\x+1.5}) node[right,font=\scriptsize]{$(T)$};
+    \draw[bx curve,domain=-7:7,samples=150] plot (\x,{(\x*\x-\x+4)/(\x*\x+\x+2)});
+    \draw[bx curve,densely dashed,thin,domain=-7:0,samples=100] plot (\x,{(\x*\x+\x+4)/(\x*\x-\x+2)});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1}
+  $|{-x}|=|x|$: $h(-x)=h(x)$ ؛ ولـ $x\ge0$ ، $|x|=x$ فـ $h(x)=f(x)$. \pts{0.75}
+  $(C_h)$ ينطبق على $(C)$ لـ $x\ge0$ ، ثم نكمله بالتناظر بالنسبة إلى محور التراتيب (المنحنى المتقطع). \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\finsujetbac[]{الثاني}
+\end{document}

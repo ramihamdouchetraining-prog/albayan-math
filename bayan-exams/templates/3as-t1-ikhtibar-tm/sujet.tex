@@ -1,0 +1,110 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[moderne]{bayan-exam}
+\theme[F57C00]{102A43}
+
+\etablissement{..............................}
+\enseignant{أستاذ المادة}
+\anneescolaire{2027/2026}
+\niveau{السنة الثالثة ثانوي — تقني رياضي}
+\duree{3 ساعات}
+\titre{اختبار الفصل الأول في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{exercice}[5][متتالية تراجعية ومتتالية مساعدة]
+$(u_n)$ المتتالية المعرّفة بـ: $u_0=2$ ومن أجل كل عدد طبيعي $n$: $u_{n+1}=\dfrac12u_n+3$.
+\begin{questions}
+  \item احسب $u_1$ و $u_2$.
+  \item برهن بالتراجع أنه من أجل كل عدد طبيعي $n$: $u_n<6$.
+  \item ادرس اتجاه تغير المتتالية $(u_n)$.
+  \item نضع $v_n=u_n-6$. بيّن أن $(v_n)$ متتالية هندسية يُطلب تعيين أساسها وحدّها الأول.
+  \item اكتب $u_n$ بدلالة $n$، ثم احسب $\lim\limits_{n\to+\infty}u_n$.
+  \item احسب بدلالة $n$ المجموع $S_n=v_0+v_1+\dots+v_n$.
+\end{questions}
+\begin{solution}
+  \khatwa{الحدود الأولى:}
+  $u_1=1+3=4$ ، $u_2=2+3=5$ \pts{0.5}
+  \khatwa{البرهان بالتراجع:}
+  $u_0=2<6$ صحيحة. نفرض $u_n<6$، فيكون $\dfrac12u_n<3$ ومنه $u_{n+1}<6$. إذن الخاصية صحيحة لكل $n$. \pts{1}
+  \khatwa{اتجاه التغير:}
+  $u_{n+1}-u_n=-\dfrac12u_n+3=\dfrac{6-u_n}{2}>0$، إذن $(u_n)$ متزايدة تماماً. \pts{1}
+  \khatwa{المتتالية المساعدة:}
+  $v_{n+1}=u_{n+1}-6=\dfrac12u_n-3=\dfrac12\left(u_n-6\right)=\dfrac12v_n$؛ هندسية أساسها $\dfrac12$ وحدّها الأول $v_0=-4$. \pts{1}
+  \khatwa{الحد العام والنهاية:}
+  $v_n=-4\left(\dfrac12\right)^n$، ومنه $u_n=6-4\left(\dfrac12\right)^n$، و $\lim u_n=6$ لأن $0<\dfrac12<1$. \pts{0.75}
+  \khatwa{المجموع:}
+  $S_n=v_0\times\dfrac{1-\left(\frac12\right)^{n+1}}{1-\frac12}=-8\left[1-\left(\dfrac12\right)^{n+1}\right]$ \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4][مبرهنة القيم المتوسطة]
+$f$ الدالة المعرّفة على $\mathbb{R}$ بـ: $f(x)=x^3-3x-1$.
+\begin{questions}
+  \item احسب نهايتي $f$ عند $-\infty$ و $+\infty$.
+  \item ادرس اتجاه تغير $f$ وشكّل جدول تغيراتها.
+  \item بيّن أن المعادلة $f(x)=0$ تقبل ثلاثة حلول بالضبط، وأن أكبرها $\alpha$ يحقق $1{,}8<\alpha<1{,}9$.
+\end{questions}
+\begin{solution}
+  \khatwa{النهايات:}
+  $\lim\limits_{x\to-\infty}f(x)=\lim\limits_{x\to-\infty}x^3=-\infty$ و $\lim\limits_{x\to+\infty}f(x)=+\infty$. \pts{1}
+  \khatwa{التغيرات:}
+  $f'(x)=3x^2-3=3(x-1)(x+1)$؛ $f$ متزايدة على $]-\infty;-1]$ وعلى $[1;+\infty[$، ومتناقصة على $[-1;1]$، مع $f(-1)=1$ و $f(1)=-3$. \pts{1.5}
+  \khatwa{الحلول الثلاثة:}
+  على كل من المجالات $]-\infty;-1]$ ، $[-1;1]$ ، $[1;+\infty[$ الدالة مستمرة ورتيبة تماماً وتغيّر إشارتها، فتنعدم مرة واحدة في كل مجال. \pts{1}\\
+  $f(1{,}8)\approx-0{,}568<0$ و $f(1{,}9)\approx0{,}159>0$، إذن $1{,}8<\alpha<1{,}9$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4][الاشتقاق والمماس والمستقيمات المقاربة]
+$g$ الدالة المعرّفة على $]-1;+\infty[$ بـ: $g(x)=\dfrac{2x-1}{x+1}$، و $(C_g)$ منحناها.
+\begin{questions}
+  \item احسب $\lim\limits_{x\to-1^+}g(x)$ و $\lim\limits_{x\to+\infty}g(x)$، وفسّر النتيجتين بيانياً.
+  \item بيّن أن $g'(x)=\dfrac{3}{(x+1)^2}$، واستنتج اتجاه تغير $g$.
+  \item اكتب معادلة المماس $(T)$ للمنحنى $(C_g)$ عند النقطة ذات الفاصلة $0$.
+  \item ادرس الوضع النسبي للمنحنى $(C_g)$ والمستقيم ذي المعادلة $y=2$.
+\end{questions}
+\begin{solution}
+  \khatwa{النهايات:}
+  $\lim\limits_{x\to-1^+}(2x-1)=-3$ و $x+1\to0^+$، إذن $\lim\limits_{x\to-1^+}g(x)=-\infty$: المستقيم $x=-1$ مقارب عمودي. \pts{0.75}\\
+  $\lim\limits_{x\to+\infty}g(x)=2$: المستقيم $y=2$ مقارب أفقي. \pts{0.75}
+  \khatwa{المشتقة:}
+  $g'(x)=\dfrac{2(x+1)-(2x-1)}{(x+1)^2}=\dfrac{3}{(x+1)^2}>0$، إذن $g$ متزايدة تماماً. \pts{1}
+  \khatwa{المماس:}
+  $g(0)=-1$ و $g'(0)=3$، إذن $(T):\ y=3x-1$. \pts{0.75}
+  \khatwa{الوضع النسبي:}
+  $g(x)-2=\dfrac{-3}{x+1}<0$ على $]-1;+\infty[$، إذن $(C_g)$ تحت المستقيم $y=2$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\newpage
+\begin{exercice}[7][دراسة دالة ناطقة ومستقيم مقارب مائل]
+$h$ الدالة المعرّفة على $\mathbb{R}-\{-1\}$ بـ: $h(x)=x-1+\dfrac{4}{x+1}$، و $(C_h)$ منحناها في معلم متعامد ومتجانس.
+\begin{questions}
+  \item احسب نهايات $h$ عند أطراف مجموعة تعريفها.
+  \item بيّن أن $h'(x)=\dfrac{(x-1)(x+3)}{(x+1)^2}$، ثم شكّل جدول تغيرات $h$.
+  \item بيّن أن المستقيم $(\Delta):\ y=x-1$ مقارب مائل لـ $(C_h)$، وادرس وضعيتهما النسبية.
+  \item بيّن أن النقطة $\Omega(-1\,;\,-2)$ مركز تناظر للمنحنى $(C_h)$.
+  \item بيّن أن $(C_h)$ لا يقطع محور الفواصل، ثم أنشئ $(\Delta)$ و $(C_h)$.
+\end{questions}
+\begin{solution}
+  \khatwa{النهايات:}
+  $\lim\limits_{x\to\pm\infty}h(x)=\pm\infty$ \pts{0.5}\\
+  $\lim\limits_{x\to-1^-}h(x)=-\infty$ و $\lim\limits_{x\to-1^+}h(x)=+\infty$ (لأن $\dfrac{4}{x+1}\to\mp\infty$). \pts{1}
+  \khatwa{المشتقة والتغيرات:}
+  $h'(x)=1-\dfrac{4}{(x+1)^2}=\dfrac{(x+1)^2-4}{(x+1)^2}=\dfrac{(x-1)(x+3)}{(x+1)^2}$ \pts{1}\\
+  $h$ متزايدة على $]-\infty;-3]$ وعلى $[1;+\infty[$، ومتناقصة على $[-3;-1[$ وعلى $]-1;1]$؛ $h(-3)=-6$ (قيمة حدية عظمى محلية) و $h(1)=2$ (صغرى محلية). \pts{1.5}
+  \khatwa{المقارب المائل:}
+  $h(x)-(x-1)=\dfrac{4}{x+1}\xrightarrow[x\to\pm\infty]{}0$ \pts{0.5}؛ $(C_h)$ فوق $(\Delta)$ على $]-1;+\infty[$ وتحته على $]-\infty;-1[$. \pts{0.5}
+  \khatwa{مركز التناظر:}
+  $h(-2-x)=-x-3-\dfrac{4}{x+1}$، ومنه $h(-2-x)+h(x)=-4=2\times(-2)$. \pts{1}
+  \khatwa{نقط التقاطع مع محور الفواصل:}
+  $h(x)=0$ يعني $(x-1)(x+1)+4=0$ أي $x^2+3=0$، ولا حل لها في $\mathbb{R}$. \pts{0.5}
+  \khatwa{الإنشاء:}
+  يُرسم $(\Delta)$ والمقارب $x=-1$ ثم $(C_h)$ مروراً بالذروتين $(-3;-6)$ و $(1;2)$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

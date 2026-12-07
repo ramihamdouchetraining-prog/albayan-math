@@ -1,0 +1,254 @@
+% =====================================================================
+% مكتبة البيان للمواضيع — أرشيف الشهادات
+% بكالوريا 2019، شعبة رياضيات: نص الموضوع الرسمي (الديوان الوطني للامتحانات والمسابقات)
+% مرقوناً بـ LaTeX، مع حل مفصّل وسلّم تنقيط من إعداد البيان (ليس التصحيح الرسمي).
+% صرّف بـ XeLaTeX. الحل: صرّف corrige.tex
+% =====================================================================
+\documentclass[bac]{bayan-exam}
+
+\session{2019}
+\niveau{رياضيات}
+\duree{04 سا و30 د}
+\titre{اختبار في مادة: الرياضيات}
+
+% ترويسة الموضوع الرسمي (بدل ترويسة «البكالوريا التجريبية» في الصنف)
+\makeatletter
+\def\bx@entete@bac{%
+  {\centering\large\bfseries\bx@republique\par\bx@ministere\par الديوان الوطني للامتحانات والمسابقات\par}\vspace{3pt}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries امتحان بكالوريا التعليم الثانوي}{\bfseries الدورة: \bx@session}
+  \bx@bacline{\bfseries الشعبة: \bx@niveau}{}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries\bx@titre}{\bfseries\bx@lblduree: \bx@duree}
+  \hrule height 1.2pt\vspace{3pt}
+  {\centering\small نص الموضوع الرسمي مرقوناً%
+    \ifbx@sol\ — \textbf{الحل وسلّم التنقيط من إعداد منصة البيان، وليسا التصحيح الرسمي}\fi\par}
+  \vspace{4pt}
+  {\centering\bfseries على المترشح أن يختار أحد الموضوعين الآتيين:\par}\vspace{4pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\bx@titre\ / الشعبة: \bx@niveau\ / بكالوريا \bx@session\fi}
+\makeatother
+
+\begin{document}
+\entete
+
+%% =================================================================== الموضوع الأول
+\sujetbac{الأول}
+
+\begin{exercice}[4]
+\begin{questions}
+  \item حلّ المعادلة $505x-673y=1\ \dots(E)$ ذات المجهول $(x;y)$ حيث $x$ و $y$ عددان صحيحان. \ (لاحظ أنّ: $2019=3\times673$ و $2020=4\times505$)
+  \item بيّن أنه من أجل كل ثنائية $(x;y)$ حل للمعادلة $(E)$ فإنّ: $x$ و $y$ من نفس الإشارة.
+  \item نعتبر المتتاليتين $(u_n)$ و $(v_n)$ المعرفتين على $\N$ بـ: $\begin{cases}u_0=3\\u_{n+1}=u_n+505\end{cases}$ و $\begin{cases}v_0=4\\v_{n+1}=v_n+673\end{cases}$.
+        اكتب $u_\alpha$ بدلالة $\alpha$ ثم اكتب $v_\beta$ بدلالة $\beta$ حيث $\alpha$ و $\beta$ عددان طبيعيان.
+  \item أ) عيّن الحدود المشتركة للمتتاليتين $(u_n)$ و $(v_n)$ ثم بيّن أنّ هذه الحدود المشتركة تشكّل متتالية حسابية $(w_n)$ يطلب تعيين أساسها وحدها الأول.\par
+        ب) نضع من أجل كل عدد طبيعي $n$: $X_n=\dfrac1{505}\left(w_n-2023\right)$. احسب بدلالة $n$ الجداء $p=X_1\cdot X_2\cdots X_n$.
+\end{questions}
+\begin{solution}
+  $505\times4-673\times3=2020-2019=1$: $(4;3)$ حل خاص ؛ $505(x-4)=673(y-3)$ و $\PGCD(505;673)=1$: $(x;y)=(4+673k\,;\,3+505k)$ ، $k\in\Z$. \pts{1}
+  من أجل $k\ge0$ العددان موجبان، ومن أجل $k\le-1$: $x\le-669$ و $y\le-502$. \pts{0.5}
+  $u_\alpha=3+505\alpha$ و $v_\beta=4+673\beta$ \pts{0.5}
+  $u_\alpha=v_\beta\iff505\alpha-673\beta=1\iff(\alpha;\beta)=(4+673k\,;\,3+505k)$ مع $k\in\N$ ؛ الحد المشترك $3+505(4+673k)=2023+339865k$:
+  $w_n=2023+339865n$ ، حسابية أساسها $339865$ وحدها الأول $2023$. \pts{1.25}
+  $X_n=673n$ ، ومنه $p=673^n\times n!$ \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+الفضاء منسوب إلى المعلم المتعامد والمتجانس $\left(O;\vec\imath,\vec\jmath,\vec k\right)$ ، نعتبر النقط $A(1;0;-1)$ ، $B(1;-2;0)$ و $C(1;2;3)$.
+\begin{questions}
+  \item بيّن أنّ المثلث $ABC$ قائم في $A$.
+  \item اكتب معادلة للمستوي $(Q)$ الذي يشمل $A$ و $\overrightarrow{AC}$ شعاع ناظمي له.
+  \item $m$ وسيط حقيقي و $(P_m)$ مستوٍ حيث: $(m-1)x+2y-z-m=0$ معادلة له.\par
+        أ) أثبت أنّه عندما يتغير $m$ في $\R$ فإنّ المستوي $(P_m)$ يحوي مستقيما ثابتا $(\Delta)$ يطلب تعيين تمثيل وسيطي له. تحقّق أنّ $A$ و $C$ نقطتان من المستقيم $(\Delta)$.\par
+        ب) تحقّق أنّه مهما كان $m$ من $\R$ فإنّ المستوي $(P_m)$ يعامد المستوي $(Q)$.
+  \item لتكن $d(m)$ المسافة بين النقطة $B$ و المستوي $(P_m)$.\par
+        أ) أثبت أنّ: $d(m)=\dfrac5{\sqrt{m^2-2m+6}}$ ثم عيّن قيمة $m$ التي تكون من أجلها $d(m)$ أعظمية واحسبها.\par
+        ب) استنتج أنّه إذا كانت $d(m)$ أعظمية فإنّ النقطة $A$ هي المسقط العمودي للنقطة $B$ على $(P_m)$.
+\end{questions}
+\begin{solution}
+  $\overrightarrow{AB}(0;-2;1)$ و $\overrightarrow{AC}(0;2;4)$ ، $\overrightarrow{AB}\cdot\overrightarrow{AC}=-4+4=0$. \pts{0.5}
+  $(Q):\ 2y+4z+d=0$ يشمل $A$: $d=4$ ، أي $y+2z+2=0$. \pts{0.5}
+  $m(x-1)+(-x+2y-z)=0$ لكل $m$ يعني $x=1$ و $z=2y-1$: $(\Delta):\ x=1$ ، $y=t$ ، $z=2t-1$ ($t\in\R$) ؛ $A$ عند $t=0$ و $C$ عند $t=2$. \pts{1}
+  $(m-1;2;-1)\cdot(0;1;2)=2-2=0$: الناظمان متعامدان. \pts{0.5}
+  $d(m)=\dfrac{|m-1-4-m|}{\sqrt{(m-1)^2+5}}=\dfrac5{\sqrt{m^2-2m+6}}$ ، أعظمية عندما $m=1$: $d(1)=\sqrt5$. \pts{0.75}
+  $A\in(\Delta)\subset(P_1)$ و $BA=\sqrt5=d(1)$: المسافة تُبلغ عند $A$ ، فـ $A$ هي المسقط العمودي لـ $B$ على $(P_1)$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5]
+في المستوي المركب المنسوب إلى المعلم المتعامد والمتجانس $\repereortho$ نعتبر النقط $A$ ، $B$ ، $C$ و $D$ حيث: $z_A=1+\im\sqrt2$ ، $z_B=\im$ ، $z_C=\overline{z_A}$ ، $z_D=\overline{z_B}$ و $z_E=1$.
+\begin{questions}
+  \item حلّ في المجموعة $\C$ المعادلة ذات المجهول $z$: $\left(z^2+1\right)\left(z^2-2z+3\right)=0$.
+  \item أ) احسب كلاً من $\left|z_A-1\right|$ ، $\left|z_B-1\right|$ و $\left|z_C-z_E\right|$ ثم تحقّق أنّ النقط الأربعة $A$ ، $B$ ، $C$ و $D$ تنتمي إلى نفس الدّائرة التي يطلب تعيين مركزها و طول نصف قطرها.\par
+        ب) بيّن أنّ: $z_B-z_E=\dfrac{\sqrt2}2(1+\im)\left(z_A-z_E\right)$ ثم استنتج أنّ $B$ هي صورة $A$ بتحويل نقطي يطلب تعيين عناصره المميزة. — ما طبيعة المثلث $ABE$؟
+  \item عيّن لاحقتي الشّعاعين $\overrightarrow{BD}$ و $\overrightarrow{AE}$ محدّدا طبيعة الرباعي $ABDE$.
+  \item $\vec w_1$ و $\vec w_2$ شعاعان من المستوي لاحقاهما على الترتيب $z_1$ و $z_2$.\par
+        أ) برهن أنّ: ($\vec w_1$ و $\vec w_2$ متعامدان) يكافئ ($z_1\overline{z_2}+\overline{z_1}z_2=0$).\par
+        ب) عيّن مجموعة النقط $M$ من المستوي ذات اللاحقة $z$ حيث: $\left(z-z_A\right)\left(\overline z-z_D\right)+\left(z-z_B\right)\left(\overline z-z_C\right)=0$.
+\end{questions}
+\begin{solution}
+  $z=\pm\im$ أو $z=1\pm\im\sqrt2$. \pts{0.75}
+  $\left|z_A-1\right|=\left|\im\sqrt2\right|=\sqrt2$ ، $\left|z_B-1\right|=|-1+\im|=\sqrt2$ ، $\left|z_C-z_E\right|=\sqrt2$ ، و $\left|z_D-1\right|=\sqrt2$: الدائرة التي مركزها $E$ ونصف قطرها $\sqrt2$. \pts{1}
+  $\dfrac{\sqrt2}2(1+\im)\times\im\sqrt2=\im-1=z_B-z_E$ ؛ و $\frac{\sqrt2}2(1+\im)=\e^{\im\frac\pi4}$: $B$ صورة $A$ بالدوران الذي مركزه $E$ وزاويته $\frac\pi4$ ، والمثلث $ABE$ متساوي الساقين في $E$. \pts{1}
+  $z_{\overrightarrow{BD}}=-2\im$ و $z_{\overrightarrow{AE}}=-\im\sqrt2$: الشعاعان مرتبطان خطياً وغير متساويين، فـ $ABDE$ شبه منحرف قاعدتاه $[BD]$ و $[AE]$. \pts{0.75}
+  $z_1\overline{z_2}+\overline{z_1}z_2=2\,\mathrm{Re}\left(\overline{z_1}z_2\right)=2\,\vec w_1\cdot\vec w_2$ (الجداء السلمي). \pts{0.75}
+  $\overline z-z_D=\overline{z-z_B}$ و $\overline z-z_C=\overline{z-z_A}$ ، فالشرط هو $\overrightarrow{MA}\cdot\overrightarrow{MB}=0$: المجموعة هي الدائرة ذات القطر $[AB]$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+$f$ الدالة المعرفة على $[0;+\infty[$ بـ: $\begin{cases}f(x)=x-x^2\ln x\ ,\ x>0\\ f(0)=0\end{cases}$. $(C_f)$ منحناها البياني في المستوي المنسوب إلى المعلم المتعامد والمتجانس $\repere$ (الوحدة $3\,\mathrm{cm}$).
+\begin{questions}
+  \item برهن أنّ: إذا كان $x>1$ فإنّ: $1-x-2x\ln x<0$ ، وإذا كان $0<x<1$ فإنّ: $1-x-2x\ln x>0$.
+  \item أ) أثبت أنّ الدالة $f$ قابلة للاشتقاق عند $0$ من اليمين ثم اكتب معادلة لنصف المماس $(\Delta)$ للمنحنى $(C_f)$ عند مبدأ المعلم. \quad ب) ادرس الوضع النسبي لـ: $(\Delta)$ و $(C_f)$.
+  \item أ) احسب $\lim\limits_{x\to+\infty}f(x)$. \quad ب) ادرس اتجاه تغير الدالة $f$ ثمّ شكّل جدول تغيرات الدالة $f$.
+  \item أ) اكتب معادلة $(T)$ مماس المنحنى $(C_f)$ الموازي لـ $(\Delta)$.\par
+        ب) أثبت أنّ المعادلة $f(x)=0$ تقبل في المجال $[1;+\infty[$ حلا وحيدا $\alpha$ ثم تحقّق أنّ: $1{,}76<\alpha<1{,}77$.\par
+        جـ) اكتب معادلة للمستقيم $(d)$ الذي يوازي $(\Delta)$ ويشمل النقطة ذات الإحداثيين $(\alpha;0)$. — ارسم كلا من $(T)$ ، $(\Delta)$ و $(d)$ ثمّ المنحنى $(C_f)$ على المجال $[0;\alpha]$.
+  \item $m$ وسيط حقيقي، ناقش بيانيا حسب قيم $m$ عدد حلول المعادلة: $x^2\ln x+m=0$ في المجال $[0;\alpha]$.
+  \item $\lambda$ عدد حقيقي حيث: $0<\lambda<1$ ، نعتبر: $A(\lambda)=\displaystyle\int_\lambda^1-x^2\ln x\,dx$.\par
+        أ) باستعمال المكاملة بالتجزئة احسب $A(\lambda)$ بدلالة $\lambda$. \quad ب) احسب $\lim\limits_{\substack{\lambda\to0\\\lambda>0}}A(\lambda)$ ثم فسّر النتيجة هندسيا.
+\end{questions}
+\begin{solution}
+  لـ $x>1$: $1-x<0$ و $-2x\ln x<0$ ؛ لـ $0<x<1$: $1-x>0$ و $-2x\ln x>0$. \pts{0.5}
+  $\dfrac{f(x)-f(0)}x=1-x\ln x\xrightarrow[x\to0^+]{}1$: قابلة للاشتقاق من اليمين و $(\Delta):\ y=x$ ($x\ge0$). \pts{0.75}
+  $f(x)-x=-x^2\ln x$: $(C_f)$ فوق $(\Delta)$ على $]0;1[$ وتحته على $]1;+\infty[$. \pts{0.5}
+  $f(x)=x(1-x\ln x)\xrightarrow[x\to+\infty]{}-\infty$ \pts{0.25}
+  $f'(x)=1-2x\ln x-x$ ، وإشارته من السؤال 1: $f$ متزايدة على $[0;1]$ ومتناقصة على $[1;+\infty[$ ، و $f(1)=1$. \pts{0.75}
+  $f'(x)=1\iff x(2\ln x+1)=0\iff x=\e^{-\frac12}$ ؛ $(T):\ y=x+\dfrac1{2\e}$ \pts{0.75}
+  $f$ متناقصة تماماً على $[1;+\infty[$ من $1$ إلى $-\infty$ ؛ $f(1{,}76)\approx0{,}009$ و $f(1{,}77)\approx-0{,}019$. \pts{0.5}
+  $(d):\ y=x-\alpha$ \pts{0.25}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=1.6]
+    \bxrepere{-1}{2}{-2}{2}
+    \draw[thick,dashed,bxaccent,domain=0:1.5] plot (\x,\x) node[right,font=\scriptsize]{$(\Delta)$};
+    \draw[thick,dotted,domain=0:1.3] plot (\x,{\x+1/(2*exp(1))}) node[right,font=\scriptsize]{$(T)$};
+    \draw[thick,dashdotted,domain=0.3:2] plot (\x,{\x-1.765}) node[right,font=\scriptsize]{$(d)$};
+    \draw[bx curve,domain=0.001:1.765,samples=120] plot (\x,{\x-\x*\x*ln(\x)});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{0.75}
+  المعادلة تكافئ $f(x)=x+m$: تقاطع $(C_f)$ مع مستقيمات توازي $(\Delta)$. على $[0;\alpha]$ الدالة $-x^2\ln x$ تتزايد من $0$ إلى $\frac1{2\e}$ ثم تتناقص إلى $-\alpha$:
+  $m>\frac1{2\e}$ أو $m<-\alpha$: لا حلول ؛ $m=\frac1{2\e}$: حل مضاعف ؛ $0\le m<\frac1{2\e}$: حلان ؛ $-\alpha\le m<0$: حل وحيد. \pts{1}
+  $\displaystyle\int x^2\ln x\,dx=\frac{x^3}3\ln x-\frac{x^3}9$ ، ومنه $A(\lambda)=\dfrac19+\dfrac{\lambda^3}3\ln\lambda-\dfrac{\lambda^3}9$ \pts{0.5}
+  $\lim\limits_{\lambda\to0^+}A(\lambda)=\dfrac19$: مساحة الحيز بين $(C_f)$ و $(\Delta)$ على $[0;1]$ ، أي $\frac19\times9=1\,\mathrm{cm}^2$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\finsujetbac{الأول}
+
+%% =================================================================== الموضوع الثاني
+\sujetbac{الثاني}
+
+\begin{exercice}[4]
+\cotecote{0.64}{%
+صندوقان غير شفافين $U_1$ و $U_2$ ، يحتوي الصندوق $U_1$ على $4$ كريات حمراء و $3$ كريات سوداء ويحتوي الصندوق $U_2$ على $3$ كريات حمراء و كريتين سوداوين (الكريات كلها متشابهة لا نفرق بينها عند اللمس).
+نرمي نردا غير مزيف ذا ستة أوجه مرقمة من $1$ إلى $6$. إذا ظهر الرقمان $2$ أو $4$ نسحب عشوائيا كريتين في آن واحد من الصندوق $U_1$ وفي باقي الحالات نسحب عشوائيا كريتين في آن واحد من الصندوق $U_2$.
+نعتبر الأحداث $A$ ، $B$ و $C$ المعرفة بـ: $A$: «سحب كريتين حمراوين» ، $B$: «سحب كريتين سوداوين» و $C$: «سحب كريتين من لونين مختلفين».}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.8,font=\small,grow'=right,level distance=1.5cm,
+    level 1/.style={sibling distance=2.6cm},level 2/.style={sibling distance=0.8cm}]
+  \node{}
+    child{node{$U_1$} child{node{$A$} edge from parent node[above,font=\scriptsize]{$\frac27$}} child{node{$B$} edge from parent node[above,font=\scriptsize]{$\frac17$}} child{node{$C$} edge from parent node[below,font=\scriptsize]{$\cdots$}}
+      edge from parent node[above,font=\scriptsize]{$\frac13$}}
+    child{node{$U_2$} child{node{$A$} edge from parent node[above,font=\scriptsize]{$\frac3{10}$}} child{node{$B$} edge from parent node[above,font=\scriptsize]{$\cdots$}} child{node{$C$} edge from parent node[below,font=\scriptsize]{$\cdots$}}
+      edge from parent node[below,font=\scriptsize]{$\cdots$}};
+\end{tikzpicture}
+\end{LTR}}
+\begin{questions}
+  \item أنقل، وأكمل شجرة الاحتمالات.
+  \item أحسب احتمالات الأحداث $A$ ، $B$ و $C$.
+  \item نعتبر المتغير العشوائي $X$ الذي يرفق بكل سحب عدد الكريات الحمراء المسحوبة. أ) عيّن قيم المتغير العشوائي $X$. \quad ب) عيّن قانون الاحتمال للمتغير العشوائي $X$.
+  \item أحسب الأمل الرياضياتي $E(X)$.
+\end{questions}
+\begin{solution}
+  $P(U_1)=\frac13$ ، $P(U_2)=\frac23$ ؛ من $U_1$: $\frac{\binom42}{21}=\frac27$ ، $\frac{\binom32}{21}=\frac17$ ، $\frac{12}{21}=\frac47$ ؛ من $U_2$: $\frac3{10}$ ، $\frac1{10}$ ، $\frac6{10}$. \pts{1}
+  $P(A)=\frac13\times\frac27+\frac23\times\frac3{10}=\dfrac{31}{105}$ ، $P(B)=\frac1{21}+\frac1{15}=\dfrac{12}{105}$ ، $P(C)=\frac4{21}+\frac25=\dfrac{62}{105}$ \pts{1.25}
+  $X(\Omega)=\{0;1;2\}$ ؛ $P(X=0)=P(B)=\dfrac{12}{105}$ ، $P(X=1)=P(C)=\dfrac{62}{105}$ ، $P(X=2)=P(A)=\dfrac{31}{105}$ \pts{1}
+  $E(X)=\dfrac{62+62}{105}=\dfrac{124}{105}$ \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+$(u_n)$ متتالية عددية حدودها موجبة معرفة بحدها الأول $u_1$ حيث $u_1=0$ ومن أجل كل عدد طبيعي غير معدوم $n$: $u_{n+1}=u_n+2\sqrt{u_n}+1$.
+\begin{questions}
+  \item أ) تحقّق أنّه: من أجل كل عدد طبيعي غير معدوم $n$ ، $\sqrt{u_{n+1}}-\sqrt{u_n}=1$. \quad ب) استنتج كتابة الحد العام $u_n$ بدلالة $n$.
+  \item تحقّق أنّه: من أجل كل عدد طبيعي غير معدوم $n$ ، $u_n=n(n-2)+1$.
+  \item عيّن قيم العدد الطبيعي $n$ التي من أجلها: $n-2$ يقسم $n-5$.
+  \item أ) من أجل كل عدد طبيعي $n$ حيث $n\ge2$ ، بيّن أنّ: $\PGCD\left(n-2;u_n\right)=1$.\par
+        ب) عيّن قيم العدد الطبيعي $n$ التي من أجلها $(n-2)\left(n^2+1\right)$ يقسم $(n-5)u_n$.
+\end{questions}
+\begin{solution}
+  $u_{n+1}=\left(\sqrt{u_n}+1\right)^2$ ومنه $\sqrt{u_{n+1}}=\sqrt{u_n}+1$ \pts{0.75}
+  $\left(\sqrt{u_n}\right)$ حسابية أساسها $1$ وحدها الأول $0$: $\sqrt{u_n}=n-1$ و $u_n=(n-1)^2$. \pts{0.75}
+  $n(n-2)+1=n^2-2n+1=(n-1)^2$ \pts{0.5}
+  $n-5=(n-2)-3$: $n-2$ يقسم $3$ ، ومنه $n-2\in\{-1;1;3\}$ أي $n\in\{1;3;5\}$. \pts{0.75}
+  $u_n-n(n-2)=1$: كل قاسم مشترك لـ $n-2$ و $u_n$ يقسم $1$. \pts{0.5}
+  إذا كان $(n-2)\left(n^2+1\right)\mid(n-5)u_n$ فإن $n-2\mid(n-5)u_n$ ، ومع $\PGCD\left(n-2;u_n\right)=1$: $n-2\mid n-5$ ، أي $n\in\{3;5\}$ (لـ $n\ge2$) ؛
+  $n=3$: $10\nmid-8$ ؛ $n=5$: $78\mid0$. إذن $n=5$ (و $n=1$ يحقق الشرط بداهة لأن $u_1=0$). \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5]
+\begin{questions}
+  \item نضع من أجل كل عدد مركب $z$ ، $P(z)=z^4-6z^3+29z^2-24z+100$.\par
+        أ) بيّن أنّه من أجل كل عدد مركب $z$ ، $\overline{P(z)}=P\left(\overline z\right)$ ، ثم استنتج أنّه إذا كان $z$ حلا للمعادلة $P(z)=0$ فإنّ $\overline z$ حل لها.\par
+        ب) حل في مجموعة الأعداد المركبة $\C$ المعادلة $P(z)=0$ علما أنّها تقبل حلا تخيليا صرفا.
+  \item نعتبر في المستوي المركب المنسوب إلى المعلم المتعامد والمتجانس $\repereortho$ ، النقاط $A$ ، $B$ ، $M$ و $M'$ التي لاحقاتها على الترتيب: $2\im$ ، $3-4\im$ ، $z$ و $z'$ حيث: $z'=\dfrac{-\im z+4+3\im}{z-2\im}$ مع $z\neq2\im$. ولتكن $I$ مرجح الجملة $\{(A;2),(B;1)\}$ و $J$ مرجح الجملة $\{(A;-2),(B;1)\}$.\par
+        أ) عيّن اللاحقتين $z_I$ و $z_J$ للنقطتين $I$ و $J$ على الترتيب.\par
+        ب) لتكن $(E)$ مجموعة النقط $M(z)$ التي يكون من أجلها $|z'|=2$. بيّن أنّ ($M$ من $(E)$) يكافئ ($\overrightarrow{IM}\cdot\overrightarrow{JM}=0$) ، ثمّ عيّن $(E)$ وأنشئها.\par
+        جـ) لتكن $(\Gamma)$ مجموعة النقط $M(z)$ التي يكون من أجلها $\arg(z')=2k\pi$ حيث $k$ عدد صحيح. تحقّق أنّ النقطة $D$ ذات اللاحقة $\dfrac92-\dfrac52\im$ تنتمي إلى $(\Gamma)$ ، ثمّ عيّن وأنشئ $(\Gamma)$.
+  \item عيّن الشكل الجبري لِلاحقة النقطة $G$ تقاطع المجموعتين $(E)$ و $(\Gamma)$.
+\end{questions}
+\begin{solution}
+  معاملات $P$ حقيقية فـ $\overline{P(z)}=P\left(\overline z\right)$ ، ومنه $P(z)=0\Rightarrow P\left(\overline z\right)=\overline0=0$. \pts{0.5}
+  $P(\im y)=0$: الجزء التخيلي $6y^3-24y=0$ والحقيقي $y^4-29y^2+100=0$ يعطيان $y=\pm2$ ؛ $P(z)=\left(z^2+4\right)\left(z^2-6z+25\right)$: الحلول $\pm2\im$ و $3\pm4\im$. \pts{1}
+  $z_I=\dfrac{4\im+3-4\im}3=1$ و $z_J=\dfrac{-4\im+3-4\im}{-1}=-3+8\im$ \pts{0.5}
+  $-\im z+4+3\im=-\im\left(z-z_B\right)$ ومنه $|z'|=\dfrac{MB}{MA}$ ؛ $MB=2MA\iff MB^2-4MA^2=0\iff\left(\overrightarrow{MB}-2\overrightarrow{MA}\right)\cdot\left(\overrightarrow{MB}+2\overrightarrow{MA}\right)=0\iff\left(-\overrightarrow{MJ}\right)\cdot3\overrightarrow{MI}=0$ ؛
+  $(E)$ الدائرة ذات القطر $[IJ]$: مركزها $-1+4\im$ ونصف قطرها $2\sqrt5$. \pts{1.25}
+  $z'=-\im\dfrac{z-z_B}{z-z_A}$ ؛ $\arg z'=0$ يعني $\left(\overrightarrow{MA};\overrightarrow{MB}\right)=\frac\pi2$ ؛ لـ $D$: $\dfrac{z_D-z_B}{z_D-z_A}=\dfrac\im3$ و $z'=\frac13>0$.
+  $(\Gamma)$ نصف الدائرة ذات القطر $[AB]$ (مركزها $\frac32-\im$) الذي يشمل $D$ ، ماعدا $A$ و $B$. \pts{1}
+  بحل جملة معادلتي الدائرتين نجد نقطتين $3+2\im$ و $-1{,}8-0{,}4\im$ ؛ الأولى فقط تحقق $z'=2>0$: $z_G=3+2\im$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+\textbf{I)} $f_k$ الدالة العددية المعرفة على $\R$ بـ: $f_k(x)=(x+1)^2\e^{-kx}$ حيث $k$ وسيط حقيقي. ليكن $(\mathcal C_k)$ التمثيل البياني للدالة $f_k$ في المعلم المتعامد والمتجانس $\repere$.
+\begin{questions}
+  \item بيّن أنّ كل المنحنيات $(\mathcal C_k)$ تمر من نقطتين ثابتتين يطلب تعيينهما.
+  \item احسب نهايتي الدالة $f_k$ عند $-\infty$ وعند $+\infty$ (ناقش حسب قيم الوسيط الحقيقي $k$).
+  \item أ) احسب $f_k'(x)$ ، ثم حدد حسب قيم الوسيط الحقيقي $k$ اتجاه تغير الدالة $f_k$. \quad ب) شكّل جدول تغيرات الدالة $f_k$ من أجل $k$ عدد حقيقي موجب تماما.
+  \item ناقش حسب قيم الوسيط الحقيقي $k$ الأوضاع النسبية للمنحنيين $(\mathcal C_k)$ و $(\mathcal C_{k+1})$.
+\end{questions}
+\textbf{II)} الدالة $f$ المعرفة على $\R$ بـ: $f(x)=(x+1)^2\e^{-2x}$ ، نسمي $(\mathcal C_f)$ تمثيلها البياني في المعلم المتعامد والمتجانس $\repere$.
+\begin{questions}[resume]
+  \item شكّل جدول تغيرات الدالة $f$ ، ثم أرسم المنحنى $(\mathcal C_f)$ على المجال $\left[-\frac32;+\infty\right[$.
+  \item أ) بيّن أنّ المعادلة $f(x)=1$ تقبل حلّين في $\R$ أحدهما $\alpha$ حيث: $-1{,}28<\alpha<-1{,}27$.\par
+        ب) عيّن قيم العدد الحقيقي $m$ التي من أجلها تقبل المعادلة $\left|\dfrac{x+1}{\e^x}\right|=\left|\dfrac{m+1}{\e^m}\right|$ حلا وحيدا.
+  \item $g$ الدالة المعرفة على $\R$ بـ: $g(x)=(x+1)\e^{-2x}$.\par
+        أ) بيّن أنّه من أجل كل عدد حقيقي $x$ فإنّ: $g'(x)+2g(x)-\e^{-2x}=0$ ثمّ استنتج دالة أصلية لـ $g$ على $\R$.\par
+        ب) باستعمال المكاملة بالتجزئة، احسب مساحة الحيز المستوي المحدّد بالمنحنى $(\mathcal C_f)$ ومحور الفواصل والمستقيمين اللّذين معادلتاهما $x=-1$ و $x=0$.
+\end{questions}
+\begin{solution}
+  $f_k(-1)=0$ و $f_k(0)=1$ لكل $k$: النقطتان $(-1;0)$ و $(0;1)$. \pts{0.5}
+  $k>0$: $\lim\limits_{-\infty}f_k=+\infty$ ، $\lim\limits_{+\infty}f_k=0$ ؛ $k<0$: $\lim\limits_{-\infty}f_k=0$ ، $\lim\limits_{+\infty}f_k=+\infty$ ؛ $k=0$: $+\infty$ عند الطرفين. \pts{0.5}
+  $f_k'(x)=(x+1)\e^{-kx}\left[2-k(x+1)\right]$ ؛ $k>0$: متزايدة على $\left[-1;\frac2k-1\right]$ ومتناقصة خارجه ؛ $k<0$: متزايدة على $\left]-\infty;\frac2k-1\right]$ و $[-1;+\infty[$ ، متناقصة بينهما ؛ $k=0$: متناقصة ثم متزايدة عند $-1$. \pts{1}
+  $k>0$: قيمة صغرى $f_k(-1)=0$ وعظمى $f_k\left(\frac2k-1\right)=\dfrac4{k^2}\e^{k-2}$. \pts{0.5}
+  $f_{k+1}(x)-f_k(x)=(x+1)^2\e^{-kx}\left(\e^{-x}-1\right)$: $(\mathcal C_{k+1})$ فوق $(\mathcal C_k)$ لـ $x<0$ ، تحته لـ $x>0$ ، ويشتركان في النقطتين الثابتتين (المناقشة لا تتعلق بـ $k$). \pts{0.75}
+  $f=f_2$: متناقصة على $]-\infty;-1]$ و $[0;+\infty[$ ، متزايدة على $[-1;0]$ ؛ $f(-1)=0$ ، $f(0)=1$.
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.9]
+    \bxrepere{-2}{4}{-1}{3}
+    \draw[bx curve,domain=-1.5:4,samples=150] plot (\x,{min(3,(\x+1)^2*exp(-2*\x))});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{0.75}
+  على $[-1;+\infty[$ القيمة العظمى $f(0)=1$: حل $x=0$ فقط ؛ على $]-\infty;-1]$: $f$ متناقصة من $+\infty$ إلى $0$ ، $f(-1{,}28)\approx1{,}01$ و $f(-1{,}27)\approx0{,}92$. \pts{0.75}
+  $\left|\frac{x+1}{\e^x}\right|=\sqrt{f(x)}$: المعادلة تكافئ $f(x)=f(m)$ ، وحلها وحيد ($x=m$) إذا كان $f(m)>1$ أو $f(m)=0$ ، أي $m\in]-\infty;\alpha[\cup\{-1\}$. \pts{0.75}
+  $g'(x)=\e^{-2x}-2(x+1)\e^{-2x}$ ؛ $g=\frac12\left(\e^{-2x}-g'\right)$ ومنه $G(x)=-\dfrac14\e^{-2x}-\dfrac12g(x)=-\dfrac{(2x+3)\e^{-2x}}4$ \pts{0.75}
+  $\displaystyle\int_{-1}^0(x+1)^2\e^{-2x}dx=\left[-\frac{(x+1)^2\e^{-2x}}2\right]_{-1}^0+\int_{-1}^0g=-\frac12+G(0)-G(-1)=\dfrac{\e^2-5}4\approx0{,}60$ وحدة مساحة. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\finsujetbac[]{الثاني}
+\end{document}

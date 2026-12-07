@@ -1,0 +1,279 @@
+% يولّده studio_import.py من 3as-studio-fard-al-marsad-al-falaki/sujet.tex — لا تعدّله بل أعد الاستيراد
+\documentclass{bayan-exam}
+\begin{document}
+
+\begin{exercice}[06][البنية النظرية للمعادلة التفاضلية وتغيير الدالة المجهولة]
+\textbf{الجزء الأوّل:} ليكن $a$ و$b$ عددين حقيقيين مع $a\neq 0$، ونعتبر على $\mathbb{R}$ المعادلتين التفاضليتين:
+$$(E):\; y' = ay + b \qquad \text{و} \qquad (E_0):\; z' = az.$$
+\begin{enumerate}
+    \item عيّن الدالة الثابتة الوحيدة $h$ التي تكون حلاً للمعادلة $(E)$ على $\mathbb{R}$.
+    \item لتكن $f$ دالة قابلة للاشتقاق على $\mathbb{R}$، ونضع من أجل كلّ $x\in\mathbb{R}$: $z(x) = f(x) - h(x)$.\\
+    أثبت أن الدالة $f$ حلّ للمعادلة $(E)$ على $\mathbb{R}$ إذا وفقط إذا كانت $z$ حلاً للمعادلة $(E_0)$ على $\mathbb{R}$.
+    \item لتكن $z$ حلاً للمعادلة $(E_0)$ على $\mathbb{R}$، ونعتبر الدالة $\varphi$ المعرّفة على $\mathbb{R}$ بـ $\varphi(x) = z(x)e^{-ax}$.\\
+    احسب $\varphi'(x)$، ثم استنتج عبارة جميع حلول $(E)$ على $\mathbb{R}$، وبرهن بدقّة أنه من أجل كلّ ثنائية $(x_0\,;y_0)\in\mathbb{R}^2$، تقبل المعادلة $(E)$ حلاً \textbf{وحيداً} $f$ يحقّق الشرط الابتدائي $f(x_0) = y_0$.
+\end{enumerate}
+
+\textbf{الجزء الثاني:} نعتبر المعادلة التفاضلية غير الخطّية $(E'):\; y' = y(1 - 2y)$ على $\mathbb{R}$.
+\begin{enumerate}
+    \setcounter{enumi}{3}
+    \item عيّن جميع \textbf{الحلول الثابتة} للمعادلة $(E')$ على $\mathbb{R}$.
+    \item لتكن $f$ دالة قابلة للاشتقاق على $\mathbb{R}$ ولا تنعدم على $\mathbb{R}$، ونضع من أجل كلّ $x\in\mathbb{R}$: $u(x) = \dfrac{1}{f(x)}$.
+    \begin{enumerate}
+        \item أثبت أن $f$ حلّ للمعادلة $(E')$ على $\mathbb{R}$ إذا وفقط إذا كانت $u$ حلاً للمعادلة التفاضلية $u' = -u + 2$ على $\mathbb{R}$.
+        \item استنتج عبارة الحلّ الوحيد $f$ للمعادلة $(E')$ الذي لا ينعدم على $\mathbb{R}$ ويحقّق $f(0) = \dfrac{1}{4}$، ثم احسب نهايتي $f$ عند $-\infty$ وعند $+\infty$.
+    \end{enumerate}
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item \textbf{الحلّ الثابت الوحيد للمعادلة $(E)$ ($0{,}75$ ن):} لتكن $h(x) = k$ دالة ثابتة على $\mathbb{R}$ ($k\in\mathbb{R}$). لدينا $h'(x) = 0$ لكلّ $x\in\mathbb{R}$، ومنه:
+    $$h \text{ حلّ لـ } (E) \iff 0 = ak + b \iff k = -\frac{b}{a} \quad (\text{لأنّ } a\neq 0).$$
+    إذن الدالة الثابتة الوحيدة التي تحلّ $(E)$ هي $h(x) = -\dfrac{b}{a}$.
+
+    \item \textbf{الاختزال بتغيير الدالة المجهولة $z = f - h$ ($0{,}75$ ن):} لدينا $z'(x) = f'(x) - 0 = f'(x)$ و$f(x) = z(x) - \dfrac{b}{a}$. بالتعويض:
+    $$f'(x) = af(x) + b \iff z'(x) = a\left(z(x) - \frac{b}{a}\right) + b \iff z'(x) = az(x).$$
+    إذن $f$ حلّ لـ $(E)$ على $\mathbb{R}$ إذا وفقط إذا كانت $z$ حلاً لـ $(E_0)$ على $\mathbb{R}$.
+
+    \item \textbf{برهان الشكل العام والوحدانية ($1{,}5$ ن):}
+    \begin{itemize}
+        \item الدالة $\varphi$ قابلة للاشتقاق على $\mathbb{R}$، ومن أجل كلّ $x\in\mathbb{R}$:
+        $$\varphi'(x) = z'(x)e^{-ax} - az(x)e^{-ax} = \big(z'(x) - az(x)\big)e^{-ax} = 0.$$
+        بما أنّ $\mathbb{R}$ مجال ومشتقة $\varphi$ معدومة عليه، فإنّ $\varphi$ ثابتة؛ أي يوجد $C\in\mathbb{R}$ بحيث $z(x)e^{-ax} = C$، ومنه $z(x) = Ce^{ax}$، وبالتّالي $f(x) = Ce^{ax} - \dfrac{b}{a}$ \textbf{($0{,}75$ ن)}.
+        \item \textbf{التّحقّق العكسي:} لأيّ $C\in\mathbb{R}$، الدالة $f(x) = Ce^{ax} - \dfrac{b}{a}$ تحقّق $f'(x) = aCe^{ax} = a\left(f(x)+\dfrac{b}{a}\right) = af(x)+b$.
+        \item \textbf{الوحدانية بشرط ابتدائي:} يحقّق الحلّ $f$ الشرط $f(x_0)=y_0$ إذا وفقط إذا كان:
+        $$Ce^{ax_0} - \frac{b}{a} = y_0 \iff C = \left(y_0 + \frac{b}{a}\right)e^{-ax_0} \quad (\text{لأنّ } e^{ax_0} > 0).$$
+        إذن قيمة $C$ محدّدة بشكل \textbf{وحيد}، والحلّ الوحيد هو $f(x) = \left(y_0 + \dfrac{b}{a}\right)e^{a(x-x_0)} - \dfrac{b}{a}$ \textbf{($0{,}75$ ن)}.
+    \end{itemize}
+
+    \item \textbf{الحلول الثابتة للمعادلة $(E')$ ($0{,}75$ ن):} للدالة الثابتة $y(x) = k$ لدينا $y'(x) = 0$:
+    $$k(1 - 2k) = 0 \iff k = 0 \quad \text{أو} \quad k = \frac{1}{2}.$$
+    إذن للمعادلة $(E')$ حلّان ثابتان هما الدالتان $y_1(x) = 0$ و$y_2(x) = \dfrac{1}{2}$.
+
+    \item \textbf{تغيير الدالة المجهولة $u = \dfrac{1}{f}$ وحلّ $(E')$ ($2{,}25$ ن):}
+    \begin{enumerate}
+        \item بما أنّ $f$ قابلة للاشتقاق ولا تنعدم على $\mathbb{R}$، فإنّ $u = \dfrac{1}{f}$ قابلة للاشتقاق على $\mathbb{R}$ ومشتقتها $u' = -\dfrac{f'}{f^2}$، ومنه لكلّ $x\in\mathbb{R}$:
+        \begin{align*}
+            f'(x) = f(x)\big(1 - 2f(x)\big) &\iff \frac{f'(x)}{\big(f(x)\big)^2} = \frac{1}{f(x)} - 2 \\
+            &\iff -u'(x) = u(x) - 2 \iff u'(x) = -u(x) + 2. \qquad \textbf{($1$ ن)}
+        \end{align*}
+        \item من الجزء الأوّل ($a=-1$ و$b=2$ و$-\dfrac{b}{a}=2$)، الحلول العامّة للمعادلة $u'=-u+2$ هي $u(x) = Ce^{-x} + 2$ ($C\in\mathbb{R}$). الشرط $f(0) = \dfrac{1}{4}$ يكافئ $u(0) = 4$، أي $C + 2 = 4 \iff C = 2$.\\
+        نجد $u(x) = 2e^{-x} + 2 = 2(e^{-x} + 1) > 2 > 0$ على $\mathbb{R}$ (فهي لا تنعدم أبداً)، ومنه الحلّ الوحيد هو:
+        $$f(x) = \frac{1}{2(e^{-x} + 1)} = \frac{e^x}{2(e^x + 1)}. \qquad \textbf{($0{,}75$ ن)}$$
+        \textbf{النّهايتان:} لما $x\to +\infty$ فإنّ $e^{-x}\to 0$ ومنه $\lim\limits_{x\to +\infty}f(x) = \dfrac{1}{2}$؛ ولما $x\to -\infty$ فإنّ $e^{-x}\to +\infty$ ومنه $\lim\limits_{x\to -\infty}f(x) = 0$ \textbf{($0{,}5$ ن)}.
+    \end{enumerate}
+\end{enumerate}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[07][نمذجة هبوط مسبار فضائي في غلاف كوكبي]
+يهبط مسبار فضائي كتلته $m = 40\text{ kg}$ شاقولياً داخل غلاف جوّي لكوكب صخري بعد فتح مظلّته عند اللحظة $t = 0$. تخضع سرعته الشاقولية $v(t)$ (مقدّرة بـ $\text{m/s}$، حيث الزمن $t\ge 0$ بالثواني) لمعادلة الحركة التالية:
+$$m\,v'(t) = m\,g - k\,v(t)$$
+حيث $g > 0$ تسارع جاذبية الكوكب (بـ $\text{m/s}^2$)، و$k > 0$ معامل الاحتكاك الجوّي (بـ $\text{kg/s}$).
+
+يمثّل المنحنى $(\Gamma)$ المرفق التسجيل البياني لسرعة المسبار $v(t)$؛ ويقبل مستقيماً مقارباً أفقياً $(\Delta)$ بجوار $+\infty$، ومماساً $(T_0)$ عند نقطة فتح المظلّة $A$ يقطع $(\Delta)$ في النقطة $B(4\,;20)$.
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=12.4cm, height=3.75cm,
+    axis lines=left,
+    axis line style={->, thick, black},
+    xlabel={$t\;(\text{s})$}, ylabel={$v\;(\text{m/s})$},
+    xmin=0, xmax=16.6, ymin=0, ymax=70,
+    xtick={0,4,8,12,16},
+    ytick={20,40,60},
+    grid=both,
+    grid style={gray!28, thin},
+    tick label style={font=\scriptsize}
+]
+    % المقارب الأفقي (Delta): y=20
+    \draw[dashed, thick, red] (axis cs:0,20) -- (axis cs:16.5,20);
+    % المماس (T0) عند A(0;60) المار من B(4;20)
+    \addplot[teal, thick, dashed, domain=0:5.1, samples=2] {-10*x + 60};
+    % المنحنى (Gamma): v(t) = 40*exp(-0.25*t) + 20
+    \addplot[blue, very thick, domain=0:16.3, samples=80] {40*exp(-0.25*x) + 20};
+    % الإسقاط العمودي للنقطة B
+    \draw[dotted, gray, thick] (axis cs:4,0) -- (axis cs:4,20);
+    % النقطتان A و B
+    \filldraw[black] (axis cs:0,60) circle (2pt);
+    \filldraw[red] (axis cs:4,20) circle (2.2pt);
+    % تسميات مدروسة في مساحات خالية تماماً
+    \node[black, font=\scriptsize\bfseries] at (axis cs:0.85, 64) {$A$};
+    \node[red, font=\scriptsize\bfseries] at (axis cs:4.65, 13.5) {$B$};
+    \node[teal, font=\scriptsize\bfseries] at (axis cs:1.55, 34) {$(T_0)$};
+    \node[blue, font=\scriptsize\bfseries] at (axis cs:10.5, 31.5) {$(\Gamma)$};
+    \node[red, font=\scriptsize\bfseries] at (axis cs:14.2, 13.5) {$(\Delta)$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{enumerate}
+    \item اقرأ من التسجيل البياني سرعة الانطلاق $v(0)$ والسرعة الحدّية $\lim\limits_{t\to +\infty}v(t)$، ثم احسب التسارع الابتدائي $v'(0)$ باستعمال المماس $(T_0)$.
+    \item باستعمال الحلّ العام للمعادلة التفاضلية، عيّن قيمتي معامل الاحتكاك $k$ (بـ $\text{kg/s}$) وتسارع الجاذبية $g$ (بـ $\text{m/s}^2$)، ثم أثبت أنّه من أجل كلّ $t\ge 0$:
+    $$v(t) = 40\,e^{-0{,}25 t} + 20.$$
+    \item نضع $\Delta v(t) = v(t) - 20$ (فائض السرعة عن السرعة الحدّية). أثبت أنّه من أجل كلّ $t\ge 0$:
+    $$\Delta v(t + 4) = \frac{\Delta v(t)}{e} \qquad \text{و} \qquad \Delta v(t + 2) = \frac{\Delta v(t)}{\sqrt{e}}$$
+    وقدّم تفسيراً فيزيائياً موجزاً للعلاقة الثانية.
+    \item يتطلّب الهبوط الآمن أن تصبح سرعة المسبار أقلّ من أو تساوي $25\text{ m/s}$. أثبت أنه توجد لحظة وحيدة $t_0 > 0$ يبلغ فيها المسبار السرعة $25\text{ m/s}$، وتحقّق أن $t_0 \in ]8\,;12[$ (تُعطى القيمتان المقرّبتان: $e^{-2} \approx 0{,}135$ و$e^{-3} \approx 0{,}050$).
+    \item احسب \textbf{دون تعيين قيمة $t_0$} القيمة المضبوطة لتسارع المسبار $v'(t_0)$ عند اللحظة $t_0$، ثم برهن أنه من أجل كلّ $t\ge 0$: $|v'(t)| \le 10\text{ m/s}^2$.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item \textbf{القراءة البيانية والتسارع الابتدائي ($1$ ن):}
+    نقرأ من $(\Gamma)$ أنّ $v(0) = 60\text{ m/s}$ \textbf{($0{,}25$ ن)}، والسرعة الحدّية هي $\lim\limits_{t\to +\infty}v(t) = 20\text{ m/s}$ \textbf{($0{,}25$ ن)}.\\
+    يمرّ المماس $(T_0)$ بالنقطتين $A(0\,;60)$ و$B(4\,;20)$، ومنه معامل توجيهه:
+    $$v'(0) = \frac{20 - 60}{4 - 0} = -10\text{ m/s}^2. \qquad \textbf{($0{,}5$ ن)}$$
+
+    \item \textbf{تعيين $k$ و$g$ وعبارة $v(t)$ ($1{,}75$ ن):}
+    المعادلة التفاضلية تكافئ $v'(t) = -\dfrac{k}{m}\,v(t) + g$، فحلّها العام هو:
+    $$v(t) = C\,e^{-\frac{k}{m}t} + \frac{mg}{k} \qquad (C\in\mathbb{R}).$$
+    \begin{itemize}
+        \item بما أنّ $\dfrac{k}{m} > 0$، فإنّ $\lim\limits_{t\to +\infty}v(t) = \dfrac{mg}{k} = 20$ \textbf{($0{,}25$ ن)}.
+        \item من $v(0) = 60$ نجد $C + 20 = 60 \implies C = 40$ \textbf{($0{,}25$ ن)}.
+        \item بالاشتقاق: $v'(t) = -40\dfrac{k}{m}e^{-\frac{k}{m}t}$. الشرط $v'(0) = -10$ يعطي $-40\dfrac{k}{m} = -10 \implies \dfrac{k}{m} = \dfrac{1}{4} = 0{,}25\text{ s}^{-1}$ \textbf{($0{,}5$ ن)}.
+        \item بما أنّ $m = 40\text{ kg}$، نستنتج $k = 0{,}25\times 40 = 10\text{ kg/s}$ و$g = 20\times 0{,}25 = 5\text{ m/s}^2$ \textbf{($0{,}5$ ن)}.
+    \end{itemize}
+    إذن من أجل كلّ $t\ge 0$: $v(t) = 40\,e^{-0{,}25 t} + 20$ \textbf{($0{,}25$ ن)}.
+
+    \item \textbf{تطوّر فائض السرعة والتفسير الفيزيائي ($1{,}5$ ن):}
+    لدينا $\Delta v(t) = 40\,e^{-0{,}25 t}$.
+    \begin{itemize}
+        \item $\Delta v(t + 4) = 40\,e^{-0{,}25 t - 1} = 40\,e^{-0{,}25 t}e^{-1} = \dfrac{\Delta v(t)}{e}$ \textbf{($0{,}5$ ن)}.
+        \item $\Delta v(t + 2) = 40\,e^{-0{,}25 t - 0{,}5} = \dfrac{40\,e^{-0{,}25 t}}{e^{0{,}5}} = \dfrac{\Delta v(t)}{\sqrt{e}}$ (لأنّ $e^{0{,}5} > 0$ ومربّعه $e$) \textbf{($0{,}5$ ن)}.
+        \item \textbf{التّفسير الفيزيائي:} خلال كلّ مدّة زمنية قدرها ثانيتان ($2\text{ s}$)، يُقسم الفارق بين سرعة المسبار والسرعة الحدّية على العدد الثابت $\sqrt{e}$ \textbf{($0{,}5$ ن)}.
+    \end{itemize}
+
+    \item \textbf{وجود ووحدانية $t_0$ وحصره ($1{,}5$ ن):}
+    الدالة $v$ مستمرّة على $[0\,;+\infty[$ ومشتقتها $v'(t) = -10\,e^{-0{,}25 t} < 0$، فهي متناقصة تماماً على $[0\,;+\infty[$. وبما أنّ $25 \in ]20\,;60[$، فبمبرهنة القيم المتوسّطة تقبل المعادلة $v(t) = 25$ حلاً وحيداً $t_0 > 0$ \textbf{($0{,}75$ ن)}.\\
+    نحسب: $v(8) = 40e^{-2} + 20 \approx 40(0{,}135) + 20 = 25{,}4 > 25$، و$v(12) = 40e^{-3} + 20 \approx 40(0{,}050) + 20 = 22 < 25$. بما أنّ $v(12) < 25 < v(8)$ نستنتج أنّ $t_0 \in ]8\,;12[$ \textbf{($0{,}75$ ن)}.
+
+    \item \textbf{التسارع عند $t_0$ وحدّه الأعلى ($1{,}25$ ن):}
+    \begin{itemize}
+        \item من المعادلة التفاضلية $v'(t) = -0{,}25\,v(t) + 5$ وبالتعويض عند $t_0$ حيث $v(t_0) = 25$:
+        $$v'(t_0) = -0{,}25 \times 25 + 5 = -6{,}25 + 5 = -1{,}25\text{ m/s}^2. \qquad \textbf{($0{,}75$ ن)}$$
+        \item من أجل كلّ $t\ge 0$ لدينا $-0{,}25 t \le 0$، ولأنّ الدالة الأسّيّة متزايدة تماماً وموجبة نجد $0 < e^{-0{,}25 t} \le 1$، ومنه $|v'(t)| = 10\,e^{-0{,}25 t} \le 10\text{ m/s}^2$ (أقصى تباطؤ يحدث لحظة فتح المظلّة $t=0$) \textbf{($0{,}5$ ن)}.
+    \end{itemize}
+\end{enumerate}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[07][دراسة دالة أسية وحل معادلة تفاضلية بحد ثان]
+\textbf{الجزء الأوّل:} نعتبر الدالة العددية $f$ المعرّفة على $\mathbb{R}$ بالعبارة:
+$$f(x) = (x^2 + x - 1)e^{-x}$$
+ونسمّي $(\mathcal{C}_f)$ تمثيلها البياني في معلم متعامد ومتجانس $(O\,;\vec{i},\vec{j})$.
+
+\begin{enumerate}
+    \item احسب $\lim\limits_{x\to -\infty}f(x)$ و$\lim\limits_{x\to +\infty}f(x)$، ثم فسّر النهاية عند $+\infty$ هندسياً.
+    \item بيّن أن الدالة $f$ قابلة للاشتقاق على $\mathbb{R}$ وأنّه من أجل كلّ $x\in\mathbb{R}$:
+    $$f'(x) = -(x + 1)(x - 2)e^{-x}.$$
+    ادرس إشارة $f'(x)$ وشكّل جدول تغيّرات الدالة $f$ (تُعطى القيمتان الحدّيتان بدلالة $e$).
+    \item عيّن إحداثيات نقط تقاطع المنحنى $(\mathcal{C}_f)$ مع محوري الإحداثيات، ثم اكتب المعادلة المختصرة للمماس $(T)$ لـ $(\mathcal{C}_f)$ عند النقطة ذات الفاصلة $0$.
+    \item ناقش، اعتماداً على جدول تغيّرات الدالة $f$، عدد حلول المعادلة $f(x) = m$ في $\mathbb{R}$ حسب قيم الوسيط الحقيقي $m$ (انتبه إلى القيمة الحرجة $m = 0$).
+\end{enumerate}
+
+\textbf{الجزء الثاني:} نعتبر المعادلة التفاضلية ذات الحدّ الثاني غير الثابت:
+$$(E_2):\; y' + y = (2x + 1)e^{-x}.$$
+\begin{enumerate}
+    \setcounter{enumi}{4}
+    \item \begin{enumerate}
+        \item تحقّق أن الدالة $f$ المدروسة في الجزء الأوّل حلّ خاصّ للمعادلة $(E_2)$ على $\mathbb{R}$.
+        \item لتكن $y$ دالة قابلة للاشتقاق على $\mathbb{R}$، ونضع $w(x) = y(x) - f(x)$. أثبت أن $y$ حلّ للمعادلة $(E_2)$ إذا وفقط إذا كانت $w$ حلاً للمعادلة $w' + w = 0$، ثم استنتج عبارة جميع حلول $(E_2)$ على $\mathbb{R}$.
+    \end{enumerate}
+    \item من بين جميع حلول المعادلة $(E_2)$، عيّن الحلّ الوحيد $g$ الذي يقبل تمثيله البياني مماساً أفقياً عند النقطة ذات الفاصلة $x_0 = \dfrac{1}{2}$، ثم حدّد إن كانت هذه النقطة تمثّل قيمة حدّية صغرى أم عظمى أم نقطة انعطاف للدالة $g$، مع حساب ترتيبها المضبوط.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item \textbf{النّهايتان والمقارب الأفقي ($1$ ن):}
+    \begin{itemize}
+        \item عند $-\infty$: $\lim\limits_{x\to -\infty}(x^2+x-1) = +\infty$ و$\lim\limits_{x\to -\infty}e^{-x} = +\infty$، إذن $\lim\limits_{x\to -\infty}f(x) = +\infty$ \textbf{($0{,}25$ ن)}.
+        \item عند $+\infty$: نكتب $f(x) = x^2e^{-x} + xe^{-x} - e^{-x}$. بوضع $X = -x$ (يؤول إلى $-\infty$) نجد $f(x) = X^2e^X - Xe^X - e^X \xrightarrow[X\to -\infty]{} 0$ بالتزايد المقارن \textbf{($0{,}5$ ن)}.
+        \item \textbf{التّفسير الهندسي:} محور الفواصل ($y=0$) مستقيم مقارب أفقي لـ $(\mathcal{C}_f)$ بجوار $+\infty$ \textbf{($0{,}25$ ن)}.
+    \end{itemize}
+
+    \item \textbf{المشتقة وجدول التغيّرات ($1{,}5$ ن):}
+    $f$ قابلة للاشتقاق على $\mathbb{R}$ كجداء دالتين قابلتين للاشتقاق، ولكلّ $x\in\mathbb{R}$:
+    \begin{align*}
+        f'(x) &= (2x+1)e^{-x} - (x^2+x-1)e^{-x} \\
+              &= (-x^2 + x + 2)e^{-x} = -(x+1)(x-2)e^{-x}. \qquad \textbf{($0{,}5$ ن)}
+    \end{align*}
+    إشارة $f'(x)$ من إشارة $-(x+1)(x-2)$: سالبة على $]-\infty\,;-1[\cup]2\,;+\infty[$ وموجبة على $]-1\,;2[$.\\
+    القيمتان الحدّيتان: $f(-1) = (1-1-1)e^1 = -e$ (صغرى محلية) و$f(2) = (4+2-1)e^{-2} = 5e^{-2}$ (عظمى محلية) \textbf{($0{,}5$ ن)}.
+    \begin{center}
+    \begin{LTR}
+    \begin{tikzpicture}[x=1cm, y=1cm]
+        \draw[thick, black] (0,0) rectangle (10.2, 2.35);
+        \draw[thick, black] (0,1.78) -- (10.2,1.78);
+        \draw[gray] (0,1.22) -- (10.2,1.22);
+        \draw[thick, black] (1.45,0) -- (1.45,2.35);
+
+        \node[font=\footnotesize\bfseries] at (0.72, 2.06) {$x$};
+        \node[font=\footnotesize\bfseries] at (0.72, 1.50) {$f'(x)$};
+        \node[font=\footnotesize\bfseries, blue] at (0.72, 0.61) {$f(x)$};
+
+        \node[font=\footnotesize] at (2.05, 2.06) {$-\infty$};
+        \node[font=\footnotesize\bfseries] at (4.40, 2.06) {$-1$};
+        \node[font=\footnotesize\bfseries] at (7.15, 2.06) {$2$};
+        \node[font=\footnotesize] at (9.65, 2.06) {$+\infty$};
+
+        \node[font=\footnotesize\bfseries, red] at (3.22, 1.50) {$-$};
+        \node[font=\footnotesize\bfseries] at (4.40, 1.50) {$0$};
+        \node[font=\footnotesize\bfseries, teal] at (5.78, 1.50) {$+$};
+        \node[font=\footnotesize\bfseries] at (7.15, 1.50) {$0$};
+        \node[font=\footnotesize\bfseries, red] at (8.40, 1.50) {$-$};
+
+        \node[font=\footnotesize] (p1) at (2.05, 0.98) {$+\infty$};
+        \node[font=\footnotesize\bfseries, blue] (p2) at (4.40, 0.24) {$-e$};
+        \node[font=\footnotesize\bfseries, blue] (p3) at (7.15, 0.98) {$5e^{-2}$};
+        \node[font=\footnotesize] (p4) at (9.65, 0.24) {$0$};
+
+        \draw[->, very thick, blue] (p1) -- (p2);
+        \draw[->, very thick, blue] (p2) -- (p3);
+        \draw[->, very thick, blue] (p3) -- (p4);
+    \end{tikzpicture}
+    \end{LTR}
+    \end{center}
+    \hfill \textbf{($0{,}5$ ن لجدول التغيّرات)}
+
+    \item \textbf{التقاطع مع المحورين والمماس عند $0$ ($1$ ن):}
+    \begin{itemize}
+        \item مع $(Oy)$: $f(0) = -1$، النقطة $(0\,;-1)$ \textbf{($0{,}25$ ن)}.
+        \item مع $(Ox)$: $f(x)=0 \iff x^2+x-1=0 \iff \left(x+\dfrac{1}{2}\right)^2 = \dfrac{5}{4}$. الحلّان هما $x_1 = \dfrac{-1-\sqrt{5}}{2}$ و$x_2 = \dfrac{-1+\sqrt{5}}{2}$ \textbf{($0{,}5$ ن)}.
+        \item المماس $(T)$ عند $0$: $f(0)=-1$ و$f'(0)=2$، إذن $(T): y = 2x - 1$ \textbf{($0{,}25$ ن)}.
+    \end{itemize}
+
+    \item \textbf{مناقشة عدد حلول $f(x) = m$ ($1{,}25$ ن):}
+    على $[2\,;+\infty[$ تنزل $f$ من $5e^{-2}$ نحو $0$ دون أن تبلغ $0$ (لأنّ $f(x)>0$ دوماً على $[2\,;+\infty[$). من جدول التغيّرات:
+    \begin{itemize}
+        \item إذا $m < -e$: \textbf{لا يوجد أيّ حلّ}؛
+        \item إذا $m = -e$: \textbf{حلّ وحيد} ($x=-1$)؛
+        \item إذا $-e < m \le 0$: \textbf{حلّان متمايزان} (أحدهما في $]-\infty\,;-1[$ والآخر في $]-1\,;2[$)؛
+        \item إذا $0 < m < 5e^{-2}$: \textbf{ثلاثة حلول متمايزة}؛
+        \item إذا $m = 5e^{-2}$: \textbf{حلّان متمايزان} (أحدهما في $]-\infty\,;-1[$ والثاني $x=2$)؛
+        \item إذا $m > 5e^{-2}$: \textbf{حلّ وحيد} (في $]-\infty\,;-1[$).
+    \end{itemize}
+
+    \item \textbf{حلّ المعادلة التفاضلية $(E_2)$ ($1{,}25$ ن):}
+    \begin{enumerate}
+        \item لكلّ $x\in\mathbb{R}$:
+        $$f'(x) + f(x) = (-x^2 + x + 2)e^{-x} + (x^2 + x - 1)e^{-x} = (2x + 1)e^{-x}.$$
+        إذن $f$ حلّ خاصّ لـ $(E_2)$ على $\mathbb{R}$ \textbf{($0{,}5$ ن)}.
+        \item بوضع $w(x) = y(x) - f(x)$ نجد $w'(x) + w(x) = \big(y'(x)+y(x)\big) - \big(f'(x)+f(x)\big) = \big(y'(x)+y(x)\big) - (2x+1)e^{-x}$.\\
+        منه $y$ حلّ لـ $(E_2) \iff w' + w = 0 \iff w' = -w \iff w(x) = Ce^{-x}$ ($C\in\mathbb{R}$).\\
+        وبالتّالي جميع حلول $(E_2)$ على $\mathbb{R}$ هي الدوال:
+        $$y(x) = f(x) + Ce^{-x} = (x^2 + x - 1 + C)e^{-x} \qquad (C\in\mathbb{R}). \qquad \textbf{($0{,}75$ ن)}$$
+    \end{enumerate}
+
+    \item \textbf{الحلّ الوحيد $g$ وطبيعة النقطة عند $x_0 = \dfrac{1}{2}$ ($1$ ن):}
+    نشتقّ الحلّ العام: $y'(x) = (2x+1)e^{-x} - (x^2+x-1+C)e^{-x} = (-x^2 + x + 2 - C)e^{-x}$.\\
+    شرط المماس الأفقي عند $x_0 = \dfrac{1}{2}$ هو $y'\!\left(\dfrac{1}{2}\right) = 0$:
+    $$-\frac{1}{4} + \frac{1}{2} + 2 - C = 0 \iff C = \frac{9}{4}. \qquad \textbf{($0{,}5$ ن)}$$
+    إذن $g(x) = \left(x^2 + x + \dfrac{5}{4}\right)e^{-x}$، وتُصبح مشتقتها:
+    $$g'(x) = \left(-x^2 + x - \frac{1}{4}\right)e^{-x} = -\left(x - \frac{1}{2}\right)^2 e^{-x} \le 0.$$
+    تنعدم $g'$ عند $\dfrac{1}{2}$ \textbf{دون أن تغيّر إشارتها} (تبقى سالبة على الجهتين)، إذن الدالة $g$ متناقصة تماماً على $\mathbb{R}$ ولا تقبل قيمة حدّية عند $\dfrac{1}{2}$، ثم إنّ $g''(x) = \left(x - \dfrac{1}{2}\right)\left(x - \dfrac{5}{2}\right)e^{-x}$ تنعدم عند $\dfrac{1}{2}$ مغيّرةً إشارتها، فالمنحنى يقبل \textbf{نقطة انعطاف} $I$ ترتيبها المضبوط:
+    $$g\!\left(\frac{1}{2}\right) = \left(\frac{1}{4} + \frac{1}{2} + \frac{5}{4}\right)e^{-\frac{1}{2}} = 2e^{-\frac{1}{2}} = \frac{2}{\sqrt{e}}. \qquad \textbf{($0{,}5$ ن)}$$
+\end{enumerate}
+\end{solution}
+\end{exercice}
+
+\end{document}

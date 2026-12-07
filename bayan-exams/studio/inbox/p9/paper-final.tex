@@ -1,0 +1,1026 @@
+% !TeX program = xelatex
+% قالب «ورقة البكالوريا» — يحاكي تخطيط الورقة الرسمية (الترويسة، الخطوط، الترقيم، جدول الإجابة النموذجية)
+% دون اسم الديوان الوطني للامتحانات والمسابقات ولا شعاره: الموضوع تجريبي من إعداد منصة البيان.
+% التصحيح: صرّف بـ \def\BayanSol{} قبل \input
+\documentclass[11pt,a4paper]{article}
+\providecommand\UseMathForPositioningText{}
+\ifdefined\BayanSol
+  \usepackage[left=4.55cm,right=1.65cm,top=4.55cm,bottom=2.75cm,headheight=22pt,headsep=52pt,footskip=1.35cm]{geometry}
+\else
+  \usepackage[left=1.6cm,right=1.6cm,top=1.85cm,bottom=1.8cm,headheight=30pt,headsep=7pt,footskip=0.8cm]{geometry}
+\fi
+\usepackage{amsmath}
+\usepackage{newtxmath}
+\usepackage{amsfonts}
+\usepackage{array,tabularx,multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,patterns,decorations.pathreplacing,intersections,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tkz-tab}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{eso-pic}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\setotherlanguage{english}
+% خطوط الورقة الرسمية إن وُجدت في الجهاز، وإلا فخط Amiri
+\IfFontExistsTF{Simplified Arabic}{%
+  \setmainfont[Script=Arabic]{Simplified Arabic}
+  \newfontfamily\arabicfont[Script=Arabic]{Simplified Arabic}
+  \newfontfamily\arabicfontsf[Script=Arabic]{Simplified Arabic}
+  \newfontfamily\arabicfonttt[Script=Arabic]{Simplified Arabic}
+}{%
+  \setmainfont[Script=Arabic]{Amiri}
+  \newfontfamily\arabicfont[Script=Arabic]{Amiri}
+  \newfontfamily\arabicfontsf[Script=Arabic]{Amiri}
+  \newfontfamily\arabicfonttt[Script=Arabic]{Amiri}
+}
+\IfFontExistsTF{Traditional Arabic}{%
+  \newfontfamily\bachead[Script=Arabic,Scale=1.14]{Traditional Arabic}
+}{%
+  \newfontfamily\bachead[Script=Arabic]{Amiri}
+}
+\IfFontExistsTF{Times New Roman}{\newfontfamily\englishfont{Times New Roman}}{\newfontfamily\englishfont{TeX Gyre Termes}}
+
+\newcommand\bacabjad[1]{\expandafter\bacabjadI\csname c@#1\endcsname}
+\newcommand\bacabjadI[1]{\ifcase#1\or أ\or ب\or جـ\or د\or هـ\or و\or ز\fi}
+\setlength\parindent{0pt}
+\setlength\parskip{1pt}
+\emergencystretch=1.5em
+\AddEnumerateCounter{\bacabjad}{\bacabjadI}{جـ}
+\setlist{nosep,topsep=1pt,itemsep=2.2pt,parsep=0pt,labelsep=5pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*)},leftmargin=*}
+\setlist[enumerate,2]{label=\textbf{\bacabjad*)},leftmargin=*}
+\setlist[enumerate,3]{label=--,leftmargin=*}
+\setlist[itemize]{label=\textbullet,leftmargin=*}
+
+% ---------------------------------------------------------------- الرأس والتذييل
+\newcommand\bacstream{تقني رياضي}
+\newcommand\bacyear{2027}
+\newcommand\bacsujetname{الأول}
+\newcommand\bacrule[1][0.6pt]{\par\nointerlineskip\vskip1.5pt\hrule height #1\nointerlineskip\vskip1.5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\ifdefined\BayanSol\fancyhfoffset[R]{2.9cm}\fi
+\ifdefined\BayanSol
+  \renewcommand\headrulewidth{0pt}
+  \fancyhead[C]{\bachead\bfseries\normalsize الإجابة النموذجية لموضوع اختبار مادة: الرياضيات\,/ الشعبة: \bacstream\,/ بكالوريا تجريبي: \bacyear\\\rule{13cm}{0.8pt}}
+\else
+  \renewcommand\headrulewidth{0pt}
+  \fancyhead[C]{\ifnum\value{page}>1
+    \vbox{\hsize=\textwidth\hrule height 0.5pt\vskip2pt
+      \centerline{\bachead\bfseries\small اختبار في مادة: الرياضيات\ //\ الشعبة: \bacstream\ //\ بكالوريا تجريبي \bacyear}%
+      \vskip2pt\hrule height 0.5pt}\fi}
+\fi
+\renewcommand\footrulewidth{0.5pt}
+\fancyfoot[C]{\bachead\bfseries\normalsize صفحة \thepage\ من \pageref{LastPage}}
+\fancyfoot[R]{\color{black!45}\scriptsize موضوع تجريبي من إعداد منصة البيان}
+
+% ---------------------------------------------------------------- ترويسة الصفحة الأولى
+\newcommand\bacemblem{%
+  \LR{\begin{tikzpicture}[baseline=(c.base)]
+    \draw[line width=0.8pt] (0,0) circle (0.66);
+    \draw[line width=0.35pt] (0,0) circle (0.57);
+    \node (c) at (0,0.08) {\bachead\bfseries\normalsize\textarabic{البيان}};
+    \node at (0,-0.31) {\fontsize{5}{6}\selectfont\textarabic{الرياضيات}};
+  \end{tikzpicture}}}
+\newcommand\bacentete[1]{% #1 = المدة
+  \vspace*{-1.05cm}%
+  \begingroup\bachead\bfseries\large\linespread{0.9}\selectfont
+  \hrule height 0.6pt\vskip5pt
+  \centerline{الجمهورية الجزائرية الديمقراطية الشعبية}
+  \centerline{وزارة التربية الوطنية}
+  \vskip-2pt
+  \noindent\begin{minipage}[c]{0.56\linewidth}
+    ثانوية: \dotfill\mbox{}\par
+    امتحان البكالوريا التجريبي — برنامج الفصل الأول\par
+    الشعبة: \bacstream
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.24\linewidth}\centering
+    \bacemblem\par\vskip1pt
+    دورة: ديسمبر 2026
+  \end{minipage}\par
+  \vskip1pt\hrule height 0.6pt\vskip1pt
+  \noindent اختبار في مادة: الرياضيات\hfill المدة: #1\par
+  \vskip1pt\hrule height 0.6pt
+  \endgroup\vskip3pt}
+\newcommand\bacchoix{{\centering\bachead\bfseries\Large على المترشح أن يختار أحد الموضوعين الآتيين:\par}}
+\newcommand\bactitresujet[4]{% الاسم، من، إلى
+  \renewcommand\bacsujetname{#1}%
+  {\centering\bachead\bfseries\Large الموضوع #1\par}%
+  \vskip-1pt
+  {\centering\bachead\bfseries\normalsize يحتوي الموضوع #1 على (03) صفحات (من الصفحة #2 من #4 إلى الصفحة #3 من #4)\par}\vskip3pt}
+\newcommand\bacexo[2]{\par\addvspace{6pt plus 6pt}%
+  {\bachead\bfseries\large التمرين #1: (#2 نقاط)\par}\nopagebreak\vskip1pt}
+\newcommand\bacfin[1]{\par\vfill\noindent\hfill{\bachead\bfseries\large انتهى الموضوع #1}\par}
+
+% ---------------------------------------------------------------- جدول الإجابة النموذجية
+% أعمدة ثابتة على الصفحة: مجموع (1,4–2,9 سم) ، مجزأة (2,9–4,25 سم) ، عناصر الإجابة (4,25–19,6 سم)
+\ifdefined\BayanSol
+\AddToShipoutPictureBG{\LR{\begin{tikzpicture}[remember picture,overlay,line width=0.7pt]
+  \coordinate (o) at (current page.north west);
+  \draw ($(o)+(1.4,-3.05)$) rectangle ($(o)+(19.6,-27.4)$);
+  \draw ($(o)+(1.4,-4.15)$) -- ($(o)+(19.6,-4.15)$);
+  \draw ($(o)+(2.9,-3.6)$) -- ($(o)+(2.9,-27.4)$);
+  \draw ($(o)+(4.25,-3.05)$) -- ($(o)+(4.25,-27.4)$);
+  \draw ($(o)+(1.4,-3.6)$) -- ($(o)+(4.25,-3.6)$);
+  \node at ($(o)+(2.82,-3.32)$) {\bachead\bfseries\normalsize\textarabic{العلامة}};
+  \node at ($(o)+(2.15,-3.88)$) {\bachead\bfseries\small\textarabic{مجموع}};
+  \node at ($(o)+(3.57,-3.88)$) {\bachead\bfseries\small\textarabic{مجزأة}};
+  \node at ($(o)+(11.9,-3.6)$) {\bachead\bfseries\large\textarabic{عناصر الإجابة (الموضوع \bacsujetname)}};
+\end{tikzpicture}}}
+\fi
+% \bacmark{0,25} علامة مجزأة أمام السطر ؛ \bacq{01} مجموع سؤال مع خط فاصل فوقه
+\newcommand\bacmark[1]{\leavevmode\LR{\tikz[remember picture,overlay,baseline=0pt]\coordinate(bacm);%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=base,inner sep=0pt,font=\small] at ([xshift=3.57cm]current page.west |- bacm) {#1};
+  \end{tikzpicture}}}
+\newcommand\bacq[1]{\leavevmode\rule{0pt}{2.2em}\LR{\tikz[remember picture,overlay,baseline=0pt]\coordinate(bacs);%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[line width=0.5pt] ([xshift=1.4cm,yshift=2.05em]current page.west |- bacs) -- ([xshift=19.6cm,yshift=2.05em]current page.west |- bacs);
+    \node[anchor=base,inner sep=0pt,font=\small\bfseries] at ([xshift=2.15cm]current page.west |- bacs) {#1};
+  \end{tikzpicture}}}
+\newcommand\bacsolexo[2]{\par\addvspace{12pt}%
+  \leavevmode\LR{\tikz[remember picture,overlay,baseline=0pt]\coordinate(bacs);%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[line width=0.9pt] ([xshift=1.4cm,yshift=1.55em]current page.west |- bacs) -- ([xshift=19.6cm,yshift=1.55em]current page.west |- bacs);
+    \node[anchor=base,inner sep=0pt,font=\bfseries] at ([xshift=2.15cm]current page.west |- bacs) {#2};
+  \end{tikzpicture}}%
+  {\bachead\bfseries\large\underline{التمرين #1 (#2 نقاط)}}\par\nopagebreak\vskip3pt}
+
+\begin{document}
+\ifdefined\BayanSol\else
+\bacentete{04 سا و 30 د}
+\bacchoix
+\fi
+\ifdefined\BayanSol\else
+\bactitresujet{الأول}{1}{3}{6}
+\fontsize{12.2}{19.6}\selectfont
+\fi
+\ifdefined\BayanSol
+\renewcommand\bacsujetname{الأول}
+\fontsize{10.5}{16}\selectfont
+\fi
+\ifdefined\BayanSol\else
+\bacexo{الأول}{04}
+%%EXO points=04 title="اختيار من متعدّد مع التبرير" idea="أربع وضعيات مستقلة حول النهايات الجذرية والمعادلات الأسية والجذر النوني والاشتقاقية بمشتّتات من الأخطاء الشائعة"
+في كلّ حالة من الحالات الأربع التالية، عيّن الإجابة الصحيحة الوحيدة من بين الاقتراحات الثلاثة مع التبرير:
+\begin{enumerate}
+    \item النهاية $\displaystyle \lim_{x\to -\infty}\left(\sqrt{4x^2 + 3x + 1} + 2x\right)$ تساوي:
+    \par \textbf{أ)} $-\dfrac{3}{4}$ \qquad \textbf{ب)} $\dfrac{3}{4}$ \qquad \textbf{جـ)} $-\infty$
+
+    \item مجموعة حلول المعادلة $e^{2x} + (1 - e^2)e^x - e^2 = 0$ في $\mathbb{R}$ هي:
+    \par \textbf{أ)} $\{0\,;2\}$ \qquad \textbf{ب)} $\{2\}$ \qquad \textbf{جـ)} $\{-1\,;e^2\}$
+
+    \item مجموعة حلول المتراجحة $(2x - 1)^4 \le 16$ في $\mathbb{R}$ هي:
+    \par \textbf{أ)} $\left]-\infty\,;\dfrac{3}{2}\right]$ \qquad \textbf{ب)} $\left[-\dfrac{3}{2}\,;\dfrac{5}{2}\right]$ \qquad \textbf{جـ)} $\left[-\dfrac{1}{2}\,;\dfrac{3}{2}\right]$
+
+    \item لتكن $f$ دالّة عددية معرّفة وقابلة للاشتقاق على $\mathbb{R}$ بدالّتها المشتقة $f'(x) = (x - 2)^2(x + 1)e^{-x}$. الدالّة $f$ تقبل:
+    \begin{enumerate}
+        \item قيمتين حدّيتين محليتين عند $-1$ و$2$.
+        \item قيمة حدّية صغرى عند $-1$ ونقطة انعطاف فاصلتها $2$.
+        \item قيمة حدّية عظمى عند $-1$ ولا تقبل أيّ نقطة انعطاف.
+    \end{enumerate}
+\end{enumerate}
+%%ENDEXO
+\fi
+\ifdefined\BayanSol
+\bacsolexo{الأول}{04}
+%%SOL
+\begin{enumerate}
+    \item \bacq{1} الإجابة الصحيحة هي \textbf{أ)}. \bacmark{0,25}\par
+    من أجل كلّ $x < 0$ لدينا $\sqrt{4x^2 + 3x + 1} - 2x > 0$ و$\sqrt{x^2} = |x| = -x$، وبالضرب في المرافق نجد $\sqrt{4x^2 + 3x + 1} + 2x = \dfrac{3x + 1}{-x\sqrt{4 + \frac{3}{x} + \frac{1}{x^2}} - 2x} = \dfrac{3 + \frac{1}{x}}{-\sqrt{4 + \frac{3}{x} + \frac{1}{x^2}} - 2}$. \bacmark{0,5}\par
+    بأخذ النهاية عند $-\infty$ نجد $\dfrac{3}{-2 - 2} = -\dfrac{3}{4}$. \bacmark{0,25}
+
+    \item \bacq{1} الإجابة الصحيحة هي \textbf{ب)}. \bacmark{0,25}\par
+    بوضع $X = e^x$ ($X > 0$) تصبح المعادلة $X^2 + (1 - e^2)X - e^2 = 0$، أي $(X + 1)(X - e^2) = 0$؛ وبما أنّ $X + 1 > 0$ فإنّ الحلّ $X = -1$ مرفوض ويبقى $X = e^2$. \bacmark{0,5}\par
+    منه $e^x = e^2$ يكافئ $x = 2$، أي مجموعة الحلول هي $\{2\}$. \bacmark{0,25}
+
+    \item \bacq{1} الإجابة الصحيحة هي \textbf{جـ)}. \bacmark{0,25}\par
+    بما أنّ الدليل $4$ زوجيّ و$16 = 2^4 > 0$، فإنّ $(2x - 1)^4 \le 2^4$ تكافئ $|2x - 1| \le 2$ أي $-2 \le 2x - 1 \le 2$. \bacmark{0,5}\par
+    بإضافة $1$ ثم القسمة على $2$ نجد $-\dfrac{1}{2} \le x \le \dfrac{3}{2}$، أي مجموعة الحلول $\left[-\dfrac{1}{2}\,;\dfrac{3}{2}\right]$. \bacmark{0,25}
+
+    \item \bacq{1} الإجابة الصحيحة هي \textbf{ب)}. \bacmark{0,25}\par
+    لدينا $(x - 2)^2 e^{-x} \ge 0$ لكلّ $x\in\mathbb{R}$، وتنعدم $f'$ عند $-1$ و$2$؛ إذن $f'(x) < 0$ على $]-\infty\,;-1[$ و$f'(x) > 0$ على كلّ من $]-1\,;2[$ و$]2\,;+\infty[$. \bacmark{0,5}\par
+    تغيّر $f'$ إشارتها عند $-1$ من السالب إلى الموجب فهي قيمة حدّية صغرى، وتنعدم عند $2$ دون تغيير إشارتها فالنقطة ذات الفاصلة $2$ نقطة انعطاف. \bacmark{0,25}
+\end{enumerate}
+%%ENDSOL
+\fi
+\ifdefined\BayanSol\else
+\bacexo{الثاني}{04}
+%%EXO points=04 title="شحن مكثّفة وتفريغها بمعادلة تفاضلية" idea="قراءة ثابت الزمن وقوة المولد من مماس على رسم بياني ثم دراسة الاستمرارية والاشتقاقية عند لحظة التبديل وحصر لحظة بالتفريغ عبر مبرهنة القيم المتوسطة"
+\begin{minipage}[t]{0.55\linewidth}
+نريد دراسة تطوّر التوتّر الكهربائي $u(t)$ (بالفولط) بين طرفي مكثّفة خلال مرحلتين متتابعتين (حيث الزمن $t$ بالثواني):
+\begin{itemize}
+    \item \textbf{مرحلة الشحن} ($t \in [0\,;4]$): تكون المكثّفة فارغة في البداية (${u(0) = 0}$) ويحقّق التوتّر $u_1$ المعادلة التفاضلية:
+    $$(E_1):\; \tau y' + y = E$$
+    حيث $E > 0$ القوّة المحرّكة للمولّد و$\tau > 0$ ثابت الزمن للدارة.
+    \item \textbf{مرحلة التفريغ} ($t \in [4\,;+\infty[$): عند اللحظة $t = 4$ نبدّل القاطعة فيحقّق التوتّر المعادلة التفاضلية:
+    $$(E_2):\; 2y' + y = 0.$$
+\end{itemize}
+يمثّل المنحنى $(C_u)$ المقابل تطوّر التوتّر $u(t)$ على $[0\,;8]$، والمستقيم $(T_0)$ المماس لـ $(C_u)$ عند المبدأ $O$، والذي يقطع المستقيم الأفقي $(\Delta)$ ذا المعادلة $y = E$ في النقطة $A$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=6.5cm, height=5.1cm,
+    axis lines=left,
+    axis line style={->, thick, black},
+    xlabel={$t\;(\text{s})$}, ylabel={$u\;(\text{V})$},
+    xmin=0, xmax=8.4, ymin=0, ymax=13.5,
+    xtick={0,2,4,6,8},
+    ytick={0,4,8,12},
+    minor x tick num=1,
+    minor y tick num=1,
+    grid=both,
+    grid style={gray!45, densely dotted},
+    tick label style={font=\scriptsize}
+]
+    \draw[dashed, thick, gray] (axis cs:0,12) -- (axis cs:8.2,12);
+    \addplot[black, thick, dashed, domain=0:2.25, samples=2] {6*x};
+    \addplot[black, very thick, domain=0:4, samples=60] {12*(1 - exp(-0.5*x))};
+    \addplot[black, very thick, domain=4:8.2, samples=60] {12*(1 - exp(-2))*exp(-0.5*(x-4))};
+    \filldraw[black] (axis cs:2,12) circle (2pt);
+    \node[black, font=\scriptsize\bfseries] at (axis cs:2.45, 12.65) {$A$};
+    \node[black, font=\scriptsize\bfseries] at (axis cs:0.75, 8.6) {$(T_0)$};
+    \node[gray, font=\scriptsize\bfseries] at (axis cs:7.2, 12.65) {$(\Delta)$};
+    \node[black, font=\scriptsize\bfseries] at (axis cs:6.3, 5.4) {$(C_u)$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+\end{minipage}
+
+\begin{enumerate}
+    \item حلّ في $\mathbb{R}$ المعادلة التفاضلية $(E_1)$ بدلالة $E$ و$\tau$، ثم استنتج عبارة $u_1(t)$ التي تحقّق $u_1(0) = 0$.
+    \item \begin{enumerate}
+        \item اكتب معادلة المماس $(T_0)$ للمنحنى $(C_u)$ عند النقطة ذات الفاصلة $0$، ثم بيّن أنّ $(T_0)$ يقطع المستقيم $(\Delta)$ في النقطة ذات الفاصلة $t = \tau$.
+        \item اقرأ من التمثيل البياني قيمتي $E$ و$\tau$، واستنتج أنّه من أجل كلّ $t \in [0\,;4]$: $u_1(t) = 12(1 - e^{-0{,}5t})$.
+    \end{enumerate}
+    \item بحلّ $(E_2)$ على $[4\,;+\infty[$، تكون الدالّة $u$ معرّفة على $[0\,;+\infty[$ بـ:
+    $$u(t) = \begin{cases} 12(1 - e^{-0{,}5t}) & ;\; 0 \le t \le 4 \\ K e^{-0{,}5t} & ;\; t > 4 \end{cases}$$
+    حيث $K$ عدد حقيقي.
+    \begin{enumerate}
+        \item عيّن قيمة $K$ حتى تكون الدالّة $u$ مستمرّة عند اللحظة $t = 4$، وتحقّق أنّه من أجل كلّ $t \ge 4$:
+        $$u(t) = 12(1 - e^{-2})e^{-0{,}5(t-4)}.$$
+        \item ادرس قابلية اشتقاق الدالّة $u$ عند العدد $4$، ثم فسّر النتيجة هندسياً.
+    \end{enumerate}
+    \item \begin{enumerate}
+        \item احسب $\lim\limits_{t\to +\infty} u(t)$ وفسّر النتيجة فيزيائياً، ثم تحقّق أنّه من أجل كلّ $t \ge 4$: $u(t + 2) = \dfrac{u(t)}{e}$.
+        \item بيّن أنّ المعادلة $u(t) = 3$ تقبل حلاً وحيداً $t_1$ في المجال $[4\,;+\infty[$، وتحقّق أنّ $6 < t_1 < 8$.\\
+        \textit{(يُعطى: $e^{-1} \approx 0{,}37$ و$e^{-2} \approx 0{,}14$.)}
+    \end{enumerate}
+\end{enumerate}
+%%ENDEXO
+\fi
+\ifdefined\BayanSol
+\bacsolexo{الثاني}{04}
+%%SOL
+\begin{enumerate}
+    \item \bacq{0,75} المعادلة $(E_1)$ تكافئ $y' = -\dfrac{1}{\tau}y + \dfrac{E}{\tau}$، فحلولها العامّة على $\mathbb{R}$ هي الدوالّ $y(t) = C e^{-\frac{t}{\tau}} + E$ ($C\in\mathbb{R}$). \bacmark{0,5}\par
+    من الشرط $u_1(0) = 0$ نجد $C + E = 0$ أي $C = -E$، ومنه $u_1(t) = E\left(1 - e^{-\frac{t}{\tau}}\right)$. \bacmark{0,25}
+
+    \item \bacq{1}
+    \begin{enumerate}
+        \item لدينا $u_1(0) = 0$ و$u_1'(t) = \dfrac{E}{\tau}e^{-\frac{t}{\tau}}$ ومنه $u_1'(0) = \dfrac{E}{\tau}$؛ إذن معادلة المماس هي $(T_0): y = \dfrac{E}{\tau}t$. \bacmark{0,25}\par
+        تقاطع $(T_0)$ مع $(\Delta): y = E$ يعطي $\dfrac{E}{\tau}t = E$، وبما أنّ $E > 0$ نجد $t = \tau$. \bacmark{0,25}
+        \item من الرسم نقرأ إحداثيي نقطة التقاطع $A(2\,;12)$، ومنه $E = 12\text{ V}$ و$\tau = 2\text{ s}$. \bacmark{0,25}\par
+        بالتعويض نجد من أجل كلّ $t \in [0\,;4]$: $u_1(t) = 12(1 - e^{-0{,}5t})$. \bacmark{0,25}
+    \end{enumerate}
+
+    \item \bacq{1,25}
+    \begin{enumerate}
+        \item لدينا $\lim\limits_{t\to 4^-} u(t) = u(4) = 12(1 - e^{-2})$ و$\lim\limits_{t\to 4^+} u(t) = K e^{-2}$؛ فتكون $u$ مستمرّة عند $4$ إذا وفقط إذا كان $K e^{-2} = 12(1 - e^{-2})$ أي $K = 12(e^2 - 1)$. \bacmark{0,25}\par
+        من أجل كلّ $t \ge 4$: $u(t) = 12(e^2 - 1)e^{-0{,}5t} = 12(1 - e^{-2})e^2 e^{-0{,}5t} = 12(1 - e^{-2})e^{-0{,}5(t-4)}$. \bacmark{0,25}
+        \item الدالّتان المحدّدتان لـ $u$ على اليسار واليمين قابلتان للاشتقاق عند $4$، ومنه العدد المشتق على اليسار هو $u_g'(4) = 6e^{-2}$. \bacmark{0,25}\par
+        والعدد المشتق على اليمين هو $u_d'(4) = -6(1 - e^{-2}) = 6e^{-2} - 6$. \bacmark{0,25}\par
+        بما أنّ $u_g'(4) \neq u_d'(4)$ فإنّ $u$ غير قابلة للاشتقاق عند $4$، ويقبل $(C_u)$ عند النقطة $(4\,;12(1 - e^{-2}))$ نقطة زاوية (نصفي مماسين مختلفين). \bacmark{0,25}
+    \end{enumerate}
+
+    \item \bacq{1}
+    \begin{enumerate}
+        \item لما $t \to +\infty$ فإنّ $e^{-0{,}5(t-4)} \to 0$ ومنه $\lim\limits_{t\to +\infty} u(t) = 0$، وهو يعني تفريغ المكثّفة كلياً عند النظام الدائم. \bacmark{0,25}\par
+        من أجل كلّ $t \ge 4$: $u(t + 2) = 12(1 - e^{-2})e^{-0{,}5(t-2)} = 12(1 - e^{-2})e^{-0{,}5(t-4)}e^{-1} = \dfrac{u(t)}{e}$. \bacmark{0,25}
+        \item على $[4\,;+\infty[$، الدالّة $u$ مستمرّة ومتناقصة تماماً لأنّ $u'(t) = -6(1 - e^{-2})e^{-0{,}5(t-4)} < 0$، وصورة $[4\,;+\infty[$ هي $]0\,;12(1 - e^{-2})]$ الذي يشمل $3$ (لأنّ $12(1 - e^{-2}) > 3$)؛ فبمبرهنة القيم المتوسّطة تقبل $u(t) = 3$ حلاً وحيداً $t_1 \in ]4\,;+\infty[$. \bacmark{0,25}\par
+        نحسب $u(6) = 12(1 - e^{-2})e^{-1} \approx 3{,}82 > 3$ و$u(8) = 12(1 - e^{-2})e^{-2} \approx 1{,}4 < 3$؛ وبما أنّ $u(8) < 3 < u(6)$ نستنتج أنّ $6 < t_1 < 8$. \bacmark{0,25}
+    \end{enumerate}
+\end{enumerate}
+%%ENDSOL
+\fi
+\ifdefined\BayanSol\else
+\bacexo{الثالث}{05}
+%%EXO points=05 title="دراسة دالة جذرية ودالة مركّبة" idea="دراسة قابلية الاشتقاق عند طرف المجال مع نصف مماس عمودي موجّه نحو الأسفل وحصر حل دون آلة حاسبة ثم توظيف مشتقة دالة مركبة"
+نعتبر الدالّة العددية $f$ المعرّفة على المجال $[-1\,;+\infty[$ بـ:
+$$f(x) = (x - 2)\sqrt{x + 1}$$
+ونسمّي $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد والمتجانس $(O\,;\vec{i},\vec{j})$.
+\begin{enumerate}
+    \item \begin{enumerate}
+        \item ادرس قابلية اشتقاق الدالّة $f$ عند العدد $-1$ على اليمين، ثم فسّر النتيجة هندسياً.
+        \item احسب $\lim\limits_{x\to +\infty} f(x)$.
+    \end{enumerate}
+    \item بيّن أنّ الدالّة $f$ قابلة للاشتقاق على $]-1\,;+\infty[$ وأنّه من أجل كلّ $x \in ]-1\,;+\infty[$:
+    $$f'(x) = \frac{3x}{2\sqrt{x + 1}}$$
+    ثم استنتج اتجاه تغيّر الدالّة $f$ على $[-1\,;+\infty[$ وشكّل جدول تغيّراتها.
+    \item \begin{enumerate}
+        \item بيّن أنّ المعادلة $f(x) = 3$ تقبل حلاً وحيداً $\alpha$ في $[-1\,;+\infty[$، وتحقّق \textbf{دون استعمال الآلة الحاسبة} أنّ $3 < \alpha < 3{,}5$.
+        \item اكتب معادلة المماس $(T)$ للمنحنى $(C_f)$ عند النقطة ذات الفاصلة $3$.
+    \end{enumerate}
+    \item نعتبر الدالّة العددية $g$ المعرّفة على $\mathbb{R}$ بـ: $g(x) = f(x^2) = (x^2 - 2)\sqrt{x^2 + 1}$.
+    \begin{enumerate}
+        \item برّر قابلية اشتقاق الدالّة $g$ على $\mathbb{R}$، ثم احسب $g'(x)$ باستعمال مشتقة دالّة مركّبة، وشكّل جدول تغيّرات الدالّة $g$ (بعد حساب نهايتيها عند $-\infty$ وعند $+\infty$).
+        \item استنتج عدد حلول المعادلة $g(x) = 3$ في $\mathbb{R}$، عبّر عنها بدلالة $\alpha$، ثم برهن أنّ الحلّ الموجب ينتمي إلى المجال $]\sqrt{3}\,;2[$.
+    \end{enumerate}
+\end{enumerate}
+%%ENDEXO
+\fi
+\ifdefined\BayanSol
+\bacsolexo{الثالث}{05}
+%%SOL
+\begin{enumerate}
+    \item \bacq{1}
+    \begin{enumerate}
+        \item لدينا $f(-1) = 0$؛ ومن أجل كلّ $x > -1$: $\dfrac{f(x) - f(-1)}{x - (-1)} = \dfrac{(x - 2)\sqrt{x + 1}}{x + 1} = \dfrac{x - 2}{\sqrt{x + 1}}$. لما $x \to (-1)^+$ يؤول البسط إلى $-3$ والمقام إلى $0^+$، فالنهاية هي $-\infty$. \bacmark{0,5}\par
+        إذن $f$ غير قابلة للاشتقاق عند $-1$ على اليمين، ويقبل $(C_f)$ عند النقطة $(-1\,;0)$ نصف مماس عموديّ موجّه نحو الأسفل معادلته $x = -1$ ($y \le 0$). \bacmark{0,25}
+        \item لما $x \to +\infty$ فإنّ $x - 2 \to +\infty$ و$\sqrt{x + 1} \to +\infty$، ومنه $\lim\limits_{x\to +\infty} f(x) = +\infty$. \bacmark{0,25}
+    \end{enumerate}
+
+    \item \bacq{1,25} على $]-1\,;+\infty[$ لدينا $x + 1 > 0$، فالدالّة $f$ قابلة للاشتقاق كجداء دالّتين قابلتين للاشتقاق، ومن أجل كلّ $x > -1$: $f'(x) = \sqrt{x + 1} + \dfrac{x - 2}{2\sqrt{x + 1}} = \dfrac{2(x + 1) + x - 2}{2\sqrt{x + 1}} = \dfrac{3x}{2\sqrt{x + 1}}$. \bacmark{0,5}\par
+    إشارة $f'(x)$ من إشارة $x$: $f$ متناقصة تماماً على $[-1\,;0]$ ومتزايدة تماماً على $[0\,;+\infty[$، مع $f(0) = -2$. \bacmark{0,5}\par
+    \begin{center}
+    \begin{LTR}
+    \begin{tikzpicture}[x=1cm, y=1cm]
+        \draw[thick, black] (0,0) rectangle (8.4, 2.05);
+        \draw[thick, black] (0,1.52) -- (8.4,1.52);
+        \draw[gray] (0,1.00) -- (8.4,1.00);
+        \draw[thick, black] (1.35,0) -- (1.35,2.05);
+        \draw[thick, black] (1.88,1.00) -- (1.88,1.52);
+        \draw[thick, black] (1.96,1.00) -- (1.96,1.52);
+        \node[font=\footnotesize\bfseries] at (0.67, 1.78) {$x$};
+        \node[font=\footnotesize\bfseries] at (0.67, 1.26) {$f'(x)$};
+        \node[font=\footnotesize\bfseries] at (0.67, 0.50) {$f(x)$};
+        \node[font=\footnotesize] at (1.92, 1.78) {$-1$};
+        \node[font=\footnotesize] at (4.85, 1.78) {$0$};
+        \node[font=\footnotesize] at (7.90, 1.78) {$+\infty$};
+        \node[font=\footnotesize] at (3.40, 1.26) {$-$};
+        \node[font=\footnotesize] at (4.85, 1.26) {$0$};
+        \node[font=\footnotesize] at (6.40, 1.26) {$+$};
+        \node[font=\footnotesize] (a1) at (1.92, 0.80) {$0$};
+        \node[font=\footnotesize] (a2) at (4.85, 0.22) {$-2$};
+        \node[font=\footnotesize] (a3) at (7.85, 0.80) {$+\infty$};
+        \draw[->, thick, black] (a1) -- (a2);
+        \draw[->, thick, black] (a2) -- (a3);
+    \end{tikzpicture}
+    \end{LTR}
+    \end{center}
+    تشكيل جدول التغيّرات الصحيح للدالّة $f$ على $[-1\,;+\infty[$. \bacmark{0,25}
+
+    \item \bacq{1,25}
+    \begin{enumerate}
+        \item على $[-1\,;0]$ لدينا $f(x) \le 0 < 3$ فلا توجد حلول؛ وعلى $[0\,;+\infty[$ الدالّة $f$ مستمرّة ومتزايدة تماماً وصورة $[0\,;+\infty[$ هي $[-2\,;+\infty[$ الذي يشمل $3$؛ فبمبرهنة القيم المتوسّطة تقبل $f(x) = 3$ حلاً وحيداً $\alpha \in ]0\,;+\infty[$. \bacmark{0,5}\par
+        لدينا $f(3) = (3 - 2)\sqrt{4} = 2 < 3$؛ ولدينا $f(3{,}5) = 1{,}5\sqrt{4{,}5} > 0$ ومربّعه $(1{,}5)^2 \times 4{,}5 = 2{,}25 \times 4{,}5 = 10{,}125 > 9 = 3^2$، ومنه $f(3{,}5) > 3$؛ إذن $3 < \alpha < 3{,}5$. \bacmark{0,25}
+        \item نحسب $f(3) = 2$ و$f'(3) = \dfrac{3 \times 3}{2\sqrt{4}} = \dfrac{9}{4}$. \bacmark{0,25}\par
+        معادلة المماس $(T)$ هي $y = \dfrac{9}{4}(x - 3) + 2$، أي $y = \dfrac{9}{4}x - \dfrac{19}{4}$. \bacmark{0,25}
+    \end{enumerate}
+
+    \item \bacq{1,5}
+    \begin{enumerate}
+        \item الدالّة $u: x \mapsto x^2$ قابلة للاشتقاق على $\mathbb{R}$ وتأخذ قيمها في $[0\,;+\infty[ \subset ]-1\,;+\infty[$ حيث $f$ قابلة للاشتقاق، فالدالّة المركّبة $g = f \circ u$ قابلة للاشتقاق على $\mathbb{R}$. \bacmark{0,25}\par
+        من أجل كلّ $x\in\mathbb{R}$: $g'(x) = u'(x)\cdot f'(u(x)) = 2x \cdot \dfrac{3x^2}{2\sqrt{x^2 + 1}} = \dfrac{3x^3}{\sqrt{x^2 + 1}}$. \bacmark{0,5}\par
+        لدينا $\lim\limits_{x\to -\infty} g(x) = \lim\limits_{x\to +\infty} g(x) = +\infty$، و$g'(x)$ من إشارة $x$: متناقصة تماماً على $]-\infty\,;0]$ ومتزايدة تماماً على $[0\,;+\infty[$ بقيمة صغرى $g(0) = -2$. \bacmark{0,25}
+        \item المعادلة $g(x) = 3$ تكافئ $f(x^2) = 3$ أي $x^2 = \alpha$؛ ولأنّ $\alpha > 0$ تقبل المعادلة حلّين متمايزين هما $-\sqrt{\alpha}$ و$\sqrt{\alpha}$. \bacmark{0,25}\par
+        بما أنّ $3 < \alpha < 3{,}5 < 4$ والدالّة الجذر التربيعي متزايدة تماماً على $[0\,;+\infty[$، نستنتج أنّ $\sqrt{3} < \sqrt{\alpha} < 2$. \bacmark{0,25}
+    \end{enumerate}
+\end{enumerate}
+%%ENDSOL
+\fi
+\ifdefined\BayanSol\else
+\bacexo{الرابع}{07}
+%%EXO points=07 title="مسألة: دالة مساعدة ودالة أسية ومناقشة بيانية" idea="دراسة دالة أسية عبر دالة مساعدة وحصر القيمة الحدية وإيجاد مماس مواز للمقارب المائل ونقطة انعطاف ثم مناقشة عدد وإشارة الحلول بمستقيمات موازية"
+\textbf{I)} نعتبر الدالّة العددية $g$ المعرّفة على $\mathbb{R}$ بـ:
+$$g(x) = 1 - x e^x.$$
+\begin{enumerate}
+    \item احسب $\lim\limits_{x\to -\infty} g(x)$ و$\lim\limits_{x\to +\infty} g(x)$، ثم ادرس اتجاه تغيّر الدالّة $g$ على $\mathbb{R}$ وشكّل جدول تغيّراتها.
+    \item بيّن أنّ المعادلة $g(x) = 0$ تقبل حلاً وحيداً $\alpha$ في $\mathbb{R}$، وتحقّق أنّ $0{,}5 < \alpha < 0{,}6$، ثم استنتج إشارة $g(x)$ على $\mathbb{R}$.\\
+    \textit{(يُعطى: $e^{0{,}5} \approx 1{,}65$ و$e^{0{,}6} \approx 1{,}82$.)}
+\end{enumerate}
+
+\textbf{II)} نعتبر الدالّة العددية $f$ المعرّفة على $\mathbb{R}$ بـ:
+$$f(x) = x + 1 + (1 - x)e^x$$
+ونسمّي $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد والمتجانس $(O\,;\vec{i},\vec{j})$ حيث $\|\vec{i}\| = \|\vec{j}\| = 2\text{ cm}$.
+\begin{enumerate}
+    \item احسب $\lim\limits_{x\to -\infty} f(x)$ و$\lim\limits_{x\to +\infty} f(x)$.
+    \item \begin{enumerate}
+        \item بيّن أنّ المستقيم $(\Delta)$ ذا المعادلة $y = x + 1$ مقارب مائل للمنحنى $(C_f)$ بجوار $-\infty$.
+        \item ادرس الوضع النسبي للمنحنى $(C_f)$ بالنسبة إلى المستقيم $(\Delta)$.
+    \end{enumerate}
+    \item \begin{enumerate}
+        \item بيّن أنّه من أجل كلّ عدد حقيقي $x$: $f'(x) = g(x)$، ثم استنتج اتجاه تغيّر الدالّة $f$ وشكّل جدول تغيّراتها.
+        \item بيّن أنّ $f(\alpha) = \alpha + \dfrac{1}{\alpha}$، ثم استنتج حصراً للعدد $f(\alpha)$ (تُعطى الحدود مقرّبة إلى $10^{-2}$).
+    \end{enumerate}
+    \item \begin{enumerate}
+        \item بيّن أنّ المنحنى $(C_f)$ يقبل مماساً وحيداً $(T)$ يوازي المستقيم المقارب $(\Delta)$، يُطلب تعيين معادلة له.
+        \item بيّن أنّ المنحنى $(C_f)$ يقبل نقطة انعطاف وحيدة $I$ يُطلب تعيين إحداثييها المضبوطين.
+    \end{enumerate}
+    \item أنشئ المستقيم $(\Delta)$ والمماس $(T)$ والمنحنى $(C_f)$ (يُعطى $e^{-1} \approx 0{,}37$ و$f(\alpha) \approx 2{,}33$).
+    \item ناقش بيانياً حسب قيم الوسيط الحقيقي $m$ عدد وإشارة حلول المعادلة $f(x) = x + m$ في $\mathbb{R}$.
+\end{enumerate}
+%%ENDEXO
+\fi
+\ifdefined\BayanSol
+\bacsolexo{الرابع}{07}
+%%SOL
+\textbf{I)}
+\begin{enumerate}
+    \item \bacq{1} لدينا $\lim\limits_{x\to -\infty} xe^x = 0$ ومنه $\lim\limits_{x\to -\infty} g(x) = 1$، وعند $+\infty$ نجد $\lim\limits_{x\to +\infty} g(x) = -\infty$. \bacmark{0,25}\par
+    الدالّة $g$ قابلة للاشتقاق على $\mathbb{R}$ ومشتقتها $g'(x) = -(x + 1)e^x$. \bacmark{0,25}\par
+    إذن $g$ متزايدة تماماً على $]-\infty\,;-1]$ ومتناقصة تماماً على $[-1\,;+\infty[$ بقيمة عظمى $g(-1) = 1 + e^{-1}$ (مع تشكيل جدول تغيّراتها). \bacmark{0,5}
+
+    \item \bacq{1} على $]-\infty\,;-1]$ لدينا $g(x) \ge 1 > 0$ فلا حلول؛ وعلى $[-1\,;+\infty[$ الدالّة $g$ مستمرّة ومتناقصة تماماً وصورة $[-1\,;+\infty[$ هي $]-\infty\,;1 + e^{-1}]$ الذي يشمل $0$؛ فبمبرهنة القيم المتوسّطة تقبل $g(x) = 0$ حلاً وحيداً $\alpha \in ]-1\,;+\infty[$. \bacmark{0,5}\par
+    لدينا $g(0{,}5) \approx 1 - 0{,}5(1{,}65) = 0{,}175 > 0$ و$g(0{,}6) \approx 1 - 0{,}6(1{,}82) = -0{,}092 < 0$، ومنه $0{,}5 < \alpha < 0{,}6$. \bacmark{0,25}\par
+    إشارة $g(x)$: موجبة تماماً على $]-\infty\,;\alpha[$، معدومة عند $\alpha$، وسالبة تماماً على $]\alpha\,;+\infty[$. \bacmark{0,25}
+\end{enumerate}
+
+\textbf{II)}
+\begin{enumerate}
+    \item \bacq{0,5} عند $-\infty$: $\lim\limits_{x\to -\infty}(1 - x)e^x = 0$ ومنه $\lim\limits_{x\to -\infty} f(x) = -\infty$. \bacmark{0,25}\par
+    عند $+\infty$: نكتب $f(x) = e^x\left(\dfrac{x + 1}{e^x} + 1 - x\right)$؛ بالتزايد المقارن $\dfrac{x + 1}{e^x} \to 0$ و$1 - x \to -\infty$، ومنه $\lim\limits_{x\to +\infty} f(x) = -\infty$. \bacmark{0,25}
+
+    \item \bacq{1}
+    \begin{enumerate}
+        \item لدينا $f(x) - (x + 1) = (1 - x)e^x = e^x - xe^x \xrightarrow[x\to -\infty]{} 0$؛ إذن $(\Delta): y = x + 1$ مقارب مائل لـ $(C_f)$ بجوار $-\infty$. \bacmark{0,5}
+        \item إشارة $f(x) - (x + 1)$ من إشارة $(1 - x)$: يقع $(C_f)$ فوق $(\Delta)$ على $]-\infty\,;1[$، وتحته على $]1\,;+\infty[$، ويقطعه في النقطة $A(1\,;2)$. \bacmark{0,5}
+    \end{enumerate}
+
+    \item \bacq{1,25}
+    \begin{enumerate}
+        \item لكلّ $x\in\mathbb{R}$: $f'(x) = 1 - e^x + (1 - x)e^x = 1 - xe^x = g(x)$. \bacmark{0,25}\par
+        إذن $f$ متزايدة تماماً على $]-\infty\,;\alpha]$ ومتناقصة تماماً على $[\alpha\,;+\infty[$.
+        \begin{center}
+        \begin{LTR}
+        \begin{tikzpicture}[x=1cm, y=1cm]
+            \draw[thick, black] (0,0) rectangle (8.4, 2.05);
+            \draw[thick, black] (0,1.52) -- (8.4,1.52);
+            \draw[gray] (0,1.00) -- (8.4,1.00);
+            \draw[thick, black] (1.35,0) -- (1.35,2.05);
+            \node[font=\footnotesize\bfseries] at (0.67, 1.78) {$x$};
+            \node[font=\footnotesize\bfseries] at (0.67, 1.26) {$f'(x)$};
+            \node[font=\footnotesize\bfseries] at (0.67, 0.50) {$f(x)$};
+            \node[font=\footnotesize] at (1.92, 1.78) {$-\infty$};
+            \node[font=\footnotesize] at (4.85, 1.78) {$\alpha$};
+            \node[font=\footnotesize] at (7.90, 1.78) {$+\infty$};
+            \node[font=\footnotesize] at (3.40, 1.26) {$+$};
+            \node[font=\footnotesize] at (4.85, 1.26) {$0$};
+            \node[font=\footnotesize] at (6.40, 1.26) {$-$};
+            \node[font=\footnotesize] (b1) at (1.92, 0.22) {$-\infty$};
+            \node[font=\footnotesize] (b2) at (4.85, 0.80) {$f(\alpha)$};
+            \node[font=\footnotesize] (b3) at (7.85, 0.22) {$-\infty$};
+            \draw[->, thick, black] (b1) -- (b2);
+            \draw[->, thick, black] (b2) -- (b3);
+        \end{tikzpicture}
+        \end{LTR}
+        \end{center}
+        تشكيل جدول تغيّرات الدالّة $f$ الصحيح على $\mathbb{R}$. \bacmark{0,5}
+        \item من $g(\alpha) = 0$ نجد $\alpha e^\alpha = 1$، وبما أنّ $\alpha > 0$ فإنّ $e^\alpha = \dfrac{1}{\alpha}$؛ ومنه $f(\alpha) = \alpha + 1 + \dfrac{1 - \alpha}{\alpha} = \alpha + \dfrac{1}{\alpha}$. \bacmark{0,25}\par
+        لدينا $0{,}5 < \alpha < 0{,}6$ و$\dfrac{5}{3} < \dfrac{1}{\alpha} < 2$، وبالجمع نجد $2{,}16 < f(\alpha) < 2{,}60$ (ويُقبل أيضاً $2{,}26 < f(\alpha) < 2{,}50$ باستعمال تناقص $x \mapsto x + \frac{1}{x}$ على $]0\,;1]$). \bacmark{0,25}
+    \end{enumerate}
+
+    \item \bacq{1}
+    \begin{enumerate}
+        \item شرط التوازي مع $(\Delta)$ هو $f'(x) = 1$، أي $1 - xe^x = 1$ ويكافئ $x = 0$. \bacmark{0,25}\par
+        لدينا $f(0) = 2$، إذن معادلة المماس الوحيد هي $(T): y = x + 2$. \bacmark{0,25}
+        \item لكلّ $x\in\mathbb{R}$: $f''(x) = g'(x) = -(x + 1)e^x$، تنعدم وتغيّر إشارتها وحيداً عند $x = -1$. \bacmark{0,25}\par
+        لدينا $f(-1) = -1 + 1 + 2e^{-1} = \dfrac{2}{e}$، إذن نقطة الانعطاف الوحيدة هي $I\!\left(-1\,;\dfrac{2}{e}\right)$. \bacmark{0,25}
+    \end{enumerate}
+
+    \item \bacq{0,5}
+    \begin{center}
+    \begin{LTR}
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=6.9cm, height=5.4cm,
+        axis lines=middle,
+        axis line style={->, thick, black},
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-3.6, xmax=2.3, ymin=-2.8, ymax=3.2,
+        xtick={-3,-2,-1,1,2},
+        ytick={-2,-1,1,2,3},
+        grid=both,
+        grid style={gray!45, densely dotted},
+        tick label style={font=\scriptsize}
+    ]
+        \addplot[gray, thick, dashed, domain=-3.5:2.1, samples=2] {x + 1};
+        \addplot[black, thick, dashed, domain=-3.5:1.1, samples=2] {x + 2};
+        \addplot[black, very thick, domain=-3.5:1.85, samples=85] {x + 1 + (1 - x)*exp(x)};
+        \filldraw[black] (axis cs:-1,0.736) circle (1.8pt);
+        \filldraw[black] (axis cs:0,2) circle (1.8pt);
+        \filldraw[black] (axis cs:0.567,2.33) circle (1.8pt);
+        \filldraw[black] (axis cs:1,2) circle (1.8pt);
+        \node[gray, font=\scriptsize\bfseries] at (axis cs:-2.4, -2.0) {$(\Delta)$};
+        \node[black, font=\scriptsize\bfseries] at (axis cs:-2.55, 0.15) {$(T)$};
+        \node[black, font=\scriptsize\bfseries] at (axis cs:-1.3, 1.08) {$I$};
+        \node[black, font=\scriptsize\bfseries] at (axis cs:1.32, 2.05) {$A$};
+        \node[black, font=\scriptsize\bfseries] at (axis cs:1.85, -1.6) {$(C_f)$};
+    \end{axis}
+    \end{tikzpicture}
+    \end{LTR}
+    \end{center}
+    إنشاء المستقيم المقارب $(\Delta)$ والمماس $(T)$ بدقّة. \bacmark{0,25}\par
+    إنشاء المنحنى $(C_f)$ مع إظهار $I$ والذروة العظمى والنقطتين $(0\,;2)$ و$A(1\,;2)$. \bacmark{0,25}
+
+    \item \bacq{0,75} حلول المعادلة $f(x) = x + m$ هي فواصل نقط تقاطع $(C_f)$ مع المستقيم $(D_m): y = x + m$ الموازي لكلّ من $(\Delta)$ و$(T)$؛ ومن أجل $m > 2$ لا توجد أيّ حلول. \bacmark{0,25}\par
+    من أجل $m = 2$ تقبل المعادلة حلاً وحيداً معدوماً ($x = 0$)؛ ومن أجل $1 < m < 2$ تقبل المعادلة حلّين متمايزين مختلفي الإشارة (أحدهما سالب تماماً والآخر موجب تماماً). \bacmark{0,25}\par
+    من أجل $m \le 1$ تقبل المعادلة حلاً وحيداً موجباً تماماً (يساوي $1$ عند $m = 1$ وأكبر تماماً من $1$ عند $m < 1$). \bacmark{0,25}
+\end{enumerate}
+%%ENDSOL
+\fi
+\ifdefined\BayanSol\else
+\bacfin{الأول}
+\fi
+\newpage
+\ifdefined\BayanSol\else
+\bactitresujet{الثاني}{4}{6}{6}
+\fontsize{13}{22.5}\selectfont\setlist{nosep,topsep=2pt,itemsep=5pt,parsep=0pt,labelsep=5pt}
+\fi
+\ifdefined\BayanSol
+\renewcommand\bacsujetname{الثاني}
+\fontsize{10.5}{16}\selectfont
+\fi
+\ifdefined\BayanSol\else
+\bacexo{الأول}{04}
+%%EXO points=04 title="صحيح أم خاطئ: نهاية وتناظر ومعادلات" idea="فحص أربع عبارات بالتعليل"
+لكل عبارة من العبارات الآتية، اكتب «صحيحة» أو «خاطئة»،
+مع تبرير الإجابة.
+
+\begin{enumerate}
+  \item \(\displaystyle\lim_{x\to-\infty}\mathrm e^{\frac{1}{1+\mathrm e^x}}=\mathrm e\).
+
+  \item المنحنى الممثل للدالة \(u\) المعرفة على
+  \(\mathbb{R}\setminus\{1\}\) بـ
+  \(u(x)=\dfrac{x^2+1}{x-1}\) يقبل النقطة \(I(1;0)\)
+  مركزاً للتناظر.
+
+  \item الدالة \(y\) المعرفة على \(\mathbb{R}\) بـ
+  \(y(x)=2(\mathrm e^{2x}-1)\) هي الحل الوحيد للمعادلة
+  التفاضلية \(y'=2y+4\) الذي يحقق \(y(0)=0\).
+
+  \item المعادلة \(\mathrm e^x=x\) تقبل حلاً وحيداً في
+  \(\mathbb{R}\).
+\end{enumerate}
+%%ENDEXO
+\fi
+\ifdefined\BayanSol
+\bacsolexo{الأول}{04}
+%%SOL
+\begin{enumerate}
+  \item \bacq{1} العبارة صحيحة. \bacmark{0,25}\par
+  عندما \(x\to-\infty\)، فإن \(\mathrm e^x\to0\)، ومنه
+  \(\dfrac1{1+\mathrm e^x}\to1\). باستمرارية الدالة الأسية
+  وتركيب النهايات نحصل على النهاية المطلوبة. \bacmark{0,75}
+
+  \item \bacq{1} العبارة خاطئة. \bacmark{0,25}\par
+  \(u(0)=-1\) و\(u(2)=5\). لو كانت \(I(1;0)\) مركز
+  تناظر لوجب أن يكون مجموع القيمتين صفراً، لكنه يساوي \(4\).
+  \bacmark{0,75}
+
+  \item \bacq{1} العبارة صحيحة. \bacmark{0,25}\par
+  حلول المعادلة هي \(y(x)=C\mathrm e^{2x}-2\)، حيث
+  \(C\in\mathbb{R}\). الشرط \(y(0)=0\) يعطي \(C=2\)،
+  ومنه الحل المذكور وحده. \bacmark{0,75}
+
+  \item \bacq{1} العبارة خاطئة. \bacmark{0,25}\par
+  بدراسة \(v(x)=\mathrm e^x-x-1\) نجد أن قيمتها الصغرى
+  هي \(0\). إذن \(\mathrm e^x\geq x+1>x\) لكل
+  \(x\in\mathbb{R}\)، ولا تقبل المعادلة أي حل. \bacmark{0,75}
+\end{enumerate}
+%%ENDSOL
+\fi
+\ifdefined\BayanSol\else
+\bacexo{الثاني}{04}
+%%EXO points=04 title="الجذر النوني: معادلات ودالة جذرية" idea="قوى ناطقة ودراسة دالة جذرية ومناقشة معادلة"
+\begin{enumerate}
+  \item بسّط العددين:
+  \begin{enumerate}
+    \item \(A=\sqrt[3]{-54}\,\sqrt[3]{4}\).
+    \item \(B=\dfrac{16^{3/4}}{8^{2/3}}\).
+  \end{enumerate}
+
+  \item
+  \begin{enumerate}
+    \item حل في \(\mathbb{R}\) المعادلة
+    \(\sqrt[3]{x+6}=x\).
+    \item حل في \(\mathbb{R}\) المتراجحة
+    \(\sqrt[3]{x+6}\geq x\).
+  \end{enumerate}
+
+  \item لتكن الدالة العددية \(\varphi\) المعرفة على
+  \(\mathbb{R}\) بـ
+  \(\varphi(x)=\sqrt[3]{x^2+1}\).
+  \begin{enumerate}
+    \item ادرس اتجاه تغير \(\varphi\) على \(\mathbb{R}\).
+    \item قارن دون استعمال الحاسبة بين
+    \(\varphi(\sqrt2-1)\) و\(\varphi(2-\sqrt2)\).
+  \end{enumerate}
+
+  \item حل في \(\mathbb{R}\) المعادلة \(\varphi(x)=2\).
+
+  \item لتكن الدالة \(\psi\) المعرفة على \([0\,;1]\) بـ
+  \(\psi(x)=\sqrt[3]{x}-x\). ادرس قابليتها للاشتقاق
+  عند \(0\)، ثم ادرس اتجاه تغيرها على \([0\,;1]\).
+
+  \item أثبت أنه من أجل كل عدد حقيقي
+  \(m\in\left]0\,;\dfrac38\right[\)، تقبل المعادلة
+  \(\psi(x)=m\) حلين بالضبط في \(]0\,;1[\).
+\end{enumerate}
+%%ENDEXO
+\fi
+\ifdefined\BayanSol
+\bacsolexo{الثاني}{04}
+%%SOL
+\begin{enumerate}
+  \item \bacq{0,5}
+  \(A=\sqrt[3]{-216}=-6\). \bacmark{0,25}\par
+  \(B=\dfrac84=2\). \bacmark{0,25}
+
+  \item \bacq{1}
+  التكعيب متزايد تماماً على \(\mathbb{R}\). تكافئ المعادلة
+  \((x-2)(x^2+2x+3)=0\). وبما أن
+  \(x^2+2x+3=(x+1)^2+2>0\)، فمجموعة حلولها \(\{2\}\).
+  \bacmark{0,5}\par
+  تكافئ المتراجحة
+  \((x-2)(x^2+2x+3)\leq0\)، ومجموعة حلولها
+  \(]-\infty\,;2]\). \bacmark{0,5}
+
+  \item \bacq{0,75}
+  \(\varphi'(x)=\dfrac{2x}{3(x^2+1)^{2/3}}\).
+  إذن \(\varphi\) متناقصة تماماً على \(]-\infty\,;0]\)
+  ومتزايدة تماماً على \([0\,;+\infty[\). \bacmark{0,5}\par
+  \(0<\sqrt2-1<2-\sqrt2\)، لأن \(2\sqrt2<3\). ومنه
+  \(\varphi(\sqrt2-1)<\varphi(2-\sqrt2)\). \bacmark{0,25}
+
+  \item \bacq{0,25}
+  \(\varphi(x)=2\) تكافئ \(x^2=7\)، فمجموعة الحلول هي
+  \(\{-\sqrt7;\sqrt7\}\). \bacmark{0,25}
+
+  \item \bacq{0,75}
+  عندما \(x\to0^+\)، فإن
+  \(\dfrac{\psi(x)-\psi(0)}x=x^{-2/3}-1\to+\infty\).
+  إذن \(\psi\) غير قابلة للاشتقاق عند \(0\). \bacmark{0,25}\par
+  لكل \(x>0\)،
+  \(\psi'(x)=\dfrac{1}{3x^{2/3}}-1\)، وتنعدم عند
+  \(t=\dfrac1{3\sqrt3}\). \bacmark{0,25}\par
+  \(\psi\) متزايدة تماماً على \([0\,;t]\)، ومتناقصة
+  تماماً على \([t\,;1]\). \bacmark{0,25}
+
+  \item \bacq{0,75}
+  \(\psi(0)=\psi(1)=0\) و
+  \(\psi\!\left(\dfrac18\right)=\dfrac38\). \bacmark{0,25}\par
+  باستمرارية \(\psi\) ومبرهنة القيم المتوسطة، يوجد حل في
+  \(]0\,;\dfrac18[\) وحل آخر في
+  \(]\dfrac18\,;1[\). \bacmark{0,25}\par
+  من تغيرات \(\psi\)، يوجد حل على الأكثر في كل من
+  \([0\,;t]\) و\([t\,;1]\). إذن عدد الحلول هو اثنان بالضبط.
+  \bacmark{0,25}
+\end{enumerate}
+%%ENDSOL
+\fi
+\ifdefined\BayanSol\else
+\newpage
+\fi
+\ifdefined\BayanSol\else
+\bacexo{الثالث}{05}
+%%EXO points=05 title="قراءة منحنى المشتقة" idea="استخراج خواص دالة وتعيين عبارتها ومناقشة معادلة"
+الدالة العددية \(f\) قابلة للاشتقاق مرتين على
+\(\mathbb{R}\)، و\((C_{f'})\) التمثيل البياني لدالتها
+المشتقة \(f'\) في المستوي المنسوب إلى المعلم المتعامد
+والمتجانس \((O\,;\vec{i},\vec{j})\).
+
+\begin{minipage}[c]{0.56\linewidth}
+يمثل الشكل جزءاً من \((C_{f'})\). ويمتد فرعاه خارج
+النافذة محافظين على اتجاهي التغير المبينين.
+
+محور الفواصل مقارب لـ\((C_{f'})\) بجوار \(-\infty\)،
+ويبقى \((C_{f'})\) تحته على \({]-\infty\,;-1[}\).
+
+النقطة الدنيا المعلَّمة ونقطة التقاطع مع محور الفواصل
+تنتميان إلى عقد الشبكة. كما أن \(f(0)=2\).
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.41\linewidth}
+\begin{LTR}
+\begin{tikzpicture}[x=0.9cm,y=0.9cm]
+  \draw[gray!45,dotted,step=1] (-4,-1) grid (0,2);
+  \draw[->,black] (-4.45,0) -- (0.55,0) node[right] {\(x\)};
+  \draw[->,black] (0,-1.42) -- (0,2.55) node[above] {\(y\)};
+
+  \foreach \x in {-4,-3,-2,-1}{
+    \draw (\x,-0.05) -- (\x,0.05);
+    \node[below] at (\x,-0.08) {\(\x\)};
+  }
+  \foreach \y in {-1,1,2}{
+    \draw (-0.05,\y) -- (0.05,\y);
+    \node[right] at (0.06,\y) {\(\y\)};
+  }
+  \node[below right] at (0,0) {\(O\)};
+
+  \draw[black,line width=1.1pt,domain=-4.3:-0.5,samples=160]
+    plot (\x,{(\x+1)*exp(\x+2)});
+  \draw[->,black,line width=1.1pt]
+    (-0.65,{0.35*exp(1.35)}) -- (-0.5,{0.5*exp(1.5)});
+
+  \fill[black] (-2,-1) circle (1.6pt);
+  \fill[black] (-1,0) circle (1.6pt);
+  \node at (-3.45,-1.15) {\((C_{f'})\)};
+\end{tikzpicture}
+\end{LTR}
+\end{minipage}
+
+\begin{enumerate}
+  \item باستعمال الرسم:
+  \begin{enumerate}
+    \item حدّد إشارة \(f'(x)\)، ثم استنتج اتجاه تغير \(f\).
+    \item حدّد اتجاه تغير \(f'\)، واستنتج فواصل نقاط انعطاف
+    المنحنى \((C_f)\).
+  \end{enumerate}
+
+  \item يُعلم أن \(f\) من الشكل
+  \(f(x)=(ax+b)\mathrm e^x+c\)، حيث \(a\) و\(b\) و\(c\)
+  أعداد حقيقية. باستعمال المعطيات المقروءة من الرسم
+  و\(f(0)=2\)، عيّن \(a\) و\(b\) و\(c\).
+
+  \item
+  \begin{enumerate}
+    \item عيّن معادلة المماس لـ\((C_f)\) عند النقطة ذات
+    الفاصلة \(-2\).
+    \item عيّن معادلة المماس الأفقي لـ\((C_f)\).
+  \end{enumerate}
+
+  \item ادرس الوضع النسبي لـ\((C_f)\) والمماس عند الفاصلة
+  \(-2\)، باستعمال المعطيات المتعلقة بـ\(f'\).
+
+  \item ناقش بيانياً، حسب قيم الوسيط الحقيقي \(m\)، عدد
+  حلول المعادلة \(f(x)=m\) في \(\mathbb{R}\).
+\end{enumerate}
+%%ENDEXO
+\fi
+\ifdefined\BayanSol
+\bacsolexo{الثالث}{05}
+%%SOL
+\begin{enumerate}
+  \item \bacq{1,25}
+  من الرسم، \(f'<0\) على \(]-\infty\,;-1[\)، و\(f'(-1)=0\)،
+  و\(f'>0\) على \(]-1\,;+\infty[\). إذن \(f\) متناقصة
+  تماماً ثم متزايدة تماماً، وتبلغ قيمتها الصغرى عند \(-1\).
+  \bacmark{0,5}\par
+  \(f'\) متناقصة تماماً إلى غاية \(-2\)، ثم متزايدة تماماً
+  بعده. \bacmark{0,5}\par
+  يتغير اتجاه تقعر \((C_f)\) عند \(-2\)، وهي فاصلة نقطة
+  انعطاف وحيدة. \bacmark{0,25}
+
+  \item \bacq{1,25}
+  \(f'(x)=(ax+a+b)\mathrm e^x\). \bacmark{0,25}\par
+  من الرسم \(f'(-1)=0\)، ومنه \(b=0\). \bacmark{0,25}\par
+  \(f'(-2)=-1\)، فينتج \(-a\mathrm e^{-2}=-1\)،
+  أي \(a=\mathrm e^2\). \bacmark{0,25}\par
+  من \(f(0)=2\) نجد \(c=2\)، وبالتالي
+  \(f(x)=x\mathrm e^{x+2}+2\). \bacmark{0,5}
+
+  \item \bacq{1}
+  \(f(-2)=0\) و\(f'(-2)=-1\)، لذا معادلة المماس هي
+  \(y=-x-2\). \bacmark{0,5}\par
+  ينعدم \(f'\) فقط عند \(-1\)، و\(f(-1)=2-\mathrm e\).
+  إذن معادلة المماس الأفقي هي \(y=2-\mathrm e\).
+  \bacmark{0,5}
+
+  \item \bacq{0,5}
+  إذا وضعنا \(w(x)=f(x)+x+2\)، فإن
+  \(w'(x)=f'(x)+1\geq0\)، و\(w(-2)=0\). \bacmark{0,25}\par
+  إذن \((C_f)\) تحت المماس عندما \(x<-2\)، وفوقه عندما
+  \(x>-2\)، ويلتقيان عند \(x=-2\). \bacmark{0,25}
+
+  \item \bacq{1}
+  \(\displaystyle\lim_{x\to-\infty}f(x)=2\)، وتبلغ \(f\)
+  قيمتها الصغرى \(2-\mathrm e\). \bacmark{0,25}\par
+  إذا \(m<2-\mathrm e\) فلا حل، وإذا \(m=2-\mathrm e\)
+  يوجد حل وحيد. \bacmark{0,25}\par
+  إذا \(2-\mathrm e<m<2\)، يوجد حلان. \bacmark{0,25}\par
+  إذا \(m\geq2\)، يوجد حل وحيد؛ وعند \(m=2\) هو \(x=0\).
+  \bacmark{0,25}
+\end{enumerate}
+%%ENDSOL
+\fi
+\ifdefined\BayanSol\else
+\bacexo{الرابع}{07}
+%%EXO points=07 title="مسألة: دالة أسية وتحويلات منحناها" idea="دالة مساعدة ومقارب مائل وتحويلات ومناقشة مستقيمات موازية"
+\textbf{I)}
+
+لتكن الدالة \(g\) المعرفة على \(\mathbb{R}\) بـ:
+\[
+  g(x)=\mathrm e^x+x+1.
+\]
+
+\begin{enumerate}
+  \item ادرس تغيرات \(g\) ونهايتيها عند طرفي \(\mathbb{R}\).
+  أثبت أن المعادلة \(g(x)=0\) تقبل حلاً وحيداً \(\alpha\)،
+  وأن
+  \[
+    -\frac32<\alpha<-\frac54.
+  \]
+  يمكن استعمال \(2<\mathrm e<3\) والمتباينة
+  \(\mathrm e^u\geq1+u\) لكل \(u\in\mathbb{R}\).
+\end{enumerate}
+
+\textbf{II)}
+
+لتكن الدالة العددية \(f\) المعرفة على \(\mathbb{R}\) بـ:
+\[
+  f(x)=x+1-(x+2)\mathrm e^{-x}.
+\]
+و\((C_f)\) تمثيلها البياني في المستوي المنسوب إلى المعلم
+المتعامد والمتجانس \((O\,;\vec{i},\vec{j})\).
+
+\begin{enumerate}
+  \setcounter{enumi}{1}
+  \item احسب نهايتي \(f\) عند \(-\infty\) و\(+\infty\).
+  أثبت أن \((C_f)\) يقبل عند \(+\infty\) مقارباً مائلاً
+  \((\Delta)\) يطلب تعيين معادلة له، وادرس الوضع النسبي
+  للمنحنى وهذا المستقيم. احسب \(f'(x)\) بدلالة \(g(x)\)،
+  ثم شكّل جدول تغيرات \(f\).
+
+  \item
+  \begin{enumerate}
+    \item بيّن أن
+    \(f(\alpha)=\alpha+2+\dfrac1{\alpha+1}\)، ثم استنتج
+    حصراً لـ\(f(\alpha)\) بين عددين نسبيين.
+    \item ادرس اتجاه تقعر \((C_f)\)، وعيّن إحداثيي نقطة
+    انعطافه.
+  \end{enumerate}
+
+  \item عيّن معادلة المماس لـ\((C_f)\) الموازي لـ\((\Delta)\)،
+  ومعادلة المماس عند نقطة الانعطاف.
+
+  \item أثبت أن المعادلة \(f(x)=0\) تقبل حلين فقط في
+  \(\mathbb{R}\)، أحدهما \(\rho\in]-3\,;-2[\) والآخر
+  \(\beta\in]0\,;1[\). استنتج إشارة \(f(x)\).
+\end{enumerate}
+
+\textbf{III)}
+
+نعرّف الدالتين \(h\) و\(k\) على \(\mathbb{R}\) بـ:
+\[
+  h(x)=f(|x|),\qquad k(x)=|f(x)|.
+\]
+
+\begin{enumerate}
+  \setcounter{enumi}{5}
+  \item ارسم \((C_f)\)، ثم أنشئ انطلاقاً منه منحنيي \(h\)
+  و\(k\). بيّن كيف تستعمل التناظر في كل إنشاء.
+
+  \item
+  \begin{enumerate}
+    \item ادرس زوجية \(h\) وقابليتها للاشتقاق عند \(0\).
+    \item ادرس قابلية اشتقاق \(k\) عند \(\beta\)، وفسّر
+    النتيجة هندسياً.
+  \end{enumerate}
+
+  \item ناقش بيانياً، حسب قيم الوسيط الحقيقي \(m\)، عدد
+  حلول المعادلة \(f(x)=x+m\). ميّز بوجه خاص حالة المستقيم
+  المطابق للمقارب \((\Delta)\).
+\end{enumerate}
+%%ENDEXO
+\fi
+\ifdefined\BayanSol
+\bacsolexo{الرابع}{07}
+%%SOL
+\begin{enumerate}
+  \item \bacq{1,25}
+  \(g'(x)=\mathrm e^x+1>0\)، إذن \(g\) متزايدة تماماً
+  على \(\mathbb{R}\). \bacmark{0,25}\par
+  نهايتاها عند \(-\infty\) و\(+\infty\) هما على الترتيب
+  \(-\infty\) و\(+\infty\). \bacmark{0,25}\par
+  باستمرارية \(g\) ومبرهنة القيم المتوسطة والرتابة التامة،
+  للمعادلة \(g(x)=0\) حل وحيد \(\alpha\). \bacmark{0,25}\par
+  من \(\mathrm e^{3/2}>2\) نحصل على
+  \(g(-3/2)<0\). ومن \(\mathrm e<3\) و
+  \(\mathrm e^{-1/4}\geq3/4\) نحصل على
+  \(\mathrm e^{-5/4}>1/4\)، أي \(g(-5/4)>0\).
+  إذن \(-3/2<\alpha<-5/4\). \bacmark{0,5}
+
+  \item \bacq{1,25}
+  \(\displaystyle\lim_{x\to-\infty}f(x)=+\infty\)،
+  و\(\displaystyle\lim_{x\to+\infty}f(x)=+\infty\).
+  \bacmark{0,25}\par
+  \(f(x)-(x+1)=-(x+2)\mathrm e^{-x}\to0\) عند \(+\infty\)،
+  فمعادلة المقارب هي \((\Delta):y=x+1\). \bacmark{0,25}\par
+  \((C_f)\) فوق \((\Delta)\) إذا \(x<-2\)، وتحته إذا
+  \(x>-2\)، ويلتقيان في \((-2;-1)\). \bacmark{0,25}\par
+  \(f'(x)=1+(x+1)\mathrm e^{-x}=\mathrm e^{-x}g(x)\).
+  \bacmark{0,25}\par
+  إذن \(f\) متناقصة تماماً على \(]-\infty\,;\alpha]\)،
+  ومتزايدة تماماً على \([\alpha\,;+\infty[\). \bacmark{0,25}
+
+  \item \bacq{1}
+  من \(g(\alpha)=0\) نحصل على
+  \(\mathrm e^{-\alpha}=-1/(\alpha+1)\)، ومنه
+  \(f(\alpha)=\alpha+2+1/(\alpha+1)\). \bacmark{0,25}\par
+  الدالة \(t\mapsto t+2+1/(t+1)\) متناقصة تماماً على
+  \(]-3/2\,;-5/4[\). بالتعويض بطرفي الحصر:
+  \(-13/4<f(\alpha)<-3/2\). \bacmark{0,25}\par
+  \(f''(x)=-x\mathrm e^{-x}\)، فتكون فاصلة نقطة الانعطاف
+  \(0\)، وترتيبتها \(f(0)=-1\). \bacmark{0,25}\par
+  تقعّر \((C_f)\) موجّه نحو الأعلى على \(]-\infty\,;0]\)، ونحو الأسفل على \([0\,;+\infty[\). \bacmark{0,25}
+
+  \item \bacq{0,75}
+  معامل توجيه \((\Delta)\) هو \(1\)، وتكافئ المعادلة
+  \(f'(x)=1\) الشرط \(x=-1\). \bacmark{0,25}\par
+  بما أن \(f(-1)=-\mathrm e\)، فمعادلة المماس الموازي هي
+  \(y=x+1-\mathrm e\). \bacmark{0,25}\par
+  \(f(0)=-1\) و\(f'(0)=2\)، فمماس نقطة الانعطاف هو
+  \(y=2x-1\). \bacmark{0,25}
+
+  \item \bacq{0,75}
+  \(f(-3)=\mathrm e^3-2>0\)، و\(f(-2)=-1\)، و
+  \(f(0)=-1\)، و\(f(1)=2-3/\mathrm e>0\). باستمرارية \(f\)
+  توجد \(\rho\in]-3\,;-2[\) و\(\beta\in]0\,;1[\).
+  \bacmark{0,5}\par
+  من الرتابة التامة هما الحلّان الوحيدان. وتكون \(f\)
+  موجبة على \(]-\infty\,;\rho[\cup]\beta\,;+\infty[\)،
+  وسالبة على \(]\rho\,;\beta[\). \bacmark{0,25}
+
+  \item \bacq{0,75}
+  يُرسم \((C_f)\) باستعمال تغيراته والمقارب ونقطة الانعطاف
+  وتقاطعَيْه مع محور الفواصل. \bacmark{0,25}\par
+  منحنى \(h\) هو الجزء الأيمن من \((C_f)\) وصورته بتناظر
+  حول محور التراتيب. \bacmark{0,25}\par
+  منحنى \(k\) يُحصل عليه بإبقاء أجزاء \((C_f)\) فوق محور
+  الفواصل وعكس الجزء الواقع تحته حول المحور. \bacmark{0,25}
+
+  فيما يأتي الخط المتقطع هو \((C_f)\)، والخط المتصل هو
+  المنحنى المطلوب.
+
+  \begin{center}
+  \begin{LTR}
+  \begin{tikzpicture}[x=0.62cm,y=0.62cm]
+    \draw[gray!40,dotted,step=1] (-3,-3) grid (3,4);
+    \draw[->] (-3.25,0) -- (3.35,0);
+    \draw[->] (0,-3.3) -- (0,4.2);
+    \draw[black,line width=0.9pt,domain=-2.45:3.2,samples=140]
+      plot (\x,{\x+1-(\x+2)*exp(-\x)});
+    \node at (0,-3.7) {\((C_f)\)};
+  \end{tikzpicture}
+  \hspace{0.25cm}
+  \begin{tikzpicture}[x=0.62cm,y=0.62cm]
+    \draw[gray!40,dotted,step=1] (-3,-3) grid (3,4);
+    \draw[->] (-3.25,0) -- (3.35,0);
+    \draw[->] (0,-3.3) -- (0,4.2);
+    \draw[gray,dashed,domain=-2.45:3.2,samples=140]
+      plot (\x,{\x+1-(\x+2)*exp(-\x)});
+    \draw[black,line width=0.9pt,domain=-3.2:3.2,samples=160]
+      plot (\x,{abs(\x)+1-(abs(\x)+2)*exp(-abs(\x))});
+    \node at (0,-3.7) {\((C_h)\)};
+  \end{tikzpicture}
+  \hspace{0.25cm}
+  \begin{tikzpicture}[x=0.62cm,y=0.62cm]
+    \draw[gray!40,dotted,step=1] (-3,-3) grid (3,4);
+    \draw[->] (-3.25,0) -- (3.35,0);
+    \draw[->] (0,-3.3) -- (0,4.2);
+    \draw[gray,dashed,domain=-2.45:3.2,samples=140]
+      plot (\x,{\x+1-(\x+2)*exp(-\x)});
+    \draw[black,line width=0.9pt,domain=-2.45:3.2,samples=160]
+      plot (\x,{abs(\x+1-(\x+2)*exp(-\x))});
+    \node at (0,-3.7) {\((C_k)\)};
+  \end{tikzpicture}
+  \end{LTR}
+  \end{center}
+
+  \item \bacq{0,5}
+  \(h\) زوجية. مشتقها على يمين \(0\) هو \(f'(0)=2\)،
+  وعلى يساره \(-f'(0)=-2\)، فهي غير قابلة للاشتقاق عند
+  \(0\). \bacmark{0,25}\par
+  عند \(\beta\)، المشتق على يسار \(k\) هو \(-f'(\beta)\)
+  وعلى يمينها \(f'(\beta)>0\). إذن \(k\) غير قابلة
+  للاشتقاق عند \(\beta\)، ولمنحناها نصفا مماس مختلفان.
+  \bacmark{0,25}
+
+  \item \bacq{0,75}
+  نضع \(d(x)=f(x)-x=1-(x+2)\mathrm e^{-x}\). تتناقص \(d\)
+  إلى القيمة الصغرى \(1-\mathrm e\) عند \(-1\)، ثم تتزايد.
+  إذا \(m<1-\mathrm e\) فلا حل، وإذا \(m=1-\mathrm e\)
+  يوجد حل وحيد. \bacmark{0,25}\par
+  إذا \(1-\mathrm e<m<1\)، يوجد حلان. \bacmark{0,25}\par
+  إذا \(m\geq1\)، يوجد حل وحيد. وبخاصة عند \(m=1\)
+  ينطبق المستقيم \(y=x+m\) على المقارب \((\Delta)\)،
+  ومع ذلك يقطع \((C_f)\) عند \(x=-2\). \bacmark{0,25}
+\end{enumerate}
+%%ENDSOL
+\fi
+\ifdefined\BayanSol\else
+\bacfin{الثاني}
+\fi
+\end{document}

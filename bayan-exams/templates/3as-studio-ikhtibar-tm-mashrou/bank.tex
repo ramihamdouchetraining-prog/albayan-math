@@ -1,0 +1,339 @@
+% يولّده studio_import.py من 3as-studio-ikhtibar-tm-mashrou/sujet.tex — لا تعدّله بل أعد الاستيراد
+\documentclass{bayan-exam}
+\begin{document}
+
+\begin{exercice}[04][إقلاع محرك كهربائي صناعي ومعادلة تفاضلية]
+ينطلق محرّك كهربائيّ صناعيّ عزم عطالته $J = 0{,}2\text{ kg}\cdot\text{m}^2$ من السكون ($\omega(0) = 0$) تحت تأثير عزم محرّك ثابت $\Gamma_m > 0$ (بـ $\text{N}\cdot\text{m}$) وعزم احتكاك مائع $k\,\omega(t)$ ($k > 0$ بـ $\text{N}\cdot\text{m}\cdot\text{s}$). تخضع سرعته الزاوية $\omega(t)$ (بـ $\text{rad/s}$، حيث الزمن $t \ge 0$ بالثواني $\text{s}$) للمعادلة التفاضلية:
+$$J\,\omega'(t) + k\,\omega(t) = \Gamma_m.$$
+يعرض التسجيل المقابل المنحنى $(C_\omega)$ للسرعة $\omega(t)$، ومستقيمه المقارب الأفقيّ $(\Delta)$ بجوار $+\infty$، والمماس $(T_0)$ عند المبدأ $O$ الذي يقطع $(\Delta)$ في النقطة $A(0{,}4\,;100)$. \textit{(يُعطى: $e^2 \approx 7{,}39$ و$e^{2{,}5} \approx 12{,}18$.)}
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=11.4cm, height=3.1cm,
+    axis lines=left,
+    axis line style={->, thick, black},
+    xlabel={$t\;(\text{s})$}, ylabel={$\omega\;(\text{rad/s})$},
+    xmin=0, xmax=2.15, ymin=0, ymax=115,
+    xtick={0,0.4,0.8,1.2,1.6,2.0},
+    xticklabels={$0$,$0{,}4$,$0{,}8$,$1{,}2$,$1{,}6$,$2{,}0$},
+    ytick={0,25,50,75,100},
+    grid=both,
+    grid style={gray!30, thin},
+    tick label style={font=\scriptsize}
+]
+    \draw[dashed, thick, red] (axis cs:0,100) -- (axis cs:2.1,100);
+    \addplot[teal, thick, dashed, domain=0:0.44, samples=2] {250*x};
+    \addplot[blue, very thick, domain=0:2.05, samples=85] {100*(1 - exp(-2.5*x))};
+    \draw[dotted, gray, thick] (axis cs:0.4,0) -- (axis cs:0.4,100);
+    \filldraw[red] (axis cs:0.4,100) circle (2pt);
+    \node[red, font=\scriptsize\bfseries] at (axis cs:0.52, 108) {$A$};
+    \node[teal, font=\scriptsize\bfseries] at (axis cs:0.15, 72) {$(T_0)$};
+    \node[blue, font=\scriptsize\bfseries] at (axis cs:1.38, 86) {$(C_\omega)$};
+    \node[red, font=\scriptsize\bfseries] at (axis cs:1.88, 108) {$(\Delta)$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{enumerate}
+    \item \textbf{($1{,}00$ ن)} حلّ المعادلة التفاضلية على $\mathbb{R}$ بدلالة $\Gamma_m$ و$k$ و$\tau = \dfrac{J}{k}$، ثمّ استنتج عبارة $\omega(t)$ التي تحقّق $\omega(0) = 0$.
+    \item \textbf{($1{,}00$ ن)} أثبت أنّ المماس $(T_0)$ للمنحنى $(C_\omega)$ عند $O$ يقطع المقارب $(\Delta)$ في النقطة ذات الفاصلة $t = \tau$. اقرأ من الرسم قيمتي $\omega_\infty = \lim\limits_{t\to +\infty}\omega(t)$ و$\tau$، ثمّ استنتج $k$ و$\Gamma_m$ وتحقّق أنّ $\omega(t) = 100(1 - e^{-2{,}5t})$.
+    \item \textbf{($1{,}00$ ن)} أثبت أنّه توجد لحظة وحيدة $t_0 > 0$ يبلغ فيها المحرّك $90\%$ من سرعته الحدّية (أي $\omega(t_0) = 90\text{ rad/s}$)، وتحقّق أنّ $0{,}8 < t_0 < 1{,}0$.
+    \item \textbf{($1{,}00$ ن)} احسب \textbf{دون تعيين $t_0$} القيمة المضبوطة للتسارع الزاوي $\omega'(t_0)$ (بـ $\text{rad/s}^2$)؛ ثمّ عيّن بدقّة اللحظة $t_1 > 0$ التي تبلغ فيها الاستطاعة الميكانيكية $P(t) = \Gamma_m\,\omega(t)$ القيمة $5000\left(1 - \dfrac{1}{\sqrt[4]{e}}\right)\text{ W}$.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item \textbf{حلّ المعادلة التفاضلية ($1{,}00$ ن):}
+    المعادلة تكافئ $\omega'(t) = -\dfrac{k}{J}\,\omega(t) + \dfrac{\Gamma_m}{J} = -\dfrac{1}{\tau}\,\omega(t) + \dfrac{\Gamma_m}{J}$ حيث $\tau = \dfrac{J}{k}$؛ إذن الحلّ العامّ على $\mathbb{R}$ هو $\omega(t) = C e^{-\frac{t}{\tau}} + \dfrac{\Gamma_m}{k}$ ($C \in \mathbb{R}$) \textbf{($0{,}60$ ن)}.\\
+    الشرط الابتدائي $\omega(0) = 0$ يعطي $C = -\dfrac{\Gamma_m}{k}$، ومنه $\omega(t) = \dfrac{\Gamma_m}{k}\left(1 - e^{-\frac{t}{\tau}}\right)$ لكلّ $t \ge 0$ \textbf{($0{,}40$ ن)}.
+
+    \item \textbf{المماس وإعادة بناء الثوابت الفيزيائية ($1{,}00$ ن):}
+    لدينا $\omega(0) = 0$ و$\omega'(t) = \dfrac{\Gamma_m}{k\tau}e^{-\frac{t}{\tau}}$، فمعادلة $(T_0)$ هي $y = \dfrac{\Gamma_m}{k\tau}t$ ومعادلة $(\Delta)$ هي $y = \dfrac{\Gamma_m}{k}$ (لأنّ $\tau > 0$). تقاطعهما يعطي $\dfrac{\Gamma_m}{k\tau}t = \dfrac{\Gamma_m}{k} \iff t = \tau$ \textbf{($0{,}35$ ن)}.\\
+    من الرسم نقرأ إحداثيي $A(0{,}4\,;100)$: $\omega_\infty = 100\text{ rad/s}$ و$\tau = 0{,}4\text{ s}$. وبما أنّ $J = 0{,}2\text{ kg}\cdot\text{m}^2$ نجد:
+    $$k = \frac{J}{\tau} = \frac{0{,}2}{0{,}4} = 0{,}5\text{ N}\cdot\text{m}\cdot\text{s} \qquad \text{و} \qquad \Gamma_m = k\,\omega_\infty = 0{,}5 \times 100 = 50\text{ N}\cdot\text{m}. \qquad \textbf{($0{,}45$ ن)}$$
+    ومنه $\dfrac{1}{\tau} = 2{,}5\text{ s}^{-1}$ و$\omega(t) = 100(1 - e^{-2{,}5t})$ \textbf{($0{,}20$ ن)}.
+
+    \item \textbf{اللحظة الحرجة $t_0$ ($1{,}00$ ن):}
+    الدالّة $\omega$ مستمرّة على $[0\,;+\infty[$ ومشتقتها $\omega'(t) = 250 e^{-2{,}5t} > 0$، فهي متزايدة تماماً على $[0\,;+\infty[$ وصورته $[0\,;100[$ الذي يشمل $90$؛ فبمبرهنة القيم المتوسّطة يوجد حلّ وحيد $t_0 > 0$ لـ $\omega(t) = 90$ \textbf{($0{,}50$ ن)}.\\
+    لدينا $\omega(t) = 90 \iff e^{-2{,}5t} = 0{,}1 \iff e^{2{,}5t} = 10$. وعند $t = 0{,}8$: $e^{2{,}5(0{,}8)} = e^2 \approx 7{,}39 < 10$ (أي $\omega(0{,}8) < 90$)، وعند $t = 1{,}0$: $e^{2{,}5} \approx 12{,}18 > 10$ (أي $\omega(1{,}0) > 90$)؛ إذن $0{,}8 < t_0 < 1{,}0$ \textbf{($0{,}50$ ن)}.
+
+    \item \textbf{التسارع اللحظي $\omega'(t_0)$ واللحظة $t_1$ ($1{,}00$ ن):}
+    \begin{itemize}
+        \item من المعادلة التفاضلية $0{,}2\,\omega'(t_0) + 0{,}5\,\omega(t_0) = 50$ بالتعويض عن $\omega(t_0) = 90$:
+        $$0{,}2\,\omega'(t_0) = 50 - 45 = 5 \implies \omega'(t_0) = 25\text{ rad/s}^2. \qquad \textbf{($0{,}50$ ن)}$$
+        \item لدينا $P(t) = 50 \times 100(1 - e^{-2{,}5t}) = 5000(1 - e^{-2{,}5t})$. المساواة المطلوبة تكافئ:
+        $$e^{-2{,}5t_1} = \frac{1}{\sqrt[4]{e}} = e^{-0{,}25} \iff 2{,}5t_1 = 0{,}25 \iff t_1 = 0{,}1\text{ s}. \qquad \textbf{($0{,}50$ ن)}$$
+    \end{itemize}
+\end{enumerate}
+\textbf{مفتاح الفكرة:} العودة إلى المعادلة التفاضلية مباشرةً تعفي تماماً من حساب $t_0$ وتُعطي التسارع المضبوط $25\text{ rad/s}^2$ في سطر واحد؛ وتحويل $\frac{1}{\sqrt[4]{e}}$ إلى $e^{-0{,}25}$ يحسم $t_1$ دون لوغاريتم.\\
+\textbf{الفخّ المقصود:} الخطأ في كتابة $\frac{1}{\tau} = 0{,}4$ بدل $\frac{1}{0{,}4} = 2{,}5$، أو الظنّ أنّ $P(t_1)$ تتطلّب اللوغاريتم رغم كونها قوّة ناطقة لـ $e$.\\
+\textbf{طريقٌ ثانٍ (لحساب $\omega'(t_0)$):} من $\omega(t_0) = 90$ نجد $e^{-2{,}5t_0} = 0{,}1$، وبالتعويض في $\omega'(t) = 250 e^{-2{,}5t}$ نجد فوراً $\omega'(t_0) = 250 \times 0{,}1 = 25\text{ rad/s}^2$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[04][تدقيق منطقي: نقد برهان والاستحالة ومتباينة الجذر التكعيبي]
+\begin{enumerate}
+    \item \textbf{($1{,}50$ ن)} \textbf{(كشف خلل في برهان وإصلاحه):} نعتبر الدالّة $g$ المعرّفة على $\mathbb{R}$ بـ $g(x) = \sqrt{e^{2x} - 2e^x + 1}$. كتب تلميذ:
+    \textit{«بما أنّ $e^{2x} - 2e^x + 1 = (e^x - 1)^2$، فإنّ $g(x) = e^x - 1$ لكلّ $x \in \mathbb{R}$. إذن $g$ قابلة للاشتقاق على $\mathbb{R}$ ومشتقتها $g'(x) = e^x > 0$، فهي متزايدة تماماً على $\mathbb{R}$ و$\lim\limits_{x\to -\infty} g(x) = -1$.»}\\
+    اكشف الخطأ الأساسيّ في هذا البرهان، ثمّ أصلح الدراسة بتعيين العبارة الصحيحة لـ $g(x)$ دون رمز الجذر، والنهايتين عند $-\infty$ و$+\infty$، وقابلية اشتقاق $g$ عند $0$ (مع التفسير الهندسي)، وجدول تغيّراتها الصحيح.
+    \item \textbf{($1{,}25$ ن)} \textbf{(ابنِ مثالاً أو برهن الاستحالة):} لكلّ ادّعاء من الادّعاءين التاليين، إمّا أن تبني مثالاً صريحاً مبرّراً، وإمّا أن تبرهن استحالة وجوده:
+    \begin{enumerate}
+        \item توجد دالّة $h$ معرّفة وقابلة للاشتقاق على $[0\,;+\infty[$ تحقّق $\lim\limits_{x\to +\infty} h'(x) = 0$ ولا يقبل منحناها أيّ مستقيم مقارب أفقيّ بجوار $+\infty$.
+        \item توجد دالّة $k$ معرّفة ومستمرّة على $[0\,;1]$ وتحقّق $k(0) = 1$ و$k(1) = 0$ بحيث لا تقبل المعادلة $k(x) = x$ أيّ حلّ في $[0\,;1]$.
+    \end{enumerate}
+    \item \textbf{($1{,}25$ ن)} باستعمال \textbf{المرافق التكعيبيّ}، أثبت أنّه من أجل كلّ عدد حقيقيّ $x > 1$:
+    $$\sqrt[3]{x} - 1 < \frac{x - 1}{3}.$$
+    فسّر هذه المتباينة هندسياً بالنسبة إلى منحنى الدالّة $x \mapsto \sqrt[3]{x}$ ومماسّه عند النقطة $(1\,;1)$، ثمّ استنتج دون حاسبة أنّ $\sqrt[3]{1{,}06} < 1{,}02$.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item \textbf{كشف الخلل وإصلاح دراسة $g$ ($1{,}50$ ن):}
+    \begin{itemize}
+        \item \textbf{الخطأ الأساسي:} من أجل كلّ عدد حقيقيّ $A$ لدينا $\sqrt{A^2} = |A|$ وليس $A$؛ إذن $g(x) = |e^x - 1|$ \textbf{($0{,}35$ ن)}.
+        \item \textbf{العبارة دون رمز الجذر والنهايتان:} على $[0\,;+\infty[$ يكون $e^x \ge 1$ فـ $g(x) = e^x - 1$، وعلى $]-\infty\,;0[$ يكون $e^x < 1$ فـ $g(x) = 1 - e^x$. إذن $\lim\limits_{x\to -\infty} g(x) = +1$ (مقارب أفقي $y = 1$) و$\lim\limits_{x\to +\infty} g(x) = +\infty$ \textbf{($0{,}40$ ن)}.
+        \item \textbf{الاشتقاقية عند $0$:} لدينا $g(0) = 0$، ومنه $\lim\limits_{x\to 0^+}\dfrac{g(x) - g(0)}{x} = \lim\limits_{x\to 0^+}\dfrac{e^x - 1}{x} = 1 = g_d'(0)$، و$\lim\limits_{x\to 0^-}\dfrac{g(x) - g(0)}{x} = \lim\limits_{x\to 0^-}\left(-\dfrac{e^x - 1}{x}\right) = -1 = g_g'(0)$. بما أنّ $g_d'(0) \neq g_g'(0)$ فإنّ $g$ \textbf{غير قابلة للاشتقاق} عند $0$، والنقطة $O(0\,;0)$ \textbf{نقطة زاوية} \textbf{($0{,}45$ ن)}.
+        \item \textbf{التغيّرات:} $g'(x) = -e^x < 0$ على $]-\infty\,;0[$ و$g'(x) = e^x > 0$ على $]0\,;+\infty[$؛ فـ $g$ متناقصة تماماً على $]-\infty\,;0]$ من $1$ إلى $0$ ومتزايدة تماماً على $[0\,;+\infty[$ من $0$ إلى $+\infty$ \textbf{($0{,}30$ ن)}.
+    \end{itemize}
+
+    \item \textbf{ابنِ مثالاً أو برهن الاستحالة ($1{,}25$ ن):}
+    \begin{enumerate}
+        \item \textbf{مثال موجود ($0{,}60$ ن):} نأخذ الدالّة $h(x) = \sqrt{x + 1}$ على $[0\,;+\infty[$. هي قابلة للاشتقاق على $[0\,;+\infty[$ (لأنّ $x + 1 \ge 1 > 0$)، ومشتقتها $h'(x) = \dfrac{1}{2\sqrt{x + 1}} \xrightarrow[x\to +\infty]{} 0$، ومع ذلك $\lim\limits_{x\to +\infty} h(x) = +\infty$ فلا يقبل منحناها أيّ مقارب أفقيّ عند $+\infty$.
+        \item \textbf{الاستحالة ($0{,}65$ ن):} نضع على $[0\,;1]$ الدالّة المساعدة $\varphi(x) = k(x) - x$. بما أنّ $k$ مستمرّة على $[0\,;1]$، فإنّ $\varphi$ مستمرّة على $[0\,;1]$ وتحقّق $\varphi(0) = k(0) - 0 = 1 > 0$ و$\varphi(1) = k(1) - 1 = -1 < 0$. حسب \textbf{مبرهنة القيم المتوسّطة}، يوجد على الأقلّ عدد حقيقيّ $c \in ]0\,;1[$ يحقّق $\varphi(c) = 0$ أي $k(c) = c$؛ إذن يستحيل عدم وجود حلّ.
+    \end{enumerate}
+
+    \item \textbf{متباينة الجذر التكعيبيّ وتفسيرها ($1{,}25$ ن):}
+    \begin{itemize}
+        \item من أجل كلّ $x > 1$، نضرب ونقسم على المرافق التكعيبيّ $(\sqrt[3]{x})^2 + \sqrt[3]{x} + 1 > 0$:
+        $$\sqrt[3]{x} - 1 = \frac{(\sqrt[3]{x})^3 - 1^3}{(\sqrt[3]{x})^2 + \sqrt[3]{x} + 1} = \frac{x - 1}{(\sqrt[3]{x})^2 + \sqrt[3]{x} + 1}.$$
+        بما أنّ $x > 1$ والدالّة $t \mapsto \sqrt[3]{t}$ متزايدة تماماً، فإنّ $\sqrt[3]{x} > 1$ و$(\sqrt[3]{x})^2 > 1$، ومنه المقام أكبر تماماً من $1 + 1 + 1 = 3$. ولأنّ $x - 1 > 0$، نستنتج $\sqrt[3]{x} - 1 < \dfrac{x - 1}{3}$ \textbf{($0{,}60$ ن)}.
+        \item \textbf{التفسير الهندسي:} معادلة المماس لمنحنى $y = \sqrt[3]{x}$ عند $(1\,;1)$ هي $y = \dfrac{1}{3}(x - 1) + 1$ (لأنّ $(\sqrt[3]{x})'(1) = \dfrac{1}{3}$). المتباينة تعني أنّ المنحنى يقع \textbf{تماماً تحت} مماسّه عند $(1\,;1)$ على المجال $]1\,;+\infty[$ \textbf{($0{,}35$ ن)}.
+        \item بتعويض $x = 1{,}06 > 1$ نجد $\sqrt[3]{1{,}06} < 1 + \dfrac{0{,}06}{3} = 1{,}02$ \textbf{($0{,}30$ ن)}.
+    \end{itemize}
+\end{enumerate}
+\textbf{مفتاح الفكرة:} اليقظة لـ $\sqrt{A^2} = |A|$ في 1، وفصل سلوك المشتقة عن تقارب الدالّة في 2-أ، وتكوين الدالّة المساعدة $k(x)-x$ في 2-ب، واستغلال المرافق التكعيبيّ في 3.\\
+\textbf{الفخّ المقصود:} في 1 تجاهل إشارة $(e^x - 1)$ على $]-\infty\,;0[$، وفي 2-ب الادّعاء بوجود حلّ «وحيد» دون توفر شرط الرتابة التامّة لـ $k$.\\
+\textbf{طريقٌ ثانٍ (للسؤال 3):} يمكن دراسة الدالّة $d(x) = \dfrac{x - 1}{3} - (\sqrt[3]{x} - 1)$ على $[1\,;+\infty[$: مشتقتها $d'(x) = \dfrac{1}{3}\left(1 - \dfrac{1}{\sqrt[3]{x^2}}\right) > 0$ لكلّ $x > 1$، وبما أنّ $d(1) = 0$ نستنتج $d(x) > 0$ لكلّ $x > 1$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[05][مشروع تحسين مسار كابل عالي التوتر عبر مجرى مائي]
+يُراد ربط محطّة توليد كهرباء $A$ بمصنع $B$ يقع على الضفّة المقابلة لمجرىً مائيّ مستقيم عرضه الثابت $AH = 3\text{ km}$ (حيث $H$ المسقط العمودي لـ $A$ على الضفّة المقابلة، و$HB = 8\text{ km}$).
+
+يُوضَع عمود تحويل $M$ على القطعة $[HB]$ على مسافة $HM = x\text{ km}$ ($x \in [0\,;8]$)، فيمتدّ الكابل تحت الماء على طول $[AM]$ بتكلفة $5$ ملايين دينار للكيلومتر، ثمّ برّاً على طول $[MB]$ بتكلفة $3$ ملايين دينار للكيلومتر.
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=0.9cm, y=0.7cm]
+    % المجرى المائي (شريط رمادي فائق الخفة للطباعة بالأبيض والأسود)
+    \fill[gray!12] (0,0) rectangle (10.6, 1.85);
+    \draw[thick, black] (0,0) -- (10.6,0);
+    \draw[thick, black] (0,1.85) -- (10.6,1.85);
+    % النقاط A, H, M, B
+    \coordinate (A) at (1.5, 1.85);
+    \coordinate (H) at (1.5, 0);
+    \coordinate (M) at (4.2, 0);
+    \coordinate (B) at (9.5, 0);
+    % زاوية قائمة عند H وخط المسقط AH
+    \draw[dashed, thick, gray] (A) -- (H);
+    \draw[black] (1.5,0.22) -- (1.72,0.22) -- (1.72,0);
+    % مسار الكابل: تحت مائي AM ثم بري MB
+    \draw[very thick, blue] (A) -- (M);
+    \draw[very thick, red] (M) -- (B);
+    % النقاط
+    \filldraw[black] (A) circle (2pt) node[above=1pt, font=\scriptsize\bfseries] {$A$};
+    \filldraw[black] (H) circle (2pt) node[below=1pt, font=\scriptsize\bfseries] {$H$};
+    \filldraw[red] (M) circle (2pt) node[below=1pt, font=\scriptsize\bfseries] {$M$};
+    \filldraw[black] (B) circle (2pt) node[below=1pt, font=\scriptsize\bfseries] {$B$};
+    % الأبعاد دون أي تداخل
+    \node[black, font=\scriptsize\bfseries] at (0.82, 0.95) {$3\text{ km}$};
+    \node[blue, font=\scriptsize\bfseries] at (3.35, 1.18) {\RL{تحت مائيّ}};
+    \node[red, font=\scriptsize\bfseries] at (6.85, 0.28) {\RL{برّيّ } $(8 - x)$};
+    \node[black, font=\scriptsize\bfseries] at (2.85, -0.34) {$x$};
+    \draw[decorate, decoration={brace, mirror, amplitude=3.5pt}, thick, gray]
+        (1.5,-0.52) -- (9.5,-0.52) node[midway, below=3pt, font=\scriptsize\bfseries, black] {$HB = 8\text{ km}$};
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{enumerate}
+    \item \textbf{($0{,}75$ ن)} عبّر عن الطولين $AM$ و$MB$ بدلالة $x$، وبيّن أنّ التكلفة الإجمالية للمشروع (بملايين الدنانير) تُعطى على $[0\,;8]$ بالدالّة:
+    $$C(x) = 5\sqrt{x^2 + 9} - 3x + 24.$$
+    \item \textbf{($1{,}25$ ن)} بيّن أنّ $C$ قابلة للاشتقاق على $[0\,;8]$ وأنّ $C'(x) = \dfrac{5x - 3\sqrt{x^2 + 9}}{\sqrt{x^2 + 9}}$، ثمّ أثبت أنّ لإشارة $C'(x)$ على $[0\,;8]$ نفس إشارة $16x^2 - 81$. شكّل جدول تغيّرات $C$، واستنتج الموضع الأمثل $x_0$ للعمود $M$ والتكلفة الدنيا $C_{\min}$ (مقارنةً بـ $x = 0$ و$x = 8$).
+    \item \textbf{($1{,}50$ ن)} حُدّد سقف ميزانية المشروع بـ $37$ مليون دينار. حلّ جبرياً في $[0\,;8]$ المتراجحة $C(x) \le 37$ (مع تبرير تكافؤ التربيع)، واستنتج المجال المسموح به لتثبيت العمود $M$ على الضفّة.
+    \item \textbf{($1{,}50$ ن)} نفرض الآن أنّ المصنع $B$ يقع على مسافة كيفية $HB = L > 0$ (بـ $\text{km}$)، فتُعطى التكلفة على $[0\,;L]$ بـ $C_L(x) = 5\sqrt{x^2 + 9} + 3(L - x)$. عيّن، بالمناقشة الدقيقة حسب قيم $L > 0$، الموضع الأمثل $x_{\text{opt}}(L) \in [0\,;L]$ والتكلفة الدنيا $C_{\min}(L)$ في كلّ حالة.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item \textbf{نمذجة التكلفة ($0{,}75$ ن):}
+    المثلث $AHM$ قائم في $H$، فبمبرهنة فيثاغورس $AM = \sqrt{x^2 + 9}$، ولدينا $MB = 8 - x$ \textbf{($0{,}35$ ن)}.\\
+    ومنه التكلفة الإجمالية بملايين الدنانير هي $C(x) = 5\sqrt{x^2 + 9} + 3(8 - x) = 5\sqrt{x^2 + 9} - 3x + 24$ \textbf{($0{,}40$ ن)}.
+
+    \item \textbf{الاشتقاق، التغيّرات والمسار الأمثل ($1{,}25$ ن):}
+    لأنّ $x^2 + 9 \ge 9 > 0$ على $[0\,;8]$، فالدالّة $C$ قابلة للاشتقاق على $[0\,;8]$ ومشتقتها:
+    $$C'(x) = 5\cdot\frac{2x}{2\sqrt{x^2 + 9}} - 3 = \frac{5x - 3\sqrt{x^2 + 9}}{\sqrt{x^2 + 9}}. \qquad \textbf{($0{,}35$ ن)}$$
+    من أجل كلّ $x \in [0\,;8]$، لدينا $5x + 3\sqrt{x^2 + 9} > 0$؛ بالضرب في المرافق بسطاً ومقاماً:
+    $$C'(x) = \frac{25x^2 - 9(x^2 + 9)}{\sqrt{x^2 + 9}\big(5x + 3\sqrt{x^2 + 9}\big)} = \frac{16x^2 - 81}{\sqrt{x^2 + 9}\big(5x + 3\sqrt{x^2 + 9}\big)}. \qquad \textbf{($0{,}35$ ن)}$$
+    تنعدم $C'$ وحيداً في $[0\,;8]$ عند $x_0 = \dfrac{9}{4} = 2{,}25\text{ km}$: متناقصة تماماً على $[0\,;2{,}25]$ ومتزايدة تماماً على $[2{,}25\,;8]$.\\
+    التكلفة الدنيا هي $C(2{,}25) = 5\sqrt{\dfrac{225}{16}} - \dfrac{27}{4} + 24 = \dfrac{75 - 27}{4} + 24 = 36$ مليون دينار (مقارنةً بـ $C(0) = 39$ مليون دينار عند العبور المباشر و$C(8) = 5\sqrt{73} > 40$ مليون دينار عند الخطّ المستقيم $AB$) \textbf{($0{,}55$ ن)}.
+
+    \item \textbf{سقف الميزانية $C(x) \le 37$ ($1{,}50$ ن):}
+    المتراجحة تكافئ $5\sqrt{x^2 + 9} \le 3x + 13$. من أجل كلّ $x \in [0\,;8]$، الطرفان \textbf{موجبان تماماً}، فبالتربيع المكافئ:
+    $$25(x^2 + 9) \le 9x^2 + 78x + 169 \iff 16x^2 - 78x + 56 \le 0 \iff 8x^2 - 39x + 28 \le 0. \qquad \textbf{($0{,}65$ ن)}$$
+    المميّز $\Delta = 39^2 - 4(8)(28) = 1521 - 896 = 625 = 25^2$. الجذران هما $x_1 = \dfrac{39 - 25}{16} = \dfrac{7}{8} = 0{,}875$ و$x_2 = \dfrac{39 + 25}{16} = 4$ (كلاهما في $[0\,;8]$) \textbf{($0{,}55$ ن)}.\\
+    إذن المجال المسموح به لتثبيت العمود $M$ هو $x \in [0{,}875\,;4]$ (أي بين $875\text{ m}$ و$4\text{ km}$ من $H$) \textbf{($0{,}30$ ن)}.
+
+    \item \textbf{المناقشة حسب المسافة الكيفية $L > 0$ ($1{,}50$ ن):}
+    مشتقة $C_L$ هي نفسها $C'(x)$ ولا تتعلّق بـ $L$؛ تنعدم عند $2{,}25$:
+    \begin{itemize}
+        \item \textbf{إذا كان $0 < L \le 2{,}25$:} على $[0\,;L]$ لدينا $C_L'(x) \le 0$ (سالبة تماماً على $[0\,;L[$)، فـ $C_L$ متناقصة تماماً على $[0\,;L]$. إذن $x_{\text{opt}}(L) = L$ (تمديد تحت مائي مباشر من $A$ إلى $B$)، و$C_{\min}(L) = 5\sqrt{L^2 + 9}$ \textbf{($0{,}75$ ن)}.
+        \item \textbf{إذا كان $L > 2{,}25$:} القيمة $2{,}25 \in ]0\,;L[$، فـ $C_L$ متناقصة على $[0\,;2{,}25]$ ومتزايدة على $[2{,}25\,;L]$. إذن $x_{\text{opt}}(L) = 2{,}25\text{ km}$ (مستقلّ عن $L$!)، و$C_{\min}(L) = 5(3{,}75) + 3(L - 2{,}25) = 3L + 12$ \textbf{($0{,}75$ ن)}.
+    \end{itemize}
+\end{enumerate}
+\textbf{مفتاح الفكرة:} الضرب في المرافق $5x + 3\sqrt{x^2+9} > 0$ يضبط إشارة $C'(x)$ بلا التباس؛ وفي السؤال 4، القيمة المثلى $2{,}25$ قد تقع خارج مجال التّعريف الفيزيائي $[0\,;L]$ فتنتقل الذروة إلى الحدّ $x = L$.\\
+\textbf{الفخّ المقصود:} تعميم الحلّ $x_{\text{opt}} = 2{,}25$ لكلّ $L > 0$ دون التحقّق من الانتماء $2{,}25 \in [0\,;L]$، أو تربيع المتراجحة في 3 دون تبرير موجبيّة الطرفين.\\
+\textbf{طريقٌ ثانٍ (للتحقّق من $C'(x_0) = 0$):} هندسياً، $\sin\theta = \dfrac{x_0}{\sqrt{x_0^2 + 9}} = \dfrac{3}{5}$ (زاوية انكسار الكابل تحقّق قانون سنيل للتكلفة: نسبة التكلفة البرّية إلى المائية).
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[07][المسألة: دالة أسية فردية بثلاثة مقاربات ووضع نسبي ومناقشة]
+نعتبر الدالّة العددية $f$ المعرّفة على $\mathbb{R}^* = \mathbb{R}\setminus\{0\}$ بالعبارة:
+$$f(x) = 4x + 1 + \frac{2}{e^x - 1}$$
+ونسمّي $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد $(O\,;\vec{i},\vec{j})$ حيث $\|\vec{i}\| = 1\text{ cm}$ و$\|\vec{j}\| = 0{,}5\text{ cm}$. \textit{(يُعطى: $e^{0{,}69} \approx 1{,}99$ و$e^{0{,}70} \approx 2{,}01$.)}
+
+\begin{enumerate}
+    \item \textbf{($0{,}75$ ن)} تحقّق أنّه من أجل كلّ $x \in \mathbb{R}^*$: $f(x) = 4x - 1 + \dfrac{2e^x}{e^x - 1}$، ثمّ أثبت أنّ الدالّة $f$ \textbf{فرديّة} على $\mathbb{R}^*$ وفسّر ذلك هندسياً لـ $(C_f)$.
+    \item \textbf{($1{,}25$ ن)} احسب نهايات الدالّة $f$ عند $0^+$ و$0^-$ و$+\infty$ و$-\infty$. استنتج معادلات \textbf{المستقيمات المقاربة الثلاثة} لـ $(C_f)$: المقارب العمودي $(D_0)$، والمقاربين المائلين $(\Delta_1)$ بجوار $+\infty$ و$(\Delta_2)$ بجوار $-\infty$. ادرس الوضع النسبي لـ $(C_f)$ بالنسبة إلى $(\Delta_1)$ على $]0\,;+\infty[$ وبالنسبة إلى $(\Delta_2)$ على $]-\infty\,;0[$، واستنتج موضعه بالنسبة إلى الشريط المحدّد بـ $(\Delta_1)$ و$(\Delta_2)$.
+    \item \textbf{($1{,}50$ ن)}
+    \begin{enumerate}
+        \item بيّن أنّه من أجل كلّ $x \in \mathbb{R}^*$: $f'(x) = \dfrac{2(2e^x - 1)(e^x - 2)}{(e^x - 1)^2}$.
+        \item أثبت أنّ المعادلة $f'(x) = 0$ تقبل في $]0\,;+\infty[$ حلاً وحيداً $\alpha$ يحقّق $e^\alpha = 2$، وتحقّق أنّ $0{,}69 < \alpha < 0{,}70$، ثمّ شكّل جدول تغيّرات الدالّة $f$ على كامل $\mathbb{R}^*$.
+        \item برهن أنّ $f(\alpha) = 4\alpha + 3$، ثمّ استنتج حصراً للعدد $f(\alpha)$ بحدّين مقرّبين إلى $10^{-2}$.
+    \end{enumerate}
+    \item \textbf{($0{,}75$ ن)} أثبت أنّ $(C_f)$ لا يقبل أيّ مماسّ يوازي المقارب $(\Delta_1)$، ثمّ احسب $f''(x)$ على $\mathbb{R}^*$ واستنتج هل يقبل $(C_f)$ نقطة انعطاف.
+    \item \textbf{($1{,}00$ ن)} أنشئ بعناية في المعلم $(O\,;\vec{i},\vec{j})$ كلاً من $(\Delta_1)$ و$(\Delta_2)$ والمماسّين الأفقيّين عند $-\alpha$ و$\alpha$ والمنحنى $(C_f)$.
+    \item \textbf{($1{,}00$ ن)} ناقش بيانياً حسب قيم الوسيط الحقيقي $m \in \mathbb{R}$ عدد حلول كلّ من المعادلتين التاليتين في $\mathbb{R}^*$:
+    \begin{enumerate}
+        \item $f(x) = m$.
+        \item $f(x) = 4x + m$ (مع تحديد إشارة الحلّ عند وجوده، والانتباه إلى $m = \pm 1$).
+    \end{enumerate}
+    \item \textbf{($0{,}75$ ن)} نعرّف على $\mathbb{R}^*$ الدالّة $h(x) = f(|x|)$ ومنحناها $(C_h)$. أثبت أنّ $h$ زوجيّة، واشرح كيف يُستنتج $(C_h)$ من $(C_f)$، ثمّ بيّن دون إعادة الدراسة أنّ المعادلة $h(x) = m$ تقبل \textbf{أربعة حلول متمايزة} في $\mathbb{R}^*$ من أجل كلّ $m > 4\alpha + 3$.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item \textbf{الشكل الثاني وفرديّة $f$ ($0{,}75$ ن):}
+    لكلّ $x \in \mathbb{R}^*$: $4x - 1 + \dfrac{2e^x}{e^x - 1} = 4x - 1 + \dfrac{2(e^x - 1) + 2}{e^x - 1} = 4x + 1 + \dfrac{2}{e^x - 1} = f(x)$ \textbf{($0{,}35$ ن)}.\\
+    المجموعة $\mathbb{R}^*$ متناظرة بالنسبة إلى $0$، ولكلّ $x \in \mathbb{R}^*$:
+    $$f(-x) = -4x + 1 + \frac{2}{e^{-x} - 1} = -4x + 1 - \frac{2e^x}{e^x - 1} = -\left(4x - 1 + \frac{2e^x}{e^x - 1}\right) = -f(x).$$
+    إذن $f$ فرديّة، والمبدأ $O(0\,;0)$ مركز تناظر لـ $(C_f)$ \textbf{($0{,}40$ ن)}.
+
+    \item \textbf{النهايات الأربع، المقاربات الثلاثة والوضع النسبي ($1{,}25$ ن):}
+    \begin{itemize}
+        \item عند $0$: $\lim\limits_{x\to 0^+}(e^x - 1) = 0^+ \implies \lim\limits_{x\to 0^+} f(x) = +\infty$، و$\lim\limits_{x\to 0^-}(e^x - 1) = 0^- \implies \lim\limits_{x\to 0^-} f(x) = -\infty$؛ إذن محور التراتيب $(D_0): x = 0$ \textbf{مقارب عموديّ} \textbf{($0{,}35$ ن)}.
+        \item عند $+\infty$: $\lim\limits_{x\to +\infty}\dfrac{2}{e^x - 1} = 0 \implies \lim\limits_{x\to +\infty} f(x) = +\infty$ و$(\Delta_1): y = 4x + 1$ \textbf{مقارب مائل} بجوار $+\infty$ \textbf{($0{,}30$ ن)}.
+        \item عند $-\infty$: $\lim\limits_{x\to -\infty}\dfrac{2e^x}{e^x - 1} = 0 \implies \lim\limits_{x\to -\infty} f(x) = -\infty$ و$(\Delta_2): y = 4x - 1$ \textbf{مقارب مائل} بجوار $-\infty$ \textbf{($0{,}30$ ن)}.
+        \item الوضع النسبي: على $]0\,;+\infty[$ لدينا $f(x) - (4x + 1) = \dfrac{2}{e^x - 1} > 0$ (فوق $(\Delta_1)$ تماماً)؛ وعلى $]-\infty\,;0[$ لدينا $f(x) - (4x - 1) = \dfrac{2e^x}{e^x - 1} < 0$ (تحت $(\Delta_2)$ تماماً). إذن يقع $(C_f)$ \textbf{تماماً خارج} الشريط المحدّد بـ $(\Delta_1)$ و$(\Delta_2)$ \textbf{($0{,}30$ ن)}.
+    \end{itemize}
+
+    \item \textbf{المشتقة، $\alpha$، جدول التغيّرات وحصر $f(\alpha)$ ($1{,}50$ ن):}
+    \begin{enumerate}
+        \item لكلّ $x \in \mathbb{R}^*$:
+        $$f'(x) = 4 - \frac{2e^x}{(e^x - 1)^2} = \frac{4e^{2x} - 10e^x + 4}{(e^x - 1)^2} = \frac{2(2e^x - 1)(e^x - 2)}{(e^x - 1)^2}. \qquad \textbf{($0{,}40$ ن)}$$
+        \item على $]0\,;+\infty[$ لدينا $e^x > 1 \implies 2e^x - 1 > 1 > 0$، إذن $f'(x) = 0 \iff e^x = 2$. الدالّة $x \mapsto e^x$ مستمرّة ومتزايدة تماماً على $[0{,}69\,;0{,}70]$ مع $e^{0{,}69} \approx 1{,}99 < 2 < 2{,}01 \approx e^{0{,}70}$؛ فبم.ق.م يوجد حلّ وحيد $\alpha \in ]0{,}69\,;0{,}70[$ \textbf{($0{,}35$ ن)}.\\
+        بالفردية ينعدم $f'$ على $]-\infty\,;0[$ عند $-\alpha$ ($e^{-\alpha} = \frac{1}{2}$)، ومنه جدول التغيّرات:
+        \begin{center}
+        \begin{LTR}
+        \begin{tikzpicture}[x=1cm, y=1cm]
+            \draw[thick, black] (0,0) rectangle (10.6, 2.25);
+            \draw[thick, black] (0,1.70) -- (10.6,1.70);
+            \draw[gray] (0,1.15) -- (10.6,1.15);
+            \draw[thick, black] (1.45,0) -- (1.45,2.25);
+            \draw[thick, red] (5.98,0) -- (5.98,1.70);
+            \draw[thick, red] (6.08,0) -- (6.08,1.70);
+            \node[font=\footnotesize\bfseries] at (0.72, 1.98) {$x$};
+            \node[font=\footnotesize\bfseries] at (0.72, 1.42) {$f'(x)$};
+            \node[font=\footnotesize\bfseries, blue] at (0.72, 0.58) {$f(x)$};
+            \node[font=\footnotesize] at (1.98, 1.98) {$-\infty$};
+            \node[font=\footnotesize\bfseries] at (3.95, 1.98) {$-\alpha$};
+            \node[font=\footnotesize\bfseries, red] at (6.03, 1.98) {$0$};
+            \node[font=\footnotesize\bfseries] at (8.10, 1.98) {$\alpha$};
+            \node[font=\footnotesize] at (10.05, 1.98) {$+\infty$};
+            \node[font=\footnotesize\bfseries, teal] at (2.95, 1.42) {$+$};
+            \node[font=\footnotesize\bfseries] at (3.95, 1.42) {$0$};
+            \node[font=\footnotesize\bfseries, red] at (4.98, 1.42) {$-$};
+            \node[font=\footnotesize\bfseries, red] at (7.08, 1.42) {$-$};
+            \node[font=\footnotesize\bfseries] at (8.10, 1.42) {$0$};
+            \node[font=\footnotesize\bfseries, teal] at (9.10, 1.42) {$+$};
+            \node[font=\tiny] (k1) at (1.98, 0.24) {$-\infty$};
+            \node[font=\tiny\bfseries, blue] (k2) at (3.95, 0.94) {$-4\alpha-3$};
+            \node[font=\tiny] (k3) at (5.58, 0.24) {$-\infty$};
+            \node[font=\tiny] (k4) at (6.48, 0.94) {$+\infty$};
+            \node[font=\tiny\bfseries, blue] (k5) at (8.10, 0.24) {$4\alpha+3$};
+            \node[font=\tiny] (k6) at (10.05, 0.94) {$+\infty$};
+            \draw[->, thick, blue] (k1) -- (k2);
+            \draw[->, thick, blue] (k2) -- (k3);
+            \draw[->, thick, blue] (k4) -- (k5);
+            \draw[->, thick, blue] (k5) -- (k6);
+        \end{tikzpicture}
+        \end{LTR}
+        \end{center}
+        تشكيل جدول التغيّرات الصحيح مع الخطّ المزدوج عند $0$ \textbf{($0{,}35$ ن)}.
+        \item بما أنّ $e^\alpha = 2$ نجد $f(\alpha) = 4\alpha + 1 + \dfrac{2}{2 - 1} = 4\alpha + 3$. ومن $0{,}69 < \alpha < 0{,}70$ نستنتج $5{,}76 < f(\alpha) < 5{,}80$ ($\approx 5{,}77$) \textbf{($0{,}40$ ن)}.
+    \end{enumerate}
+
+    \item \textbf{نفي المماس الموازي والمشتقة الثانية ($0{,}75$ ن):}
+    شرط التوازي مع $(\Delta_1)$ هو $f'(x) = 4 \iff -\dfrac{2e^x}{(e^x - 1)^2} = 0$، مستحيل لأنّ $2e^x > 0$ دوماً؛ إذن لا يوجد أيّ مماسّ يوازي $(\Delta_1)$ \textbf{($0{,}35$ ن)}.\\
+    لكلّ $x \in \mathbb{R}^*$: $f''(x) = -2\dfrac{e^x(e^x - 1)^2 - 2e^{2x}(e^x - 1)}{(e^x - 1)^4} = \dfrac{2e^x(e^x + 1)}{(e^x - 1)^3}$. لا تنعدم $f''$ أبداً على $\mathbb{R}^*$ (موجبة على $]0\,;+\infty[$ وسالبة على $]-\infty\,;0[$)؛ إذن لا يقبل $(C_f)$ أيّ نقطة انعطاف \textbf{($0{,}40$ ن)}.
+
+    \item \textbf{الإنشاء البياني ($1{,}00$ ن):}
+    \begin{center}
+    \begin{LTR}
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=10.8cm, height=5.8cm,
+        axis lines=middle,
+        axis line style={->, thick, black},
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-2.7, xmax=2.7, ymin=-12.2, ymax=12.2,
+        xtick={-2,-1,1,2},
+        ytick={-10,-6,-2,2,6,10},
+        grid=both,
+        grid style={gray!30, thin},
+        tick label style={font=\scriptsize}
+    ]
+        \addplot[orange, thick, dashed, domain=-2.5:2.5, samples=2] {4*x + 1};
+        \addplot[orange, thick, dashed, domain=-2.5:2.5, samples=2] {4*x - 1};
+        \addplot[blue, very thick, domain=0.21:2.45, samples=85] {4*x + 1 + 2/(exp(x) - 1)};
+        \addplot[blue, very thick, domain=-2.45:-0.21, samples=85] {4*x + 1 + 2/(exp(x) - 1)};
+        \draw[red, very thick] (axis cs:0.25,5.77) -- (axis cs:1.20,5.77);
+        \draw[red, very thick] (axis cs:-1.20,-5.77) -- (axis cs:-0.25,-5.77);
+        \filldraw[red] (axis cs:0.693,5.77) circle (1.9pt);
+        \filldraw[red] (axis cs:-0.693,-5.77) circle (1.9pt);
+        \node[orange, font=\scriptsize\bfseries] at (axis cs:2.15, 7.2) {$(\Delta_1)$};
+        \node[orange, font=\scriptsize\bfseries] at (axis cs:-2.15, -7.2) {$(\Delta_2)$};
+        \node[blue, font=\scriptsize\bfseries] at (axis cs:0.75, 10.6) {$(C_f)$};
+    \end{axis}
+    \end{tikzpicture}
+    \end{LTR}
+    \end{center}
+
+    \item \textbf{المناقشتان البيانيتان ($1{,}00$ ن):}
+    \begin{enumerate}
+        \item لـ $f(x) = m$: إذا $m \in ]-4\alpha - 3\,;4\alpha + 3[$: لا حلول؛ إذا $m \in \{-4\alpha - 3\,;4\alpha + 3\}$: حلّ وحيد ($-\alpha$ أو $\alpha$)؛ إذا $m > 4\alpha + 3$: حلّان موجبان متمايزان؛ وإذا $m < -4\alpha - 3$: حلّان سالبان متمايزان \textbf{($0{,}50$ ن)}.
+        \item لـ $f(x) = 4x + m$: تقاطع مع المستقيم $(D_m): y = 4x + m$ الموازي لـ $(\Delta_1)$ و$(\Delta_2)$:
+        إذا $m \in [-1\,;1]$: لا يوجد أيّ حلّ؛ إذا $m > 1$: حلّ وحيد موجب تماماً؛ وإذا $m < -1$: حلّ وحيد سالب تماماً \textbf{($0{,}50$ ن)}.
+    \end{enumerate}
+
+    \item \textbf{الدالّة $h(x) = f(|x|)$ ($0{,}75$ ن):}
+    $\mathcal{D}_h = \mathbb{R}^*$ متناظرة بالنسبة إلى $0$ و$h(-x) = f(|-x|) = h(x)$، فهي زوجيّة \textbf{($0{,}25$ ن)}.\\
+    يُستنتج $(C_h)$ بالاحتفاظ بفرع $(C_f)$ على $]0\,;+\infty[$ ثمّ إتمامه على $]-\infty\,;0[$ بالتناظر بالنسبة إلى محور التراتيب $(Oy)$ \textbf{($0{,}25$ ن)}.\\
+    من أجل كلّ $m > 4\alpha + 3$، تقبل $f(x) = m$ حلّين موجبين متمايزين $x_1 < x_2$، ومنه $h(x) = m \iff |x| \in \{x_1\,;x_2\}$، أي بالضبط \textbf{أربعة حلول متمايزة} هي $-x_2$ و$-x_1$ و$x_1$ و$x_2$ \textbf{($0{,}25$ ن)}.
+\end{enumerate}
+\textbf{مفتاح الفكرة:} إظهار الصيغة المكافئة $4x - 1 + \frac{2e^x}{e^x - 1}$ يختصر الفردية والمقارب المائل الثاني معاً؛ ووجود $(C_f)$ بالكامل خارج شريط المقاربين يجعل مناقشة $f(x) = 4x + m$ فورية وحاسمة عند $m = \pm 1$.\\
+\textbf{الفخّ المقصود:} نسيان الخطّ المزدوج عند $0$ في جدول التغيّرات، أو إهمال شمول الحدّين $-1$ و$1$ ضمن مجال عدم وجود حلول للمعادلة $f(x) = 4x + m$ (لأنّهما مقاربان لا يُقطعان).\\
+\textbf{طريقٌ ثانٍ (لمناقشة $f(x) = 4x + m$ جبرياً):} المعادلة تكافئ $\dfrac{2}{e^x - 1} = m - 1 \iff e^x = \dfrac{m + 1}{m - 1}$ ($m \neq 1$). يوجد حلّ وحيد في $\mathbb{R}^*$ إذا وفقط إذا كان $\dfrac{m + 1}{m - 1} > 0$ (وهو لا يساوي $1$ أبداً)، أي $m \in ]-\infty\,;-1[\cup]1\,;+\infty[$!
+\end{solution}
+\end{exercice}
+
+\end{document}

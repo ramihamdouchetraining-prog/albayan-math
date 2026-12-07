@@ -1,0 +1,98 @@
+% مكتبة البيان للمواضيع — بحث — صرّف بـ XeLaTeX
+\documentclass[livret]{bayan-exam}
+\theme[C9A227]{1B5E20}
+
+\etablissement{ثانوية ....................................}
+\enseignant{إعداد: .............................}
+\anneescolaire{2026/2025}
+\niveau{السنة الثانية ثانوي — كل الشعب}
+\axe{بحث في تاريخ المعادلات من الدرجة الثانية وطريقة الإتمام الهندسي}
+\titre{الخوارزمي وكتاب الجبر والمقابلة}
+
+% إتمام المربع للخوارزمي: \itmam{x}{b/4}
+\newcommand\itmam[2]{%
+  \fill[bxmain!35] (0,0) rectangle (#1,#1);
+  \foreach \r in {0,90,180,270}{\begin{scope}[rotate around={\r:(#1/2,#1/2)}]
+    \fill[bxaccent!45] (0,#1) rectangle (#1,#1+#2); \draw (0,#1) rectangle (#1,#1+#2);
+    \draw[dashed,fill=gray!8] (#1,#1) rectangle (#1+#2,#1+#2);\end{scope}}
+  \draw[thick] (0,0) rectangle (#1,#1);
+  \node[font=\small] at (#1/2,#1/2){$x^2$};}
+
+\begin{document}
+\couverture[{\begin{scope}[shift={(-2,-1.8)},scale=0.48]\itmam{3}{2.5}\end{scope}}]
+
+\sommaire
+
+\partie{من هو الخوارزمي؟}
+محمد بن موسى الخوارزمي (حوالي 780 – 850م)، عالم رياضيات وفلك عمل في «بيت الحكمة» ببغداد زمن الخليفة المأمون.
+ألّف حوالي سنة 820م \textbf{«الكتاب المختصر في حساب الجبر والمقابلة»}، أول كتاب يعالج المعادلات بطريقة منهجية.
+\begin{remarque}
+من عنوان كتابه جاءت كلمة \textit{algebra} (الجبر)، ومن اسمه جاءت كلمة \textit{algorithm} (خوارزمية).
+\end{remarque}
+\begin{definition}[الجبر والمقابلة]
+\textbf{الجبر}: نقل حد مطروح إلى الطرف الآخر ليصبح موجباً. \textbf{المقابلة}: حذف الحدود المتشابهة من الطرفين.
+\end{definition}
+
+\partie{المعادلات الست}
+لم يكن الخوارزمي يستعمل الرموز ولا الأعداد السالبة؛ كان يسمي المجهول «جذراً» ومربعه «مالاً»، فصنّف المعادلات إلى ستة أنواع:
+\begin{center}\renewcommand\arraystretch{1.4}
+\begin{tabular}{|c|l|c|}\hline
+\rowcolor{bxmain!12} & بلغة الخوارزمي & بلغتنا ($a,b,c>0$)\\\hline
+1 & أموال تعدل جذوراً & $ax^2=bx$\\\hline
+2 & أموال تعدل عدداً & $ax^2=c$\\\hline
+3 & جذور تعدل عدداً & $bx=c$\\\hline
+4 & أموال وجذور تعدل عدداً & $x^2+bx=c$\\\hline
+5 & أموال وعدد تعدل جذوراً & $x^2+c=bx$\\\hline
+6 & جذور وعدد تعدل أموالاً & $bx+c=x^2$\\\hline
+\end{tabular}
+\end{center}
+
+\partie{مثال الخوارزمي الشهير}
+\begin{encadre}
+«مال وعشرة أجذار يعدل تسعة وثلاثين درهماً»، أي: \quad $x^2+10x=39$.
+\end{encadre}
+\cotecote{0.52}{%
+\begin{methode}[الإتمام الهندسي]
+\begin{enumerate}[nosep,leftmargin=*]
+  \item نرسم مربعاً ضلعه $x$ (مساحته $x^2$).
+  \item نوزّع $10x$ على أربعة مستطيلات بُعداها $x$ و $\frac{10}4=2{,}5$ نلصقها بأضلاعه.
+  \item المساحة الملوّنة كلها $x^2+10x=39$.
+  \item نُتمّ الشكل بأربعة مربعات صغيرة ضلعها $2{,}5$: مساحتها معاً $4\times6{,}25=25$.
+  \item المربع الكبير: ضلعه $x+5$ ومساحته $39+25=64$.
+\end{enumerate}
+\end{methode}
+إذن $x+5=8$، أي $x=3$.}{%
+\begin{LTR}\begin{tikzpicture}[scale=0.62]
+  \itmam{3}{2.5}
+  \draw[{Stealth}-{Stealth}] (-2.5,-3.2)--(5.5,-3.2) node[midway,below,font=\scriptsize]{$x+5$};
+  \node[font=\scriptsize] at (1.5,4.25){$2{,}5x$};
+  \node[font=\tiny] at (4.25,4.25){$6{,}25$};
+\end{tikzpicture}\end{LTR}}
+
+\partie{من الهندسة إلى الدستور}
+بلغتنا الحديثة، إتمام المربع هو:
+\begin{theoreme}
+$x^2+bx=c\iff\left(x+\dfrac b2\right)^2=c+\dfrac{b^2}{4}$،
+ومن أجل $a\neq0$: \ $ax^2+bx+c=a\left[\left(x+\dfrac{b}{2a}\right)^2-\dfrac{b^2-4ac}{4a^2}\right]$.
+\end{theoreme}
+وهنا يظهر المميّز $\Delta=b^2-4ac$ الذي ندرسه في السنة الثانية ثانوي: الخوارزمي حلّ هندسياً ما نحلّه اليوم بالدستور.
+\begin{exemple}
+$x^2+10x-39=0$: \ $\Delta=100+156=256$ ، $x=\dfrac{-10\pm16}{2}$: \ $x=3$ أو $x=-13$.
+الحل السالب $-13$ لم يكن مقبولاً عند الخوارزمي، لأن الطول لا يكون سالباً.
+\end{exemple}
+
+\partie{أنشطة مقترحة للتلميذ}
+\begin{questions}
+  \item حلّ هندسياً بطريقة الخوارزمي: $x^2+6x=16$، ثم تحقق بالمميّز.
+  \item في النوع 5 يجد الخوارزمي أحياناً حلين: حلّ $x^2+21=10x$.
+  \item ابحث عن معنى «الجبر» في اللغة العربية خارج الرياضيات (جبر العظام).
+  \item اكتب خوارزمية (بلغة طبيعية ثم بايثون) تحل $x^2+bx=c$ بطريقة إتمام المربع.
+\end{questions}
+
+\begin{references}
+  \item محمد بن موسى الخوارزمي، «الكتاب المختصر في حساب الجبر والمقابلة»، بغداد، حوالي 820م.
+  \item \LR{R. Rashed, \textit{Al-Khwārizmī: The Beginnings of Algebra}, Saqi Books, 2009.}
+\end{references}
+
+\finsujet
+\end{document}

@@ -1,0 +1,123 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[classique]{bayan-exam}
+\theme[EF6C00]{0B2545}
+
+\etablissement{..............................}
+\enseignant{أستاذ المادة}
+\anneescolaire{2027/2026}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعتان}
+\titre{اختبار الفصل الأول في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\partie{الجزء الأول (12 نقطة)}
+
+\begin{exercice}[3][القاسم المشترك الأكبر]
+\begin{questions}
+  \item احسب $\PGCD(1008\,;\,756)$ بالطريقة التي تختارها.
+  \item اختزل الكسر $\dfrac{756}{1008}$ إلى كسر غير قابل للاختزال.
+\end{questions}
+\begin{solution}
+  $1008=1\times756+252$ \pts{0.5} ، $756=3\times252+0$ \pts{0.5}، إذن $\PGCD(1008\,;\,756)=252$. \pts{0.5}\\
+  $\dfrac{756}{1008}=\dfrac{756\div252}{1008\div252}=\dfrac34$ \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][الجذور التربيعية]
+نعتبر: \quad $M=\sqrt{48}-3\sqrt3+\dfrac{\sqrt{108}}{2}$ \quad و \quad $N=\left(\sqrt3-1\right)\left(\sqrt3+1\right)$.
+\begin{questions}
+  \item اكتب $M$ على الشكل $a\sqrt3$، ثم احسب $N$.
+  \item بيّن أن $\left(\dfrac{M}{N}\right)^2$ عدد طبيعي.
+\end{questions}
+\begin{solution}
+  $M=4\sqrt3-3\sqrt3+\dfrac{6\sqrt3}{2}=4\sqrt3-3\sqrt3+3\sqrt3=4\sqrt3$ \pts{1}\\
+  $N=3-1=2$ \pts{0.75}\\
+  $\dfrac{M}{N}=2\sqrt3$ \pts{0.5} ومنه $\left(\dfrac{M}{N}\right)^2=4\times3=12\in\mathbb{N}$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][الحساب الحرفي]
+نعتبر العبارة: \quad $H=(x-4)^2-9$.
+\begin{questions}
+  \item انشر وبسّط $H$.
+  \item حلّل $H$ إلى جداء عاملين، ثم حلّ المعادلة $H=0$.
+\end{questions}
+\begin{solution}
+  $H=x^2-8x+16-9=x^2-8x+7$ \pts{1}\\
+  $H=(x-4)^2-3^2=(x-4-3)(x-4+3)=(x-7)(x-1)$ \pts{1}\\
+  $H=0$ يعني $x=7$ أو $x=1$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][خاصية طاليس (وضعية الفراشة)]
+\cotecote{0.62}{%
+المستقيمان $(AE)$ و $(BD)$ يتقاطعان في $C$ (الشكل غير مرسوم بأبعاده الحقيقية)، حيث:
+$CA=3$ ، $CE=4{,}5$ ، $CB=2$ ، $CD=3$ ، $AB=2{,}4$ (الوحدة: $\mathrm{cm}$).
+\begin{questions}
+  \item بيّن أن $(AB)\parallel(DE)$.
+  \item احسب الطول $DE$.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.5]
+  \coordinate (C) at (0,0); \coordinate (A) at (-3,1.2); \coordinate (B) at (-1.6,-1.5);
+  \coordinate (E) at (4.5,-1.8); \coordinate (D) at (2.4,2.25);
+  \draw[thick,bxmain] (A)--(E); \draw[thick,bxmain] (B)--(D);
+  \draw[thick,bxaccent] (A)--(B); \draw[thick,bxaccent] (D)--(E);
+  \foreach \p/\pos in {A/left,B/below,C/above,D/above,E/right} \fill[bxmain] (\p) circle (2pt) node[\pos]{$\p$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  النقط $A,C,E$ والنقط $B,C,D$ في استقامية وبنفس الترتيب، و $\dfrac{CA}{CE}=\dfrac{3}{4{,}5}=\dfrac23$ ، $\dfrac{CB}{CD}=\dfrac23$ \pts{1}\\
+  إذن حسب الخاصية العكسية لطاليس: $(AB)\parallel(DE)$. \pts{0.5}\\
+  $\dfrac{CA}{CE}=\dfrac{AB}{DE}$ أي $\dfrac23=\dfrac{2{,}4}{DE}$ \pts{0.75} ومنه $DE=\dfrac{2{,}4\times3}{2}=3{,}6\,\mathrm{cm}$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\newpage
+\partie{الجزء الثاني: الوضعية الإدماجية (8 نقاط)}
+
+\begin{exercice}[8][حقل عمي السعيد]
+\cotecote{0.6}{%
+يملك عمي السعيد حقلاً على شكل مثلث $ABC$ قائم في $A$، حيث $AB=60\,\mathrm{m}$ و $AC=80\,\mathrm{m}$.
+\begin{questions}
+  \item احسب طول الضلع $[BC]$.
+  \item احسب قيس الزاوية $\widehat{ABC}$ بالتدوير إلى الدرجة.
+  \item يريد إحاطة الحقل بسياج يثبّته على أعمدة متساوية التباعد، مع عمود في كل رأس، وبأكبر تباعد ممكن (عدد طبيعي من الأمتار). عيّن هذا التباعد ثم عدد الأعمدة اللازمة.
+  \item يريد تقسيم الحقل بسياج $[MN]$ يوازي $(BC)$، حيث $M\in[AB]$ و $AM=45\,\mathrm{m}$ و $N\in[AC]$. احسب طول $[MN]$، ثم تكلفته إذا كان ثمن المتر الواحد $350\,\mathrm{DA}$.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.055]
+  \coordinate (A) at (0,0); \coordinate (B) at (60,0); \coordinate (C) at (0,80);
+  \coordinate (M) at (45,0); \coordinate (N) at (0,20);
+  \fill[green!8] (A)--(B)--(C)--cycle;
+  \draw[thick,bxmain] (A)--(B)--(C)--cycle;
+  \draw[thick,dashed,bxaccent] (M)--(N);
+  \draw[bxmain] (5,0)--(5,5)--(0,5);
+  \node[below left] at (A){$A$}; \node[below right] at (B){$B$}; \node[above] at (C){$C$};
+  \node[below] at (M){$M$}; \node[left] at (N){$N$};
+  \node[below] at (30,-4){$60\,\mathrm{m}$}; \node[left] at (-3,50){$80\,\mathrm{m}$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  \khatwa{طول $BC$ (خاصية فيثاغورس):}
+  $BC^2=60^2+80^2=3600+6400=10000$، ومنه $BC=100\,\mathrm{m}$. \pts{2}
+  \khatwa{قيس الزاوية:}
+  $\tan\widehat{ABC}=\dfrac{AC}{AB}=\dfrac{80}{60}=\dfrac43$ \pts{1}، ومنه $\widehat{ABC}\approx 53^\circ$. \pts{1}
+  \khatwa{الأعمدة:}
+  التباعد يقسم $60$ و $80$ و $100$، وأكبره $\PGCD(60\,;\,80\,;\,100)=20\,\mathrm{m}$. \pts{1}\\
+  المحيط $60+80+100=240\,\mathrm{m}$، وعلى مسار مغلق عدد الأعمدة $=240\div20=12$ عموداً. \pts{1}
+  \khatwa{السياج $[MN]$ (خاصية طاليس في المثلث $ABC$):}
+  $\dfrac{AM}{AB}=\dfrac{MN}{BC}$ أي $MN=\dfrac{45\times100}{60}=75\,\mathrm{m}$ \pts{1}\\
+  التكلفة: $75\times350=26250\,\mathrm{DA}$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{nasiha}[في الوضعية الإدماجية]
+اقرأ النص كاملاً قبل البدء، وحدّد لكل سؤال الأداة المناسبة: فيثاغورس للأطوال في المثلث القائم، النسب المثلثية للزوايا، $\PGCD$ لأكبر تباعد أو أكبر قطعة، وطاليس للمستقيمات المتوازية.
+\end{nasiha}
+
+\finsujet
+\end{document}

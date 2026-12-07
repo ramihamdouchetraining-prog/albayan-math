@@ -1,0 +1,104 @@
+% مكتبة البيان للمواضيع — بحث — صرّف بـ XeLaTeX
+\documentclass[livret]{bayan-exam}
+\theme[F9A825]{4A148C}
+\usetikzlibrary{lindenmayersystems}
+
+\etablissement{ثانوية ....................................}
+\enseignant{إعداد: .............................}
+\anneescolaire{2026/2025}
+\niveau{السنة الثالثة ثانوي — كل الشعب}
+\axe{بحث في المتتاليات الهندسية والنهايات: أشكال طولها لانهائي ومساحتها منتهية}
+\titre{الكسوريات: ندفة كوخ ومثلث سيربنسكي}
+
+\pgfdeclarelindenmayersystem{Koch}{\rule{F -> F-F++F-F}}
+\pgfdeclarelindenmayersystem{Arrow}{\rule{F -> G-F-G}\rule{G -> F+G+F}}
+% \koch{الرتبة}{طول الخطوة}
+\newcommand\koch[2]{\draw[bxmain,fill=bxmain!12,line width=0.5pt,line join=round]
+  [l-system={Koch,axiom=F++F++F,order=#1,angle=60,step=#2}] lindenmayer system -- cycle;}
+
+\begin{document}
+\couverture[{\begin{scope}[shift={(-3,-2.2)},rotate=0]\koch{4}{0.075cm}\end{scope}}]
+
+\sommaire
+
+\partie{ما هو الكسوري؟}
+الكسوري (\textit{fractal}) شكل يتكرّر فيه نفس النمط مهما كبّرنا جزءاً منه: نقول إنه \textbf{متشابه ذاتياً}.
+نجده في الطبيعة: سواحل البحار، أوراق السرخس، القرنبيط الروماني، الصواعق وشبكات الأوعية الدموية.
+صاغ المصطلح الرياضي بونوا ماندلبروت سنة 1975.
+
+\partie{ندفة كوخ (1904)}
+\souspartie{الإنشاء}
+ننطلق من مثلث متقايس الأضلاع طول ضلعه $a$. في كل مرحلة نقسم كل قطعة إلى ثلاثة أجزاء متساوية،
+ونبني على الجزء الأوسط مثلثاً متقايس الأضلاع نحو الخارج، ثم نحذف قاعدته.
+\begin{figltr}
+\begin{tikzpicture}
+  \begin{scope}[shift={(0,0)}]\koch{0}{2.4cm}\end{scope}
+  \begin{scope}[shift={(3.4,0)}]\koch{1}{0.8cm}\end{scope}
+  \begin{scope}[shift={(6.8,0)}]\koch{2}{0.2667cm}\end{scope}
+  \begin{scope}[shift={(10.2,0)}]\koch{3}{0.0889cm}\end{scope}
+  \foreach \x/\n in {1.2/0,4.6/1,8/2,11.4/3}\node[font=\small] at (\x,-1.9){$n=\n$};
+\end{tikzpicture}
+\end{figltr}
+
+\souspartie{المحيط يؤول إلى ما لا نهاية}
+في المرحلة $n$: عدد الأضلاع $c_n=3\times4^n$ وطول كل ضلع $\ell_n=\dfrac{a}{3^n}$، إذن المحيط:
+\begin{propriete}[المحيط]
+$P_n=c_n\times\ell_n=3a\left(\dfrac43\right)^n$: متتالية هندسية أساسها $\dfrac43>1$، ومنه $\lim\limits_{n\to+\infty}P_n=+\infty$.
+\end{propriete}
+
+\souspartie{المساحة تبقى منتهية}
+نسمي $A_0=\dfrac{\sqrt3}{4}a^2$ مساحة المثلث الأولي. عند الانتقال من المرحلة $n$ إلى $n+1$
+نضيف $c_n=3\times4^n$ مثلثاً صغيراً، مساحة كل منها $\dfrac{A_0}{9^{n+1}}$.
+\begin{theoreme}[مساحة الندفة]
+$A_n=A_0+\displaystyle\sum_{k=0}^{n-1}\frac{3\times4^k}{9^{k+1}}A_0=A_0\left[1+\frac35\left(1-\left(\frac49\right)^n\right)\right]$
+\quad ومنه \quad $\lim\limits_{n\to+\infty}A_n=\dfrac85A_0$.
+\end{theoreme}
+\begin{methode}[الحساب]
+$\displaystyle\sum_{k=0}^{n-1}\frac{3\times4^k}{9^{k+1}}=\frac13\sum_{k=0}^{n-1}\left(\frac49\right)^k=\frac13\times\frac{1-\left(\frac49\right)^n}{1-\frac49}=\frac35\left(1-\left(\frac49\right)^n\right)$
+\end{methode}
+\begin{remarque}
+شكل محيطه لانهائي يحيط بمساحة منتهية: هذه هي المفارقة التي أدهشت رياضيي بداية القرن العشرين.
+\end{remarque}
+
+\partie{مثلث سيربنسكي (1915)}
+\cotecote{0.52}{%
+نقسم مثلثاً متقايس الأضلاع إلى أربعة مثلثات بمنتصفات أضلاعه، ونحذف المثلث الأوسط، ثم نكرر العملية على كل مثلث متبقٍّ.\par\smallskip
+بعد $n$ مرحلة يبقى $3^n$ مثلثاً، والمساحة المتبقية:
+\begin{propriete}
+$S_n=A_0\left(\dfrac34\right)^n\xrightarrow[n\to+\infty]{}0$
+\end{propriete}
+الشكل المقابل منحنى «رأس السهم» لسيربنسكي، مرسوم بنظام لِندنماير من الرتبة $7$، وهو يقترب من المثلث نفسه.}{%
+\begin{LTR}\begin{tikzpicture}
+  \draw[bxaccent!80!black,line width=0.35pt]
+    [l-system={Arrow,axiom=F,order=7,angle=60,step=0.045cm}] lindenmayer system;
+\end{tikzpicture}\end{LTR}}
+
+\partie{البعد الكسوري}
+إذا تكوّن شكل من $N$ نسخة مصغّرة منه بنسبة $\frac1s$، نسمي \textbf{بعده} العدد $D$ حيث $N=s^D$، أي $D=\dfrac{\ln N}{\ln s}$.
+\begin{center}\renewcommand\arraystretch{1.5}
+\begin{tabular}{|l|c|c|c|}\hline
+\rowcolor{bxmain!12}الشكل & $N$ & $s$ & $D$\\\hline
+قطعة مستقيمة & $3$ & $3$ & $1$\\\hline
+مربع & $9$ & $3$ & $2$\\\hline
+منحنى كوخ & $4$ & $3$ & $\frac{\ln4}{\ln3}\approx1{,}262$\\\hline
+مثلث سيربنسكي & $3$ & $2$ & $\frac{\ln3}{\ln2}\approx1{,}585$\\\hline
+\end{tabular}
+\end{center}
+بعد منحنى كوخ بين $1$ و $2$: هو «أكثر من خط وأقل من سطح».
+
+\partie{أنشطة مقترحة للتلميذ}
+\begin{questions}
+  \item من أجل $a=9\,\mathrm{cm}$، احسب $P_1$ ، $P_2$ ، $P_3$. ابتداءً من أي مرحلة يتجاوز المحيط $1\,\mathrm{km}$؟
+  \item احسب $A_1$ و $A_2$ وتحقق من الدستور العام.
+  \item كم مثلثاً يبقى في مثلث سيربنسكي بعد $10$ مراحل؟ وما نسبة المساحة المتبقية؟
+  \item ارسم بالمسطرة المرحلة الثانية من «سجادة سيربنسكي» (مربع يُقسم إلى $9$ ويُحذف الأوسط)، واحسب بعدها $\frac{\ln8}{\ln3}$.
+\end{questions}
+
+\begin{references}
+  \item \LR{H. von Koch, "Sur une courbe continue sans tangente…", \textit{Arkiv för Matematik}, 1904.}
+  \item \LR{B. Mandelbrot, \textit{The Fractal Geometry of Nature}, Freeman, 1982.}
+  \item توثيق مكتبة \LR{lindenmayersystems} في دليل \LR{TikZ \& PGF}.
+\end{references}
+
+\finsujet
+\end{document}

@@ -1,0 +1,572 @@
+\documentclass[11pt,a4paper]{article}
+
+\providecommand\UseMathForPositioningText{}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\setotherlanguage{english}
+\setmainfont{Amiri}
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.0]{Amiri}
+
+\usepackage[a4paper,top=1.25cm,bottom=1.25cm,left=1.5cm,right=1.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{enumitem}
+
+\definecolor{routeink}{HTML}{243B46}
+\definecolor{routepaper}{HTML}{EEF1EF}
+\definecolor{routeaccent}{HTML}{D9B980}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlist[enumerate]{label=\arabic*.,topsep=2pt,itemsep=2pt,parsep=0pt}
+
+% عناصر الإخراج خارج مناطق استخراج التمارين.
+\newcommand{\Station}[2]{%
+  \par\medskip
+  \noindent
+  \colorbox{routeink}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \color{white}\bfseries #1 \hfill #2%
+    }%
+  }%
+  \par\smallskip
+}
+
+\newcommand{\Correction}[1]{%
+  \par\medskip
+  \noindent
+  \fcolorbox{routeink}{routepaper}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \bfseries تصحيح #1 وتوزيع النقاط%
+    }%
+  }%
+  \par\smallskip
+}
+
+\begin{document}
+
+% الترويسة مرسومة داخل صندوق عادي، من دون طبقة عائمة.
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[routeink] (0,0) rectangle (18,2.85);
+
+  % بوصلة الرحلة.
+  \draw[white,line width=0.7pt] (1.05,1.72) circle (0.63);
+  \draw[white,line width=0.5pt] (1.05,1.00) -- (1.05,2.44);
+  \draw[white,line width=0.5pt] (0.33,1.72) -- (1.77,1.72);
+  \fill[white] (1.05,2.27) -- (0.91,1.72) -- (1.05,1.84) -- cycle;
+  \draw[white] (1.05,1.17) -- (1.19,1.72) -- (1.05,1.84) -- cycle;
+
+  \node[anchor=east,text=white,font=\large\bfseries]
+    at (17.55,2.33) {\RL{اختبار الفصل الأول | سجلّ الرحلة}};
+  \node[anchor=east,text=white]
+    at (17.55,1.79)
+    {\RL{السنة الثالثة ثانوي ـ شعبة الرياضيات ـ المدة: ساعتان}};
+  \node[anchor=east,text=white]
+    at (17.55,1.25) {\RL{الاسم واللقب:}};
+  \draw[white,line width=0.5pt] (8.15,1.12) -- (13.35,1.12);
+
+  % خريطة التقدم: كل دائرة تقابل محطة من الموضوع.
+  \draw[white,dashed,line width=0.7pt] (2.35,0.49) -- (7.70,0.49);
+  \foreach \x/\lab in {2.7/1,4.95/2,7.2/3}{
+    \fill[routeink] (\x,0.49) circle (0.19);
+    \draw[white,line width=0.7pt] (\x,0.49) circle (0.19);
+    \node[text=white] at (\x,0.49) {\(\lab\)};
+  }
+  \node[anchor=east,text=white]
+    at (17.55,0.49) {\RL{ثلاث محطات ـ المجموع: \(20\) نقطة}};
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\textbf{دليل الرحلة:}
+\textbf{[أ]} أساس،
+\textbf{[ج]} تعميق،
+\textbf{[ت]} تفكير.
+تُبرَّر الإجابات، ويمكن استعمال النتائج المصرّح بها عند الحاجة.
+الأعداد بين قوسين هي نقاط الأسئلة.
+
+\Station{المحطة 1 | قراءة الممر}{\(5\) نقاط}
+
+%%EXO points=05 title="الممر المتذبذب" idea="إعادة بناء حاجزين من الرسم وكشف استدلال خاطئ عن التذبذب"
+على المجال \(]0\,;+\infty[\) نعرّف
+\[
+  H(x)=1+x\sin\!\left(\frac1x\right).
+\]
+في الرسم، يمثل الخط المتصل دالة تآلفية \(p\)، ويمثل الخط
+المنقّط دالة تآلفية \(q\). أما الخط المتقطع فيمثل جزءاً من
+منحنى \(H\)، مرسوماً فقط عندما \(0{,}06\leq x\leq\dfrac12\).
+النقط المعلَّمة على المستقيمين دقيقة.
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % محاور الرسم: x مضروب في 7 وy مضروب في 2.4.
+  \draw[gray!25] (0,1.2) -- (3.5,1.2);
+  \draw[gray!25] (0,2.4) -- (3.5,2.4);
+  \draw[gray!25] (0,3.6) -- (3.5,3.6);
+  \draw[gray!25] (3.5,0) -- (3.5,3.6);
+
+  \draw[->,black,line width=0.6pt] (0,0) -- (3.88,0)
+    node[right] {\(x\)};
+  \draw[->,black,line width=0.6pt] (0,0) -- (0,4.00)
+    node[above] {\(y\)};
+
+  \draw (-0.05,1.2) -- (0.05,1.2);
+  \node[left] at (-0.06,1.2) {\(\frac12\)};
+  \draw (-0.05,2.4) -- (0.05,2.4);
+  \node[left] at (-0.06,2.4) {\(1\)};
+  \draw (-0.05,3.6) -- (0.05,3.6);
+  \node[left] at (-0.06,3.6) {\(\frac32\)};
+  \draw (3.5,-0.05) -- (3.5,0.05);
+  \node[below] at (3.5,-0.07) {\(\frac12\)};
+  \node[below left] at (0,0) {\(0\)};
+
+  \draw[black,line width=0.9pt] (0,2.4) -- (3.5,3.6);
+  \draw[black,line width=0.9pt,dotted] (0,2.4) -- (3.5,1.2);
+  \draw[black,line width=0.8pt,dashed,domain=0.06:0.5,samples=500]
+    plot ({7*\x},{2.4*(1+\x*sin(deg(1/\x)))});
+
+  \fill[black] (0,2.4) circle (1.4pt);
+  \fill[black] (3.5,3.6) circle (1.4pt);
+  \fill[black] (3.5,1.2) circle (1.4pt);
+
+  % مفتاح الأنماط بعيد عن المنحنيات والمحاور.
+  \draw[black,line width=0.9pt] (4.65,3.05) -- (5.55,3.05);
+  \node[anchor=west] at (5.72,3.05) {\(p\)};
+  \draw[black,line width=0.9pt,dotted] (4.65,2.35) -- (5.55,2.35);
+  \node[anchor=west] at (5.72,2.35) {\(q\)};
+  \draw[black,line width=0.8pt,dashed] (4.65,1.65) -- (5.55,1.65);
+  \node[anchor=west] at (5.72,1.65) {\(H\)};
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{enumerate}
+  \item \textbf{[أ]} باستعمال الرسم، استخرج عبارتي \(p(x)\)
+  و\(q(x)\). \hfill \((1)\)
+
+  \item \textbf{[أ]} أثبت أن \(q(x)\leq H(x)\leq p(x)\)
+  لكل \(x>0\). \hfill \((1)\)
+
+  \item \textbf{[أ]} استنتج نهاية \(H\) عند \(0\) من اليمين.
+  \hfill \((0{,}5)\)
+
+  \item \textbf{[ت]} كتب تلميذ: «بما أن \(H(x)\) تقترب من
+  \(1\)، فإن \(\sin(1/x)\) تقترب من \(0\)». حدّد الخلل،
+  وأثبت أن الدالة \(x\mapsto\sin(1/x)\) لا تملك نهاية
+  عند \(0\) من اليمين. \hfill \((1{,}5)\)
+
+  \item \textbf{[ج]} ابنِ دالة \(R\) على \(]0\,;+\infty[\)،
+  مختلفة عن \(H\) وعن الحاجزين، وتحقق
+  \(q(x)\leq R(x)\leq p(x)\) لكل \(x>0\).
+  \hfill \((0{,}5)\)
+
+  \item \textbf{[أ]} احسب، بالتعليل، نهاية \(H(1/t)\)
+  عندما \(t\to+\infty\). \hfill \((0{,}5)\)
+\end{enumerate}
+%%ENDEXO
+
+\ifdefined\BayanSol
+\Correction{المحطة الأولى}
+%%SOL
+\begin{enumerate}
+  \item يمر المستقيمان بالنقطة \((0;1)\). عند \(x=\frac12\)
+  نقرأ \(\frac32\) على \(p\) و\(\frac12\) على \(q\).
+  لذلك معاملا توجيههما هما \(1\) و\(-1\) على الترتيب، ومنه
+  \[
+    p(x)=1+x,\qquad q(x)=1-x.
+  \]
+  \hfill \((1)\)
+
+  \item لأن \(-1\leq\sin(1/x)\leq1\) و\(x>0\)، نحصل بعد
+  الضرب في \(x\) وإضافة \(1\) على
+  \(1-x\leq H(x)\leq1+x\).
+  \hfill \((1)\)
+
+  \item نهايتا الحاجزين عند \(0\) من اليمين تساويان \(1\).
+  إذن مبرهنة الحصر تعطي
+  \[
+    \lim_{x\to0^+}H(x)=1.
+  \]
+  \hfill \((0{,}5)\)
+
+  \item الخلل هو القسمة على كمية تؤول إلى الصفر دون مبرر:
+  من \(x\sin(1/x)\to0\) لا يلزم أن \(\sin(1/x)\to0\).
+
+  لإثبات عدم وجود نهاية، نختار \(k\) طبيعياً كبيراً ونضع
+  \[
+    x_k=\frac1{\frac{\pi}{2}+2k\pi},
+    \qquad
+    z_k=\frac1{\frac{3\pi}{2}+2k\pi}.
+  \]
+  يمكن جعل العددين أصغر من أي عدد موجب مفروض، بينما
+  \[
+    \sin(1/x_k)=1,\qquad \sin(1/z_k)=-1.
+  \]
+  لذا لا يمكن أن تقترب الدالة من قيمة واحدة عند \(0\)
+  من اليمين. \hfill \((1{,}5)\)
+
+  \item مثلاً \(R(x)=1\). فهي بين \(1-x\) و\(1+x\) لكل
+  \(x>0\)، وليست أياً من الحاجزين. كما أنها تختلف عن \(H\)
+  عند \(x=\dfrac{2}{5\pi}\)، حيث \(H(x)=1+x\).
+  \hfill \((0{,}5)\)
+
+  \item عندما \(t\to+\infty\)، فإن \(1/t\to0^+\).
+  بتركيب النهايات ونتيجة السؤال الثالث:
+  \[
+    \lim_{t\to+\infty}H(1/t)=1.
+  \]
+  \hfill \((0{,}5)\)
+\end{enumerate}
+
+\textbf{الفخ المقصود:} تقارب حاصل ضرب إلى الصفر لا يفرض
+تقارب كل عامل فيه.
+
+\textbf{طريق ثانٍ:} في السؤال السادس يمكن استعمال الحصر
+\(1-\frac1t\leq H(1/t)\leq1+\frac1t\) عندما \(t>0\).
+%%ENDSOL
+\fi
+
+\ifdefined\BayanSol
+\else
+  \vfill
+\fi
+
+\Station{المحطة 2 | تسريع الاقتراب}{\(6\) نقاط}
+
+%%EXO points=06 title="أداة العبور" idea="بناء تقديرات أسية بدراسة دوال واستعمالها في نهاية مركبة"
+نستعمل الدالة \(H\) المعرفة في المحطة الأولى. عند الحاجة
+يمكن استعمال
+\[
+  |H(x)-1|\leq x \qquad (x>0).
+\]
+
+\begin{enumerate}
+  \item \textbf{[أ]} ادرس تغيرات
+  \(g(t)=\mathrm e^t-1-t\) على \(\mathbb{R}\)،
+  واستنتج إشارة \(g(t)\). \hfill \((1)\)
+
+  \item \textbf{[أ]} استنتج، لكل \(t\geq0\)، مقارنة
+  \(\mathrm e^{-t}\) مع \(1-t\)، ثم مع \(\dfrac1{1+t}\).
+  \hfill \((1)\)
+
+  \item \textbf{[أ]} بدراسة مشتقة دالة مناسبة، أثبت أنه
+  لكل \(t\geq0\):
+  \[
+    \mathrm e^t\geq1+t+\frac{t^2}{2}.
+  \]
+  \hfill \((1)\)
+
+  \item \textbf{[ج]} استنتج أنه لكل \(s>0\):
+  \[
+    0<\mathrm e^{-1/s}\leq2s^2.
+  \]
+  \hfill \((1)\)
+
+  \item \textbf{[ج]} احسب نهاية
+  \(\dfrac{\mathrm e^{-1/s}}{s}\) عندما \(s\to0^+\).
+  \hfill \((1)\)
+
+  \item \textbf{[ج]} احسب نهاية
+  \(H\!\left(\mathrm e^{-1/s}\right)\) عندما \(s\to0^+\)،
+  مع بيان أداة الاستدلال. \hfill \((1)\)
+\end{enumerate}
+%%ENDEXO
+
+\ifdefined\BayanSol
+\Correction{المحطة الثانية}
+%%SOL
+\begin{enumerate}
+  \item لدينا \(g'(t)=\mathrm e^t-1\). إذن \(g\) متناقصة
+  على \(]-\infty\,;0]\) ومتزايدة على \([0\,;+\infty[\).
+  قيمتها الصغرى هي \(g(0)=0\)، وبالتالي
+  \[
+    \mathrm e^t\geq1+t\qquad(t\in\mathbb{R}),
+  \]
+  والمساواة لا تتحقق إلا عند \(t=0\). \hfill \((1)\)
+
+  \item بتعويض \(t\) بـ\(-t\) نحصل على
+  \(\mathrm e^{-t}\geq1-t\). وباستعمال
+  \(\mathrm e^t\geq1+t>0\) وأخذ المقلوب:
+  \[
+    \mathrm e^{-t}\leq\frac1{1+t}.
+  \]
+  \hfill \((1)\)
+
+  \item نضع
+  \(h(t)=\mathrm e^t-1-t-\dfrac{t^2}{2}\).
+  لكل \(t\geq0\)، لدينا \(h'(t)=g(t)\geq0\).
+  بما أن \(h(0)=0\)، فإن \(h(t)\geq0\)، وهي المتباينة المطلوبة.
+  \hfill \((1)\)
+
+  \item نعوض \(t=1/s\) في المتباينة السابقة، فنحصل على
+  \[
+    \mathrm e^{1/s}\geq\frac1{2s^2}>0.
+  \]
+  بأخذ المقلوب ينتج
+  \(0<\mathrm e^{-1/s}\leq2s^2\).
+  \hfill \((1)\)
+
+  \item بقسمة المتباينة على \(s>0\):
+  \[
+    0<\frac{\mathrm e^{-1/s}}s\leq2s.
+  \]
+  وبالحصر النهاية هي \(0\). \hfill \((1)\)
+
+  \item من السؤال الرابع و\(s\to0^+\) نحصل على
+  \(\mathrm e^{-1/s}\to0^+\). وبتركيب النهايات مع نتيجة
+  المحطة الأولى:
+  \[
+    \lim_{s\to0^+}H\!\left(\mathrm e^{-1/s}\right)=1.
+  \]
+  \hfill \((1)\)
+\end{enumerate}
+
+\textbf{الفخ المقصود:} لا يجوز أخذ مقلوب متباينة قبل التحقق
+من أن طرفيها موجبان.
+
+\textbf{طريق ثانٍ:} في السؤال السادس،
+\[
+  \left|H\!\left(\mathrm e^{-1/s}\right)-1\right|
+  \leq\mathrm e^{-1/s}\leq2s^2,
+\]
+ومن ثم تكفي مبرهنة الحصر.
+%%ENDSOL
+\fi
+
+% الفاصل موجود في نسخة الموضوع فقط.
+\ifdefined\BayanSol
+\else
+  \vfill
+  \clearpage
+
+  \noindent
+  \fcolorbox{routeink}{routepaper}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \textbf{سجلّ الرحلة | الصفحة الثانية}
+      \hfill السنة الثالثة ثانوي ـ شعبة الرياضيات%
+    }%
+  }
+  \par\medskip
+
+  % مسار العمل في المحطة الأخيرة.
+  \begin{center}
+  \begin{LTR}
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \draw[routeink,line width=0.9pt] (0.45,0.48) -- (16.9,0.48);
+    \foreach \x in {1.1,6.1,11.1,16.1}{
+      \fill[white] (\x,0.48) circle (0.18);
+      \draw[routeink,line width=1pt] (\x,0.48) circle (0.18);
+    }
+    \node[anchor=north] at (1.1,0.19) {\RL{وجود}};
+    \node[anchor=north] at (6.1,0.19) {\RL{حصر}};
+    \node[anchor=north] at (11.1,0.19) {\RL{تركيب}};
+    \node[anchor=north] at (16.1,0.19) {\RL{عودة}};
+  \end{tikzpicture}
+  \end{LTR}
+  \end{center}
+
+  \setlist[enumerate]{label=\arabic*.,topsep=5pt,itemsep=7pt,parsep=0pt}
+\fi
+
+\Station{المحطة 3 | العودة إلى نقطة البداية}{\(9\) نقاط}
+
+%%EXO points=09 title="جذر ثم عودة" idea="تنصيف جذر وتركيب يحوّل تذبذباً إلى تماس أفقي مع بقاء التقاطعات"
+نعتبر الدالة \(P\) المعرفة على \(\mathbb{R}\) بـ
+\[
+  P(x)=x^3+x-1.
+\]
+
+\begin{enumerate}
+  \item \textbf{[أ]} أثبت أن المعادلة \(P(x)=0\) تقبل حلاً
+  وحيداً في \(\mathbb{R}\)، وأن هذا الحل ينتمي إلى \(]0\,;1[\).
+  نرمز إليه بـ\(\alpha\). \hfill \((1)\)
+
+  \item \textbf{[أ]} احسب إشارتي
+  \(P\!\left(\dfrac{13}{20}\right)\) و
+  \(P\!\left(\dfrac7{10}\right)\)، واستنتج حصراً لـ\(\alpha\).
+  \hfill \((1)\)
+
+  \item \textbf{[أ]} انطلاقاً من الحصر السابق، أجرِ خطوتين
+  من طريقة التنصيف. أعطِ المجال الناتج وحدّد سعته.
+  \hfill \((1)\)
+
+  \item \textbf{[ج]} هل يكفي الحصر الناتج وحده لتحديد مدوّر
+  \(\alpha\) إلى جزء من مئة؟ اتخذ القرار، ثم حدّد هذا المدوّر
+  بحساب إشارة \(P\) عند عدد تختاره. \hfill \((1)\)
+
+  \item \textbf{[ج]} قارن بين \(\alpha\) و
+  \(\mathrm e^{-(1-\alpha)}\)، مبرّراً إجابتك.
+  \hfill \((0{,}5)\)
+\end{enumerate}
+
+نعود إلى الدالة \(H(x)=1+x\sin(1/x)\) المعرفة من أجل \(x>0\).
+نعرّف الدالة \(G\) على \(\mathbb{R}\) بـ
+\[
+G(x)=
+\begin{cases}
+H\!\left(\mathrm e^{-1/(\alpha-x)}\right) & x<\alpha,\\
+1 & x\geq\alpha.
+\end{cases}
+\]
+يمكن استعمال التقدير الآتي، الذي أُثبت في المحطة الثانية:
+\[
+  0<\mathrm e^{-1/s}\leq2s^2\qquad(s>0).
+\]
+
+\begin{enumerate}[start=6]
+  \item \textbf{[أ]} ادرس استمرارية \(G\) عند \(\alpha\).
+  \hfill \((1)\)
+
+  \item \textbf{[ت]} ادرس قابلية اشتقاق \(G\) عند \(\alpha\)،
+  ثم استنتج معادلة مماس منحناها عند هذه النقطة.
+  \hfill \((1{,}5)\)
+
+  \item \textbf{[ت]} هل يوجد عدد \(\delta>0\) يبقى معه منحنى
+  \(G\)، على المجال \(]\alpha-\delta\,;\alpha[\)، في جهة واحدة
+  من المماس المستنتج؟ برّر قرارك بالعودة إلى تذبذب الدالة
+  في المحطة الأولى. \hfill \((2)\)
+\end{enumerate}
+%%ENDEXO
+
+\ifdefined\BayanSol
+\Correction{المحطة الثالثة}
+%%SOL
+\begin{enumerate}
+  \item الدالة \(P\) مستمرة على \(\mathbb{R}\)، و
+  \(P'(x)=3x^2+1>0\)، فهي متزايدة تماماً. كما أن
+  \(P(0)=-1\) و\(P(1)=1\). تضمن مبرهنة القيم المتوسطة وجود
+  جذر \(\alpha\in]0\,;1[\)، وتضمن الرتابة التامة عدم وجود
+  جذر آخر على \(\mathbb{R}\). \hfill \((1)\)
+
+  \item بالحساب:
+  \[
+    P\!\left(\frac{13}{20}\right)=-\frac{603}{8000}<0,
+    \qquad
+    P\!\left(\frac7{10}\right)=\frac{43}{1000}>0.
+  \]
+  ومنه
+  \[
+    \frac{13}{20}<\alpha<\frac7{10}.
+  \]
+  \hfill \((1)\)
+
+  \item منتصف المجال الأول هو \(\dfrac{27}{40}\)، ولدينا
+  \[
+    P\!\left(\frac{27}{40}\right)
+    =-\frac{1117}{64000}<0.
+  \]
+  يصبح الحصر
+  \(\dfrac{27}{40}<\alpha<\dfrac7{10}\).
+  منتصف هذا المجال هو \(\dfrac{11}{16}\)، ولدينا
+  \[
+    P\!\left(\frac{11}{16}\right)=\frac{51}{4096}>0.
+  \]
+  بعد الخطوتين:
+  \[
+    \frac{27}{40}<\alpha<\frac{11}{16}.
+  \]
+  سعته
+  \(\dfrac{11}{16}-\dfrac{27}{40}=\dfrac1{80}\).
+  \hfill \((1)\)
+
+  \item الحصر وحده لا يكفي: طرفاه هما \(0{,}675\) و
+  \(0{,}6875\)، ويفصل العدد \(0{,}685\) بين منطقتي
+  التدوير إلى \(0{,}68\) و\(0{,}69\).
+
+  نحسب
+  \[
+    P\!\left(\frac{137}{200}\right)
+    =\frac{51353}{8000000}>0.
+  \]
+  إذن \(\alpha<0{,}685\)، ومع \(\alpha>0{,}675\)
+  يكون مدوّره إلى جزء من مئة هو \(0{,}68\).
+  \hfill \((1)\)
+
+  \item بما أن \(0<\alpha<1\)، فإن \(1-\alpha>0\).
+  وتكون المتباينة التي أُثبتت في المحطة الثانية صارمة
+  عند \(t=-(1-\alpha)\)، ومنه
+  \[
+    \mathrm e^{-(1-\alpha)}>1-(1-\alpha)=\alpha.
+  \]
+  \hfill \((0{,}5)\)
+
+  \item عندما \(x\to\alpha^-\)، نضع \(s=\alpha-x\)،
+  فيؤول \(s\) إلى \(0^+\). من المحطة الثانية:
+  \[
+    H\!\left(\mathrm e^{-1/s}\right)\longrightarrow1.
+  \]
+  أما من اليمين فـ\(G(x)=1\). بما أن \(G(\alpha)=1\)،
+  فإن \(G\) مستمرة عند \(\alpha\). \hfill \((1)\)
+
+  \item من حصر \(H\)، إذا كان \(x<\alpha\) و
+  \(s=\alpha-x>0\)، فإن
+  \[
+    |G(x)-G(\alpha)|
+    \leq\mathrm e^{-1/s}\leq2s^2.
+  \]
+  وبالتالي
+  \[
+    \left|\frac{G(x)-G(\alpha)}{x-\alpha}\right|
+    \leq2s\longrightarrow0.
+  \]
+  العدد المشتق على اليسار هو \(0\)، وعلى اليمين هو \(0\)
+  لأن \(G\) ثابتة هناك. إذن \(G'(\alpha)=0\)، ومعادلة
+  المماس هي \(y=1\). \hfill \((1{,}5)\)
+
+  \item لا يوجد مثل هذا العدد \(\delta\). فعندما \(x<\alpha\)
+  ونضع \(s=\alpha-x\)، تكون إشارة \(G(x)-1\) هي إشارة
+  \[
+    \sin\!\left(\mathrm e^{1/s}\right),
+  \]
+  لأن العامل \(\mathrm e^{-1/s}\) موجب.
+
+  لنثبت ظهور الإشارتين في أي مجال يسار \(\alpha\). خذ
+  \(\delta>0\). يمكن اختيار عدد طبيعي \(k\) كبير بحيث
+  \[
+    \frac{\pi}{2}+2k\pi>\mathrm e^{1/\delta},
+    \qquad
+    \frac{3\pi}{2}+2k\pi>\mathrm e^{1/\delta}.
+  \]
+  الدالة \(s\mapsto\mathrm e^{1/s}\) مستمرة على
+  \(]0\,;\delta]\)، وقيمتها تتجاوز كل عدد موجب كبير بما يكفي
+  عندما \(s\to0^+\). بمبرهنة القيم المتوسطة توجد قيمتان
+  \(s_+\) و\(s_-\) في \(]0\,;\delta[\) تحققان
+  \[
+    \mathrm e^{1/s_+}=\frac{\pi}{2}+2k\pi,
+    \qquad
+    \mathrm e^{1/s_-}=\frac{3\pi}{2}+2k\pi.
+  \]
+  عند \(x_+=\alpha-s_+\) يكون \(G(x_+)>1\)، وعند
+  \(x_-=\alpha-s_-\) يكون \(G(x_-)<1\). إذن يظهر المنحنى
+  فوق المماس وتحته في كل مجال يسار \(\alpha\)، رغم أن
+  له مماساً أفقياً عندها. \hfill \((2)\)
+\end{enumerate}
+
+\textbf{الفخ المقصود:} وجود مماس أفقي لا يعني أن المنحنى
+يبقى في جهة واحدة منه قرب نقطة التماس.
+
+\textbf{طريق ثانٍ:} في سؤال الاستمرارية يكفي الحصر المباشر
+\(|G(x)-1|\leq2(\alpha-x)^2\) عندما \(x<\alpha\).
+%%ENDSOL
+\fi
+
+\ifdefined\BayanSol
+\else
+  \vfill
+  \noindent\rule{\linewidth}{0.5pt}
+  \begin{center}
+    \textbf{نهاية الرحلة}
+    \qquad المحطة الأولى: \(5\)
+    \quad المحطة الثانية: \(6\)
+    \quad المحطة الثالثة: \(9\)
+    \quad المجموع: \(20\)
+  \end{center}
+\fi
+
+\end{document}

@@ -1,0 +1,523 @@
+% مكتبة البيان للمواضيع — سلسلة تمارين — صرّف بـ XeLaTeX
+\documentclass[serie,colonnes]{bayan-exam}
+\theme[C8892B]{14365D}
+
+\etablissement{متوسطة ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{السنة الرابعة متوسط}
+\axe{الدالة الخطية والتناسبية والمقادير المركّبة}
+\titre{السلسلة 09: الدالة الخطية والتناسبية والمقادير المركّبة}
+
+\begin{document}
+\entete
+
+\souspartie{أولاً: التمارين}
+
+\begin{exercice}[][تخفيض سعر الحذاء]
+سعر حذاء رياضي هو $2500\,\mathrm{DA}$. أصبح هذا السعر $2400\,\mathrm{DA}$ بعد التخفيض.
+\begin{questions}
+\item عيّن الدالة الخطية التي تنمذج هذه الوضعية.
+\item ما هي نسبة هذا التخفيض؟
+\end{questions}
+\begin{solution}
+\khatwa{1. تعيين الدالة الخطية}
+ليكن $x$ السعر قبل التخفيض و $f(x)$ السعر بعد التخفيض: $f(x) = ax$ حيث $f(2500) = 2400$:
+\[
+a = \frac{2400}{2500} = \frac{24}{25} = 0{,}96 \implies f(x) = 0{,}96x
+\]
+\khatwa{2. نسبة التخفيض}
+بما أنّ $a = 1 - \dfrac{t}{100} = 0{,}96$، فإنّ $\dfrac{t}{100} = 1 - 0{,}96 = 0{,}04$، أي نسبة التخفيض هي $4\%$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][زيادة سعر السروال]
+سعر سروال رياضي هو $3000\,\mathrm{DA}$. أصبح هذا السعر بعد زيادة $3240\,\mathrm{DA}$.
+\begin{questions}
+\item ما هو معامل الدالة الخطية التي تنمذج هذه الوضعية؟
+\item استنتج النسبة المئوية بهذه الزيادة.
+\end{questions}
+\begin{solution}
+\khatwa{1. معامل الدالة الخطية}
+\[
+a = \frac{3240}{3000} = \frac{324}{300} = 1{,}08
+\]
+\khatwa{2. النسبة المئوية للزيادة}
+بما أنّ $1 + \dfrac{t}{100} = 1{,}08$، فإنّ $\dfrac{t}{100} = 0{,}08$، أي نسبة الزيادة هي $8\%$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][التعبير عن تخفيض وتطبيقه]
+خفّض تاجر سعر منتوج بـ $5\%$.
+\begin{questions}
+\item عبّر عن السعر $y$ للمنتوج بعد التخفيض بدلالة السعر $x$ قبل التخفيض.
+\item إذا كان سعر المنتوج هو $1200\,\mathrm{DA}$ قبل التخفيض، فما هو سعره بعد التخفيض؟
+\item إذا كان سعر المنتوج هو $1900\,\mathrm{DA}$ بعد التخفيض، فما هو سعره قبل التخفيض؟
+\end{questions}
+\begin{solution}
+\khatwa{1. العبارة بدلالة $x$}
+\[
+y = \left(1 - \frac{5}{100}\right)x = 0{,}95x
+\]
+\khatwa{2. السعر بعد التخفيض ($x = 1200$)}
+\[
+y = 0{,}95 \times 1200 = 1140\,\mathrm{DA}
+\]
+\khatwa{3. السعر قبل التخفيض ($y = 1900$)}
+\[
+0{,}95x = 1900 \implies x = \frac{1900}{0{,}95} = 2000\,\mathrm{DA}
+\]
+\fakh{لا تزد $5\%$ على $1900$! لأنّ $5\%$ طُبّقت على السعر الأصلي $x$ وليس على $1900$؛ بل نقسم على $0{,}95$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][التمييز بين الدوال الخطية وغيرها]
+هل الدوال التالية دوال خطية؟ في حالة الإيجاب عيّن المعامل:
+\begin{gather*}
+f: x \mapsto 2\pi x \quad\text{؛}\quad g: x \mapsto 4x + \sqrt{3} \\
+h: x \mapsto x^2
+\end{gather*}
+\begin{solution}
+\begin{itemize}
+\item الدالة $f: x \mapsto 2\pi x$ \colorbox{bxsol!15}{\textbf{دالة خطية}} لأنّها من الشكل $ax$، ومعاملها هو $a = 2\pi$.
+\item الدالة $g: x \mapsto 4x + \sqrt{3}$ \textbf{ليست خطية} (هي دالة تآلفية، لأنّ $b = \sqrt{3} \neq 0$).
+\item الدالة $h: x \mapsto x^2$ \textbf{ليست خطية} لأنّ $x$ مرفوع للأس $2$.
+\end{itemize}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تعيين دالة خطية والانتماء]
+\begin{questions}
+\item عيّن الدالة الخطية $f$ التي تمثيلها البياني يشمل النقطة $E(3\,;\,6)$.
+\item هل النقطة $K(-1\,;\,-2)$ تنتمي إلى هذا التمثيل؟
+\item أوجد العدد الذي صورته $4$ بالدالة $f$.
+\item أوجد صورة العدد $7$ بالدالة $f$.
+\end{questions}
+\begin{solution}
+\khatwa{1. تعيين الدالة الخطية $f$}
+$f$ دالة خطية من الشكل $f(x) = ax$. بما أنّ النقطة $E(3\,;\,6)$ تنتمي إلى بيانها، فإنّ $f(3) = 6$:
+\[
+3a = 6 \implies a = \frac{6}{3} = 2 \implies f(x) = 2x
+\]
+\khatwa{2. التحقّق من انتماء $K(-1\,;\,-2)$}
+نحسب $f(-1) = 2 \times (-1) = -2 = y_K$. نعم، النقطة $K(-1\,;\,-2)$ \colorbox{bxsol!15}{\textbf{تنتمي}} إلى التمثيل البياني للدالة $f$.
+\khatwa{3 و 4. العدد الذي صورته $4$ وصورة $7$}
+\begin{itemize}
+\item $f(x) = 4 \implies 2x = 4 \implies x = 2$.
+\item $f(7) = 2 \times 7 = 14$.
+\end{itemize}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][حساب الصور والسوابق بجذر تربيعي]
+$g$ هي الدالة الخطية المعرّفة بالدستور $g(x) = -\sqrt{3}x$.
+\begin{questions}
+\item احسب $g(0)$، $g(-4)$، $g(2\sqrt{3})$.
+\item عيّن صور الأعداد $5$، $-3$، $\sqrt{12}$.
+\item عيّن العدد الذي صورته $\sqrt{3}$.
+\end{questions}
+\begin{solution}
+\khatwa{1. حساب $g(0)$، $g(-4)$، $g(2\sqrt{3})$}
+\begin{itemize}
+\item $g(0) = -\sqrt{3} \times 0 = 0$.
+\item $g(-4) = -\sqrt{3} \times (-4) = 4\sqrt{3}$.
+\item $g(2\sqrt{3}) = -\sqrt{3} \times 2\sqrt{3} = -2 \times 3 = -6$.
+\end{itemize}
+\khatwa{2. تعيين صور $5$، $-3$، $\sqrt{12}$}
+\begin{itemize}
+\item $g(5) = -5\sqrt{3}$.
+\item $g(-3) = -\sqrt{3}(-3) = 3\sqrt{3}$.
+\item $g(\sqrt{12}) = -\sqrt{3} \times \sqrt{12} = -\sqrt{36} = -6$ (لاحظ أنّ $\sqrt{12} = 2\sqrt{3}$).
+\end{itemize}
+\khatwa{3. العدد الذي صورته $\sqrt{3}$}
+\begin{align*}
+g(x) &= \sqrt{3} \implies -\sqrt{3}x = \sqrt{3} \\
+&\implies x = \frac{\sqrt{3}}{-\sqrt{3}} = -1
+\end{align*}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][التمثيل البياني لدوال خطية]
+مثّل بيانياً الدوال التالية:
+\begin{gather*}
+f: x \mapsto 3x \quad\text{؛}\quad g: x \mapsto -\frac{5}{4}x \\
+h: x \mapsto \frac{4}{5}x
+\end{gather*}
+\begin{solution}
+كلّ منها دالة خطية، فبيانها مستقيم يشمل المبدأ $O(0\,;\,0)$؛ نختار نقطة مساعدة ذات إحداثيّات صحيحة لكلّ مستقيم:
+\begin{itemize}
+\item $(D_f)$ لـ $f(x)=3x$: يشمل $O(0\,;\,0)$ و $A(1\,;\,3)$.
+\item $(D_g)$ لـ $g(x)=-\dfrac{5}{4}x$: يشمل $O(0\,;\,0)$ و $B(4\,;\,-5)$ (أو $(-2\,;\,2{,}5)$).
+\item $(D_h)$ لـ $h(x)=\dfrac{4}{5}x$: يشمل $O(0\,;\,0)$ و $C(5\,;\,4)$.
+\end{itemize}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.4cm,height=4.8cm,
+  axis lines=middle,xlabel={$x$},ylabel={$y$},
+  xmin=-4.5,xmax=5.8,ymin=-5.5,ymax=5.0,
+  xtick={-4,-2,0,1,2,4,5},ytick={-5,-4,-2,0,2,3,4},
+  tick label style={font=\tiny},
+  grid=both,grid style={gray!25,very thin}
+]
+  \addplot[ramiNavy,line width=1.2pt,domain=-1.7:1.65] {3*x};
+  \addplot[ramiRed,line width=1.2pt,domain=-3.8:4.4] {-1.25*x};
+  \addplot[ramiTeal,line width=1.2pt,domain=-4.3:5.5] {0.8*x};
+  \fill[ramiNavy] (axis cs:1,3) circle (1.8pt) node[right,font=\tiny\bfseries] {$A(1\,;\,3)$};
+  \fill[ramiRed] (axis cs:4,-5) circle (1.8pt) node[left,font=\tiny\bfseries] {$B(4\,;\,-5)$};
+  \fill[ramiTeal] (axis cs:5,4) circle (1.8pt) node[above left,font=\tiny\bfseries] {$C(5\,;\,4)$};
+  \node[ramiNavy,font=\tiny\bfseries] at (axis cs:0.8,4.2) {$(D_f)$};
+  \node[ramiRed,font=\tiny\bfseries] at (axis cs:-3.0,4.2) {$(D_g)$};
+  \node[ramiTeal,font=\tiny\bfseries] at (axis cs:-3.3,-3.2) {$(D_h)$};
+\end{axis}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تعيين الدالة وتمثيلها وحلّ معادلة]
+نعتبر الدالة الخطية $h$ حيث $h(-2{,}5) = 6$.
+\begin{questions}
+\item مثّل بيانياً الدالة $h$.
+\item ما هو معامل الدالة $h$؟
+\item عيّن العدد الذي صورته $-4{,}8$.
+\end{questions}
+\begin{solution}
+\khatwa{1 و 2. تعيين معامل الدالة $h$ والتمثيل البياني}
+بما أنّ $h(x) = ax$ و $h(-2{,}5) = 6$:
+\[
+a = \frac{6}{-2{,}5} = -\frac{12}{5} = -2{,}4
+\]
+إذن $h(x) = -2{,}4x$. لرسم المستقيم $(D_h)$ نصل بين المبدأ $O(0\,;\,0)$ والنقطة $(-2{,}5\,;\,6)$ (أو $(2{,}5\,;\,-6)$).
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}
+\begin{axis}[
+  width=5.8cm,height=4.4cm,
+  axis lines=middle,xlabel={$x$},ylabel={$y$},
+  xmin=-3.5,xmax=3.5,ymin=-6.5,ymax=6.8,
+  xtick={-2,0,2},ytick={-6,-4,-2,2,4,6},
+  tick label style={font=\tiny},
+  grid=both,grid style={gray!25,very thin}
+]
+  \addplot[ramiBlue,line width=1.2pt,domain=-2.7:2.7] {-2.4*x};
+  \fill[ramiRed] (axis cs:-2.5,6) circle (2pt) node[right,font=\tiny\bfseries] {$(-2{,}5\,;\,6)$};
+  \draw[ramiTeal,dashed,thin] (axis cs:0,-4.8) -| (axis cs:2,0);
+  \fill[ramiTeal] (axis cs:2,-4.8) circle (2pt) node[left,font=\tiny\bfseries] {$(2\,;\,-4{,}8)$};
+\end{axis}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\khatwa{3. العدد الذي صورته $-4{,}8$}
+\[
+-2{,}4x = -4{,}8 \implies x = \frac{-4{,}8}{-2{,}4} = 2
+\]
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][محيط القرص ومساحته]
+نعتبر قرصاً نصف قطره $r$، محيطه $P$ ومساحته $A$.
+\begin{shakl}
+\begin{bxfit}
+\scriptsize
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{$r$ (بالمتر)} & $2{,}5$ & $3$ & $9{,}5$ \\
+\hline
+\textbf{$P$ (بالمتر)} & $5\pi$ & & \\
+\hline
+\textbf{$A$ (بالمتر المربّع)} & & & $90{,}25\,\pi$ \\
+\hline
+\end{tabular}
+\end{bxfit}
+\end{shakl}
+\begin{questions}
+\item انقل الجدول السابق وأتممه.
+\item هل $P$ و $r$ متناسبان؟ في حالة الإيجاب عيّن معامل التناسبية.
+\item هل $A$ و $r$ متناسبان؟ في حالة الإيجاب عيّن معامل التناسبية.
+\end{questions}
+\begin{solution}
+\khatwa{1. إتمام الجدول}
+نذكّر أنّ $P = 2\pi r$ و $A = \pi r^2$:
+\begin{itemize}
+\item عند $r = 2{,}5$: $A = \pi \times (2{,}5)^2 = 6{,}25\,\pi$.
+\item عند $r = 3$: $P = 2\pi \times 3 = 6\pi$، و $A = \pi \times 3^2 = 9\pi$.
+\item عند $r = 9{,}5$: $P = 2\pi \times 9{,}5 = 19\pi$ (ونتحقّق أنّ $9{,}5^2 = 90{,}25$).
+\end{itemize}
+\begin{shakl}
+\begin{bxfit}
+\scriptsize
+\begin{tabular}{|c|c|c|c|}
+\hline
+\rowcolor{ramiNavy} \hd{\RL{$r$ ($\mathrm{m}$)}} & \hd{$2{,}5$} & \hd{$3$} & \hd{$9{,}5$} \\
+\hline
+\RL{$P$ ($\mathrm{m}$)} & $5\pi$ & \cellcolor{ramiGreen!18}$6\pi$ & \cellcolor{ramiGreen!18}$19\pi$ \\
+\hline
+\RL{$A$ ($\mathrm{m}^2$)} & \cellcolor{ramiGreen!18}$6{,}25\,\pi$ & \cellcolor{ramiGreen!18}$9\pi$ & $90{,}25\,\pi$ \\
+\hline
+\end{tabular}
+\end{bxfit}
+\end{shakl}
+\khatwa{2 و 3. دراسة التناسبية}
+\begin{itemize}
+\item بما أنّ $P = 2\pi \times r$ (أي $\dfrac{P}{r} = 2\pi$ ثابت)، فإنّ $P$ و $r$ \colorbox{bxsol!15}{\textbf{متناسبان}} ومعامل التناسبية هو $2\pi$.
+\item بما أنّ $\dfrac{6{,}25\pi}{2{,}5} = 2{,}5\pi \neq \dfrac{9\pi}{3} = 3\pi$، فإنّ $A$ و $r$ \textbf{غير متناسبين} (لأنّ $A = \pi r^2$ دالة تربيعية وليست خطية).
+\end{itemize}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][مقدار الزيادة في ثمن الهاتف]
+ثمن هاتف نقّال $25400\,\mathrm{DA}$، ازداد ثمنه بـ $5\%$، ما هو مقدار الزيادة؟
+\begin{solution}
+مقدار الزيادة هو $5\%$ من الثمن الأصلي:
+\[
+25400 \times \frac{5}{100} = 254 \times 5 = 1270\,\mathrm{DA}
+\]
+(أمّا الثمن الجديد بعد الزيادة فهو $25400 + 1270 = 26670\,\mathrm{DA}$).
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الزيادة في الوزن]
+يزن أحمد $60\,\mathrm{kg}$، ازداد وزنه بـ $25\%$. ما هو وزنه الجديد؟
+\begin{solution}
+\[
+60 \times \left(1 + \frac{25}{100}\right) = 60 \times 1{,}25 = 75\,\mathrm{kg}
+\]
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][خزّان الماء وتتابع النسب]
+خزّان ماء مملوء $5\,\mathrm{m}^3$، أفرغنا $30\%$ من سعته، ثمّ أضفنا $20\%$ من محتواه. كم أصبح محتوى الخزّان بالمتر المكعّب ($\mathrm{m}^3$)، ثمّ باللتر ($\mathrm{L}$)؟
+\begin{solution}
+\begin{itemize}
+\item بعد إفراغ $30\%$ يتبقّى $70\%$: $5 \times \left(1 - \dfrac{30}{100}\right) = 5 \times 0{,}7 = 3{,}5\,\mathrm{m}^3$.
+\item بعد إضافة $20\%$ من هذا المحتوى: $3{,}5 \times \left(1 + \dfrac{20}{100}\right) = 3{,}5 \times 1{,}2 = 4{,}2\,\mathrm{m}^3$.
+\item التحويل إلى اللتر ($1\,\mathrm{m}^3 = 1000\,\mathrm{L}$): $4{,}2 \times 1000 = 4200\,\mathrm{L}$.
+\end{itemize}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][السرعة والمسافة المقطوعة]
+احسب المسافة المقطوعة $d$ في دقيقة واحدة لدرّاج يسير بسرعة $54\,\mathrm{km/h}$.
+\begin{solution}
+نحوّل الزمن إلى الساعات: $1\,\mathrm{min} = \dfrac{1}{60}\,\mathrm{h}$. إذن:
+\[
+d = v \times t = 54 \times \frac{1}{60} = 0{,}9\,\mathrm{km} = 900\,\mathrm{m}
+\]
+\tariqaukhra{تحويل السرعة: $54\,\mathrm{km/h} = \dfrac{54000}{3600} = 15\,\mathrm{m/s}$، وفي $60\,\mathrm{s}$ يقطع $15 \times 60 = 900\,\mathrm{m}$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تغيّر مساحة مستطيل]
+مستطيل طوله $15\,\mathrm{cm}$ وعرضه $12\,\mathrm{cm}$. نزيد $20\%$ في طوله وننقص $20\%$ من عرضه.
+\begin{questions}
+\item احسب الطول والعرض الجديدين لهذا المستطيل.
+\item ما هي نسبة التغيّر في مساحة هذا المستطيل؟
+\end{questions}
+\begin{solution}
+\khatwa{1. الطول والعرض الجديدان}
+\begin{itemize}
+\item الطول الجديد: $L' = 15 \times \left(1 + \dfrac{20}{100}\right) = 15 \times 1{,}2 = 18\,\mathrm{cm}$.
+\item العرض الجديد: $l' = 12 \times \left(1 - \dfrac{20}{100}\right) = 12 \times 0{,}8 = 9{,}6\,\mathrm{cm}$.
+\end{itemize}
+\khatwa{2. نسبة التغيّر في المساحة}
+\begin{itemize}
+\item المساحة الأصلية: $A = 15 \times 12 = 180\,\mathrm{cm}^2$.
+\item المساحة الجديدة: $A' = 18 \times 9{,}6 = 172{,}8\,\mathrm{cm}^2$.
+\item النسبة: $\dfrac{A'}{A} = \dfrac{172{,}8}{180} = 0{,}96 = 1 - \dfrac{4}{100}$ (مباشرةً: $1{,}2 \times 0{,}8 = 0{,}96$).
+\end{itemize}
+إذن المساحة \colorbox{bxsol!15}{\textbf{انخفضت بنسبة $4\%$}}.
+\end{solution}
+\end{exercice}
+
+\souspartie{ثانياً: الوضعيات الإدماجية}
+
+\begin{exercice}[][تسعيرتا شركة سيارات الأجرة]
+تقترح شركة سيارات أجرة تسعيرتين للمسافة $500\,\mathrm{km}$:
+\begin{itemize}
+\item \textbf{التسعيرة الأولى:} $20\,\mathrm{DA}$ للكيلومتر الواحد.
+\item \textbf{التسعيرة الثانية:} مبلغ ثابت قدره $4000\,\mathrm{DA}$.
+\end{itemize}
+\begin{itemize}
+\item استعمل تمثيلاً بيانياً لتحديد أفضل التسعيرتين.
+\end{itemize}
+\begin{solution}
+ليكن $x$ المسافة المقطوعة بالكيلومتر ($0 \le x \le 500$):
+\begin{itemize}
+\item التسعيرة الأولى: $f(x) = 20x$ (دالة خطية، تمرّ بـ $(0\,;\,0)$ و $(200\,;\,4000)$).
+\item التسعيرة الثانية: $g(x) = 4000$ (دالة ثابتة، مستقيم أفقي موازٍ لمحور الفواصل).
+\end{itemize}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.6cm,height=4.4cm,
+  axis lines=middle,xlabel={$x\;(\mathrm{km})$},ylabel={$y\;(\mathrm{DA})$},
+  xmin=0,xmax=540,ymin=0,ymax=11000,
+  xtick={0,100,200,300,400,500},ytick={0,2000,4000,6000,8000,10000},
+  scaled y ticks=false,
+  tick label style={font=\tiny},
+  xlabel style={font=\tiny,right},ylabel style={font=\tiny,above},
+  grid=both,grid style={gray!25,very thin}
+]
+  \addplot[ramiBlue,line width=1.2pt,domain=0:500] {20*x};
+  \addplot[ramiRed,line width=1.2pt,domain=0:500] {4000};
+  \draw[ramiTeal,dashed,thin] (axis cs:200,0) -- (axis cs:200,4000);
+  \fill[ramiTeal] (axis cs:200,4000) circle (2.2pt);
+  \node[ramiBlue,font=\tiny\bfseries] at (axis cs:430,9600) {$f(x)=20x$};
+  \node[ramiRed,font=\tiny\bfseries] at (axis cs:410,4700) {$g(x)=4000$};
+\end{axis}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+يتقاطع المستقيمان في النقطة $(200\,;\,4000)$. بقراءة بيانية:
+\begin{itemize}
+\item من أجل $0 \le x < 200\,\mathrm{km}$: التسعيرة \textbf{الأولى} أفضل (منحناها أسفل).
+\item من أجل $x = 200\,\mathrm{km}$: التسعيرتان متساويتان ($4000\,\mathrm{DA}$).
+\item من أجل $200 < x \le 500\,\mathrm{km}$: التسعيرة \textbf{الثانية} أفضل (منحناها أسفل؛ وعند $500\,\mathrm{km}$ تكون الثانية $4000\,\mathrm{DA}$ مقابل $10000\,\mathrm{DA}$ للأولى).
+\end{itemize}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][سعر الكرّاس القديم]
+دخل يوسف مكتبة صباحاً لشراء كرّاس بثمن $42\,\mathrm{DA}$ الذي يزيد عن الثمن القديم للكرّاس بنسبة $20\%$.
+\begin{itemize}
+\item ما هو الثمن القديم للكرّاس؟
+\end{itemize}
+\begin{solution}
+نفرض $x$ الثمن القديم للكرّاس. الزيادة بـ $20\%$ توافق الضرب في $\left(1 + \dfrac{20}{100}\right) = 1{,}2$:
+\[
+1{,}2x = 42 \implies x = \frac{42}{1{,}2} = 35\,\mathrm{DA}
+\]
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الماء في جسم الإنسان]
+يمثّل الماء $80\%$ من وزن الإنسان.
+\begin{questions}
+\item ما هو وزن الماء وحجمه لشخص يزن $75\,\mathrm{kg}$، إذا علمت أنّ الكتلة الحجمية للماء هي $1\,\mathrm{g/cm}^3$؟
+\item ما هو وزن شخص، حجم الماء المتواجد في جسمه هو $50\,\mathrm{L}$؟
+\end{questions}
+\begin{solution}
+\khatwa{1. وزن الماء وحجمه لشخص يزن $75\,\mathrm{kg}$}
+\begin{itemize}
+\item كتلة الماء: $m = 75 \times \dfrac{80}{100} = 75 \times 0{,}8 = 60\,\mathrm{kg}$.
+\item الكتلة الحجمية للماء $1\,\mathrm{g/cm}^3 = 1\,\mathrm{kg/L}$ (لأنّ $1\,\mathrm{L} = 1000\,\mathrm{cm}^3$ و $1\,\mathrm{kg} = 1000\,\mathrm{g}$)، إذن حجم الماء:
+  \[
+  V = \frac{m}{m_v} = \frac{60}{1} = 60\,\mathrm{L}
+  \]
+\end{itemize}
+\khatwa{2. وزن شخص حجم الماء في جسمه $50\,\mathrm{L}$}
+كتلة الماء في جسمه هي $50\,\mathrm{kg}$. نفرض $P$ وزنه:
+\[
+0{,}8\,P = 50 \implies P = \frac{50}{0{,}8} = 62{,}5\,\mathrm{kg}
+\]
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][نقاوة سبيكة الذهب]
+أراد صائغ أن يعرف مدى نقاوة سبيكة من الذهب كتلتها $500\,\mathrm{g}$ وذلك بقياس حجمها، فوجد أنّ حجمها $27\,\mathrm{cm}^3$. إذا علمت أنّ الكتلة الحجمية للذهب هي $19{,}3\,\mathrm{g/cm}^3$.
+\begin{itemize}
+\item فهل هذه السبيكة مغشوشة؟
+\end{itemize}
+\begin{solution}
+نحسب الكتلة الحجمية للسبيكة:
+\[
+m_v = \frac{m}{V} = \frac{500}{27} \approx 18{,}52\,\mathrm{g/cm}^3
+\]
+بما أنّ $18{,}52\,\mathrm{g/cm}^3 \neq 19{,}3\,\mathrm{g/cm}^3$ (الكتلة النظرية للذهب النقي بهذا الحجم هي $19{,}3 \times 27 = 521{,}1\,\mathrm{g} > 500\,\mathrm{g}$)، فإنّ \colorbox{ramiRed!15}{\textbf{نعم، هذه السبيكة مغشوشة}} (مخلوطة بمعدن أخفّ).
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][ارتفاع الماء في السدّ]
+بلغ ارتفاع الماء في السدّ $45\,\mathrm{m}$. وبسبب قلّة المطر انخفض الماء بنسبة $2\%$. وبعد سقوط الأمطار ارتفع مستوى الماء بنسبة $5\%$.
+\begin{questions}
+\item كم أصبح ارتفاع الماء في السدّ بعد الانخفاض؟
+\item ما هو ارتفاع الماء بعد سقوط الأمطار؟
+\end{questions}
+\begin{solution}
+\khatwa{1. الارتفاع بعد الانخفاض ($-2\%$)}
+\[
+h_1 = 45 \times \left(1 - \frac{2}{100}\right) = 45 \times 0{,}98 = 44{,}1\,\mathrm{m}
+\]
+\khatwa{2. الارتفاع بعد سقوط الأمطار ($+5\%$)}
+\[
+h_2 = 44{,}1 \times \left(1 + \frac{5}{100}\right) = 44{,}1 \times 1{,}05 = 46{,}305\,\mathrm{m}
+\]
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][المصعد الهوائي (التيليفيريك)]
+\begin{questions}
+\item ينطلق مصعد هوائي من ارتفاع $900\,\mathrm{m}$ ليصل ارتفاع $1400\,\mathrm{m}$ (الشكل). ما هي المدّة الزمنية (مقدّرة بالدقائق والثواني) لصعود واحد، إذا كانت سرعة المصعد الهوائي $5{,}5\,\mathrm{m/s}$؟
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.82,line cap=round,line join=round]
+  \coordinate (A) at (0,0);
+  \coordinate (H) at (4.8,0);
+  \coordinate (B) at (4.8,1.85);
+  % الجبل المظلّل
+  \fill[ramiGreen!18] (-0.3,0) -- (A) -- (B) -- (5.4,2.1) -- (5.4,-0.3) -- (-0.3,-0.3) -- cycle;
+  % الخطان المتقطّعان للارتفاع الأفقي والعمودي
+  \draw[ramiNavy,dashed,thick] (A) -- (H) node[midway,below,font=\scriptsize\bfseries,ramiNavy] {$2500\,\mathrm{m}$};
+  \draw[ramiNavy,dashed,thick] (H) -- (B);
+  \rRight{A}{H}{B}
+  % سلك المصعد الهوائي
+  \draw[ramiRed,line width=1.4pt] (A) -- (B);
+  % عربة المصعد الهوائي على المنتصف
+  \draw[ramiNavy,thick] (2.4,0.925) -- (2.4,0.68);
+  \fill[ramiTeal!85,draw=ramiNavy,thick,rounded corners=1.5pt] (2.05,0.40) rectangle (2.75,0.68);
+  \fill[white] (2.15,0.50) rectangle (2.36,0.62) (2.44,0.50) rectangle (2.65,0.62);
+  % المحطّتان
+  \fill[ramiNavy] (A) circle (2.2pt) (B) circle (2.2pt) (H) circle (2.0pt);
+  \node[left,font=\scriptsize\bfseries,ramiNavy] at (A) {$A$};
+  \node[above,font=\scriptsize\bfseries,ramiNavy] at (B) {$B$};
+  \node[right,font=\scriptsize\bfseries,ramiNavy] at (H) {$H$};
+  \node[above left,font=\tiny\bfseries,ramiGray] at (0.3,0.15) {\RL{$900\,\mathrm{m}$}};
+  \node[above left,font=\tiny\bfseries,ramiGray] at (4.7,1.9) {\RL{$1400\,\mathrm{m}$}};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\item ليكن $x$ سعر التذكرة لشخص بالغ لرحلة واحدة (ذهاباً وإياباً).
+  \begin{harfs}
+  \item عبّر عن تكلفة الرحلة بدلالة $x$ لعائلة متكوّنة من شخصين بالغين و $3$ أطفال، علماً أنّ كلّ طفل يستفيد من تخفيض قدره $40\%$ من قيمة $x$.
+  \item ما هي أكبر قيمة لسعر التذكرة التي تسمح للعائلة بدفع ثمن الرحلة في حدود المبلغ المخصّص لذلك والمقدّر بـ $2000\,\mathrm{DA}$؟
+  \end{harfs}
+\end{questions}
+\begin{solution}
+\khatwa{1. حساب المسافة $AB$ ومدّة الصعود}
+الفرق في الارتفاع بين المحطّتين $A$ و $B$ هو:
+\[
+BH = 1400 - 900 = 500\,\mathrm{m}
+\]
+ومن الشكل لدينا $AH = 2500\,\mathrm{m}$ والمثلث $ABH$ قائم في $H$. حسب \textbf{خاصية فيثاغورس}:
+\begin{align*}
+AB^2 &= AH^2 + BH^2 = 2500^2 + 500^2 \\
+     &= 6\,250\,000 + 250\,000 = 6\,500\,000 \\
+\implies AB &= \sqrt{6\,500\,000} = 500\sqrt{26} \approx 2549{,}51\,\mathrm{m}
+\end{align*}
+نحسب مدّة الصعود بسرعة $v = 5{,}5\,\mathrm{m/s}$:
+\[
+t = \frac{AB}{v} = \frac{2549{,}51}{5{,}5} \approx 463{,}55\,\mathrm{s} \approx 464\,\mathrm{s}
+\]
+نحوّل إلى الدقائق والثواني ($464 = 7 \times 60 + 44$): المدّة هي $7\,\mathrm{min}\;44\,\mathrm{s}$ تقريباً.
+\khatwa{2. تكلفة تذاكر العائلة وأكبر سعر للتذكرة}
+\begin{harfs}
+\item سعر تذكرة الطفل الواحد بعد تخفيض $40\%$ هو $\left(1 - \dfrac{40}{100}\right)x = 0{,}6x$. إذن التكلفة الإجمالية للعائلة (بالغان و $3$ أطفال):
+  \[
+  C(x) = 2x + 3(0{,}6x) = 2x + 1{,}8x = 3{,}8x
+  \]
+\item يجب أن يكون $C(x) \le 2000$:
+  \begin{align*}
+  3{,}8x &\le 2000 \implies x \le \frac{2000}{3{,}8} \\
+  &\implies x \le \frac{10000}{19} \approx 526{,}32\,\mathrm{DA}
+  \end{align*}
+  إذن أكبر سعر صحيح للتذكرة هو $526\,\mathrm{DA}$ (أو $x \le 526{,}31\,\mathrm{DA}$).
+\end{harfs}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

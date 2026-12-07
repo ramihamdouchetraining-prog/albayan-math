@@ -1,0 +1,935 @@
+%% =====================================================================
+%%  مكتبة البيان للمواضيع — سلسلة نماذج البكالوريا — الهندسة في الفضاء
+%%  المصدر: كتاب «البيان في رياضيات البكالوريا»، قسم النماذج المعيارية
+%%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+%%  غيّر اسم المؤسسة واسمك أدناه؛ والتصميم من خيارات \documentclass:
+%%    classique | couleur | cadre | colonnes | bac   (و \theme{HEX} للون)
+%% =====================================================================
+%% كل تمرين: نص بكالوريا سابقة (مذكور مصدره) + حل مفصّل يظهر في corrige.pdf فقط.
+\documentclass[serie,classique]{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{3 ثانوي — علوم تجريبية / رياضيات / تقني رياضي}
+\duree{}
+\axe{الهندسة في الفضاء}
+\titre{سلسلة نماذج البكالوريا: الهندسة في الفضاء}
+
+\begin{document}
+\entete
+
+%% ---------------------------------------------------------- DZMT13
+\begin{exercice}[][مستويان ومرجح ومجموعة كروية]
+{\small\color{ramiGray}\textbf{الامتحان:} بكالوريا الجزائر 2017 — شعبة تقني رياضي — الموضوع الأول؛ التمرين الأول}\par\smallskip
+في الفضاء المنسوب إلى معلم متعامد ومتجانس $(O;\vec i,\vec j,\vec k)$، نعتبر النقط:
+\[A(2,2,0), \qquad B(0,-2,2), \qquad C(1,1,3).\]
+\begin{enumerate}
+\item أكتب معادلة ديكارتية للمستوي $(P)$ المار بالنقطة $A$ والعمودي على المستقيم $(BC)$.
+\item أكتب معادلة ديكارتية للمستوي $(P')$، المستوى المحوري للقطعة $[AB]$.
+\item بيّن أن المستويين $(P)$ و $(P')$ يتقاطعان وفق مستقيم $(\Delta)$ يُطلب تعيين تمثيل وسيطي له.
+\item لتكن النقطة $G$ مرجح الجملة المثقلة $\{(A,1), (B,1), (C,-12)\}$.
+\begin{enumerate}
+\item احسب إحداثيات النقطة $G$.
+\item بيّن أن النقط $A$ و $B$ و $C$ تعيّن مستويًا، ثم اكتب معادلته الديكارتية.
+\item بيّن أن النقطة $G$ هي نقطة التقاطع الوحيدة بين المستقيم $(\Delta)$ والمستوي $(ABC)$.
+\item عيّن طبيعة وعناصر ومعادلة مجموعة النقط $M$ من الفضاء التي تحقق:
+\[\|\vect{MA} + \vect{MB} - 12\vect{MC}\| = 10\,OA.\]
+\end{enumerate}
+\end{enumerate}
+\begin{solution}
+\tadhkir{خواص المرجح والمجموعات النقطية في الفضاء:
+1. إذا كان مستوٍ عموديًا على مستقيم، فإن شعاع توجيه المستقيم هو شعاع ناظم للمستوي.
+2. المرجح $G$ للجملة المثقلة $\{(A,\alpha),(B,\beta),(C,\gamma)\}$ موجود ووحيد إذا وفقط إذا كان مجموع المعاملات $\alpha+\beta+\gamma \ne 0$.
+3. الخاصية التجميعية للمرجح: لكل نقطة $M$ في الفضاء:
+\[\alpha\vect{MA} + \beta\vect{MB} + \gamma\vect{MC} = (\alpha+\beta+\gamma)\vect{MG}.\]}
+
+\khatwa{1) معادلة المستوي $(P)$ المار بـ $A$ والعمودي على $(BC)$}
+المستوي $(P)$ عمودي على المستقيم $(BC)$، إذن الشعاع $\vect{BC}$ هو شعاع ناظم لـ $(P)$.
+نحسب مركبات الشعاع $\vect{BC}$:
+\[\vect{BC} = \begin{pmatrix} 1 - 0 \\ 1 - (-2) \\ 3 - 2 \end{pmatrix} = \begin{pmatrix} 1 \\ 3 \\ 1 \end{pmatrix}.\]
+المستوي $(P)$ يمر بالنقطة $A(2,2,0)$، إذن معادلته الديكارتية هي:
+\[1(x - 2) + 3(y - 2) + 1(z - 0) = 0 \iff x - 2 + 3y - 6 + z = 0 \iff x + 3y + z - 8 = 0.\]
+إذن:
+\[(P): x + 3y + z - 8 = 0. \quad \checkmark\]
+
+\khatwa{2) معادلة المستوي المحوري $(P')$ للقطعة $[AB]$}
+المستوى المحوري $(P')$ يمر بمنتصف القطعة $[AB]$، لتكن النقطة $I$:
+\[I\left(\frac{2+0}{2}, \frac{2-2}{2}, \frac{0+2}{2}\right) = (1, 0, 1).\]
+وشعاعه الناظم هو الشعاع $\vect{AB}$:
+\[\vect{AB} = \begin{pmatrix} 0 - 2 \\ -2 - 2 \\ 2 - 0 \end{pmatrix} = \begin{pmatrix} -2 \\ -4 \\ 2 \end{pmatrix} = -2 \begin{pmatrix} 1 \\ 2 \\ -1 \end{pmatrix}.\]
+نختار الشعاع الناظم المبسّط $\vec n_{P'}(1, 2, -1)$.
+معادلة المستوي $(P')$ هي:
+\[1(x - 1) + 2(y - 0) - 1(z - 1) = 0 \iff x - 1 + 2y - z + 1 = 0 \iff x + 2y - z = 0.\]
+إذن:
+\[(P'): x + 2y - z = 0. \quad \checkmark\]
+
+\khatwa{3) تقاطع المستويين $(P)$ و $(P')$ والتمثيل الوسيطي للمستقيم $(\Delta)$}
+شعاع ناظم $(P)$ هو $\vec n_P(1,3,1)$، وشعاع ناظم $(P')$ هو $\vec n_{P'}(1,2,-1)$.
+المركبتان الأوليان متساويتان ولكن المركبتين الثانيتين مختلفتان $(3 \ne 2)$، فالشعاعان غير مرتبطين خطيًا؛ ومنه فإن المستويين $(P)$ و $(P')$ غير متوازيين، وبالتالي فهما يتقاطعان وفق مستقيم $(\Delta)$.
+\par لإيجاد تمثيله الوسيطي، نحل الجملة:
+\[\begin{cases} x + 3y + z = 8 \\ x + 2y - z = 0 \end{cases}\]
+بطرح المعادلة الثانية من الأولى:
+\[y + 2z = 8 \implies y = 8 - 2z.\]
+بالتعويض في المعادلة الثانية:
+\[x = z - 2y = z - 2(8 - 2z) = z - 16 + 4z = 5z - 16.\]
+نضع $z = t$ وسيطًا حقيقيًا $(t \in \R)$:
+\[(\Delta): \begin{cases} x = -16 + 5t \\ y = 8 - 2t \\ z = t \end{cases} \qquad (t \in \R).\]
+
+\khatwa{4 — أ) حساب إحداثيات المرجح $G$}
+مجموع المعاملات هو $1 + 1 - 12 = -10 \ne 0$، إذن المرجح $G$ موجود ووحيد.
+إحداثيات $G$ تُعطى بالقانون:
+\begin{align*}
+x_G &= \frac{1(x_A) + 1(x_B) - 12(x_C)}{-10} = \frac{1(2) + 1(0) - 12(1)}{-10} = \frac{-10}{-10} = 1, \\
+y_G &= \frac{1(y_A) + 1(y_B) - 12(y_C)}{-10} = \frac{1(2) + 1(-2) - 12(1)}{-10} = \frac{-12}{-10} = \frac{6}{5}, \\
+z_G &= \frac{1(z_A) + 1(z_B) - 12(z_C)}{-10} = \frac{1(0) + 1(2) - 12(3)}{-10} = \frac{2 - 36}{-10} = \frac{-34}{-10} = \frac{17}{5}.
+\end{align*}
+إذن إحداثيات المرجح هي:
+\[G\left(1, \frac{6}{5}, \frac{17}{5}\right).\]
+
+\khatwa{ب) إثبات تعيين المستوي $(ABC)$ ومعادلته}
+الشعاعان $\vect{AB}(-2,-4,2)$ و $\vect{AC}(-1,-1,3)$ غير مرتبطين خطيًا لأن:
+\[\begin{vmatrix} -2 & -1 \\ -4 & -1 \end{vmatrix} = 2 - 4 = -2 \ne 0.\]
+إذن النقط $A, B, C$ تعيّن مستويًا وحيدًا $(ABC)$.
+شعاع الناظم لـ $(ABC)$ يحقق التعامد مع $\vect{AB}$ و $\vect{AC}$:
+\[\vect{AB} \times \vect{AC} = \begin{pmatrix} (-4)(3) - 2(-1) \\ 2(-1) - (-2)(3) \\ (-2)(-1) - (-4)(-1) \end{pmatrix} = \begin{pmatrix} -10 \\ 4 \\ -2 \end{pmatrix} = -2 \begin{pmatrix} 5 \\ -2 \\ 1 \end{pmatrix}.\]
+نأخذ $\vec n(5, -2, 1)$.
+بما أن المستوي يمر بـ $A(2,2,0)$:
+\[5(x - 2) - 2(y - 2) + 1(z - 0) = 0 \iff 5x - 10 - 2y + 4 + z = 0 \iff 5x - 2y + z - 6 = 0.\]
+إذن معادلة المستوي $(ABC)$ هي:
+\[(ABC): 5x - 2y + z - 6 = 0. \quad \checkmark\]
+
+\khatwa{جـ) إثبات أن $(\Delta) \cap (ABC) = \{G\}$}
+نعوّض التمثيل الوسيطي للمستقيم $(\Delta)$ في معادلة المستوي $(ABC)$:
+\[5(-16 + 5t) - 2(8 - 2t) + t - 6 = 0.\]
+\[-80 + 25t - 16 + 4t + t - 6 = 0 \iff 30t - 102 = 0 \iff t = \frac{102}{30} = \frac{17}{5}.\]
+نعوّض $t = \frac{17}{5}$ في إحداثيات $(\Delta)$:
+\[x = -16 + 5\left(\frac{17}{5}\right) = -16 + 17 = 1 = x_G,\]
+\[y = 8 - 2\left(\frac{17}{5}\right) = 8 - \frac{34}{5} = \frac{6}{5} = y_G,\]
+\[z = \frac{17}{5} = z_G.\]
+وبالتالي فإن النقطة $G$ هي نقطة التقاطع الوحيدة بين المستقيم $(\Delta)$ والمستوي $(ABC)$.
+
+\khatwa{د) طبيعة وعناصر ومعادلة المجموعة الكروية}
+باستعمال خاصية المرجح $G$:
+\[\vect{MA} + \vect{MB} - 12\vect{MC} = (1 + 1 - 12)\vect{MG} = -10\vect{MG}.\]
+إذن:
+\[\|\vect{MA} + \vect{MB} - 12\vect{MC}\| = \|-10\vect{MG}\| = 10\,MG.\]
+المعادلة تصبح:
+\[10\,MG = 10\,OA \iff MG = OA.\]
+نحسب المسافة $OA$:
+\[OA = \sqrt{x_A^2 + y_A^2 + z_A^2} = \sqrt{2^2 + 2^2 + 0^2} = \sqrt{8} = 2\sqrt{2}.\]
+إذن العلاقة تكافئ $MG = 2\sqrt{2}$.
+المجموعة هي \textbf{كرة $(\mathcal{S})$ مركزها النقطة $G\left(1, \frac{6}{5}, \frac{17}{5}\right)$ ونصف قطرها $R = 2\sqrt{2}$}.
+معادلتها الديكارتية:
+\[(x - 1)^2 + \left(y - \frac{6}{5}\right)^2 + \left(z - \frac{17}{5}\right)^2 = (2\sqrt{2})^2 = 8.\]
+
+\khatwa{التمثيل الفضائي للمستويات والكرة $(\mathcal{S})$}
+\begin{shakl}
+\begin{tikzpicture}[scale=1.1]
+% المستوي (ABC)
+\fill[ramiTeal!10, opacity=0.8] (-3.5,-0.8) -- (3.5,-0.8) -- (4.8,2.2) -- (-2.2,2.2) -- cycle;
+\draw[ramiTeal, line width=1.1pt] (-3.5,-0.8) -- (3.5,-0.8) -- (4.8,2.2) -- (-2.2,2.2) -- cycle;
+\node[ramiTeal, font=\small\bfseries] at (4.0,1.8) {$(ABC)$};
+
+% المركز G
+\coordinate (G) at (0.8, 1.1);
+
+% الكرة (S) مركزها G
+\fill[ramiNavy!12, opacity=0.7] (G) circle (1.8cm);
+\draw[ramiNavy, line width=1.2pt] (G) circle (1.8cm);
+
+% خط استواء الكرة
+\draw[ramiNavy!60, line width=0.8pt, dashed] (G) ++(-1.8,0) arc (180:0:1.8cm and 0.45cm);
+\draw[ramiNavy!80, line width=0.8pt] (G) ++(-1.8,0) arc (180:360:1.8cm and 0.45cm);
+
+% المستقيم Delta يمر بـ G
+\draw[ramiPurple, line width=1.3pt] (-1.2,-1.6) -- (2.8,3.8) node[above right, font=\footnotesize\bfseries] {$(\Delta)$};
+
+% نصف القطر R
+\draw[-{Stealth}, ramiRed, line width=1.1pt] (G) -- ++(40:1.8cm) node[midway, above left, font=\scriptsize\bfseries] {$R = 2\sqrt{2}$};
+
+% النقطة G
+\filldraw[ramiRed] (G) circle (2.2pt) node[below right, font=\footnotesize\bfseries] {$G\left(1,\frac{6}{5},\frac{17}{5}\right)$};
+
+% النقط A, B, C على المستوي
+\filldraw[ramiTeal] (-1.5,0.2) circle (1.8pt) node[below, font=\scriptsize\bfseries] {$A$};
+\filldraw[ramiTeal] (2.2,0.5) circle (1.8pt) node[below, font=\scriptsize\bfseries] {$B$};
+\filldraw[ramiTeal] (0.2,1.8) circle (1.8pt) node[above, font=\scriptsize\bfseries] {$C$};
+
+\node[ramiNavy, font=\small\bfseries] at (-1.8,2.4) {$(\mathcal{S}): MG = OA$};
+\end{tikzpicture}
+\end{shakl}
+
+\limadha{لماذا مثل تقاطع $(\Delta)$ مع $(ABC)$ النقطة $G$ ذاتها؟ لأن المستقيم $(\Delta)$ هو تقاطع المستويين $(P)$ و $(P')$، والنقطة $G$ تحقق معادلة $(P)$ ومعادلة $(P')$ ومعادلة $(ABC)$ في آن واحد؛ فالتقاطع الثلاثي لهذه البنى الهندسية متناغم تمامًا.}
+\fakh{عند حساب الطويلة في الطرف الأيسر، لا تنس أخذ القيمة المطلقة للمعامل: $\|-10\vect{MG}\| = |-10| MG = 10MG$، ولا تترك إشارة سالبة للمسافة.}
+\tahaqquq{التحقق من انتماء $G$ إلى المستويات الثلاثة:
+\begin{itemize}
+\item في $(P)$: $1 + 3\left(\frac{6}{5}\right) + \frac{17}{5} - 8 = 1 + \frac{35}{5} - 8 = 1 + 7 - 8 = 0$. \checkmark
+\item في $(P')$: $1 + 2\left(\frac{6}{5}\right) - \frac{17}{5} = 1 + \frac{12-17}{5} = 1 - 1 = 0$. \checkmark
+\item في $(ABC)$: $5(1) - 2\left(\frac{6}{5}\right) + \frac{17}{5} - 6 = 5 + \frac{5}{5} - 6 = 6 - 6 = 0$. \checkmark
+\end{itemize}
+النقطة $G$ مشتركة بين الكيانات الثلاثة قطعياً!}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- DZSE03
+\begin{exercice}[][مستوى محوري ومسافة نقطة عن مستقيم]
+{\small\color{ramiGray}\textbf{الامتحان:} بكالوريا الجزائر — دورة جوان 2012 — شعبة العلوم التجريبية — الموضوع الأول؛ التمرين الثالث}\par\smallskip
+في الفضاء المنسوب إلى معلم متعامد ومتجانس $(O;\vec i,\vec j,\vec k)$، نعتبر المستوي $(P)$ ذا المعادلة:
+\[14x + 16y + 13z - 47 = 0\]
+والنقط $A(1,-2,5)$ و $B(2,2,-1)$ و $C(-1,3,1)$ و $D\left(-1,-2,\frac{1}{4}\right)$.
+\begin{enumerate}
+\item بيّن أن النقط $A$ و $B$ و $C$ تعيّن مستويًا، ثم تحقّق أن $(P)$ هو المستوي $(ABC)$.
+\item أكتب تمثيلًا وسيطيًا للمستقيم $(AB)$.
+\item ليكن $(Q)$ المستوى المحوري للقطعة $[AB]$.
+\begin{enumerate}
+\item بيّن أن معادلة ديكارتية للمستوي $(Q)$ هي: $x + 4y - 6z + \frac{21}{2} = 0$.
+\item تحقّق أن النقطة $D$ تنتمي إلى المستوي $(Q)$.
+\item استنتج أن المستقيم $(DI)$ عمودي على المستقيم $(AB)$، حيث $I$ منتصف القطعة $[AB]$.
+\item احسب المسافة بين النقطة $D$ والمستقيم $(AB)$.
+\end{enumerate}
+\end{enumerate}
+\begin{solution}
+\tadhkir{المفاهيم الهندسية الأساسية الموظفة:
+1. تعيّن ثلاث نقط $A, B, C$ مستويًا إذا وفقط إذا كانت غير استقامية (أي الشعاعان $\vect{AB}$ و $\vect{AC}$ غير مرتبطين خطيًا).
+2. المستوى المحوري للقطعة $[AB]$ هو المستوي العمودي على القطعة في منتصفها $I$؛ شعاعه الناظم هو $\vect{AB}$ (أو أي شعاع مرتبط به خطيًا).
+3. المسافة من نقطة $D$ إلى مستقيم $(AB)$ هي الطول $DH$ حيث $H$ المسقط العمودي لـ $D$ على $(AB)$؛ وإذا انتمت $D$ إلى المستوى المحوري لـ $[AB]$، فإن مسقطها هو المنتصف $I$ مباشرةً.}
+
+\khatwa{1) إثبات أن النقط تعيّن مستويًا وأن $(P)$ هو المستوي $(ABC)$}
+نحسب مركبات الشعاعين $\vect{AB}$ و $\vect{AC}$:
+\[\vect{AB} = \begin{pmatrix} 2 - 1 \\ 2 - (-2) \\ -1 - 5 \end{pmatrix} = \begin{pmatrix} 1 \\ 4 \\ -6 \end{pmatrix}, \qquad \vect{AC} = \begin{pmatrix} -1 - 1 \\ 3 - (-2) \\ 1 - 5 \end{pmatrix} = \begin{pmatrix} -2 \\ 5 \\ -4 \end{pmatrix}.\]
+بما أن المركبتين الأوليين غير متناسبتين:
+\[\frac{-2}{1} \ne \frac{5}{4} \quad \left(\text{أو محدد المركبتين: } 1 \times 5 - 4(-2) = 13 \ne 0\right)\]
+فإن الشعاعين $\vect{AB}$ و $\vect{AC}$ غير مرتبطين خطيًا.
+ومنه فإن النقط $A$ و $B$ و $C$ ليست في استقامية، وبالتالي فهي تعيّن مستويًا وحيدًا $(ABC)$.
+
+\par\textbf{التحقق من أن $(P)$ هو المستوي $(ABC)$:}
+نعوّض إحداثيات كل من النقط $A, B, C$ في معادلة المستوي $(P): 14x + 16y + 13z - 47 = 0$:
+\begin{itemize}
+\item بالنسبة لـ $A(1,-2,5)$:
+\[14(1) + 16(-2) + 13(5) - 47 = 14 - 32 + 65 - 47 = 79 - 79 = 0 \implies A \in (P).\]
+\item بالنسبة لـ $B(2,2,-1)$:
+\[14(2) + 16(2) + 13(-1) - 47 = 28 + 32 - 13 - 47 = 60 - 60 = 0 \implies B \in (P).\]
+\item بالنسبة لـ $C(-1,3,1)$:
+\[14(-1) + 16(3) + 13(1) - 47 = -14 + 48 + 13 - 47 = 61 - 61 = 0 \implies C \in (P).\]
+\end{itemize}
+بما أن النقط الثلاث $A, B, C$ تنتمي إلى $(P)$ وهي ليست في استقامية، فإن المستوي $(P)$ ينطبق تمامًا على المستوي $(ABC)$.
+
+\khatwa{2) التمثيل الوسيطي للمستقيم $(AB)$}
+المستقيم $(AB)$ يشمل النقطة $A(1,-2,5)$ ويوجهه الشعاع $\vect{AB}(1,4,-6)$.
+إذن تمثيله الوسيطي هو:
+\[(AB): \begin{cases} x = 1 + t \\ y = -2 + 4t \\ z = 5 - 6t \end{cases} \qquad (t \in \R).\]
+
+\khatwa{3 — أ) معادلة المستوى المحوري $(Q)$ للقطعة $[AB]$}
+المستوى المحوري $(Q)$ يمر بمنتصف القطعة $[AB]$، لتكن النقطة $I$:
+\[x_I = \frac{1+2}{2} = \frac{3}{2}, \qquad y_I = \frac{-2+2}{2} = 0, \qquad z_I = \frac{5-1}{2} = 2 \implies I\left(\frac{3}{2}, 0, 2\right).\]
+شعاع الناظم للمستوي $(Q)$ هو الشعاع $\vect{AB}(1,4,-6)$.
+تكون النقطة $M(x,y,z) \in (Q)$ إذا وفقط إذا كان $\vect{IM} \cdot \vect{AB} = 0$:
+\[1\left(x - \frac{3}{2}\right) + 4(y - 0) - 6(z - 2) = 0.\]
+بالنشر والتبسيط:
+\[x - \frac{3}{2} + 4y - 6z + 12 = 0 \iff x + 4y - 6z + \frac{21}{2} = 0.\]
+إذن معادلة المستوي المحوري $(Q)$ هي:
+\[(Q): x + 4y - 6z + \frac{21}{2} = 0. \quad \checkmark\]
+
+\khatwa{ب) التحقق من أن النقطة $D$ تنتمي إلى $(Q)$}
+نعوّض إحداثيات $D\left(-1, -2, \frac{1}{4}\right)$ في معادلة المستوي $(Q)$:
+\[(-1) + 4(-2) - 6\left(\frac{1}{4}\right) + \frac{21}{2} = -1 - 8 - \frac{3}{2} + \frac{21}{2} = -9 + \frac{18}{2} = -9 + 9 = 0.\]
+المساواة محققة، إذن: النقطة $D$ تنتمي بالفعل إلى المستوي المحوري $(Q)$.
+
+\khatwa{جـ) استنتاج أن $(DI) \perp (AB)$}
+بما أن النقطة $D \in (Q)$ والنقطة $I \in (Q)$، فإن المستقيم $(DI)$ محتوى بأكمله في المستوي المحوري $(Q)$.
+وبما أن المستوي $(Q)$ عمودي بالتعريف على المستقيم $(AB)$، فإن كل مستقيم محتوى في $(Q)$ يكون عموديًا على $(AB)$.
+إذن: المستقيم $(DI)$ عمودي على المستقيم $(AB)$ في النقطة $I$.
+
+\khatwa{د) حساب المسافة بين النقطة $D$ والمستقيم $(AB)$}
+بما أن $(DI) \perp (AB)$ عند $I$، فإن النقطة $I$ هي المسقط العمودي للنقطة $D$ على المستقيم $(AB)$.
+وعليه فإن المسافة بين النقطة $D$ والمستقيم $(AB)$ هي الطول $DI$:
+\[d(D, (AB)) = DI = \|\vect{ID}\|.\]
+نحسب مركبات الشعاع $\vect{ID}$:
+\[\vect{ID} = \begin{pmatrix} -1 - \frac{3}{2} \\ -2 - 0 \\ \frac{1}{4} - 2 \end{pmatrix} = \begin{pmatrix} -\frac{5}{2} \\ -2 \\ -\frac{7}{4} \end{pmatrix}.\]
+نحسب المسافة:
+\[DI = \sqrt{\left(-\frac{5}{2}\right)^2 + (-2)^2 + \left(-\frac{7}{4}\right)^2} = \sqrt{\frac{25}{4} + 4 + \frac{49}{16}} = \sqrt{\frac{100 + 64 + 49}{16}} = \sqrt{\frac{213}{16}} = \frac{\sqrt{213}}{4}.\]
+إذن: مسافة النقطة $D$ عن المستقيم $(AB)$ هي:
+\[d(D, (AB)) = \frac{\sqrt{213}}{4} \approx 3.65.\]
+
+\khatwa{التمثيل الفضائي الهندسي ثلاثي الأبعاد}
+\begin{shakl}
+\begin{tikzpicture}[x={(0.9cm,-0.15cm)}, y={(0.5cm,0.45cm)}, z={(0cm,1cm)}, scale=1.1]
+% المستوي المحوري (Q)
+\fill[ramiTeal!12, opacity=0.85] (-1,-3,-1.5) -- (4,-3,-0.5) -- (4,3,2.5) -- (-1,3,1.5) -- cycle;
+\draw[ramiTeal, line width=1.1pt] (-1,-3,-1.5) -- (4,-3,-0.5) -- (4,3,2.5) -- (-1,3,1.5) -- cycle;
+\node[ramiTeal, font=\small\bfseries] at (3.6,2.5,2.6) {$(Q)$};
+
+% النقطة I منتصف [AB] على المستوي
+\coordinate (I) at (1.5, 0, 0.5);
+
+% النقطة B خلف المستوي
+\coordinate (B) at (2.2, -1.8, -1.8);
+\draw[ramiNavy, line width=1.2pt, dashed] (I) -- (B);
+\filldraw[ramiNavy] (B) circle (2pt) node[below right, font=\footnotesize\bfseries] {$B(2,2,-1)$};
+
+% النقطة A أمام المستوي
+\coordinate (A) at (0.8, 1.8, 2.8);
+\draw[ramiNavy, line width=1.3pt] (A) -- (I);
+\filldraw[ramiNavy] (A) circle (2pt) node[above left, font=\footnotesize\bfseries] {$A(1,-2,5)$};
+
+% امتداد المستقيم (AB)
+\draw[ramiNavy!60, line width=0.8pt, dashdotted] (A) -- ++(-0.5,0.7,1.1);
+\draw[ramiNavy!60, line width=0.8pt, dashdotted] (B) -- ++(0.5,-0.7,-1.1) node[below, font=\scriptsize] {$(AB)$};
+
+% النقطة D على المستوي (Q)
+\coordinate (D) at (0.2, -1.5, 0.2);
+\filldraw[ramiRed] (D) circle (2pt) node[below left, font=\footnotesize\bfseries] {$D\left(-1,-2,\frac{1}{4}\right)$};
+
+% القطعة [DI] العمودية على (AB)
+\draw[ramiRed, line width=1.3pt] (D) -- (I) node[midway, below, font=\scriptsize\bfseries] {$d = \frac{\sqrt{213}}{4}$};
+
+% منتصف I
+\filldraw[ramiTeal] (I) circle (2.2pt) node[above right, font=\footnotesize\bfseries] {$I\left(\frac{3}{2},0,2\right)$};
+
+% رمز الزاوية القائمة عند I في الفضاء
+\draw[ramiRed, line width=0.9pt] (I) ++(-0.25,-0.25,-0.05) -- ++(-0.1,0.25,0.35) -- ++(0.25,0.25,0.05);
+
+% تشفير تقايس القطعتين [IA] و [IB]
+\node[ramiNavy, font=\tiny] at (1.1,0.9,1.6) {$\parallel$};
+\node[ramiNavy, font=\tiny] at (1.8,-0.9,-0.6) {$\parallel$};
+\end{tikzpicture}
+\end{shakl}
+
+\limadha{لماذا وفّر علينا المستوى المحوري حساب مسقط عام؟ لأن أي نقطة $D$ تنتمي إلى المستوى المحوري لقطعة $[AB]$ تبعد بمسافتين متساويتين عن طرفيها $(DA=DB)$، وبالتالي يكون المثلث $DAB$ متساوي الساقين رأسه $D$، ومسقطه العمودي على قاعدته $(AB)$ هو بالضرورة منتصفها $I$.}
+\fakh{المسافة من نقطة إلى مستقيم ليست مجرد المسافة إلى $A$ أو $B$؛ كما يجب الانتباه إلى أن معادلة المستوى المحوري تتطلب استخدام منتصف القطعة كنقطة مرور وشعاع القطعة كناظم، وليس العكس.}
+\tahaqquq{التحقق من التعامد بالجداء السلمي:
+\[\vect{ID} \cdot \vect{AB} = \left(-\frac{5}{2}\right)(1) + (-2)(4) + \left(-\frac{7}{4}\right)(-6) = -\frac{5}{2} - 8 + \frac{21}{2} = \frac{16}{2} - 8 = 0. \quad \checkmark\]
+التعامد تام، والحساب صحيح مئة بالمئة!}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- DZSE05
+\begin{exercice}[][إسقاط عمودي وتقاطع مستويين متعامدين]
+{\small\color{ramiGray}\textbf{الامتحان:} بكالوريا الجزائر — دورة جوان 2012 — شعبة العلوم التجريبية — الموضوع الثاني؛ التمرين الثاني}\par\smallskip
+في الفضاء المنسوب إلى معلم متعامد ومتجانس $(O;\vec i,\vec j,\vec k)$، نعتبر النقط:
+\[A(-1,0,1), \qquad B(2,1,0), \qquad C(1,-1,0).\]
+\begin{enumerate}
+\item بيّن أن النقط $A$ و $B$ و $C$ تعيّن مستويًا.
+\item بيّن أن معادلة ديكارتية للمستوي $(ABC)$ هي:
+\[2x - y + 5z - 3 = 0.\]
+\item لتكن النقطة $D(2,-1,3)$ والنقطة $H\left(\frac{13}{15},-\frac{13}{30},\frac{1}{6}\right)$.
+\begin{enumerate}
+\item تحقّق أن النقطة $D$ لا تنتمي إلى المستوي $(ABC)$.
+\item بيّن أن $H$ هي المسقط العمودي للنقطة $D$ على المستوي $(ABC)$.
+\item استنتج تعامد المستويين $(ADH)$ و $(ABC)$، ثم جد تمثيلًا وسيطيًا لتقاطعهما.
+\end{enumerate}
+\end{enumerate}
+\begin{solution}
+\tadhkir{قواعد الإسقاط العمودي وتعامد المستويات:
+1. $H$ هي المسقط العمودي للنقطة $D$ على المستوي $(P)$ إذا وفقط إذا كانت $H \in (P)$ وكان الشعاع $\vect{DH}$ مرتبطًا خطيًا بشعاع الناظم $\vec n_P$.
+2. يتعامد مستويان $(P)$ و $(Q)$ إذا كان شعاعاهما الناظميان متعامدين $(\vec n_P \cdot \vec n_Q = 0)$، أو إذا احتوى أحدهما مستقيمًا عموديًا على الآخر.
+3. مستقيم تقاطع مستويين متعامدين يوجهه شعاع عمودي على كلا الناظمين $(\vec u = \vec n_P \times \vec n_Q)$.}
+
+\khatwa{1) إثبات أن النقط $A, B, C$ تعيّن مستويًا}
+نحسب مركبات الشعاعين $\vect{AB}$ و $\vect{AC}$:
+\[\vect{AB} = \begin{pmatrix} 2 - (-1) \\ 1 - 0 \\ 0 - 1 \end{pmatrix} = \begin{pmatrix} 3 \\ 1 \\ -1 \end{pmatrix}, \qquad \vect{AC} = \begin{pmatrix} 1 - (-1) \\ -1 - 0 \\ 0 - 1 \end{pmatrix} = \begin{pmatrix} 2 \\ -1 \\ -1 \end{pmatrix}.\]
+ندرس الارتباط الخطي للشعاعين:
+محدد المركبتين الأوليين هو:
+\[\begin{vmatrix} 3 & 2 \\ 1 & -1 \end{vmatrix} = 3(-1) - 1(2) = -3 - 2 = -5 \ne 0.\]
+بما أن المحدد غير معدوم، فإن الشعاعين $\vect{AB}$ و $\vect{AC}$ غير مرتبطين خطيًا.
+ومنه فإن النقط $A$ و $B$ و $C$ ليست في استقامية، وبالتالي فهي تعيّن مستويًا وحيدًا يُرمز له بـ $(ABC)$.
+
+\khatwa{2) إثبات أن معادلة المستوي $(ABC)$ هي $2x - y + 5z - 3 = 0$}
+ليكن الشعاع $\vec n(2,-1,5)$. نختبر تعامده مع شعاعي التوجيه للمستوي:
+\begin{align*}
+\vec n \cdot \vect{AB} &= 2(3) + (-1)(1) + 5(-1) = 6 - 1 - 5 = 0 \implies \vec n \perp \vect{AB}, \\
+\vec n \cdot \vect{AC} &= 2(2) + (-1)(-1) + 5(-1) = 4 + 1 - 5 = 0 \implies \vec n \perp \vect{AC}.
+\end{align*}
+بما أن $\vec n$ شعاع غير معدوم وعمودي على شعاعين غير مرتبطين خطيًا من المستوي $(ABC)$، فهو شعاع ناظم له.
+معادلة المستوي $(ABC)$ تكتب من الشكل:
+\[2(x - x_A) - 1(y - y_A) + 5(z - z_A) = 0.\]
+بالتعويض بإحداثيات $A(-1,0,1)$:
+\[2(x + 1) - (y - 0) + 5(z - 1) = 0 \iff 2x + 2 - y + 5z - 5 = 0 \iff 2x - y + 5z - 3 = 0.\]
+إذن معادلة المستوي $(ABC)$ هي:
+\[(ABC): 2x - y + 5z - 3 = 0. \quad \checkmark\]
+
+\khatwa{3 — أ) التحقق من أن $D \notin (ABC)$}
+نعوّض إحداثيات النقطة $D(2,-1,3)$ في معادلة المستوي $(ABC)$:
+\[2(2) - (-1) + 5(3) - 3 = 4 + 1 + 15 - 3 = 17 \ne 0.\]
+الطرف الأيسر لا يساوي الصفر، إذن النقطة $D$ لا تنتمي إلى المستوي $(ABC)$.
+
+\khatwa{ب) إثبات أن $H$ هي المسقط العمودي للنقطة $D$ على $(ABC)$}
+حتى تكون $H$ هي المسقط العمودي لـ $D$ على $(ABC)$، يجب تحقق شرطين:
+\begin{enumerate}
+\item \textbf{انتماء $H$ إلى المستوي $(ABC)$:}
+نعوض إحداثيات $H\left(\frac{13}{15},-\frac{13}{30},\frac{1}{6}\right)$ في معادلة $(ABC)$:
+\begin{align*}
+2\left(\frac{13}{15}\right) - \left(-\frac{13}{30}\right) + 5\left(\frac{1}{6}\right) - 3 &= \frac{26}{15} + \frac{13}{30} + \frac{5}{6} - 3 \\
+&= \frac{52 + 13 + 25 - 90}{30} = \frac{90 - 90}{30} = 0.
+\end{align*}
+إذن $H \in (ABC)$. \checkmark
+
+\item \textbf{استقامة الشعاع $\vect{DH}$ مع الناظم $\vec n(2,-1,5)$:}
+نحسب مركبات الشعاع $\vect{DH}$:
+\[\vect{DH} = \begin{pmatrix} \frac{13}{15} - 2 \\ -\frac{13}{30} - (-1) \\ \frac{1}{6} - 3 \end{pmatrix} = \begin{pmatrix} -\frac{17}{15} \\ \frac{17}{30} \\ -\frac{17}{6} \end{pmatrix} = -\frac{17}{30} \begin{pmatrix} 2 \\ -1 \\ 5 \end{pmatrix} = -\frac{17}{30} \vec n.\]
+\end{enumerate}
+بما أن $H \in (ABC)$ والشعاع $\vect{DH}$ موازٍ للناظم $\vec n$، فإن المستقيم $(DH)$ عمودي على المستوي $(ABC)$ في النقطة $H$.
+نستنتج أن النقطة $H$ هي بالفعل المسقط العمودي للنقطة $D$ على المستوي $(ABC)$.
+
+\khatwa{جـ) تعامد المستويين $(ADH)$ و $(ABC)$ والتمثيل الوسيطي لتقاطعهما}
+\textbf{تعامد المستويين:}
+بما أن $H$ هي المسقط العمودي لـ $D$ على $(ABC)$، فإن المستقيم $(DH)$ عمودي على المستوي $(ABC)$.
+وبما أن النقطتين $D$ و $H$ تنتميان إلى المستوي $(ADH)$، فإن المستقيم $(DH)$ محتوى في المستوي $(ADH)$.
+وحسب مبرهنة الهندسة الفضائية: إذا احتوى مستوٍ مستقيمًا عموديًا على مستوٍ ثانٍ، فإن المستويين متعامدان.
+إذن: المستويان $(ADH)$ و $(ABC)$ متعامدان: $(ADH) \perp (ABC)$.
+
+\par\textbf{التمثيل الوسيطي لمستقيم التقاطع $(\Delta)$:}
+المستويان متقاطعان وفق مستقيم $(\Delta)$.
+نلاحظ أن النقطة $A(-1,0,1)$ تنتمي إلى المستوي $(ABC)$ بحكم التعريف، وتنتمي كذلك إلى المستوي $(ADH)$، إذن $A \in (\Delta)$.
+لتحديد شعاع توجيه $(\Delta)$، نحسب شعاع الناظم للمستوي $(ADH)$:
+الشعاعان الموجهان لـ $(ADH)$ هما $\vect{AD} = (3, -1, 2)$ و $\vect{DH} \parallel \vec n_1(2, -1, 5)$.
+شعاع ناظم $\vec n_2(a,b,c)$ للمستوي $(ADH)$ يعامد $\vect{AD}$ و $\vec n_1$:
+\[\begin{cases} 3a - b + 2c = 0 \\ 2a - b + 5c = 0 \end{cases} \implies a - 3c = 0 \implies a = 3c, \quad b = 11c.\]
+بوضع $c = 1$ نجد $\vec n_2 = (3, 11, 1)$.
+شعاع توجيه مستقيم التقاطع $\vec u$ يعامد كلاً من $\vec n_1(2,-1,5)$ و $\vec n_2(3,11,1)$:
+\[\vec u = \vec n_1 \times \vec n_2 = \begin{pmatrix} (-1)(1) - 5(11) \\ 5(3) - 2(1) \\ 2(11) - (-1)(3) \end{pmatrix} = \begin{pmatrix} -56 \\ 13 \\ 25 \end{pmatrix}.\]
+نأخذ $\vec u(56, -13, -25)$.
+بما أن $A(-1,0,1) \in (\Delta)$، فإن التمثيل الوسيطي لمستقيم التقاطع هو:
+\[(\Delta): \begin{cases} x = -1 + 56t \\ y = -13t \\ z = 1 - 25t \end{cases} \qquad (t \in \R).\]
+
+\khatwa{التمثيل الفضائي للمستويين المتعامدين والإسقاط}
+\begin{shakl}
+\begin{tikzpicture}[scale=1.15]
+% المستوي الأفقي (ABC)
+\fill[ramiTeal!12, opacity=0.85] (-3,-0.5) -- (2.5,-0.5) -- (4.2,2.2) -- (-1.3,2.2) -- cycle;
+\draw[ramiTeal, line width=1.1pt] (-3,-0.5) -- (2.5,-0.5) -- (4.2,2.2) -- (-1.3,2.2) -- cycle;
+\node[ramiTeal, font=\small\bfseries] at (3.4,1.8) {$(ABC)$};
+
+% المستوي الرأسي (ADH) المتعامد
+\fill[ramiNavy!10, opacity=0.75] (-0.8,-0.2) -- (2.8,0.3) -- (2.8,3.8) -- (-0.8,3.3) -- cycle;
+\draw[ramiNavy, line width=1.1pt] (-0.8,-0.2) -- (2.8,0.3) -- (2.8,3.8) -- (-0.8,3.3) -- cycle;
+\node[ramiNavy, font=\small\bfseries] at (2.4,3.5) {$(ADH)$};
+
+% مستقيم التقاطع Delta
+\draw[ramiPurple, line width=1.4pt] (-1.2,-0.25) -- (3.2,0.35) node[right, font=\footnotesize\bfseries] {$(\Delta)$};
+
+% النقطة D في المستوي الرأسي
+\coordinate (D) at (1.2, 2.8);
+\filldraw[ramiNavy] (D) circle (2pt) node[above right, font=\footnotesize\bfseries] {$D(2,-1,3)$};
+
+% المسقط H على المستوي الأفقي
+\coordinate (H) at (1.2, 0.1);
+\filldraw[ramiRed] (H) circle (2pt) node[below right, font=\footnotesize\bfseries] {$H\left(\frac{13}{15},-\frac{13}{30},\frac{1}{6}\right)$};
+
+% الإسقاط العمودي DH
+\draw[ramiRed, line width=1.3pt, dashed] (D) -- (H);
+\node[ramiRed, font=\tiny\bfseries] at (0.7, 1.5) {$\vect{DH} \perp (ABC)$};
+
+% رمز الزاوية القائمة عند H
+\draw[ramiRed, line width=0.8pt] (H) ++(0,0.3) -- ++(0.3,0.05) -- ++(0,-0.3);
+
+% النقطة A على مستقيم التقاطع
+\coordinate (A) at (0.2, -0.05);
+\filldraw[ramiPurple] (A) circle (2pt) node[below left, font=\footnotesize\bfseries] {$A(-1,0,1)$};
+\draw[ramiNavy, line width=1pt] (A) -- (D);
+\draw[ramiNavy, line width=1pt, dashed] (A) -- (H);
+
+% شعاع الناظم n1
+\draw[-{Stealth}, ramiTeal, line width=1.2pt] (-1.8, 0.8) -- ++(0, 1.4) node[above, font=\scriptsize\bfseries] {$\vec n_1(2,-1,5)$};
+% شعاع الناظم n2
+\draw[-{Stealth}, ramiNavy, line width=1.2pt] (1.0, 1.8) -- ++(-1.3, 0.2) node[left, font=\scriptsize\bfseries] {$\vec n_2(3,11,1)$};
+\end{tikzpicture}
+\end{shakl}
+
+\limadha{لماذا اشترطنا تحقّق الشرطين لإثبات الإسقاط؟ لأن موازاة الشعاع $\vect{DH}$ للناظم تعني فقط أن المستقيم $(DH)$ عمودي على المستوي، لكنها لا تضمن أن $H$ تقع داخل المستوي نفسه. بانضمام الشرط $H \in (ABC)$ يصبح $H$ هو المسقط بنجاح تام.}
+\fakh{تجنب الخلط بين شعاع ناظم مستوٍ وشعاع توجيه مستقيم تقاطع: شعاع التقاطع يكون عموديًا على كلا الناظمين معًا، لذا يحسب بالجداء الشعاعي للناظمين أو بحل جملة معادلتي المستويين بوضع وسيط حر.}
+\tahaqquq{التحقق من تعامد شعاع التقاطع مع الناظمين:
+\[\vec u \cdot \vec n_1 = 56(2) + (-13)(-1) + (-25)(5) = 112 + 13 - 125 = 0. \quad \checkmark\]
+\[\vec u \cdot \vec n_2 = 56(3) + (-13)(11) + (-25)(1) = 168 - 143 - 25 = 0. \quad \checkmark\]
+النتيجة متسقة تمامًا والمستقيم يقع في كلا المستويين!}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- DZSE07
+\begin{exercice}[][مستقيمات غير مستوية وحجم رباعي وجوه]
+{\small\color{ramiGray}\textbf{الامتحان:} بكالوريا الجزائر — دورة جوان 2013 — شعبة العلوم التجريبية — الموضوع الأول؛ التمرين الأول}\par\smallskip
+في الفضاء المنسوب إلى معلم متعامد ومتجانس $(O;\vec i,\vec j,\vec k)$، نعتبر النقط:
+\[A(-1,1,3), \qquad B(1,0,-1), \qquad C(2,-1,1), \qquad D(2,0,-1)\]
+والمستوي $(P)$ ذا المعادلة الديكارتية:
+\[2y + z + 1 = 0.\]
+والمستقيم $(\Delta)$ المعرّف بتمثيله الوسيطي:
+\[(\Delta): \begin{cases} x = -1 \\ y = 2 + \beta \\ z = 1 - 2\beta \end{cases} \qquad (\beta \in \R).\]
+\begin{enumerate}
+\item أكتب تمثيلًا وسيطيًا للمستقيم $(BC)$، وتحقّق أنه محتوى في المستوي $(P)$.
+\item بيّن أن المستقيمين $(\Delta)$ و $(BC)$ ليسا من نفس المستوي (متخالفان).
+\item احسب المسافة بين النقطة $A$ والمستوي $(P)$.
+\par
+بيّن أن النقطة $D$ تنتمي إلى المستوي $(P)$، وأن المثلث $BCD$ قائم في $D$.
+\item بيّن أن النقط $A, B, C, D$ تشكل رباعي وجوه $ABCD$، ثم احسب حجمه $\mathcal{V}$.
+\end{enumerate}
+\begin{solution}
+\tadhkir{مبادئ الهندسة الفضائية وحساب الحجوم:
+1. يكون مستقيم محتوى في مستوٍ إذا كانت جميع نقطه تحقق معادلته الديكارتية.
+2. مستقيمان في الفضاء غير مستويين (متخالفان) إذا وفقط إذا كانا غير متوازيين وغير متقاطعين.
+3. تشكل أربع نقط $A, B, C, D$ رباعي وجوه إذا لم تكن في نفس المستوي؛ وحجمه يُعطى بالقانون:
+\[\mathcal{V} = \frac{1}{3} \times \text{مساحة القاعدة} \times \text{الارتفاع المتعلق بها} = \frac{1}{3} \mathcal{B} \times h.\]}
+
+\khatwa{1) التمثيل الوسيطي للمستقيم $(BC)$ واحتواؤه في $(P)$}
+نحسب مركبات شعاع التوجيه $\vect{BC}$:
+\[\vect{BC} = \begin{pmatrix} 2 - 1 \\ -1 - 0 \\ 1 - (-1) \end{pmatrix} = \begin{pmatrix} 1 \\ -1 \\ 2 \end{pmatrix}.\]
+المستقيم $(BC)$ يشمل النقطة $B(1,0,-1)$ ويوجهه الشعاع $\vect{BC}(1,-1,2)$.
+إذن تمثيله الوسيطي هو:
+\[(BC): \begin{cases} x = 1 + t \\ y = -t \\ z = -1 + 2t \end{cases} \qquad (t \in \R).\]
+
+\par\textbf{التحقق من احتواء $(BC)$ في المستوي $(P)$:}
+نعوّض إحداثيات النقطة العامة للمستقيم $(BC)$ في معادلة المستوي $(P): 2y + z + 1 = 0$:
+\[2(-t) + (-1 + 2t) + 1 = -2t - 1 + 2t + 1 = 0.\]
+المعادلة محققة من أجل كل قيمة حقيقية للوسيط $t$.
+نستنتج أن جميع نقط المستقيم $(BC)$ تنتمي إلى المستوي $(P)$، أي أن: $(BC) \subset (P)$.
+
+\khatwa{2) إثبات أن المستقيمين $(\Delta)$ و $(BC)$ غير مستويين}
+يكون المستقيمان غير مستويين إذا لم يكونا متوازيين ولم يكونا متقاطعين:
+\begin{enumerate}
+\item \textbf{اختبار التوازي:}
+شعاع توجيه $(\Delta)$ هو $\vec u_\Delta(0, 1, -2)$.
+شعاع توجيه $(BC)$ هو $\vec u_{BC}(1, -1, 2)$.
+نلاحظ أن المركبة الأولى لـ $\vec u_\Delta$ تساوي $0$ بينما المركبة الأولى لـ $\vec u_{BC}$ تساوي $1 \ne 0$.
+إذن لا يوجد عدد حقيقي $k$ يحقق $\vec u_\Delta = k \vec u_{BC}$؛ وبالتالي فإن الشعاعين غير مرتبطين خطيًا والمستقيمين غير متوازيين.
+
+\item \textbf{اختبار التقاطع:}
+نبحث عن وجود نقطة تقاطع بحل الجملة المكونة من التمثيلين الوسيطيين:
+\[\begin{cases} 1 + t = -1 & \cdots (1) \\ -t = 2 + \beta & \cdots (2) \\ -1 + 2t = 1 - 2\beta & \cdots (3) \end{cases}\]
+من المعادلة $(1)$: $t = -2$.
+بالتعويض في المعادلة $(2)$: $-(-2) = 2 + \beta \implies 2 = 2 + \beta \implies \beta = 0$.
+نعوّض الآن القيمتين $t = -2$ و $\beta = 0$ في المعادلة الثالثة $(3)$:
+\[\text{الطرف الأيمن: } 1 - 2(0) = 1, \qquad \text{الطرف الأيسر: } -1 + 2(-2) = -1 - 4 = -5.\]
+بما أن $-5 \ne 1$، فإن الجملة مستحيلة الحل؛ أي لا توجد نقطة مشتركة بين المستقيمين.
+\end{enumerate}
+بما أن المستقيمين $(\Delta)$ و $(BC)$ غير متوازيين وغير متقاطعين، فهما \textbf{غير مستويين} (متخالفان).
+
+\khatwa{3) المسافة بين $A$ و $(P)$، وطبيعة المثلث $BCD$}
+\textbf{حساب المسافة بين $A$ و $(P)$:}
+معادلة المستوي هي $(P): 0x + 2y + z + 1 = 0$.
+بتطبيق قانون المسافة من نقطة إلى مستوٍ:
+\[d(A, (P)) = \frac{|2y_A + z_A + 1|}{\sqrt{0^2 + 2^2 + 1^2}} = \frac{|2(1) + 3 + 1|}{\sqrt{4 + 1}} = \frac{|6|}{\sqrt{5}} = \frac{6}{\sqrt{5}} = \frac{6\sqrt{5}}{5}.\]
+
+\par\textbf{إثبات أن النقطة $D \in (P)$:}
+نعوض إحداثيات $D(2,0,-1)$ في معادلة $(P)$:
+\[2(0) + (-1) + 1 = 0 - 1 + 1 = 0.\]
+إذن: $D \in (P)$. \checkmark
+
+\par\textbf{إثبات أن المثلث $BCD$ قائم في $D$:}
+نحسب مركبات الشعاعين $\vect{DB}$ و $\vect{DC}$:
+\[\vect{DB} = \begin{pmatrix} 1 - 2 \\ 0 - 0 \\ -1 - (-1) \end{pmatrix} = \begin{pmatrix} -1 \\ 0 \\ 0 \end{pmatrix}, \qquad \vect{DC} = \begin{pmatrix} 2 - 2 \\ -1 - 0 \\ 1 - (-1) \end{pmatrix} = \begin{pmatrix} 0 \\ -1 \\ 2 \end{pmatrix}.\]
+نحسب الجداء السلمي:
+\[\vect{DB} \cdot \vect{DC} = (-1)(0) + (0)(-1) + (0)(2) = 0 + 0 + 0 = 0.\]
+بما أن $\vect{DB} \cdot \vect{DC} = 0$، فإن الشعاعين متعامدان: $\vect{DB} \perp \vect{DC}$.
+نستنتج أن المثلث $BCD$ هو \textbf{مثلث قائم في الرأس $D$}.
+
+\khatwa{4) إثبات أن $ABCD$ رباعي وجوه وحساب حجمه}
+\textbf{إثبات تشكيل رباعي وجوه:}
+النقط $B, C, D$ تقع في المستوي $(P)$، والمثلث $BCD$ غير منعدم المساحة (قائم وطولا ضلعيه القائمين غير معدومين).
+بينما النقطة $A$ لا تنتمي إلى المستوي $(P)$ لأن $d(A, (P)) = \frac{6}{\sqrt{5}} \ne 0$.
+إذن النقط الأربع $A, B, C, D$ ليست في نفس المستوي، وبالتالي فهي تشكل \textbf{رباعي وجوه} رأسه $A$ وقاعدته المثلث $BCD$.
+
+\par\textbf{حساب الحجم $\mathcal{V}$:}
+\begin{itemize}
+\item مساحة القاعدة $\mathcal{B}$ (المثلث القائم $BCD$ في $D$):
+\[DB = \|\vect{DB}\| = \sqrt{(-1)^2 + 0^2 + 0^2} = 1.\]
+\[DC = \|\vect{DC}\| = \sqrt{0^2 + (-1)^2 + 2^2} = \sqrt{1 + 4} = \sqrt{5}.\]
+\[\mathcal{B} = \frac{1}{2} \times DB \times DC = \frac{1}{2} \times 1 \times \sqrt{5} = \frac{\sqrt{5}}{2}.\]
+\item الارتفاع المتعلق بالقاعدة $BCD$ هو مسافة الرأس $A$ عن المستوي $(P)$:
+\[h = d(A, (P)) = \frac{6}{\sqrt{5}}.\]
+\end{itemize}
+بتطبيق قانون حجم رباعي الوجوه:
+\[\mathcal{V} = \frac{1}{3} \times \mathcal{B} \times h = \frac{1}{3} \times \frac{\sqrt{5}}{2} \times \frac{6}{\sqrt{5}} = \frac{1}{3} \times \frac{6}{2} = \frac{3}{3} = 1.\]
+إذن: حجم رباعي الوجوه $ABCD$ هو:
+\[\mathcal{V} = 1 \text{ وحدة حجم}.\]
+
+\khatwa{التمثيل الفضائي لرباعي الوجوه والمستقيمات}
+\begin{shakl}
+\begin{tikzpicture}[scale=1.15, >=Stealth]
+% Bounding box
+\path (-4.2,-2.2) rectangle (4.8,4.2);
+
+% Plane (P) base
+\fill[ramiTeal!10, opacity=0.85] (-3.5,-1.2) -- (3.5,-1.2) -- (4.8,2.0) -- (-2.2,2.0) -- cycle;
+\draw[ramiTeal, line width=1.1pt] (-3.5,-1.2) -- (3.5,-1.2) -- (4.8,2.0) -- (-2.2,2.0) -- cycle;
+\node[ramiTeal, font=\small\bfseries] at (4.2, 1.6) {$(P): 2y+z+1=0$};
+
+% Base vertices of tetrahedron BCD on plane (P)
+\coordinate (D) at (0.2, -0.1);
+\coordinate (B) at (-1.8, -0.4);
+\coordinate (C) at (2.2, 0.7);
+
+% Shaded base triangle BCD
+\fill[ramiTeal!25, opacity=0.9] (B) -- (D) -- (C) -- cycle;
+\draw[ramiNavy, line width=1.3pt] (B) -- (D);
+\draw[ramiNavy, line width=1.3pt] (D) -- (C);
+\draw[ramiNavy, line width=1.3pt] (B) -- (C);
+
+% Right angle at D (in perspective along DB and DC)
+\draw[ramiRed, line width=0.8pt] (D) ++(-0.25,-0.04) -- ++(0.18,0.07) -- ++(0.25,0.04);
+
+% Line (BC) extension
+\draw[ramiNavy!50, line width=0.8pt, dashdotted] (B) -- ++(-1.0, -0.15);
+\draw[ramiNavy!50, line width=0.8pt, dashdotted] (C) -- ++(1.0, 0.15) node[above right, font=\scriptsize\bfseries] {$(BC) \subset (P)$};
+
+% Apex A of tetrahedron
+\coordinate (A) at (0.5, 3.3);
+\filldraw[ramiNavy] (A) circle (2.2pt) node[above, font=\footnotesize\bfseries] {$A(-1,1,3)$};
+
+% Tetrahedron lateral faces shading
+\fill[ramiNavy!8, opacity=0.6] (A) -- (B) -- (D) -- cycle;
+\fill[ramiNavy!14, opacity=0.6] (A) -- (D) -- (C) -- cycle;
+
+% Lateral edges
+\draw[ramiNavy, line width=1.3pt] (A) -- (B);
+\draw[ramiNavy, line width=1.3pt] (A) -- (D);
+\draw[ramiNavy, line width=1.3pt] (A) -- (C);
+
+% Orthogonal altitude AH
+\coordinate (H) at (0.5, 0.6);
+\draw[ramiRed, line width=1.2pt, dashed] (A) -- (H) node[midway, left, font=\scriptsize\bfseries] {$h = \frac{6}{\sqrt{5}}$};
+\filldraw[ramiRed] (H) circle (1.6pt) node[below right, font=\tiny\bfseries] {$H$};
+\draw[ramiRed, line width=0.7pt] (H) ++(0,0.2) -- ++(0.2,0.05) -- ++(0,-0.2);
+
+% Skew line (\Delta) floating above (P)
+\draw[ramiOrange, line width=1.3pt] (-2.5, 1.8) -- (-0.8, 3.6) node[above, font=\scriptsize\bfseries] {$(\Delta) \not\subset (P)$};
+\draw[ramiOrange!50, dashed, line width=0.8pt] (-2.5, 1.8) -- (-2.5, 0.2);
+\node[ramiOrange!90!black, font=\tiny\bfseries] at (-2.6, 2.8) {\RL{متخالف مع} $(BC)$};
+
+% Point markers
+\filldraw[ramiNavy] (B) circle (2pt) node[below left, font=\footnotesize\bfseries] {$B(1,0,-1)$};
+\filldraw[ramiNavy] (C) circle (2pt) node[right, font=\footnotesize\bfseries] {$C(2,-1,1)$};
+\filldraw[ramiRed] (D) circle (2pt) node[below, font=\footnotesize\bfseries] {$D(2,0,-1)$};
+
+% Geometric values labels
+\node[ramiTeal!80!black, font=\scriptsize\bfseries] at (0.3, 0.25) {$\mathcal{B} = \frac{\sqrt{5}}{2}$};
+\node[ramiNavy, font=\small\bfseries] at (2.8, 2.8) {$\mathcal{V}_{ABCD} = \frac{1}{3}\mathcal{B}h = 1$};
+\end{tikzpicture}
+\end{shakl}
+
+\limadha{لماذا أثبتنا عدم التوازي وعدم التقاطع معًا؟ لأن عدم التقاطع وحده في الفضاء قد يعني أن المستقيمين متوازيان في نفس المستوي؛ ولا يثبت التخالف إلا بنفي التوازي ونفي التقاطع في آن واحد.}
+\fakh{انتبه عند حساب حجم رباعي الوجوه: المعامل هو $\frac{1}{3}$ وليس $\frac{1}{2}$، والارتفاع هو المسافة العمودية من الرأس إلى مستوي القاعدة، وليس طول الحرف $AD$.}
+\tahaqquq{طريقة التحقق بالجداء المختلط (المحدد):
+\[\det(\vect{AB},\vect{AC},\vect{AD}) = \begin{vmatrix} 2 & 3 & 3 \\ -1 & -2 & -1 \\ -4 & -2 & -4 \end{vmatrix} = 2(8-2) - 3(4-4) + 3(2-8) = 12 - 0 - 18 = -6.\]
+الحجم يساوي سدس القيمة المطلقة للمحدد: $\mathcal{V} = \frac{|-6|}{6} = 1$. \checkmark التطابق تام!}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- FRGA09
+\begin{exercice}[][آسيا 2011: مكعب وإسقاط وتصنيف رباعي وجوه]
+{\small\color{ramiGray}\textbf{الامتحان:} البكالوريا الفرنسية — آسيا جوان 2011 — شعبة العلوم \LR{(S)} — الرياضيات العامة؛ التمرين الثالث}\par\smallskip
+نعتبر مكعبًا $ABCDEFGH$ طول حرفه $1$. لتكن النقطة $I$ نقطة تقاطع المستقيم $(EC)$ والمستوي $(AFH)$.
+\begin{enumerate}
+\item في المعلم المتعامد والمتجانس $(D; \vect{DA}, \vect{DC}, \vect{DH})$، نأخذ إحداثيات رؤوس المكعب:
+\[A(1,0,0), \ B(1,1,0), \ C(0,1,0), \ D(0,0,0), \ E(1,0,1), \ F(1,1,1), \ G(0,1,1), \ H(0,0,1).\]
+\begin{enumerate}
+\item حدّد تمثيلًا وسيطيًا للمستقيم $(EC)$.
+\item حدّد معادلة ديكارتية للمستوي $(AFH)$.
+\item استنتج إحداثيات النقطة $I$، ثم أثبت أنها المسقط العمودي للنقطة $E$ على المستوي $(AFH)$.
+\item تحقّق أن $EI = \frac{\sqrt{3}}{3}$.
+\item أثبت أن المستقيم $(HI)$ عمودي على المستقيم $(AF)$. ماذا تمثل النقطة $I$ بالنسبة للمثلث $AFH$؟
+\end{enumerate}
+\item نقول إن رباعي وجوه من:
+\begin{itemize}
+\item \textbf{النوع 1} إذا كانت وجوهه الأربعة متساوية المساحة.
+\item \textbf{النوع 2} إذا كانت أحرفه المتقابلة متعامدة مثنى مثنى.
+\item \textbf{النوع 3} إذا جمع بين خواص النوعين 1 و 2 معًا.
+\end{itemize}
+حدّد نوع أو أنواع رباعي الوجوه $EAFH$ مع التبرير الرياضي الدقيق.
+\end{enumerate}
+\begin{solution}
+\tadhkir{الهندسة التحليلية في المكعب وتصنيف رباعيات الوجوه:
+1. القطر الفضائي للمكعب $(EC)$ يعامد المستوي $(AFH)$ ويمر بمركز ثقله.
+2. يكون رباعي الوجوه متساوي المساحات (النوع 1) إذا تساوت مساحات وجوهه الأربعة.
+3. تكون الأحرف المتقابلة متعامدة (النوع 2) إذا تعامد كل زوج من الأحرف غير المشتركة في رأس:
+\[(EA) \perp (FH), \qquad (EF) \perp (AH), \qquad (EH) \perp (AF).\]}
+
+\khatwa{1 — أ) التمثيل الوسيطي للمستقيم $(EC)$}
+النقطتان $E(1,0,1)$ و $C(0,1,0)$ تحددان شعاع التوجيه $\vect{CE}$:
+\[\vect{CE} = \begin{pmatrix} 1 - 0 \\ 0 - 1 \\ 1 - 0 \end{pmatrix} = \begin{pmatrix} 1 \\ -1 \\ 1 \end{pmatrix}.\]
+المستقيم $(EC)$ يشمل النقطة $C(0,1,0)$ ويوجهه $\vect{CE}(1,-1,1)$.
+إذن تمثيله الوسيطي هو:
+\[(EC): \begin{cases} x = t \\ y = 1 - t \\ z = t \end{cases} \qquad (t \in \R).\]
+
+\khatwa{ب) معادلة ديكارتية للمستوي $(AFH)$}
+لدينا $A(1,0,0)$ و $F(1,1,1)$ و $H(0,0,1)$.
+نحسب مركبات الشعاعين $\vect{AF}$ و $\vect{AH}$:
+\[\vect{AF} = \begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}, \qquad \vect{AH} = \begin{pmatrix} -1 \\ 0 \\ 1 \end{pmatrix}.\]
+ليكن $\vec n(a,b,c)$ شعاع ناظم للمستوي $(AFH)$؛ فهو يعامد الشعاعين:
+\[\begin{cases} \vec n \cdot \vect{AF} = 0 \implies b + c = 0 \implies c = -b \\ \vec n \cdot \vect{AH} = 0 \implies -a + c = 0 \implies a = c \end{cases} \implies a = -b = c.\]
+بأخذ $b = -1$ نجد $a = 1$ و $c = 1$، ومنه: $\vec n = (1, -1, 1)$.
+بما أن المستوي يمر بـ $A(1,0,0)$:
+\[1(x - 1) - 1(y - 0) + 1(z - 0) = 0 \iff x - y + z - 1 = 0.\]
+إذن:
+\[(AFH): x - y + z - 1 = 0. \quad \checkmark\]
+
+\khatwa{جـ) إحداثيات $I$ وإثبات أنها المسقط العمودي لـ $E$}
+\textbf{إيجاد إحداثيات $I$:}
+نعوض تمثيل $(EC)$ في معادلة المستوي $(AFH)$:
+\[t - (1 - t) + t - 1 = 0 \iff 3t - 2 = 0 \iff t = \frac{2}{3}.\]
+بالتعويض في إحداثيات المستقيم نجد:
+\[x_I = \frac{2}{3}, \qquad y_I = 1 - \frac{2}{3} = \frac{1}{3}, \qquad z_I = \frac{2}{3} \implies I\left(\frac{2}{3}, \frac{1}{3}, \frac{2}{3}\right).\]
+\textbf{إثبات أن $I$ المسقط العمودي لـ $E$:}
+بما أن النقطة $I$ تنتمي إلى المستوي $(AFH)$، نحسب مركبات الشعاع $\vect{IE}$:
+\[\vect{IE} = \begin{pmatrix} 1 - \frac{2}{3} \\ 0 - \frac{1}{3} \\ 1 - \frac{2}{3} \end{pmatrix} = \begin{pmatrix} \frac{1}{3} \\ -\frac{1}{3} \\ \frac{1}{3} \end{pmatrix} = \frac{1}{3} \begin{pmatrix} 1 \\ -1 \\ 1 \end{pmatrix} = \frac{1}{3} \vec n.\]
+الشعاع $\vect{IE}$ مرتبط خطيًا بشعاع الناظم $\vec n$ للمستوي $(AFH)$ والنقطة $I \in (AFH)$.
+إذن: النقطة $I$ هي المسقط العمودي للنقطة $E$ على المستوي $(AFH)$.
+
+\khatwa{د) التحقق من أن $EI = \frac{\sqrt{3}}{3}$}
+نحسب الطول $EI$:
+\[EI = \|\vect{IE}\| = \sqrt{\left(\frac{1}{3}\right)^2 + \left(-\frac{1}{3}\right)^2 + \left(\frac{1}{3}\right)^2} = \sqrt{\frac{1}{9} + \frac{1}{9} + \frac{1}{9}} = \sqrt{\frac{3}{9}} = \frac{\sqrt{3}}{3}. \quad \checkmark\]
+
+\khatwa{هـ) إثبات أن $(HI) \perp (AF)$ وما تمثله النقطة $I$}
+نحسب مركبات الشعاع $\vect{HI}$:
+\[\vect{HI} = \begin{pmatrix} \frac{2}{3} - 0 \\ \frac{1}{3} - 0 \\ \frac{2}{3} - 1 \end{pmatrix} = \begin{pmatrix} \frac{2}{3} \\ \frac{1}{3} \\ -\frac{1}{3} \end{pmatrix}.\]
+نحسب الجداء السلمي مع $\vect{AF}(0,1,1)$:
+\[\vect{HI} \cdot \vect{AF} = \left(\frac{2}{3}\right)(0) + \left(\frac{1}{3}\right)(1) + \left(-\frac{1}{3}\right)(1) = 0 + \frac{1}{3} - \frac{1}{3} = 0.\]
+بما أن المستقيمين $(HI)$ و $(AF)$ يقعان في المستوي $(AFH)$ وجداؤهما السلمي معدوم، فإن:
+\[(HI) \perp (AF).\]
+وبالتالي فإن المستقيم $(HI)$ هو الارتفاع المتعلق بالضلع $[AF]$ في المثلث $AFH$.
+وبالمثل تمامًا:
+\[\vect{AI} = \begin{pmatrix} -\frac{1}{3} \\ \frac{1}{3} \\ \frac{2}{3} \end{pmatrix}, \qquad \vect{HF} = \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix} \implies \vect{AI} \cdot \vect{HF} = -\frac{1}{3} + \frac{1}{3} + 0 = 0 \implies (AI) \perp (HF).\]
+إذن $I$ هي نقطة تلاقي الارتفاعات (الملتقى الارتفاعي) للمثلث $AFH$.
+علاوة على ذلك، أطوال أضلاع المثلث $AFH$ هي:
+\[AF = \sqrt{0^2 + 1^2 + 1^2} = \sqrt{2}, \quad AH = \sqrt{(-1)^2 + 0^2 + 1^2} = \sqrt{2}, \quad HF = \sqrt{1^2 + 1^2 + 0^2} = \sqrt{2}.\]
+فالمثلث $AFH$ متساوي الأضلاع؛ وعليه فإن النقطة $I$ تمثل في آن واحد:
+\textbf{مركز ثقله، وملتقى ارتفاعاته، ومركز دائرته المحيطة}.
+وبالفعل: $\frac{A + F + H}{3} = \left(\frac{1+1+0}{3}, \frac{0+1+0}{3}, \frac{0+1+1}{3}\right) = \left(\frac{2}{3}, \frac{1}{3}, \frac{2}{3}\right) = I$.
+
+\khatwa{2) تصنيف رباعي الوجوه $EAFH$}
+\textbf{دراسة التساوي في مساحات الوجوه (النوع 1):}
+\begin{itemize}
+\item الوجوه $EAF$ و $EAH$ و $EFH$ هي مثلثات قائمة في الرأس $E$ (لأن أحرف المكعب المنطلقة من $E$ متعامدة مثنى مثنى)، وطول ضلعي كل زاوية قائمة هو $1$.
+إذن مساحة كل منها:
+\[\mathcal{S}_1 = \mathcal{S}_2 = \mathcal{S}_3 = \frac{1}{2} \times 1 \times 1 = \frac{1}{2}.\]
+\item الوجه الرابع $AFH$ هو مثلث متساوي الأضلاع طول ضلعه $a = \sqrt{2}$. مساحته:
+\[\mathcal{S}_4 = \frac{\sqrt{3}}{4} a^2 = \frac{\sqrt{3}}{4} (\sqrt{2})^2 = \frac{\sqrt{3}}{4} \times 2 = \frac{\sqrt{3}}{2}.\]
+\end{itemize}
+بما أن $\frac{\sqrt{3}}{2} \ne \frac{1}{2}$، فإن الوجوه الأربعة ليست متساوية المساحة؛ ومنه فإن رباعي الوجوه \textbf{ليس من النوع 1} (وبالتالي ليس من النوع 3).
+
+\par\textbf{دراسة تعامد الأحرف المتقابلة (النوع 2):}
+أزواج الأحرف المتقابلة في رباعي الوجوه $EAFH$ هي:
+\begin{enumerate}
+\item الحرفان $[EA]$ و $[FH]$:
+$\vect{EA} = (0,0,-1)$ و $\vect{FH} = (-1,-1,0)$.
+$\vect{EA} \cdot \vect{FH} = 0( -1) + 0(-1) + (-1)(0) = 0 \implies (EA) \perp (FH)$.
+\item الحرفان $[EF]$ و $[AH]$:
+$\vect{EF} = (0,1,0)$ و $\vect{AH} = (-1,0,1)$.
+$\vect{EF} \cdot \vect{AH} = 0(-1) + 1(0) + 0(1) = 0 \implies (EF) \perp (AH)$.
+\item الحرفان $[EH]$ و $[AF]$:
+$\vect{EH} = (-1,0,0)$ و $\vect{AF} = (0,1,1)$.
+$\vect{EH} \cdot \vect{AF} = (-1)(0) + 0(1) + 0(1) = 0 \implies (EH) \perp (AF)$.
+\end{enumerate}
+بما أن كل زوج من الأحرف المتقابلة متعامد، فإن رباعي الوجوه $EAFH$ هو \textbf{من النوع 2 فقط} (رباعي وجوه متعامد الأحرف المتقابلة — \textenglish{tétraèdre orthocentrique}).
+
+\khatwa{التمثيل الفضائي للمكعب ورباعي الوجوه $EAFH$}
+\begin{shakl}
+\begin{tikzpicture}[x={(0.9cm,-0.2cm)}, y={(0.55cm,0.45cm)}, z={(0cm,1cm)}, scale=1.3, >=Stealth]
+% Bounding box
+\path (-1.2,-1.2) rectangle (4.8,3.8);
+
+% Cube vertices
+\coordinate (D) at (0,0,0);
+\coordinate (A) at (2.4,0,0);
+\coordinate (B) at (2.4,2.4,0);
+\coordinate (C) at (0,2.4,0);
+\coordinate (H) at (0,0,2.4);
+\coordinate (E) at (2.4,0,2.4);
+\coordinate (F) at (2.4,2.4,2.4);
+\coordinate (G) at (0,2.4,2.4);
+
+% Coordinate frame axes at origin D
+\draw[->, line width=1.1pt, ramiGray!80] (D) -- ++(1.0,0,0) node[below right, font=\tiny\bfseries] {$\vect{DA}=\vec i$};
+\draw[->, line width=1.1pt, ramiGray!80] (D) -- ++(0,1.0,0) node[above right, font=\tiny\bfseries] {$\vect{DC}=\vec j$};
+\draw[->, line width=1.1pt, ramiGray!80] (D) -- ++(0,0,1.0) node[left, font=\tiny\bfseries] {$\vect{DH}=\vec k$};
+
+% Hidden cube edges (dashed)
+\draw[ramiGray, line width=0.7pt, dashed] (D) -- (A);
+\draw[ramiGray, line width=0.7pt, dashed] (D) -- (C);
+\draw[ramiGray, line width=0.7pt, dashed] (D) -- (H);
+
+% Visible cube edges
+\draw[ramiNavy!35, line width=0.9pt] (A) -- (B) -- (C);
+\draw[ramiNavy!35, line width=0.9pt] (E) -- (F) -- (G) -- (H) -- cycle;
+\draw[ramiNavy!35, line width=0.9pt] (A) -- (E);
+\draw[ramiNavy!35, line width=0.9pt] (B) -- (F);
+\draw[ramiNavy!35, line width=0.9pt] (C) -- (G);
+
+% Plane (AFH) equilateral triangle section
+\fill[ramiTeal!25, opacity=0.8] (A) -- (F) -- (H) -- cycle;
+\draw[ramiTeal, line width=1.4pt] (A) -- (F) -- (H) -- cycle;
+
+% Tetrahedron EAFH edges from vertex E
+\draw[ramiNavy, line width=1.4pt] (E) -- (A);
+\draw[ramiNavy, line width=1.4pt] (E) -- (F);
+\draw[ramiNavy, line width=1.4pt] (E) -- (H);
+
+% Centroid and projection foot I
+\coordinate (I) at (1.6, 0.8, 1.6);
+\filldraw[ramiRed] (I) circle (2.2pt) node[below right, font=\footnotesize\bfseries] {$I\left(\frac{2}{3},\frac{1}{3},\frac{2}{3}\right)$};
+
+% Space diagonal (EC)
+\draw[ramiPurple, line width=1.2pt] (E) -- (I);
+\draw[ramiPurple, line width=1.1pt, dashed] (I) -- (C);
+
+% Altitude HI inside triangle AFH
+\draw[ramiRed, line width=0.9pt, dashed] (H) -- (I);
+
+% Vertex labels
+\node[below left, font=\scriptsize\bfseries] at (D) {$D(0,0,0)$};
+\node[below right, font=\scriptsize\bfseries] at (A) {$A(1,0,0)$};
+\node[right, font=\scriptsize\bfseries] at (B) {$B(1,1,0)$};
+\node[above right, font=\scriptsize\bfseries] at (C) {$C(0,1,0)$};
+\node[left, font=\scriptsize\bfseries] at (H) {$H(0,0,1)$};
+\node[above, font=\scriptsize\bfseries] at (E) {$E(1,0,1)$};
+\node[above right, font=\scriptsize\bfseries] at (F) {$F(1,1,1)$};
+\node[above left, font=\scriptsize\bfseries] at (G) {$G(0,1,1)$};
+
+% Pedagogical annotations
+\node[ramiTeal!90!black, font=\scriptsize\bfseries] at (1.1, 1.1, 2.0) {$(AFH)$ \RL{متساوي الأضلاع}};
+\node[ramiNavy, font=\scriptsize\bfseries] at (2.8, 1.2, 2.6) {$EAFH$\ \RL{(رباعي وجوه من النوع 2)}};
+\node[ramiRed, font=\tiny\bfseries] at (2.2, 0.3, 2.0) {$EI = \frac{\sqrt{3}}{3}$};
+\end{tikzpicture}
+\end{shakl}
+
+\limadha{لماذا الأحرف المتقابلة متعامدة هندسيًا دون حتى حساب تحليلي؟ لأن الحرف $(EA)$ عمودي على الوجه العلوي للمكعب $(EFGH)$، وبالتالي فهو عمودي على كل مستقيم فيه بما في ذلك $(FH)$. وبالمثل، $(EF)$ عمودي على الوجه الخلفي $(ADHE)$ فهو عمودي على $(AH)$؛ و $(EH)$ عمودي على الوجه الأمامي $(ABFE)$ فهو عمودي على $(AF)$. هذه الرؤية الهندسية تؤكد الحل التحليلي ببراعة.}
+\fakh{تساوي ثلاث مساحات من أصل أربع لا يجعل رباعي الوجوه من النوع 1؛ يجب أن تتساوى الوجوه الأربعة دون استثناء.}
+\tahaqquq{التحقق من مسافة النقطة $E$ عن المستوي $(AFH)$:
+\[d(E, (AFH)) = \frac{|1 - 0 + 1 - 1|}{\sqrt{1^2 + (-1)^2 + 1^2}} = \frac{1}{\sqrt{3}} = \frac{\sqrt{3}}{3}. \quad \checkmark\]
+تتطابق تمامًا مع الطول $EI$ المحسوب سابقًا!}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- N11b
+\begin{exercice}[][دراسة تقاطع كرة ومستوٍ]
+{\small\color{ramiGray}\textbf{النوع:} مسألة نموذجية معيارية — تقاطع السطوح الكروية والمستويات في الفضاء}\par\smallskip
+في الفضاء المنسوب إلى معلم متعامد ومتجانس $(O;\vec i,\vec j,\vec k)$، نعتبر الكرة $(\mathcal{S})$ المعرّفة بالمعادلة الديكارتية:
+\[x^2 + y^2 + z^2 - 2x + 4y - 6z + 5 = 0.\]
+والمستوي $(P)$ ذا المعادلة:
+\[z = 1.\]
+\begin{enumerate}
+\item حدّد إحداثيات مركز الكرة $(\mathcal{S})$، ونصف قطرها $R$.
+\item ادرس طبيعة تقاطع الكرة $(\mathcal{S})$ مع المستوي $(P)$.
+\item عيّن إحداثيات مركز دائرة التقاطع $(\mathcal{C})$، ونصف قطرها $r$.
+\item اكتب معادلة ديكارتية لدائرة التقاطع $(\mathcal{C})$ في المستوي $(P)$.
+\end{enumerate}
+\begin{solution}
+\tadhkir{خواص السطح الكروي وتقاطعه مع مستوٍ:
+1. الشكل النموذجي لمعادلة كرة مركزها $\Omega(x_0,y_0,z_0)$ ونصف قطرها $R$ هو:
+\[(x - x_0)^2 + (y - y_0)^2 + (z - z_0)^2 = R^2.\]
+2. تقاطع كرة $(\mathcal{S}(\Omega, R))$ مع مستوٍ $(P)$ يتحدد بمقارنة المسافة $d = d(\Omega, (P))$ مع نصف القطر $R$:
+\begin{itemize}
+\item إذا كان $d > R$: التقاطع مجموعة خالية $(\emptyset)$.
+\item إذا كان $d = R$: المستوي مماس للكرة في نقطة وحيدة $H$.
+\item إذا كان $d < R$: يتقاطعان وفق دائرة $(\mathcal{C})$ مركزها $H$ (المسقط العمودي لـ $\Omega$ على $(P)$) ونصف قطرها $r = \sqrt{R^2 - d^2}$.
+\end{itemize}}
+
+\khatwa{1) الشكل النموذجي وتعيين مركز ونصف قطر الكرة $(\mathcal{S})$}
+ننطلق من المعادلة الديكارتية المنشورة:
+\[x^2 + y^2 + z^2 - 2x + 4y - 6z + 5 = 0.\]
+نجمع الحدود ذات المتغير نفسه ونكمل إلى مربعات تامة:
+\begin{align*}
+(x^2 - 2x) &= (x - 1)^2 - 1, \\
+(y^2 + 4y) &= (y + 2)^2 - 4, \\
+(z^2 - 6z) &= (z - 3)^2 - 9.
+\end{align*}
+نعوض هذه التعابير في المعادلة:
+\[(x - 1)^2 - 1 + (y + 2)^2 - 4 + (z - 3)^2 - 9 + 5 = 0.\]
+نجمع الثوابت العددية:
+\[-1 - 4 - 9 + 5 = -14 + 5 = -9.\]
+فتصبح المعادلة:
+\[(x - 1)^2 + (y + 2)^2 + (z - 3)^2 = 9 = 3^2.\]
+نستنتج أن مجموعة النقط هي \textbf{كرة $(\mathcal{S})$ مركزها النقطة $\Omega(1, -2, 3)$ ونصف قطرها $R = 3$}.
+
+\khatwa{2) دراسة طبيعة تقاطع الكرة $(\mathcal{S})$ مع المستوي $(P): z = 1$}
+نحسب المسافة $d$ بين مركز الكرة $\Omega(1,-2,3)$ والمستوي $(P): 0x + 0y + 1z - 1 = 0$:
+\[d = d(\Omega, (P)) = \frac{|0(1) + 0(-2) + 1(3) - 1|}{\sqrt{0^2 + 0^2 + 1^2}} = \frac{|3 - 1|}{1} = 2.\]
+نقارن المسافة $d$ مع نصف القطر $R = 3$:
+\[d = 2 < 3 = R.\]
+بما أن المسافة $d$ أصغر تمامًا من نصف القطر $R$، فإن المستوي $(P)$ يقطع الكرة $(\mathcal{S})$ وفق \textbf{دائرة $(\mathcal{C})$ غير منعدمة}.
+
+\khatwa{3) تعيين مركز ونصف قطر دائرة التقاطع $(\mathcal{C})$}
+\textbf{تعيين مركز الدائرة $H$:}
+المركز $H$ هو المسقط العمودي للنقطة $\Omega(1,-2,3)$ على المستوي $(P): z = 1$.
+شعاع ناظم المستوي هو $\vec k(0,0,1)$.
+المستقيم العمودي على $(P)$ والمار بـ $\Omega$ له التمثيل الوسيطي:
+\[\begin{cases} x = 1 \\ y = -2 \\ z = 3 + t \end{cases} \qquad (t \in \R).\]
+نعوّض $z = 1$ لنجد قيمة الوسيط:
+\[3 + t = 1 \implies t = -2.\]
+إذن إحداثيات مركز دائرة التقاطع هي:
+\[H(1, -2, 1).\]
+
+\par\textbf{حساب نصف قطر دائرة التقاطع $r$:}
+بتطبيق مبرهنة فيثاغورس في المثلث القائم $\Omega H M$ (حيث $M$ نقطة من الدائرة):
+\[R^2 = d^2 + r^2 \implies r = \sqrt{R^2 - d^2}.\]
+نعوض بالقيم العددية ($R = 3$ و $d = 2$):
+\[r = \sqrt{3^2 - 2^2} = \sqrt{9 - 4} = \sqrt{5}.\]
+إذن: دائرة التقاطع $(\mathcal{C})$ مركزها $H(1,-2,1)$ ونصف قطرها $r = \sqrt{5} \approx 2.24$.
+
+\khatwa{4) معادلة دائرة التقاطع في المستوي $(P)$}
+نعوّض $z = 1$ مباشرة في الشكل النموذجي لمعادلة الكرة:
+\[(x - 1)^2 + (y + 2)^2 + (1 - 3)^2 = 9 \iff (x - 1)^2 + (y + 2)^2 + (-2)^2 = 9 \iff (x - 1)^2 + (y + 2)^2 + 4 = 9.\]
+\[(x - 1)^2 + (y + 2)^2 = 5 = (\sqrt{5})^2.\]
+إذن الجملة المعرّفة للدائرة $(\mathcal{C})$ تحليليًا في الفضاء هي:
+\[(\mathcal{C}): \begin{cases} (x - 1)^2 + (y + 2)^2 = 5 \\ z = 1 \end{cases}\]
+
+\khatwa{التمثيل الفضائي الهندسي لتقاطع الكرة والمستوي}
+\begin{shakl}
+\begin{tikzpicture}[scale=1.15]
+% المستوي القاطع الأفقي P
+\fill[ramiNavy!10, opacity=0.8] (-3.8,-0.5) -- (3.2,-0.5) -- (4.5,1.8) -- (-2.5,1.8) -- cycle;
+\draw[ramiNavy, line width=1.1pt] (-3.8,-0.5) -- (3.2,-0.5) -- (4.5,1.8) -- (-2.5,1.8) -- cycle;
+\node[ramiNavy, font=\small\bfseries] at (3.8,1.5) {$(P): z = 1$};
+
+% الكرة ككل
+\coordinate (Omega) at (0.4, 2.3);
+
+% النصف العلوي للكرة
+\fill[ramiTeal!12, opacity=0.7] (Omega) circle (2.2cm);
+\draw[ramiTeal, line width=1.3pt] (Omega) circle (2.2cm);
+
+% خط استواء الكرة الوهمي
+\draw[ramiTeal!50, line width=0.8pt, dashed] (Omega) ++(-2.2,0) arc (180:0:2.2cm and 0.55cm);
+\draw[ramiTeal!70, line width=0.8pt] (Omega) ++(-2.2,0) arc (180:360:2.2cm and 0.55cm);
+
+% المركز H لدائرة التقاطع
+\coordinate (H) at (0.4, 0.6);
+
+% دائرة التقاطع C مظللة
+\fill[ramiTeal!30, opacity=0.9] (H) ellipse (1.6cm and 0.45cm);
+\draw[ramiTeal!90!black, line width=1.4pt] (H) ellipse (1.6cm and 0.45cm);
+\node[ramiTeal!90!black, font=\scriptsize\bfseries] at (2.4, 0.6) {$(\mathcal{C}): r = \sqrt{5}$};
+
+% النقطة M على محيط دائرة التقاطع
+\coordinate (M) at (2.0, 0.6);
+
+% المسافة d = Omega H
+\draw[ramiRed, line width=1.3pt, dashed] (Omega) -- (H) node[midway, left, font=\scriptsize\bfseries] {$d = 2$};
+
+% نصف القطر r = HM
+\draw[ramiTeal, line width=1.3pt] (H) -- (M) node[midway, below, font=\scriptsize\bfseries] {$r = \sqrt{5}$};
+
+% نصف قطر الكرة R = Omega M
+\draw[ramiNavy, line width=1.3pt] (Omega) -- (M) node[midway, above right, font=\scriptsize\bfseries] {$R = 3$};
+
+% رمز الزاوية القائمة عند H
+\draw[ramiRed, line width=0.8pt] (H) ++(0,0.2) -- ++(0.2,0) -- ++(0,-0.2);
+
+% النقطتان Omega و H
+\filldraw[ramiNavy] (Omega) circle (2.2pt) node[above left, font=\footnotesize\bfseries] {$\Omega(1,-2,3)$};
+\filldraw[ramiRed] (H) circle (2.2pt) node[below left, font=\footnotesize\bfseries] {$H(1,-2,1)$};
+\filldraw[ramiNavy] (M) circle (1.8pt) node[right, font=\scriptsize\bfseries] {$M$};
+
+\node[ramiNavy, font=\small\bfseries] at (-1.8,3.8) {$(\mathcal{S}): R = 3$};
+\end{tikzpicture}
+\end{shakl}
+
+\limadha{لماذا استعملنا مبرهنة فيثاغورس $r = \sqrt{R^2 - d^2}$؟ لأن المسقط العمودي $H$ يصنع زاوية قائمة بين القطعة $[\Omega H]$ وأي نصف قطر $[HM]$ في مستوي دائرة التقاطع. والمثلث $\Omega H M$ دائمًا قائم في $H$ بوتر يساوي نصف قطر الكرة $R$.}
+\fakh{احذر من نسيان إشارات إحداثيات المركز عند إتمام المربع: الحد $4y$ يُعطي $(y+2)^2$، وبالتالي الترتيبة هي $y_0 = -2$ وليست $+2$.}
+\tahaqquq{التحقق من حساب نصف القطر من خلال التعويض المباشر:
+\[(x - 1)^2 + (y + 2)^2 = 3^2 - (1 - 3)^2 = 9 - 4 = 5.\]
+وبما أن $r^2 = 5 \implies r = \sqrt{5} < 3$، فإن نصف قطر دائرة التقاطع أصغر من نصف قطر الكرة كما ينبغي لمقطع غير مركزي!}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

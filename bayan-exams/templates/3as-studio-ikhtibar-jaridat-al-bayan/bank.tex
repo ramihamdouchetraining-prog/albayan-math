@@ -1,0 +1,292 @@
+% يولّده studio_import.py من 3as-studio-ikhtibar-jaridat-al-bayan/sujet.tex — لا تعدّله بل أعد الاستيراد
+\documentclass{bayan-exam}
+\begin{document}
+
+\begin{exercice}[04][قراءة معادلة تفاضلية من المخطط والجذر الرابع]
+يمثّل المنحنى $(\Gamma)$ أسفله تطوّر درجة حرارة سائل $T(t)$ (بالدرجة المئوية $^\circ\text{C}$، حيث الزمن $t\ge 0$ بالدقائق) يخضع لمعادلة تفاضلية من الشكل $(E): y' = ay + b$ ($a\neq 0$).
+
+يقبل المنحنى $(\Gamma)$ مستقيماً مقارباً أفقياً $(\Delta)$ بجوار $+\infty$، ومماساً $(T_0)$ عند نقطة الانطلاق $A$ يقطع $(\Delta)$ في النقطة $B(4\,;20)$.
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=7.7cm, height=3.85cm,
+    axis lines=left,
+    axis line style={->, thick, black},
+    xlabel={$t\;(\text{min})$}, ylabel={$T\;({}^\circ\text{C})$},
+    xmin=0, xmax=12.6, ymin=0, ymax=115,
+    xtick={0,4,8,12},
+    ytick={20,40,60,80,100},
+    grid=both,
+    grid style={gray!30, thin},
+    tick label style={font=\scriptsize}
+]
+    % المقارب الأفقي (Delta): y=20
+    \draw[dashed, thick, red] (axis cs:0,20) -- (axis cs:12.5,20);
+    % المماس (T0) عند A(0;100) المار من B(4;20)
+    \addplot[teal, thick, dashed, domain=0:5, samples=2] {-20*x + 100};
+    % منحنى الدالة T(t) = 80*exp(-0.25*t) + 20
+    \addplot[blue, very thick, domain=0:12.4, samples=70] {80*exp(-0.25*x) + 20};
+    % الإسقاط العمودي للنقطة B
+    \draw[dotted, gray, thick] (axis cs:4,0) -- (axis cs:4,20);
+    % النقطتان A و B
+    \filldraw[black] (axis cs:0,100) circle (2pt);
+    \filldraw[red] (axis cs:4,20) circle (2.2pt);
+    % التسميات بعيدة تماماً عن المحاور والخطوط
+    \node[black, font=\scriptsize\bfseries] at (axis cs:0.85, 105) {$A$};
+    \node[red, font=\scriptsize\bfseries] at (axis cs:4.55, 11) {$B$};
+    \node[red, font=\scriptsize\bfseries] at (axis cs:11.0, 11) {$(\Delta)$};
+    \node[teal, font=\scriptsize\bfseries] at (axis cs:1.45, 48) {$(T_0)$};
+    \node[blue, font=\scriptsize\bfseries] at (axis cs:8.8, 43) {$(\Gamma)$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{enumerate}
+    \item اقرأ من الرسم البياني $T(0)$ و$\lim\limits_{t\to+\infty}T(t)$، ثم احسب معامل توجيه المماس $(T_0)$ عند $A$.
+    \item باستعمال الشكل العام لحلول المعادلة التفاضلية $(E)$، أثبت أن $a = -\dfrac{1}{4}$ و$b = 5$، ثم اكتب عبارة $T(t)$ من أجل كلّ $t\ge 0$.
+    \item نضع $R(t) = T(t) - 20$ (فارق الحرارة عن الوسط). بيّن أنه من أجل كلّ $t\ge 0$: $R(t+4) = \dfrac{R(t)}{e}$، ثم أثبت أنه خلال دقيقة واحدة يُقسم الفارق على الجذر الرابع للعدد $e$، أي $R(t+1) = \dfrac{R(t)}{\sqrt[4]{e}}$.
+    \item أثبت أن المعادلة $T(t) = 40$ تقبل حلاً وحيداً $t_0$ في $[0\,;+\infty[$، وتحقق أن $t_0 \in ]4\,;8[$ (يُعطى $e^{-1}\approx 0.37$ و$e^{-2}\approx 0.14$).
+    \item نسمّي $|T'(t)|$ سرعة التبريد اللحظية عند اللحظة $t$. أثبت أنه توجد لحظة وحيدة $t_1\ge 0$ تبلغ فيها سرعة التبريد القيمة $5\,^\circ\text{C/min}$، ثم برهن \textbf{دون حساب $t_1$} أن $t_1 = t_0$.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item \textbf{القراءة البيانية ($0{,}75$ ن):} نقرأ $T(0)=100$ \textbf{($0{,}25$ ن)} و$\lim\limits_{t\to+\infty}T(t)=20$ \textbf{($0{,}25$ ن)}. يشمل $(T_0)$ النقطتين $A(0\,;100)$ و$B(4\,;20)$، فمعامل توجيهه:
+    $$T'(0) = \frac{20-100}{4-0} = -20. \qquad \textbf{($0{,}25$ ن)}$$
+    \item \textbf{إيجاد $a$ و$b$ وعبارة $T(t)$ (1 ن):} حلول $y'=ay+b$ هي $T(t)=Ce^{at}-\dfrac{b}{a}$. لأنّ للدالة نهاية منتهية عند $+\infty$ وهي غير ثابتة، فإنّ $a<0$ و$-\dfrac{b}{a}=20$. من $T(0)=100$ نجد $C+20=100 \implies C=80$. نشتقّ: $T'(t)=80ae^{at}$، ومن $T'(0)=-20$ نجد:
+    $$80a = -20 \implies a = -\frac{1}{4} \quad \text{ثم} \quad b = -20a = 5. \qquad \textbf{($0{,}5$ ن)}$$
+    إذن من أجل كلّ $t\ge 0$: $T(t) = 80e^{-\frac{1}{4}t} + 20$. \textbf{($0{,}5$ ن)}
+    \item \textbf{العلاقة بالجذر الرابع ($0{,}75$ ن):} لدينا $R(t)=80e^{-\frac{1}{4}t}$.
+    \begin{itemize}
+        \item $R(t+4) = 80e^{-\frac{t+4}{4}} = 80e^{-\frac{t}{4}}e^{-1} = \dfrac{R(t)}{e}$. \textbf{($0{,}35$ ن)}
+        \item $R(t+1) = 80e^{-\frac{t+1}{4}} = \dfrac{R(t)}{e^{\frac{1}{4}}}$. بما أن $e^{\frac{1}{4}} > 0$ و$\big(e^{\frac{1}{4}}\big)^4 = e^1 = e$، فإنّ $e^{\frac{1}{4}} = \sqrt[4]{e}$، ومنه $R(t+1) = \dfrac{R(t)}{\sqrt[4]{e}}$. \textbf{($0{,}4$ ن)}
+    \end{itemize}
+    \item \textbf{وجود ووحدانية $t_0$ وحصره ($0{,}75$ ن):} الدالة $T$ مستمرّة على $[0\,;+\infty[$ ومشتقتها $T'(t)=-20e^{-\frac{1}{4}t}<0$ فهي متناقصة تماماً؛ وبما أنّ $40\in ]20\,;100[$، فبم.ق.م تقبل $T(t)=40$ حلاً وحيداً $t_0>0$ \textbf{($0{,}5$ ن)}. لدينا $T(4)\approx 80(0.37)+20=49.6 > 40$ و$T(8)\approx 80(0.14)+20=31.2 < 40$، إذن $t_0\in]4\,;8[$ \textbf{($0{,}25$ ن)}.
+    \item \textbf{سرعة التبريد وتطابق $t_1=t_0$ ($0{,}75$ ن):} بما أن $T'(t)<0$ فإن $|T'(t)| = -T'(t)$. نريد حلّ $-T'(t)=5$ أي $T'(t)=-5$. باستعمال المعادلة التفاضلية $(E)$ مباشرةً:
+    \begin{align*}T'(t) = -5 &\iff -\frac{1}{4}T(t) + 5 = -5\\ &\iff T(t) = 40.\end{align*}
+    المعادلتان متكافئتان على $[0\,;+\infty[$، وبما أن $t_0$ هو الحلّ الوحيد لـ $T(t)=40$، فإن اللحظة $t_1$ وحيدة وتساوي $t_0$ تماماً.
+\end{enumerate}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[05][الجذر التكعيبي والنهايات الخادعة والتنصيف]
+\textbf{الجزء الأوّل:} نعتبر الدالة $\varphi$ المعرّفة على $[0\,;+\infty[$ كما يلي:
+$$\varphi(x) = \begin{cases} \dfrac{\sqrt[3]{x} - 1}{x - 1} & \text{إذا كان } x \neq 1 \\ k & \text{إذا كان } x = 1 \end{cases}$$
+حيث $k$ عدد حقيقي.
+\begin{enumerate}
+    \item باستعمال المتطابقة $A^3 - B^3 = (A-B)(A^2 + AB + B^2)$، أثبت أنه من أجل كلّ $x\ge 0$ حيث $x\neq 1$:
+    $$\varphi(x) = \frac{1}{(\sqrt[3]{x})^2 + \sqrt[3]{x} + 1}.$$
+    \item احسب $\lim\limits_{x\to 1}\varphi(x)$، واستنتج قيمة $k$ حتى تكون الدالة $\varphi$ مستمرّة عند العدد $1$، ثم بيّن ماذا يمثّل $k$ هندسياً لمنحنى الدالة $w(x)=\sqrt[3]{x}$ عند النقطة $(1\,;1)$.
+    \item احسب $\lim\limits_{x\to+\infty}\varphi(x)$ وفسّر النتيجة بيانياً، ثم ادرس قابلية اشتقاق الدالة $w(x)=\sqrt[3]{x}$ على يمين $0$ وفسّر ذلك هندسياً.
+\end{enumerate}
+
+\textbf{الجزء الثاني:}
+\begin{enumerate}
+    \setcounter{enumi}{3}
+    \item احسب النهايتين التاليتين مع تبرير خطوات إزالة عدم التعيين أو الحصر:
+    \begin{gather*}L_1 = \lim_{x\to -\infty}\left(\sqrt{x^2 + 4x + 5} + x\right)\\ L_2 = \lim_{x\to +\infty}\frac{2x + \cos(x^2)}{x + 1}\end{gather*}
+    \item نضع $q(x) = x^3 + x - 5$ على $\mathbb{R}$. أثبت أن المعادلة $q(x)=0$ تقبل حلاً وحيداً $\beta$ في المجال $]1\,;2[$، ثم نفّذ \textbf{خطوتين} من خوارزمية التنصيف لإيجاد حصر للعدد $\beta$ سعته $0.25$.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item \textbf{التحليل الجبري ($0{,}75$ ن):} بوضع $A=\sqrt[3]{x}$ و$B=1$ في المتطابقة نجد:
+    $$x - 1 = (\sqrt[3]{x}-1)\big((\sqrt[3]{x})^2 + \sqrt[3]{x} + 1\big).$$
+    لأنّ $x\neq 1$ فإنّ $\sqrt[3]{x}\neq 1$، وبالاختزال نجد $\varphi(x) = \dfrac{1}{(\sqrt[3]{x})^2 + \sqrt[3]{x} + 1}$.
+    \item \textbf{الاستمرارية والتفسير الهندسي (1 ن):} الدالة $x\mapsto\sqrt[3]{x}$ مستمرّة عند $1$ و$\sqrt[3]{1}=1$، إذن:
+    $$\lim_{x\to 1}\varphi(x) = \frac{1}{1^2 + 1 + 1} = \frac{1}{3}. \qquad \textbf{($0{,}5$ ن)}$$
+    تكون $\varphi$ مستمرّة عند $1$ من أجل $k = \dfrac{1}{3}$ \textbf{($0{,}25$ ن)}. بما أن $\varphi(x)=\dfrac{w(x)-w(1)}{x-1}$، فإن $k=\dfrac{1}{3}$ هو \textbf{العدد المشتق} للدالة $w$ عند $1$، أي معامل توجيه المماس لمنحنى $x\mapsto\sqrt[3]{x}$ عند النقطة $(1\,;1)$ \textbf{($0{,}25$ ن)}.
+    \item \textbf{النهاية عند $+\infty$ واشتقاقية $w$ عند $0^+$ ($1{,}25$ ن):}
+    \begin{itemize}
+        \item لما $x\to+\infty$، $\sqrt[3]{x}\to+\infty$ فالمقام يؤول إلى $+\infty$ ومنه $\lim\limits_{x\to+\infty}\varphi(x)=0$: محور الفواصل $y=0$ مقارب أفقي لـ $(\mathcal{C}_\varphi)$ عند $+\infty$ \textbf{($0{,}5$ ن)}.
+        \item لدينا $w(0)=0$، ومن أجل $x>0$:
+        $$\frac{w(x)-w(0)}{x-0} = \frac{\sqrt[3]{x}}{x} = \frac{1}{(\sqrt[3]{x})^2} \xrightarrow[x\to 0^+]{} +\infty.$$
+        إذن $w$ غير قابلة للاشتقاق على يمين $0$، ويقبل منحناها عند المبدأ $O(0\,;0)$ \textbf{نصف مماس عمودي} موجّه نحو الأعلى ($x=0$ و$y\ge 0$) \textbf{($0{,}75$ ن)}.
+    \end{itemize}
+    \item \textbf{حساب النهايتين (1 ن):}
+    \begin{itemize}
+        \item \textbf{حساب $L_1$ ($0{,}5$ ن):} من أجل $x<0$، نضرب في المرافق الموجب $\sqrt{x^2+4x+5}-x$ ونستعمل $\sqrt{x^2}=|x|=-x$:
+        \begin{align*}
+            \sqrt{x^2+4x+5}+x &= \frac{4x+5}{-x\sqrt{1+\frac{4}{x}+\frac{5}{x^2}}-x} \\
+                              &= \frac{4+\frac{5}{x}}{-\sqrt{1+\frac{4}{x}+\frac{5}{x^2}}-1} \\ &\xrightarrow[x\to-\infty]{} \frac{4}{-2} = -2.
+        \end{align*}
+        \item \textbf{حساب $L_2$ ($0{,}5$ ن):} من أجل $x>0$ لدينا $-1\le\cos(x^2)\le 1$ و$x+1>0$، إذن:
+        $$\frac{2x-1}{x+1} \le \frac{2x+\cos(x^2)}{x+1} \le \frac{2x+1}{x+1}.$$
+        بما أنّ الطرفين يؤولان إلى $2$ عند $+\infty$، فبمبرهنة الحصر نجد $L_2 = 2$.
+    \end{itemize}
+    \item \textbf{مبرهنة القيم المتوسطة والتنصيف (1 ن):} $q$ كثير حدود مستمرّ على $[1\,;2]$، و$q'(x)=3x^2+1>0$ فهي متزايدة تماماً؛ ومع $q(1)=-3<0$ و$q(2)=5>0$، يوجد حلّ وحيد $\beta\in]1\,;2[$ \textbf{($0{,}5$ ن)}.
+    \begin{itemize}
+        \item الخطوة 1: $m_1=1.5$، $q(1.5)=3.375+1.5-5=-0.125<0 \implies \beta\in]1.5\,;2[$ (السعة $0.5$).
+        \item الخطوة 2: $m_2=1.75$، $q(1.75)=\dfrac{343}{64}+1.75-5=\dfrac{135}{64}>0 \implies \beta\in]1.5\,;1.75[$ (السعة $0.25$) \textbf{($0{,}5$ ن)}.
+    \end{itemize}
+\end{enumerate}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[11][دالة مساعدة ودالة أسية بمقارب مائل ومماس مميز ومناقشة]
+\textbf{الجزء الأوّل (الدّالّة المساعدة):} نعتبر الدالة $g$ المعرّفة على $\mathbb{R}$ بالعبارة:
+$$g(x) = e^x + 2x - 4.$$
+\begin{enumerate}
+    \item احسب $\lim\limits_{x\to -\infty}g(x)$ و$\lim\limits_{x\to +\infty}g(x)$، ثم ادرس اتجاه تغيّر الدالة $g$ على $\mathbb{R}$ وشكّل جدول تغيّراتها.
+    \item أثبت أن المعادلة $g(x) = 0$ تقبل حلاً وحيداً $\alpha$ في $\mathbb{R}$، وتحقق أن $0.8 < \alpha < 0.9$، ثم استنتج إشارة $g(x)$ على $\mathbb{R}$.
+\end{enumerate}
+
+\textbf{الجزء الثاني (الدّالّة الأسّيّة):} نعتبر الدالة العددية $f$ المعرّفة على $\mathbb{R}$ بالعبارة:
+$$f(x) = x + 1 + 2(1 - x)e^{-x}$$
+ونسمّي $(\mathcal{C}_f)$ تمثيلها البياني في معلم متعامد ومتجانس $(O\,;\vec{i},\vec{j})$ حيث $\|\vec{i}\| = \|\vec{j}\| = 2\text{ cm}$.
+
+\begin{center}
+\begin{LTR}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$e^{0.8} \approx 2.23$ & $e^{0.9} \approx 2.46$ & $e^{-2} \approx 0.14$ & $e^{-3} \approx 0.05$ \\
+\hline
+\end{tabular}
+\end{LTR}
+\end{center}
+
+\begin{enumerate}
+    \setcounter{enumi}{2}
+    \item احسب $\lim\limits_{x\to +\infty}f(x)$، ثم أثبت أن $\lim\limits_{x\to -\infty}f(x) = +\infty$ (بإخراج $e^{-x}$ عاملاً مشتركاً).
+    \item بيّن أن المستقيم $(\Delta)$ ذا المعادلة $y = x + 1$ مقارب مائل للمنحنى $(\mathcal{C}_f)$ بجوار $+\infty$، ثم ادرس الوضع النسبي لـ $(\mathcal{C}_f)$ بالنسبة إلى $(\Delta)$ على $\mathbb{R}$.
+    \item أثبت أنه من أجل كلّ عدد حقيقي $x$:
+    $$f'(x) = \frac{g(x)}{e^x}.$$
+    استنتج اتجاه تغيّر الدالة $f$ على $\mathbb{R}$، وشكّل جدول تغيّراتها.
+    \item بيّن أن $f(\alpha) = \dfrac{3 - \alpha^2}{2 - \alpha}$، ثم استنتج انطلاقاً من حصر $\alpha$ حصراً للعدد $f(\alpha)$ (تُعطى الحدود مقرّبة إلى $10^{-2}$).
+    \item أثبت أن المنحنى $(\mathcal{C}_f)$ يقبل مماساً وحيداً $(T)$ يوازي المستقيم المقارب $(\Delta)$، وعيّن معادلته الديكارتية (المختصرة).
+    \item احسب المشتقة الثانية $f''(x)$ من أجل كلّ $x\in\mathbb{R}$، ثم أثبت أن $(\mathcal{C}_f)$ يقبل نقطة انعطاف وحيدة $I$ يُطلب تعيين إحداثييها المضبوطين.
+    \item احسب $f(0)$، ثم أنشئ في المعلم $(O\,;\vec{i},\vec{j})$ كلاً من المستقيم $(\Delta)$ والمماس $(T)$ والمنحنى $(\mathcal{C}_f)$ (بإظهار النقط المميّزة).
+    \item ناقش بيانياً، حسب قيم الوسيط الحقيقي $m$، عدد حلول المعادلة $f(x) = x + m$ في $\mathbb{R}$، محدّداً موقع هذه الحلول بالنسبة إلى العدد $1$.
+    \item نعرّف على $\mathbb{R}$ الدالة $k$ بـ $k(x) = f(|x|)$ ونسمّي $(\mathcal{C}_k)$ منحناها في نفس المعلم.\\
+    بيّن أن الدالة $k$ زوجية، ثم ادرس قابلية اشتقاقها عند $0$ (فسّر هندسياً)، واشرح كيف يُستنتج $(\mathcal{C}_k)$ انطلاقاً من $(\mathcal{C}_f)$ دون إعادة الدراسة.
+\end{enumerate}
+\begin{solution}
+\textbf{الجزء الأوّل:}
+\begin{enumerate}
+    \item \textbf{نهايات وتغيّرات $g$ (1 ن):}
+    \begin{itemize}
+        \item $\lim\limits_{x\to-\infty}g(x) = 0 + (-\infty) - 4 = -\infty$ و$\lim\limits_{x\to+\infty}g(x) = +\infty$ \textbf{($0{,}5$ ن)}.
+        \item $g$ قابلة للاشتقاق على $\mathbb{R}$ و$g'(x) = e^x + 2 > 0$ دوماً؛ إذن $g$ \textbf{متزايدة تماماً} على $\mathbb{R}$ \textbf{($0{,}5$ ن)}.
+    \end{itemize}
+    \item \textbf{الحلّ الوحيد $\alpha$ وإشارة $g$ ($1{,}25$ ن):}
+    \begin{itemize}
+        \item $g$ مستمرّة ومتزايدة تماماً على $\mathbb{R}$ و$0\in]-\infty\,;+\infty[$، فبم.ق.م تقبل $g(x)=0$ حلاً وحيداً $\alpha\in\mathbb{R}$ \textbf{($0{,}5$ ن)}.
+        \item $g(0.8)\approx 2.23+1.6-4=-0.17<0$ و$g(0.9)\approx 2.46+1.8-4=0.26>0$، ومنه $0.8<\alpha<0.9$ \textbf{($0{,}25$ ن)}.
+        \item \textbf{الإشارة:} $g(x)<0$ على $]-\infty\,;\alpha[$، $g(\alpha)=0$، و$g(x)>0$ على $]\alpha\,;+\infty[$ \textbf{($0{,}5$ ن)}.
+    \end{itemize}
+
+    \textbf{الجزء الثاني:}
+    \item \textbf{نهايتا $f$ (1 ن):}
+    \begin{itemize}
+        \item عند $+\infty$: $2(1-x)e^{-x} = 2e^{-x} - 2xe^{-x}$. بوضع $X=-x\to-\infty$، $Xe^X\to 0$ و$e^{-x}\to 0$، ومنه $\lim\limits_{x\to+\infty}f(x)=+\infty$ \textbf{($0{,}5$ ن)}.
+        \item عند $-\infty$: نخرج $e^{-x}$ عاملاً مشتركاً:
+        $$f(x) = e^{-x}\big((x+1)e^x + 2 - 2x\big).$$
+        لما $x\to-\infty$: $xe^x\to 0$ و$e^x\to 0$ و$2-2x\to+\infty$ و$e^{-x}\to+\infty$، إذن $\lim\limits_{x\to-\infty}f(x)=+\infty$ \textbf{($0{,}5$ ن)}.
+    \end{itemize}
+    \item \textbf{المقارب المائل والوضع النسبي (1 ن):}
+    \begin{itemize}
+        \item $f(x)-(x+1)=2(1-x)e^{-x}\xrightarrow[x\to+\infty]{}0$، إذن $(\Delta): y=x+1$ مقارب مائل لـ $(\mathcal{C}_f)$ عند $+\infty$ \textbf{($0{,}5$ ن)}.
+        \item إشارة $2(1-x)e^{-x}$ من إشارة $(1-x)$: يقع $(\mathcal{C}_f)$ \textbf{فوق} $(\Delta)$ على $]-\infty\,;1[$، و\textbf{تحته} على $]1\,;+\infty[$، ويقطعه في النقطة $A(1\,;2)$ \textbf{($0{,}5$ ن)}.
+    \end{itemize}
+    \item \textbf{المشتقة وجدول التغيّرات ($1{,}25$ ن):}
+    \begin{align*}
+        f'(x) &= 1 - 2e^{-x} - 2(1-x)e^{-x} \\
+              &= 1 + (2x-4)e^{-x} = \frac{e^x + 2x - 4}{e^x} = \frac{g(x)}{e^x}. \quad \textbf{($0{,}75$ ن)}
+    \end{align*}
+    إشارة $f'(x)$ من إشارة $g(x)$: $f$ متناقصة تماماً على $]-\infty\,;\alpha]$ ومتزايدة تماماً على $[\alpha\,;+\infty[$.
+    \begin{center}
+    \begin{LTR}
+    \begin{tikzpicture}[x=1cm, y=1cm]
+        \draw[thick, black] (0,0) rectangle (7.4, 2.0);
+        \draw[thick, black] (0,1.50) -- (7.4,1.50);
+        \draw[gray] (0,1.00) -- (7.4,1.00);
+        \draw[thick, black] (1.3,0) -- (1.3,2.0);
+        \node[font=\scriptsize\bfseries] at (0.65, 1.75) {$x$};
+        \node[font=\scriptsize\bfseries] at (0.65, 1.25) {$f'(x)$};
+        \node[font=\scriptsize\bfseries, blue] at (0.65, 0.50) {$f(x)$};
+        \node[font=\scriptsize] at (1.75, 1.75) {$-\infty$};
+        \node[font=\scriptsize\bfseries, red] at (4.35, 1.75) {$\alpha$};
+        \node[font=\scriptsize] at (6.95, 1.75) {$+\infty$};
+        \node[font=\scriptsize\bfseries, red] at (3.0, 1.25) {$-$};
+        \node[font=\scriptsize\bfseries] at (4.35, 1.25) {$0$};
+        \node[font=\scriptsize\bfseries, teal] at (5.7, 1.25) {$+$};
+        \node[font=\scriptsize] (v1) at (1.80, 0.80) {$+\infty$};
+        \node[font=\scriptsize\bfseries, blue] (v2) at (4.35, 0.22) {$f(\alpha)$};
+        \node[font=\scriptsize] (v3) at (6.90, 0.80) {$+\infty$};
+        \draw[->, thick, blue] (v1) -- (v2);
+        \draw[->, thick, blue] (v2) -- (v3);
+    \end{tikzpicture}
+    \end{LTR}
+    \end{center}
+    \hfill \textbf{($0{,}5$ ن)}
+    \item \textbf{عبارة $f(\alpha)$ وحصرها (1 ن):}
+    من $g(\alpha)=0$ نجد $e^\alpha = 4 - 2\alpha = 2(2-\alpha)$، ومنه $2e^{-\alpha} = \dfrac{1}{2-\alpha}$ ($2-\alpha>0$). بالتعويض:
+    \begin{align*}
+        f(\alpha) &= \alpha + 1 + \frac{1-\alpha}{2-\alpha} \\
+                  &= \frac{(\alpha+1)(2-\alpha) + 1 - \alpha}{2-\alpha} = \frac{3 - \alpha^2}{2-\alpha}. \quad \textbf{($0{,}5$ ن)}
+    \end{align*}
+    لدينا $0.8 < \alpha < 0.9 \implies 0.64 < \alpha^2 < 0.81 \implies 2.19 < 3-\alpha^2 < 2.36$، وكذلك $1.1 < 2-\alpha < 1.2 \implies \dfrac{1}{1.2} < \dfrac{1}{2-\alpha} < \dfrac{1}{1.1}$. بالضرب (أطراف موجبة):
+    $$\frac{2.19}{1.2} < f(\alpha) < \frac{2.36}{1.1}$$
+    ومنه $1.82 < f(\alpha) < 2.15$ (القيمة $\approx 1.98$). \textbf{($0{,}5$ ن)}
+    \item \textbf{المماس الموازي للمقارب $(\Delta)$ ($0{,}75$ ن):}
+    نحلّ $f'(x)=1 \iff 1 + 2(x-2)e^{-x} = 1 \iff x = 2$ \textbf{($0{,}5$ ن)}.\\
+    لدينا $f(2) = 3 - 2e^{-2}$ ($\approx 2.72$)، فمعادلة المماس $(T)$ هي:
+    $$(T):\; y = 1(x-2) + 3 - 2e^{-2} = x + 1 - 2e^{-2}. \qquad \textbf{($0{,}25$ ن)}$$
+    \item \textbf{نقطة الانعطاف $I$ ($0{,}75$ ن):} لكلّ $x\in\mathbb{R}$:
+    $$f''(x) = 2e^{-x} - 2(x-2)e^{-x} = 2(3-x)e^{-x}. \qquad \textbf{($0{,}5$ ن)}$$
+    تنعدم $f''$ عند $x=3$ وتغيّر إشارتها (من $+$ إلى $-$). لدينا $f(3)=4-4e^{-3}$ ($\approx 3.80$)، فنقطة الانعطاف الوحيدة هي $I(3\,; 4 - 4e^{-3})$ \textbf{($0{,}25$ ن)}.
+    \item \textbf{حساب $f(0)$ والإنشاء البياني (1 ن):} لدينا $f(0) = 1 + 2(1) = 3$، و$A(1\,;2)$ نقطة تقاطع مع $(\Delta)$.
+    \begin{center}
+    \begin{LTR}
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=7.7cm, height=4.55cm,
+        axis lines=middle,
+        axis line style={->, thick, black},
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-0.85, xmax=4.6, ymin=-0.35, ymax=5.75,
+        xtick={1,2,3,4}, ytick={1,2,3,4,5},
+        grid=both, grid style={gray!28, thin},
+        tick label style={font=\scriptsize}
+    ]
+        % المقارب المائل (Delta): y=x+1
+        \addplot[orange, thick, dashed, domain=-0.8:4.45, samples=2] {x + 1};
+        % المماس (T): y=x+1-2e^{-2}
+        \addplot[teal, thick, dashed, domain=0.3:4.25, samples=2] {x + 1 - 2*exp(-2)};
+        % المنحنى (Cf)
+        \addplot[blue, very thick, domain=-0.65:4.45, samples=80] {x + 1 + 2*(1-x)*exp(-x)};
+        % النقط المميزة
+        \filldraw[blue] (axis cs:0,3) circle (1.8pt);
+        \filldraw[red] (axis cs:0.841,1.978) circle (1.8pt);
+        \filldraw[orange] (axis cs:1,2) circle (1.9pt);
+        \filldraw[teal] (axis cs:2,2.729) circle (1.9pt);
+        \filldraw[black] (axis cs:3,3.801) circle (1.8pt);
+        % التسميات دون أي تداخل
+        \node[orange, font=\scriptsize\bfseries] at (axis cs:3.65, 5.25) {$(\Delta)$};
+        \node[teal, font=\scriptsize\bfseries] at (axis cs:3.45, 3.35) {$(T)$};
+        \node[blue, font=\scriptsize\bfseries] at (axis cs:-0.25, 4.95) {$(\mathcal{C}_f)$};
+        \node[orange, font=\scriptsize\bfseries] at (axis cs:1.35, 1.62) {$A$};
+        \node[black, font=\scriptsize\bfseries] at (axis cs:2.82, 4.35) {$I$};
+    \end{axis}
+    \end{tikzpicture}
+    \end{LTR}
+    \end{center}
+    \item \textbf{المناقشة البيانية لـ $f(x) = x + m$ (1 ن):} الحلول هي فواصل نقط تقاطع $(\mathcal{C}_f)$ مع المستقيم $(D_m): y = x + m$ الموازي لكلّ من $(T)$ و$(\Delta)$:
+    \begin{itemize}
+        \item إذا $m < 1 - 2e^{-2}$: \textbf{لا يوجد أيّ حلّ}؛
+        \item إذا $m = 1 - 2e^{-2}$: \textbf{حلّ وحيد مضاعف} هو $x = 2$ (أكبر من $1$)؛
+        \item إذا $1 - 2e^{-2} < m < 1$: \textbf{حلّان متمايزان} كلاهما \textbf{أكبر تماماً من $1$} (أحدهما في $]1\,;2[$ والآخر في $]2\,;+\infty[$)؛
+        \item إذا $m = 1$: \textbf{حلّ وحيد} هو $x = 1$؛ وإذا $m > 1$: \textbf{حلّ وحيد أصغر تماماً من $1$}.
+    \end{itemize}
+    \item \textbf{الدالة $k(x)=f(|x|)$ (1 ن):}
+    \begin{itemize}
+        \item $\mathcal{D}_k=\mathbb{R}$ متناظرة بالنسبة إلى $0$ و$k(-x)=f(|-x|)=f(|x|)=k(x)$، إذن $k$ \textbf{زوجيّة} \textbf{($0{,}25$ ن)}.
+        \item $k$ تنطبق على $f$ على $[0\,;+\infty[$، ومنه $k'_d(0)=f'(0)=g(0)=-3$، وبالتناظر (أو حساب النسبة لـ $x<0$) نجد $k'_g(0)=-f'(0)=3$. لأنّ $k'_d(0)\neq k'_g(0)$، فإنّ $k$ \textbf{غير قابلة للاشتقاق} عند $0$ والنقطة $(0\,;3)$ \textbf{نقطة زاوية} \textbf{($0{,}5$ ن)}.
+        \item \textbf{استنتاج $(\mathcal{C}_k)$:} نحتفظ بجزء $(\mathcal{C}_f)$ الواقع على يمين محور التراتيب ($x\ge 0$)، ثم نُكمل الرسم بالتناظر بالنسبة إلى محور التراتيب $(Oy)$ \textbf{($0{,}25$ ن)}.
+    \end{itemize}
+\end{enumerate}
+\end{solution}
+\end{exercice}
+
+\end{document}

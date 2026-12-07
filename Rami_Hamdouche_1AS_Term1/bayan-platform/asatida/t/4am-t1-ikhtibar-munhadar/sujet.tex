@@ -1,0 +1,105 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[couleur]{bayan-exam}
+\theme[00ACC1]{283593}
+
+\etablissement{..............................}
+\enseignant{أستاذ المادة}
+\anneescolaire{2027/2026}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعتان}
+\titre{اختبار الفصل الأول في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\partie{الجزء الأول (12 نقطة)}
+
+\begin{exercice}[3][القاسم المشترك الأكبر]
+\begin{questions}
+  \item احسب $\PGCD(1755\,;\,1215)$ بخوارزمية إقليدس.
+  \item اكتب $\dfrac{1215}{1755}$ على شكل كسر غير قابل للاختزال.
+\end{questions}
+\begin{solution}
+  $1755=1\times1215+540$ ، $1215=2\times540+135$ ، $540=4\times135+0$ \pts{1}\\
+  إذن $\PGCD(1755\,;\,1215)=135$. \pts{0.5}\\
+  $\dfrac{1215}{1755}=\dfrac{1215\div135}{1755\div135}=\dfrac{9}{13}$ \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][العدد الذهبي]
+نضع: \quad $K=\dfrac{2}{\sqrt5-1}$.
+\begin{questions}
+  \item اكتب $K$ بمقام ناطق.
+  \item بيّن أن $K^2=K+1$.
+\end{questions}
+\begin{solution}
+  $K=\dfrac{2\left(\sqrt5+1\right)}{\left(\sqrt5-1\right)\left(\sqrt5+1\right)}=\dfrac{2\left(\sqrt5+1\right)}{4}=\dfrac{\sqrt5+1}{2}$ \pts{1.5}\\
+  $K^2=\dfrac{5+2\sqrt5+1}{4}=\dfrac{3+\sqrt5}{2}$ \pts{0.75} \quad و \quad $K+1=\dfrac{\sqrt5+1+2}{2}=\dfrac{3+\sqrt5}{2}$، إذن $K^2=K+1$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][المتطابقات الشهيرة والمعادلات]
+نعتبر العبارة: \quad $L=4x^2-12x+9$.
+\begin{questions}
+  \item اكتب $L$ على شكل مربع.
+  \item حلّ المعادلة $L=16$.
+\end{questions}
+\begin{solution}
+  $L=(2x)^2-2\times2x\times3+3^2=(2x-3)^2$ \pts{1}\\
+  $(2x-3)^2=16$ يعني $(2x-3)^2-4^2=0$ أي $(2x-7)(2x+1)=0$ \pts{1}\\
+  ومنه $x=\dfrac72$ أو $x=-\dfrac12$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][حساب المثلثات]
+$DEF$ مثلث قائم في $E$ حيث $DF=10\,\mathrm{cm}$ و $\widehat{EDF}=40^\circ$.
+\begin{questions}
+  \item احسب الطولين $DE$ و $EF$ بالتدوير إلى $0{,}01$.
+  \item احسب قيس الزاوية $\widehat{DFE}$.
+\end{questions}
+\begin{solution}
+  $DE=DF\times\cos40^\circ\approx 7{,}66\,\mathrm{cm}$ \pts{1}\\
+  $EF=DF\times\sin40^\circ\approx 6{,}43\,\mathrm{cm}$ \pts{1}\\
+  مجموع زاويتي المثلث القائم الحادتين $90^\circ$: $\widehat{DFE}=90^\circ-40^\circ=50^\circ$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\newpage
+\partie{الجزء الثاني: الوضعية الإدماجية (8 نقاط)}
+
+\begin{exercice}[8][منحدر لذوي الاحتياجات الخاصة]
+\cotecote{0.6}{%
+تريد إدارة متوسطة بناء منحدر يربط الساحة بباب القسم، ويمثّله المثلث $ABC$ القائم في $B$:
+الطول الأفقي $AB=6\,\mathrm{m}$ والارتفاع $BC=0{,}5\,\mathrm{m}$.
+\begin{questions}
+  \item احسب طول المنحدر $AC$ بالتدوير إلى $0{,}01$.
+  \item تشترط معايير البناء ألّا تتجاوز زاوية الميل $\widehat{BAC}$ قيمة $5^\circ$. هل المنحدر مطابق؟ علّل.
+  \item يُثبَّت عمود دعم عمودي $[MN]$ حيث $M\in[AB]$ و $AM=2{,}4\,\mathrm{m}$ و $N\in[AC]$. احسب طوله.
+  \item يُغطّى المنحدر ببلاط عرضه $1{,}5\,\mathrm{m}$، ثمن المتر المربع منه $1200\,\mathrm{DA}$. احسب التكلفة التقريبية.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.7]
+  \coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (6,1.3);
+  \coordinate (M) at (2.4,0); \coordinate (N) at (2.4,0.52);
+  \draw[thick,bxmain] (A)--(B)--(C)--cycle;
+  \draw[thick,bxaccent] (M)--(N);
+  \draw[bxmain] (5.7,0)--(5.7,0.3)--(6,0.3);
+  \node[below left] at (A){$A$}; \node[below right] at (B){$B$}; \node[above right] at (C){$C$};
+  \node[below] at (M){$M$}; \node[above left] at (N){$N$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  \khatwa{طول المنحدر (فيثاغورس):}
+  $AC^2=6^2+0{,}5^2=36{,}25$، ومنه $AC=\sqrt{36{,}25}\approx 6{,}02\,\mathrm{m}$. \pts{2}
+  \khatwa{زاوية الميل:}
+  $\tan\widehat{BAC}=\dfrac{0{,}5}{6}\approx 0{,}083$ \pts{1}، ومنه $\widehat{BAC}\approx 4{,}8^\circ<5^\circ$: المنحدر مطابق. \pts{1}
+  \khatwa{عمود الدعم (طاليس، لأن $(MN)\parallel(BC)$ فكلاهما عمودي على $(AB)$):}
+  $\dfrac{AM}{AB}=\dfrac{MN}{BC}$ أي $MN=\dfrac{2{,}4\times0{,}5}{6}=0{,}2\,\mathrm{m}$ \pts{2}
+  \khatwa{التكلفة:}
+  المساحة $\approx 6{,}02\times1{,}5=9{,}03\,\mathrm{m^2}$ \pts{1}، والتكلفة $\approx 9{,}03\times1200\approx 10836\,\mathrm{DA}$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

@@ -1,0 +1,90 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[cadre]{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{2 علوم تجريبية}
+\duree{ساعتان}
+\titre{اختبار الفصل الأول في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{exercice}[7][كثير حدود من الدرجة الثانية]
+$P(x)=-2x^2+4x+6$.
+\begin{questions}
+  \item اكتب $P(x)$ على الشكل النموذجي، واستنتج القيمة الحدية العظمى لـ $P$.
+  \item حلّ المعادلة $P(x)=0$، ثم ادرس إشارة $P(x)$.
+  \item استنتج حلول المتراجحة: \ $-2x^2+4x+6\geqslant0$.
+\end{questions}
+\begin{solution}
+  $P(x)=-2\left(x^2-2x\right)+6=-2(x-1)^2+8$؛ \ $P(x)\leqslant8$ و $P(1)=8$: العظمى $8$. \pts{2.5}\\
+  $\Delta=16+48=64$ ، $x_1=\dfrac{-4-8}{-4}=3$ ، $x_2=\dfrac{-4+8}{-4}=-1$ \pts{2}\\
+  $P(x)$ من إشارة $-2$ خارج الجذرين، وموجب بينهما. \pts{1.5}\\
+  $S=[-1;3]$ \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[6][الدوال المرجعية والتحويلات]
+$g$ الدالة المعرّفة على $\R\setminus\{2\}$ بـ: \ $g(x)=\dfrac{1}{x-2}+1$.
+\begin{questions}
+  \item بيّن أن منحنى $g$ صورة منحنى الدالة مقلوب $x\mapsto\dfrac1x$ بانسحاب يُطلب تعيين شعاعه.
+  \item استنتج اتجاه تغيّر $g$ على $]-\infty;2[$ وعلى $]2;+\infty[$، وعيّن المستقيمين المقاربين.
+  \item ارسم منحنى $g$.
+\end{questions}
+\begin{solution}
+  $g(x)=h(x-2)+1$ حيث $h(x)=\frac1x$: انسحاب شعاعه $\vec w(2;1)$. \pts{2}\\
+  $g$ متناقصة تماماً على كل مجال (مثل الدالة مقلوب). المقاربان: $x=2$ و $y=1$. \pts{2}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.45]
+    \bxrepere{-2}{6}{-3}{5}
+    \draw[dashed,bxaccent] (2,-3)--(2,5) (-2,1)--(6,1);
+    \draw[bx curve,domain=-2:1.75,samples=60] plot (\x,{1/(\x-2)+1});
+    \draw[bx curve,domain=2.25:6,samples=60] plot (\x,{1/(\x-2)+1});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{2}
+  \begin{masyada}[إشارة مركبة الانسحاب الأفقية واتجاه التغير على اتحاد المجالات]
+    \textbf{1) شعاع الانسحاب:} في تحويل المنحنى $y = f(x-x_0)+y_0$، شعاع الانسحاب هو $\vec{w}(x_0; y_0)$. الخطأ الشائع في الدالة $g(x)=\frac{1}{x-2}+1$ هو أخذ المركبة الأفقية سالبة: $(-2; 1)$ بدلاً من $(+2; 1)$.\\
+    \textbf{2) اتجاه التغير على الاتحاد:} احذر من كتابة: «$g$ متناقصة على $]-\infty;2[\cup]2;+\infty[$»! الدالة متناقصة تماماً على كل مجال \textbf{على حدة}، ولا يصح الجمع بينهما بالاتحاد، إذ نجد مثلاً $1 < 3$ بينما $g(1)=0 < g(3)=2$.
+  \end{masyada}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7][الحساب المثلثي]
+\cotecote{0.58}{%
+\begin{questions}
+  \item حوّل إلى الراديان: $150^\circ$ ، $-45^\circ$ ، $270^\circ$.
+  \item عيّن على الدائرة المثلثية النقط $M_1$ ، $M_2$ ، $M_3$ المرفقة بالأعداد $\dfrac{5\pi}{6}$ ، $-\dfrac\pi4$ ، $\dfrac{3\pi}2$.
+  \item احسب: $\cos\dfrac{5\pi}6$ ، $\sin\dfrac{5\pi}6$ ، $\cos\left(-\dfrac\pi4\right)$.
+  \item حلّ في $]-\pi;\pi]$ المعادلة: \ $\cos x=\dfrac12$.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=1.5]
+  \draw[bx grid] (-1.2,-1.2) grid[step=0.5] (1.2,1.2);
+  \draw[bx axes] (-1.3,0)--(1.35,0); \draw[bx axes] (0,-1.3)--(0,1.35);
+  \draw[thick,bxmain] (0,0) circle (1);
+  \node[below right,font=\tiny] at (1,0){$1$}; \node[above left,font=\tiny] at (0,1){$1$};
+  \node[below left,font=\tiny] at (0,0){$O$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  $\dfrac{5\pi}6$ ، $-\dfrac\pi4$ ، $\dfrac{3\pi}2$ \pts{1.5}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=1.4]
+    \draw[bx axes] (-1.3,0)--(1.35,0); \draw[bx axes] (0,-1.3)--(0,1.35);
+    \draw[thick,bxmain] (0,0) circle (1);
+    \foreach \a/\n in {150/M_1,-45/M_2,270/M_3}{\draw[bxaccent] (0,0)--(\a:1); \fill (\a:1) circle (1.3pt) node[font=\tiny,shift={(\a:0.22)}]{$\n$};}
+    \draw[dashed] (150:1)--(-0.866,0);
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{2}\\
+  $\cos\dfrac{5\pi}6=-\dfrac{\sqrt3}2$ ، $\sin\dfrac{5\pi}6=\dfrac12$ ، $\cos\left(-\dfrac\pi4\right)=\dfrac{\sqrt2}2$ \pts{1.5}\\
+  $\cos x=\cos\dfrac\pi3$ ومنه في $]-\pi;\pi]$: \ $x=\dfrac\pi3$ أو $x=-\dfrac\pi3$ \pts{2}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

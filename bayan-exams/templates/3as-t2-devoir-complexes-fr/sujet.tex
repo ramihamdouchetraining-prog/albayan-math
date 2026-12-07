@@ -1,0 +1,110 @@
+% Bibliothèque Al-Bayan — compiler avec XeLaTeX
+% Pour afficher le corrigé et le barème : compiler corrige.tex
+\documentclass[fr]{bayan-exam}
+
+\etablissement{Lycée ....................................}
+\enseignant{.............................}
+\anneescolaire{2025/2026}
+\niveau{3\textsuperscript{e} AS — Mathématiques}
+\duree{1 h 30}
+\titre{Devoir surveillé n°1 du deuxième trimestre}
+
+\begin{document}
+\entete
+
+%% ===================================================================
+\begin{exercice}[6]
+On considère les nombres complexes \quad $z_1=1+\im\sqrt3$ \quad et \quad $z_2=1-\im$.
+\begin{questions}
+  \item Écrire $z_1z_2$ sous forme algébrique.
+  \begin{solution}
+    $z_1z_2=(1+\im\sqrt3)(1-\im)=1-\im+\im\sqrt3+\sqrt3=\left(1+\sqrt3\right)+\im\left(\sqrt3-1\right)$ \pts{1}
+  \end{solution}
+  \item Déterminer le module et un argument de $z_1$ et de $z_2$.
+  \begin{solution}
+    $|z_1|=\sqrt{1+3}=2$, \ $z_1=2\left(\frac12+\im\frac{\sqrt3}{2}\right)$ donc $\arg z_1\equiv\frac\pi3\ [2\pi]$. \pts{1}\\
+    $|z_2|=\sqrt2$, \ $z_2=\sqrt2\left(\frac{\sqrt2}{2}-\im\frac{\sqrt2}{2}\right)$ donc $\arg z_2\equiv-\frac\pi4\ [2\pi]$. \pts{1}
+  \end{solution}
+  \item En déduire l'écriture exponentielle de $z_1z_2$.
+  \begin{solution}
+    $z_1z_2=2\e^{\im\frac\pi3}\times\sqrt2\,\e^{-\im\frac\pi4}=2\sqrt2\,\e^{\im\frac{\pi}{12}}$ \pts{1}
+  \end{solution}
+  \item En déduire les valeurs exactes de $\cos\dfrac{\pi}{12}$ et $\sin\dfrac{\pi}{12}$.
+  \begin{solution}
+    Par identification : $2\sqrt2\cos\frac\pi{12}=1+\sqrt3$ et $2\sqrt2\sin\frac\pi{12}=\sqrt3-1$. \pts{1}\\
+    $\cos\dfrac\pi{12}=\dfrac{1+\sqrt3}{2\sqrt2}=\dfrac{\sqrt6+\sqrt2}{4}$ \quad et \quad
+    $\sin\dfrac\pi{12}=\dfrac{\sqrt3-1}{2\sqrt2}=\dfrac{\sqrt6-\sqrt2}{4}$ \pts{1}
+  \end{solution}
+\end{questions}
+\end{exercice}
+
+%% ===================================================================
+\begin{exercice}[6]
+On considère le polynôme \quad $P(z)=z^3-3z^2+6z-4$ \quad où $z$ est un nombre complexe.
+\begin{questions}
+  \item Calculer $P(1)$.
+  \begin{solution}
+    $P(1)=1-3+6-4=0$ \pts{0.5}
+  \end{solution}
+  \item Déterminer les réels $a$ et $b$ tels que, pour tout $z\in\C$ : \ $P(z)=(z-1)\left(z^2+az+b\right)$.
+  \begin{solution}
+    $(z-1)(z^2+az+b)=z^3+(a-1)z^2+(b-a)z-b$. \pts{1}\\
+    Par identification : $a-1=-3$ et $-b=-4$, donc $a=-2$, $b=4$ (on vérifie : $b-a=6$). \pts{1}
+  \end{solution}
+  \item Résoudre dans $\C$ l'équation $P(z)=0$.
+  \begin{solution}
+    $z^2-2z+4=0$ : \ $\Delta=4-16=-12=\left(2\im\sqrt3\right)^2$ \pts{1}\\
+    $z=\dfrac{2\pm2\im\sqrt3}{2}=1\pm\im\sqrt3$ \pts{1.5}\\
+    $S=\left\{1\,;\,1+\im\sqrt3\,;\,1-\im\sqrt3\right\}$ \pts{1}
+  \end{solution}
+\end{questions}
+\end{exercice}
+
+%% ===================================================================
+\begin{exercice}[8]
+Le plan complexe est rapporté à un repère orthonormé direct $\repereortho$.
+On considère les points $B$, $C$ et $D$ d'affixes respectives \quad
+$z_B=1+\im\sqrt3$, \quad $z_C=1-\im\sqrt3$ \quad et \quad $z_D=4$.
+\begin{questions}
+  \item Placer les points $B$, $C$ et $D$.
+  \begin{solution}
+    \begin{figltr}
+    \begin{tikzpicture}[scale=0.8,>=Stealth]
+      \draw[->] (-0.8,0)--(4.8,0) node[below]{\scriptsize$x$};
+      \draw[->] (0,-2.2)--(0,2.2) node[left]{\scriptsize$y$};
+      \node[below left,font=\tiny] at (0,0){$O$};
+      \draw[->,thick] (0,0)--(1,0) node[below,font=\tiny]{$\vec u$};
+      \draw[->,thick] (0,0)--(0,1) node[left,font=\tiny]{$\vec v$};
+      \coordinate (B) at (1,1.732); \coordinate (C) at (1,-1.732); \coordinate (D) at (4,0);
+      \draw[thick,bxmain] (B)--(C)--(D)--cycle;
+      \draw[dashed,red!70!black] (2,0) circle (2);
+      \fill (B) circle (1.8pt) node[above left,font=\scriptsize]{$B$};
+      \fill (C) circle (1.8pt) node[below left,font=\scriptsize]{$C$};
+      \fill (D) circle (1.8pt) node[above right,font=\scriptsize]{$D$};
+      \fill (2,0) circle (1.5pt) node[below,font=\scriptsize]{$G$};
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{1}
+  \end{solution}
+  \item Écrire le nombre $\dfrac{z_B-z_D}{z_C-z_D}$ sous forme algébrique puis sous forme exponentielle.
+  \begin{solution}
+    $\dfrac{z_B-z_D}{z_C-z_D}=\dfrac{-3+\im\sqrt3}{-3-\im\sqrt3}=\dfrac{(-3+\im\sqrt3)^2}{9+3}=\dfrac{6-6\im\sqrt3}{12}=\dfrac12-\im\dfrac{\sqrt3}{2}$ \pts{2}\\
+    $\dfrac{z_B-z_D}{z_C-z_D}=\e^{-\im\frac\pi3}$ \pts{1}
+  \end{solution}
+  \item En déduire la nature du triangle $BCD$.
+  \begin{solution}
+    $\left|\dfrac{z_B-z_D}{z_C-z_D}\right|=1$ donc $DB=DC$, et $\left(\vect{DC},\vect{DB}\right)\equiv-\dfrac\pi3\ [2\pi]$. \pts{1}\\
+    Le triangle $BCD$ est isocèle en $D$ avec un angle de $\frac\pi3$ : il est équilatéral. \pts{0.5}
+  \end{solution}
+  \item Soit $G$ le point d'affixe $z_G=2$. Montrer que les points $O$, $B$, $C$ et $D$ appartiennent
+        à un même cercle de centre $G$ dont on précisera le rayon.
+  \begin{solution}
+    $GO=|0-2|=2$, \ $GD=|4-2|=2$, \pts{1}\\
+    $GB=|{-1}+\im\sqrt3|=2$ \ et \ $GC=|{-1}-\im\sqrt3|=2$. \pts{1}\\
+    Les quatre points sont sur le cercle de centre $G$ et de rayon $2$. \pts{0.5}
+  \end{solution}
+\end{questions}
+\end{exercice}
+
+\finsujet
+\end{document}

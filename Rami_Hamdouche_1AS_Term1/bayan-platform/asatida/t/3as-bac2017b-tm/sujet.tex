@@ -1,0 +1,282 @@
+% =====================================================================
+% مكتبة البيان للمواضيع — أرشيف الشهادات
+% بكالوريا الدورة الاستثنائية 2017، شعبة تقني رياضي: نص الموضوع الرسمي
+% مرقوناً بـ LaTeX، مع حل مفصّل وسلّم تنقيط من إعداد البيان (ليس التصحيح الرسمي).
+% صرّف بـ XeLaTeX. الحل: صرّف corrige.tex
+% =====================================================================
+\documentclass[bac]{bayan-exam}
+
+\session{الدورة الاستثنائية 2017}
+\niveau{تقني رياضي}
+\duree{04 سا و30 د}
+\titre{اختبار في مادة: الرياضيات}
+
+% ترويسة الموضوع الرسمي (الدورة الاستثنائية)
+\makeatletter
+\def\bx@entete@bac{%
+  {\centering\large\bfseries\bx@republique\par\bx@ministere\par الديوان الوطني للامتحانات والمسابقات\par}\vspace{3pt}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries امتحان بكالوريا التعليم الثانوي}{\bfseries الدورة: \bx@session}
+  \bx@bacline{\bfseries الشعبة: \bx@niveau}{}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries\bx@titre}{\bfseries\bx@lblduree: \bx@duree}
+  \hrule height 1.2pt\vspace{3pt}
+  {\centering\small نص الموضوع الرسمي مرقوناً%
+    \ifbx@sol\ — \textbf{الحل وسلّم التنقيط من إعداد منصة البيان، وليسا التصحيح الرسمي}\fi\par}
+  \vspace{4pt}
+  {\centering\bfseries على المترشح أن يختار أحد الموضوعين الآتيين:\par}\vspace{4pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\bx@titre\ / الشعبة: \bx@niveau\ / بكالوريا \bx@session\fi}
+\makeatother
+
+\begin{document}
+\entete
+
+%% =================================================================== الموضوع الأول
+\sujetbac{الأول}
+
+\begin{exercice}[4]
+الفضاء منسوب إلى المعلم المتعامد المتجانس $\left(O;\vec\imath,\vec\jmath,\vec k\right)$.\\
+نعتبر النقط $A(0;-1;2)$ ، $B(3;2;5)$ ، $C(3;-1;-1)$ و $D(-3;5;-1)$.\\
+ليكن $(P)$ و $(Q)$ المستويين اللذان معادلتاهما على الترتيب: $x+y+z-1=0$ و $x-z+2=0$.
+\begin{questions}
+  \item بيّن أنّ المثلث $ABC$ قائم ، ثمّ عيّن معادلة ديكارتية للمستوي $(ABC)$.
+  \item أ) بيّن أنّ المستويين $(P)$ و $(Q)$ متعامدان ثمّ جد تمثيلا وسيطيا للمستقيم $(\Delta)$ ، تقاطع المستويين $(P)$ و $(Q)$.\par
+        ب) عيّن تقاطع المستويات $(P)$ ، $(Q)$ و $(ABC)$.
+  \item تحقق أنّ $A$ هي المسقط العمودي للنقطة $D$ على المستوي $(ABC)$ ثم احسب حجم رباعي الوجوه $DABC$.
+  \item بيّن أنّ $\dfrac\pi4$ قيس بالراديان للزاوية $\widehat{BDC}$ ، ثمّ استنتج المسافة بين النقطة $A$ والمستوي $(BDC)$.
+\end{questions}
+\begin{solution}
+  $\overrightarrow{AB}(3;3;3)$ و $\overrightarrow{AC}(3;0;-3)$؛ $\overrightarrow{AB}\cdot\overrightarrow{AC}=3(3)+3(0)+3(-3)=9-9=0$ فالمثلث $ABC$ قائم في $A$. \pts{0.5}
+  ناظم $(ABC)$ هو $\overrightarrow{AB}\wedge\overrightarrow{AC}=(-9;18;-9)$، وبقسمته على $-9$ نأخذ $\vec n(1;-2;1)$؛ يشمل $A(0;-1;2)$: $1(x-0)-2(y+1)+1(z-2)=0 \iff x-2y+z-4=0$. \pts{0.5}
+  ناظما المستويين $\vec n_P(1;1;1)$ و $\vec n_Q(1;0;-1)$؛ $\vec n_P\cdot\vec n_Q=1+0-1=0 \iff (P)\perp(Q)$. من معادلة $(Q)$: $x=z-2$؛ وبالتعويض في $(P)$: $(z-2)+y+z-1=0 \iff y=3-2z$؛ بوضع $z=t$: $(\Delta):\begin{cases}x=-2+t\\y=3-2t\\z=t\end{cases}$ ($t\in\R$). \pts{0.5}
+  نعوض تمثيل $(\Delta)$ في معادلة $(ABC)$: $(-2+t)-2(3-2t)+t-4=6t-12=0 \iff t=2$؛ فنجد النقطة $A(0;-1;2)$. إذن تقاطع المستويات الثلاثة هو النقطة $A$. \pts{0.5}
+  $\overrightarrow{AD}(-3;6;-3)=-3\vec n$ إذن المستقيم $(AD)$ عمودي على المستوي $(ABC)$، وبما أنّ $A\in(ABC)$ فإنّ $A$ هي المسقط العمودي للنقطة $D$ على $(ABC)$. \pts{0.5}
+  الارتفاع $h=AD=\sqrt{9+36+9}=3\sqrt6$؛ ومساحة القاعدة $S_{ABC}=\frac12 AB\times AC=\frac12(3\sqrt3)(3\sqrt2)=\frac92\sqrt6$؛ الحجم: $V=\frac13 S_{ABC}\times h=\frac13\left(\frac92\sqrt6\right)(3\sqrt6)=27$. \pts{0.5}
+  $\overrightarrow{DB}(6;-3;6)$ و $\overrightarrow{DC}(6;-6;0)$؛ $\overrightarrow{DB}\cdot\overrightarrow{DC}=36+18+0=54$؛ $\|\overrightarrow{DB}\|=\sqrt{36+9+36}=9$ و $\|\overrightarrow{DC}\|=\sqrt{36+36}=6\sqrt2$؛ إذن $\cos\widehat{BDC}=\dfrac{54}{9\times6\sqrt2}=\dfrac{1}{\sqrt2}=\dfrac{\sqrt2}2$ ومنه $\widehat{BDC}=\dfrac\pi4$. \pts{0.5}
+  $S_{BDC}=\frac12 DB\times DC\times\sin\frac\pi4=\frac12\times9\times6\sqrt2\times\frac{\sqrt2}2=27$. وبما أنّ $V=\frac13 S_{BDC}\times d(A,(BDC))$ فإنّ $27=\frac13\times27\times d \iff d(A,(BDC))=3$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+\begin{questions}
+  \item عيّن، حسب قيم العدد الطبيعي $n$ ، باقي القسمة الإقليدية للعدد $3^n$ على $5$.
+  \item استنتج باقي القسمة الإقليدية للعدد $1437^{2017}$ على $5$.
+  \item برهن أنّ: من أجل كل عدد طبيعي $n$ ، العدد $\left(48^{4n+3}-2\times9^{2n+1}+1\right)$ مضاعف للعدد $5$.
+  \item عيّن الأعداد الطبيعية $n$ حتّى يكون العدد $\left(3^{4n}+27^n-4\right)$ قابلا للقسمة على $5$.
+\end{questions}
+\begin{solution}
+  $3^0\equiv1$ ، $3^1\equiv3$ ، $3^2\equiv4$ ، $3^3\equiv2$ ، $3^4\equiv1\pmod5$؛ بواقي $3^n$ على $5$ دورية ودورها $4$:
+  من أجل $n=4k$: الباقي $1$؛ من أجل $n=4k+1$: الباقي $3$؛ من أجل $n=4k+2$: الباقي $4$؛ من أجل $n=4k+3$: الباقي $2$ ($k\in\N$). \pts{0.75}
+  $1437\equiv2\equiv3^3\pmod5$؛ إذن $1437^{2017}\equiv(3^3)^{2017}\equiv3^{6051}\pmod5$. $6051=4\times1512+3$ إذن باقي قسمة $1437^{2017}$ على $5$ هو $3^3\equiv2$. \pts{0.75}
+  $48\equiv3\pmod5 \Rightarrow 48^{4n+3}\equiv3^{4n+3}\equiv3^3\equiv2\pmod5$؛ و $9\equiv4\equiv-1\pmod5 \Rightarrow 9^{2n+1}\equiv(-1)^{2n+1}\equiv-1\pmod5$.
+  إذن: $48^{4n+3}-2\times9^{2n+1}+1 \equiv 2-2(-1)+1 = 2+2+1 = 5 \equiv 0\pmod5$، فالعدد مضاعف لـ $5$. \pts{1.25}
+  $3^{4n}\equiv1\pmod5$ و $27^n\equiv(3^3)^n=3^{3n}\pmod5$؛ إذن $3^{4n}+27^n-4 \equiv 1+3^{3n}-4 \equiv 3^{3n}-3\pmod5$.
+  يقبل القسمة على $5 \iff 3^{3n}\equiv3\pmod5 \iff 3n\equiv1\pmod4 \iff 3n\equiv9\pmod4 \iff n\equiv3\pmod4$؛ أي $n=4k+3$ مع $k\in\N$. \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5]
+\textbf{I)} حل في مجموعة الأعداد المركبة $\C$ المعادلة ذات المجهول $z$ الآتية: $(z-4)\left(z^2-2z+4\right)=0$.\par
+\textbf{II)} المستوي المركب منسوب إلى المعلم المتعامد المتجانس $\repereortho$. نعتبر النقط $A$ ، $B$ و $C$ التي لاحقاتها $z_A=4$ ، $z_B=1+\im\sqrt3$ و $z_C=1-\im\sqrt3$.
+\begin{questions}
+  \item اكتب العدد المركب $\dfrac{z_C-z_A}{z_B-z_A}$ على الشكل الأسي ثم استنتج طبيعة المثلث $ABC$.
+  \item أ) عيّن لاحقة النقطة $D$ صورة $B$ بالدوران $r$ الذي مركزه المبدأ $O$ وزاويته $\dfrac{2\pi}{3}$.\par
+        ب) عيّن طبيعة الرباعي $ABDC$.
+  \item من أجل كل عدد طبيعي $n$ ، نضع: $z_n=(z_B)^n+(z_C)^n$.\par
+        أ) بيّن أنّ: من أجل كل عدد طبيعي $n$ ، $z_n=2^{n+1}\times\cos\left(\dfrac{n\pi}{3}\right)$.\par
+        ب) نضع من أجل كل عدد طبيعي $n$: $t_n=z_{6n}$.\\
+        — عبّر عن $t_n$ بدلالة $n$ ثم احسب $P_n$ بدلالة $n$ حيث $P_n=t_0\times t_1\times t_2\times\dots\times t_n$.
+\end{questions}
+\begin{solution}
+  $z-4=0 \iff z=4$؛ $z^2-2z+4=0$: $\Delta'=1-4=-3=(\im\sqrt3)^2$ إذن $z=1\pm\im\sqrt3$. مجموعة الحلول هي $S=\{4\,,\,1+\im\sqrt3\,,\,1-\im\sqrt3\}$. \pts{1}
+  $\dfrac{z_C-z_A}{z_B-z_A}=\dfrac{-3-\im\sqrt3}{-3+\im\sqrt3}=\dfrac{3+\im\sqrt3}{3-\im\sqrt3}=\dfrac{2\sqrt3\left(\frac{\sqrt3}{2}+\frac12\im\right)}{2\sqrt3\left(\frac{\sqrt3}{2}-\frac12\im\right)}=\dfrac{\e^{\im\pi/6}}{\e^{-\im\pi/6}}=\e^{\im\pi/3}$.
+  بما أنّ الطويلة $1$ والزاوية $\frac\pi3$ فإنّ المثلث $ABC$ متقايس الأضلاع. \pts{1.25}
+  $z_B=2\e^{\im\pi/3}$؛ $z_D=\e^{\im 2\pi/3}z_B=\e^{\im 2\pi/3}(2\e^{\im\pi/3})=2\e^{\im\pi}=-2$. \pts{0.5}
+  $\overrightarrow{AB}$ لاحقته $z_B-z_A=-3+\im\sqrt3$؛ $\overrightarrow{CD}$ لاحقته $z_D-z_C=-2-(1-\im\sqrt3)=-3+\im\sqrt3$؛ إذن $\overrightarrow{AB}=\overrightarrow{CD}$ فـ $ABDC$ متوازي أضلاع. وبما أنّ $AB=AC$ (المثلث متقايس الأضلاع) فإنّ الرباعي $ABDC$ معين. \pts{0.75}
+  $z_B=2\e^{\im\pi/3}$ و $z_C=2\e^{-\im\pi/3}$؛ إذن:
+  $z_n = 2^n\e^{\im n\pi/3}+2^n\e^{-\im n\pi/3} = 2^n\left(\e^{\im n\pi/3}+\e^{-\im n\pi/3}\right) = 2^n\left(2\cos\frac{n\pi}{3}\right) = 2^{n+1}\cos\left(\frac{n\pi}{3}\right)$. \pts{0.75}
+  $t_n=z_{6n}=2^{6n+1}\cos\left(\frac{6n\pi}{3}\right)=2^{6n+1}\cos(2n\pi)=2^{6n+1}\times1=2^{6n+1}$. \pts{0.25}
+  $P_n=t_0\times t_1\times\dots\times t_n=2^1\times2^7\times\dots\times2^{6n+1}=2^{S}$ حيث $S$ مجموع حدود متتالية حسابية أساسها $6$ وحدها الأول $1$: $S=(n+1)\frac{1+(6n+1)}{2}=(n+1)(3n+1)$؛ إذن $P_n=2^{(n+1)(3n+1)}$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+\textbf{I)} لتكن الدالة $g$ المعرفة على المجال $]0;+\infty[$ كما يلي: $g(x)=-\dfrac12+\dfrac{2-\ln x}{x^2}$.
+\begin{questions}
+  \item احسب $\lim\limits_{\substack{x\to0\\x>0}}g(x)$ و $\lim\limits_{x\to+\infty}g(x)$.
+  \item ادرس اتجاه تغيّر الدالة $g$ ثمّ شكّل جدول تغيراتها.
+  \item بيّن أنّ المعادلة $g(x)=0$ تقبل حلا وحيدا $\alpha$ حيث $1{,}71<\alpha<1{,}72$ ثم استنتج إشارة $g(x)$ حسب قيم $x$.
+\end{questions}
+\textbf{II)} نعتبر الدالة $f$ المعرفة على $]0;+\infty[$ كما يلي: $f(x)=-\dfrac12x+2+\dfrac{-1+\ln x}{x}$.\\
+$(C_f)$ التمثيل البياني للدالة $f$ في المستوي المنسوب إلى المعلم المتعامد المتجانس $\repere$ حيث $\|\vec\imath\|=1\,\mathrm{cm}$.
+\begin{questions}[resume]
+  \item أ) احسب $\lim\limits_{\substack{x\to0\\x>0}}f(x)$ و $\lim\limits_{x\to+\infty}f(x)$.\par
+        ب) ادرس اتجاه تغيّر الدالة $f$ ثمّ شكّل جدول تغيراتها.
+  \item أ) بيّن أنّ المستقيم $(\Delta)$ ذا المعادلة $y=-\dfrac12x+2$ مقارب مائل للمنحنى $(C_f)$.\par
+        ب) ادرس وضعية المنحنى $(C_f)$ بالنسبة إلى المستقيم $(\Delta)$.
+  \item "نقبل أنّ $f(\alpha)\approx0{,}87$ و $f(\gamma)=f(\beta)=0$ حيث $0{,}76<\beta<0{,}78$ و $4{,}19<\gamma<4{,}22$".\\
+        — أنشئ في المعلم السابق المستقيم $(\Delta)$ والمنحنى $(C_f)$.
+  \item ليكن $\lambda$ عدد حقيقي حيث $1<\lambda\le\e$ ، نرمز بـ $\mathcal{A}(\lambda)$ إلى مساحة الحيز المستوي المحدّد بالمنحنى $(C_f)$ والمستقيم $(\Delta)$ والمستقيمين اللّذين معادلتاهما $x=1$ و $x=\lambda$.\par
+        أ) احسب $\mathcal{A}(\lambda)$ بدلالة $\lambda$.\par
+        ب) عيّن قيمة $\lambda$ حيث $\mathcal{A}(\lambda)=\dfrac12\,\mathrm{cm}^2$.
+\end{questions}
+\begin{solution}
+  عند $0^+$: $\frac{2-\ln x}{x^2}\to+\infty$ إذن $\lim\limits_{x\to0^+}g(x)=+\infty$؛ وعند $+\infty$: $\lim\limits_{x\to+\infty}\frac{2}{x^2}=0$ و $\lim\limits_{x\to+\infty}\frac{\ln x}{x^2}=0$ إذن $\lim\limits_{x\to+\infty}g(x)=-\frac12$. \pts{0.5}
+  $g'(x)=\frac{-\frac1x x^2-(2-\ln x)(2x)}{x^4}=\frac{-x-4x+2x\ln x}{x^4}=\frac{-5+2\ln x}{x^3}$؛ $g'(x)=0 \iff \ln x=\frac52 \iff x=\e^{5/2}$. $g$ متناقصة تماماً على $]0;\e^{5/2}]$ ومتزايدة تماماً على $[\e^{5/2};+\infty[$. \pts{0.75}
+  على $]0;\e^{5/2}]$ الدالة $g$ مستمرة ومتناقصة تماماً و $g(1{,}71)\approx0{,}0005>0$ و $g(1{,}72)\approx-0{,}007<0$ إذن تقبل حلاً وحيداً $\alpha\in]1{,}71;1{,}72[$، وعلى المجال الآخر سالبة تماماً؛ إشارة $g$: موجبة على $]0;\alpha[$ وسالبة على $]\alpha;+\infty[$ وتنعدم عند $\alpha$. \pts{1}
+  عند $0^+$: $\lim\limits_{x\to0^+}f(x)=-\infty$؛ عند $+\infty$: $\lim\limits_{x\to+\infty}f(x)=-\infty$ لأنّ $-\frac12 x\to-\infty$ و $\frac{-1+\ln x}{x}\to0$. \pts{0.5}
+  $f'(x)=-\frac12+\frac{\frac1x x-(-1+\ln x)(1)}{x^2}=-\frac12+\frac{2-\ln x}{x^2}=g(x)$؛ إذن إشارة $f'$ هي إشارة $g$: $f$ متزايدة تماماً على $]0;\alpha]$ ومتناقصة تماماً على $[\alpha;+\infty[$، والقيمة الحدية العظمى هي $f(\alpha)\approx0{,}87$. \pts{0.75}
+  $f(x)-\left(-\frac12x+2\right)=\frac{-1+\ln x}{x}$ يؤول إلى $0$ عند $+\infty$ إذن $(\Delta)$ مقارب مائل. إشارة $-1+\ln x$: تنعدم عند $\e$؛ $(C_f)$ تحت $(\Delta)$ على $]0;\e[$ وفوق $(\Delta)$ على $]\e;+\infty[$ ويقطعه في النقطة $(\e;-\frac12\e+2)$. \pts{1}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.85]
+    \bxrepere{-1}{7}{-3}{3}
+    \begin{scope}
+      \clip (-1,-3) rectangle (7,3);
+      \draw[thick,domain=-1:7] plot (\x,{-0.5*(\x)+2});
+      \draw[bx curve,domain=0.35:7,samples=120] plot (\x,{-0.5*(\x)+2+(-1+ln(\x))/(\x)});
+    \end{scope}
+    \node[above right,font=\tiny] at (5.4,-0.65){$(\Delta)$};
+    \node[bx point] at (1.715,0.87){}; \node[above,font=\tiny] at (1.715,0.92){$(\alpha;f(\alpha))$};
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1}
+  على $[1;\lambda]\subset[1;\e]$ المنحنى $(C_f)$ تحت $(\Delta)$ إذن:
+  \[
+    \mathcal{A}(\lambda)=\int_1^\lambda \left(-\frac{-1+\ln x}{x}\right)\dx = \int_1^\lambda \frac{1-\ln x}{x}\dx = \left[\ln x-\frac{(\ln x)^2}{2}\right]_1^\lambda = \left(\ln\lambda-\frac{(\ln\lambda)^2}{2}\right)\,\mathrm{cm}^2.
+  \]
+  \pts{1}
+  $\mathcal{A}(\lambda)=\frac12 \iff \ln\lambda-\frac{(\ln\lambda)^2}{2}=\frac12 \iff (\ln\lambda)^2-2\ln\lambda+1=0 \iff (\ln\lambda-1)^2=0 \iff \ln\lambda=1 \iff \lambda=\e$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\finsujetbac{الأول}
+
+%% =================================================================== الموضوع الثاني
+\sujetbac{الثاني}
+
+\begin{exercice}[4]
+الفضاء منسوب إلى المعلم المتعامد المتجانس $\left(O;\vec\imath,\vec\jmath,\vec k\right)$. نعتبر النقط $A(1;1;-1)$ ، $B(1;7;-3)$ و $I(0;1;-2)$ والشعاع $\vec v(2;0;2)$ ، $(\Delta_1)$ المستقيم الذي يشمل النقطة $A$ و $\vec v$ شعاع توجيه له و $(\Delta_2)$ المستقيم المعرّف بالتمثيل الوسيطي: $\begin{cases}x=-1+2t\\y=2-t\\z=3-4t\end{cases}$ ($t\in\R$).
+\begin{questions}
+  \item بيّن أنّ $A$ تنتمي إلى المستقيم $(\Delta_2)$ وأنّ $(\Delta_1)$ و $(\Delta_2)$ غير متطابقين.
+  \item ليكن $(P)$ المستوي المعيّن بالمستقيمين $(\Delta_1)$ و $(\Delta_2)$.\\
+        — بيّن أنّ الجملة: $\begin{cases}x=1+2\alpha+2\beta\\y=1-\alpha\\z=-1-4\alpha+2\beta\end{cases}$ ($\alpha\in\R\,,\,\beta\in\R$) تمثيل وسيطي للمستوي $(P)$.
+  \item أثبت أنّ $I$ هي المسقط العمودي للنقطة $B$ على المستوي $(P)$.
+  \item لتكن $(S)$ مجموعة النقط $M(x;y;z)$ من الفضاء حيث: $x^2+y^2+z^2-2x-14y+6z+21=0$.\par
+        أ) بيّن أنّ $(S)$ سطح كرة يطلب تحديد مركزها ونصف قطرها.\par
+        ب) تحقق أنّ المستوي $(P)$ يمس $(S)$ في نقطة يطلب تعيينها.
+\end{questions}
+\begin{solution}
+  من أجل $t=1$: $x=-1+2=1$ ، $y=2-1=1$ ، $z=3-4=-1$ إذن النقطة $A$ تنتمي إلى $(\Delta_2)$. شعاع توجيه $(\Delta_2)$ هو $\vec u(2;-1;-4)$ وشعاع توجيه $(\Delta_1)$ هو $\vec v(2;0;2)$؛ الشعاعان غير مرتبطين خطياً إذن المستقيمان غير متطابقين (متقاطعان في $A$). \pts{1}
+  المستوي $(P)$ يشمل $A(1;1;-1)$ وموجّه بالشعاعين $\vec u(2;-1;-4)$ و $\vec v(2;0;2)$؛ إذن تمثيله الوسيطي هو $\overrightarrow{AM}=\alpha\vec u+\beta\vec v$، أي:
+  \[
+    \begin{cases}x=1+2\alpha+2\beta\\y=1-\alpha\\z=-1-4\alpha+2\beta\end{cases} \quad (\alpha,\beta\in\R).
+  \]
+  \pts{0.75}
+  ناظم $(P)$ هو $\vec n=\vec u\wedge\vec v=(-2;-12;2)=-2(1;6;-1)$؛ معادلة $(P)$: $1(x-1)+6(y-1)-1(z+1)=0 \iff x+6y-z-8=0$.
+  نعوض إحداثيات $I(0;1;-2)$: $0+6(1)-(-2)-8=0$ إذن $I\in(P)$؛ والشعاع $\overrightarrow{IB}(1;6;-1)=\vec n$ عمودي على $(P)$، فـ $I$ هي المسقط العمودي لـ $B$ على $(P)$. \pts{0.75}
+  المعادلة تكافئ: $(x-1)^2-1+(y-7)^2-49+(z+3)^2-9+21=0 \iff (x-1)^2+(y-7)^2+(z+3)^2=38$؛ إذن $(S)$ سطح كرة مركزها $B(1;7;-3)$ ونصف قطرها $R=\sqrt{38}$. \pts{0.75}
+  بما أنّ $I$ هي المسقط العمودي للمركز $B$ على $(P)$ فإنّ المسافة هي $d(B,(P))=IB=\|\overrightarrow{IB}\|=\sqrt{1+36+1}=\sqrt{38}=R$؛ إذن المستوي $(P)$ مماس لسطح الكرة $(S)$ ونقطة التماس هي $I(0;1;-2)$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+نعتبر المتتالية $(u_n)$ المعرّفة بـ: $u_1=\dfrac1a$ ومن أجل كل عدد طبيعي $n$ غير معدوم ، $u_{n+1}=\dfrac{n+1}{an}u_n$ حيث $a$ عدد حقيقي أكبر من أو يساوي $2$.
+\begin{questions}
+  \item أ) بيّن أنّ: من أجل كل عدد طبيعي $n$ غير معدوم: $u_n>0$.\par
+        ب) بيّن أنّ المتتالية $(u_n)$ متناقصة تماما ثمّ استنتج أنّها متقاربة.
+  \item نعتبر المتتالية $(v_n)$ المعرّفة كما يلي: من أجل كل عدد طبيعي $n$ غير معدوم ، $v_n=\dfrac1{an}u_n$.\par
+        أ) بيّن أنّ المتتالية $(v_n)$ هندسية أساسها $\dfrac1a$ وعيّن حدّها الأول $v_1$ بدلالة $a$.\par
+        ب) جد بدلالة $n$ و $a$ عبارة الحد العام $v_n$ ثم استنتج عبارة $u_n$ واحسب $\lim\limits_{n\to+\infty}u_n$.
+  \item احسب بدلالة $n$ و $a$ المجموع $S_n$ حيث $S_n=u_1+\dfrac12u_2+\dfrac13u_3+\dots+\dfrac1nu_n$ ، ثم عيّن قيمة $a$ حيث $\lim\limits_{n\to+\infty}S_n=\dfrac1{2016}$.
+\end{questions}
+\begin{solution}
+  من أجل $n=1$: $u_1=\frac1a>0$ لأنّ $a\ge2$. نفرض $u_n>0$؛ إذن $u_{n+1}=\frac{n+1}{an}u_n>0$ لأنّ $n+1>0$ و $an>0$. إذن بالتراجع $u_n>0$ لجميع $n\in\N^*$. \pts{0.5}
+  بما أنّ $u_n>0$ فإنّ $\dfrac{u_{n+1}}{u_n}=\dfrac{n+1}{an}=\dfrac1a\left(1+\frac1n\right)$؛ وبما أنّ $a\ge2$ فإنّ $\frac1a\le\frac12$:
+  من أجل $n\ge2$ لدينا $1+\frac1n\le\frac32$ ومنه $\dfrac{u_{n+1}}{u_n}\le\frac34<1$؛ ومن أجل $n=1$ لدينا $\dfrac{u_2}{u_1}=\frac2a\le1$ (وتتحقق المساواة $u_2=u_1$ فقط عند $a=2$، بينما $u_2<u_1$ عند $a>2$).
+  إذن $(u_n)$ متناقصة على $\N^*$ (متناقصة تماماً على $\N^*$ عند $a>2$، وابتداءً من $n\ge2$ عند $a=2$) ومحدودة من الأسفل بالعدد $0$، فهي متقاربة. \pts{0.75}
+  $v_{n+1}=\dfrac{1}{a(n+1)}u_{n+1}=\dfrac{1}{a(n+1)}\left(\dfrac{n+1}{an}u_n\right)=\dfrac{1}{a^2 n}u_n=\dfrac1a\left(\dfrac{1}{an}u_n\right)=\dfrac1a v_n$. إذن $(v_n)$ هندسية أساسها $q=\frac1a$ وحدها الأول $v_1=\frac{1}{a(1)}u_1=\frac1{a^2}$. \pts{0.75}
+  $v_n=v_1 q^{n-1}=\frac{1}{a^2}\left(\frac1a\right)^{n-1}=\frac{1}{a^{n+1}}=a^{-(n+1)}$. ومنه $u_n=an v_n=an\frac{1}{a^{n+1}}=\frac{n}{a^n}$. وبما أنّ $a\ge2$ فإنّ $\lim\limits_{n\to+\infty}u_n=\lim\limits_{n\to+\infty}\frac{n}{a^n}=0$. \pts{1}
+  $\frac1k u_k=\frac1k\frac{k}{a^k}=\frac{1}{a^k}=\left(\frac1a\right)^k$؛ إذن $S_n=\sum_{k=1}^n \left(\frac1a\right)^k$ وهو مجموع حدود متتالية هندسية حدها الأول $\frac1a$ وأساسها $\frac1a$:
+  $S_n=\frac1a\dfrac{1-(1/a)^n}{1-1/a}=\dfrac{1-(1/a)^n}{a-1}$.
+  عند $+\infty$: $\lim\limits_{n\to+\infty}S_n=\dfrac{1}{a-1}$؛ إذن $\dfrac{1}{a-1}=\dfrac{1}{2016} \iff a-1=2016 \iff a=2017$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5]
+\textbf{I)} حل في مجموعة الأعداد المركبة $\C$ المعادلة ذات المجهول $z$ الآتية: $\left(z+1-\sqrt3\right)\left(z^2+2z+4\right)=0$.\par
+\textbf{II)} المستوي المركب منسوب إلى المعلم المتعامد المتجانس $\repereortho$. نعتبر النقط $A$ ، $B$ و $C$ التي لاحقاتها $z_A=-1+\sqrt3$ ، $z_B=-1-\im\sqrt3$ و $z_C=\overline{z_B}$.
+\begin{questions}
+  \item بيّن أنّ $z_B-z_A=\im(z_C-z_A)$ ثم استنتج طبيعة المثلث $ABC$ واحسب مساحته.
+  \item أ) اكتب على الشكل الجبري العدد المركب $L$ حيث $L=\dfrac{z_C-z_A}{z_C}$.\par
+        ب) بيّن أنّ: $L=\dfrac{\sqrt6}{2}\left(\cos\dfrac\pi{12}+\im\sin\dfrac\pi{12}\right)$ ثم استنتج القيمة المضبوطة لـ $\tan\dfrac\pi{12}$.
+  \item نعتبر التحويل النقطي $S$ الذي يحول النقطة $M$ ذات اللاحقة $z$ إلى النقطة $M'$ ذات اللاحقة $z'$ والمعرّف بـ: $z'=(z-z_B)L+z_B$.\\
+        — بيّن أنّ $S$ تشابه مباشر يطلب تحديد عناصره المميزة.
+  \item لتكن النقط $A'$ ، $B'$ و $C'$ صور النقط $A$ ، $B$ و $C$ على الترتيب بالتحويل $S\circ S$.\\
+        — احسب مساحة المثلث $A'B'C'$.
+\end{questions}
+\begin{solution}
+  $z+1-\sqrt3=0 \iff z=-1+\sqrt3$؛ $z^2+2z+4=0$: $\Delta'=1-4=-3=(\im\sqrt3)^2 \iff z=-1\pm\im\sqrt3$. مجموعة الحلول هي $S=\{-1+\sqrt3\,,\,-1-\im\sqrt3\,,\,-1+\im\sqrt3\}$. \pts{1}
+  $z_B-z_A=-\sqrt3-\im\sqrt3$ و $z_C-z_A=-\sqrt3+\im\sqrt3$؛ $\im(z_C-z_A)=\im(-\sqrt3+\im\sqrt3)=-\im\sqrt3-\sqrt3=z_B-z_A$.
+  إذن $\frac{z_B-z_A}{z_C-z_A}=\im=\e^{\im\pi/2}$ فالمثلث $ABC$ قائم ومتساوي الساقين في $A$.
+  مساحته: $S_{ABC}=\frac12 AB^2=\frac12|-\sqrt3-\im\sqrt3|^2=\frac12(3+3)=3$. \pts{1.5}
+  $L=\dfrac{-\sqrt3+\im\sqrt3}{-1+\im\sqrt3}=\dfrac{\sqrt3(-1+\im)(-1-\im\sqrt3)}{1+3}=\dfrac{\sqrt3(1+\im\sqrt3-\im+\sqrt3)}{4}=\dfrac{3+\sqrt3+\im(3-\sqrt3)}{4}$. \pts{0.5}
+  $|z_C-z_A|=\sqrt{3+3}=\sqrt6$ و $\arg(z_C-z_A)=\frac{3\pi}{4}$؛ $|z_C|=2$ و $\arg z_C=\frac{2\pi}{3}$؛ إذن $|L|=\frac{\sqrt6}{2}$ و $\arg L=\frac{3\pi}{4}-\frac{2\pi}{3}=\frac{\pi}{12}$ فـ $L=\frac{\sqrt6}{2}\left(\cos\frac\pi{12}+\im\sin\frac\pi{12}\right)$.
+  بالمطابقة: $\cos\frac\pi{12}=\frac{3+\sqrt3}{2\sqrt6}$ و $\sin\frac\pi{12}=\frac{3-\sqrt3}{2\sqrt6}$ ومنه $\tan\frac\pi{12}=\frac{3-\sqrt3}{3+\sqrt3}=\frac{\sqrt3-1}{\sqrt3+1}=\frac{(\sqrt3-1)^2}{2}=2-\sqrt3$. \pts{1}
+  العبارة من الشكل $z'-z_B=L(z-z_B)$ مع $L\in\C^*$: $S$ تشابه مباشر مركزه $B(z_B)$ ونسبته $k=|L|=\frac{\sqrt6}{2}$ وزاويته $\theta=\arg L=\frac\pi{12}$. \pts{0.5}
+  المركب $S\circ S$ تشابه مباشر نسبته $k'=k^2=\frac64=\frac32$؛ إذن مساحة المثلث المحول هي:
+  $S_{A'B'C'}=(k')^2\times S_{ABC}=\left(\frac32\right)^2\times3=\frac94\times3=\frac{27}{4}$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+\textbf{I)} لتكن الدالة $g$ المعرّفة على $\R$ كما يلي: $g(x)=1-2x\e^{-x}$.\\
+— ادرس اتجاه تغيّر الدالة $g$ ثم استنتج إشارة $g(x)$.\par
+\textbf{II)} نعتبر الدالة $f$ المعرّفة على $\R$ كما يلي: $f(x)=(x+1)\left(1+2\e^{-x}\right)$.\\
+$(C_f)$ التمثيل البياني للدالة $f$ في المستوي المنسوب إلى المعلم المتعامد المتجانس $\repere$ حيث $\|\vec\imath\|=1\,\mathrm{cm}$.
+\begin{questions}
+  \item أ) احسب $\lim\limits_{x\to-\infty}f(x)$ و $\lim\limits_{x\to+\infty}f(x)$.\par
+        ب) ادرس اتجاه تغيّر الدالة $f$ ثمّ شكّل جدول تغيراتها.
+  \item أ) بيّن أنّ: $\lim\limits_{x\to+\infty}[f(x)-x]=1$ ثمّ استنتج معادلة لـ $(\Delta)$ ، المستقيم المقارب المائل للمنحنى $(C_f)$.\par
+        ب) أدرس وضعية المنحنى $(C_f)$ بالنسبة إلى المستقيم $(\Delta)$.
+  \item اثبت أنّ المنحنى $(C_f)$ يقبل مماسا وحيدا $(T)$ يوازي $(\Delta)$ يطلب تعيين معادلة له.
+  \item باستعمال المنحنى $(C_f)$ ، عيّن قيم الوسيط الحقيقي $m$ حتى يكون للمعادلة $f(x)=x+m$ حلّين مختلفين.
+  \item ليكن $\alpha$ عددا حقيقيا موجبا، نرمز بـ $A(\alpha)$ إلى مساحة الحيز المستوي المحدّد بالمنحنى $(C_f)$ وبالمستقيمات التي معادلاتها على الترتيب: $y=x+1$ ، $x=-1$ و $x=\alpha$.\\
+        — احسب $A(\alpha)$ بدلالة $\alpha$ ثم $\lim\limits_{\alpha\to+\infty}A(\alpha)$.
+\end{questions}
+\begin{solution}
+  $g'(x)=-2(\e^{-x}-x\e^{-x})=2(x-1)\e^{-x}$؛ $g'(x)=0 \iff x=1$. $g$ متناقصة على $]-\infty;1]$ ومتزايدة على $[1;+\infty[$؛ القيمة الحدية الصغرى $g(1)=1-\frac2\e=\frac{\e-2}{\e}>0$ (لأنّ $\e>2$)؛ بما أنّ القيمة الصغرى موجبة تماماً فإنّ $g(x)>0$ لجميع $x\in\R$. \pts{1}
+  عند $-\infty$: $(x+1)\to-\infty$ و $2\e^{-x}\to+\infty$ فـ $\lim\limits_{x\to-\infty}f(x)=-\infty$؛ وعند $+\infty$: $\lim\limits_{x\to+\infty}\e^{-x}=0$ فـ $\lim\limits_{x\to+\infty}f(x)=+\infty$. \pts{0.5}
+  $f'(x)=1(1+2\e^{-x})+(x+1)(-2\e^{-x})=1+2\e^{-x}-2x\e^{-x}-2\e^{-x}=1-2x\e^{-x}=g(x)$؛ وبما أنّ $g(x)>0$ فإنّ $f'(x)>0$ تماماً على $\R$، فالدالة $f$ متزايدة تماماً على $\R$. \pts{1}
+  $f(x)-x=(x+1)(1+2\e^{-x})-x=1+2(x+1)\e^{-x}$؛ وبما أنّ $\lim\limits_{x\to+\infty}x\e^{-x}=0$ و $\lim\limits_{x\to+\infty}\e^{-x}=0$ فإنّ $\lim\limits_{x\to+\infty}[f(x)-x]=1$، أي $\lim\limits_{x\to+\infty}[f(x)-(x+1)]=0$، ومنه المستقيم $(\Delta)$ ذو المعادلة $y=x+1$ مقارب مائل لـ $(C_f)$ عند $+\infty$.
+  إشارة $f(x)-(x+1)=2(x+1)\e^{-x}$ هي إشارة $x+1$: $(C_f)$ فوق $(\Delta)$ على $]-1;+\infty[$ وتحته على $]-\infty;-1[$ ويقطعه في النقطة $(-1;0)$. \pts{1}
+  المماس $(T)$ يوازي $(\Delta) \iff f'(x)=1 \iff 1-2x\e^{-x}=1 \iff -2x\e^{-x}=0 \iff x=0$. حل وحيد إذن يوجد مماس وحيد عند النقطة ذات الفاصلة $0$؛ ومعادلته: $y=f'(0)(x-0)+f(0)=1(x)+3 \iff y=x+3$. \pts{1}
+  حلول المعادلة هي فواصل تقاطع $(C_f)$ مع المستقيمات ذات المعادلة $y=x+m$؛ بملاحظة المنحنى: المقارب هو $y=x+1$ والمماس هو $y=x+3$، إذن المستقيم $y=x+m$ يقطع المنحنى $(C_f)$ في نقطتين متمايزتين إذا وفقط إذا كان $1<m<3$.
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.75]
+    \bxrepere{-2}{4}{-2}{5}
+    \begin{scope}
+      \clip (-2,-2) rectangle (4,5);
+      \draw[thick,domain=-2:4] plot (\x,{(\x)+1});
+      \draw[dashed,bxaccent,thick,domain=-2:2.5] plot (\x,{(\x)+3});
+      \draw[bx curve,domain=-1.3:4,samples=120] plot (\x,{((\x)+1)*(1+2*exp(-(\x)))});
+    \end{scope}
+    \node[below right,font=\tiny] at (2.8,3.6){$(\Delta)$};
+    \node[above left,font=\tiny,text=bxaccent] at (1.5,4.5){$(T)$};
+    \node[bx point] at (0,3){};
+    \node[bx point] at (-1,0){};
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1}
+  على $[-1;\alpha]$ المنحنى فوق $(\Delta)$؛ بالمكاملة بالتجزئة: نضع $u=2(x+1) \Rightarrow u'=2$ و $v'=\e^{-x} \Rightarrow v=-\e^{-x}$؛
+  \[
+    \begin{aligned}
+      A(\alpha) &= \int_{-1}^\alpha 2(x+1)\e^{-x}\dx = \left[-2(x+1)\e^{-x}\right]_{-1}^\alpha + 2\int_{-1}^\alpha \e^{-x}\dx \\
+      &= -2(\alpha+1)\e^{-\alpha} - 2\left[\e^{-x}\right]_{-1}^\alpha = \left(-2(\alpha+2)\e^{-\alpha}+2\e\right)\,\mathrm{cm}^2.
+    \end{aligned}
+  \]
+  النهاية: $\lim\limits_{\alpha\to+\infty}A(\alpha)=2\e\,\mathrm{cm}^2$ لأنّ $\lim\limits_{\alpha\to+\infty}(\alpha+2)\e^{-\alpha}=0$. \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\finsujetbac[]{الثاني}
+\end{document}

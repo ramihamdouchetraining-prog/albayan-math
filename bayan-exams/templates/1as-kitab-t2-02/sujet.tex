@@ -1,0 +1,109 @@
+%% =====================================================================
+%%  مكتبة البيان للمواضيع — اختبار تجريبي للسنة الأولى ثانوي (الفصل الثاني)
+%%  المصدر: كتاب «البيان» للسنة الأولى ثانوي — الفصل الثاني، الموضوع التجريبي 2
+%%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+%%  غيّر اسم المؤسسة واسمك أدناه؛ والتصميم من خيارات \documentclass:
+%%    classique | couleur | cadre | colonnes | bac   (و \theme{HEX} للون)
+%% =====================================================================
+%% الحل المفصّل (بيئة hall) يظهر في التصحيح فقط، وكذلك علامات \nuqta.
+\documentclass[cadre]{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{جذع مشترك علوم وتكنولوجيا}
+\duree{ساعتان}
+\titre{الاختبار التجريبي الثاني — الفصل الثاني}
+
+\begin{document}
+\entete
+
+\begin{exercice}[4][الدائرة المثلثية]
+لكل سؤال اقتراح واحد صحيح؛ اختره مع التبرير.
+\begin{center}\small\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|p{4.2cm}|c|c|c|}
+\hline
+\rowcolor{ramiNavy}\hd{} & \hd{العبارة} & \hd{أ} & \hd{ب} & \hd{ج} \\ \hline
+1 & $\cos\frac{13\pi}6$ & $\frac12$ & $\frac{\sqrt3}2$ & $-\frac{\sqrt3}2$ \\ \hline
+2 & $\sin(\pi-x)+\sin(-x)$ & $0$ & $2\sin x$ & $-2\sin x$ \\ \hline
+3 & الدالة $x\mapsto x\sin x$ & فردية & زوجية & لا زوجية ولا فردية \\ \hline
+4 & $\tan\frac{3\pi}4$ & $1$ & $-1$ & غير معرّفة \\ \hline
+\end{tabular}
+\end{center}
+\end{exercice}
+
+\begin{exercice}[8][المستقيمات والجمل]
+المعلم متعامد ومتجانس. $A\xy{-2}1$ و $B\xy23$ و $C\xy4{-1}$.
+\begin{enumerate}
+\item اكتب معادلة $(AB)$ على الشكل $y=mx+p$ ثم على الشكل $ax+by+c=0$، وعيّن شعاع توجيه. \nuqta{2.5}
+\item اكتب معادلة $(d)$ المار بـ $C$ والموازي لـ $(AB)$. \nuqta{1.5}
+\item اكتب معادلة $(BC)$. \nuqta{1.5}
+\item حل الجملة $\begin{cases}x-2y=-4\\2x+y=7\end{cases}$ وفسّر النتيجة. \nuqta{1.5}
+\item بيّن أن المثلث $ABC$ قائم ومتساوي الساقين. \nuqta{1}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[8][دالة تناظرية وحل بياني]
+$f(x)=\dfrac{x+1}{x-1}$ و $g(x)=x-1$.
+\begin{enumerate}
+\item عيّن $D_f$ وبيّن أن $f(x)=1+\dfrac{2}{x-1}$. \nuqta{1.5}
+\item ادرس اتجاه تغير $f$ وشكّل جدول تغيراتها. \nuqta{2}
+\item عيّن مركز تناظر $(C_f)$ واشرح إنشاءه من منحنى $y=\frac2x$. \nuqta{1.5}
+\item حل $f(x)=g(x)$ وعيّن نقطتي التقاطع. \nuqta{2}
+\item حل $f(x)>g(x)$. \nuqta{1}
+\end{enumerate}
+\end{exercice}
+
+\finsujet
+
+\begin{hall}[الحل المفصل للموضوع التجريبي الثاني]
+\khatwa{التمرين الأول (04 نقاط):}
+\begin{enumerate}
+\item \textbf{ب)} $\frac{13\pi}6=2\pi+\frac\pi6$ فـ $\cos\frac{13\pi}6=\frac{\sqrt3}2$. \radarnuqta{1}
+\item \textbf{أ)} $\sin x-\sin x=0$. \radarnuqta{1}
+\item \textbf{ب)} $(-x)\sin(-x)=x\sin x$ (جداء دالتين فرديتين). \radarnuqta{1}
+\item \textbf{ب)} $\frac{3\pi}4=\pi-\frac\pi4$: $\cos=-\frac{\sqrt2}2$ و $\sin=\frac{\sqrt2}2$ فـ $\tan=-1$. \radarnuqta{1}
+\end{enumerate}
+\begin{masyada}
+الاختيار دون تبرير لا ينال إلا جزءاً من النقطة؛ والمطلوب سطر واحد يذكر الاختزال أو التناظر المستعمل.
+\end{masyada}
+
+\khatwa{التمرين الثاني (08 نقاط):}
+\begin{enumerate}
+\item $m=\frac{3-1}{2+2}=\frac12$ و $1=-1+p$ فـ $p=2$: $y=\frac12x+2$. \radarnuqta{1} بالضرب في $2$: $x-2y+4=0$. \radarnuqta{1} شعاع التوجيه $\xy21$. \radarnuqta{0.5}
+\item $(d):\ y=\frac12x+p$ و $-1=2+p$: $y=\frac12x-3$. \radarnuqta{1.5}
+\item $m=\frac{-1-3}{4-2}=-2$ و $3=-4+p$: $(BC):\ y=-2x+7$. \radarnuqta{1.5}
+\item من الثانية $y=7-2x$: $x-14+4x=-4$ فـ $x=2$ و $y=3$. \radarnuqta{1} هما معادلتا $(AB)$ و $(BC)$، ونقطة تقاطعهما $B$. \radarnuqta{0.5}
+\item $AB^2=16+4=20$ و $BC^2=4+16=20$ و $AC^2=36+4=40=AB^2+BC^2$: قائم في $B$ ومتساوي الساقين. \radarnuqta{1}
+\end{enumerate}
+
+\khatwa{التمرين الثالث (08 نقاط):}
+% FIG:e02g
+\begin{center}\begin{LTR}\begin{tikzpicture}[font=\small,scale=0.55]
+  \rAxes{-3}{5}{-3}{6}
+  \draw[rdash,ramiOrange] (1,-3)--(1,6); \draw[rdash,ramiOrange] (-3,1)--(5,1);
+  \begin{scope}\clip (-3,-3) rectangle (5,6);
+  \draw[rcurve,ramiNavy,domain=-3:0.65] plot (\x,{(\x+1)/(\x-1)});
+  \draw[rcurve,ramiNavy,domain=1.4:5] plot (\x,{(\x+1)/(\x-1)});
+  \draw[rline,ramiTeal] (-2,-3)--(5,4);
+  \end{scope}
+  \rPt[ramiRed]{0,-1}{below right}{} \rPt[ramiRed]{3,2}{above left}{} \rPt[ramiOrange]{1,1}{above right}{\Omega}
+  \node[ramiNavy,rlabel] at (2,5.3) {$C_f$}; \node[ramiTeal,rlabel] at (4.6,3.2) {$C_g$};
+\end{tikzpicture}\end{LTR}\end{center}
+\begin{enumerate}
+\item $D_f=\R\setminus\{1\}$؛ $x+1=(x-1)+2$ فـ $f(x)=1+\frac2{x-1}$. \radarnuqta{1.5}
+\item $q=2>0$: $f$ متناقصة على $]-\infty;1[$ وعلى $]1;+\infty[$. \radarnuqta{1}
+\begin{center}\begin{shakl}\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=2.6]{$x$/1,$f(x)$/1.6}{$-\infty$,$1$,$+\infty$}
+\tkzTabVar{+/ $1$, -D+/ $-\infty$ / $+\infty$, -/ $1$}
+\end{tikzpicture}\end{shakl}\end{center}
+\radarnuqta{1}
+\item المركز $\Omega\xy11$؛ $(C_f)$ صورة $y=\frac2x$ بالانسحاب $\vi+\vj$، والمقاربان $x=1$ و $y=1$. \radarnuqta{1.5}
+\item $x\neq1$: $x+1=(x-1)^2\iff x^2-3x=0\iff x=0$ أو $x=3$. \radarnuqta{1.5} النقطتان $\xy0{-1}$ و $\xy32$. \radarnuqta{0.5}
+\item $f(x)-g(x)=\frac{x+1-(x-1)^2}{x-1}=\frac{-x(x-3)}{x-1}$. بجدول إشارة (الأصفار $0$ و $3$ والممنوعة $1$): $S=]-\infty;0[\,\cup\,]1;3[$. \radarnuqta{1}
+\end{enumerate}
+\begin{masyada}
+في (5) القيمة $1$ ممنوعة فلا تُدرج، وعلامات المجالات تُقرأ من الجدول لا من الرسم وحده.
+\end{masyada}
+\end{hall}
+\end{document}

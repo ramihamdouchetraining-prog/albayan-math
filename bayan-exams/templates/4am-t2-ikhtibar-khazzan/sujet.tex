@@ -1,0 +1,115 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[couleur]{bayan-exam}
+\theme[0277BD]{102A43}
+
+\etablissement{..............................}
+\enseignant{أستاذ المادة}
+\anneescolaire{2027/2026}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعتان}
+\titre{اختبار الفصل الثاني في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\partie{الجزء الأول (12 نقطة)}
+
+\begin{exercice}[3][الحساب الحرفي والمعادلات]
+نعتبر العبارة: $E=(2x-3)^2-16$.
+\begin{questions}
+  \item انشر وبسّط العبارة $E$.
+  \item حلّل العبارة $E$ إلى جداء عاملين.
+  \item حل المعادلة $E=0$.
+\end{questions}
+\begin{solution}
+  $E=4x^2-12x+9-16=4x^2-12x-7$ \pts{1}\\
+  $E=(2x-3-4)(2x-3+4)=(2x-7)(2x+1)$ \pts{1}\\
+  $x=\dfrac72$ أو $x=-\dfrac12$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][متراجحة]
+\begin{questions}
+  \item حل المتراجحة: $\dfrac{x}{2}-1<\dfrac{2x+1}{3}$، ثم مثّل حلولها على مستقيم مدرج.
+  \item ما أصغر عدد صحيح نسبي يحقق هذه المتراجحة؟
+\end{questions}
+\begin{solution}
+  نضرب الطرفين في $6$: $3x-6<4x+2$ أي $-x<8$ ومنه $x>-8$. \pts{1.5}\\
+  التمثيل: نصف مستقيم مفتوح عند $-8$ نحو اليمين. \pts{0.5}\\
+  أصغر عدد صحيح يحققها هو $-7$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][حساب المثلثات]
+$ABC$ مثلث قائم في $B$، حيث $AB=6\,\mathrm{cm}$ و $\widehat{BAC}=35^\circ$.
+\begin{questions}
+  \item احسب الطول $BC$ بالتدوير إلى $0{,}1$.
+  \item احسب الطول $AC$ بالتدوير إلى $0{,}1$.
+\end{questions}
+\begin{solution}
+  $\tan\widehat{BAC}=\dfrac{BC}{AB}$ ومنه $BC=6\times\tan35^\circ\approx6\times0{,}700\approx4{,}2\,\mathrm{cm}$. \pts{1.5}\\
+  $\cos\widehat{BAC}=\dfrac{AB}{AC}$ ومنه $AC=\dfrac{6}{\cos35^\circ}\approx\dfrac{6}{0{,}819}\approx7{,}3\,\mathrm{cm}$. \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][قراءة بيانية لدالة تآلفية]
+\cotecote{0.58}{%
+المستقيم $(d)$ المقابل هو التمثيل البياني لدالة تآلفية $f$.
+\begin{questions}
+  \item اقرأ بيانياً $f(0)$ و $f(2)$.
+  \item استنتج عبارة $f(x)$، ثم احسب $f(-3)$.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.45]
+  \draw[gray!30] (-3,-3) grid (4,6);
+  \draw[->] (-3,0)--(4.3,0) node[right]{$x$}; \draw[->] (0,-3)--(0,6.3) node[above]{$y$};
+  \foreach \t in {1,2,3} \node[below,font=\scriptsize] at (\t,0){$\t$};
+  \foreach \t in {1,...,5} \node[left,font=\scriptsize] at (0,\t){$\t$};
+  \draw[very thick,bxaccent] (-2,-3)--(2.5,6) node[right]{$(d)$};
+  \fill[bxmain] (0,1) circle (3pt) (2,5) circle (3pt);
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  $f(0)=1$ و $f(2)=5$. \pts{1}\\
+  $a=\dfrac{5-1}{2-0}=2$ و $b=f(0)=1$، إذن $f(x)=2x+1$ \pts{1.25}، و $f(-3)=-5$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\newpage
+\partie{الجزء الثاني: الوضعية الإدماجية (8 نقاط)}
+
+\begin{exercice}[8][الخزانان]
+في مزرعة خزانان للماء:
+\begin{itemize}
+  \item الخزان الأول يحتوي $1200$ لتر، ويُفرَغ بانتظام بمعدل $40$ لتراً في الدقيقة.
+  \item الخزان الثاني فارغ، ويُملأ في اللحظة نفسها بمعدل $60$ لتراً في الدقيقة.
+\end{itemize}
+نسمي $x$ الزمن بالدقائق، و $V_1(x)$ و $V_2(x)$ حجمي الماء (باللتر) في الخزانين.
+\begin{questions}
+  \item احسب حجم الماء في كل خزان بعد $10$ دقائق.
+  \item عبّر عن $V_1(x)$ و $V_2(x)$ بدلالة $x$.
+  \item بعد كم دقيقة يفرغ الخزان الأول؟
+  \item متى يتساوى حجما الماء في الخزانين؟ وما هو هذا الحجم؟
+  \item الخزان الثاني أسطواني، نصف قطر قاعدته $0{,}5\,\mathrm{m}$ وارتفاعه $1{,}2\,\mathrm{m}$. احسب سعته باللتر (خذ $\pi\approx3{,}14$)، ثم الزمن اللازم لامتلائه.
+\end{questions}
+\begin{solution}
+  \khatwa{بعد $10$ دقائق:}
+  $1200-400=800$ لتر في الأول، و $600$ لتر في الثاني. \pts{1.5}
+  \khatwa{العبارتان:}
+  $V_1(x)=1200-40x$ و $V_2(x)=60x$. \pts{1.5}
+  \khatwa{فراغ الأول:}
+  $1200-40x=0$ ومنه $x=30$ دقيقة. \pts{1.5}
+  \khatwa{التساوي:}
+  $1200-40x=60x$ أي $100x=1200$ ومنه $x=12$ دقيقة \pts{1}، والحجم $60\times12=720$ لتراً. \pts{1}
+  \khatwa{السعة:}
+  $V=\pi r^2h\approx3{,}14\times0{,}25\times1{,}2=0{,}942\,\mathrm{m^3}=942$ لتراً \pts{0.75}، والزمن $\dfrac{942}{60}=15{,}7$ دقيقة، أي حوالي $15$ دقيقة و $42$ ثانية. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{nasiha}[وحدات الحجم]
+تذكّر: $1\,\mathrm{m^3}=1000\,\mathrm{L}$ و $1\,\mathrm{dm^3}=1\,\mathrm{L}$.
+\end{nasiha}
+
+\finsujet
+\end{document}

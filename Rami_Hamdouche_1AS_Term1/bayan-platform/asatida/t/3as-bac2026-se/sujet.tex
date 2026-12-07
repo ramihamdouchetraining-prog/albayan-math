@@ -1,0 +1,297 @@
+% =====================================================================
+% مكتبة البيان للمواضيع — أرشيف الشهادات
+% بكالوريا 2026، شعبة علوم تجريبية: نص الموضوع الرسمي (الديوان الوطني للامتحانات والمسابقات)
+% مرقوناً بـ LaTeX، مع حل مفصّل وسلّم تنقيط من إعداد البيان (ليس التصحيح الرسمي).
+% صرّف بـ XeLaTeX. الحل: صرّف corrige.tex
+% =====================================================================
+\documentclass[bac]{bayan-exam}
+
+\session{2026}
+\niveau{علوم تجريبية}
+\duree{03 سا و30 د}
+\titre{اختبار في مادة: الرياضيات}
+
+% ترويسة الموضوع الرسمي (بدل ترويسة «البكالوريا التجريبية» في الصنف)
+\makeatletter
+\def\bx@entete@bac{%
+  {\centering\large\bfseries\bx@republique\par\bx@ministere\par الديوان الوطني للامتحانات والمسابقات\par}\vspace{3pt}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries امتحان بكالوريا التعليم الثانوي}{\bfseries الدورة: \bx@session}
+  \bx@bacline{\bfseries الشعبة: \bx@niveau}{}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries\bx@titre}{\bfseries\bx@lblduree: \bx@duree}
+  \hrule height 1.2pt\vspace{3pt}
+  {\centering\small نص الموضوع الرسمي مرقوناً%
+    \ifbx@sol\ — \textbf{الحل وسلّم التنقيط من إعداد منصة البيان، وليسا التصحيح الرسمي}\fi\par}
+  \vspace{4pt}
+  {\centering\bfseries على المترشح أن يختار أحد الموضوعين الآتيين:\par}\vspace{4pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\bx@titre\ / الشعبة: \bx@niveau\ / بكالوريا \bx@session\fi}
+\makeatother
+
+\begin{document}
+\entete
+
+%% =================================================================== الموضوع الأول
+\sujetbac{الأول}
+
+\begin{exercice}[4]
+\textbf{I)} يحتوي كيس على $9$ كريات متماثلة ولا نفرّق بينها باللمس منها: كريتان تحملان الرقم $1$ وأربع كريات تحمل الرقم $2$ وثلاث كريات تحمل الرقم $3$. نسحب عشوائياً من الكيس ثلاث كريات في آن واحد ونعتبر الحوادث:\par
+$A$: «سحب ثلاث كريات تحمل نفس الرقم» ، \ $B$: «سحب ثلاث كريات أرقامها مختلفة مثنى مثنى» ، \ $C$: «سحب ثلاث كريات مجموع أرقامها عدد زوجي».
+\begin{questions}
+  \item أ) احسب $P(A)$ ، $P(B)$ و $P(C)$ احتمالات الحوادث $A$ ، $B$ و $C$ على الترتيب.\par
+        ب) بيّن أن: $P(A\cap C)=\dfrac1{21}$ ثم استنتج $P_A(C)$.
+  \item $X$ المتغير العشوائي الذي يرفق بكل عملية سحب لثلاث كريات، عدد الكريات التي تحمل الرقم $2$.\par
+        عيّن قانون احتمال المتغير العشوائي $X$ ثم احسب أمله الرياضياتي $E(X)$.
+\end{questions}
+\textbf{II)} نضيف إلى محتوى الكيس السابق $n$ كرية تحمل الرقم $1$ ثم نسحب منه كريتين على التوالي دون إرجاع.
+\begin{questions}[resume]
+  \item عيّن قيمة $n$ حتى يكون احتمال الحصول على كريتين لا تحمل أيّ منهما الرقم $1$ يساوي $\dfrac15$.
+\end{questions}
+\begin{solution}
+  عدد الحالات الممكنة: $\binom93=84$.\\
+  $P(A)=\dfrac{\binom43+\binom33}{84}=\dfrac5{84}$ ، \ $P(B)=\dfrac{2\times4\times3}{84}=\dfrac27$ \pts{0.75}
+  الأرقام الفردية ($1$ و $3$): $5$ كريات، والزوجية: $4$. المجموع زوجي إذا كان عدد الكريات الفردية $0$ أو $2$:
+  $P(C)=\dfrac{\binom43+\binom52\binom41}{84}=\dfrac{44}{84}=\dfrac{11}{21}$ \pts{0.75}
+  $A\cap C$: ثلاث كريات تحمل الرقم $2$ (المجموع $6$)، أما ثلاث كريات تحمل $3$ فمجموعها $9$ فردي:
+  $P(A\cap C)=\dfrac{4}{84}=\dfrac1{21}$ ، و $P_A(C)=\dfrac{1/21}{5/84}=\dfrac45$ \pts{0.75}
+  $P(X=0)=\dfrac{\binom53}{84}=\dfrac{10}{84}$ ، $P(X=1)=\dfrac{4\binom52}{84}=\dfrac{40}{84}$ ، $P(X=2)=\dfrac{\binom42\times5}{84}=\dfrac{30}{84}$ ، $P(X=3)=\dfrac4{84}$ \pts{0.75}
+  $E(X)=\dfrac{40+60+12}{84}=\dfrac43$ \pts{0.25}
+  في الكيس $n+9$ كرية منها $7$ لا تحمل الرقم $1$: $\dfrac{7\times6}{(n+9)(n+8)}=\dfrac15$ أي $(n+9)(n+8)=210$ ،
+  ومنه $n^2+17n-138=0$ ، $\Delta=29^2$ ، والحل الطبيعي $n=6$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+\textbf{I)} حلّ في المجموعة $\C$ المعادلة ذات المجهول $z$ الآتية: \ $(\im z+4)\left(z^2-4z+16\right)=0$.\par
+\textbf{II)} المستوي المركب منسوب إلى المعلم المتعامد والمتجانس $\repereortho$. $A$ ، $B$ ، $C$ و $D$ نقط من المستوي لواحقها على الترتيب $z_A$ ، $z_B$ ، $z_C$ و $z_D$ حيث:
+$z_A=4$ ، \ $z_B=\im z_A$ ، \ $z_C=2-2\im\sqrt3$ \ و \ $z_D=-\im z_C$.
+\begin{questions}
+  \item أ) اكتب كلاً من $z_B$ ، $z_C$ و $z_D$ على الشكل المثلثي.\par
+        ب) علّم النقط $A$ ، $B$ ، $C$ و $D$ ثم تحقّق أنها تنتمي إلى نفس الدائرة التي يُطلب تعيين مركزها ونصف قطرها.
+  \item أ) برّر أن: $z_D-z_B=\sqrt3\left(z_C-z_A\right)$ ثم استنتج أن المستقيمين $(BD)$ و $(AC)$ متوازيان.\par
+        ب) بيّن أن: $\left|z_B-z_A\right|=\left|z_D-z_C\right|$.\par
+        جـ) استنتج طبيعة الرباعي $ABCD$ ثم عيّن لاحقة النقطة $G$ مركز ثقله.
+  \item تحقّق أن: $z_D-z_A=\im\left(z_B-z_C\right)$ ثم عيّن الأعداد الطبيعية $n$ حتى يكون $\left(\dfrac{z_D-z_A}{z_B-z_C}\right)^n$ عدداً حقيقياً.
+\end{questions}
+\begin{solution}
+  $\im z+4=0$ يعني $z=4\im$ ؛ و $z^2-4z+16=0$: $\Delta=-48=\left(4\im\sqrt3\right)^2$ ، $z=2\pm2\im\sqrt3$.
+  الحلول: $4\im$ ، $2+2\im\sqrt3$ ، $2-2\im\sqrt3$. \pts{0.75}
+  $z_B=4\im=4\left(\cos\frac\pi2+\im\sin\frac\pi2\right)$ ، $z_C=4\left(\cos\left(-\frac\pi3\right)+\im\sin\left(-\frac\pi3\right)\right)$ ،
+  $z_D=-\im z_C=-2\sqrt3-2\im=4\left(\cos\left(-\frac{5\pi}6\right)+\im\sin\left(-\frac{5\pi}6\right)\right)$ \pts{0.75}
+  $|z_A|=|z_B|=|z_C|=|z_D|=4$: النقط على الدائرة التي مركزها $O$ ونصف قطرها $4$. \pts{0.5}
+  $z_D-z_B=-2\sqrt3-6\im$ و $\sqrt3\left(z_C-z_A\right)=\sqrt3\left(-2-2\im\sqrt3\right)=-2\sqrt3-6\im$ ؛
+  إذن $\overrightarrow{BD}=\sqrt3\,\overrightarrow{AC}$ و $(BD)\parallel(AC)$. \pts{0.5}
+  $\left|z_B-z_A\right|=|-4+4\im|=4\sqrt2$ ؛ $\left|z_D-z_C\right|^2=\left(2\sqrt3+2\right)^2+\left(2\sqrt3-2\right)^2=32$ أي $4\sqrt2$. \pts{0.5}
+  $[AC]$ و $[BD]$ متوازيان وغير متقايسين، و $AB=CD$: الرباعي شبه منحرف متساوي الساقين قاعدتاه $[AC]$ و $[BD]$ (رؤوسه بالترتيب $A,B,D,C$ على الدائرة).
+  $z_G=\dfrac{z_A+z_B+z_C+z_D}{4}=\dfrac{3-\sqrt3}{2}+\im\,\dfrac{1-\sqrt3}{2}$ \pts{0.5}
+  $z_D-z_A=-4-2\sqrt3-2\im$ و $\im\left(z_B-z_C\right)=\im\left(-2+(4+2\sqrt3)\im\right)=-4-2\sqrt3-2\im$ ؛
+  $\left(\dfrac{z_D-z_A}{z_B-z_C}\right)^n=\im^n$ حقيقي إذا وفقط إذا كان $n$ زوجياً: $n=2k$ ، $k\in\N$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\newpage
+\begin{exercice}[5]
+\begin{questions}
+  \item ادرس اتجاه تغير الدالة $f$ المعرّفة على المجال $]-2;+\infty[$ بـ: $f(x)=\dfrac{4x}{x+2}$.
+  \item $(u_n)$ المتتالية العددية المعرّفة بـ: $u_0=4$ ومن أجل كل عدد طبيعي $n$ ، $u_{n+1}=f\left(u_n\right)$.\par
+        أ) احسب $u_1$ و $u_2$ ثم خمّن اتجاه تغير المتتالية $(u_n)$.\par
+        ب) برهن بالتراجع أنه: من أجل كل عدد طبيعي $n$ ، $u_n>2$.\par
+        جـ) ادرس اتجاه تغير المتتالية $(u_n)$.
+  \item $(v_n)$ المتتالية العددية المعرّفة على $\N$ بـ: $v_n=\dfrac{u_n-2}{u_n}$.\par
+        أ) أثبت أن المتتالية $(v_n)$ هندسية أساسها $\dfrac12$ ، يُطلب كتابة $v_n$ بدلالة $n$.\par
+        ب) عبّر عن $u_n$ بدلالة $n$ ثم احسب نهاية المتتالية $(u_n)$.
+  \item نضع: من أجل كل $n$ من $\N$ ، $S_n=v_0+v_1+\dots+v_n$ \ و \ $T_n=\dfrac1{u_0}+\dfrac1{u_1}+\dots+\dfrac1{u_n}$.\par
+        احسب $S_n$ بدلالة $n$ ثم استنتج أن: $T_n=\dfrac12n+\left(\dfrac12\right)^{n+2}$.
+\end{questions}
+\begin{solution}
+  $f'(x)=\dfrac{4(x+2)-4x}{(x+2)^2}=\dfrac8{(x+2)^2}>0$: $f$ متزايدة تماماً على $]-2;+\infty[$. \pts{0.5}
+  $u_1=\dfrac{16}6=\dfrac83$ ، $u_2=\dfrac{32/3}{14/3}=\dfrac{16}7$ ؛ نخمّن أن $(u_n)$ متناقصة. \pts{0.5}
+  $u_0=4>2$ ؛ إذا كان $u_n>2$ فإن $f\left(u_n\right)>f(2)=2$ لأن $f$ متزايدة، أي $u_{n+1}>2$. \pts{0.75}
+  $u_{n+1}-u_n=\dfrac{4u_n-u_n^2-2u_n}{u_n+2}=\dfrac{u_n\left(2-u_n\right)}{u_n+2}<0$: $(u_n)$ متناقصة تماماً. \pts{0.75}
+  $v_{n+1}=\dfrac{\frac{4u_n}{u_n+2}-2}{\frac{4u_n}{u_n+2}}=\dfrac{2u_n-4}{4u_n}=\dfrac12v_n$ ، و $v_0=\dfrac12$: $v_n=\left(\dfrac12\right)^{n+1}$ \pts{0.75}
+  $v_n=1-\dfrac2{u_n}$ ومنه $u_n=\dfrac2{1-\left(\frac12\right)^{n+1}}$ ، و $\lim u_n=2$. \pts{0.75}
+  $S_n=\dfrac12\times\dfrac{1-\left(\frac12\right)^{n+1}}{1-\frac12}=1-\left(\dfrac12\right)^{n+1}$ \pts{0.5}
+  $\dfrac1{u_k}=\dfrac{1-v_k}2$ ، ومنه $T_n=\dfrac{n+1}2-\dfrac{S_n}2=\dfrac{n+1}2-\dfrac12+\left(\dfrac12\right)^{n+2}=\dfrac12n+\left(\dfrac12\right)^{n+2}$ \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+\textbf{I)} $g$ الدالة المعرّفة على $]0;+\infty[$ بـ: $g(x)=2x-2-4\ln x$.
+\begin{questions}
+  \item ادرس اتجاه تغير الدالة $g$ وشكّل جدول تغيّراتها.
+  \item أ) احسب $g(1)$ ثم بيّن أن المعادلة $g(x)=0$ تقبل حلاً وحيداً $\alpha$ في المجال $]3{,}5;3{,}6[$.\par
+        ب) استنتج حسب قيم $x$ إشارة $g(x)$.
+\end{questions}
+\textbf{II)} $f$ الدالة المعرّفة على $[0;+\infty[$ بـ: $f(0)=0$ ومن أجل كل $x>0$ ، $f(x)=x^2+2x-4x\ln x$. $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد والمتجانس $\repere$.
+\begin{questions}[resume]
+  \item احسب $\lim\limits_{\substack{x\to0\\x>0}}\dfrac{f(x)}x$ ، فسّر النتيجة هندسياً واحسب $\lim\limits_{x\to+\infty}f(x)$.
+  \item بيّن أنه من أجل كل $x>0$ ، $f'(x)=g(x)$ ثم استنتج اتجاه تغير الدالة $f$ وشكّل جدول تغيّراتها.
+  \item أ) بيّن أن $(C_f)$ يقبل نقطة انعطاف $A$ ، يُطلب تعيين إحداثييها.\par
+        ب) عيّن معادلة لـ $(T)$ مماس المنحنى $(C_f)$ عند النقطة ذات الفاصلة $2$.
+  \item أ) ارسم $(T)$ و $(C_f)$. \ (نأخذ: $f(\alpha)\simeq1{,}7$).\par
+        ب) عيّن بيانياً قيم الوسيط الحقيقي $m$ حتى تقبل المعادلة $f(x)=m$ ثلاثة حلول.
+  \item أ) باستعمال المكاملة بالتجزئة، بيّن أن: $\displaystyle\int_1^{\e}x\ln x\,dx=\dfrac{\e^2+1}4$.\par
+        ب) احسب $\mathcal A$ مساحة الحيز المستوي المحدد بـ $(C_f)$ والمستقيمات التي معادلاتها: $y=0$ ، $x=1$ و $x=\e$.
+\end{questions}
+\begin{solution}
+  $g'(x)=2-\dfrac4x=\dfrac{2(x-2)}x$: $g$ متناقصة على $]0;2]$ ومتزايدة على $[2;+\infty[$ ، $g(2)=2-4\ln2\approx-0{,}77$ ؛
+  $\lim\limits_{0^+}g=+\infty$ و $\lim\limits_{+\infty}g=\lim x\left(2-\frac2x-\frac{4\ln x}x\right)=+\infty$. \pts{0.75}
+  $g(1)=0$. على $[2;+\infty[$ الدالة مستمرة ومتزايدة تماماً، $g(3{,}5)\approx-0{,}011<0$ و $g(3{,}6)\approx0{,}076>0$: حل وحيد $\alpha$ في $]3{,}5;3{,}6[$. \pts{0.75}
+  $g(x)>0$ على $]0;1[\,\cup\,]\alpha;+\infty[$ ، و $g(x)<0$ على $]1;\alpha[$. \pts{0.5}
+  $\dfrac{f(x)}x=x+2-4\ln x\xrightarrow[x\to0^+]{}+\infty$: $f$ غير قابلة للاشتقاق عند $0$ و $(C_f)$ يقبل نصف مماس عمودي في $O$. \pts{0.5}
+  $f(x)=x^2\left(1+\frac2x-\frac{4\ln x}x\right)\xrightarrow[x\to+\infty]{}+\infty$ \pts{0.25}
+  $f'(x)=2x+2-4\ln x-4=g(x)$ ؛ $f$ متزايدة على $[0;1]$ وعلى $[\alpha;+\infty[$ ، متناقصة على $[1;\alpha]$ ، و $f(1)=3$. \pts{1}
+  $f''(x)=g'(x)$ تنعدم عند $2$ مغيّرة إشارتها: $A\left(2\,;\,8-8\ln2\right)$. \pts{0.5}
+  $(T):\ y=g(2)(x-2)+f(2)=(2-4\ln2)x+4$ \pts{0.5}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.6]
+    \bxrepere{-1}{6}{-1}{6}
+    \draw[thick,dashed,bxaccent,domain=-0.5:4.5] plot (\x,{(2-4*ln(2))*\x+4}) node[right,font=\scriptsize]{$(T)$};
+    \draw[bx curve,domain=0.005:4.6,samples=150] plot (\x,{\x*\x+2*\x-4*\x*ln(\x)});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{0.75}
+  $f(\alpha)<m<f(1)$ أي $m\in\left]f(\alpha);3\right[$ (تقريباً $1{,}7<m<3$). \pts{0.5}
+  $u=\ln x$ ، $v'=x$: $\displaystyle\int_1^{\e}x\ln x\,dx=\left[\dfrac{x^2}2\ln x\right]_1^{\e}-\int_1^{\e}\dfrac x2\,dx=\dfrac{\e^2}2-\dfrac{\e^2-1}4=\dfrac{\e^2+1}4$ \pts{0.5}
+  على $[1;\e]$ ، $f(x)\ge f(\e)=\e^2-2\e>0$ (لأن $\e<\alpha$):
+  $\mathcal A=\left[\dfrac{x^3}3+x^2\right]_1^{\e}-4\times\dfrac{\e^2+1}4=\dfrac{\e^3-7}3\approx4{,}36\ \mathrm{u.a}$ \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\finsujetbac{الأول}
+
+%% =================================================================== الموضوع الثاني
+\sujetbac{الثاني}
+
+\begin{exercice}[4]
+\textbf{I)} يحتوي كيس على $10$ كريات متماثلة ولا نفرّق بينها باللمس ذات الألوان الأخضر، الأحمر والأبيض. نسحب من الكيس بطريقة عشوائية كرية واحدة ونعرّف قانون احتمال هذه التجربة بالجدول الآتي، حيث $\alpha\in\R$:
+\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+الكرية المسحوبة & خضراء & حمراء & بيضاء\\\hline
+الاحتمال & $\frac1{10}$ & $\alpha$ & $2\alpha$\\\hline
+\end{tabular}\end{center}
+\begin{questions}
+  \item احسب قيمة $\alpha$ ثم استنتج عدد كلٍّ من الكريات الخضراء، الحمراء، البيضاء.
+\end{questions}
+\textbf{II)} نفرض أن الكيس يحتوي على كرية واحدة خضراء، $3$ كريات حمراء و $6$ كريات بيضاء. نسحب عشوائياً وفي آن واحد ثلاث كريات من هذا الكيس ونعتبر الحوادث:\par
+$A$: «الحصول على كرية حمراء واحدة فقط» ، \ $B$: «الحصول على كريتين بالضبط من نفس اللون» ، \ $C$: «الحصول على ثلاث كريات ليست كلها من نفس اللون».
+\begin{questions}[resume]
+  \item أ) احسب $P(A)$ ، $P(B)$ و $P(C)$ احتمالات الحوادث $A$ ، $B$ و $C$ على الترتيب.\par
+        ب) احسب احتمال الحصول على كريتين بيضاوين علماً أننا لا نحصل على الكرية الخضراء.
+  \item $X$ المتغير العشوائي الذي يرفق بكل عملية سحب لثلاث كريات، عدد الألوان التي تحملها الكريات المسحوبة.\par
+        بيّن أن: $P(X=2)=\dfrac{27}{40}$ وعيّن قانون احتمال المتغير العشوائي $X$ ثم احسب أمله الرياضياتي $E(X)$.
+\end{questions}
+\begin{solution}
+  $\dfrac1{10}+\alpha+2\alpha=1$ ومنه $\alpha=\dfrac3{10}$: كرية خضراء، $3$ حمراء، $6$ بيضاء. \pts{0.75}
+  عدد الحالات: $\binom{10}3=120$.\\
+  $P(A)=\dfrac{3\binom72}{120}=\dfrac{63}{120}=\dfrac{21}{40}$ \pts{0.5}
+  $P(B)=\dfrac{\binom32\times7+\binom62\times4}{120}=\dfrac{21+60}{120}=\dfrac{27}{40}$ \pts{0.5}
+  $P(C)=1-\dfrac{\binom33+\binom63}{120}=1-\dfrac{21}{120}=\dfrac{33}{40}$ \pts{0.5}
+  دون الكرية الخضراء: $\binom93=84$ حالة، منها $\binom62\times3=45$ بكريتين بيضاوين بالضبط: الاحتمال $\dfrac{45}{84}=\dfrac{15}{28}$. \pts{0.5}
+  $X=2$ هي الحادثة $B$: $P(X=2)=\dfrac{27}{40}$ ؛ $P(X=1)=\dfrac{21}{120}=\dfrac7{40}$ ؛ $P(X=3)=\dfrac{1\times3\times6}{120}=\dfrac{6}{40}$ \pts{0.75}
+  $E(X)=\dfrac{7+54+18}{40}=\dfrac{79}{40}$ \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+\begin{questions}
+  \item نعتبر في المجموعة $\C$ المعادلة ذات المجهول $z$ الآتية: $(E):\ z^2+\alpha z+4=0$ ، حيث $\alpha$ عدد حقيقي.\par
+        أ) احسب $\left(-1+\im\sqrt3\right)^2$ ثم استنتج الجذرين التربيعيين للعدد $-2-2\im\sqrt3$.\par
+        ب) عيّن $\alpha$ حتى يكون العدد المركب $-1+\im\sqrt3$ حلاً للمعادلة $(E)$ ثم استنتج حلها الآخر.
+  \item نعتبر الأعداد المركبة $z_1$ ، $z_2$ و $z_3$ حيث: $z_1=-1+\im\sqrt3$ ، $z_2=-1-\im\sqrt3$ و $z_3=\sqrt2(1-\im)$.\par
+        أ) اكتب كلاً من $z_1$ ، $z_2$ و $z_3$ على الشكل المثلثي.\par
+        ب) استنتج الشكل المثلثي للعدد المركب $L$ حيث: $L=\dfrac{z_1\times z_3}{z_2}$.\par
+        جـ) اكتب $L$ على الشكل الجبري ثم استنتج القيمة المضبوطة لكلٍّ من $\cos\dfrac{13\pi}{12}$ و $\sin\dfrac{13\pi}{12}$.
+\end{questions}
+\begin{solution}
+  $\left(-1+\im\sqrt3\right)^2=1-2\im\sqrt3-3=-2-2\im\sqrt3$: الجذران التربيعيان $-1+\im\sqrt3$ و $1-\im\sqrt3$. \pts{0.75}
+  $\left(-2-2\im\sqrt3\right)+\alpha\left(-1+\im\sqrt3\right)+4=0$ أي $(2-\alpha)+\im\sqrt3(\alpha-2)=0$ ومنه $\alpha=2$ ؛
+  جداء الحلين $4$: الحل الآخر $\dfrac4{-1+\im\sqrt3}=-1-\im\sqrt3$. \pts{0.75}
+  $z_1=2\left(\cos\frac{2\pi}3+\im\sin\frac{2\pi}3\right)$ ، $z_2=2\left(\cos\left(-\frac{2\pi}3\right)+\im\sin\left(-\frac{2\pi}3\right)\right)$ ، $z_3=2\left(\cos\left(-\frac\pi4\right)+\im\sin\left(-\frac\pi4\right)\right)$ \pts{0.75}
+  $|L|=\dfrac{2\times2}2=2$ و $\arg L=\dfrac{2\pi}3-\dfrac\pi4+\dfrac{2\pi}3=\dfrac{13\pi}{12}$: $L=2\left(\cos\frac{13\pi}{12}+\im\sin\frac{13\pi}{12}\right)$ \pts{0.75}
+  $z_1z_3=\sqrt2\left[(\sqrt3-1)+\im(\sqrt3+1)\right]$ ، ثم بالضرب في $\dfrac{\overline{z_2}}{|z_2|^2}=\dfrac{-1+\im\sqrt3}4$:
+  $L=-\dfrac{\sqrt2+\sqrt6}2+\im\,\dfrac{\sqrt2-\sqrt6}2$ \pts{0.5}
+  بالمطابقة: $\cos\dfrac{13\pi}{12}=-\dfrac{\sqrt6+\sqrt2}4$ و $\sin\dfrac{13\pi}{12}=\dfrac{\sqrt2-\sqrt6}4$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5]
+\cotecote{0.56}{%
+$f$ الدالة المعرّفة على $\left]-\infty;\frac32\right[$ بـ: $f(x)=\dfrac{-6x+2}{2x-3}$ و $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد والمتجانس $\repere$ و $(\Delta)$ المستقيم ذو المعادلة $y=x$.\par
+$(u_n)$ المتتالية العددية المعرّفة بـ: $u_0=0$ ومن أجل كل عدد طبيعي $n$ ، $u_{n+1}=f\left(u_n\right)$.}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.42]
+  \draw[gray!30] (-5,-3) grid (2,4.5);
+  \draw[->] (-5,0)--(2.4,0) node[right]{$x$}; \draw[->] (0,-3)--(0,4.8) node[above]{$y$};
+  \foreach \t in {-5,...,-1,1} \node[below,font=\tiny] at (\t,0){$\t$};
+  \foreach \t in {-2,-1,1,2,3,4} \node[left,font=\tiny] at (0,\t){$\t$};
+  \draw[thick,dashed,bxaccent,domain=-3:2] plot (\x,\x) node[right,font=\scriptsize]{$(\Delta)$};
+  \draw[very thick,bxmain,domain=-5:1.03,samples=120] plot (\x,{(-6*\x+2)/(2*\x-3)});
+  \node[font=\scriptsize,bxmain] at (1.2,-1.4){$(C_f)$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{questions}
+  \item بقراءة بيانية، حدّد اتجاه تغير الدالة $f$ وبرّر أنه: من أجل كل $x$ من $[-2;0]$ ، $f(x)-x\le0$.
+  \item أ) انقل الشكل على ورقة الإجابة ثم مثّل على حامل محور الفواصل الحدود $u_0$ ، $u_1$ ، $u_2$ و $u_3$ (دون حسابها مبرزاً خطوط التمثيل).\par
+        ب) خمّن اتجاه تغير المتتالية $(u_n)$ وتقاربها.
+  \item أ) برهن بالتراجع أنه: من أجل كل عدد طبيعي $n$ ، $-2<u_n\le0$.\par
+        ب) حدّد اتجاه تغير المتتالية $(u_n)$.
+  \item $(v_n)$ المتتالية العددية المعرّفة على $\N$ بـ: $v_n=\dfrac{4+2u_n}{1-2u_n}$.\par
+        أ) أثبت أن المتتالية $(v_n)$ هندسية أساسها $\dfrac27$ ، يُطلب كتابة عبارة $v_n$ بدلالة $n$.\par
+        ب) عبّر عن $u_n$ بدلالة $n$ ثم احسب نهاية المتتالية $(u_n)$.
+  \item $(w_n)$ المتتالية العددية المعرّفة على $\N$ بـ: $w_n=\ln\left(v_n\right)$.\par
+        أ) بيّن أن المتتالية $(w_n)$ حسابية، يُطلب تعيين أساسها وحدّها الأول.\par
+        ب) بيّن أنه: من أجل كل $n$ من $\N$ ، $w_0+w_1+\dots+w_n=\dfrac12(n+1)\left[(\ln2-\ln7)n+4\ln2\right]$.
+\end{questions}
+\begin{solution}
+  $(C_f)$ صاعد: $f$ متزايدة تماماً (فعلاً $f'(x)=\dfrac{14}{(2x-3)^2}>0$). على $[-2;0]$ يقع $(C_f)$ تحت $(\Delta)$ ،
+  وجبرياً $f(x)-x=-\dfrac{(2x-1)(x+2)}{2x-3}\le0$. \pts{0.75}
+  نرسم «السلّم» بين $(C_f)$ و $(\Delta)$ انطلاقاً من $u_0=0$: $u_1=-\frac23$ ، $u_2=-\frac{18}{13}$ ، $u_3=-\frac{134}{75}$. \pts{0.5}
+  نخمّن أن $(u_n)$ متناقصة وتتقارب نحو $-2$ (فاصلة نقطة تقاطع $(C_f)$ و $(\Delta)$). \pts{0.25}
+  $u_0=0$ يحقق الخاصية ؛ إذا كان $-2<u_n\le0$ فبما أن $f$ متزايدة: $f(-2)<f\left(u_n\right)\le f(0)$ أي $-2<u_{n+1}\le-\frac23\le0$. \pts{0.75}
+  $u_{n+1}-u_n=f\left(u_n\right)-u_n\le0$ لأن $u_n\in[-2;0]$: $(u_n)$ متناقصة. \pts{0.5}
+  $4+2f(u)=\dfrac{-4(u+2)}{2u-3}$ و $1-2f(u)=\dfrac{7(2u-1)}{2u-3}$ ، ومنه $v_{n+1}=\dfrac{4\left(u_n+2\right)}{7\left(1-2u_n\right)}=\dfrac27v_n$ ؛
+  $v_0=4$ و $v_n=4\left(\dfrac27\right)^n$. \pts{0.75}
+  $v_n\left(1-2u_n\right)=4+2u_n$ ومنه $u_n=\dfrac{v_n-4}{2\left(1+v_n\right)}$ ، و $\lim v_n=0$ فإن $\lim u_n=-2$. \pts{0.5}
+  $w_n=\ln4+n\ln\dfrac27=2\ln2+n(\ln2-\ln7)$: حسابية أساسها $\ln2-\ln7$ وحدّها الأول $2\ln2$. \pts{0.5}
+  $w_0+\dots+w_n=\dfrac{(n+1)\left(w_0+w_n\right)}2=\dfrac12(n+1)\left[(\ln2-\ln7)n+4\ln2\right]$ \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+$f$ الدالة المعرّفة على $\R^*$ بـ: $f(x)=1+\dfrac{5-4\e^x}{\e^{2x}-1}$ و $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد والمتجانس $\repere$.
+\begin{questions}
+  \item احسب النهايات: $\lim\limits_{x\to-\infty}f(x)$ ، $\lim\limits_{\substack{x\to0\\x<0}}f(x)$ ، $\lim\limits_{\substack{x\to0\\x>0}}f(x)$ ، $\lim\limits_{x\to+\infty}f(x)$ ثم فسّر النتائج هندسياً.
+  \item أ) بيّن أنه: من أجل كل $x$ من $\R^*$ ، $f'(x)=\dfrac{2\e^x\left(\e^x-2\right)\left(2\e^x-1\right)}{\left(\e^{2x}-1\right)^2}$.\par
+        ب) استنتج اتجاه تغير الدالة $f$ ثم شكّل جدول تغيّراتها.
+  \item بيّن أنه: من أجل كل $x$ من $\R^*$ ، $f(-x)+f(x)=-3$ ، وفسّر النتيجة هندسياً ثم ارسم المنحنى $(C_f)$.
+  \item أ) تحقّق أنه: من أجل كل $x$ من $\R^*$ ، $f(x)=-4+\dfrac12\left(\dfrac{9\e^x}{1+\e^x}-\dfrac{\e^x}{1-\e^x}\right)$.\par
+        ب) احسب بدلالة $\lambda$ المساحة $\mathcal A(\lambda)$ للحيز المستوي المحدد بـ $(C_f)$ والمستقيمات التي معادلاتها: $y=-4$ ، $x=\lambda$ و $x=-\ln2$ حيث: $\lambda<-\ln2$ ثم احسب $\lim\limits_{\lambda\to-\infty}\mathcal A(\lambda)$.
+  \item $g$ الدالة المعرّفة على المجال $]1;+\infty[$ بـ: $g(x)=f(\ln x)$.\par
+        تحقّق أنه: من أجل كل $x>1$ ، $g(x)=\dfrac{(x-2)^2}{x^2-1}$ وحدّد اتجاه تغير الدالة $g$ ثم شكّل جدول تغيّراتها.
+\end{questions}
+\begin{solution}
+  نضع $t=\e^x$: $f(x)=\dfrac{t^2-4t+4}{t^2-1}=\dfrac{(t-2)^2}{t^2-1}$.\\
+  $\lim\limits_{-\infty}f=\dfrac{4}{-1}=-4$ (مقارب أفقي $y=-4$) ؛ $\lim\limits_{0^-}f=-\infty$ و $\lim\limits_{0^+}f=+\infty$ (مقارب عمودي $x=0$) ؛ $\lim\limits_{+\infty}f=1$ (مقارب أفقي $y=1$). \pts{1}
+  $\dfrac{d}{dt}\left(\dfrac{5-4t}{t^2-1}\right)=\dfrac{4t^2-10t+4}{\left(t^2-1\right)^2}=\dfrac{2(t-2)(2t-1)}{\left(t^2-1\right)^2}$ ، ونضرب في $t'=\e^x$: العبارة المطلوبة. \pts{1}
+  $f'$ تنعدم عند $\pm\ln2$: $f$ متزايدة على $]-\infty;-\ln2]$ وعلى $[\ln2;+\infty[$ ، متناقصة على $[-\ln2;0[$ وعلى $]0;\ln2]$ ؛ $f(-\ln2)=-3$ و $f(\ln2)=0$. \pts{1}
+  $f(-x)=1+\dfrac{5t^2-4t}{1-t^2}$ ، ومنه $f(-x)+f(x)=2+\dfrac{5-5t^2}{t^2-1}=-3$: النقطة $\Omega\left(0;-\frac32\right)$ مركز تناظر لـ $(C_f)$. \pts{1}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.5]
+    \bxrepere{-5}{5}{-6}{3}
+    \draw[thick,dashed,bxaccent] (-5,-4)--(5,-4) (-5,1)--(5,1);
+    \draw[bx curve,domain=-5:-0.12,samples=120] plot (\x,{(exp(\x)-2)^2/(exp(2*\x)-1)});
+    \draw[bx curve,domain=0.2:4.5,samples=120] plot (\x,{(exp(\x)-2)^2/(exp(2*\x)-1)});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{0.5}
+  $\dfrac12\left(\dfrac{9t}{1+t}+\dfrac{t}{t-1}\right)=\dfrac{5t^2-4t}{t^2-1}$ و $-4+\dfrac{5t^2-4t}{t^2-1}=\dfrac{(t-2)^2}{t^2-1}=f(x)$. \pts{0.5}
+  على $]-\infty;-\ln2]$: $f(x)+4=\dfrac{t(5t-4)}{t^2-1}>0$ ، ودالة أصلية لـ $f+4$ هي $\dfrac12\left[9\ln\left(1+\e^x\right)+\ln\left(1-\e^x\right)\right]$:\\
+  $\mathcal A(\lambda)=\dfrac12\left[9\ln\dfrac32-\ln2-9\ln\left(1+\e^\lambda\right)-\ln\left(1-\e^\lambda\right)\right]$ ،
+  و $\lim\limits_{\lambda\to-\infty}\mathcal A(\lambda)=\dfrac{9\ln3-10\ln2}2\approx1{,}48\ \mathrm{u.a}$ \pts{1}
+  $g(x)=f(\ln x)=\dfrac{(x-2)^2}{x^2-1}$ (نعوّض $t=x$). الدالة $\ln$ متزايدة و $\ln x\in]0;+\infty[$:
+  $g$ متناقصة على $]1;2]$ ومتزايدة على $[2;+\infty[$ ، $g(2)=0$ ، $\lim\limits_{1^+}g=+\infty$ ، $\lim\limits_{+\infty}g=1$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\finsujetbac[]{الثاني}
+\end{document}

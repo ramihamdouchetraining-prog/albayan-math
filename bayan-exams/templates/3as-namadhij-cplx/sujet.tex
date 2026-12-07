@@ -1,0 +1,702 @@
+%% =====================================================================
+%%  مكتبة البيان للمواضيع — سلسلة نماذج البكالوريا — الأعداد المركبة
+%%  المصدر: كتاب «البيان في رياضيات البكالوريا»، قسم النماذج المعيارية
+%%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+%%  غيّر اسم المؤسسة واسمك أدناه؛ والتصميم من خيارات \documentclass:
+%%    classique | couleur | cadre | colonnes | bac   (و \theme{HEX} للون)
+%% =====================================================================
+%% كل تمرين: نص بكالوريا سابقة (مذكور مصدره) + حل مفصّل يظهر في corrige.pdf فقط.
+\documentclass[serie,cadre]{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{3 ثانوي — علوم تجريبية / رياضيات / تقني رياضي}
+\duree{}
+\axe{الأعداد المركبة}
+\titre{سلسلة نماذج البكالوريا: الأعداد المركبة}
+
+\begin{document}
+\entete
+
+%% ---------------------------------------------------------- DZMT15
+\begin{exercice}[][قوى مركبة، تحاكٍ، مرجح ومحل هندسي دائري]
+{\small\color{ramiGray}\textbf{الامتحان:} بكالوريا الجزائر — دورة جوان 2017 — شعبة تقني رياضي — الموضوع الثاني؛ التمرين الثالث}\par\smallskip
+في المستوي المركب المنسوب إلى معلم متعامد ومتجانس $(O;\vec u,\vec v)$، نعتبر النقط $A$، $B$، $C$ و $D$ ذات اللواحق:
+\[z_A = 1 + i, \qquad z_B = \overline{z_A}, \qquad z_C = \frac{1}{2}(1 - i), \qquad z_D = \overline{z_C}\]
+\begin{enumerate}
+\item \par
+أ) اكتب كلاً من $z_A$ و $z_C$ على الشكل الأسي، ثم استنتج الشكل الأسي لكل من $z_B$ و $z_D$. \par
+ب) عيّن مجموعة الأعداد الطبيعية $n$ التي تحقق المساواة: $(z_A)^n = (z_B)^n$.
+\item \par
+أ) أوجد مركز ونسبة التحاكي $h$ الذي يحوّل النقطة $D$ إلى $A$ والنقطة $C$ إلى $B$. \par
+ب) احسب طويلة وعمدة الكسر $\dfrac{z_C - z_B}{z_D - z_A}$، ثم استنتج طبيعة الرباعي $ADCB$.
+\item احسب لاحقة النقطة $G$ مرجح الجملة المثقلة:
+\[\big\{(A, 2)\,,\, (B, 2)\,,\, (C, -1)\,,\, (D, -1)\big\}\]
+\item لتكن $(\Gamma)$ مجموعة النقط $M$ من المستوي التي تحقق:
+\[\norm{2\vect{MA} + 2\vect{MB} - \vect{MC} - \vect{MD}} = \sqrt5\]
+بيّن أن النقطة $A$ تنتمي إلى المجموعة $(\Gamma)$، ثم حدّد طبيعة المجموعة $(\Gamma)$ وعناصرها المميّزة وأنشئها بدقة.
+\end{enumerate}
+\begin{solution}
+\tadhkir{خواص المرجح والمحل الهندسي في الأعداد المركبة:
+1. في أي جملة مثقلة مجموع معاملاتها $\sum \alpha_i = k \ne 0$، تختزل العبارة الشعاعية $\sum \alpha_i \vect{MA_i} = k\vect{MG}$ حيث $G$ هو المرجح الوحيد.
+2. المعادلة $\|\vect{MG}\| = R$ تمثّل هندسياً دائرة مركزها $G$ ونصف قطرها $R$.
+3. التحاكي $h(\Omega, k)$ كتابته المركبة هي: $z' - \omega = k(z - \omega)$ حيث $k \in \R^*$.}
+
+\khatwa{1 — أ) الشكل الأسي للواحق}
+\begin{itemize}
+\item بالنسبة لـ $z_A = 1 + i$:
+طويلته: $|z_A| = \sqrt{1^2 + 1^2} = \sqrt2$.
+عمدته: $\cos\theta = \frac{1}{\sqrt2} = \frac{\sqrt2}{2}$ و $\sin\theta = \frac{\sqrt2}{2} \implies \theta = \frac{\pi}{4}$.
+إذن:
+\[z_A = \sqrt2\,\e^{i\pi/4}.\]
+
+\item بالنسبة لـ $z_C = \frac{1}{2}(1 - i) = \frac{1}{2} - \frac{1}{2}i$:
+طويلته: $|z_C| = \frac{1}{2}\sqrt{1^2 + (-1)^2} = \frac{\sqrt2}{2} = \frac{1}{\sqrt2}$.
+عمدته: $\cos\theta = \frac{\sqrt2}{2}$ و $\sin\theta = -\frac{\sqrt2}{2} \implies \theta = -\frac{\pi}{4}$.
+إذن:
+\[z_C = \frac{1}{\sqrt2}\,\e^{-i\pi/4}.\]
+
+\item استنتاج الشكل الأسي لـ $z_B$ و $z_D$:
+بما أن $z_B = \overline{z_A}$، فإن له نفس الطويلة وعكس العمدة:
+\[z_B = \sqrt2\,\e^{-i\pi/4}.\]
+وبما أن $z_D = \overline{z_C}$:
+\[z_D = \frac{1}{\sqrt2}\,\e^{i\pi/4}.\]
+\end{itemize}
+
+\khatwa{ب) تعيين قيم $n \in \N$ التي تحقق $(z_A)^n = (z_B)^n$}
+نعوض بالشكل الأسي:
+\[\left(\sqrt2\,\e^{i\pi/4}\right)^n = \left(\sqrt2\,\e^{-i\pi/4}\right)^n \iff (\sqrt2)^n\,\e^{in\pi/4} = (\sqrt2)^n\,\e^{-in\pi/4}.\]
+بما أن $(\sqrt2)^n > 0$، نقسم الطرفين عليه:
+\[\e^{in\pi/4} = \e^{-in\pi/4} \iff \e^{in\pi/4}\cdot\e^{in\pi/4} = 1 \iff \e^{in\pi/2} = 1.\]
+المساواة تكافئ أن تكون الزاوية مضاعفاً صحيحاً للدورة الكاملة $2\pi$:
+\[n\frac{\pi}{2} = 2k\pi \quad (k \in \Z) \iff n = 4k.\]
+بما أن $n \in \N$، فإن $k \in \N$.
+إذن: مجموعة الأعداد الطبيعية المطلوبة هي مضاعفات العدد $4$:
+\[n \in \{4k \mid k \in \N\} = \{0, 4, 8, 12, \dots\}.\]
+
+\khatwa{2 — أ) تعيين مركز ونسبة التحاكي $h$}
+التحاكي $h$ يحوّل $D$ إلى $A$ و $C$ إلى $B$.
+نلاحظ أن:
+\[z_A = 1 + i = 2\left[\frac{1}{2}(1 + i)\right] = 2z_D, \qquad z_B = 1 - i = 2\left[\frac{1}{2}(1 - i)\right] = 2z_C.\]
+وبما أن:
+\[z_A - 0 = 2(z_D - 0) \qquad \text{و} \qquad z_B - 0 = 2(z_C - 0).\]
+فإن العبارة المركبة للتحاكي هي $z' = 2z$.
+نستنتج أن التحاكي $h$ \textbf{مركزه مبدأ المعلم $O(0,0)$ ونسبته $k = 2$}.
+
+\khatwa{ب) حساب الكسر وطبيعة الرباعي $ADCB$}
+نحسب البسط والمقام:
+\begin{align*}
+z_C - z_B &= \left(\frac{1}{2} - \frac{1}{2}i\right) - (1 - i) = -\frac{1}{2} + \frac{1}{2}i, \\
+z_D - z_A &= \left(\frac{1}{2} + \frac{1}{2}i\right) - (1 + i) = -\frac{1}{2} - \frac{1}{2}i.
+\end{align*}
+نحسب النسبة بضرب الكسر في $2$:
+\[\frac{z_C - z_B}{z_D - z_A} = \frac{-1 + i}{-1 - i} = \frac{(-1 + i)^2}{(-1)^2 + (-1)^2} = \frac{1 - 2i - 1}{2} = \frac{-2i}{2} = -i.\]
+إذن:
+\begin{itemize}
+\item الطويلة: $\left|\dfrac{z_C - z_B}{z_D - z_A}\right| = |-i| = 1 \implies \dfrac{BC}{AD} = 1 \implies BC = AD$.
+\item العمدة: $\arg\left(\dfrac{z_C - z_B}{z_D - z_A}\right) = \arg(-i) = -\frac{\pi}{2} \pmod{2\pi}$.
+\end{itemize}
+\textbf{طبيعة الرباعي $ADCB$:}
+\begin{itemize}
+\item من التحاكي $h(O, 2)$، لدينا $\vect{AB} = 2\vect{DC}$، إذن الحاملان متوازيان: $(AB) \parallel (DC)$.
+\item طولا القاعدتين هما: $AB = |z_B - z_A| = |-2i| = 2$ و $DC = |z_C - z_D| = |-i| = 1$، فهما غير متساويين (الرباعي ليس متوازي أضلاع).
+\item الساقان غير المتوازيتين متقايستان تماماً: $AD = BC = \frac{\sqrt2}{2}$.
+\end{itemize}
+إذن الرباعي $ADCB$ هو \textbf{شبه منحرف متساوي الساقين} (بالإضافة إلى تعامد حاملَي ساقيه: $\vect{AD} \perp \vect{BC}$).
+
+\khatwa{3) حساب لاحقة المرجح $G$}
+مجموع المعاملات هو:
+\[\sum \alpha = 2 + 2 + (-1) + (-1) = 4 - 2 = 2 \ne 0.\]
+إذن المرجح $G$ موجود ووحيد، ولاحقته تُعطى بالقانون:
+\[z_G = \frac{2z_A + 2z_B - z_C - z_D}{2}.\]
+نحسب البسط:
+\begin{align*}
+2z_A + 2z_B &= 2(1 + i) + 2(1 - i) = 2 + 2i + 2 - 2i = 4, \\
+z_C + z_D &= \frac{1}{2}(1 - i) + \frac{1}{2}(1 + i) = \frac{1}{2} + \frac{1}{2} = 1.
+\end{align*}
+إذن:
+\[z_G = \frac{4 - 1}{2} = \frac{3}{2}.\]
+إحداثيا المرجح هما: $G\left(\dfrac{3}{2}\,,\, 0\right)$.
+
+\khatwa{4) إثبات أن $A \in (\Gamma)$ وتحديد طبيعتها وإنشاؤها}
+باستعمال خاصية الاختزال للمرجح $G$:
+\[2\vect{MA} + 2\vect{MB} - \vect{MC} - \vect{MD} = (2 + 2 - 1 - 1)\vect{MG} = 2\vect{MG}.\]
+تصبح العلاقة المعرّفة للمجموعة $(\Gamma)$:
+\[\norm{2\vect{MG}} = \sqrt5 \iff 2\norm{\vect{MG}} = \sqrt5 \iff MG = \frac{\sqrt5}{2}.\]
+\textbf{إثبات أن $A \in (\Gamma)$:}
+نحسب المسافة $GA$:
+\[GA = |z_A - z_G| = \left|1 + i - \frac{3}{2}\right| = \left|-\frac{1}{2} + i\right| = \sqrt{\left(-\frac{1}{2}\right)^2 + 1^2} = \sqrt{\frac{1}{4} + 1} = \sqrt{\frac{5}{4}} = \frac{\sqrt5}{2}.\]
+بما أن $GA = \frac{\sqrt5}{2}$، فإن النقطة $A$ تنتمي بالفعل إلى المجموعة $(\Gamma)$. \checkmark
+\par\textbf{طبيعة المجموعة $(\Gamma)$ وعناصرها المميّزة:}
+المجموعة $(\Gamma)$ هي \textbf{الدائرة} التي مركزها النقطة $G\left(\frac{3}{2}, 0\right)$ ونصف قطرها $R = \dfrac{\sqrt5}{2}$، وهي تمر بالنقطة $A$ (وبالنقطة $B$ بحكم التناظر).
+
+\khatwa{الإنشاء الهندسي الدقيق للمجموعة $(\Gamma)$}
+\begin{shakl}
+\begin{tikzpicture}[scale=1.4]
+% شبكة ومحاور
+\draw[help lines, color=ramiGray!25, dashed] (-0.8,-1.8) grid (3.4,1.8);
+\draw[-{Stealth[scale=1.1]}, line width=1.1pt] (-0.8,0) -- (3.6,0) node[right, font=\scriptsize] {$\text{Re}(z)$};
+\draw[-{Stealth[scale=1.1]}, line width=1.1pt] (0,-1.8) -- (0,1.8) node[above, font=\scriptsize] {$\text{Im}(z)$};
+\node[below left, font=\scriptsize] at (0,0) {$O$};
+
+% إحداثيات
+\coordinate (A) at (1, 1);
+\coordinate (B) at (1, -1);
+\coordinate (C) at (0.5, -0.5);
+\coordinate (D) at (0.5, 0.5);
+\coordinate (G) at (1.5, 0);
+
+% شبه المنحرف ADCB
+\draw[ramiBlue, line width=1.3pt, fill=ramiBlue!10] (A) -- (D) -- (C) -- (B) -- cycle;
+
+% أشعة التحاكي من O
+\draw[ramiPurple, dashed, line width=0.8pt] (0,0) -- (A);
+\draw[ramiPurple, dashed, line width=0.8pt] (0,0) -- (B);
+
+% الدائرة (Gamma)
+\draw[ramiRed, line width=1.3pt] (G) circle (1.118);
+\draw[ramiRed, dashed, line width=0.8pt] (G) -- (A);
+\node[ramiRed, font=\tiny\bfseries] at (1.3, 0.55) {$R=\frac{\sqrt5}{2}$};
+
+% النقط
+\filldraw[ramiNavy] (A) circle (1.8pt) node[above right, font=\scriptsize\bfseries] {$A(1+i)$};
+\filldraw[ramiNavy] (B) circle (1.8pt) node[below right, font=\scriptsize\bfseries] {$B(1-i)$};
+\filldraw[ramiNavy] (C) circle (1.8pt) node[below left, font=\scriptsize\bfseries] {$C$};
+\filldraw[ramiNavy] (D) circle (1.8pt) node[above left, font=\scriptsize\bfseries] {$D$};
+\filldraw[ramiRed] (G) circle (1.8pt) node[below, font=\scriptsize\bfseries] {$G(\frac{3}{2},0)$};
+
+\node[ramiBlue, font=\scriptsize\bfseries] at (0.7, 0) {$ADCB$};
+\node[ramiRed, font=\small\bfseries] at (2.4, 1.0) {$(\Gamma)$};
+\end{tikzpicture}
+\end{shakl}
+
+\limadha{لماذا هذا التمرين نموذجي لشعبة تقني رياضي؟ لأنه يختبر قوة الطالب في الربط بين الجبر الخطي للمرجح (اختزال الأشعة)، والتحويلات الهندسية الكلاسيكية (التحاكي وشبه المنحرف)، والمعادلات المثلثية الدورية $(n=4k)$.}
+\fakh{إياك أن تنسى قسمة الطرف الأيمن $\sqrt5$ على مجموع المعاملات $2$؛ فالمسافة هي $MG = \sqrt5/2$ وليست $\sqrt5$.}
+\tahaqquq{للتأكد من صحة الدائرة: النقطة $B(1,-1)$ تعطي $GB^2 = (1 - 3/2)^2 + (-1 - 0)^2 = 1/4 + 1 = 5/4 \implies GB = \sqrt5/2$. النقطة $B$ تنتمي للدائرة أيضاً بالتماثل المحوري حول محور الفواصل! \checkmark}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- DZSE06
+\begin{exercice}[][جذور كثير حدود، مثلث متساوي الأضلاع وتشابه مباشر]
+{\small\color{ramiGray}\textbf{الامتحان:} بكالوريا الجزائر — دورة جوان 2012 — شعبة العلوم التجريبية — الموضوع الثاني؛ التمرين الثالث}\par\smallskip
+\begin{enumerate}
+\item نعتبر في مجموعة الأعداد المركبة $\CC$ كثير الحدود $P(z)$ المعرّف بـ:
+\[P(z) = z^3 - 12z^2 + 48z - 72\]
+\begin{enumerate}
+\item تحقّق أن العدد $6$ جذر لكثير الحدود $P(z)$.
+\item عيّن العددين الحقيقيين $\alpha$ و $\beta$ بحيث يكون من أجل كل $z \in \CC$:
+\[P(z) = (z - 6)(z^2 + \alpha z + \beta)\]
+\item حل في $\CC$ المعادلة $P(z) = 0$.
+\end{enumerate}
+\item في المستوي المركب المنسوب إلى معلم متعامد ومتجانس $(O;\vec u,\vec v)$، نعتبر النقط $A$، $B$ و $C$ ذات اللواحق على الترتيب:
+\[z_A = 6, \qquad z_B = 3 + i\sqrt3, \qquad z_C = 3 - i\sqrt3\]
+\begin{enumerate}
+\item اكتب كلاً من $z_A$، $z_B$ و $z_C$ على الشكل الأسي.
+\item اكتب الكسر $\dfrac{z_A - z_B}{z_A - z_C}$ على الشكل الجبري ثم على الشكل الأسي.
+\item استنتج طبيعة المثلث $ABC$.
+\end{enumerate}
+\item ليكن $S$ التشابه المباشر الذي مركزه النقطة $C$، ونسبته $k = \sqrt3$ وزاويته $\theta = \dfrac{\pi}{2}$.
+\begin{enumerate}
+\item عيّن الكتابة المركبة للتشابه المباشر $S$.
+\item عيّن لاحقة النقطة $A'$ صورة النقطة $A$ بالتشابه $S$.
+\item بيّن أن النقط $A$، $B$ و $A'$ على استقامة واحدة، وعيّن موضع النقطة $B$ بالنسبة للقطعة $[AA']$.
+\end{enumerate}
+\end{enumerate}
+\begin{solution}
+\tadhkir{خواص الأعداد المركبة والهندسة المستوية:
+1. النسبة $\frac{z_A - z_B}{z_A - z_C} = \e^{\pm i\pi/3}$ تعني هندسياً أن المثلث $ABC$ متساوي الأضلاع ($AB = AC$ وزاوية الرأس $\frac{\pi}{3}$).
+2. الكتابة المركبة للتشابه المباشر ذي المركز $\Omega(\omega)$ والنسبة $k$ والزاوية $\theta$ هي: $z' - \omega = k\e^{i\theta}(z - \omega)$.
+3. استقامية النقط تُثبت بإثبات ارتباط الشعاعين $\vect{AB}$ و $\vect{AA'}$ خطياً: $\frac{z_{A'} - z_A}{z_B - z_A} \in \R$.}
+
+\khatwa{1 — أ) التحقق من أن $6$ جذر لـ $P(z)$}
+نعوض $z = 6$ في عبارة كثير الحدود:
+\[P(6) = 6^3 - 12(6^2) + 48(6) - 72 = 216 - 12(36) + 288 - 72 = 216 - 432 + 288 - 72 = 504 - 504 = 0.\]
+بما أن $P(6) = 0$، فإن العدد $6$ هو بالفعل جذر لكثير الحدود $P(z)$. \checkmark
+
+\khatwa{ب) تعيين العددين الحقيقيين $\alpha$ و $\beta$}
+ننشر العبارة التحليلية:
+\begin{align*}
+(z - 6)(z^2 + \alpha z + \beta) &= z^3 + \alpha z^2 + \beta z - 6z^2 - 6\alpha z - 6\beta \\
+&= z^3 + (\alpha - 6)z^2 + (\beta - 6\alpha)z - 6\beta.
+\end{align*}
+بالمطابقة مع $P(z) = z^3 - 12z^2 + 48z - 72$:
+\[\begin{cases} \alpha - 6 = -12 \implies \alpha = -6 \\ -6\beta = -72 \implies \beta = 12 \end{cases}\]
+وللتحقق من الحد الأوسط: $\beta - 6\alpha = 12 - 6(-6) = 12 + 36 = 48$، وهو مطابق تماماً.
+إذن:
+\[P(z) = (z - 6)(z^2 - 6z + 12).\]
+
+\khatwa{جـ) حل المعادلة $P(z) = 0$ في $\CC$}
+المعادلة $P(z) = 0$ تكافئ:
+\[z - 6 = 0 \quad \text{أو} \quad z^2 - 6z + 12 = 0.\]
+\begin{itemize}
+\item الحل الأول: $z = 6$.
+\item لمعادلة الدرجة الثانية $z^2 - 6z + 12 = 0$:
+المميز هو:
+\[\Delta = (-6)^2 - 4(1)(12) = 36 - 48 = -12 = 12i^2 = (2i\sqrt3)^2.\]
+المعادلة تقبل حلين مركبين مترافقين:
+\[z_1 = \frac{6 + 2i\sqrt3}{2} = 3 + i\sqrt3, \qquad z_2 = \frac{6 - 2i\sqrt3}{2} = 3 - i\sqrt3.\]
+\end{itemize}
+إذن مجموعة حلول المعادلة في $\CC$ هي:
+\[\mathcal{S} = \big\{6\,,\, 3 + i\sqrt3\,,\, 3 - i\sqrt3\big\}.\]
+
+\khatwa{2 — أ) كتابة اللواحق على الشكل الأسي}
+\begin{itemize}
+\item بالنسبة لـ $z_A = 6$: عدد حقيقي موجب تماماً، طويلته $6$ وعمدته $0$؛ إذن:
+\[z_A = 6\e^{i0}.\]
+
+\item بالنسبة لـ $z_B = 3 + i\sqrt3$:
+الطويلة: $|z_B| = \sqrt{3^2 + (\sqrt3)^2} = \sqrt{9 + 3} = \sqrt{12} = 2\sqrt3$.
+العمدة $\theta_B$:
+\[\begin{cases} \cos\theta_B = \dfrac{3}{2\sqrt3} = \dfrac{\sqrt3}{2} \\[6pt] \sin\theta_B = \dfrac{\sqrt3}{2\sqrt3} = \dfrac{1}{2} \end{cases} \implies \theta_B = \frac{\pi}{6} \pmod{2\pi}.\]
+إذن الشكل الأسي هو:
+\[z_B = 2\sqrt3\,\e^{i\pi/6}.\]
+
+\item بالنسبة لـ $z_C = 3 - i\sqrt3$:
+بما أن $z_C = \overline{z_B}$، فإن لهما نفس الطويلة وعمدتين متعاكستين:
+\[z_C = 2\sqrt3\,\e^{-i\pi/6}.\]
+\end{itemize}
+
+\khatwa{ب) كتابة الكسر بالشكلين الجبري والأسي}
+نحسب البسط والمقام:
+\begin{align*}
+z_A - z_B &= 6 - (3 + i\sqrt3) = 3 - i\sqrt3, \\
+z_A - z_C &= 6 - (3 - i\sqrt3) = 3 + i\sqrt3.
+\end{align*}
+\textbf{الشكل الجبري:} نضرب في مرافق المقام:
+\[\frac{z_A - z_B}{z_A - z_C} = \frac{3 - i\sqrt3}{3 + i\sqrt3} = \frac{(3 - i\sqrt3)^2}{3^2 + (\sqrt3)^2} = \frac{9 - 3 - 6i\sqrt3}{9 + 3} = \frac{6 - 6i\sqrt3}{12} = \frac{1}{2} - i\frac{\sqrt3}{2}.\]
+\textbf{الشكل الأسي:}
+طويلة هذا العدد هي $\sqrt{(1/2)^2 + (-\sqrt3/2)^2} = 1$.
+وعمدته هي زاوية جيب تمامها $\frac{1}{2}$ وجيبها $-\frac{\sqrt3}{2}$، أي $-\frac{\pi}{3}$.
+إذن:
+\[\frac{z_A - z_B}{z_A - z_C} = \e^{-i\pi/3}.\]
+
+\khatwa{جـ) استنتاج طبيعة المثلث $ABC$}
+بالتفسير الهندسي للطويلة والعمدة:
+\begin{itemize}
+\item $\left|\dfrac{z_A - z_B}{z_A - z_C}\right| = \dfrac{|z_A - z_B|}{|z_A - z_C|} = \dfrac{BA}{CA} = |\e^{-i\pi/3}| = 1 \implies AB = AC$.
+\item $\arg\left(\dfrac{z_A - z_B}{z_A - z_C}\right) = \big(\vect{CA}, \vect{BA}\big) = -\frac{\pi}{3} \pmod{2\pi}$.
+\end{itemize}
+بما أن المثلث $ABC$ متساوي الساقين في الرأس $A$ $(AB = AC)$ وزاوية رأسه قيسها $\frac{\pi}{3}$،
+فإن المثلث $ABC$ \textbf{مثلث متساوي الأضلاع}.
+
+\khatwa{3 — أ) الكتابة المركبة للتشابه المباشر $S$}
+مركز التشابه هو $C(z_C)$، ونسبته $k = \sqrt3$، وزاويته $\theta = \frac{\pi}{2}$.
+صيغة التشابه المباشر هي:
+\[z' - z_C = k\,\e^{i\theta}(z - z_C).\]
+بما أن $k\e^{i\theta} = \sqrt3\,\e^{i\pi/2} = i\sqrt3$:
+\[z' - z_C = i\sqrt3(z - z_C) \iff z' = i\sqrt3 z + z_C(1 - i\sqrt3).\]
+نحسب الثابت:
+\begin{align*}
+z_C(1 - i\sqrt3) &= (3 - i\sqrt3)(1 - i\sqrt3) = 3 - 3i\sqrt3 - i\sqrt3 + i^2(3) \\
+&= 3 - 4i\sqrt3 - 3 = -4i\sqrt3.
+\end{align*}
+إذن الكتابة المركبة للتشابه $S$ هي:
+\[z' = i\sqrt3 z - 4i\sqrt3.\]
+
+\khatwa{ب) تعيين لاحقة النقطة $A'$}
+النقطة $A'$ هي صورة $A$ بالتشابه $S$ $(z_A = 6)$:
+\[z_{A'} = i\sqrt3(6) - 4i\sqrt3 = 6i\sqrt3 - 4i\sqrt3 = 2i\sqrt3.\]
+إذن لاحقة النقطة $A'$ هي:
+\[z_{A'} = 2i\sqrt3.\]
+
+\khatwa{جـ) إثبات استقامية النقط $A$، $B$ و $A'$ وموضع $B$}
+نحسب شعاعي التوجيه:
+\begin{align*}
+z_{A'} - z_A &= 2i\sqrt3 - 6 = -6 + 2i\sqrt3, \\
+z_B - z_A &= (3 + i\sqrt3) - 6 = -3 + i\sqrt3.
+\end{align*}
+نلاحظ مباشرة أن:
+\[-6 + 2i\sqrt3 = 2(-3 + i\sqrt3) \implies z_{A'} - z_A = 2(z_B - z_A).\]
+بالمفهوم الشعاعي:
+\[\vect{AA'} = 2\vect{AB}.\]
+بما أن الشعاعين $\vect{AA'}$ و $\vect{AB}$ مرتبطان خطياً ويشتركان في النقطة $A$، فإن النقط $A$، $B$ و $A'$ \textbf{على استقامة واحدة}.
+\par ومن العلاقة $\vect{AA'} = 2\vect{AB}$، نستنتج أن النقطة $B$ هي \textbf{منتصف القطعة المستقيمة} $[AA']$:
+\[z_B = \frac{z_A + z_{A'}}{2} = \frac{6 + 2i\sqrt3}{2} = 3 + i\sqrt3. \quad \checkmark\]
+
+\khatwa{التمثيل البياني في المستوي المركب}
+\begin{shakl}
+\begin{tikzpicture}[scale=1.1]
+% شبكة ومحاور
+\draw[help lines, color=ramiGray!25, dashed] (-1.5,-2.5) grid (7,4.2);
+\draw[-{Stealth[scale=1.1]}, line width=1.1pt] (-1.5,0) -- (7.2,0) node[right, font=\scriptsize] {$\text{Re}(z)$};
+\draw[-{Stealth[scale=1.1]}, line width=1.1pt] (0,-2.5) -- (0,4.2) node[above, font=\scriptsize] {$\text{Im}(z)$};
+\node[below left, font=\scriptsize] at (0,0) {$O$};
+
+% إحداثيات النقاط
+\coordinate (A) at (6, 0);
+\coordinate (B) at (3, 1.732);
+\coordinate (C) at (3, -1.732);
+\coordinate (Ap) at (0, 3.464);
+
+% المثلث متساوي الأضلاع ABC
+\draw[ramiBlue, line width=1.3pt, fill=ramiBlue!10] (A) -- (B) -- (C) -- cycle;
+
+% تحويل التشابه من C: دوران وزاوية قائمة
+\draw[ramiPurple, dashed, line width=1pt] (C) -- (A);
+\draw[ramiPurple, dashed, line width=1pt] (C) -- (Ap);
+% قوس الزاوية القائمة عند C
+\draw[ramiPurple, line width=0.8pt] (3,-1.732) ++(120:0.5) arc (120:30:0.5);
+\node[ramiPurple, font=\tiny\bfseries] at (3.5, -1.1) {$\frac{\pi}{2}$};
+
+% استقامة النقط A, B, A'
+\draw[ramiRed, line width=1.3pt] (Ap) -- (A);
+
+% النقط
+\filldraw[ramiNavy] (A) circle (2pt) node[below right, font=\scriptsize\bfseries] {$A(6)$};
+\filldraw[ramiNavy] (B) circle (2pt) node[above right, font=\scriptsize\bfseries] {$B(3+i\sqrt3)$};
+\filldraw[ramiNavy] (C) circle (2pt) node[below, font=\scriptsize\bfseries] {$C(3-i\sqrt3)$};
+\filldraw[ramiRed] (Ap) circle (2pt) node[left, font=\scriptsize\bfseries] {$A'(2i\sqrt3)$};
+
+% أسماء وعلامات
+\node[ramiBlue, font=\scriptsize\bfseries] at (4, 0) {$ABC$\ \RL{(متساوي الأضلاع)}};
+\node[ramiRed, font=\scriptsize\bfseries, rotate=-30] at (1.5, 2.8) {\RL{$B$ منتصف $[AA']$}};
+\end{tikzpicture}
+\end{shakl}
+
+\limadha{لماذا الربط بين النسبة والتحويل النقطي جوهري؟ لأن إثبات أن المثلث $ABC$ متساوي الأضلاع يكافئ وجود دوران زاويته $\frac{\pi}{3}$ يحول $C$ إلى $B$ انطلاقاً من $A$. بينما التشابه المباشر $S$ يمدد الضلع بنسبة $\sqrt3$ ويديره بزاوية قائمة $\frac{\pi}{2}$ ليضع النقطة $A'$ على محور التراتيب المحض، فتتحقق استقامية النقط دون حاجة لمعادلات مستقيمات.}
+\fakh{في حساب الجداء $(3-i\sqrt3)(1-i\sqrt3)$، انتبه لإشارة الحد الأخير: $(-i\sqrt3)^2 = i^2 \times 3 = -3$ وليس $+3$.}
+\tahaqquq{طول الأضلاع: $AB = |(3+i\sqrt3) - 6| = |-3+i\sqrt3| = \sqrt{9+3} = \sqrt{12} = 2\sqrt3$.
+$AC = |(3-i\sqrt3) - 6| = |-3-i\sqrt3| = \sqrt{12} = 2\sqrt3$.
+$BC = |(3-i\sqrt3) - (3+i\sqrt3)| = |-2i\sqrt3| = 2\sqrt3$.
+الأضلاع الثلاثة متطابقة الطول تماماً ومساوية لـ $2\sqrt3$! \checkmark}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- DZSE10
+\begin{exercice}[][تشابه مباشر، مرجح نقطتين ومثلث قائم متساوي الساقين]
+{\small\color{ramiGray}\textbf{الامتحان:} بكالوريا الجزائر — دورة جوان 2013 — شعبة العلوم التجريبية — الموضوع الثاني؛ التمرين الأول}\par\smallskip
+\begin{enumerate}
+\item تحقّق أن العدد المركب $-2 - 3i$ هو حل للمعادلة ذات المجهول $z$:
+\[z^2 + 4z + 13 = 0\]
+ثم جد الحل الآخر لهذه المعادلة في $\CC$.
+\item في المستوي المركب المنسوب إلى معلم متعامد ومتجانس $(O;\vec u,\vec v)$، نعتبر النقطتين $A$ و $B$ ذاتي اللاحقتين:
+\[z_A = -2 - 3i, \qquad z_B = i\]
+ليكن $S$ التشابه المباشر الذي مركزه النقطة $A$، ونسبته $k = \dfrac{1}{2}$ وزاويته $\theta = \dfrac{\pi}{2}$، والذي يحوّل كل نقطة $M(z)$ إلى $M'(z')$.
+\begin{enumerate}
+\item بيّن أن العبارة المركبة للتشابه $S$ هي:
+\[z' = \frac{1}{2}iz - \frac{7}{2} - 2i\]
+\item احسب لاحقة النقطة $C$ صورة النقطة $B$ بالتشابه $S$.
+\end{enumerate}
+\item لتكن النقطة $D$ المعرّفة بالعلاقة الشعاعية: $2\vect{AD} + \vect{AB} = \vec0$.
+\begin{enumerate}
+\item بيّن أن النقطة $D$ هي مرجح للنقطتين $A$ و $B$ بمعاملين حقيقيين يُطلب تعيينهما.
+\item احسب لاحقة النقطة $D$.
+\item بيّن أن $\dfrac{z_D - z_A}{z_C - z_A} = i$، ثم استنتج طبيعة المثلث $ACD$.
+\end{enumerate}
+\end{enumerate}
+\begin{solution}
+\tadhkir{خواص الأعداد المركبة والتحويلات النقطية:
+1. في معادلة الدرجة الثانية ذات المعاملات الحقيقية، إذا كان $z_0$ حلاً غير حقيقي، فإن مرافقه $\overline{z_0}$ هو الحل الثاني حتماً.
+2. العلاقة $\alpha\vect{DA} + \beta\vect{DB} = \vec0$ تعني أن $D$ هو مرجح الجملة $\{(A,\alpha),(B,\beta)\}$ بشرط $\alpha+\beta \ne 0$.
+3. إذا كانت النسبة المركبة $\frac{z_D - z_A}{z_C - z_A} = i = \e^{i\pi/2}$، فإن المثلث $ACD$ قائم ومتساوي الساقين في الرأس $A$.}
+
+\khatwa{1) التحقق من الحل وإيجاد الحل الآخر}
+نعوض $z = -2 - 3i$ في المعادلة:
+\begin{align*}
+z^2 + 4z + 13 &= (-2 - 3i)^2 + 4(-2 - 3i) + 13 \\
+&= \big(4 - 9 + 12i\big) - 8 - 12i + 13 \\
+&= (-5 + 12i) - 8 - 12i + 13 = (-5 - 8 + 13) + (12i - 12i) = 0.
+\end{align*}
+إذن العدد $-2 - 3i$ هو بالفعل حل للمعادلة. \checkmark
+\par\textbf{إيجاد الحل الآخر:}
+بما أن معاملات المعادلة $z^2 + 4z + 13 = 0$ أعداد حقيقية $(a=1, b=4, c=13)$، فإن حلولها تكون مترافقة في $\CC$.
+وبما أن الحل الأول هو $z_1 = -2 - 3i$، فإن الحل الآخر هو مرافقه:
+\[z_2 = \overline{z_1} = -2 + 3i.\]
+(طريقة بديلة: مجموع الحلين هو $z_1 + z_2 = -\frac{b}{a} = -4 \implies z_2 = -4 - (-2-3i) = -2 + 3i$).
+
+\khatwa{2 — أ) العبارة المركبة للتشابه المباشر $S$}
+مركز التشابه هو $A(z_A)$، ونسبته $k = \frac{1}{2}$، وزاويته $\theta = \frac{\pi}{2}$.
+العبارة المركبة للتشابه المباشر هي:
+\[z' - z_A = k\,\e^{i\theta}(z - z_A).\]
+بما أن $k\e^{i\theta} = \frac{1}{2}\e^{i\pi/2} = \frac{1}{2}i$:
+\[z' - z_A = \frac{1}{2}i(z - z_A) \iff z' = \frac{1}{2}iz + z_A\left(1 - \frac{1}{2}i\right).\]
+نحسب الجزء الثابت:
+\begin{align*}
+z_A\left(1 - \frac{1}{2}i\right) &= (-2 - 3i)\left(1 - \frac{1}{2}i\right) \\
+&= -2 + i - 3i + \frac{3}{2}i^2 = -2 - 2i - \frac{3}{2} \\
+&= -\frac{7}{2} - 2i.
+\end{align*}
+إذن العبارة المركبة للتشابه المباشر $S$ هي:
+\[z' = \frac{1}{2}iz - \frac{7}{2} - 2i. \quad \checkmark\]
+
+\khatwa{ب) حساب لاحقة النقطة $C = S(B)$}
+نعوض لاحقة النقطة $B$ $(z_B = i)$ في العبارة المركبة:
+\[z_C = \frac{1}{2}i(i) - \frac{7}{2} - 2i = \frac{1}{2}(-1) - \frac{7}{2} - 2i = -\frac{1}{2} - \frac{7}{2} - 2i = -\frac{8}{2} - 2i = -4 - 2i.\]
+إذن لاحقة النقطة $C$ هي:
+\[z_C = -4 - 2i.\]
+
+\khatwa{3 — أ) إثبات أن $D$ مرجح للنقطتين $A$ و $B$}
+انطلاقاً من العلاقة المعطاة:
+\[2\vect{AD} + \vect{AB} = \vec0.\]
+ندخل النقطة $D$ في الشعاع $\vect{AB}$ باستعمال علاقة شال:
+\[2\vect{AD} + (\vect{AD} + \vect{DB}) = \vec0 \iff 3\vect{AD} + \vect{DB} = \vec0.\]
+بما أن $\vect{AD} = -\vect{DA}$:
+\[-3\vect{DA} + \vect{DB} = \vec0 \iff 3\vect{DA} - \vect{DB} = \vec0.\]
+مجموع المعاملين هو $3 + (-1) = 2 \ne 0$.
+إذن: النقطة $D$ هي \textbf{مرجح النقطتين $A$ و $B$ بالمعاملين $3$ و $-1$ على الترتيب}:
+\[D = \text{Bar}\big\{(A, 3)\,,\, (B, -1)\big\}.\]
+
+\khatwa{ب) حساب لاحقة النقطة $D$}
+بتطبيق قانون لاحقة المرجح:
+\[z_D = \frac{3z_A - 1z_B}{3 - 1} = \frac{3(-2 - 3i) - i}{2} = \frac{-6 - 9i - i}{2} = \frac{-6 - 10i}{2} = -3 - 5i.\]
+إذن لاحقة النقطة $D$ هي:
+\[z_D = -3 - 5i.\]
+
+\khatwa{جـ) حساب النسبة وطبيعة المثلث $ACD$}
+نحسب الفرقين:
+\begin{align*}
+z_D - z_A &= (-3 - 5i) - (-2 - 3i) = -3 - 5i + 2 + 3i = -1 - 2i, \\
+z_C - z_A &= (-4 - 2i) - (-2 - 3i) = -4 - 2i + 2 + 3i = -2 + i.
+\end{align*}
+نحسب الكسر بقسمة البسط على المقام:
+\[\frac{z_D - z_A}{z_C - z_A} = \frac{-1 - 2i}{-2 + i} = \frac{(-1 - 2i)(-2 - i)}{(-2)^2 + 1^2} = \frac{2 + i + 4i + 2i^2}{4 + 1} = \frac{2 + 5i - 2}{5} = \frac{5i}{5} = i.\]
+إذن:
+\[\frac{z_D - z_A}{z_C - z_A} = i = \e^{i\pi/2}. \quad \checkmark\]
+\textbf{طبيعة المثلث $ACD$:}
+بالتفسير الهندسي للطويلة والعمدة:
+\begin{itemize}
+\item الطويلة: $\left|\dfrac{z_D - z_A}{z_C - z_A}\right| = |i| = 1 \implies \dfrac{AD}{AC} = 1 \implies AD = AC$.
+\item العمدة: $\arg\left(\dfrac{z_D - z_A}{z_C - z_A}\right) = \arg(i) = \frac{\pi}{2} \pmod{2\pi} \implies \big(\vect{AC}, \vect{AD}\big) = \frac{\pi}{2} \pmod{2\pi}$.
+\end{itemize}
+بما أن الضلعين $[AC]$ و $[AD]$ متقايسان $(AC = AD)$ والزاوية بينهما قائمة $(\vect{AC} \perp \vect{AD})$،
+فإن المثلث $ACD$ هو \textbf{مثلث قائم ومتساوي الساقين في الرأس $A$}.
+
+\khatwa{التمثيل البياني في المستوي المركب}
+\begin{shakl}
+\begin{tikzpicture}[scale=1.1]
+% شبكة ومحاور
+\draw[help lines, color=ramiGray!25, dashed] (-5.5,-6.2) grid (1.5,2.2);
+\draw[-{Stealth[scale=1.1]}, line width=1.1pt] (-5.5,0) -- (1.8,0) node[right, font=\scriptsize] {$\text{Re}(z)$};
+\draw[-{Stealth[scale=1.1]}, line width=1.1pt] (0,-6.2) -- (0,2.2) node[above, font=\scriptsize] {$\text{Im}(z)$};
+\node[below right, font=\scriptsize] at (0,0) {$O$};
+
+% إحداثيات
+\coordinate (A) at (-2, -3);
+\coordinate (B) at (0, 1);
+\coordinate (C) at (-4, -2);
+\coordinate (D) at (-3, -5);
+
+% المثلث ACD قائم ومتساوي الساقين
+\draw[ramiBlue, line width=1.4pt, fill=ramiBlue!12] (A) -- (C) -- (D) -- cycle;
+
+% استقامة B, A, D
+\draw[ramiPurple, line width=1.1pt, dashdotted] (B) -- (D);
+
+% رمز الزاوية القائمة عند A
+\draw[ramiRed, line width=0.9pt] (-2,-3) ++(153.4:0.4) -- ++(243.4:0.4) -- ++(333.4:0.4);
+
+% قوس التشابه من B إلى C
+\draw[-{Stealth}, ramiOrange, line width=1pt] (-2,-3) ++(63.4:1.2) arc (63.4:153.4:1.2);
+\node[ramiOrange, font=\tiny\bfseries] at (-2.3, -1.5) {$S(A, \frac{1}{2}, \frac{\pi}{2})$};
+
+% النقط
+\filldraw[ramiNavy] (A) circle (2pt) node[right, font=\scriptsize\bfseries] {$A(-2-3i)$};
+\filldraw[ramiNavy] (B) circle (2pt) node[above right, font=\scriptsize\bfseries] {$B(i)$};
+\filldraw[ramiRed] (C) circle (2pt) node[left, font=\scriptsize\bfseries] {$C(-4-2i)$};
+\filldraw[ramiNavy] (D) circle (2pt) node[below right, font=\scriptsize\bfseries] {$D(-3-5i)$};
+
+\node[ramiBlue, font=\scriptsize\bfseries] at (-3.4, -3.5) {$ACD$\ \RL{(قائم ومتساوي الساقين)}};
+\node[ramiPurple, font=\tiny\bfseries, rotate=-63] at (-0.6, -1.2) {$2\vect{AD} + \vect{AB} = \vec0$};
+\end{tikzpicture}
+\end{shakl}
+
+\limadha{لماذا النتيجة $ACD$ مثلث قائم متساوي الساقين ليست صدفة؟ لأن التشابه المباشر $S$ أدار النقطة $B$ بزاوية $\frac{\pi}{2}$ وقسّم مسافتها على $2$ لإنتاج $C$، بينما العلاقة المرجحية ضاعفت الاتجاه المعاكس لـ $\vect{AB}$ لتضع $D$ على بعد $AD = \frac{1}{2}AB$. وبتساوي الطولين $AC = \frac{1}{2}AB = AD$ والتعامد الناتج عن الدوران، نشأ المثلث القائم متساوي الساقين بالضرورة.}
+\fakh{انتبه لمعاملي المرجح: العلاقة $2\vect{AD} + \vect{AB} = \vec0$ تعني $-3\vect{DA} + \vect{DB} = \vec0$، وبالتالي المعاملان هما $3$ لـ $A$ و $-1$ لـ $B$، وليس $2$ و $1$.}
+\tahaqquq{طول الضلعين:
+$AC = |z_C - z_A| = |-2 + i| = \sqrt{(-2)^2 + 1^2} = \sqrt5$.
+$AD = |z_D - z_A| = |-1 - 2i| = \sqrt{(-1)^2 + (-2)^2} = \sqrt5$.
+الجداء السلمي: $\vect{AC} \cdot \vect{AD} = (-2)(-1) + (1)(-2) = 2 - 2 = 0$.
+المثلث قائم ومتساوي الساقين قطعياً! \checkmark}
+\end{solution}
+\end{exercice}
+
+%% ---------------------------------------------------------- DZSE15
+\begin{exercice}[][قوى مركبة، مربع في المستوي ودوران نقطي]
+{\small\color{ramiGray}\textbf{الامتحان:} بكالوريا الجزائر — دورة جوان 2014 — شعبة العلوم التجريبية — الموضوع الأول؛ التمرين الثالث}\par\smallskip
+\begin{enumerate}
+\item حل في مجموعة الأعداد المركبة $\CC$ المعادلة:
+\[z^2 - 6\sqrt2\,z + 36 = 0\]
+\item في المستوي المركب المنسوب إلى معلم متعامد ومتجانس $(O;\vec u,\vec v)$، نعتبر النقط $A$، $B$، $C$ و $D$ ذات اللواحق:
+\[z_A = 3\sqrt2(1 + i), \qquad z_B = \overline{z_A}, \qquad z_C = 6\sqrt2, \qquad z_D = \frac{z_C}{2}\]
+\begin{enumerate}
+\item اكتب كلاً من الأعداد المركبة $z_A$، $z_B$ و $(1+i)z_A$ على الشكل الأسي.
+\item احسب العدد المركب: $\left(\dfrac{(1+i)z_A}{6\sqrt2}\right)^{2014}$.
+\item بيّن أن النقط $O$، $A$، $B$ و $C$ تنتمي إلى نفس الدائرة التي مركزها $D$، وعيّن نصف قطرها $R$.
+\item احسب الكسر $\dfrac{z_B - z_C}{z_A - z_C}$ ثم عيّن قيساً للزاوية الموجّهة $\big(\vect{CA},\vect{CB}\big)$؛ ما هي طبيعة الرباعي $OACB$؟
+\end{enumerate}
+\item ليكن $R$ الدوران الذي مركزه المبدأ $O$ وزاويته $\theta = \dfrac{\pi}{2}$.
+\begin{enumerate}
+\item اكتب العبارة المركبة للدوران $R$.
+\item احسب لاحقة النقطة $C'$ صورة النقطة $C$ بالدوران $R$، وتحقّق أن النقط $C$، $A$ و $C'$ على استقامة واحدة.
+\item احسب لاحقة النقطة $A'$ صورة النقطة $A$ بالدوران $R$، ثم حدّد صورة الرباعي $OACB$ بالدوران $R$.
+\end{enumerate}
+\end{enumerate}
+\begin{solution}
+\tadhkir{خواص الأعداد المركبة والتحويلات النقطية:
+1. لقوى العدد التخيلي الصرف $i$: $i^{4k} = 1$، $i^{4k+1} = i$، $i^{4k+2} = -1$، $i^{4k+3} = -i$.
+2. الرباعي يكون مربعاً إذا كان متوازي أضلاع قطراه متعامدان ومتساويا الطول، أو إذا كان متوازي أضلاع له ضلعان متجاوران متساويان وزاوية قائمة.
+3. العبارة المركبة للدوران ذي المركز $O$ والزاوية $\theta$ هي: $z' = \e^{i\theta} z$.}
+
+\khatwa{1) حل المعادلة في $\CC$}
+المعادلة هي: $z^2 - 6\sqrt2\,z + 36 = 0$.
+المميز المختصر أو المميز العام:
+\[\Delta = (-6\sqrt2)^2 - 4(1)(36) = 36(2) - 144 = 72 - 144 = -72 = 72\,i^2 = (6i\sqrt2)^2.\]
+المعادلة تقبل حلين مركبين مترافقين:
+\[z_1 = \frac{6\sqrt2 + 6i\sqrt2}{2} = 3\sqrt2 + 3i\sqrt2 = 3\sqrt2(1 + i),\]
+\[z_2 = \frac{6\sqrt2 - 6i\sqrt2}{2} = 3\sqrt2 - 3i\sqrt2 = 3\sqrt2(1 - i).\]
+إذن مجموعة الحلول هي:
+\[\mathcal{S} = \big\{3\sqrt2(1 + i)\,,\, 3\sqrt2(1 - i)\big\}.\]
+
+\khatwa{2 — أ) كتابة الأعداد على الشكل الأسي}
+\begin{itemize}
+\item بالنسبة لـ $z_A = 3\sqrt2(1 + i)$:
+طويلة $1+i$ هي $\sqrt{1^2+1^2} = \sqrt2$ وعمدته $\frac{\pi}{4}$.
+إذن طويلة $z_A$ هي $3\sqrt2 \times \sqrt2 = 6$، وعمدته $\frac{\pi}{4}$:
+\[z_A = 6\e^{i\pi/4}.\]
+
+\item بالنسبة لـ $z_B = \overline{z_A}$:
+\[z_B = 6\e^{-i\pi/4}.\]
+
+\item بالنسبة لـ $(1+i)z_A$:
+بما أن $1+i = \sqrt2\e^{i\pi/4}$ و $z_A = 6\e^{i\pi/4}$، فإن:
+\[(1+i)z_A = (\sqrt2\e^{i\pi/4})(6\e^{i\pi/4}) = 6\sqrt2\,\e^{i(\pi/4 + \pi/4)} = 6\sqrt2\,\e^{i\pi/2} = 6i\sqrt2.\]
+\end{itemize}
+
+\khatwa{ب) حساب القوة $(1+i)z_A / (6\sqrt2)^{2014}$}
+نلاحظ أن:
+\[\frac{(1+i)z_A}{6\sqrt2} = \frac{6\sqrt2\,\e^{i\pi/2}}{6\sqrt2} = \e^{i\pi/2} = i.\]
+وعليه:
+\[\left(\frac{(1+i)z_A}{6\sqrt2}\right)^{2014} = i^{2014}.\]
+بقسمة الأس $2014$ على $4$:
+\[2014 = 4 \times 503 + 2 \implies 2014 \equiv 2 \pmod 4.\]
+إذن:
+\[i^{2014} = (i^4)^{503} \times i^2 = 1^{503} \times (-1) = -1.\]
+
+\khatwa{جـ) إثبات الدائرة المشتركة التي مركزها $D$}
+لدينا لاحقة المركز: $z_D = \dfrac{z_C}{2} = \dfrac{6\sqrt2}{2} = 3\sqrt2$.
+نحسب المسافة من $D$ إلى كل نقطة من النقط الأربع:
+\begin{itemize}
+\item $DO = |z_O - z_D| = |0 - 3\sqrt2| = |-3\sqrt2| = 3\sqrt2$.
+\item $DC = |z_C - z_D| = |6\sqrt2 - 3\sqrt2| = |3\sqrt2| = 3\sqrt2$.
+\item $DA = |z_A - z_D| = |(3\sqrt2 + 3i\sqrt2) - 3\sqrt2| = |3i\sqrt2| = 3\sqrt2$.
+\item $DB = |z_B - z_D| = |(3\sqrt2 - 3i\sqrt2) - 3\sqrt2| = |-3i\sqrt2| = 3\sqrt2$.
+\end{itemize}
+بما أن $DO = DA = DB = DC = 3\sqrt2$،
+فإن النقط $O$، $A$، $B$ و $C$ تنتمي جميعاً إلى نفس الدائرة $(\mathcal{C})$ التي مركزها $D$ ونصف قطرها $R = 3\sqrt2$.
+
+\khatwa{د) حساب الكسر وطبيعة الرباعي $OACB$}
+نحسب الفرقين:
+\begin{align*}
+z_B - z_C &= (3\sqrt2 - 3i\sqrt2) - 6\sqrt2 = -3\sqrt2 - 3i\sqrt2, \\
+z_A - z_C &= (3\sqrt2 + 3i\sqrt2) - 6\sqrt2 = -3\sqrt2 + 3i\sqrt2.
+\end{align*}
+إذن:
+\[\frac{z_B - z_C}{z_A - z_C} = \frac{-3\sqrt2(1 + i)}{-3\sqrt2(1 - i)} = \frac{1 + i}{1 - i} = \frac{(1+i)^2}{1^2 - i^2} = \frac{1 + 2i - 1}{2} = \frac{2i}{2} = i.\]
+الشكل الأسي للناتج هو $i = \e^{i\pi/2}$.
+\par\textbf{قياس الزاوية الموجّهة:}
+\[\big(\vect{CA}, \vect{CB}\big) = \arg\left(\frac{z_B - z_C}{z_A - z_C}\right) = \arg(i) = \frac{\pi}{2} \pmod{2\pi}.\]
+كذلك لدينا:
+\[\frac{CB}{CA} = \left|\frac{z_B - z_C}{z_A - z_C}\right| = |i| = 1 \implies CA = CB.\]
+\textbf{طبيعة الرباعي $OACB$:}
+\begin{itemize}
+\item منتصف القطر $[OC]$ هو $\frac{z_O + z_C}{2} = \frac{0 + 6\sqrt2}{2} = 3\sqrt2 = z_D$.
+\item منتصف القطر $[AB]$ هو $\frac{z_A + z_B}{2} = \frac{(3\sqrt2+3i\sqrt2) + (3\sqrt2-3i\sqrt2)}{2} = \frac{6\sqrt2}{2} = 3\sqrt2 = z_D$.
+\end{itemize}
+بما أن للقطرين $[OC]$ و $[AB]$ نفس المنتصف $D$، فإن الرباعي $OACB$ \textbf{متوازي أضلاع}.
+وبما أن فيه ضلعين متجاورين متقايسين $(CA = CB)$ وزاوية قائمة $\big(\vect{CA}, \vect{CB}\big) = \frac{\pi}{2}$،
+فإن الرباعي $OACB$ \textbf{مربع}.
+
+\khatwa{3 — أ) العبارة المركبة للدوران $R$}
+مركز الدوران هو المبدأ $O$ وزاويته $\theta = \frac{\pi}{2}$، إذن:
+\[z' = \e^{i\pi/2} z \iff z' = iz.\]
+
+\khatwa{ب) لاحقة $C'$ واستقامية النقط $C$، $A$ و $C'$}
+النقطة $C'$ هي صورة $C$ بالدوران $R$:
+\[z_{C'} = i z_C = i(6\sqrt2) = 6i\sqrt2.\]
+لإثبات الاستقامية، نحسب منتصف القطعة المستقيمة $[CC']$:
+\[\frac{z_C + z_{C'}}{2} = \frac{6\sqrt2 + 6i\sqrt2}{2} = 3\sqrt2 + 3i\sqrt2 = z_A.\]
+بما أن لاحقة $A$ هي بالضبط منتصف القطعة $[CC']$، فإن النقطة $A$ تنتمي إلى القطعة $[CC']$.
+ومنه نستنتج أن النقط $C$، $A$ و $C'$ \textbf{على استقامة واحدة}.
+
+\khatwa{جـ) لاحقة $A'$ وصورة المربع $OACB$}
+النقطة $A'$ هي صورة $A$ بالدوران $R$:
+\[z_{A'} = i z_A = i(3\sqrt2 + 3i\sqrt2) = 3i\sqrt2 - 3\sqrt2 = 3\sqrt2(-1 + i).\]
+\textbf{صورة الرباعي $OACB$ بالدوران $R$:}
+الدوران يحفظ الأشكال الهندسية، وصور الرؤوس الأربعة بالترتيب هي:
+\begin{itemize}
+\item صورة $O$ هي $O$ (لأن $O$ مركز الدوران).
+\item صورة $A$ هي $A'$ بلاحقة $3\sqrt2(-1+i)$.
+\item صورة $C$ هي $C'$ بلاحقة $6i\sqrt2$.
+\item صورة $B$ هي $R(B)$:
+\[z_{R(B)} = i z_B = i(3\sqrt2 - 3i\sqrt2) = 3i\sqrt2 + 3\sqrt2 = 3\sqrt2(1 + i) = z_A.\]
+إذن صورة الرأس $B$ هي الرأس $A$ نفسه!
+\end{itemize}
+وعليه: صورة المربع $OACB$ بالدوران $R$ هي \textbf{المربع $OA'C'A$}.
+
+\khatwa{التمثيل البياني في المستوي المركب}
+\begin{shakl}
+\begin{tikzpicture}[scale=0.72, >=Stealth]
+% Strict bounding box ensuring <= 11.8 cm total width
+\path (-4.8,-4.8) rectangle (9.2,9.2);
+
+% Grid and axes
+\draw[help lines, color=ramiGray!25, dashed] (-4.5,-4.5) grid (8.8,8.8);
+\draw[->, line width=1.1pt] (-4.5,0) -- (9.0,0) node[right, font=\scriptsize] {$\text{Re}(z)$};
+\draw[->, line width=1.1pt] (0,-4.5) -- (0,9.0) node[above, font=\scriptsize] {$\text{Im}(z)$};
+\node[below left, font=\scriptsize] at (0,0) {$O$};
+
+% Coordinates (3\sqrt2 \approx 4.24, 6\sqrt2 \approx 8.49)
+\coordinate (O) at (0, 0);
+\coordinate (A) at (4.24, 4.24);
+\coordinate (B) at (4.24, -4.24);
+\coordinate (C) at (8.49, 0);
+\coordinate (D) at (4.24, 0);
+\coordinate (Cp) at (0, 8.49);
+\coordinate (Ap) at (-4.24, 4.24);
+
+% Circumscribed circle centered at D
+\draw[ramiTeal, line width=0.9pt, dashed] (D) circle (4.24cm);
+
+% Original square OACB
+\fill[ramiBlue!12] (O) -- (A) -- (C) -- (B) -- cycle;
+\draw[ramiBlue, line width=1.4pt] (O) -- (A) -- (C) -- (B) -- cycle;
+
+% Rotated square OA'C'A
+\fill[ramiRed!10] (O) -- (Ap) -- (Cp) -- (A) -- cycle;
+\draw[ramiRed, line width=1.3pt] (O) -- (Ap) -- (Cp) -- (A) -- cycle;
+
+% Collinear line C - A - C'
+\draw[ramiPurple, line width=1.2pt, dashdotted] (C) -- (Cp);
+
+% Rotation arc from C to C'
+\draw[->, ramiOrange, line width=1pt] (7.2, 0) arc (0:90:7.2);
+\node[ramiOrange, font=\scriptsize\bfseries] at (5.5, 5.5) {$R\left(O, \frac{\pi}{2}\right)$};
+
+% Right angle symbols at O
+\draw[ramiNavy, line width=0.7pt] (0,0) ++(45:0.4) -- ++(135:0.4) -- ++(225:0.4);
+
+% Points
+\filldraw[ramiNavy] (O) circle (2pt) node[below left, font=\scriptsize\bfseries] {$O$};
+\filldraw[ramiNavy] (A) circle (2.2pt) node[right, font=\scriptsize\bfseries] {$A(3\sqrt{2}+3i\sqrt{2})$};
+\filldraw[ramiNavy] (B) circle (2pt) node[below right, font=\scriptsize\bfseries] {$B(3\sqrt{2}-3i\sqrt{2})$};
+\filldraw[ramiNavy] (C) circle (2pt) node[below right, font=\scriptsize\bfseries] {$C(6\sqrt{2})$};
+\filldraw[ramiNavy] (D) circle (1.8pt) node[below, font=\scriptsize\bfseries] {$D(3\sqrt{2})$};
+\filldraw[ramiRed] (Cp) circle (2pt) node[above left, font=\scriptsize\bfseries] {$C'(6i\sqrt{2})$};
+\filldraw[ramiRed] (Ap) circle (2pt) node[above left, font=\scriptsize\bfseries] {$A'$};
+
+% Labels
+\node[ramiBlue, font=\small\bfseries] at (4.24, 1.2) {$OACB$\ \RL{(مربع)}};
+\node[ramiRed, font=\small\bfseries] at (-1.2, 4.24) {$OA'C'A$};
+\node[ramiPurple, font=\tiny\bfseries, rotate=-45] at (5.2, 3.0) {\RL{$A$ منتصف $[CC']$}};
+\end{tikzpicture}
+\end{shakl}
+
+\limadha{لماذا هذا التمرين من أعظم مسائل البكالوريا؟ لأنه يدمج بتناغم ساحر بين جبر الأعداد المركبة (قوى الوحدة والحساب الأسي) والهندسة الإقليدية الكلاسيكية (المربع والدائرة المحيطة)، موضحاً كيف ينقل الدوران بزاوية قائمة المربع $OACB$ بدقة ليتشارك مع المربع الجديد $OA'C'A$ في الضلع $[OA]$، فتستقيم النقط $C, A, C'$ تلقائياً.}
+\fakh{انتبه لترتيب رؤوس المربع: الترتيب الهندسي هو $O \to A \to C \to B$ وليس $O \to A \to B \to C$؛ فالقطران هما $[OC]$ و $[AB]$ وليس $[AC]$ و $[OB]$.}
+\tahaqquq{طول أضلاع المربع: $OA = |z_A| = 6$، $OB = |z_B| = 6$، $AC = |z_C - z_A| = |3\sqrt2 - 3i\sqrt2| = 6$، $BC = |z_C - z_B| = |3\sqrt2 + 3i\sqrt2| = 6$. جميع الأضلاع متساوية تماماً وطولها $6$! \checkmark}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

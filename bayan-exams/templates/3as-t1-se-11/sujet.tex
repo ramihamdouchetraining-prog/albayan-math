@@ -1,0 +1,215 @@
+\documentclass[couleur]{bayan-exam}
+\theme[CA8A04]{581C87}
+\etablissement{ثانوية .........................}
+\enseignant{الأستاذ(ة) .........................}
+\anneescolaire{2026/2025}
+\niveau{3 علوم تجريبية}
+\duree{ساعتان}
+\titre{اختبار الفصل الأول في الرياضيات — النموذج 11}
+
+\begin{document}
+\newgeometry{top=1.25cm,bottom=1.55cm,left=1.4cm,right=1.4cm,footskip=0.75cm,headheight=14pt,headsep=7pt}
+\makeatletter
+\AddToHook{shipout/background}{\put(0,0){\begin{tikzpicture}[remember picture,overlay]
+  \draw[bxmain,line width=1.4pt] ([xshift=-0.9cm,yshift=-1.9cm]current page.north east) --
+    ([xshift=-0.9cm,yshift=-0.9cm]current page.north east) -- ([xshift=-1.9cm,yshift=-0.9cm]current page.north east);
+  \draw[bxaccent,line width=1.4pt] ([xshift=0.9cm,yshift=1.9cm]current page.south west) --
+    ([xshift=0.9cm,yshift=0.9cm]current page.south west) -- ([xshift=1.9cm,yshift=0.9cm]current page.south west);
+\end{tikzpicture}}}
+\def\bx@entete@couleur{%
+  {\centering\begin{tcolorbox}[enhanced,width=0.92\linewidth,colback=bxmain,colframe=bxaccent,boxrule=0.8pt,arc=4mm,
+      coltext=white,halign=center,top=1.3mm,bottom=1.5mm]
+    {\footnotesize\bx@republique\ — \bx@ministere}\par\vspace{2pt}
+    {\Large\bfseries\bx@fulltitle}
+  \end{tcolorbox}\par}\vspace{-1.5mm}
+  \begin{tcolorbox}[enhanced,colback=bxaccent!14,frame hidden,arc=2mm,left=2mm,right=2mm,top=0.4mm,bottom=0.4mm]
+    \renewcommand\arraystretch{1.2}\small
+    \begin{tabularx}{\linewidth}{>{\hsize=1.25\hsize}XX>{\hsize=.75\hsize}X}\bx@inforows{}\end{tabularx}
+  \end{tcolorbox}\vspace{2pt}}
+\tcbset{bx@exo couleur/.style={enhanced,breakable,colback=white,colframe=bxmain!55,
+    boxrule=0pt,frame hidden,arc=2mm,borderline east={2.8pt}{0pt}{bxmain},borderline west={1pt}{0pt}{bxaccent},
+    borderline south={0.5pt}{0pt}{bxmain!30},
+    left=2.8mm,right=2.8mm,top=4mm,bottom=2mm,before skip=8pt,after skip=4pt,
+    attach boxed title to top \bx@side={xshift=-3mm,yshift=-2.5mm},
+    boxed title style={colback=bxmain,colframe=bxaccent,boxrule=0.6pt,arc=2mm,left=2.5mm,right=2.5mm,top=0.5mm,bottom=0.5mm},
+    coltitle=white,fonttitle=\bfseries}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\color{bxmain}\bx@titre\ — \bx@niveau\fi}
+\renewcommand\headrule{\ifnum\value{page}>1 {\color{bxmain!40}\hrule height 0.5pt}\fi}
+\makeatother
+\entete
+
+\begin{exercice}[4][متتالية تراجعية ومتتالية هندسية]
+الهدف من هذا التمرين دراسة تقارب المتتالية $(u_n)$ المعرّفة بحدّها الأوّل $u_0=0$ وبالعلاقة: \ $u_{n+1}=\dfrac{5u_n+6}{u_n+4}$ لكل عدد طبيعي $n$.
+\begin{questions}
+  \item أوجد قيمة كلّ من $u_1$ و $u_2$، ثم تحقّق أنّ \ $u_{n+1}=5-\dfrac{14}{u_n+4}$.
+  \item أثبت باستخدام الاستدلال بالتراجع أنّ: \ $\forall n\in\N:\ 0 \leqslant u_n < 3$.
+  \item حدّد رتابة $(u_n)$ وذلك بدراسة إشارة الفرق $u_{n+1}-u_n$.
+  \item نعرّف المتتالية $(v_n)$ على $\N$ بالعبارة: \ $v_n=\dfrac{u_n-3}{u_n+2}$.
+    \begin{harfs}
+      \item برهن أنّ $(v_n)$ هندسية أساسها $\dfrac{2}{7}$ معيّناً حدّها الأوّل $v_0$، واكتب حدّها العام $v_n$.
+      \item عبّر عن $u_n$ بدلالة $n$، ثم عيّن نهاية $(u_n)$ لمّا يؤول $n$ إلى $+\infty$.
+    \end{harfs}
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $u_1=\dfrac{5(0)+6}{0+4}=\dfrac{3}{2}$، و $u_2=\dfrac{5\cdot\frac{3}{2}+6}{\frac{3}{2}+4}=\dfrac{\frac{27}{2}}{\frac{11}{2}}=\dfrac{27}{11}$، ولدينا $5-\dfrac{14}{u_n+4}=\dfrac{5u_n+20-14}{u_n+4}=u_{n+1}$. \pts{0.5}
+    \item من أجل $n=0$: $0 \leqslant u_0=0 < 3$ محقّقة. نفرض أنّه من أجل $n\in\N$: $0 \leqslant u_n < 3$.\\
+    لدينا $u_{n+1}=5-\dfrac{14}{u_n+4}$. بما أنّ $4 \leqslant u_n+4 < 7$ فإنّ $2 < \dfrac{14}{u_n+4} \leqslant \dfrac{7}{2}$، ومنه $\dfrac{3}{2} \leqslant u_{n+1} < 3$، أي $0 \leqslant u_{n+1} < 3$. إذن الخاصية صحيحة لكل $n\in\N$. \pts{0.75}
+    \item من أجل كل $n\in\N$:
+    \[
+      \begin{aligned}
+        u_{n+1}-u_n &= \dfrac{5u_n+6}{u_n+4}-u_n \\
+        &= \dfrac{-u_n^2+u_n+6}{u_n+4} = \dfrac{(3-u_n)(u_n+2)}{u_n+4} > 0
+      \end{aligned}
+    \]
+    لأنّ $0 \leqslant u_n < 3$. إذن المتتالية $(u_n)$ متزايدة تماماً على $\N$. \pts{0.75}
+    \item
+      \begin{harfs}
+        \item من أجل كل $n\in\N$:
+        \[
+          \begin{aligned}
+            v_{n+1} &= \dfrac{\frac{5u_n+6}{u_n+4}-3}{\frac{5u_n+6}{u_n+4}+2} \\
+            &= \dfrac{2u_n-6}{7u_n+14} = \dfrac{2}{7}\cdot\dfrac{u_n-3}{u_n+2} = \dfrac{2}{7}v_n
+          \end{aligned}
+        \]
+        حدّها الأوّل $v_0=\dfrac{0-3}{0+2}=-\dfrac{3}{2}$، ومنه $v_n=-\dfrac{3}{2}\left(\dfrac{2}{7}\right)^n$. \pts{1.25}
+        \item من $v_n=\dfrac{u_n-3}{u_n+2}$ نجد $u_n(1-v_n)=3+2v_n$، أي:
+        \[
+          u_n = \dfrac{3+2v_n}{1-v_n} = \dfrac{6-6\left(\frac{2}{7}\right)^n}{2+3\left(\frac{2}{7}\right)^n}
+        \]
+        وبما أنّ $\lim\limits_{n\to +\infty}\left(\dfrac{2}{7}\right)^n=0$ فإنّ $\lim\limits_{n\to +\infty} u_n = \dfrac{6}{2} = 3$. \pts{0.75}
+      \end{harfs}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4][استمرارية واشتقاقية دالة معرّفة بجزأين]
+نعتبر الدالة $k$ المعرّفة على $\R$ بالعبارة: \ $k(x)=x^2-2x+3$ إذا كان $x \leqslant 1$، و $k(x)=\dfrac{3x-1}{x}$ إذا كان $x > 1$.
+\begin{questions}
+  \item احسب $\lim\limits_{x\to -\infty} k(x)$ و $\lim\limits_{x\to +\infty} k(x)$، ثم فسّر النتيجة الثانية هندسياً.
+  \item ادرس استمرارية الدالة $k$ عند القيمة $x_0=1$.
+  \item ادرس قابلية اشتقاق الدالة $k$ عند $1$، وفسّر النتيجة هندسياً بكتابة معادلتي نصفي المماسين.
+  \item احسب $k'(x)$ على كل من $]-\infty\,;\,1[$ و $]1\,;\,+\infty[$، ثم استنتج اتجاه تغيّر الدالة $k$ على $\R$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $\lim\limits_{x\to -\infty} k(x)=\lim\limits_{x\to -\infty}(x^2-2x+3)=+\infty$، و $\lim\limits_{x\to +\infty} k(x)=\lim\limits_{x\to +\infty}\dfrac{3x-1}{x}=3$.\\
+    التفسير الهندسي: المستقيم ذو المعادلة $y=3$ مقارب أفقي لـ $(C_k)$ بجوار $+\infty$. \pts{1}
+    \item لدينا $k(1)=1^2-2(1)+3=2$، و $\lim\limits_{x\to 1^-}k(x)=2$، و $\lim\limits_{x\to 1^+}k(x)=\dfrac{3(1)-1}{1}=2$.\\
+    بما أنّ $\lim\limits_{x\to 1^-}k(x)=\lim\limits_{x\to 1^+}k(x)=k(1)$ فإنّ الدالة $k$ مستمرة عند $1$. \pts{1}
+    \item نحسب نهايتي نسبة التزايد عند $1$:
+    \[
+      \begin{aligned}
+        \lim\limits_{x\to 1^-}\dfrac{k(x)-k(1)}{x-1}
+        &= \lim\limits_{x\to 1^-}\dfrac{x^2-2x+1}{x-1} \\
+        &= \lim\limits_{x\to 1^-}(x-1) = 0 = k'_g(1) \\[2pt]
+        \lim\limits_{x\to 1^+}\dfrac{k(x)-k(1)}{x-1}
+        &= \lim\limits_{x\to 1^+}\dfrac{\frac{3x-1}{x}-2}{x-1} \\
+        &= \lim\limits_{x\to 1^+}\dfrac{x-1}{x(x-1)} = 1 = k'_d(1)
+      \end{aligned}
+    \]
+    بما أنّ $k'_g(1)\neq k'_d(1)$ فإنّ $k$ غير قابلة للاشتقاق عند $1$، ويقبل $(C_k)$ عند النقطة $(1\,;\,2)$ نقطة زاوية بنصفي مماسين: أيسر معادلته $y=2$ ($x \leqslant 1$) وأيمن معادلته $y=x+1$ ($x \geqslant 1$). \pts{1.5}
+    \item على $]-\infty\,;\,1[$: $k'(x)=2x-2<0$، وعلى $]1\,;\,+\infty[$: $k'(x)=\dfrac{1}{x^2}>0$. إذن $k$ متناقصة تماماً على $]-\infty\,;\,1]$ ومتزايدة تماماً على $[1\,;\,+\infty[$. \pts{0.5}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4][اختيار من متعدد حول دالة تكعيبية]
+نعتبر الدالة $g$ المعرّفة على $\R$ بـ: \ $g(x)=2x^3+x-6$. اختر الإجابة الصحيحة الوحيدة مع التعليل:
+\begin{questions}
+  \item الدالة $g$ على $\R$ هي دالة:\\
+    أ) متناقصة تماماً \hfill ب) متزايدة تماماً \hfill ج) غير رتيبة
+  \item المعادلة $g(x)=0$ تقبل في $\R$ حلاً وحيداً $\alpha$ ينتمي إلى المجال:\\
+    أ) $]1{,}1\,;\,1{,}2[$ \hfill ب) $]1{,}3\,;\,1{,}4[$ \hfill ج) $]1{,}5\,;\,1{,}6[$
+  \item إشارة $g(x)$ على $\R$ هي:\\
+    أ) سالبة على $]-\infty\,;\,\alpha[$ وموجبة على $]\alpha\,;\,+\infty[$ \hfill ب) موجبة دوماً \hfill ج) موجبة على $]-\infty\,;\,\alpha[$ وسالبة على $]\alpha\,;\,+\infty[$
+  \item معادلة المماس لمنحنى $(C_g)$ عند النقطة ذات الفاصلة $x_0=1$ هي:\\
+    أ) $y=7x-3$ \hfill ب) $y=7x-10$ \hfill ج) $y=6x-9$
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item ب): $g'(x)=6x^2+1>0$ من أجل كل $x\in\R$، فهي متزايدة تماماً على $\R$. \pts{1}
+    \item ب): $g$ مستمرة ومتزايدة تماماً، و $g(1{,}3)=-0{,}306<0$ و $g(1{,}4)=0{,}888>0$، فالحل وحيد مع $\alpha\in]1{,}3\,;\,1{,}4[$. \pts{1}
+    \item أ): لأنّ $g$ متزايدة تماماً وتنعدم عند $\alpha$، فهي سالبة قبل $\alpha$ وموجبة بعده. \pts{1}
+    \item ب): $g(1)=-3$ و $g'(1)=7$، ومنه $y=7(x-1)-3=7x-10$. \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[8][دراسة دالة ناطقة ومقارب مائل وتطبيق بياني]
+لتكن $f$ الدالة العددية المعرّفة على $\R\setminus\{-1\}$ بـ: \ $f(x)=2x+3-\dfrac{8}{(x+1)^2}$، وليكن $(C_f)$ تمثيلها البياني في معلم متعامد ومتجانس $\repere$.
+\begin{questions}
+  \item احسب نهايات الدالة $f$ عند $-\infty$ وعند $+\infty$ وعند $-1$، ثم استنتج معادلة المستقيم المقارب العمودي.
+  \item
+    \begin{harfs}
+      \item بيّن أنّه من أجل كل $x\in\R\setminus\{-1\}$: \ $f'(x)=\dfrac{2(x+3)(x^2+3)}{(x+1)^3}$.
+      \item استنتج اتجاه تغيّر الدالة $f$ وشكّل جدول تغيّراتها.
+    \end{harfs}
+  \item بيّن أنّ المستقيم $(\Delta):\ y=2x+3$ مقارب مائل لـ $(C_f)$ بجوار $\pm\infty$، ثم حدّد الوضعية النسبية لـ $(C_f)$ بالنسبة إلى $(\Delta)$.
+  \item اكتب معادلة المماس $(T)$ للمنحنى $(C_f)$ عند النقطة ذات الفاصلة $x_0=1$.
+  \item أنشئ $(\Delta)$ و $(T)$ و $(C_f)$ في المعلم $\repere$، ثم استنتج إنشاء منحنى الدالة $h$ المعرّفة على $\R$ بـ: \ $h(x)=f(|x|)$.
+  \item ناقش بيانياً حسب قيم الوسيط الحقيقي $m$ عدد حلول المعادلة: \ $f(x)=2x+m$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item $\lim\limits_{x\to -\infty}f(x)=-\infty$، $\lim\limits_{x\to +\infty}f(x)=+\infty$، و $\lim\limits_{x\to -1}f(x)=-\infty$ لأنّ $(x+1)^2\to 0^+$.\\
+    ومنه المستقيم ذو المعادلة $x=-1$ مقارب عمودي لـ $(C_f)$. \pts{1.25}
+    \item
+      \begin{harfs}
+        \item من أجل كل $x\neq -1$:
+        \[
+          \begin{aligned}
+            f'(x) &= 2 + \dfrac{16}{(x+1)^3} = \dfrac{2\big[(x+1)^3+8\big]}{(x+1)^3} \\
+            &= \dfrac{2(x+3)\big[(x+1)^2-2(x+1)+4\big]}{(x+1)^3} \\
+            &= \dfrac{2(x+3)(x^2+3)}{(x+1)^3}
+          \end{aligned}
+        \]
+        \pts{1.25}
+        \item بما أنّ $x^2+3>0$ دوماً، فإنّ إشارة $f'(x)$ من إشارة $\dfrac{x+3}{x+1}$: موجبة على $]-\infty\,;\,-3[\cup]-1\,;\,+\infty[$ وسالبة على $]-3\,;\,-1[$. $f(-3)=-5$.
+        \begin{figltr}
+        \begin{tikzpicture}[scale=0.76,font=\scriptsize]
+          \tkzTabInit[lgt=1.1,espcl=1.45]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.5}{$-\infty$,$-3$,$-1$,$+\infty$}
+          \tkzTabLine{,+,z,-,d,+,}
+          \tkzTabVar{-/$-\infty$,+/$-5$,-D-/$-\infty$/$-\infty$,+/$+\infty$}
+        \end{tikzpicture}
+        \end{figltr}
+        \pts{1.25}
+      \end{harfs}
+    \item $\lim\limits_{x\to\pm\infty}[f(x)-(2x+3)]=\lim\limits_{x\to\pm\infty}\dfrac{-8}{(x+1)^2}=0$، فالمستقيم $(\Delta):\ y=2x+3$ مقارب مائل. وبما أنّ $\dfrac{-8}{(x+1)^2}<0$ لكل $x\neq -1$ فإنّ $(C_f)$ يقع دوماً تحت $(\Delta)$. \pts{1.25}
+    \item $f(1)=3$ و $f'(1)=\dfrac{2(4)(4)}{8}=4$، ومنه $(T):\ y=4(x-1)+3=4x-1$. \pts{0.75}
+    \item الدالة $h$ زوجية وتنطبق على $f$ في $[0\,;\,+\infty[$، فـ $(C_h)$ يتكون من جزء $(C_f)$ على $[0\,;\,+\infty[$ ونظيره بالنسبة لمحور التراتيب $(Oy)$ على $]-\infty\,;\,0]$.
+    \begin{figltr}
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=8.8cm, height=5.0cm,
+        axis lines=middle,
+        axis line style={->, thick},
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-4.5, xmax=2.5, ymin=-9.5, ymax=6.2,
+        xtick={-4,-3,-2,-1,0,1,2}, ytick={-8,-6,-4,-2,0,2,4,6},
+        grid=both, grid style={gray!22, thin},
+        tick label style={font=\scriptsize}
+      ]
+        \addplot[bxaccent, thick, dashed, domain=-4.5:1.6, samples=2] {2*x+3};
+        \node[bxaccent, below right, font=\scriptsize] at (axis cs:-2.4,-1.8) {$(\Delta)$};
+        \draw[bxmain!65, thick, dashed] (axis cs:-1,-9.5) -- (axis cs:-1,6.2);
+        \addplot[darkgray, thick, dotted, domain=-1.5:1.8, samples=2] {4*x-1};
+        \node[darkgray, right, font=\scriptsize] at (axis cs:1.5,5.0) {$(T)$};
+        \addplot[bxmain, very thick, domain=-4.5:-1.95, samples=70] {2*x+3-8/(x+1)^2};
+        \addplot[bxmain, very thick, domain=-0.2:1.95, samples=70] {2*x+3-8/(x+1)^2};
+        \addplot[bxpts, thick, densely dashdotted, domain=-1.95:0, samples=50] {-2*x+3-8/(-x+1)^2};
+        \node[bxmain, left, font=\scriptsize] at (axis cs:-3.4,-4.2) {$(C_f)$};
+        \node[bxpts, left, font=\scriptsize] at (axis cs:-1.2,0.8) {$(C_h)$};
+        \filldraw[bxmain] (axis cs:-3,-5) circle (1.6pt);
+        \filldraw[bxaccent] (axis cs:1,3) circle (1.6pt);
+      \end{axis}
+    \end{tikzpicture}
+    \end{figltr}
+    \pts{1.5}
+    \item حلول المعادلة $f(x)=2x+m$ هي فواصل نقط تقاطع $(C_f)$ مع المستقيم $(\Delta_m):\ y=2x+m$ الموازي لـ $(\Delta)$: إذا كان $m \geqslant 3$ لا توجد حلول؛ إذا كان $m < 3$ توجد حلّان متمايزان. \pts{0.75}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

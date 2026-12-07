@@ -1,0 +1,294 @@
+% =====================================================================
+% مكتبة البيان للمواضيع — أرشيف الشهادات
+% بكالوريا 2021، شعبة رياضيات: نص الموضوع الرسمي (الديوان الوطني للامتحانات والمسابقات)
+% مرقوناً بـ LaTeX، مع حل مفصّل وسلّم تنقيط من إعداد البيان (ليس التصحيح الرسمي).
+% صرّف بـ XeLaTeX. الحل: صرّف corrige.tex
+% =====================================================================
+\documentclass[bac]{bayan-exam}
+
+\session{2021}
+\niveau{رياضيات}
+\duree{04 سا و30 د}
+\titre{اختبار في مادة: الرياضيات}
+
+% ترويسة الموضوع الرسمي (بدل ترويسة «البكالوريا التجريبية» في الصنف)
+\makeatletter
+\def\bx@entete@bac{%
+  {\centering\large\bfseries\bx@republique\par\bx@ministere\par الديوان الوطني للامتحانات والمسابقات\par}\vspace{3pt}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries امتحان بكالوريا التعليم الثانوي}{\bfseries الدورة: \bx@session}
+  \bx@bacline{\bfseries الشعبة: \bx@niveau}{}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries\bx@titre}{\bfseries\bx@lblduree: \bx@duree}
+  \hrule height 1.2pt\vspace{3pt}
+  {\centering\small نص الموضوع الرسمي مرقوناً%
+    \ifbx@sol\ — \textbf{الحل وسلّم التنقيط من إعداد منصة البيان، وليسا التصحيح الرسمي}\fi\par}
+  \vspace{4pt}
+  {\centering\bfseries على المترشح أن يختار أحد الموضوعين الآتيين:\par}\vspace{4pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\bx@titre\ / الشعبة: \bx@niveau\ / بكالوريا \bx@session\fi}
+\makeatother
+
+\begin{document}
+\entete
+
+%% =================================================================== الموضوع الأول
+\sujetbac{الأول}
+
+\begin{exercice}[4]
+المتتالية العددية $(u_n)$ معرّفة بـ: $u_0=-\dfrac32$ ومن أجل كل عدد طبيعي $n$: $u_{n+1}=\dfrac{11u_n+4}{-4u_n+1}$.
+\begin{questions}
+  \item أ) تحقّق أنه من أجل كل عدد طبيعي $n$: $u_{n+1}=-\dfrac{11}4+\dfrac{27}{4\left(-4u_n+1\right)}$.\par
+        ب) برهن بالتراجع أنه من أجل كل عدد طبيعي $n$: $-2<u_n<-1$.\par
+        جـ) بيّن أن المتتالية $(u_n)$ متناقصة تماماً ثم استنتج أنها متقاربة.
+  \item المتتالية العددية $(v_n)$ معرّفة من أجل كل عدد طبيعي $n$ بـ: $v_n=\dfrac{2u_n+1}{u_n+2}$.\par
+        أ) بيّن أن المتتالية $(v_n)$ هندسية أساسها $3$ ثم احسب حدّها الأول.\par
+        ب) اكتب $v_n$ بدلالة $n$ ثم استنتج أنه من أجل كل عدد طبيعي $n$: $u_n=\dfrac3{2+4\times3^n}-2$.\par
+        جـ) احسب $\lim\limits_{n\to+\infty}u_n$.
+  \item أ) تحقّق أنه من أجل كل عدد طبيعي $n$: $\dfrac3{u_n+2}-2=-v_n$.\par
+        ب) نضع من أجل كل عدد طبيعي $n$: $S_n=\ln\left(\dfrac3{u_0+2}-2\right)+\ln\left(\dfrac3{u_1+2}-2\right)+\dots+\ln\left(\dfrac3{u_n+2}-2\right)$. احسب $S_n$ بدلالة $n$.
+\end{questions}
+\begin{solution}
+  $-\dfrac{11}4+\dfrac{27}{4(1-4u_n)}=\dfrac{-11+44u_n+27}{4(1-4u_n)}=\dfrac{11u_n+4}{1-4u_n}=u_{n+1}$ \pts{0.5}
+  $\varphi(x)=-\frac{11}4+\frac{27}{4(1-4x)}$ متزايدة ($\varphi'(x)=\frac{27}{(1-4x)^2}>0$)، $u_0=-1{,}5$ ؛
+  إذا كان $-2<u_n<-1$ فإن $\varphi(-2)<u_{n+1}<\varphi(-1)$ أي $-2<u_{n+1}<-1{,}4<-1$. \pts{0.5}
+  $u_{n+1}-u_n=\dfrac{4u_n^2+10u_n+4}{1-4u_n}=\dfrac{2\left(2u_n+1\right)\left(u_n+2\right)}{1-4u_n}<0$: متناقصة تماماً ومحدودة من الأسفل بـ $-2$ فهي متقاربة. \pts{0.5}
+  $2u_{n+1}+1=\dfrac{9\left(2u_n+1\right)}{1-4u_n}$ و $u_{n+1}+2=\dfrac{3\left(u_n+2\right)}{1-4u_n}$ ومنه $v_{n+1}=3v_n$ ، و $v_0=\dfrac{-2}{1/2}=-4$. \pts{0.75}
+  $v_n=-4\times3^n$ ؛ $v_n\left(u_n+2\right)=2u_n+1$ يعطي $u_n=\dfrac{1-2v_n}{v_n-2}=-\dfrac{1+8\times3^n}{2+4\times3^n}=\dfrac3{2+4\times3^n}-2$ \pts{0.75}
+  $\lim u_n=-2$ \pts{0.25}
+  $\dfrac3{u_n+2}-2=\dfrac{-2u_n-1}{u_n+2}=-v_n$ \pts{0.25}
+  $S_n=\sum_{k=0}^{n}\ln\left(4\times3^k\right)=(n+1)\ln4+\dfrac{n(n+1)}2\ln3$ \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+كيس به $12$ كرية متماثلة لا نفرّق بينها باللمس. كلّ من الكريات الاثنتي عشرة تحمل رقماً من بين الأعداد التالية: $1$ ، $2$ ، $3$ ، $4$. نسحب عشوائياً كرية واحدة من الكيس.
+نرمز بـ $p_i$ إلى احتمال سحب كرية رقمها $i$ ، حيث: $p_1=\dfrac13$ ، $p_2=\dfrac16$ ، $p_3=\dfrac14$ و $p_4=\dfrac14$.
+\begin{questions}
+  \item وزّع الكريات الاثنتي عشرة حسب الأرقام $1$ ، $2$ ، $3$ ، $4$.
+  \item احسب احتمال كلّ من الحوادث $A$ ، $B$ و $C$ الآتية:\par
+        $A$: «سحب كرية تحمل رقماً فردياً» ، \ $B$: «سحب كرية تحمل رقماً من أرقام نظام التعداد ذي الأساس $4$» ، \ $C$: «سحب كرية رقمها حلّ للمعادلة: $x^2=2^x$».
+  \item المتغير العشوائي $X$ يرفق بكل سحب لكرية الرقم الذي تحمله.
+        عيّن مجموعة قيم المتغير العشوائي $X$ ثم احسب $E(X)$ أمله الرياضياتي.
+\end{questions}
+\begin{solution}
+  $12p_1=4$ ، $12p_2=2$ ، $12p_3=3$ ، $12p_4=3$: أربع كريات رقمها $1$ ، كريتان رقمهما $2$ ، ثلاث رقمها $3$ وثلاث رقمها $4$. \pts{1}
+  $P(A)=p_1+p_3=\dfrac7{12}$ \pts{0.75}
+  أرقام النظام ذي الأساس $4$: $0,1,2,3$ ، ومنه $P(B)=p_1+p_2+p_3=\dfrac34$ \pts{0.75}
+  $2^2=2^2$ و $4^2=2^4$ ، بينما $1\neq2$ و $9\neq8$: $P(C)=p_2+p_4=\dfrac5{12}$ \pts{0.75}
+  $X(\Omega)=\{1;2;3;4\}$ وقانونه $p_1,p_2,p_3,p_4$ ؛ $E(X)=\dfrac13+\dfrac26+\dfrac34+1=\dfrac{29}{12}$ \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5]
+\begin{questions}
+  \item نعتبر المعادلة ذات المجهول $(x;y)$: \ $42x-y=38\ \dots(E)$ ، حيث $x$ و $y$ عددان صحيحان.\par
+        حلّ المعادلة $(E)$ علماً أن الثنائية $(1;4)$ حلّ لها.
+  \item $a$ ، $b$ و $c$ أعداد طبيعية حيث $a$ غير معدوم.\par
+        العدد الطبيعي $N$ يُكتب $\overline{ab0cb}$ في نظام تعداد أساسه $5$ و يُكتب $\overline{a7c5}$ في نظام تعداد أساسه $8$.\par
+        أ) بيّن أن الأعداد $a$ ، $b$ و $c$ تُحقّق: $113a=3(c-42b+151)$ ثم استنتج أن: $a=3$.\par
+        ب) جِد العددين الطبيعيين $b$ و $c$ ثم اكتب العدد $N$ في النظام العشري.
+  \item أ) ادرس تبعاً لقيم العدد الطبيعي $n$ بواقي القسمة الإقليدية للعدد $5^n$ على $6$.\par
+        ب) بيّن أنه من أجل كل عدد طبيعي $n$: $2021^{2n}+1441^n+4$ مضاعف للعدد $6$.\par
+        جـ) نضع: $A_n=2021^{2n}+1441^n+2\times1442^n$. جِد قيم العدد الطبيعي $n$ التي من أجلها يكون: $A_n\equiv0\,[6]$.
+\end{questions}
+\begin{solution}
+  $42(x-1)=y-4$ ، ومنه الحلول $(x;y)=(1+k\,;\,4+42k)$ مع $k\in\Z$. \pts{0.75}
+  $N=625a+125b+5c+b=625a+126b+5c$ و $N=512a+448+8c+5=512a+8c+453$ ؛
+  بالمساواة: $113a=3c-126b+453=3(c-42b+151)$ \pts{1}
+  $3\mid113a$ و $\PGCD(113;3)=1$ فإن $3\mid a$ ، ومع $0<a\le4$ (رقم في الأساس $5$): $a=3$. \pts{0.5}
+  $113=c-42b+151$ أي $42b-c=38$: $(b;c)$ حلّ لـ $(E)$ ، $b=1+k$ و $c=4+42k$ مع $b,c\le4$ ومنه $k=0$: $b=1$ ، $c=4$ و $N=2021$. \pts{0.75}
+  $5\equiv-1\,[6]$: $5^n\equiv1$ إذا كان $n$ زوجياً و $5^n\equiv5$ إذا كان فردياً. \pts{0.5}
+  $2021\equiv5$ و $1441\equiv1\,[6]$: $2021^{2n}+1441^n+4\equiv1+1+4=6\equiv0\,[6]$ \pts{0.5}
+  $1442\equiv2\,[6]$ ، و $2^n\equiv2$ ($n$ فردي) ، $2^n\equiv4$ ($n$ زوجي غير معدوم) ، $2^0=1$:
+  $A_n\equiv2+2\times2^n$ ؛ يكون $A_n\equiv0\,[6]$ إذا وفقط إذا كان $n$ فردياً: $n=2k+1$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+\textbf{I)} الدالة العددية $g$ معرّفة على $\R$ بـ: $g(x)=\left(x^2-3\right)\e^x+3$.
+\begin{questions}
+  \item ادرس تغيّرات الدالة $g$ ثم شكّل جدول تغيّراتها.
+  \item أ) بيّن أن المعادلة $g(x)=0$ تقبل حلاً وحيداً $\alpha$ يُحقّق: $1{,}53<\alpha<1{,}54$.\par
+        ب) احسب $g(0)$ ثم استنتج حسب قيم العدد الحقيقي $x$ إشارة $g(x)$.
+\end{questions}
+\textbf{II)} الدالة العددية $f$ معرّفة على $\R$ بـ: $f(x)=3x+1+\left(x^2-2x-1\right)\e^x$ و $(C)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد والمتجانس $\repere$.
+\begin{questions}[resume]
+  \item احسب $\lim\limits_{x\to+\infty}f(x)$ و $\lim\limits_{x\to-\infty}f(x)$.
+  \item أ) بيّن أنه من أجل كل عدد حقيقي $x$: $f'(x)=g(x)$.\par
+        ب) استنتج أن $f$ متزايدة تماماً على كلّ من $]-\infty;0]$ و $[\alpha;+\infty[$ ومتناقصة تماماً على $[0;\alpha]$.\par
+        جـ) شكّل جدول تغيّرات الدالة $f$.
+  \item أ) بيّن أن المستقيم $(\Delta)$ ذا المعادلة $y=3x+1$ مقارب مائل لـ $(C)$ عند $-\infty$.\par
+        ب) ادرس وضعية $(C)$ بالنسبة إلى $(\Delta)$.\par
+        جـ) بيّن أن $(C)$ يقطع حامل محور الفواصل في نقطة وحيدة فاصلتها $\beta$ تُحقّق: $2{,}03<\beta<2{,}04$.\par
+        د) بيّن أن $(C)$ يقبل مماسين $(T)$ و $(T')$ موازيين لـ $(\Delta)$ (لا يُطلب كتابة معادلة لـ $(T)$ و $(T')$).
+  \item ارسم $(\Delta)$ ، $(T)$ ، $(T')$ و $(C)$ على $\left]-\infty;1+\sqrt2\right]$.
+        (نأخذ: $\alpha\simeq1{,}53$ ، $f(\alpha)\simeq-2{,}3$ ، $f\left(\sqrt3\right)\simeq-2{,}1$ و $f\left(-\sqrt3\right)\simeq-3{,}2$)
+  \item الدالة العددية $h$ معرّفة على المجال $]0;+\infty[$ بـ: $h(x)=f\left[\ln(x)\right]$. \
+        أ) احسب $\lim\limits_{x\to+\infty}h(x)$ و $\lim\limits_{\substack{x\to0\\x>0}}h(x)$.\par
+        ب) ادرس اتجاه تغيّر الدالة $h$ ثم شكّل جدول تغيّراتها.
+\end{questions}
+\begin{solution}
+  $g'(x)=\left(x^2+2x-3\right)\e^x=(x+3)(x-1)\e^x$: $g$ متزايدة على $]-\infty;-3]$ و $[1;+\infty[$ ، متناقصة على $[-3;1]$ ؛
+  $g(-3)=6\e^{-3}+3\approx3{,}30$ ، $g(1)=3-2\e\approx-2{,}44$ ، $\lim\limits_{-\infty}g=3$ ، $\lim\limits_{+\infty}g=+\infty$. \pts{0.75}
+  على $[1;+\infty[$: $g$ مستمرة ومتزايدة تماماً، $g(1{,}53)\approx-0{,}04<0$ و $g(1{,}54)\approx0{,}07>0$: حل وحيد $\alpha$. \pts{0.5}
+  $g(0)=0$ ؛ و $g>0$ على $]-\infty;0[\,\cup\,]\alpha;+\infty[$ ، $g<0$ على $]0;\alpha[$. \pts{0.5}
+  $\lim\limits_{+\infty}f=+\infty$ ؛ $\lim\limits_{-\infty}\left(x^2-2x-1\right)\e^x=0$ فـ $\lim\limits_{-\infty}f=-\infty$. \pts{0.5}
+  $f'(x)=3+\left(2x-2+x^2-2x-1\right)\e^x=3+\left(x^2-3\right)\e^x=g(x)$ \pts{0.5}
+  إشارة $f'$ هي إشارة $g$ ؛ $f(0)=0$ و $f(\alpha)\approx-2{,}3$. \pts{0.5}
+  $f(x)-(3x+1)=\left(x^2-2x-1\right)\e^x\xrightarrow[x\to-\infty]{}0$ \pts{0.25}
+  جذرا $x^2-2x-1$: $1\pm\sqrt2$ ؛ $(C)$ فوق $(\Delta)$ على $\left]-\infty;1-\sqrt2\right[$ و $\left]1+\sqrt2;+\infty\right[$ ، وتحته بينهما. \pts{0.5}
+  $f(0)=0$ قيمة حدية عظمى ($(C)$ يمسّ محور الفواصل في $O$). على $[\alpha;+\infty[$: $f(2{,}03)\approx-0{,}06$ و $f(2{,}04)\approx0{,}06$ ، وعلى $]-\infty;\alpha]$ لا ينعدم إلا عند $0$ دون تغيير إشارة. \pts{0.5}
+  $f'(x)=3\iff\left(x^2-3\right)\e^x=0\iff x=\pm\sqrt3$. \pts{0.5}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.42]
+    \bxrepere{-5}{3}{-6}{4}
+    \draw[thick,dashed,bxaccent,domain=-3:1] plot (\x,3*\x+1) node[right,font=\scriptsize]{$(\Delta)$};
+    \draw[bx curve,domain=-5:2.35,samples=150] plot (\x,{max(-6,3*\x+1+(\x*\x-2*\x-1)*exp(\x))});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1}
+  $\lim\limits_{+\infty}h=\lim\limits_{t\to+\infty}f(t)=+\infty$ و $\lim\limits_{0^+}h=\lim\limits_{t\to-\infty}f(t)=-\infty$. \pts{0.25}
+  $h'(x)=\dfrac{g(\ln x)}x$: $h$ متزايدة على $]0;1]$ و $\left[\e^\alpha;+\infty\right[$ ، متناقصة على $\left[1;\e^\alpha\right]$ ؛ $h(1)=0$ و $h\left(\e^\alpha\right)=f(\alpha)$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\finsujetbac{الأول}
+
+%% =================================================================== الموضوع الثاني
+\sujetbac{الثاني}
+
+\begin{exercice}[4]
+المتتالية العددية $(u_n)$ معرّفة بـ: $u_0=1$ و من أجل كل عدد طبيعي $n$: $u_{n+1}=\sqrt{2+\dfrac12u_n^2}$.
+\begin{questions}
+  \item أ) برهن بالتراجع أنه من أجل كل عدد طبيعي $n$: $0<u_n<2$.\par
+        ب) بيّن أن المتتالية $(u_n)$ متزايدة تماماً ثم استنتج أنها متقاربة.
+  \item المتتالية العددية $(v_n)$ معرّفة على $\N$ بـ: $v_n=u_n^2-4$.\par
+        أ) بيّن أن المتتالية $(v_n)$ هندسية أساسها $\dfrac12$ يُطلب حساب حدّها الأول.\par
+        ب) اكتب عبارة $v_n$ بدلالة $n$ ثم استنتج أنه من أجل كل عدد طبيعي $n$: $u_n=\sqrt{4-3\left(\frac12\right)^n}$.\par
+        جـ) احسب $\lim\limits_{n\to+\infty}u_n$.
+  \item نضع من أجل كل عدد طبيعي $n$: $S_n=u_0^2+u_1^2+\dots+u_n^2$.\par
+        أ) بيّن أنه من أجل كل عدد طبيعي $n$: $S_n=\dfrac{n\times2^{n+2}+3}{2^n}-2$.\par
+        ب) بيّن أنه من أجل كل عدد طبيعي $n$: $\PGCD\left(2^n;3+n\times2^{n+2}\right)=\PGCD\left(2^n;3\right)$.\par
+        جـ) استنتج أن: $\PGCD\left(2^n;3+n\times2^{n+2}\right)=1$.\par
+        د) جِد قيمة العدد الطبيعي $n$ التي من أجلها يكون: $S_n=\dfrac{83}8$.
+\end{questions}
+\begin{solution}
+  $u_0=1$ ؛ إذا كان $0<u_n<2$ فإن $2<2+\frac12u_n^2<4$ ومنه $\sqrt2<u_{n+1}<2$. \pts{0.5}
+  $u_{n+1}^2-u_n^2=\dfrac{4-u_n^2}2>0$ و $u_n>0$: متزايدة تماماً، ومحدودة من الأعلى بـ $2$ فهي متقاربة. \pts{0.5}
+  $v_{n+1}=2+\frac12u_n^2-4=\frac12\left(u_n^2-4\right)=\frac12v_n$ ، و $v_0=-3$. \pts{0.5}
+  $v_n=-3\left(\frac12\right)^n$ و $u_n^2=4+v_n$ مع $u_n>0$: $u_n=\sqrt{4-3\left(\frac12\right)^n}$ \pts{0.5}
+  $\lim u_n=\sqrt4=2$ \pts{0.25}
+  $S_n=4(n+1)+\sum v_k=4(n+1)-6\left[1-\left(\frac12\right)^{n+1}\right]=4n-2+\dfrac3{2^n}=\dfrac{n\times2^{n+2}+3}{2^n}-2$ \pts{0.5}
+  $3+n\times2^{n+2}=4n\times2^n+3$ ، فكل قاسم مشترك لـ $2^n$ و $3+n2^{n+2}$ يقسم $3$ والعكس. \pts{0.5}
+  قواسم $2^n$ قوى لـ $2$ ، و $\PGCD\left(2^n;3\right)=1$. \pts{0.25}
+  $S_n=\dfrac{83}8$ يكافئ $\dfrac{n2^{n+2}+3}{2^n}=\dfrac{99}8$ ؛ الكسران غير قابلين للاختزال فإن $2^n=8$ أي $n=3$ ، وتحقّق: $3\times32+3=99$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+يُراد عشوائياً تشكيل لجنة تضمّ رئيساً ونائباً له من بين ثلاثة رجال $H_1$ ، $H_2$ ، $H_3$ و أربع نساء $F_1$ ، $F_2$ ، $F_3$ ، $F_4$.
+\begin{questions}
+  \item بيّن أن عدد اللجان التي يمكن تشكيلها هو $42$.
+  \item نعتبر الحوادث الآتية: $A$: «اللجنة من نفس الجنس» ، $B$: «اللجنة من جنسين مختلفين» ، $C$: «$H_1$ هو الرئيس» ، $E$: «اللجنة لا تضم كلاً من $H_1$ و $F_1$».\par
+        أ) احسب $P(A)$ احتمال الحدث $A$ ثم استنتج $P(B)$.\par
+        ب) احسب $P(C)$ و $P(E)$.
+  \item المتغير العشوائي $X$ يرفق بكل لجنة عدد الرجال فيها.\par
+        عيّن قانون احتمال $X$ ثم احسب $E(X)$ أمله الرياضياتي.
+\end{questions}
+\begin{solution}
+  اختيار مرتّب لشخصين من $7$: $A_7^2=7\times6=42$. \pts{0.5}
+  $P(A)=\dfrac{3\times2+4\times3}{42}=\dfrac{18}{42}=\dfrac37$ و $P(B)=1-P(A)=\dfrac47$ \pts{1}
+  $P(C)=\dfrac{6}{42}=\dfrac17$ ؛ $E$: الشخصان من بين $5$: $P(E)=\dfrac{5\times4}{42}=\dfrac{10}{21}$ \pts{1}
+  $P(X=0)=\dfrac{12}{42}=\dfrac27$ ، $P(X=1)=\dfrac{24}{42}=\dfrac47$ ، $P(X=2)=\dfrac6{42}=\dfrac17$ \pts{1}
+  $E(X)=\dfrac47+\dfrac27=\dfrac67$ \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5]
+\begin{questions}
+  \item نعتبر المعادلة ذات المجهول $(x;y)$: \ $7x-6y=1\ \dots(E)$ ، حيث $x$ و $y$ عددان صحيحان.\par
+        أ) حلّ المعادلة $(E)$ علماً أن الثنائية $(1;1)$ حلّ لها.\par
+        ب) تحقّق أنه إذا كانت الثنائية $(x;y)$ حلاً للمعادلة $(E)$ فإن $xy$ عدد طبيعي غير معدوم.
+  \item أ) ادرس تبعاً لقيم العدد الطبيعي $n$ بواقي القسمة الإقليدية للعدد $4^n$ على $7$.\par
+        ب) بيّن أن العدد $4\times2019^{2021}+2022^{2022}$ يقبل القسمة على $7$.
+  \item برهن بالتراجع أنه من أجل كل عدد طبيعي غير معدوم $n$: $4^n\equiv4\,[6]$.
+  \item نفرض أن الثنائية $(a;b)$ حلّ للمعادلة $(E)$.\par
+        $A$ عدد طبيعي يُكتب في نظام التعداد ذي الأساس $4$ على الشكل: $\overline{333\cdots330}$ (عدد أرقامه $a\times b$).\par
+        أ) بيّن أن: $A=4^{ab}-4$.\par
+        ب) تحقّق أن: $A\equiv0\,[6]$ ثم عيّن كل الثنائيات $(a;b)$ التي من أجلها يكون $A$ قابلاً للقسمة على $42$.
+\end{questions}
+\begin{solution}
+  $7(x-1)=6(y-1)$ و $\PGCD(7;6)=1$ ، ومنه $(x;y)=(1+6k\,;\,1+7k)$ ، $k\in\Z$. \pts{0.75}
+  $x$ و $y$ من نفس الإشارة (موجبان إذا كان $k\ge0$ وسالبان إذا كان $k\le-1$) ولا ينعدمان: $xy\in\N^*$. \pts{0.5}
+  $4^1\equiv4$ ، $4^2\equiv2$ ، $4^3\equiv1\,[7]$: البواقي $1,4,2$ حسب $n\equiv0,1,2\,[3]$. \pts{0.5}
+  $2019\equiv3$ و $2022\equiv-1\,[7]$ ؛ $3^6\equiv1$ و $2021=6\times336+5$: $3^{2021}\equiv3^5\equiv5$ ؛
+  $4\times5+1=21\equiv0\,[7]$ \pts{0.75}
+  $4^1\equiv4\,[6]$ ؛ إذا كان $4^n\equiv4$ فإن $4^{n+1}\equiv16\equiv4\,[6]$. \pts{0.5}
+  $A=3\left(4^1+4^2+\dots+4^{ab-1}\right)=3\times\dfrac{4\left(4^{ab-1}-1\right)}3=4^{ab}-4$ \pts{0.75}
+  $ab\ge1$ فإن $4^{ab}\equiv4\,[6]$ و $A\equiv0\,[6]$ ؛ $42=6\times7$ مع $\PGCD(6;7)=1$: يلزم $4^{ab}\equiv4\,[7]$ أي $ab\equiv1\,[3]$ ؛
+  $ab=(1+6k)(1+7k)\equiv1+k\,[3]$ ، ومنه $k=3m$: $(a;b)=(1+18m\,;\,1+21m)$ ، $m\in\Z$. \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+\cotecote{0.6}{%
+\textbf{I)} المستوي منسوب إلى معلم متعامد متجانس. في الشكل المقابل $(C)$ و $(\Gamma)$ هما على الترتيب التمثيلان البيانيان للدالتين العدديتين المعرّفتين على المجال $]-1;+\infty[$ بـ: $x\mapsto1+x^2$ و $x\mapsto2x(1+x)\ln(1+x)$.
+$(C)$ و $(\Gamma)$ يتقاطعان في نقطة وحيدة فاصلتها $\alpha$ تُحقّق: $0{,}78<\alpha<0{,}79$.\par
+الدالة العددية $g$ معرّفة على المجال $]-1;+\infty[$ بـ: $g(x)=1+x^2-2x(1+x)\ln(1+x)$.}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=1]
+  \draw[gray!25,step=0.25] (-1,-0.25) grid (2,3.5);
+  \draw[->] (-1.1,0)--(2.2,0) node[right,font=\scriptsize]{$x$}; \draw[->] (0,-0.3)--(0,3.6);
+  \foreach \t in {-1,1,2} \node[below,font=\tiny] at (\t,0){$\t$};
+  \foreach \t in {1,2,3} \node[left,font=\tiny] at (0,\t){$\t$};
+  \draw[very thick,bxmain,domain=-1:1.58] plot (\x,{1+\x*\x}) node[above,font=\scriptsize]{$(C)$};
+  \draw[very thick,bxaccent,domain=-0.99:1.12,samples=100] plot (\x,{2*\x*(1+\x)*ln(1+\x)}) node[right,font=\scriptsize]{$(\Gamma)$};
+  \draw[dashed] (0.785,0)--(0.785,1.616) (0,1.616)--(0.785,1.616); \node[below,font=\scriptsize] at (0.785,0){$\alpha$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{questions}
+  \item بقراءة بيانية، حدّد حسب قيم $x$ من المجال $]-1;+\infty[$ وضعية $(C)$ بالنسبة إلى $(\Gamma)$.
+  \item استنتج حسب قيم $x$ من المجال $]-1;+\infty[$ إشارة $g(x)$.
+\end{questions}
+\textbf{II)} الدالة العددية $f$ معرّفة على المجال $]-1;+\infty[$ بـ: $f(x)=\dfrac{\ln(1+x)}{1+x^2}$ و $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد المتجانس $\repere$ (الوحدة: $2\,\mathrm{cm}$).
+\begin{questions}[resume]
+  \item أ) احسب $\lim\limits_{\substack{x\to-1\\x>-1}}f(x)$ و بيّن أن: $\lim\limits_{x\to+\infty}f(x)=0$.\par
+        ب) فسّر النهايتين هندسياً.
+  \item أ) بيّن أنه من أجل كل $x$ من المجال $]-1;+\infty[$: $f'(x)=\dfrac{g(x)}{(x+1)\left(1+x^2\right)^2}$.\par
+        ب) استنتج اتجاه تغيّر الدالة $f$ ثم شكّل جدول تغيّراتها.\par
+        جـ) بيّن أن: $f(\alpha)=\dfrac1{2\alpha(1+\alpha)}$ ثم استنتج حصراً لـ $f(\alpha)$.\par
+        د) اكتب معادلة لـ $(T)$ مماس المنحنى $(C_f)$ عند المبدأ $O$.
+  \item ارسم $(T)$ و $(C_f)$. \ (نأخذ: $f(\alpha)\simeq0{,}36$)
+  \item الدالة العددية $h$ معرّفة على $\R$ بـ: $h(x)=\dfrac{\ln\left(1+|x|\right)}{1+x^2}$ و $(C_h)$ تمثيلها البياني في المعلم السابق.\par
+        أ) بيّن أن الدالة $h$ زوجية.\par
+        ب) بيّن أن الدالة $h$ غير قابلة للاشتقاق عند الصفر ثم فسّر ذلك بيانياً.\par
+        جـ) اشرح كيفية رسم $(C_h)$ انطلاقاً من $(C_f)$ ثم ارسمه.
+\end{questions}
+\begin{solution}
+  $(C)$ فوق $(\Gamma)$ على $]-1;\alpha[$ ، وتحته على $]\alpha;+\infty[$ ، ويتقاطعان عند $\alpha$. \pts{0.5}
+  $g(x)>0$ على $]-1;\alpha[$ ، $g(\alpha)=0$ ، و $g(x)<0$ على $]\alpha;+\infty[$. \pts{0.5}
+  $\lim\limits_{-1^+}\ln(1+x)=-\infty$ و $1+x^2\to2$: $\lim f=-\infty$ ؛
+  $0\le f(x)=\dfrac{\ln(1+x)}{1+x}\times\dfrac{1+x}{1+x^2}$ لـ $x\ge0$ ، والعاملان يؤولان إلى $0$ و $0$: $\lim\limits_{+\infty}f=0$. \pts{0.75}
+  المستقيم $x=-1$ مقارب عمودي، ومحور الفواصل مقارب أفقي عند $+\infty$. \pts{0.5}
+  $f'(x)=\dfrac{\frac{1+x^2}{1+x}-2x\ln(1+x)}{\left(1+x^2\right)^2}=\dfrac{1+x^2-2x(1+x)\ln(1+x)}{(1+x)\left(1+x^2\right)^2}$ \pts{0.75}
+  $f$ متزايدة على $]-1;\alpha]$ ومتناقصة على $[\alpha;+\infty[$. \pts{0.75}
+  $g(\alpha)=0$ يعطي $\ln(1+\alpha)=\dfrac{1+\alpha^2}{2\alpha(1+\alpha)}$ ومنه $f(\alpha)=\dfrac1{2\alpha(1+\alpha)}$ ؛
+  $2{,}7768<2\alpha(1+\alpha)<2{,}8282$ أي $0{,}353<f(\alpha)<0{,}361$. \pts{0.75}
+  $f(0)=0$ و $f'(0)=g(0)=1$: $(T):\ y=x$ \pts{0.5}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=1.1]
+    \bxrepere{-1}{4}{-2}{1}
+    \draw[thick,dashed,bxaccent,domain=-1:1] plot (\x,\x) node[right,font=\scriptsize]{$(T)$};
+    \draw[bx curve,domain=-0.86:4,samples=150] plot (\x,{ln(1+\x)/(1+\x*\x)});
+    \draw[bx curve,densely dashed,thin,domain=-4:0,samples=80] plot (\x,{ln(1-\x)/(1+\x*\x)});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{0.75}
+  $h(-x)=h(x)$ و $\R$ متناظرة بالنسبة إلى $0$: $h$ زوجية. \pts{0.25}
+  من اليمين $\dfrac{h(x)-h(0)}x\to f'(0)=1$ ومن اليسار $\to-1$: نقطة زاوية عند $O$ بنصفي مماسين. \pts{0.5}
+  على $[0;+\infty[$ ، $(C_h)$ ينطبق على $(C_f)$ ، ثم نكمله بالتناظر بالنسبة إلى محور التراتيب (المنحنى المتقطع). \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\finsujetbac[]{الثاني}
+\end{document}

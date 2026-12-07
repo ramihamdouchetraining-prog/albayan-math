@@ -1,0 +1,90 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{3 رياضيات / تقني رياضي}
+\duree{ساعتان}
+\titre{الفرض الأول للفصل الثالث في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+%% ===================================================================
+\begin{exercice}[8]
+\cotecote{0.52}{%
+$f$ الدالة المعرّفة على $]0;+\infty[$ بـ: \ $f(x)=\dfrac{\ln x}{x}$، و $(C_f)$ تمثيلها البياني
+في معلم متعامد ومتجانس $\repere$ (الوحدة $2\,\mathrm{cm}$)، كما في الشكل المقابل.
+\begin{questions}
+  \item احسب $\lim\limits_{x\to0^+}f(x)$ و $\lim\limits_{x\to+\infty}f(x)$.
+  \item ادرس اتجاه تغيّر $f$ وشكّل جدول تغيّراتها.
+  \item بيّن أن الدالة $F:\ x\mapsto\dfrac12\left(\ln x\right)^2$ دالة أصلية لـ $f$ على $]0;+\infty[$.
+  \item احسب بـ $\mathrm{cm}^2$ مساحة الحيّز الملوّن المحدد بـ $(C_f)$ ومحور الفواصل والمستقيمين $x=1$ و $x=\e$.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[x=1.15cm,y=2.3cm,>=Stealth]
+  \fill[bxmain!25,domain=1:2.71828,samples=60] (1,0) -- plot (\x,{ln(\x)/\x}) -- (2.71828,0) -- cycle;
+  \draw[bx grid,xstep=1,ystep=0.5] (0,-1.2) grid (5.5,0.8);
+  \draw[bx axes] (-0.2,0)--(5.7,0) node[below left,font=\scriptsize]{$x$};
+  \draw[bx axes] (0,-1.25)--(0,0.95) node[below left,font=\scriptsize]{$y$};
+  \draw[bx curve,domain=0.53:5.5,samples=120] plot (\x,{ln(\x)/\x});
+  \draw[dashed] (2.71828,0)--(2.71828,0.3679);
+  \foreach \k in {1,...,5}\node[below,font=\tiny] at (\k,0){$\k$};
+  \node[below,font=\tiny] at (2.71828,-0.05){$\e$};
+  \node[left,font=\tiny] at (0,0.5){$0{,}5$};
+  \node[bxmain,font=\scriptsize] at (4.6,0.5){$(C_f)$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  $\lim\limits_{x\to0^+}\ln x=-\infty$ و $\lim\limits_{x\to0^+}\dfrac1x=+\infty$ ومنه $\lim\limits_{x\to0^+}f(x)=-\infty$ ؛ \ $\lim\limits_{x\to+\infty}\dfrac{\ln x}{x}=0$ \pts{1.5}\\
+  $f'(x)=\dfrac{\frac1x\cdot x-\ln x}{x^2}=\dfrac{1-\ln x}{x^2}$، إشارتها من إشارة $1-\ln x$. \pts{1}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.8]
+    \tkzTabInit[lgt=1.5,espcl=2.5]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.5}{$0$,$\e$,$+\infty$}
+    \tkzTabLine{d,+,z,-,}
+    \tkzTabVar{D-/$-\infty$,+/$\frac1\e$,-/$0$}
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1.5}\\
+  $F'(x)=\dfrac12\times2\ln x\times\dfrac1x=\dfrac{\ln x}{x}=f(x)$ \pts{1.5}\\
+  $f(x)\geqslant0$ على $[1;\e]$: \ $\mathcal A=\displaystyle\int_1^{\e}f(x)\dx=F(\e)-F(1)=\dfrac12-0=\dfrac12\ \mathrm{u.a}$ \pts{1.5}\\
+  $1\ \mathrm{u.a}=2\times2=4\ \mathrm{cm}^2$ ومنه $\mathcal A=2\ \mathrm{cm}^2$. \pts{1}
+\end{solution}
+\end{exercice}
+
+%% ===================================================================
+\begin{exercice}[6]
+باستعمال التكامل بالتجزئة:
+\begin{questions}
+  \item احسب التكامل $I=\displaystyle\int_0^1x\e^x\dx$.
+  \item احسب التكامل $J=\displaystyle\int_1^{\e}\ln x\dx$ ، ثم استنتج دالة أصلية للدالة $\ln$ على $]0;+\infty[$.
+\end{questions}
+\begin{solution}
+  نضع $u(x)=x$ و $v'(x)=\e^x$: \ $u'(x)=1$ و $v(x)=\e^x$. \pts{1}\\
+  $I=\left[x\e^x\right]_0^1-\displaystyle\int_0^1\e^x\dx=\e-\left[\e^x\right]_0^1=\e-(\e-1)=1$ \pts{2}\\
+  نضع $u(x)=\ln x$ و $v'(x)=1$: \ $u'(x)=\dfrac1x$ و $v(x)=x$. \pts{1}\\
+  $J=\left[x\ln x\right]_1^{\e}-\displaystyle\int_1^{\e}1\dx=\e-(\e-1)=1$ ؛ ومنه $x\mapsto x\ln x-x$ دالة أصلية لـ $\ln$. \pts{2}
+\end{solution}
+\end{exercice}
+
+%% ===================================================================
+\begin{exercice}[6]
+من أجل كل عدد طبيعي $n$، نضع: \quad $I_n=\displaystyle\int_0^1x^n\e^x\dx$.
+\begin{questions}
+  \item احسب $I_0$.
+  \item باستعمال التكامل بالتجزئة، بيّن أنه من أجل كل $n\in\N$: \ $I_{n+1}=\e-(n+1)I_n$. استنتج $I_1$ و $I_2$.
+  \item بيّن أنه من أجل كل $n\in\N$: \ $0\leqslant I_n\leqslant\dfrac{\e}{n+1}$، ثم استنتج $\lim\limits_{n\to+\infty}I_n$.
+\end{questions}
+\begin{solution}
+  $I_0=\left[\e^x\right]_0^1=\e-1$ \pts{1}\\
+  $u=x^{n+1}$ ، $v'=\e^x$: \ $I_{n+1}=\left[x^{n+1}\e^x\right]_0^1-(n+1)\displaystyle\int_0^1x^n\e^x\dx=\e-(n+1)I_n$ \pts{1.5}\\
+  $I_1=\e-I_0=1$ \ و \ $I_2=\e-2I_1=\e-2$ \pts{1}\\
+  على $[0;1]$: $0\leqslant x^n\e^x\leqslant\e\,x^n$، وبالمكاملة: $0\leqslant I_n\leqslant\e\displaystyle\int_0^1x^n\dx=\dfrac{\e}{n+1}$ \pts{1.5}\\
+  $\lim\limits_{n\to+\infty}\dfrac{\e}{n+1}=0$، وحسب مبرهنة الحصر: $\lim\limits_{n\to+\infty}I_n=0$ \pts{1}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

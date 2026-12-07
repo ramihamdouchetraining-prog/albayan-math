@@ -1,0 +1,104 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[cadre]{bayan-exam}
+\theme[7CB342]{1B5E20}
+
+\etablissement{..............................}
+\enseignant{أستاذ المادة}
+\anneescolaire{2027/2026}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعتان}
+\titre{اختبار الفصل الأول في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\partie{الجزء الأول (12 نقطة)}
+
+\begin{exercice}[3][القاسم المشترك الأكبر]
+\begin{questions}
+  \item احسب $\PGCD(2442\,;\,1554)$.
+  \item اختزل الكسر $\dfrac{1554}{2442}$ إلى كسر غير قابل للاختزال.
+\end{questions}
+\begin{solution}
+  $2442=1\times1554+888$ ، $1554=1\times888+666$ ، $888=1\times666+222$ ، $666=3\times222+0$ \pts{1}\\
+  إذن $\PGCD(2442\,;\,1554)=222$. \pts{0.5}\\
+  $\dfrac{1554}{2442}=\dfrac{1554\div222}{2442\div222}=\dfrac{7}{11}$ \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][الجذور التربيعية]
+نعتبر: \quad $R=\sqrt2\times\sqrt{18}$ \quad و \quad $S=3\sqrt8-\sqrt{50}+\sqrt2$.
+\begin{questions}
+  \item احسب $R$، ثم اكتب $S$ على الشكل $a\sqrt2$.
+  \item اكتب $\dfrac{R}{S}$ بمقام ناطق.
+\end{questions}
+\begin{solution}
+  $R=\sqrt{36}=6$ \pts{0.75}\\
+  $S=6\sqrt2-5\sqrt2+\sqrt2=2\sqrt2$ \pts{1}\\
+  $\dfrac{R}{S}=\dfrac{6}{2\sqrt2}=\dfrac{3}{\sqrt2}=\dfrac{3\sqrt2}{2}$ \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][الحساب الحرفي]
+نعتبر: \quad $T=(x+2)(3x-1)-(x+2)^2$.
+\begin{questions}
+  \item انشر وبسّط $T$.
+  \item حلّل $T$، ثم حلّ المعادلة $T=0$.
+\end{questions}
+\begin{solution}
+  $T=3x^2-x+6x-2-\left(x^2+4x+4\right)=2x^2+x-6$ \pts{1}\\
+  $T=(x+2)\left[(3x-1)-(x+2)\right]=(x+2)(2x-3)$ \pts{1}\\
+  $T=0$ يعني $x=-2$ أو $x=\dfrac32$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][المثلث القائم]
+$RST$ مثلث حيث $RS=9\,\mathrm{cm}$ ، $RT=12\,\mathrm{cm}$ ، $ST=15\,\mathrm{cm}$.
+\begin{questions}
+  \item بيّن أن المثلث $RST$ قائم وحدّد رأس الزاوية القائمة.
+  \item احسب $\cos\widehat{RST}$ ثم استنتج قيس الزاوية $\widehat{RST}$ بالتدوير إلى الدرجة.
+\end{questions}
+\begin{solution}
+  $ST^2=225$ و $RS^2+RT^2=81+144=225$ \pts{0.75}، إذن حسب الخاصية العكسية لفيثاغورس المثلث قائم في $R$. \pts{0.75}\\
+  $\cos\widehat{RST}=\dfrac{RS}{ST}=\dfrac{9}{15}=0{,}6$ \pts{0.75}، ومنه $\widehat{RST}\approx53^\circ$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\newpage
+\partie{الجزء الثاني: الوضعية الإدماجية (8 نقاط)}
+
+\begin{exercice}[8][ارتفاع شجرة المدرسة]
+\cotecote{0.6}{%
+أراد يوسف معرفة ارتفاع شجرة في ساحة المدرسة. غرس عصا عمودية طولها $1{,}5\,\mathrm{m}$ فكان طول ظلها $2\,\mathrm{m}$، وفي اللحظة نفسها كان طول ظل الشجرة $12\,\mathrm{m}$ (أشعة الشمس متوازية).
+\begin{questions}
+  \item احسب ارتفاع الشجرة.
+  \item احسب قيس الزاوية $\alpha$ التي تصنعها أشعة الشمس مع الأرض (بالتدوير إلى الدرجة).
+  \item احسب المسافة بين قمة الشجرة وطرف ظلها.
+  \item لتثبيت الشجرة يُشدّ حبل من قمتها إلى الأرض بحيث يصنع مع الأرض زاوية $60^\circ$. احسب طول الحبل بالتدوير إلى $0{,}01$.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.36]
+  \draw[thick,bxmain] (0,0)--(13,0);
+  \draw[very thick,brown!70!black] (12,0)--(12,9);
+  \fill[green!50!black] (12,9.6) circle (1.4);
+  \draw[dashed,bxaccent] (0,0)--(12,9);
+  \draw[very thick,bxmain] (2,0)--(2,1.5);
+  \draw[bxaccent] (1.6,0) arc (0:37:1.6); \node[bxaccent] at (2.6,0.55) {\scriptsize $\alpha$};
+  \node[below] at (6,0) {\scriptsize $12\,\mathrm{m}$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  \khatwa{ارتفاع الشجرة (طاليس: العصا والشجرة متوازيتان):}
+  $\dfrac{h}{1{,}5}=\dfrac{12}{2}$ \pts{1}، ومنه $h=1{,}5\times6=9\,\mathrm{m}$. \pts{1}
+  \khatwa{زاوية الأشعة:}
+  $\tan\alpha=\dfrac{1{,}5}{2}=0{,}75$ \pts{1}، ومنه $\alpha\approx37^\circ$. \pts{1}
+  \khatwa{المسافة (فيثاغورس):}
+  $d^2=9^2+12^2=81+144=225$، ومنه $d=15\,\mathrm{m}$. \pts{2}
+  \khatwa{طول الحبل:}
+  $\sin60^\circ=\dfrac{9}{\ell}$ \pts{1}، ومنه $\ell=\dfrac{9}{\sin60^\circ}\approx10{,}39\,\mathrm{m}$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

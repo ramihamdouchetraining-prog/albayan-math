@@ -1,0 +1,255 @@
+% =====================================================================
+% مكتبة البيان للمواضيع — أرشيف الشهادات
+% بكالوريا 2020، شعبة رياضيات: نص الموضوع الرسمي (الديوان الوطني للامتحانات والمسابقات)
+% مرقوناً بـ LaTeX، مع حل مفصّل وسلّم تنقيط من إعداد البيان (ليس التصحيح الرسمي).
+% صرّف بـ XeLaTeX. الحل: صرّف corrige.tex
+% =====================================================================
+\documentclass[bac]{bayan-exam}
+
+\session{2020}
+\niveau{رياضيات}
+\duree{04 سا و30 د}
+\titre{اختبار في مادة: الرياضيات}
+
+% ترويسة الموضوع الرسمي (بدل ترويسة «البكالوريا التجريبية» في الصنف)
+\makeatletter
+\def\bx@entete@bac{%
+  {\centering\large\bfseries\bx@republique\par\bx@ministere\par الديوان الوطني للامتحانات والمسابقات\par}\vspace{3pt}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries امتحان بكالوريا التعليم الثانوي}{\bfseries الدورة: \bx@session}
+  \bx@bacline{\bfseries الشعبة: \bx@niveau}{}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries\bx@titre}{\bfseries\bx@lblduree: \bx@duree}
+  \hrule height 1.2pt\vspace{3pt}
+  {\centering\small نص الموضوع الرسمي مرقوناً%
+    \ifbx@sol\ — \textbf{الحل وسلّم التنقيط من إعداد منصة البيان، وليسا التصحيح الرسمي}\fi\par}
+  \vspace{4pt}
+  {\centering\bfseries على المترشح أن يختار أحد الموضوعين الآتيين:\par}\vspace{4pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\bx@titre\ / الشعبة: \bx@niveau\ / بكالوريا \bx@session\fi}
+\makeatother
+
+\begin{document}
+\entete
+
+%% =================================================================== الموضوع الأول
+\sujetbac{الأول}
+
+\begin{exercice}[4]
+الدالة العددية $f$ معرّفة على المجال $[1;4]$ بـ: $f(x)=\dfrac{4x+4}{9-x}$.
+\begin{questions}
+  \item أ) ادرس اتجاه تغيّر الدالة $f$ على المجال $[1;4]$. \quad ب) أثبت أنه من أجل كل عدد حقيقي $x$ من المجال $[1;4]$ فإن: $f(x)\in[1;4]$.
+  \item المتتالية العددية $(u_n)$ معرّفة بحدّها الأول $u_0$ حيث: $u_0=2$ و من أجل كل عدد طبيعي $n$: $u_{n+1}=f\left(u_n\right)$.\par
+        أ) برهن بالتراجع أنه من أجل كل عدد طبيعي $n$: $1<u_n<4$. \quad ب) ادرس اتجاه تغيّر المتتالية $(u_n)$ و استنتج أنها متقاربة.
+  \item المتتالية العددية $(v_n)$ معرّفة من أجل كل عدد طبيعي $n$ ، كما يلي: $v_n=\dfrac{u_n-1}{u_n-4}$.\par
+        أ) برهن أن المتتالية $(v_n)$ هندسية يُطلب تعيين أساسها وحدّها الأول $v_0$.\par
+        ب) عبّر عن الحد العام $v_n$ بدلالة $n$ ، ثم استنتج الحد العام $u_n$ بدلالة $n$ واحسب $\lim\limits_{n\to+\infty}u_n$.
+  \item المجموع $S_n$ معرّف بـ: $S_n=v_0+8v_1+8^2v_2+\dots+8^nv_n$. احسب $S_n$ بدلالة $n$.
+\end{questions}
+\begin{solution}
+  $f'(x)=\dfrac{4(9-x)+(4x+4)}{(9-x)^2}=\dfrac{40}{(9-x)^2}>0$: $f$ متزايدة تماماً ؛ $f(1)=1$ و $f(4)=4$ ، ومنه $f\left([1;4]\right)=[1;4]$. \pts{0.75}
+  $u_0=2$ ؛ إذا كان $1<u_n<4$ فإن $f(1)<f\left(u_n\right)<f(4)$ أي $1<u_{n+1}<4$. \pts{0.5}
+  $u_{n+1}-u_n=\dfrac{u_n^2-5u_n+4}{9-u_n}=\dfrac{\left(u_n-1\right)\left(u_n-4\right)}{9-u_n}<0$: متناقصة تماماً ومحدودة من الأسفل بـ $1$ فهي متقاربة. \pts{0.75}
+  $u_{n+1}-1=\dfrac{5\left(u_n-1\right)}{9-u_n}$ و $u_{n+1}-4=\dfrac{8\left(u_n-4\right)}{9-u_n}$ ، ومنه $v_{n+1}=\dfrac58v_n$ ؛ $v_0=-\dfrac12$. \pts{0.75}
+  $v_n=-\dfrac12\left(\dfrac58\right)^n$ ؛ $u_n=\dfrac{4v_n-1}{v_n-1}$ ، و $\lim v_n=0$ فإن $\lim u_n=1$. \pts{0.75}
+  $8^kv_k=-\dfrac12\times5^k$ ، ومنه $S_n=-\dfrac12\times\dfrac{5^{n+1}-1}4=-\dfrac{5^{n+1}-1}8$ \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+\cotecote{0.66}{%
+صندوق به $5$ كريات بيضاء و $3$ كريات حمراء (كل الكريات متماثلة لا نفرق بينها باللمس).
+نسحب من الصندوق كرية واحدة حيث: إذا ظهرت كرية حمراء نُعيدها إلى الصندوق ونُضيف له كرية بيضاء، وإذا ظهرت كرية بيضاء نُعيدها إلى الصندوق ونُضيف له كرية حمراء، ثم نكرّر العملية مرّة ثانية.
+\begin{questions}
+  \item انقل شجرة الاحتمالات المقابلة التي تُنمذج هذه التجربة ثم أكملها.
+  \item بيّن أنّ احتمال أن يوجد في الصندوق $7$ كريات بيضاء هو $\dfrac18$.
+  \item احسب احتمال أن يوجد في الصندوق $4$ كريات حمراء على الأقل.
+  \item ليكن $X$ المتغير العشوائي الذي يأخذ كقيمة عدد الكريات البيضاء الموجودة في الصندوق بعد العملية الثانية.\par
+        أ) برّر أنّ قيم المتغير العشوائي $X$ هي: $5$ ، $6$ و $7$.\par
+        ب) عرّف قانون الاحتمال للمتغير العشوائي $X$ ، ثم احسب $E(X)$ أمله الرياضياتي.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.85,font=\small,grow'=right,level distance=1.6cm,
+    level 1/.style={sibling distance=2.4cm},level 2/.style={sibling distance=1.1cm}]
+  \node{}
+    child{node{$R$} child{node{$R$}} child{node{$B$}}}
+    child{node{$B$} child{node{$R$} edge from parent node[above,font=\scriptsize]{$\frac49$}} child{node{$B$}}};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  بعد سحب $R$ يصبح الصندوق $6B$ و $3R$ ، وبعد سحب $B$ يصبح $5B$ و $4R$:
+  $P(R)=\frac38$ ، $P(B)=\frac58$ ؛ $P_R(R)=\frac13$ ، $P_R(B)=\frac23$ ؛ $P_B(R)=\frac49$ ، $P_B(B)=\frac59$. \pts{1}
+  تزيد البيضاء بواحدة عند كل سحب أحمر: $7$ بيضاء يعني $RR$ ، واحتماله $\frac38\times\frac13=\frac18$. \pts{0.75}
+  تزيد الحمراء عند كل سحب أبيض: $4$ حمراء على الأقل يعني سحب بيضاء مرة على الأقل: $1-\frac18=\frac78$. \pts{0.75}
+  $RR\to7$ ، $RB$ أو $BR\to6$ ، $BB\to5$. \pts{0.25}
+  $P(X=5)=\frac58\times\frac59=\frac{25}{72}$ ، $P(X=7)=\frac9{72}$ ، $P(X=6)=\frac38\times\frac23+\frac58\times\frac49=\frac{38}{72}$ ؛
+  $E(X)=\dfrac{125+228+63}{72}=\dfrac{52}9$ \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5]
+ليكن $n$ عدداً طبيعياً أكبر تماماً من $1$. نعتبر الأعداد الطبيعية $a$ ، $b$ و $c$ حيث: $a=4n+1$ ، $b=6n+1$ و $c=3n+2$.
+\begin{questions}
+  \item أثبت أنّ العددين $a$ و $b$ أوليان فيما بينهما.
+  \item نسمي $\alpha$ القاسم المشترك الأكبر للعددين $a$ و $c$. أثبت أنّ $\alpha$ يقسم $5$ ، ثم عيّن الأعداد الطبيعية $n$ بحيث يكون: $\alpha=5$.
+  \item نسمي $\beta$ القاسم المشترك الأكبر للعددين $a$ و $bc$.\par
+        أ) أثبت أنّ $\alpha$ يقسم $\beta$. \quad ب) أثبت أنّ العددين $\beta$ و $b$ أوليان فيما بينهما ثم استنتج أنّ: $\alpha=\beta$.
+  \item نعتبر العددين الطبيعيين $A$ و $B$ حيث: $A=4n^2-3n-1$ و $B=18n^3-3n^2-13n-2$.\par
+        أ) بيّن أنّ كلاً من العددين $A$ و $B$ مضاعف للعدد الطبيعي $(n-1)$.\par
+        ب) نضع: $d=\PGCD(A;B)$. عبّر حسب قيم $\alpha$ عن $d$ بدلالة $n$. \ (لاحظ أنّ: $bc=18n^2+15n+2$)
+\end{questions}
+\begin{solution}
+  $3a-2b=12n+3-12n-2=1$: حسب مبرهنة بيزو $a$ و $b$ أوليان فيما بينهما. \pts{0.75}
+  $3a-4c=-5$: كل قاسم مشترك لـ $a$ و $c$ يقسم $5$ ، فـ $\alpha\in\{1;5\}$. \pts{0.5}
+  $\alpha=5\iff5\mid a$ و $5\mid c$ ؛ $4n+1\equiv0\,[5]\iff n\equiv1\,[5]$ ، وعندها $c\equiv5\equiv0$: $n=5k+1$ ، $k\in\N^*$. \pts{0.75}
+  $\alpha\mid a$ و $\alpha\mid c$ ومنه $\alpha\mid bc$ ، فـ $\alpha\mid\beta$. \pts{0.5}
+  كل قاسم مشترك لـ $\beta$ و $b$ يقسم $a$ و $b$ ، فهو $1$ ؛ $\beta\mid bc$ و $\PGCD(\beta;b)=1$ ومنه (غوص) $\beta\mid c$ ، و $\beta\mid a$: $\beta\mid\alpha$ ، إذن $\alpha=\beta$. \pts{1}
+  $A=(n-1)(4n+1)=(n-1)a$ و $B=(n-1)\left(18n^2+15n+2\right)=(n-1)bc$ \pts{0.75}
+  $d=(n-1)\PGCD(a;bc)=(n-1)\beta=(n-1)\alpha$: $d=5(n-1)$ إذا كان $n\equiv1\,[5]$ ، و $d=n-1$ في الحالات الأخرى. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+\textbf{I)} الدالتان العدديتان $g$ و $h$ معرّفتان على المجال $]-\infty;0]$ كما يلي: $g(x)=-2\e^x$ و $h(x)=x\left(\e^x+1\right)$.\par
+حدّد إشارة كل من $h(x)$ و $g(x)$ على المجال $]-\infty;0]$.\par
+\textbf{II)} الدالة العددية $f$ معرّفة على $]-\infty;0]$ بـ: $f(x)=(x-3)\e^x+\dfrac12x^2$. $\left(C_f\right)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد والمتجانس $\repere$.
+\begin{questions}
+  \item أ) بيّن أنّه من أجل كل $x$ من المجال $]-\infty;0]$: $f'(x)=h(x)+g(x)$. \quad ب) استنتج اتجاه تغيّر الدالة $f$ على المجال $]-\infty;0]$.
+  \item احسب $f(0)$ و $\lim\limits_{x\to-\infty}f(x)$ ثم شكّل جدول تغيّرات الدالة $f$.
+  \item بيّن أنّ المعادلة $f(x)=0$ تقبل حلاً وحيداً $\alpha$ في المجال $]-\infty;0]$ ثم تحقّق أنّ: $-1{,}5<\alpha<-1{,}4$.
+  \item $(P)$ هو التمثيل البياني للدالة: $x\mapsto\dfrac12x^2$ على المجال $]-\infty;0]$.\par
+        أ) احسب $\lim\limits_{x\to-\infty}\left[f(x)-\dfrac12x^2\right]$ ثم فسّر النتيجة بيانياً. \quad ب) ادرس الوضع النسبي للمنحنيين $(P)$ و $\left(C_f\right)$.\par
+        جـ) أنشئ المنحنى $(P)$ ثم المنحنى $\left(C_f\right)$ على المجال $]-\infty;0]$.
+  \item ليكن $m$ وسيطاً حقيقياً، ناقش بيانياً وحسب قيم $m$ عدد حلول المعادلة: $\left|f(x)\right|=\e^m$ في $]-\infty;0]$.
+\end{questions}
+\begin{solution}
+  $g(x)=-2\e^x<0$ ؛ $x\le0$ و $\e^x+1>0$ فـ $h(x)\le0$ (تنعدم عند $0$). \pts{0.5}
+  $f'(x)=\e^x+(x-3)\e^x+x=x\e^x+x-2\e^x=h(x)+g(x)$ \pts{0.75}
+  $f'(x)<0$: $f$ متناقصة تماماً على $]-\infty;0]$. \pts{0.5}
+  $f(0)=-3$ ؛ $\lim\limits_{-\infty}(x-3)\e^x=0$ و $\lim\frac12x^2=+\infty$: $\lim\limits_{-\infty}f=+\infty$. \pts{0.75}
+  $f$ مستمرة ومتناقصة تماماً من $+\infty$ إلى $-3$: حل وحيد ؛ $f(-1{,}5)\approx0{,}12>0$ و $f(-1{,}4)\approx-0{,}11<0$. \pts{0.75}
+  $f(x)-\frac12x^2=(x-3)\e^x\xrightarrow[x\to-\infty]{}0$: المنحنيان متقاربان (متجانبان) عند $-\infty$. \pts{0.5}
+  $(x-3)\e^x<0$: $\left(C_f\right)$ تحت $(P)$ على $]-\infty;0]$. \pts{0.5}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.5]
+    \bxrepere{-5}{1}{-4}{9}
+    \draw[thick,dashed,bxaccent,domain=-4.2:0] plot (\x,{0.5*\x*\x}) node[above,font=\scriptsize]{$(P)$};
+    \draw[bx curve,domain=-4.4:0,samples=100] plot (\x,{(\x-3)*exp(\x)+0.5*\x*\x});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1}
+  $|f|$ متناقصة على $]-\infty;\alpha]$ من $+\infty$ إلى $0$ ، ومتزايدة على $[\alpha;0]$ من $0$ إلى $3$ ؛ و $\e^m>0$:
+  إذا كان $m\le\ln3$: حلان ؛ إذا كان $m>\ln3$: حل وحيد. \pts{1.75}
+\end{solution}
+\end{exercice}
+
+\finsujetbac{الأول}
+
+%% =================================================================== الموضوع الثاني
+\sujetbac{الثاني}
+
+\begin{exercice}[4]
+\begin{questions}
+  \item حلّ المعادلة: $3x-5y=2$ ذات المجهول $(x;y)$ حيث $x$ و $y$ عددان صحيحان.
+  \item أ) ادرس تبعاً لقيم العدد الطبيعي $n$ باقي القسمة الإقليدية للعدد $9^n$ على $7$.\par
+        ب) ادرس تبعاً لقيم العدد الطبيعي $n$ باقي القسمة الإقليدية للعدد $4^n$ على $11$.
+  \item عيّن الأعداد الطبيعية $n$ بحيث يكون: $14\times4^n+11\times9^n-4\equiv0\,[77]$.
+  \item ليكن $n$ عدداً طبيعياً غير معدوم، نضع: $u_n=3\times4^n+4\times9^n$ و $S_n=u_1+u_2+u_3+\dots+u_{15n}$.\par
+        أ) عبّر عن $S_n$ بدلالة $n$. \quad ب) أثبت أنّ $S_n$ مضاعف للعدد $77$.
+\end{questions}
+\begin{solution}
+  $(4;2)$ حل خاص، و $3(x-4)=5(y-2)$ مع $\PGCD(3;5)=1$: $(x;y)=(4+5k\,;\,2+3k)$ ، $k\in\Z$. \pts{0.75}
+  $9\equiv2\,[7]$: $9^n\equiv1,2,4$ حسب $n\equiv0,1,2\,[3]$. \pts{0.5}
+  $4^n\equiv1,4,5,9,3\,[11]$ حسب $n\equiv0,1,2,3,4\,[5]$. \pts{0.5}
+  $77=7\times11$. بترديد $7$: $4\times2^n-4\equiv0$ أي $9^n\equiv1$ ، $n\equiv0\,[3]$ ؛ بترديد $11$: $3\times4^n\equiv4$ أي $4^n\equiv5$ ، $n\equiv2\,[5]$ ؛
+  ومنه $n\equiv12\,[15]$: $n=15k+12$ ، $k\in\N$. \pts{1}
+  $S_n=3\times\dfrac{4\left(4^{15n}-1\right)}3+4\times\dfrac{9\left(9^{15n}-1\right)}8=4\left(4^{15n}-1\right)+\dfrac92\left(9^{15n}-1\right)$ \pts{0.5}
+  $15n$ مضاعف لـ $3$ و $5$: $4^{15n}\equiv1$ و $9^{15n}\equiv1$ بترديد $7$ وبترديد $11$ ، و $\frac{9^{15n}-1}2$ صحيح ؛ فـ $S_n\equiv0\,[7]$ و $[11]$ ، أي $77\mid S_n$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+يحتوي صندوق على كريات متماثلة منها: $n$ كرية بيضاء تحمل العدد $\pi$ ($n$ عدد طبيعي و $n\ge2$) و $4$ كريات حمراء تحمل الأعداد $\frac\pi2$ ، $\frac\pi2$ ، $\frac\pi3$ و $\pi$ و كريتين خضراوين تحملان العددين $\frac\pi2$ و $\frac\pi3$.
+نسحب عشوائياً كريتين في آن واحد من هذا الصندوق.
+\begin{questions}
+  \item أ) احسب احتمال كل من $A$ و $B$ حيث: $A$: «سحب كريتين من نفس اللون» و $B$: «سحب كريتين تحملان نفس العدد علماً أنهما من نفس اللون».\par
+        ب) عيّن العدد الطبيعي $n$ حتّى يكون: $P(A)=\dfrac{17}{55}$.
+  \item نفرض في ما يلي: $n=5$ و نسمي $\alpha$ و $\beta$ العددين الظاهرين على الكريتين المسحوبتين. نعتبر المتغيّر العشوائي $X$ الذي يرفق بكل نتيجة سحب العدد: $\cos(\alpha)\cos(\beta)$.\par
+        أ) برّر أنّ قيم المتغيّر العشوائي $X$ هي: $-\frac12$ ، $0$ ، $\frac14$ ، $1$. \quad ب) بيّن أنّ: $P(X=0)=\dfrac{27}{55}$.\par
+        جـ) عيّن قانون احتمال المتغيّر العشوائي $X$ واحسب أمله الرياضياتي $E(X)$.
+\end{questions}
+\begin{solution}
+  $P(A)=\dfrac{\binom n2+\binom42+\binom22}{\binom{n+6}2}=\dfrac{n(n-1)+14}{(n+6)(n+5)}$ \pts{0.75}
+  نفس اللون ونفس العدد: كل الأزواج البيضاء، والزوج الأحمر $\left(\frac\pi2;\frac\pi2\right)$: $P(B)=\dfrac{\binom n2+1}{\binom n2+7}=\dfrac{n(n-1)+2}{n(n-1)+14}$ \pts{0.75}
+  $55\left(n^2-n+14\right)=17\left(n^2+11n+30\right)$ أي $19n^2-121n+130=0$ ، $\Delta=69^2$: $n=5$ (الحل الآخر ليس طبيعياً). \pts{0.75}
+  مع $n=5$: العدد $\pi$ على $6$ كريات ($\cos=-1$) ، $\frac\pi2$ على $3$ ($\cos=0$) ، $\frac\pi3$ على $2$ ($\cos=\frac12$): الجداءات $1$ ، $-\frac12$ ، $\frac14$ أو $0$. \pts{0.25}
+  $P(X=0)=1-\dfrac{\binom82}{\binom{11}2}=1-\dfrac{28}{55}=\dfrac{27}{55}$ \pts{0.5}
+  $P(X=1)=\dfrac{15}{55}$ ، $P\left(X=-\frac12\right)=\dfrac{12}{55}$ ، $P\left(X=\frac14\right)=\dfrac1{55}$ ؛ $E(X)=\dfrac{15-6+\frac14}{55}=\dfrac{37}{220}$ \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5]
+المتتاليتان العدديتان $(u_n)$ و $(v_n)$ معرّفتان على $\N$ بـ: $\begin{cases}u_0=-1\\u_{n+1}=3\alpha u_n+(1-3\alpha)v_n\end{cases}$ و $\begin{cases}v_0=3\\v_{n+1}=3\alpha v_n+(1-3\alpha)u_n\end{cases}$ ($\alpha$ عدد حقيقي).\par
+المتتالية العددية $(w_n)$ معرّفة على $\N$ بـ: $w_n=v_n-u_n$.
+\begin{questions}
+  \item أ) احسب $w_0$ ثم احسب $w_1$ بدلالة $\alpha$. \quad ب) بيّن أنّ $(w_n)$ متتالية هندسية أساسها $(6\alpha-1)$.\par
+        جـ) اكتب عبارة $w_n$ بدلالة $n$ و $\alpha$ ، ثم عيّن قيم $\alpha$ حتّى تكون: $\lim\limits_{n\to+\infty}w_n=0$.
+\end{questions}
+نفرض في كلّ ما يلي: $\dfrac16<\alpha<\dfrac13$.
+\begin{questions}[resume]
+  \item أ) أثبت أنّ المتتالية $(u_n)$ متزايدة تماماً و أنّ $(v_n)$ متناقصة تماماً.\par
+        ب) استنتج أنّ $(u_n)$ و $(v_n)$ متقاربتان نحو نفس النهاية $\ell$.
+  \item بيّن أنّه من أجل كل عدد طبيعي $n$: $u_n+v_n=2$ ، واستنتج قيمة $\ell$.
+  \item احسب بدلالة $\alpha$ المجموع $S$ حيث: $S=u_0+u_1+\dots+u_{2020}$.
+\end{questions}
+\begin{solution}
+  $w_0=4$ ؛ $u_1=12\alpha-3$ و $v_1=12\alpha-1$: $w_1=24\alpha-4=4(6\alpha-1)$ \pts{0.75}
+  $w_{n+1}=\left[3\alpha-(1-3\alpha)\right]v_n-\left[3\alpha-(1-3\alpha)\right]u_n=(6\alpha-1)\left(v_n-u_n\right)=(6\alpha-1)w_n$ \pts{0.75}
+  $w_n=4(6\alpha-1)^n$ ؛ $\lim w_n=0\iff|6\alpha-1|<1\iff0<\alpha<\dfrac13$. \pts{0.75}
+  $u_{n+1}-u_n=(1-3\alpha)w_n>0$ و $v_{n+1}-v_n=-(1-3\alpha)w_n<0$ (لأن $w_n>0$ و $\alpha<\frac13$). \pts{0.75}
+  $(u_n)$ متزايدة و $(v_n)$ متناقصة و $\lim\left(v_n-u_n\right)=0$: متجاورتان، فهما متقاربتان نحو نفس النهاية. \pts{0.5}
+  $u_{n+1}+v_{n+1}=u_n+v_n=\dots=u_0+v_0=2$ ؛ بالمرور إلى النهاية $2\ell=2$ أي $\ell=1$. \pts{0.75}
+  $u_n=\dfrac{2-w_n}2=1-2(6\alpha-1)^n$ ، ومنه $S=2021-2\times\dfrac{1-(6\alpha-1)^{2021}}{2-6\alpha}=2021-\dfrac{1-(6\alpha-1)^{2021}}{1-3\alpha}$ \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+الدالة العددية $f$ معرّفة على $\R$ بـ: $f(x)=\ln\left(\sqrt{9x^2+1}+3x\right)$. ليكن $\left(C_f\right)$ المنحنى البياني للدالة $f$ في المستوي المنسوب إلى المعلم المتعامد والمتجانس $\repere$.
+\begin{questions}
+  \item أ) احسب $\lim\limits_{x\to+\infty}f(x)$ ، ثمّ بيّن أنّ: $\lim\limits_{x\to-\infty}f(x)=-\infty$.\par
+        ب) بيّن أنّه من أجل كل عدد حقيقي $x$ لدينا: $f'(x)=\dfrac3{\sqrt{9x^2+1}}$. \quad جـ) استنتج اتجاه تغيّر الدالة $f$ ثمّ شكّل جدول تغيّراتها.
+  \item نعتبر الدالة $g$ المعرّفة على المجال $[0;+\infty[$ كما يلي: $g(x)=f(x)-x$.\par
+        أ) بيّن أنّ: $\lim\limits_{x\to+\infty}g(x)=-\infty$. \quad ب) بيّن أنّه من أجل كل عدد حقيقي $x$ من المجال $[0;+\infty[$: $g'(x)=\dfrac{-9x^2+8}{\sqrt{9x^2+1}\left(3+\sqrt{9x^2+1}\right)}$.\par
+        جـ) ادرس اتجاه تغيّر الدالة $g$ على المجال $[0;+\infty[$ ثمّ شكّل جدول تغيّراتها. \ (نأخذ $g\left(\frac{2\sqrt2}3\right)\approx0{,}8$)
+  \item أ) بيّن أنّ المعادلة $g(x)=0$ تقبل حلاً وحيداً $\alpha$ في المجال $\left[\frac{2\sqrt2}3;+\infty\right[$ ثمّ تحقّق أنّ: $2{,}83<\alpha<2{,}84$.\par
+        ب) استنتج إشارة $g(x)$ على $[0;+\infty[$. \quad جـ) حدّد الوضع النسبي للمستقيم $(\Delta)$ ذي المعادلة $y=x$ و المنحنى $\left(C_f\right)$ على المجال $[0;+\infty[$.
+  \item نعتبر الدالة $k$ المعرّفة على $]0;+\infty[$ بـ: $k(x)=\ln(6x)$ و ليكن $(\gamma)$ منحنيها البياني في المعلم السابق.\par
+        أ) بيّن أنّ $(\gamma)$ هو صورة منحنى الدالة: $x\mapsto\ln x$ بتحويل نقطي بسيط يُطلب تعيينه. \quad ب) احسب $\lim\limits_{x\to+\infty}\left[f(x)-k(x)\right]$ ثمّ فسّر النتيجة بيانياً.
+  \item أ) بيّن أنّ الدالة $f$ فردية. \quad ب) أنشئ كلاً من $(\Delta)$ ، $(\gamma)$ و $\left(C_f\right)$ على المجال $[0;+\infty[$ ثمّ استنتج إنشاء المنحنى $\left(C_f\right)$ على $\R$.
+\end{questions}
+\begin{solution}
+  $\lim\limits_{+\infty}f=+\infty$ ؛ $\sqrt{9x^2+1}+3x=\dfrac1{\sqrt{9x^2+1}-3x}\xrightarrow[x\to-\infty]{}0^+$ ، فـ $\lim\limits_{-\infty}f=-\infty$. \pts{0.75}
+  $f'(x)=\dfrac{\frac{9x}{\sqrt{9x^2+1}}+3}{\sqrt{9x^2+1}+3x}=\dfrac{3\left(3x+\sqrt{9x^2+1}\right)}{\sqrt{9x^2+1}\left(\sqrt{9x^2+1}+3x\right)}=\dfrac3{\sqrt{9x^2+1}}$ \pts{0.75}
+  $f'>0$: $f$ متزايدة تماماً على $\R$ ، و $f(0)=0$. \pts{0.25}
+  $g(x)=\ln x+\ln\left(\sqrt{9+\frac1{x^2}}+3\right)-x\xrightarrow[x\to+\infty]{}-\infty$ \pts{0.5}
+  $g'(x)=\dfrac{3-\sqrt{9x^2+1}}{\sqrt{9x^2+1}}=\dfrac{9-\left(9x^2+1\right)}{\sqrt{9x^2+1}\left(3+\sqrt{9x^2+1}\right)}$ \pts{0.5}
+  $g$ متزايدة على $\left[0;\frac{2\sqrt2}3\right]$ ومتناقصة بعدها ؛ $g(0)=0$ و $g\left(\frac{2\sqrt2}3\right)=\ln\left(3+2\sqrt2\right)-\frac{2\sqrt2}3\approx0{,}82$. \pts{0.5}
+  على $\left[\frac{2\sqrt2}3;+\infty\right[$: $g$ مستمرة ومتناقصة تماماً من $0{,}82$ إلى $-\infty$ ؛ $g(2{,}83)\approx0{,}005>0$ و $g(2{,}84)\approx-0{,}001<0$. \pts{0.75}
+  $g(x)\ge0$ على $[0;\alpha]$ ، و $g(x)<0$ على $]\alpha;+\infty[$. \pts{0.25}
+  $\left(C_f\right)$ فوق $(\Delta)$ على $]0;\alpha[$ ، تحته على $]\alpha;+\infty[$ ، ويتقاطعان في $O$ وفي النقطة ذات الفاصلة $\alpha$. \pts{0.5}
+  $\ln(6x)=\ln x+\ln6$: $(\gamma)$ صورة منحنى $\ln$ بالانسحاب الذي شعاعه $\ln6\,\vec{\jmath}$. \pts{0.25}
+  $f(x)-k(x)=\ln\dfrac{\sqrt{9+\frac1{x^2}}+3}6\xrightarrow[x\to+\infty]{}\ln1=0$: المنحنيان متقاربان عند $+\infty$. \pts{0.5}
+  $f(-x)=\ln\left(\sqrt{9x^2+1}-3x\right)=\ln\dfrac1{\sqrt{9x^2+1}+3x}=-f(x)$: $f$ فردية. \pts{0.5}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.6]
+    \bxrepere{-4}{4}{-3}{3}
+    \draw[thick,dashed,bxaccent,domain=-3:3.4] plot (\x,\x) node[right,font=\scriptsize]{$(\Delta)$};
+    \draw[thick,dotted,domain=0.12:4,samples=80] plot (\x,{ln(6*\x)}) node[above,font=\scriptsize]{$(\gamma)$};
+    \draw[bx curve,domain=-4:4,samples=120] plot (\x,{ln(sqrt(9*\x*\x+1)+3*\x)});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1}
+\end{solution}
+\end{exercice}
+
+\finsujetbac[]{الثاني}
+\end{document}

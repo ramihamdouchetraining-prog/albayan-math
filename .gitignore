@@ -1,0 +1,25 @@
+# secrets
+.env
+.env.*
+*.env
+*.key
+*.pem
+*-key.ps1
+secrets*
+
+# internal material, never public
+marketing/
+groups-log.md
+
+# builds and local files
+node_modules/
+.vercel/
+__pycache__/
+*.pyc
+*.log
+*.aux
+*.bak
+bayan-exams/build/
+
+# local experiments and test output
+lab/

@@ -1,0 +1,20 @@
+{
+  "lang": "ar",
+  "difficulty": 2,
+  "design": "couleur",
+  "duration": "خريطة",
+  "id": "3as-studio-kharita-an-nihayat",
+  "title": "خريطة ذهنية — النهايات والاستمرارية (مترو النهايات)",
+  "level": "3AS",
+  "stream": "علوم تجريبية",
+  "term": 1,
+  "type": "ملخص درس",
+  "chapters": [
+    "النهايات والاستمرارية"
+  ],
+  "summary": "ورقتان أفقيتان: ستة مسارات تبدأ من شكل السؤال وتنتهي بالأداة وشرطها، ثم الخريطة نفسها بخمسة عشر فراغاً للتثبيت من الذاكرة وأسئلة ربط بمفتاحها.",
+  "open": true,
+  "main": "sujet.tex",
+  "engine": "xelatex",
+  "reviewed": true
+}

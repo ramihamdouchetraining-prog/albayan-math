@@ -1,0 +1,100 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[couleur]{bayan-exam}
+\theme[F2A541]{1565C0}
+
+\etablissement{متوسطة ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعتان}
+\titre{اختبار الفصل الثاني في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{exercice}[6][معادلات ومتراجحات]
+\begin{questions}
+  \item حلّ المعادلة: \ $3x-5=x+7$، ثم المعادلة: \ $(2x-1)(x+3)=0$.
+  \item حلّ المتراجحة: \ $2(x-1)\leqslant5x+4$، ثم مثّل مجموعة حلولها على مستقيم مدرّج.
+  \item تحقّق أن العدد $-2$ حل للمتراجحة السابقة، وأن العدد $-3$ ليس حلاً لها.
+  \item في حصّالة $25$ قطعة نقدية من فئتي $2\,\text{دج}$ و $5\,\text{دج}$، مجموعها $80\,\text{دج}$.
+        ما عدد القطع من كل فئة؟ (استعمل جملة معادلتين).
+\end{questions}
+\begin{solution}
+  $2x=12$ ومنه $x=6$ ؛ \ $2x-1=0$ أو $x+3=0$: $x=\frac12$ أو $x=-3$ \pts{1}\\
+  $2x-2\leqslant5x+4$ معناه $-6\leqslant3x$ أي $x\geqslant-2$ \pts{0.75}\\
+  $2(-2-1)=-6\leqslant5(-2)+4=-6$: صحيح ؛ $2(-3-1)=-8$ و $5(-3)+4=-11$: $-8\leqslant-11$ خاطئ. \pts{0.5}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.6]
+    \draw[-{Stealth}] (-5,0)--(5,0);
+    \foreach \x in {-4,...,4}\draw (\x,0.1)--(\x,-0.1) node[below,font=\tiny]{$\x$};
+    \draw[very thick,bxmain] (-2,0.2)--(4.8,0.2); \node[bxmain] at (-2,0.2){\large[};
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{0.75}\\
+  $x$ عدد قطع $2\,$دج و $y$ عدد قطع $5\,$دج: \ $\begin{cases}x+y=25\\2x+5y=80\end{cases}$ \pts{1}\\
+  $x=25-y$ ومنه $50+3y=80$: \ $y=10$ و $x=15$. \pts{2}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7][خاصية طاليس]
+\cotecote{0.58}{%
+في الشكل المقابل (الأبعاد بالسنتيمتر): $M\in[AB]$ و $N\in[AC]$ حيث:
+$AM=3$ ، $AB=7{,}5$ ، $AN=2{,}4$ ، $AC=6$ و $BC=5$.
+\begin{questions}
+  \item بيّن أن المستقيمين $(MN)$ و $(BC)$ متوازيان.
+  \item احسب الطول $MN$.
+  \item نضع $P$ نقطة من $[BC]$ حيث $BP=2$. هل $(NP)\parallel(AB)$؟ علّل.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.62]
+  \coordinate (A) at (0,0); \coordinate (B) at (7.5,0); \coordinate (C) at (4.2,4.4);
+  \coordinate (M) at ($(A)!0.4!(B)$); \coordinate (N) at ($(A)!0.4!(C)$);
+  \fill[bxmain!8] (A)--(B)--(C)--cycle;
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[very thick,bxmain] (M)--(N);
+  \foreach \p/\pos in {A/left,B/right,C/above,M/below,N/above left}\node[\pos,font=\small] at (\p){$\p$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  $\dfrac{AM}{AB}=\dfrac{3}{7{,}5}=0{,}4$ و $\dfrac{AN}{AC}=\dfrac{2{,}4}{6}=0{,}4$، والنقط $A,M,B$ و $A,N,C$ في نفس الترتيب، \pts{2}\\
+  إذن حسب الخاصية العكسية لطاليس $(MN)\parallel(BC)$. \pts{1}\\
+  $\dfrac{MN}{BC}=0{,}4$ ومنه $MN=0{,}4\times5=2\,\mathrm{cm}$ \pts{2}\\
+  $\dfrac{CP}{CB}=\dfrac{3}{5}=0{,}6$ و $\dfrac{CN}{CA}=\dfrac{3{,}6}{6}=0{,}6$: إذن $(NP)\parallel(AB)$. \pts{2}
+  \begin{masyada}[شرط الترتيب في عكس طاليس وتغيير اتجاه المتراجحة بالقسمة على سالب]
+    \textbf{1) الترتيب والاستقامية في عكس طاليس:} في شهادة التعليم المتوسط (BEM)، لا يُقبل إطلاقاً الاكتفاء بحساب تساوي النسبتين $\frac{AM}{AB} = \frac{AN}{AC}$! يجب كتابة الجملة المنهجية كاملة: «بما أن النسبتين متساويتان والنقط $A, M, B$ و $A, N, C$ في استقامية وبنفس الترتيب، فحسب الخاصية العكسية لطاليس المستقيمان متوازيان».\\
+    \textbf{2) قسمة المتراجحة على عدد سالب:} عند حل $-3x \leqslant 6$، يجب قلب اتجاه المتباينة لتصبح $x \geqslant \frac{6}{-3} = -2$. نسيان قلب المتراجحة خطأ شائع يقلب مجموعة الحلول وعارضة التمثيل البياني.
+  \end{masyada}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7][حساب المثلثات]
+\cotecote{0.6}{%
+$DEF$ مثلث قائم في $E$ حيث: $DE=6\,\mathrm{cm}$ و $\widehat{EDF}=35^\circ$.
+\begin{questions}
+  \item احسب الطول $EF$ ثم الطول $DF$ (تُدوّر النتائج إلى $0{,}01$).
+  \item تحقّق من النتيجة باستعمال خاصية فيثاغورس.
+  \item $x$ قيس زاوية حادة حيث $\cos x=0{,}6$. احسب $\sin x$ ثم $\tan x$.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.7]
+  \coordinate (D) at (0,0); \coordinate (E) at (6,0); \coordinate (F) at (6,4.2);
+  \fill[bxaccent!15] (D)--(E)--(F)--cycle;
+  \draw[thick] (D)--(E)--(F)--cycle;
+  \draw (5.6,0)--(5.6,0.4)--(6,0.4);
+  \draw (1.2,0) arc (0:35:1.2); \node[font=\scriptsize] at (1.65,0.45){$35^\circ$};
+  \node[left] at (D){$D$}; \node[right] at (E){$E$}; \node[right] at (F){$F$};
+  \node[below,font=\scriptsize] at (3,0){$6$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  $\tan35^\circ=\dfrac{EF}{DE}$ ومنه $EF=6\tan35^\circ\approx4{,}20\,\mathrm{cm}$ \pts{1.5}\\
+  $\cos35^\circ=\dfrac{DE}{DF}$ ومنه $DF=\dfrac{6}{\cos35^\circ}\approx7{,}32\,\mathrm{cm}$ \pts{1.5}\\
+  $DE^2+EF^2\approx36+17{,}64=53{,}64$ و $DF^2\approx7{,}32^2\approx53{,}58$: متقاربتان (تدوير). \pts{1}\\
+  $\sin^2x+\cos^2x=1$ ومنه $\sin x=\sqrt{1-0{,}36}=0{,}8$ \ و \ $\tan x=\dfrac{0{,}8}{0{,}6}=\dfrac43$ \pts{3}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

@@ -1,0 +1,65 @@
+% مكتبة البيان للمواضيع — ملخص درس — صرّف بـ XeLaTeX
+\documentclass[fiche]{bayan-exam}
+\theme[E9A93B]{8E2B2B}
+
+\enseignant{.............................}
+\niveau{3 علوم تجريبية / رياضيات}
+\axe{العدّ، الاحتمالات الشرطية، المتغير العشوائي وقانون ثنائي الحد}
+\titre{الاحتمالات}
+
+\begin{document}
+\entete
+
+\partie{العدّ}
+\begin{center}\renewcommand\arraystretch{1.55}
+\begin{tabular}{|l|c|c|}\hline
+\rowcolor{bxmain!12}نوع السحب ($p$ عنصراً من $n$) & الترتيب مهم؟ & العدد\\\hline
+على التوالي مع الإرجاع & نعم & $n^p$\\\hline
+على التوالي دون إرجاع (ترتيبات) & نعم & $A_n^p=\dfrac{n!}{(n-p)!}$\\\hline
+في آن واحد (توفيقات) & لا & $C_n^p=\dbinom np=\dfrac{n!}{p!\,(n-p)!}$\\\hline
+\end{tabular}
+\end{center}
+
+\partie{الاحتمالات الشرطية}
+\cotecote{0.55}{%
+\begin{definition}[الاحتمال الشرطي]
+$P_A(B)=\dfrac{P(A\cap B)}{P(A)}$ \ ($P(A)\neq0$).
+\end{definition}
+\begin{theoreme}[الاحتمالات الكلية]
+$P(B)=P(A\cap B)+P(\overline A\cap B)$\\
+$\phantom{P(B)}=P(A)P_A(B)+P(\overline A)P_{\overline A}(B)$.
+\end{theoreme}
+\begin{definition}[الاستقلالية]
+$A$ و $B$ مستقلتان إذا كان $P(A\cap B)=P(A)P(B)$.
+\end{definition}}{%
+\begin{LTR}\begin{tikzpicture}[grow=right,level distance=2.1cm,
+    level 1/.style={sibling distance=2cm},level 2/.style={sibling distance=1cm},
+    every node/.style={font=\small},edge from parent/.style={draw,thick,bxmain}]
+  \node[circle,fill=bxmain,inner sep=1.5pt]{}
+    child{node{$\overline A$}
+      child{node{$\overline B$} edge from parent node[below,font=\tiny]{$P_{\overline A}(\overline B)$}}
+      child{node{$B$} edge from parent node[above,font=\tiny]{$P_{\overline A}(B)$}}
+      edge from parent node[below,font=\tiny]{$P(\overline A)$}}
+    child{node{$A$}
+      child{node{$\overline B$} edge from parent node[below,font=\tiny]{$P_A(\overline B)$}}
+      child{node{$B$} edge from parent node[above,font=\tiny]{$P_A(B)$}}
+      edge from parent node[above,font=\tiny]{$P(A)$}};
+\end{tikzpicture}\end{LTR}}
+\begin{remarque}
+في الشجرة: مجموع الاحتمالات على الفروع الصادرة من نفس العقدة يساوي $1$، واحتمال مسار هو جداء احتمالات فروعه.
+\end{remarque}
+
+\partie{المتغير العشوائي}
+\begin{propriete}[الأمل، التباين، الانحراف المعياري]
+$E(X)=\sum x_ip_i$ \qquad $V(X)=\sum x_i^2p_i-E(X)^2$ \qquad $\sigma(X)=\sqrt{V(X)}$
+\end{propriete}
+\begin{theoreme}[قانون ثنائي الحد]
+نكرر $n$ مرة تجربة مستقلة احتمال نجاحها $p$، و $X$ عدد النجاحات:\\
+$P(X=k)=\dbinom nk p^k(1-p)^{n-k}$ ، \quad $E(X)=np$ ، \quad $V(X)=np(1-p)$.
+\end{theoreme}
+\begin{exemple}
+$n=5$ ، $p=0{,}7$: \ $P(X=3)=10\times0{,}343\times0{,}09=0{,}3087$ و $E(X)=3{,}5$.
+\end{exemple}
+
+\finsujet
+\end{document}

@@ -1,0 +1,238 @@
+% =====================================================================
+% مكتبة البيان للمواضيع — أرشيف الشهادات
+% بكالوريا 2020، شعبة تقني رياضي: نص الموضوع الرسمي (الديوان الوطني للامتحانات والمسابقات)
+% مرقوناً بـ LaTeX، مع حل مفصّل وسلّم تنقيط من إعداد البيان (ليس التصحيح الرسمي).
+% صرّف بـ XeLaTeX. الحل: صرّف corrige.tex
+% =====================================================================
+\documentclass[bac]{bayan-exam}
+
+\session{2020}
+\niveau{تقني رياضي}
+\duree{04 سا و30 د}
+\titre{اختبار في مادة: الرياضيات}
+
+% ترويسة الموضوع الرسمي (بدل ترويسة «البكالوريا التجريبية» في الصنف)
+\makeatletter
+\def\bx@entete@bac{%
+  {\centering\large\bfseries\bx@republique\par\bx@ministere\par الديوان الوطني للامتحانات والمسابقات\par}\vspace{3pt}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries امتحان بكالوريا التعليم الثانوي}{\bfseries الدورة: \bx@session}
+  \bx@bacline{\bfseries الشعبة: \bx@niveau}{}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries\bx@titre}{\bfseries\bx@lblduree: \bx@duree}
+  \hrule height 1.2pt\vspace{3pt}
+  {\centering\small نص الموضوع الرسمي مرقوناً%
+    \ifbx@sol\ — \textbf{الحل وسلّم التنقيط من إعداد منصة البيان، وليسا التصحيح الرسمي}\fi\par}
+  \vspace{4pt}
+  {\centering\bfseries على المترشح أن يختار أحد الموضوعين الآتيين:\par}\vspace{4pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\bx@titre\ / الشعبة: \bx@niveau\ / بكالوريا \bx@session\fi}
+\makeatother
+
+\begin{document}
+\entete
+
+%% =================================================================== الموضوع الأول
+\sujetbac{الأول}
+
+\begin{exercice}[4]
+\cotecote{0.64}{%
+الدالة العددية $f$ معرّفة ومتزايدة تماماً على المجال $[0;+\infty[$ بـ: $f(x)=\dfrac{3x}{\sqrt{4x^2+5}}$. $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد المتجانس $\repere$ و $(D)$ المستقيم ذو المعادلة $y=x$.\par
+المتتالية العددية $(u_n)$ معرّفة بحدّها الأول $u_0$ حيث: $u_0=\dfrac12$ و من أجل كل عدد طبيعي $n$: $u_{n+1}=f\left(u_n\right)$.}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=2.6]
+  \draw[gray!30,step=0.1] (0,0) grid (1.6,1.35);
+  \draw[->] (0,0)--(1.65,0) node[right,font=\scriptsize]{$x$}; \draw[->] (0,0)--(0,1.4) node[above,font=\scriptsize]{$y$};
+  \node[below,font=\tiny] at (1,0){$1$}; \node[left,font=\tiny] at (0,1){$1$}; \node[below left,font=\tiny] at (0,0){$0$};
+  \draw[thick,bxaccent] (0,0)--(1.35,1.35) node[left,font=\scriptsize]{$(D)$};
+  \draw[very thick,bxmain,domain=0:1.6,samples=80] plot (\x,{3*\x/sqrt(4*\x*\x+5)}) node[below,font=\scriptsize]{$(C_f)$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{questions}
+  \item أ) أعد رسم الشكل المقابل ثمّ مثّل على حامل محور الفواصل الحدود $u_0$ ، $u_1$ ، $u_2$ و $u_3$ مبرزاً خطوط الإنشاء.\par
+        ب) ضع تخميناً حول اتجاه تغيّر المتتالية $(u_n)$ وتقاربها.
+  \item أ) برهن أنّه من أجل كل عدد طبيعي $n$: $\dfrac12\le u_n<1$. \quad ب) بيّن أنّ المتتالية $(u_n)$ متزايدة تماماً، ثمّ استنتج أنّها متقاربة.
+  \item المتتالية العددية $(v_n)$ معرفة على $\N$ بـ: $v_n=\dfrac{u_n^2}{1-u_n^2}$. برهن أنّ المتتالية $(v_n)$ هندسية أساسها $\dfrac95$ ، يُطلب تعيين حدها الأول $v_0$.
+  \item أ) اكتب عبارة $v_n$ بدلالة $n$ ثمّ استنتج عبارة $u_n$ بدلالة $n$. \quad ب) احسب نهاية المتتالية $(u_n)$.
+\end{questions}
+\begin{solution}
+  «السلّم» بين $(C_f)$ و $(D)$ انطلاقاً من $u_0=0{,}5$: $u_1\approx0{,}61$ ، $u_2\approx0{,}72$ ، $u_3\approx0{,}81$. \pts{0.5}
+  نخمّن أنّ $(u_n)$ متزايدة وتتقارب نحو $1$ (فاصلة تقاطع $(C_f)$ و $(D)$). \pts{0.25}
+  $u_0=\frac12$ ؛ $f$ متزايدة: $\frac12\le u_n<1$ يعطي $f\left(\frac12\right)\le u_{n+1}<f(1)=1$ مع $f\left(\frac12\right)=\frac{1{,}5}{\sqrt6}\approx0{,}61\ge\frac12$. \pts{0.75}
+  $u_{n+1}-u_n=u_n\left(\dfrac3{\sqrt{4u_n^2+5}}-1\right)>0$ لأن $4u_n^2+5<9$: متزايدة تماماً ومحدودة بـ $1$ فهي متقاربة. \pts{0.75}
+  $u_{n+1}^2=\dfrac{9u_n^2}{4u_n^2+5}$ و $1-u_{n+1}^2=\dfrac{5\left(1-u_n^2\right)}{4u_n^2+5}$ ومنه $v_{n+1}=\dfrac95v_n$ ؛ $v_0=\dfrac{1/4}{3/4}=\dfrac13$. \pts{0.75}
+  $v_n=\dfrac13\left(\dfrac95\right)^n$ ؛ $u_n^2=\dfrac{v_n}{1+v_n}$ و $u_n>0$: $u_n=\sqrt{\dfrac{v_n}{1+v_n}}$ \pts{0.5}
+  $\lim v_n=+\infty$ فـ $\dfrac{v_n}{1+v_n}\to1$ و $\lim u_n=1$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+نعتبر المعادلتين: $693x-216y=738\ \dots(E_1)$ و $77x-24y=82\ \dots(E_2)$ حيث $x$ و $y$ عددان صحيحان.
+\begin{questions}
+  \item جِد $\PGCD(693;216)$ واستنتج أنّ المعادلتين $(E_1)$ و $(E_2)$ متكافئتان.
+  \item تحقّق أنّ الثنائية $(2;3)$ حلّ للمعادلة $(E_2)$ ثمّ أوجد حلولها في $\Z\times\Z$.
+  \item جِد الثنائيات $(x;y)$ حلول المعادلة $(E_2)$ التي تُحقّق: $|y-x|\le54$.
+  \item ليكن $N$ عدداً طبيعياً يُكتب $\overline{\beta68\alpha}$ في النظام ذي الأساس $9$ و يُكتب $\overline{1\alpha\beta0\alpha}$ في النظام ذي الأساس $6$ ، حيث $\alpha$ و $\beta$ عددان طبيعيان.
+        جِد العددين $\alpha$ و $\beta$ ، ثمّ اكتب العدد $N$ في النظام العشري.
+\end{questions}
+\begin{solution}
+  $693=3\times216+45$ ، $216=4\times45+36$ ، $45=36+9$ ، $36=4\times9$: $\PGCD=9$ ؛ وبقسمة $(E_1)$ على $9$ نحصل على $(E_2)$. \pts{1}
+  $77\times2-24\times3=82$ ؛ $77(x-2)=24(y-3)$ و $\PGCD(77;24)=1$: $(x;y)=(2+24k\,;\,3+77k)$ ، $k\in\Z$. \pts{1}
+  $y-x=1+53k$ و $|1+53k|\le54$ يعطي $k\in\{-1;0;1\}$: $(-22;-74)$ ، $(2;3)$ ، $(26;80)$. \pts{0.75}
+  $N=729\beta+486+72+\alpha=1296+216\alpha+36\beta+\alpha$ أي $693\beta-216\alpha=738$: $(\beta;\alpha)$ حلّ لـ $(E_1)$ ،
+  $\beta=2+24k$ و $\alpha=3+77k$ مع $\alpha,\beta<6$: $k=0$ ، $\beta=2$ ، $\alpha=3$ و $N=2019$. \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5]
+يحتوي كيس على أربع كريات حمراء مرقمة بـ: $2$ ، $2$ ، $2$ ، $2$ و ثلاث كريات خضراء مرقمة بـ: $3$ ، $3$ ، $2$. الكريات لا نفرق بينها باللمس، نسحب عشوائياً في آن واحد كريتين من هذا الكيس.
+\begin{questions}
+  \item نعتبر الحدثين: $A$: «الحصول على كريتين تحملان نفس الرقم» و $B$: «الحصول على كريتين مختلفتين في اللون».\par
+        أ) احسب احتمال كل من الحدثين $A$ و $B$.\par
+        ب) بيّن أنّ احتمال الحصول على كريتين تحملان نفس الرقم ومختلفتين في اللون يساوي $\dfrac4{21}$.\par
+        جـ) استنتج احتمال الحصول على كريتين تحملان نفس الرقم أو مختلفتين في اللون.
+  \item ليكن $X$ المتغيّر العشوائي الذي يرفق بكلّ سحب جُداء الرقمين الظاهرين على الكريتين المسحوبتين. عرّف قانون الاحتمال للمتغيّر العشوائي $X$.
+  \item في لعبة، يقوم لاعب بسحب كريتين: إذا كان جُداء رقميهما $4$ يربح $x^2$ دينار، إذا كان جُداء رقميهما $6$ يربح $y^2$ دينار و إذا كان جُداء رقميهما $9$ يخسر $130$ دينار ($x$ و $y$ عددان طبيعيان غير معدومين). عيّن قيمة كلّ من $x$ و $y$ حتى تكون هذه اللعبة عادلة.
+\end{questions}
+\begin{solution}
+  $\binom72=21$ حالة ؛ الرقم $2$ على $5$ كريات و $3$ على كريتين: $P(A)=\dfrac{10+1}{21}=\dfrac{11}{21}$ ؛ $P(B)=\dfrac{4\times3}{21}=\dfrac47$ \pts{1}
+  نفس الرقم ولونان مختلفان: حمراء مع الخضراء ذات الرقم $2$: $\dfrac{4\times1}{21}=\dfrac4{21}$ \pts{0.75}
+  $P(A\cup B)=\dfrac{11+12-4}{21}=\dfrac{19}{21}$ \pts{0.75}
+  $P(X=4)=\dfrac{10}{21}$ ، $P(X=6)=\dfrac{5\times2}{21}=\dfrac{10}{21}$ ، $P(X=9)=\dfrac1{21}$ \pts{1.25}
+  اللعبة عادلة إذا كان الأمل الرياضياتي للربح معدوماً: $10x^2+10y^2-130=0$ أي $x^2+y^2=13$:
+  $(x;y)=(2;3)$ أو $(3;2)$. \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+\textbf{I)} الدالة العددية $g$ معرّفة على المجال $]0;+\infty[$ بـ: $g(x)=-1+x+2\ln x$.
+\begin{questions}
+  \item ادرس اتجاه تغيرات الدالة $g$.
+  \item احسب $g(1)$ ثمّ استنتج إشارة $g(x)$ حسب قيم $x$ من المجال $]0;+\infty[$.
+\end{questions}
+\textbf{II)} الدالة العددية $f$ معرّفة على $]0;+\infty[$ بـ: $f(x)=\dfrac{-1+(x-2)\ln x}x$. $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد المتجانس $\repere$.
+\begin{questions}[resume]
+  \item أ) احسب $\lim\limits_{\substack{x\to0\\x>0}}f(x)$ ثمّ فسّر النتيجة هندسياً. \quad ب) احسب $\lim\limits_{x\to+\infty}f(x)$.
+  \item أ) بيّن أنّه من أجل كل عدد حقيقي $x$ من $]0;+\infty[$: $f'(x)=\dfrac{g(x)}{x^2}$. \quad ب) عيّن اتجاه تغيّر الدالة $f$ ثمّ شكّل جدول تغيّراتها.
+  \item ليكن $(\Gamma)$ المنحنى البياني الممثّل للدالة: $x\mapsto\ln x$ على المجال $]0;+\infty[$.\par
+        أ) احسب $\lim\limits_{x\to+\infty}\left[f(x)-\ln x\right]$ ، ثمّ فسّر النتيجة هندسياً. \quad ب) ادرس وضعية المنحنى $(C_f)$ بالنسبة إلى المنحنى $(\Gamma)$.
+  \item بيّن أنّ المنحنى $(C_f)$ يقطع حامل محور الفواصل في نقطتين فاصلتاهما $\alpha$ و $\beta$ ، ثمّ تحقّق أنّ: $0{,}5<\alpha<0{,}6$ و $2{,}9<\beta<3$.
+  \item ارسم $(\Gamma)$ ثمّ $(C_f)$.
+\end{questions}
+\begin{solution}
+  $g'(x)=1+\dfrac2x>0$: $g$ متزايدة تماماً. \pts{0.5}
+  $g(1)=0$: $g(x)<0$ على $]0;1[$ و $g(x)>0$ على $]1;+\infty[$. \pts{0.5}
+  $(x-2)\ln x\to+\infty$ فـ $\lim\limits_{0^+}f=+\infty$: المستقيم $x=0$ مقارب عمودي. \pts{0.75}
+  $f(x)=-\dfrac1x+\left(1-\dfrac2x\right)\ln x\xrightarrow[x\to+\infty]{}+\infty$ \pts{0.25}
+  بسط المشتقة: $x\left[\ln x+\frac{x-2}x\right]-\left[-1+(x-2)\ln x\right]=2\ln x+x-1=g(x)$ \pts{0.75}
+  $f$ متناقصة على $]0;1]$ ومتزايدة على $[1;+\infty[$ ، و $f(1)=-1$. \pts{0.75}
+  $f(x)-\ln x=-\dfrac{1+2\ln x}x\xrightarrow[x\to+\infty]{}0$: $(C_f)$ و $(\Gamma)$ متقاربان عند $+\infty$. \pts{0.75}
+  $(C_f)$ فوق $(\Gamma)$ على $\left]0;\e^{-\frac12}\right[$ ، تحته على $\left]\e^{-\frac12};+\infty\right[$ ، ويتقاطعان عند $\e^{-\frac12}$. \pts{0.5}
+  على $]0;1]$: $f$ متناقصة من $+\infty$ إلى $-1$ ، $f(0{,}5)\approx0{,}08$ و $f(0{,}6)\approx-0{,}47$ ؛
+  على $[1;+\infty[$: متزايدة من $-1$ إلى $+\infty$ ، $f(2{,}9)\approx-0{,}014$ و $f(3)\approx0{,}033$. \pts{1}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.7]
+    \bxrepere{-1}{7}{-2}{4}
+    \draw[thick,dashed,bxaccent,domain=0.14:7,samples=80] plot (\x,{ln(\x)}) node[above,font=\scriptsize]{$(\Gamma)$};
+    \draw[bx curve,domain=0.25:7,samples=150] plot (\x,{min(4,(-1+(\x-2)*ln(\x))/\x)});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\finsujetbac{الأول}
+
+%% =================================================================== الموضوع الثاني
+\sujetbac{الثاني}
+
+\begin{exercice}[4]
+يحتوي كيس على كريتين خضراوين تحملان الرّقمين $1$ ، $2$ وثلاث كريات حمراء تحمل الأرقام $1$ ، $2$ ، $2$ و أربع كريات بيضاء تحمل الأرقام $2$ ، $3$ ، $3$ ، $4$ (الكريات متماثلة لا نفرق بينها باللمس).\par
+\textbf{I)} نسحب من هذا الكيس $3$ كريات في آن واحد.
+\begin{questions}
+  \item احسب احتمال كل من الحدثين $A$ و $B$ التاليين: $A$: «الحصول على $3$ كريات من نفس اللون» ، $B$: «الحصول على كرية بيضاء على الأقل».
+  \item ليكن $X$ المتغيّر العشوائي الذي يرفق بكلّ سحب أكبر الأرقام المحصل عليها.\par
+        أ) بيّن أنّ: $P(X=3)=\dfrac37$ ثمّ عرّف قانون الاحتمال للمتغيّر العشوائي $X$. \quad ب) احسب الأمل الرياضياتي للمتغيّر العشوائي $X$.
+\end{questions}
+\textbf{II)} نسحب الآن $3$ كريات على التوالي دون إرجاع. ليكن $C$ الحدث: «الحصول على $3$ أرقام جُداؤها عدد زوجي». احسب احتمال $C$.
+\begin{solution}
+  $\binom93=84$ ؛ $P(A)=\dfrac{\binom33+\binom43}{84}=\dfrac5{84}$ ؛ $P(B)=1-\dfrac{\binom53}{84}=\dfrac{74}{84}=\dfrac{37}{42}$ \pts{1}
+  الأرقام: $1$ (مرتان) ، $2$ ($4$ مرات) ، $3$ (مرتان) ، $4$ (مرة). $X=3$: دون الكرية $4$ وبكرية $3$ على الأقل: $\dfrac{\binom83-\binom63}{84}=\dfrac{36}{84}=\dfrac37$ ؛
+  $P(X=4)=\dfrac{\binom82}{84}=\dfrac13$ ، $P(X=2)=\dfrac{\binom63}{84}=\dfrac5{21}$ (لا يمكن $X=1$). \pts{1.25}
+  $E(X)=\dfrac{2\times20+3\times36+4\times28}{84}=\dfrac{65}{21}$ \pts{0.5}
+  الجداء فردي إذا كانت الأرقام الثلاثة فردية (من بين $1,1,3,3$): $\dfrac{4\times3\times2}{9\times8\times7}=\dfrac1{21}$ ، ومنه $P(C)=\dfrac{20}{21}$. \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+\begin{questions}
+  \item أ) ادرس حسب قيم العدد الطبيعي $n$ بواقي القسمة الإقليدية للعدد $3^n$ على $5$.\par
+        ب) استنتج باقي القسمة الإقليدية للعدد: $8^{2020}-2\times3^{1441}-1$ على $5$.
+  \item من أجل كل عدد طبيعي $n$ ، نعتبر العدد الطبيعي $a_n$ حيث: $a_n=3^{n+1}+4$. عيّن الأعداد الطبيعية $n$ التي من أجلها يكون: $a_n\equiv0\,[5]$.
+  \item نعتبر العدد الطبيعي $b_n$ حيث: $b_n=7a_n+5$.\par
+        أ) عيّن القيم الممكنة للقاسم المشترك الأكبر للعددين $a_n$ و $b_n$. \quad ب) بيّن أنّ: $b_n\equiv0\,[5]$ إذا وفقط إذا كان $a_n\equiv0\,[5]$.\par
+        جـ) استنتج الأعداد الطبيعية $n$ التي من أجلها يكون $a_n$ و $b_n$ أوليّين فيما بينهما.
+\end{questions}
+\begin{solution}
+  $3^n\equiv1,3,4,2\,[5]$ حسب $n\equiv0,1,2,3\,[4]$. \pts{0.75}
+  $8\equiv3$ ، $2020\equiv0$ و $1441\equiv1\,[4]$: $1-2\times3-1=-6\equiv4\,[5]$ ، الباقي $4$. \pts{0.75}
+  $3^{n+1}\equiv1\,[5]\iff n+1\equiv0\,[4]$: $n=4k+3$ ، $k\in\N$. \pts{0.75}
+  $\PGCD\left(a_n;b_n\right)=\PGCD\left(a_n;5\right)\in\{1;5\}$ \pts{0.5}
+  $b_n\equiv2a_n\,[5]$ و $2$ قابل للعكس بترديد $5$: $b_n\equiv0\iff a_n\equiv0\,[5]$. \pts{0.5}
+  أوليان فيما بينهما إذا وفقط إذا كان $5\nmid a_n$ ، أي $n\not\equiv3\,[4]$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5]
+المتتالية العددية $(u_n)$ معرّفة بحدّها الأول $u_0$ حيث: $u_0=\dfrac12$ و من أجل كل عدد طبيعي $n$: $u_{n+1}=3-\dfrac4{u_n+2}$.
+\begin{questions}
+  \item برهن بالتراجع أنّه من أجل كل عدد طبيعي $n$: $-1<u_n<2$.
+  \item أ) بيّن أنّه من أجل كل عدد طبيعي $n$: $u_{n+1}-u_n=\dfrac{\left(2-u_n\right)\left(1+u_n\right)}{u_n+2}$. \quad ب) حدّد اتجاه تغيّر المتتالية $(u_n)$ ثمّ استنتج أنّها متقاربة.
+  \item المتتالية العددية $(v_n)$ معرّفة على $\N$ بـ: $v_n=\dfrac{u_n+\alpha}{u_n+1}$ ، حيث $\alpha$ عدد حقيقي.\par
+        أ) اوجد $\alpha$ حتى تكون $(v_n)$ هندسية أساسها $\dfrac14$ ، ثمّ احسب حدّها الأول $v_0$.\par
+        ب) بيّن عندئذٍ أنّه من أجل كل عدد طبيعي $n$: $u_n=\dfrac{2\times4^n-1}{4^n+1}$ ، ثمّ احسب $\lim\limits_{n\to+\infty}u_n$.
+\end{questions}
+\begin{solution}
+  $\varphi(x)=3-\frac4{x+2}$ متزايدة على $]-2;+\infty[$ ، $\varphi(-1)=-1$ و $\varphi(2)=2$ ؛ $u_0=\frac12$ ، والخاصية تنتقل بالتراجع. \pts{1}
+  $u_{n+1}-u_n=\dfrac{3u_n+6-4-u_n^2-2u_n}{u_n+2}=\dfrac{-u_n^2+u_n+2}{u_n+2}=\dfrac{\left(2-u_n\right)\left(1+u_n\right)}{u_n+2}$ \pts{1}
+  الفرق موجب: $(u_n)$ متزايدة تماماً ومحدودة من الأعلى بـ $2$ فهي متقاربة. \pts{0.5}
+  $u_{n+1}=\dfrac{3u_n+2}{u_n+2}$ ومنه $v_{n+1}=\dfrac{(3+\alpha)u_n+2+2\alpha}{4\left(u_n+1\right)}$ ؛ يساوي $\dfrac14v_n$ إذا كان $3+\alpha=1$ و $2+2\alpha=\alpha$ أي $\alpha=-2$ ؛
+  $v_0=\dfrac{\frac12-2}{\frac32}=-1$. \pts{1.25}
+  $v_n=-\left(\dfrac14\right)^n$ و $u_n=\dfrac{2+v_n}{1-v_n}=\dfrac{2\times4^n-1}{4^n+1}$ ، و $\lim u_n=2$. \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+الدالة العددية $f$ معرّفة على المجال $[-1;+\infty[$ بـ: $f(x)=x-1+\dfrac14\left(2\e^{-x}-1\right)^2$. $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد المتجانس $\repere$ (وحدة الطول $2\,\mathrm{cm}$).
+\begin{questions}
+  \item أ) بيّن أنّه من أجل كل عدد حقيقي $x$ من المجال $[-1;+\infty[$: $f'(x)=\left(1-\e^{-x}\right)\left(2\e^{-x}+1\right)$.\par
+        ب) ادرس إشارة $f'(x)$ واستنتج اتجاه تغيّر الدالة $f$. \quad جـ) احسب $\lim\limits_{x\to+\infty}f(x)$ ثمّ شكّل جدول تغيّرات الدالة $f$.
+  \item أ) بيّن أنّ المستقيم $(\Delta)$ ذا المعادلة: $y=x-\dfrac34$ مقارب مائل للمنحنى $(C_f)$. \quad ب) ادرس وضعية $(C_f)$ بالنسبة إلى المستقيم $(\Delta)$.
+  \item بيّن أنّ المنحنى $(C_f)$ يقبل مماساً $(T)$ موازياً للمستقيم $(\Delta)$ يُطلب كتابة معادلة له.
+  \item بيّن أنّ المنحنى البياني $(C_f)$ يقبل نقطة انعطاف يُطلب تعيينها.
+  \item ارسم $(\Delta)$ ، $(T)$ و المنحنى البياني $(C_f)$.
+  \item ليكن $m$ وسيطاً حقيقياً. عيّن مجموعة قيم $m$ التي من أجلها تقبل المعادلة: $f(x)=x+m$ حلين مختلفين.
+\end{questions}
+\begin{solution}
+  $f'(x)=1+\frac14\times2\left(2\e^{-x}-1\right)\left(-2\e^{-x}\right)=1+\e^{-x}-2\e^{-2x}=\left(1-\e^{-x}\right)\left(2\e^{-x}+1\right)$ \pts{0.75}
+  $2\e^{-x}+1>0$ وإشارة $1-\e^{-x}$ إشارة $x$: $f$ متناقصة على $[-1;0]$ ، متزايدة على $[0;+\infty[$. \pts{0.75}
+  $\lim\limits_{+\infty}f=+\infty$ ؛ $f(-1)=-2+\frac14(2\e-1)^2\approx2{,}92$ و $f(0)=-\frac34$. \pts{0.75}
+  $f(x)-\left(x-\frac34\right)=\frac14\left[\left(2\e^{-x}-1\right)^2-1\right]=\e^{-x}\left(\e^{-x}-1\right)\xrightarrow[x\to+\infty]{}0$ \pts{0.75}
+  $(C_f)$ فوق $(\Delta)$ على $[-1;0[$ ، تحته على $]0;+\infty[$ ، ويقطعه في $\left(0;-\frac34\right)$. \pts{0.5}
+  $f'(x)=1\iff\e^{-x}\left(1-2\e^{-x}\right)=0\iff x=\ln2$ ؛ $f(\ln2)=\ln2-1$: $(T):\ y=x-1$ \pts{1}
+  $f''(x)=-\e^{-x}+4\e^{-2x}=\e^{-x}\left(4\e^{-x}-1\right)$ تنعدم عند $\ln4$ مغيّرة إشارتها: النقطة $\left(2\ln2\,;\,2\ln2-\frac{15}{16}\right)$. \pts{0.75}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.8]
+    \bxrepere{-1}{5}{-1}{4}
+    \draw[thick,dashed,bxaccent,domain=-0.25:4.75] plot (\x,{\x-0.75}) node[right,font=\scriptsize]{$(\Delta)$};
+    \draw[thick,dotted,domain=0:5] plot (\x,{\x-1}) node[below,font=\scriptsize]{$(T)$};
+    \draw[bx curve,domain=-0.75:4.8,samples=120] plot (\x,{\x-1+0.25*(2*exp(-\x)-1)^2});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{0.75}
+  $f(x)=x+m\iff h(x)=m$ مع $h(x)=f(x)-x=-1+\frac14\left(2\e^{-x}-1\right)^2$: $h$ متناقصة على $[-1;\ln2]$ من $h(-1)\approx3{,}92$ إلى $-1$ ، ثم متزايدة نحو $-\frac34$ دون بلوغها؛
+  حلان مختلفان إذا وفقط إذا كان $m\in\left]-1;-\dfrac34\right[$ (المستقيمات الموازية لـ $(\Delta)$ المحصورة بين $(T)$ و $(\Delta)$). \pts{1}
+\end{solution}
+\end{exercice}
+
+\finsujetbac[]{الثاني}
+\end{document}

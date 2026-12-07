@@ -1,0 +1,87 @@
+%% =====================================================================
+%%  مكتبة البيان للمواضيع — اختبار تجريبي للسنة الأولى ثانوي (الفصل الثاني)
+%%  المصدر: كتاب «البيان» للسنة الأولى ثانوي — الفصل الثاني، الموضوع التجريبي 7
+%%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+%%  غيّر اسم المؤسسة واسمك أدناه؛ والتصميم من خيارات \documentclass:
+%%    classique | couleur | cadre | colonnes | bac   (و \theme{HEX} للون)
+%% =====================================================================
+%% الحل المفصّل (بيئة hall) يظهر في التصحيح فقط، وكذلك علامات \nuqta.
+\documentclass[classique]{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{جذع مشترك علوم وتكنولوجيا}
+\duree{ساعتان}
+\titre{الاختبار التجريبي السابع — الفصل الثاني}
+
+\begin{document}
+\entete
+
+\begin{exercice}[6][المعادلات والمتراجحات]
+\begin{enumerate}
+\item حل $x^2-6x+8=0$. \nuqta{1}
+\item حل $\dfrac{x-3}{2x+4}>0$. \nuqta{2}
+\item حل $(x+1)^2\le(2x-3)^2$. \nuqta{2}
+\item ناقش حسب قيم الوسيط $m$ حلول المعادلة $(m+2)x=m-1$. \nuqta{1}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[6][مستقيمات بوسيط]
+من أجل كل عدد حقيقي $m$ نعتبر المستقيم $(d_m):\ (m-1)x+2y-4=0$.
+\begin{enumerate}
+\item اكتب معادلة $(d_3)$ على الشكل $y=mx+p$. \nuqta{1}
+\item عيّن $m$ ليكون $(d_m)$ موازياً للمستقيم $(\Delta):\ y=2x+1$، وتحقق أنهما غير منطبقين. \nuqta{2}
+\item بيّن أن كل المستقيمات $(d_m)$ تمر بنقطة ثابتة يطلب تعيينها. \nuqta{2}
+\item عيّن $m$ ليمر $(d_m)$ بالنقطة $\xy23$. \nuqta{1}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[8][مسألة استمثال]
+يريد شخص تسييج حديقة مستطيلة بجانب جدار بسلك طوله $40$ م (لا يُسيَّج الضلع الملاصق للجدار). نسمّي $x$ طول الضلعين العموديين على الجدار.
+\begin{enumerate}
+\item ما المجال الذي يتغير فيه $x$؟ \nuqta{1}
+\item بيّن أن المساحة $A(x)=x(40-2x)$. \nuqta{1}
+\item اكتب $A(x)$ على الشكل النموذجي. \nuqta{2}
+\item عيّن أبعاد الحديقة ذات المساحة العظمى وهذه المساحة. \nuqta{1.5}
+\item لأي قيم $x$ تكون المساحة $150$ م$^2$ على الأقل؟ \nuqta{2.5}
+\end{enumerate}
+\end{exercice}
+
+\finsujet
+
+\begin{hall}[الحل المفصل للموضوع التجريبي السابع]
+\khatwa{التمرين الأول (06 نقاط):}
+\begin{enumerate}
+\item $(x-2)(x-4)=0$: $x=2$ أو $x=4$. \radarnuqta{1}
+\item الصفر $3$ والممنوعة $-2$. الكسر موجب خارج $[-2;3]$: $S=]-\infty;-2[\,\cup\,]3;+\infty[$. \radarnuqta{2}
+\item $(x+1)^2-(2x-3)^2\le0\iff(4-x)(3x-2)\le0$. \radarnuqta{1} الصفران $\frac23$ و $4$ والجداء سالب خارجهما (معامل $x^2$ سالب): $S=\left]-\infty;\frac23\right]\cup[4;+\infty[$. \radarnuqta{1}
+\item $m\neq-2$: $x=\frac{m-1}{m+2}$. $m=-2$: $0\cdot x=-3$ مستحيلة: لا حل. \radarnuqta{1}
+\end{enumerate}
+\khatwa{التمرين الثاني (06 نقاط):}
+\begin{enumerate}
+\item $2x+2y-4=0$ فـ $y=-x+2$. \radarnuqta{1}
+\item $(\Delta):\ 2x-y+1=0$. التوازي: $(m-1)(-1)-2\times2=0$ فـ $m=-3$. \radarnuqta{1.5} عندها $(d_{-3}):\ y=2x+2$ والترتيبتان مختلفتان: غير منطبقين. \radarnuqta{0.5}
+\item $(m-1)x+2y-4=0$ لكل $m$ تكتب $mx+(-x+2y-4)=0$؛ تتحقق لكل $m$ إذا كان $x=0$ و $2y-4=0$: النقطة الثابتة $\xy02$. \radarnuqta{2}
+\item $2(m-1)+6-4=0$ فـ $m=0$. \radarnuqta{1}
+\end{enumerate}
+\khatwa{التمرين الثالث (08 نقاط):}
+% FIG:e07g
+\begin{center}\begin{LTR}\begin{tikzpicture}[font=\small,scale=0.5]
+  \fill[ramiGray!35] (-0.4,4) rectangle (10.4,4.6); \node[font=\scriptsize] at (5,4.3) {\RL{الجدار}};
+  \fill[ramiGreen!12] (0,0) rectangle (10,4);
+  \draw[line width=2pt,ramiOrange] (0,4)--(0,0)--(10,0)--(10,4);
+  \node[left] at (0,2) {$x$}; \node[right] at (10,2) {$x$}; \node[below] at (5,0) {$40-2x$};
+\end{tikzpicture}\end{LTR}\end{center}
+\begin{enumerate}
+\item الضلع الموازي للجدار $40-2x>0$ و $x>0$: $x\in]0;20[$. \radarnuqta{1}
+\item $A(x)=x(40-2x)$. \radarnuqta{1}
+\item $A(x)=-2x^2+40x$؛ $\alpha=10$ و $A(10)=200$: $A(x)=-2(x-10)^2+200$. \radarnuqta{2}
+\item القيمة العظمى $200$ م$^2$ عند $x=10$: الضلعان العموديان $10$ م والموازي $20$ م. \radarnuqta{1.5}
+\item $-2x^2+40x\ge150\iff x^2-20x+75\le0\iff(x-5)(x-15)\le0\iff x\in[5;15]$، وهو داخل $]0;20[$. \radarnuqta{2.5}
+\end{enumerate}
+\begin{masyada}
+في (3) من التمرين الثاني يُطلب البرهان «لكل $m$»: التعويض بقيمتين لـ $m$ يعطي تخميناً جيداً لكن لا يكفي برهاناً إلا إذا تحققنا بعده أن النقطة تنتمي إلى كل المستقيمات.
+\end{masyada}
+\end{hall}
+\end{document}

@@ -1,0 +1,498 @@
+%% =====================================================================
+%%  مكتبة البيان للمواضيع — اختبار تجريبي للسنة الأولى ثانوي (الفصل الأول)
+%%  المصدر: كتاب «البيان» للسنة الأولى ثانوي — الفصل الأول، الموضوع التجريبي 9
+%%  صرّف بـ XeLaTeX. لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+%%  غيّر اسم المؤسسة واسمك أدناه؛ والتصميم من خيارات \documentclass:
+%%    classique | couleur | cadre | colonnes | bac   (و \theme{HEX} للون)
+%% =====================================================================
+%% الحل المفصّل (بيئة hall) يظهر في التصحيح فقط، وكذلك علامات \nuqta.
+\documentclass[cadre]{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{جذع مشترك علوم وتكنولوجيا}
+\duree{ساعتان}
+\titre{الاختبار التجريبي التاسع — الفصل الأول}
+
+\begin{document}
+\entete
+
+\begin{exercice}[6][الأعداد والحساب: قابلية القسمة والاستدلال الحسابي]
+\begin{enumerate}
+\item ليكن $n$ عددًا طبيعيًا ($n \in \N$).
+\begin{enumerate}
+\item أثبت أنه من أجل كل عدد طبيعي $n$، يكون الجداء $n(n + 1)$ دائمًا عددًا زوجيًا (يقبل القسمة على 2). \nuqta{1.5}
+\item أثبت أنّ الجداء $A = n(n + 1)(n + 2)$ يقبل القسمة دائمًا على 6 من أجل كل $n \in \N$. \nuqta{2.0}
+\end{enumerate}
+\item نعتبر العدد الطبيعي ذو الخمسة أرقام $N = \overline{23x5y}$ المكتوب في النظام العشري، حيث $x$ و $y$ رقمان من المجموعة $\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}$.
+\begin{enumerate}
+\item عيّن القيم الممكنة للرقم $y$ حتى يكون العدد $N$ قابلاً للقسمة على 4. \nuqta{1.25}
+\item عيّن قيم الرقم $x$ الموافقة لكل قيمة من قيم $y$ حتى يكون العدد $N$ في آن واحد قابلاً للقسمة على 4 وعلى 9، ثم اكتب الأعداد $N$ الناتجة. \nuqta{1.25}
+\end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[6][الترتيب والمجالات: متراجحات القيمة المطلقة والمتراجحة المثلثية]
+\begin{enumerate}
+\item حل في مجموعة الأعداد الحقيقية $\R$ كلاً من المتراجحتين الآتيتين، وعبّر عن مجموعة الحلول على شكل مجال:
+\begin{enumerate}
+\item المتراجحة الأولى: $|x - 1| \le 2$ (نسمي مجموعة حلولها $I$). \nuqta{1.25}
+\item المتراجحة الثانية: $|x - 4| \le 3$ (نسمي مجموعة حلولها $J$). \nuqta{1.25}
+\end{enumerate}
+\item 
+\begin{enumerate}
+\item عيّن كلاً من المجالين $I \cap J$ (تقاطع الحلين) و $I \cup J$ (اتحاد الحلين). \nuqta{0.75}
+\item مثّل كلاً من المجموعتين $I$ و $J$ وتقاطعهما $I \cap J$ بألوان مميزة على مستقيم الأعداد الحقيقية المدرج. \nuqta{0.75}
+\end{enumerate}
+\item المتراجحة المثلثية الشهيرة:
+\begin{enumerate}
+\item أثبت أنه من أجل أي عددين حقيقيين $a$ و $b$: $|a + b| \le |a| + |b|$. \nuqta{1.0}
+\item متى تتحقق المساواة $|a + b| = |a| + |b|$؟ اختبر هذه الخاصية في الحالتين:
+\[
+\text{الحالة الأولى: } a = 3 \text{ و } b = 4, \qquad \text{الحالة الثانية: } a = 3 \text{ و } b = -4
+\]
+\nuqta{1.0}
+\end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[8][عموميات على الدوال: مسألة تحسين صناعة علبة كرتونية مفتوحة]
+نريد صناعة علبة مفتوحة من الأعلى بدون غطاء انطلاقًا من صفيحة كرتونية مستطيلة الشكل أبعادها $30\text{ cm}$ طولاً و $20\text{ cm}$ عرضًا، وذلك بقص أربعة مربعات متطابقة طول ضلع كل منها $x$ (مقدر بالسنتيمتر $\text{cm}$) من الأركان الأربعة للصفيحة، ثم طي الجوانب القائمة نحو الأعلى.
+\begin{enumerate}
+\item النمذجة الجبرية والهندسية:
+\begin{enumerate}
+\item برر لماذا يجب أن ينتمي المتغير $x$ إلى المجال المفتوح $]0, 10[$. \nuqta{1.0}
+\item عبّر بدلالة $x$ عن أبعاد قاعدة العلبة المستطيلة: الطول $L(x)$، العرض $W(x)$، وارتفاع العلبة $h(x)$. \nuqta{1.0}
+\item بيّن أنّ حجم العلبة الداخلي $V(x)$ (بوحدة $\text{cm}^3$) يُعطى بالدستور:
+\[
+V(x) = x(30 - 2x)(20 - 2x) = 4x(15 - x)(10 - x) = 4x^3 - 100x^2 + 600x
+\]
+\nuqta{1.0}
+\end{enumerate}
+\item الدراسة العددية وجدول القيم:
+احسب صور الأعداد الطبيعية $x \in \{1, 2, 3, 4, 5, 6, 7, 8, 9\}$ بالدالة $V$ وأتمم جدول القيم الآتي: \nuqta{1.5}
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+$x$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ \\
+\hline
+$V(x)$ & & & & & & & & & \\
+\hline
+\end{tabular}
+\end{center}
+\item تحليل التغيرات والتحسين \LR{(Optimisation)}:
+\begin{enumerate}
+\item اعتمادًا على جدول القيم، صف اتجاه تغير الدالة $V$ على المجال $]0, 10[$. \nuqta{1.0}
+\item عيّن القيمة الصحيحة للضلع $x$ التي تجعل حجم العلبة أعظميًا، ثم اعط القيمة التقريبية لأكبر حجم ممكن $V_{\max}$. \nuqta{0.5}
+\end{enumerate}
+\item جدول التغيرات والتمثيل البياني:
+\begin{enumerate}
+\item شكّل جدول تغيرات الدالة $V$ على المجال $]0, 10[$. \nuqta{1.0}
+\item ارسم المنحنى البياني $(C_V)$ الممثل للدالة $V$ على المجال $[0, 10]$ في معلم متعامد مع اختيار سلم رسم مناسب. \nuqta{1.0}
+\end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\finsujet
+
+\begin{hall}[الحل المفصل للموضوع التجريبي التاسع]
+\khatwa{حل التمرين الأول (06 نقاط):}
+\begin{enumerate}
+\item 
+\begin{enumerate}
+\item إثبات أنّ $n(n + 1)$ عدد زوجي دائمًا:
+\tadhkir{كل عدد طبيعي $n$ إما أن يكون زوجيًا من الشكل $n = 2k$ أو فرديًا من الشكل $n = 2k + 1$ حيث $k \in \N$.}
+نناقش الحالتين حسب شفعية العدد $n$:
+\begin{itemize}
+\item \textbf{الحالة الأولى:} إذا كان $n$ زوجيًا، أي $n = 2k$ مع $k \in \N$:
+\[
+n(n + 1) = 2k(2k + 1) = 2 \times [k(2k + 1)]
+\]
+بوضع $k' = k(2k + 1) \in \N$، نجد $n(n + 1) = 2k'$، إذن هو عدد زوجي.
+\item \textbf{الحالة الثانية:} إذا كان $n$ فرديًا، أي $n = 2k + 1$ مع $k \in \N$:
+فإن العدد الموالي له $n + 1 = (2k + 1) + 1 = 2k + 2 = 2(k + 1)$ يكون زوجيًا.
+وعليه:
+\[
+n(n + 1) = (2k + 1) \times 2(k + 1) = 2 \times [(2k + 1)(k + 1)]
+\]
+بوضع $k'' = (2k + 1)(k + 1) \in \N$، نجد $n(n + 1) = 2k''$، إذن هو عدد زوجي.
+\end{itemize}
+نستنتج أنّ جداء أي عددين طبيعيين متعاقبين $n(n + 1)$ هو دائمًا عدد زوجي يقبل القسمة على 2. \radarnuqta{1.50}
+
+\item إثبات أنّ $A = n(n + 1)(n + 2)$ يقبل القسمة دائمًا على 6:
+العدد $A$ هو جداء ثلاثة أعداد طبيعية متتابعة متعاقبة: $n$ و $n+1$ و $n+2$.
+\begin{itemize}
+\item \textbf{قابلية القسمة على 2:} من بين عددين متعاقبين يوجد دائمًا عدد زوجي، وبما أن $n$ و $n+1$ متعاقبان، فإن $n(n+1)$ زوجي كما أثبتنا سابقًا، ومنه $A$ يقبل القسمة على 2.
+\item \textbf{قابلية القسمة على 3:} من بين أي ثلاثة أعداد طبيعية متتابعة، يوجد حتمًا وبشكل دوري مضاعف واحد على الأقل للعدد 3 (لأن باقي قسمة أي عدد على 3 ينتمي إلى $\{0, 1, 2\}$). إذن $A$ يقبل القسمة على 3.
+\end{itemize}
+بما أن $A$ يقبل القسمة على 2 وعلى 3 في آن واحد، وبما أن 2 و 3 عددان أوليان فيما بينهما ($\PGCD(2, 3) = 1$):
+\limadha{خاصية أساسية في الحساب: إذا كان عدد يقبل القسمة على عددين $a$ و $b$ وكان $\PGCD(a, b) = 1$، فإنه يقبل القسمة حتمًا على جدائهما $a \times b$.}
+\begin{masyada}[شرط الأولية في قابلية القسمة على الجداء]
+لا يمكن الحكم بأن عدداً يقبل القسمة على جداء عددين $a \times b$ لمجرد أنه يقبل القسمة على كل منهما على حدة، إلا إذا كان العددان أوليين فيما بينهما أي $\PGCD(a, b) = 1$.
+\textbf{مثال مضاد شهير:} العدد 12 يقبل القسمة على 4 ويقبل القسمة على 6، لكنه لا يقبل القسمة على جدائهما $4 \times 6 = 24$؛ لأن $\PGCD(4, 6) = 2 \ne 1$.
+أما بالنسبة للعددين 2 و 3 فهما أوليان فيما بينهما ($\PGCD(2, 3) = 1$)، لذا فإن قابلية القسمة عليهما معاً تضمن حتماً قابلية القسمة على $2 \times 3 = 6$.
+\end{masyada}
+فإن $A = n(n + 1)(n + 2)$ يقبل القسمة على $2 \times 3 = 6$. \radarnuqta{2.00}
+\end{enumerate}
+
+\item تعيين أرقام العدد $N = \overline{23x5y}$:
+\begin{enumerate}
+\item تعيين قيم الرقم $y$ (قابلية القسمة على 4):
+\tadhkir{يقبل عدد طبيعي القسمة على 4 إذا وفقط إذا كان العدد المكوّن من رقمي آحاده وعشراته يقبل القسمة على 4.}
+العدد المكوّن من رقمي الآحاد والعشرات في $N$ هو $\overline{5y} = 50 + y$.
+نبحث عن قيم $y \in \{0, 1, 2, \dots, 9\}$ التي تجعل $\overline{5y}$ من مضاعفات 4:
+مضاعفات 4 المحصورة بين 50 و 59 هي:
+\[
+52 = 4 \times 13 \quad \text{و} \quad 56 = 4 \times 14
+\]
+إذن القيم الممكنة للرقم $y$ هي: $y = 2$ \quad أو \quad $y = 6$. \radarnuqta{1.25}
+
+\item تعيين قيم الرقم $x$ (قابلية القسمة على 9):
+\tadhkir{يقبل عدد طبيعي القسمة على 9 إذا وفقط إذا كان مجموع أرقامه من مضاعفات 9.}
+مجموع أرقام العدد $N$ هو:
+\[
+S = 2 + 3 + x + 5 + y = 10 + x + y
+\]
+ندرس الحالتين الممكنتين لـ $y$:
+\begin{itemize}
+\item \textbf{إذا كان $y = 2$:}
+يصبح مجموع الأرقام: $S = 10 + x + 2 = 12 + x$.
+بما أن $x \in \{0, 1, \dots, 9\}$، فإن: $12 \le 12 + x \le 21$.
+المضاعف الوحيد للعدد 9 في هذا المجال هو 18.
+وعليه: $12 + x = 18 \implies x = 6$.
+العدد الناتج في هذه الحالة هو: $N_1 = 23652$.
+\item \textbf{إذا كان $y = 6$:}
+يصبح مجموع الأرقام: $S = 10 + x + 6 = 16 + x$.
+بما أن $x \in \{0, 1, \dots, 9\}$، فإن: $16 \le 16 + x \le 25$.
+المضاعف الوحيد للعدد 9 في هذا المجال هو 18.
+وعليه: $16 + x = 18 \implies x = 2$.
+العدد الناتج في هذه الحالة هو: $N_2 = 23256$.
+\end{itemize}
+\tahaqquq{تحقق بالآلة الحاسبة: $23652 \div 36 = 657$ و $23256 \div 36 = 646$، إذن كلاهما يقبل القسمة على $4 \times 9 = 36$.}
+إذن توجد حالتان فقط: $(x, y) = (6, 2)$ والعدد هو $23652$، أو $(x, y) = (2, 6)$ والعدد هو $23256$. \radarnuqta{1.25}
+\end{enumerate}
+\end{enumerate}
+
+\khatwa{حل التمرين الثاني (06 نقاط):}
+\begin{enumerate}
+\item حل المتراجحتين:
+\begin{enumerate}
+\item حل المتراجحة الأولى $|x - 1| \le 2$:
+خاصية: من أجل $r > 0$، $|x - c| \le r \iff c - r \le x \le c + r$.
+هنا $c = 1$ و $r = 2$.
+\[
+|x - 1| \le 2 \iff -2 \le x - 1 \le 2 \iff 1 - 2 \le x \le 1 + 2 \iff -1 \le x \le 3
+\]
+إذن مجموعة الحلول هي المجال المغلق: $I = [-1, 3]$. \radarnuqta{1.25}
+
+\item حل المتراجحة الثانية $|x - 4| \le 3$:
+هنا المركز $c = 4$ ونصف القطر $r = 3$.
+\[
+|x - 4| \le 3 \iff -3 \le x - 4 \le 3 \iff 4 - 3 \le x \le 4 + 3 \iff 1 \le x \le 7
+\]
+إذن مجموعة الحلول هي المجال المغلق: $J = [1, 7]$. \radarnuqta{1.25}
+\end{enumerate}
+
+\item التقاطع والاتحاد والتمثيل الهندسي:
+\begin{enumerate}
+\item تعيين التقاطع والاتحاد:
+\begin{itemize}
+\item تقاطع المجالين هو مجموعة الأعداد المشتركة بينهما:
+\[
+I \cap J = [-1, 3] \cap [1, 7] = [1, 3]
+\]
+\item اتحاد المجالين هو مجموعة الأعداد التي تنتمي إلى أحدهما أو كليهما:
+\[
+I \cup J = [-1, 3] \cup [1, 7] = [-1, 7]
+\]
+\end{itemize}
+\radarnuqta{0.75}
+
+\item التمثيل على المستقيم المدرج:
+\begin{center}
+\begin{shakl}
+\begin{LTR}
+\begin{tikzpicture}[xscale=0.95, yscale=0.85, >=stealth]
+  % المحور المدرج الرئيسي
+  \draw[->, line width=1.1pt, ramiNavy] (-3.0, 0) -- (9.0, 0) node[below=2pt, font=\footnotesize] {$(D)$};
+  \foreach \x in {-2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8} {
+    \draw[line width=0.8pt, ramiNavy] (\x, 0.1) -- (\x, -0.1);
+    \node[below=3pt, font=\scriptsize, ramiGray] at (\x, 0) {$\x$};
+  }
+
+  % طبقة المجال I = [-1, 3]
+  \draw[line width=4pt, ramiTeal, opacity=0.85] (-1, 1.3) -- (3, 1.3);
+  \fill[ramiTeal] (-1, 1.3) circle (3pt);
+  \fill[ramiTeal] (3, 1.3) circle (3pt);
+  \node[anchor=east, font=\footnotesize\bfseries, text=ramiTeal] at (-1.2, 1.3) {$I = [-1, 3]$};
+
+  % طبقة المجال J = [1, 7]
+  \draw[line width=4pt, ramiOrange, opacity=0.85] (1, 0.7) -- (7, 0.7);
+  \fill[ramiOrange] (1, 0.7) circle (3pt);
+  \fill[ramiOrange] (7, 0.7) circle (3pt);
+  \node[anchor=west, font=\footnotesize\bfseries, text=ramiOrange] at (7.2, 0.7) {$J = [1, 7]$};
+
+  % إسقاط التقاطع I \cap J = [1, 3]
+  \draw[dashed, ramiNavy, line width=0.8pt] (1, 0.7) -- (1, -0.9);
+  \draw[dashed, ramiNavy, line width=0.8pt] (3, 1.3) -- (3, -0.9);
+  \draw[line width=5pt, ramiGold!90!black] (1, -0.9) -- (3, -0.9);
+  \fill[ramiNavy] (1, -0.9) circle (3.5pt) node[below=2pt, font=\footnotesize\bfseries] {$1$};
+  \fill[ramiNavy] (3, -0.9) circle (3.5pt) node[below=2pt, font=\footnotesize\bfseries] {$3$};
+  \node[anchor=east, font=\small\bfseries, text=ramiNavy] at (-0.2, -0.9) {\RL{التقاطع: $I \cap J = [1, 3]$}};
+
+  % شريط الاتحاد I \cup J = [-1, 7]
+  \draw[line width=3.5pt, ramiGreen!70!black, opacity=0.9] (-1, -1.9) -- (7, -1.9);
+  \fill[ramiGreen!70!black] (-1, -1.9) circle (3.5pt) node[below=2pt, font=\footnotesize\bfseries] {$-1$};
+  \fill[ramiGreen!70!black] (7, -1.9) circle (3.5pt) node[below=2pt, font=\footnotesize\bfseries] {$7$};
+  \node[anchor=east, font=\small\bfseries, text=ramiGreen!70!black] at (-1.3, -1.9) {\RL{الاتحاد: $I \cup J = [-1, 7]$}};
+\end{tikzpicture}
+\end{LTR}
+\end{shakl}
+\end{center}
+\radarnuqta{0.75}
+\end{enumerate}
+
+\item دراسة المتراجحة المثلثية:
+\begin{enumerate}
+\item البرهان على المتراجحة المثلثية $|a + b| \le |a| + |b|$:
+نعلم أنّ المقدارين $|a + b|$ و $|a| + |b|$ كلاهما عددان حقيقيان موجبان، إذن مقارنتهما تكافئ مقارنة مربعيهما:
+\begin{itemize}
+\item مربع الطرف الأيسر: $(|a + b|)^2 = (a + b)^2 = a^2 + 2ab + b^2$.
+\item مربع الطرف الأيمن:
+\[
+(|a| + |b|)^2 = |a|^2 + 2|a||b| + |b|^2 = a^2 + 2|ab| + b^2
+\]
+\end{itemize}
+نعلم أنه من أجل أي عدد حقيقي $X$ يكون $X \le |X|$، وبوضع $X = ab$ نجد:
+\[
+ab \le |ab| \implies 2ab \le 2|ab|
+\]
+بإضافة $a^2 + b^2$ إلى طرفي المتراجحة:
+\[
+a^2 + 2ab + b^2 \le a^2 + 2|ab| + b^2 \implies (|a + b|)^2 \le (|a| + |b|)^2
+\]
+وبأخذ الجذر التربيعي للطرفين (بما أنهما موجبان):
+\[
+|a + b| \le |a| + |b|
+\]
+وهي المتراجحة المثلثية المطلوبة. \radarnuqta{1.00}
+
+\item شرط المساواة والتطبيق العددي:
+تتحقق المساواة $|a + b| = |a| + |b|$ إذا وفقط إذا كان $ab = |ab|$، أي إذا كان العددان $a$ و $b$ من نفس الإشارة ($ab \ge 0$).
+\begin{itemize}
+\item \textbf{الحالة الأولى ($a = 3$ و $b = 4$):}
+العددان موجبان معًا ($ab = 12 > 0$):
+$|a + b| = |3 + 4| = |7| = 7$.
+$|a| + |b| = |3| + |4| = 3 + 4 = 7$.
+نلاحظ تحقق المساواة: $|3 + 4| = |3| + |4|$.
+\item \textbf{الحالة الثانية ($a = 3$ و $b = -4$):}
+العددان من إشارتين مختلفتين ($ab = -12 < 0$):
+$|a + b| = |3 + (-4)| = |-1| = 1$.
+$|a| + |b| = |3| + |-4| = 3 + 4 = 7$.
+نلاحظ أنّ: $1 < 7$، أي يتحقق الترتيب الصارم: $|3 + (-4)| < |3| + |-4|$.
+\end{itemize}
+\begin{masyada}[حالة تساوي المتراجحة المثلثية]
+لا تتساوى القيمة المطلقة للمجموع مع مجموع القيمتين المطلقتين $|a + b| = |a| + |b|$ دائماً، بل تتحقق المساواة فقط وفقط إذا كان العددان $a$ و $b$ متوافقين في الإشارة:
+\[
+a \times b \ge 0 \quad (\text{كلاهما موجبان أو كلاهما سالبان أو أحدهما معدوم})
+\]
+أما إذا كان العددان مختلفين في الإشارة ($ab < 0$)، فإن تعاكس الإشارتين يُنقص من القيمة المطلقة للمجموع، ويكون دوماً $|a + b| < |a| + |b|$ ترتيباً صارماً.
+\end{masyada}
+\radarnuqta{1.00}
+\end{enumerate}
+\end{enumerate}
+
+\khatwa{حل التمرين الثالث (08 نقاط):}
+\begin{enumerate}
+\item النمذجة الجبرية والهندسية:
+\begin{enumerate}
+\item تبرير المجال $]0, 10[$:
+طول ضلع المربع المقصوص يجب أن يكون موجبًا تمامًا ليكون للعلبة وجود فيزيائي، إذن $x > 0$.
+ومن جهة أخرى، يتم قص مربعين طول ضلع كل منهما $x$ من طرفي العرض البالغ $20\text{ cm}$، فيجب أن يكون العرض المتبقي موجبًا تمامًا:
+\[
+20 - 2x > 0 \implies 2x < 20 \implies x < 10
+\]
+وكذلك بالنسبة للطول: $30 - 2x > 0 \implies x < 15$.
+\begin{masyada}[قيود أبعاد الشكل الهندسي الحقيقي]
+في مسائل النمذجة الهندسية بالدوال، لا تكون مجموعة التعريف هي $\R$ مجردة من الواقع، بل تخضع دائماً للقيود الفيزيائية للأشكال الحقيقية:
+\begin{itemize}
+\item طول ضلع المربع المقصوص يجب أن يكون موجباً تماماً: $x > 0$.
+\item بما أننا نقص مربعين طول ضلع كل منهما $x$ من عرض الصفيحة البالغ $20\text{ cm}$، فيجب أن يبقى العرض موجباً: $20 - 2x > 0 \implies x < 10$.
+\end{itemize}
+إهمال هذه القيود وأخذ قيم جبرية مجردة مثل $x = 12$ أو $x = -2$ خطأ بيداغوجي جسيم، لأنها تعطي أبعاداً سالبة وحجوماً وهمية مستحيلة الصنع واقعياً.
+\end{masyada}
+الشرط المشترك والمتحكم في إمكانية الطي هو: $0 < x < 10$، أي أنّ: $x \in ]0, 10[$. \radarnuqta{1.00}
+
+\item أبعاد قاعدة العلبة:
+\begin{itemize}
+\item طول قاعدة العلبة: $L(x) = 30 - 2x$ (بالسنتيمتر).
+\item عرض قاعدة العلبة: $W(x) = 20 - 2x$ (بالسنتيمتر).
+\item ارتفاع العلبة: $h(x) = x$ (بالسنتيمتر).
+\end{itemize}
+\radarnuqta{1.00}
+
+\begin{center}
+\begin{shakl}
+\begin{LTR}
+\begin{tikzpicture}[scale=0.22, >=stealth]
+  % أبعاد الصفيحة الكرتونية: 30 طولاً و 20 عرضاً
+  % زوايا الصفيحة من (0,0) إلى (30,20) مع قيمة x توضيحية = 4
+  \def\L{30}
+  \def\W{20}
+  \def\x{4}
+
+  % حدود الصفيحة الأصلية كاملة
+  \draw[line width=1.1pt, ramiNavy] (0,0) rectangle (\L,\W);
+
+  % تظليل المربعات الأربعة المقصوصة عند الأركان
+  \fill[ramiRed!25] (0,0) rectangle (\x,\x);
+  \fill[ramiRed!25] (\L-\x,0) rectangle (\L,\x);
+  \fill[ramiRed!25] (0,\W-\x) rectangle (\x,\W);
+  \fill[ramiRed!25] (\L-\x,\W-\x) rectangle (\L,\W);
+
+  % خطوط القص المستمرة للمربعات
+  \draw[line width=1pt, ramiRed] (\x,0) -- (\x,\x) -- (0,\x);
+  \draw[line width=1pt, ramiRed] (\L-\x,0) -- (\L-\x,\x) -- (\L,\x);
+  \draw[line width=1pt, ramiRed] (0,\W-\x) -- (\x,\W-\x) -- (\x,\W);
+  \draw[line width=1pt, ramiRed] (\L-\x,\W) -- (\L-\x,\W-\x) -- (\L,\W-\x);
+
+  % خطوط الطي المتقطعة التي تحدد قاعدة العلبة
+  \draw[dashed, line width=1.2pt, ramiNavy] (\x,\x) rectangle (\L-\x,\W-\x);
+  \fill[ramiTeal!10] (\x,\x) rectangle (\L-\x,\W-\x);
+
+  % تسميات الأبعاد الكلية
+  \draw[<->, line width=0.8pt, ramiNavy] (0, \W+2.5) -- node[above, font=\small\bfseries] {$30\text{ cm}$} (\L, \W+2.5);
+  \draw[<->, line width=0.8pt, ramiNavy] (-2.5, 0) -- node[left, font=\small\bfseries] {$20\text{ cm}$} (-2.5, \W);
+
+  % تسميات أبعاد قاعدة العلبة
+  \draw[<->, line width=0.8pt, ramiTeal] (\x, -2.5) -- node[below, font=\small\bfseries] {$L(x) = 30 - 2x$} (\L-\x, -2.5);
+  \draw[<->, line width=0.8pt, ramiTeal] (\L+2.5, \x) -- node[right, font=\small\bfseries] {$W(x) = 20 - 2x$} (\L+2.5, \W-\x);
+
+  % تسمية ضلع المربع المقصوص x
+  \node[font=\footnotesize\bfseries, ramiRed] at (\x/2, \x/2) {$x$};
+  \node[font=\footnotesize\bfseries, ramiRed] at (\L-\x/2, \x/2) {$x$};
+  \node[font=\footnotesize\bfseries, ramiRed] at (\x/2, \W-\x/2) {$x$};
+  \node[font=\footnotesize\bfseries, ramiRed] at (\L-\x/2, \W-\x/2) {$x$};
+
+  % نص توضيحي داخل قاعدة العلبة
+  \node[font=\small\bfseries, text=ramiNavy, align=center] at (\L/2, \W/2) 
+    {\RL{\textbf{قاعدة العلبة المستطيلة}}\\[2pt]
+     \RL{المساحة: $(30 - 2x)(20 - 2x)$}};
+\end{tikzpicture}
+\end{LTR}
+\end{shakl}
+\end{center}
+
+\item استخراج عبارة الحجم $V(x)$:
+حجم متوازي المستطيلات القائم يُساوي جداء أبعاده الثلاثة:
+\[
+V(x) = L(x) \times W(x) \times h(x) = x(30 - 2x)(20 - 2x)
+\]
+بإخراج العامل المشترك 2 من كل من القوسين:
+\[
+30 - 2x = 2(15 - x) \quad \text{و} \quad 20 - 2x = 2(10 - x)
+\]
+إذن:
+\[
+V(x) = x \times 2(15 - x) \times 2(10 - x) = 4x(15 - x)(10 - x)
+\]
+بنشر العبارة:
+\[
+(15 - x)(10 - x) = 150 - 15x - 10x + x^2 = x^2 - 25x + 150
+\]
+وعليه:
+\[
+V(x) = 4x(x^2 - 25x + 150) = 4x^3 - 100x^2 + 600x
+\]
+\radarnuqta{1.00}
+\end{enumerate}
+
+\item حساب صور القيم وإتمام الجدول:
+نعوض قيم $x$ في الدستور $V(x) = 4x(15 - x)(10 - x)$:
+\begin{itemize}
+\item $x = 1$: $V(1) = 4(1)(14)(9) = 504\text{ cm}^3$.
+\item $x = 2$: $V(2) = 4(2)(13)(8) = 832\text{ cm}^3$.
+\item $x = 3$: $V(3) = 4(3)(12)(7) = 1008\text{ cm}^3$.
+\item $x = 4$: $V(4) = 4(4)(11)(6) = 1056\text{ cm}^3$.
+\item $x = 5$: $V(5) = 4(5)(10)(5) = 1000\text{ cm}^3$.
+\item $x = 6$: $V(6) = 4(6)(9)(4) = 864\text{ cm}^3$.
+\item $x = 7$: $V(7) = 4(7)(8)(3) = 672\text{ cm}^3$.
+\item $x = 8$: $V(8) = 4(8)(7)(2) = 448\text{ cm}^3$.
+\item $x = 9$: $V(9) = 4(9)(6)(1) = 216\text{ cm}^3$.
+\end{itemize}
+جدول القيم المنظم:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+$x$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ \\
+\hline
+$V(x)$ & $504$ & $832$ & $1008$ & $1056$ & $1000$ & $864$ & $672$ & $448$ & $216$ \\
+\hline
+\end{tabular}
+\end{center}
+\radarnuqta{1.50}
+
+\item تحليل التغيرات والتحسين:
+\begin{enumerate}
+\item وصف اتجاه تغير الدالة $V$:
+نلاحظ من قيم الجدول أنّ الحجم $V(x)$ يتزايد من $0$ إلى أن يبلغ ذروته $1056$ عند $x = 4$، ثم يتناقص تدريجيًا من $1056$ إلى أن يقترب من الصفر عند $x \to 10$.
+إذن الدالة $V$ متزايدة على المجال $]0, 4]$ ومتناقصة على المجال $[4, 10[$. \radarnuqta{1.00}
+
+\item تعيين القيمة المثلى والحجم الأكبر:
+القيمة الصحيحة لضلع المربع المقصوص التي تجعل الحجم أعظميًا هي: $x \approx 4\text{ cm}$.
+وأكبر حجم تقريبي تحققه هذه العلبة هو:
+\[
+V_{\max} \approx 1056\text{ cm}^3 \quad (\text{أي ما يُعادل أكثر من لتر واحد: } 1.056\text{ L})
+\]
+\radarnuqta{0.50}
+\end{enumerate}
+
+\item جدول التغيرات والتمثيل البياني:
+\begin{enumerate}
+\item جدول التغيرات:
+\begin{LTR}
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2.5,espcl=3.5]{$x$ / 1, $V(x)$ / 2}{$0$, $4$, $10$}
+\tkzTabVar{-/ $0$, +/ $1056$, -/ $0$}
+\end{tikzpicture}
+\end{center}
+\end{LTR}
+\radarnuqta{1.00}
+
+\item التمثيل البياني لمنحنى الحجم $(C_V)$:
+\begin{LTR}
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \draw[step=1cm,gray!25,very thin] (-0.5,-0.5) grid (11.0,11.5);
+  \draw[->,line width=1.0pt] (-0.5,0) -- (11.0,0) node[right] {$x\ (\text{cm})$};
+  \draw[->,line width=1.0pt] (0,-0.5) -- (0,11.5) node[above] {$V\ (\times 100\text{ cm}^3)$};
+  \node[below left] at (0,0) {$0$};
+  \foreach \x in {1,2,3,4,5,6,7,8,9,10}
+    \draw (\x,0.08) -- (\x,-0.08) node[below] {\footnotesize \x};
+  \foreach \y [evaluate=\y as \val using int(\y*100)] in {2,4,6,8,10}
+    \draw (0.08,\y) -- (-0.08,\y) node[left] {\footnotesize \val};
+  % المنحنى البياني V(x)/100 = (4x^3 - 100x^2 + 600x)/100
+  \draw[domain=0:10,smooth,samples=100,line width=1.3pt,ramiNavy] plot (\x,{(4*\x*\x*\x - 100*\x*\x + 600*\x)/100.0});
+  % القمة العظمى
+  \fill[ramiRed] (4,10.56) circle (2.5pt) node[above] {\footnotesize \RL{الذروة:} $(4, 1056)$};
+  \draw[dashed,ramiRed,line width=0.8pt] (4,0) -- (4,10.56) -- (0,10.56);
+  % نقاط تجريبية
+  \fill[ramiTeal] (1,5.04) circle (1.8pt);
+  \fill[ramiTeal] (2,8.32) circle (1.8pt);
+  \fill[ramiTeal] (3,10.08) circle (1.8pt);
+  \fill[ramiTeal] (5,10.00) circle (1.8pt);
+  \fill[ramiTeal] (6,8.64) circle (1.8pt);
+  \fill[ramiTeal] (7,6.72) circle (1.8pt);
+  \fill[ramiTeal] (8,4.48) circle (1.8pt);
+  \fill[ramiTeal] (9,2.16) circle (1.8pt);
+  \node[ramiNavy,right] at (2.2,9.5) {\bfseries $(C_V)$};
+\end{tikzpicture}
+\end{center}
+\end{LTR}
+\radarnuqta{1.00}
+\end{enumerate}
+\end{enumerate}
+\end{hall}
+\end{document}

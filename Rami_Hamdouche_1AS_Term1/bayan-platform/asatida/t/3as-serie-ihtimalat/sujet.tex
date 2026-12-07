@@ -1,0 +1,148 @@
+% مكتبة البيان للمواضيع — سلسلة تمارين — صرّف بـ XeLaTeX
+% لإظهار عناصر الحل: صرّف الملف corrige.tex
+\documentclass[serie,cadre]{bayan-exam}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{3 علوم تجريبية / رياضيات}
+\axe{الاحتمالات}
+\titre{سلسلة التمارين رقم 9 — الاحتمالات}
+
+% وجه نرد: \nard{x,y}{عدد النقاط}
+\newcommand\nard[2]{%
+  \begin{scope}[shift={(#1)}]
+    \draw[thick,rounded corners=2.5pt,fill=white] (0,0) rectangle (0.9,0.9);
+    \ifcase#2\or
+      \fill (0.45,0.45) circle (1.6pt);
+    \or \fill (0.22,0.68) circle (1.6pt) (0.68,0.22) circle (1.6pt);
+    \or \fill (0.22,0.68) circle (1.6pt) (0.45,0.45) circle (1.6pt) (0.68,0.22) circle (1.6pt);
+    \or \fill (0.22,0.22) circle (1.6pt) (0.22,0.68) circle (1.6pt) (0.68,0.22) circle (1.6pt) (0.68,0.68) circle (1.6pt);
+    \or \fill (0.22,0.22) circle (1.6pt) (0.22,0.68) circle (1.6pt) (0.68,0.22) circle (1.6pt) (0.68,0.68) circle (1.6pt) (0.45,0.45) circle (1.6pt);
+    \or \fill (0.22,0.2) circle (1.6pt) (0.22,0.45) circle (1.6pt) (0.22,0.7) circle (1.6pt) (0.68,0.2) circle (1.6pt) (0.68,0.45) circle (1.6pt) (0.68,0.7) circle (1.6pt);
+    \fi
+  \end{scope}}
+\newcommand\kura[3]{\node[bx ball,ball color=#1] at (#2) {#3};}
+
+\begin{document}
+\entete
+
+%% ===================================================================
+\begin{exercice}[][سحب على التوالي دون إرجاع]
+\cotecote{0.64}{%
+يحتوي صندوق على $6$ كريات: $3$ حمراء، $2$ خضراوان وكرية بيضاء.
+نسحب عشوائياً كريتين على التوالي دون إرجاع.
+\begin{questions}
+  \item ما عدد السحبات الممكنة؟
+  \item احسب احتمال الحوادث: $A$ «الكريتان من نفس اللون» ؛ $B$ «سحب كرية حمراء على الأقل» ؛
+        $C$ «الكرية الثانية بيضاء».
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}
+  \draw[thick,fill=gray!5] (-1.5,0) rectangle (1.5,1.5);
+  \draw[thick] (-1.5,1.5)--(-1.2,1.85)--(1.8,1.85)--(1.5,1.5) (1.5,0)--(1.8,0.35)--(1.8,1.85);
+  \kura{red!75!black}{-1,0.4}{}  \kura{red!75!black}{-0.3,0.4}{}  \kura{red!75!black}{0.4,0.4}{}
+  \kura{green!55!black}{-0.65,1.05}{}  \kura{green!55!black}{0.05,1.05}{}
+  \kura{white!92!black}{1.05,0.4}{}
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  عدد الترتيبات: $6\times5=30$.\\
+  $P(A)=\dfrac{3\times2+2\times1}{30}=\dfrac{8}{30}=\dfrac4{15}$ ؛ \
+  $P(B)=1-P(\overline B)=1-\dfrac{3\times2}{30}=\dfrac45$ ؛ \
+  $P(C)=\dfrac{5\times1}{30}=\dfrac16$.
+\end{solution}
+\end{exercice}
+
+%% ===================================================================
+\begin{exercice}[][احتمالات شرطية]
+ينتج مصنع قطعاً بواسطة آلتين: الآلة $M_1$ تنتج $60\%$ من القطع والآلة $M_2$ الباقي.
+نسبة القطع المعيبة $2\%$ في إنتاج $M_1$ و $5\%$ في إنتاج $M_2$.
+نأخذ قطعة عشوائياً، ونسمي $D$: «القطعة معيبة».
+\begin{questions}
+  \item ترجم المعطيات بشجرة احتمالات.
+  \item احسب $P(D)$.
+  \item القطعة المأخوذة معيبة، ما احتمال أن تكون من إنتاج $M_2$؟
+\end{questions}
+\begin{solution}
+  \begin{figltr}
+  \begin{tikzpicture}[grow=right,level distance=2.3cm,
+      level 1/.style={sibling distance=1.9cm},level 2/.style={sibling distance=0.95cm},
+      every node/.style={font=\small},edge from parent/.style={draw,thick}]
+    \node[circle,fill=black,inner sep=1.5pt]{}
+      child {node[draw,rounded corners,inner sep=2pt] {$M_2$}
+        child {node {$\overline D$} edge from parent node[below,font=\footnotesize]{$0{,}95$}}
+        child {node {$D$} edge from parent node[above,font=\footnotesize]{$0{,}05$}}
+        edge from parent node[below,font=\footnotesize]{$0{,}4$}}
+      child {node[draw,rounded corners,inner sep=2pt] {$M_1$}
+        child {node {$\overline D$} edge from parent node[below,font=\footnotesize]{$0{,}98$}}
+        child {node {$D$} edge from parent node[above,font=\footnotesize]{$0{,}02$}}
+        edge from parent node[above,font=\footnotesize]{$0{,}6$}};
+  \end{tikzpicture}
+  \end{figltr}
+  $P(D)=0{,}6\times0{,}02+0{,}4\times0{,}05=0{,}012+0{,}02=0{,}032$ ؛ \
+  $P_D(M_2)=\dfrac{0{,}02}{0{,}032}=0{,}625$.
+\end{solution}
+\end{exercice}
+
+%% ===================================================================
+\begin{exercice}[][لعبة النرد ومتغير عشوائي]
+\begin{figltr}
+\begin{tikzpicture}
+  \foreach \k in {1,...,6}{\nard{1.25*\k,0}{\k}}
+\end{tikzpicture}
+\end{figltr}
+يرمي لاعب نرداً متوازناً: إذا ظهر الوجه $6$ يربح $3$ دنانير، وإذا ظهر $4$ أو $5$ يربح ديناراً واحداً،
+وفي الحالات الأخرى يخسر ديناراً واحداً. ليكن $X$ ربح اللاعب الجبري.
+\begin{questions}
+  \item عرّف قانون احتمال $X$.
+  \item احسب الأمل الرياضياتي $E(X)$. هل اللعبة في صالح اللاعب؟
+  \item احسب التباين $V(X)$.
+\end{questions}
+\begin{solution}
+  $P(X=3)=\frac16$ ، $P(X=1)=\frac26$ ، $P(X=-1)=\frac36$.\\
+  $E(X)=\dfrac{3+2-3}{6}=\dfrac13>0$: اللعبة في صالح اللاعب.\\
+  $E(X^2)=\dfrac{9+2+3}{6}=\dfrac73$ ومنه $V(X)=\dfrac73-\dfrac19=\dfrac{20}9$.
+\end{solution}
+\end{exercice}
+
+%% ===================================================================
+\begin{exercice}[][تجربة مكررة (قانون ثنائي الحد)]
+احتمال أن يسجّل لاعب كرة سلة رمية حرة هو $0{,}7$. يرمي $5$ رميات مستقلة، و $X$ عدد الرميات الناجحة.
+\begin{questions}
+  \item ما قانون احتمال $X$؟ احسب $P(X=3)$.
+  \item احسب احتمال أن ينجح في رمية واحدة على الأقل.
+  \item احسب $E(X)$ وفسّر النتيجة.
+\end{questions}
+\begin{solution}
+  $X$ يتبع قانون ثنائي الحد $\mathcal B(5;0{,}7)$: \ $P(X=3)=\binom53(0{,}7)^3(0{,}3)^2=10\times0{,}343\times0{,}09=0{,}3087$.\\
+  $P(X\geqslant1)=1-(0{,}3)^5=0{,}99757$.\\
+  $E(X)=5\times0{,}7=3{,}5$: في المتوسط ينجح في $3{,}5$ رميات من $5$.
+\end{solution}
+\end{exercice}
+
+%% ===================================================================
+\begin{exercice}[][جدول ذو مدخلين]
+شمل استطلاع $200$ تلميذ حول ممارسة الرياضة، فكانت النتائج:
+\begin{center}
+\renewcommand\arraystretch{1.4}
+\begin{tabular}{|l|c|c|c|}\hline
+  \rowcolor{gray!15} & يمارس الرياضة $S$ & لا يمارس & المجموع\\\hline
+  ذكور $G$ & $70$ & $30$ & $100$\\\hline
+  إناث $\overline G$ & $50$ & $50$ & $100$\\\hline
+  \rowcolor{gray!8}المجموع & $120$ & $80$ & $200$\\\hline
+\end{tabular}
+\end{center}
+نختار تلميذاً عشوائياً.
+\begin{questions}
+  \item احسب $P(S)$ ، $P(G\cap S)$ و $P_G(S)$.
+  \item هل الحادثتان $G$ و $S$ مستقلتان؟ علّل.
+\end{questions}
+\begin{solution}
+  $P(S)=\dfrac{120}{200}=0{,}6$ ؛ \ $P(G\cap S)=\dfrac{70}{200}=0{,}35$ ؛ \ $P_G(S)=\dfrac{70}{100}=0{,}7$.\\
+  $P(G)\times P(S)=0{,}5\times0{,}6=0{,}3\neq0{,}35$: الحادثتان غير مستقلتين.
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

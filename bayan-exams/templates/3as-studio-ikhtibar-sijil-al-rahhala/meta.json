@@ -1,0 +1,23 @@
+{
+  "lang": "ar",
+  "difficulty": 5,
+  "design": "moderne",
+  "duration": "ساعتان",
+  "id": "3as-studio-ikhtibar-sijil-al-rahhala",
+  "title": "اختبار الفصل الأول — سجل الرحّالة: التذبذب والحصر والجذر",
+  "level": "3AS",
+  "stream": "رياضيات",
+  "term": 1,
+  "type": "اختبار",
+  "chapters": [
+    "النهايات والاستمرارية",
+    "الاشتقاقية ودراسة الدوال",
+    "الدالة الأسية"
+  ],
+  "summary": "رحلة بثلاث محطات وأختام عبور: حاجزان يُستخرجان من الرسم، متباينات أسية تتحكم في تركيب متذبذب، تنصيف ونقد برهان، ثم مماس أفقي يخترقه التذبذب في كل جوار.",
+  "open": true,
+  "main": "sujet.tex",
+  "engine": "xelatex",
+  "reviewed": true,
+  "corrigeToggle": "\\def\\BayanSol{1}"
+}

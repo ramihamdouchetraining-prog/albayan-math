@@ -1,0 +1,91 @@
+% مكتبة البيان للمواضيع — سلسلة تمارين — صرّف بـ XeLaTeX
+\documentclass[serie,couleur]{bayan-exam}
+\theme[FFCA28]{6D4C41}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{3 علوم تجريبية / رياضيات}
+\axe{الدالة الأسية والدالة اللوغاريتمية}
+\titre{سلسلة التمارين رقم 10}
+
+\begin{document}
+\entete
+
+\begin{exercice}[][التبسيط]
+بسّط: \ $\dfrac{\e^{2x}\times\e^{-x+1}}{\e^x}$ ؛ \ $\ln\e^3+\ln\dfrac1\e$ ؛ \ $\ln8-2\ln2$.
+\begin{solution}
+$\e$ ؛ $3-1=2$ ؛ $3\ln2-2\ln2=\ln2$
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][المعادلات]
+حلّ في $\R$: \ $\e^x=3$ ؛ $\ln(x+1)=2$ ؛ $\e^{2x}-4\e^x+3=0$ ؛ $\ln x+\ln(x+2)=\ln3$.
+\begin{solution}
+$\ln3$ ؛ $\e^2-1$ ؛ $\e^x\in\{1;3\}$: $\{0;\ln3\}$ ؛ $x>0$ و $x^2+2x-3=0$: $x=1$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][النهايات الشهيرة]
+احسب: \ $\lim\limits_{+\infty}(x-\ln x)$ ؛ $\lim\limits_{0^+}x\ln x$ ؛ $\lim\limits_{+\infty}\dfrac{\e^x}{x^2}$ ؛ $\lim\limits_{0}\dfrac{\ln(1+x)}{x}$.
+\begin{solution}
+$x\left(1-\frac{\ln x}x\right)\to+\infty$ ؛ $0$ ؛ $+\infty$ ؛ $1$
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][المشتقات]
+احسب مشتقة: \ $x\e^x$ ؛ $\ln\left(x^2+1\right)$ ؛ $\e^{-x^2}$ ؛ $\dfrac{\ln x}{x}$.
+\begin{solution}
+$(x+1)\e^x$ ؛ $\dfrac{2x}{x^2+1}$ ؛ $-2x\e^{-x^2}$ ؛ $\dfrac{1-\ln x}{x^2}$
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][متراجحة شهيرة: $\e^x\geqslant\e x$]
+\cotecote{0.55}{%
+$g(x)=\e^x-\e x$.
+\begin{questions}
+  \item ادرس تغيّرات $g$ واستنتج أن $\e^x\geqslant\e x$ لكل $x\in\R$.
+  \item فسّر النتيجة بيانياً.
+\end{questions}}{%
+\begin{LTR}\begin{tikzpicture}[scale=0.55]
+  \bxrepere{-2}{3}{-1}{6}
+  \draw[bx curve,domain=-2:1.8,samples=60] plot (\x,{exp(\x)}) node[left,font=\tiny]{$y=\e^x$};
+  \draw[thick,bxaccent,domain=-0.35:2.2] plot (\x,{2.71828*\x}) node[right,font=\tiny]{$y=\e x$};
+  \fill (1,2.718) circle (3pt);
+\end{tikzpicture}\end{LTR}}
+\begin{solution}
+$g'(x)=\e^x-\e$: متناقصة على $]-\infty;1]$، متزايدة على $[1;+\infty[$، و $g(1)=0$ أصغر قيمة: $g\geqslant0$.
+المستقيم $y=\e x$ مماس لمنحنى الدالة الأسية عند $(1;\e)$، والمنحنى فوقه.
+\end{solution}
+\end{exercice}
+
+%% ------------------------------------------------------------------ تمارين أُضيفت لإثراء السلسلة
+\begin{exercice}[][متراجحة شهيرة: $\ln x\leqslant x-1$]
+$g$ الدالة المعرّفة على $]0;+\infty[$ بـ: $g(x)=\ln x-x+1$.
+\begin{questions}
+  \item احسب $g'(x)$ وادرس اتجاه تغيّر $g$.
+  \item احسب $g(1)$ واستنتج أنه من أجل كل $x>0$: $\ln x\leqslant x-1$.
+  \item فسّر النتيجة بيانياً.
+\end{questions}
+\begin{solution}
+  $g'(x)=\frac1x-1=\frac{1-x}x$: متزايدة على $]0;1]$ ومتناقصة على $[1;+\infty[$؛ $g(1)=0$ قيمة عظمى، إذن $g\leqslant0$.\\
+  منحنى $\ln$ تحت مماسه $y=x-1$ عند النقطة $(1;0)$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][معادلة أسية بوسيط]
+$m$ وسيط حقيقي. نعتبر المعادلة $(E_m):\ \e^{2x}-(m+1)\e^x+m=0$.
+\begin{questions}
+  \item بيّن أن $(E_m)$ تكافئ $\left(\e^x-1\right)\left(\e^x-m\right)=0$.
+  \item حلّ $(E_m)$ حسب قيم $m$.
+  \item عيّن $m$ حتى يكون للمعادلة حلان أحدهما $\ln3$.
+\end{questions}
+\begin{solution}
+  بالنشر: $\left(\e^x-1\right)\left(\e^x-m\right)=\e^{2x}-(m+1)\e^x+m$، وهو الطرف الأول للمعادلة.\\
+  $\e^x=1$: $x=0$ دائماً ؛ $\e^x=m$: حل $x=\ln m$ إذا كان $m>0$ و $m\neq1$؛ إذا كان $m\leqslant0$ أو $m=1$ فالحل الوحيد $0$.\\
+  $\ln m=\ln3$: $m=3$.
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

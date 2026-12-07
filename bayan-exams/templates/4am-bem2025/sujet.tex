@@ -1,0 +1,176 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[cadre]{bayan-exam}
+
+\etablissement{الديوان الوطني للامتحانات والمسابقات}
+\enseignant{شهادة التعليم المتوسط — موضوع رسمي}
+\anneescolaire{2025/2024}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعتان}
+\titre{شهادة التعليم المتوسط — دورة جوان 2025 — مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{center}\bfseries\large الجزء الأول (12 نقطة)\end{center}
+
+\begin{exercice}[3][الحساب الحرفي والتحليل والجذور والمتراجحة]
+تُعطى العبارة: $E = x^2 - 14x - 32$.
+\begin{questions}
+  \item بيّن أنّه يمكن كتابة العبارة $E$ على الشكل: $E = (x - 7)^2 - 81$.
+  \item حلّل العبارة $E$ إلى جداء عاملين من الدرجة الأولى.
+  \item احسب العبارة $E$ من أجل: $x = \sqrt{3} - 2$.
+  \item أوجد قيم $x$ التي من أجلها تكون العبارة $E - x^2$ موجبة تماماً.
+\end{questions}
+\begin{solution}
+  \khatwa{1. تبيان أنّ $E = (x - 7)^2 - 81$:}
+  $(x - 7)^2 - 81 = x^2 - 14x + 49 - 81 = x^2 - 14x - 32 = E$. \pts{0.5}\\
+  \khatwa{2. تحليل العبارة $E$:}
+  $E = (x - 7)^2 - 9^2 = \big[(x - 7) + 9\big]\big[(x - 7) - 9\big] = (x + 2)(x - 16)$. \pts{0.75}\\
+  \khatwa{3. حساب $E$ من أجل $x = \sqrt{3} - 2$:}
+  $E = (\sqrt{3} - 2 + 2)(\sqrt{3} - 2 - 16) = \sqrt{3}(\sqrt{3} - 18) = 3 - 18\sqrt{3}$. \pts{1.0}\\
+  \khatwa{4. حلّ المتراجحة $E - x^2 > 0$:}
+  $x^2 - 14x - 32 - x^2 > 0 \implies -14x > 32 \implies x < -\dfrac{32}{14} \implies x < -\dfrac{16}{7}$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][القاسم المشترك والمنتصف والدالة الخطية]
+\begin{questions}
+  \item احسب: $\PGCD(1352\,;\,507)$.
+  \item $A(8\,;\,3)$، $C(1352\,;\,507)$ نقطتان من مستوٍ مزوّد بمعلم متعامد ومتجانس $(O\,;\,\vec{i},\vec{j})$.\\
+        احسب إحداثيّتَي النقطة $M$ منتصف القطعة $[AC]$.
+  \item بيّن أنّ النقط: $M$، $A$ و $C$ تنتمي إلى التمثيل البياني لدالة خطيّة.
+\end{questions}
+\begin{solution}
+  \khatwa{1. حساب $\PGCD(1352\,;\,507)$:}
+  $1352 = 507 \times 2 + 338$؛ $507 = 338 \times 1 + 169$؛ $338 = 169 \times 2 + 0 \implies \PGCD(1352\,;\,507) = 169$. \pts{1.0}\\
+  \khatwa{2. إحداثيّتا $M$ منتصف $[AC]$:}
+  $x_M = \dfrac{8 + 1352}{2} = 680$ و $y_M = \dfrac{3 + 507}{2} = 255$؛ إذن $M(680\,;\,255)$. \pts{0.75}\\
+  \khatwa{3. إثبات انتماء $A$، $C$، $M$ إلى التمثيل البياني لدالة خطيّة:}
+  $\dfrac{y_A}{x_A} = \dfrac{3}{8}$، و $\dfrac{y_C}{x_C} = \dfrac{507 \div 169}{1352 \div 169} = \dfrac{3}{8}$، و $\dfrac{y_M}{x_M} = \dfrac{255}{680} = \dfrac{3}{8}$.\\
+  إذن النقط $A$، $C$، $M$ تنتمي إلى التمثيل البياني للدالة الخطية $f(x) = \dfrac{3}{8}x$. \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][المسافة في المعلم وعكس فيثاغورس والانسحاب]
+في مستوٍ منسوب إلى معلم متعامد ومتجانس $(O\,;\,\vec{i},\vec{j})$ تُعطى النقط $R(3\,;\,-1)$، $S(2\,;\,3)$ و $T(-2\,;\,2)$.
+\begin{questions}
+  \item احسب الأطوال $RS$، $RT$ و $ST$.
+  \item ما نوع المثلث $RST$؟ برّر إجابتك.
+  \item احسب إحداثيّتَي النقطة $K$ صورة النقطة $T$ بالانسحاب الذي شعاعه $\vect{SR}$.
+\end{questions}
+\begin{solution}
+  \khatwa{1. حساب الأطوال $RS$، $RT$، $ST$:}
+  $RS = \sqrt{(2 - 3)^2 + (3 - (-1))^2} = \sqrt{1 + 16} = \sqrt{17}$. \pts{0.5}\\
+  $RT = \sqrt{(-2 - 3)^2 + (2 - (-1))^2} = \sqrt{25 + 9} = \sqrt{34}$. \pts{0.25}\\
+  $ST = \sqrt{(-2 - 2)^2 + (2 - 3)^2} = \sqrt{16 + 1} = \sqrt{17}$. \pts{0.25}\\
+  \khatwa{2. نوع المثلث $RST$:}
+  لدينا $ST = RS = \sqrt{17}$ و $ST^2 + RS^2 = 17 + 17 = 34 = RT^2$. فحسب الخاصية العكسية لفيثاغورس المثلث $RST$ قائم في $S$ ومتساوي الساقين. \pts{1.0}\\
+  \khatwa{3. إحداثيّتا $K$ صورة $T$ بالانسحاب الذي شعاعه $\vect{SR}$:}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.30,line cap=round]
+    \rAxes{-3}{4}{-3}{4}
+    \coordinate (R) at (3,-1);
+    \coordinate (S) at (2,3);
+    \coordinate (T) at (-2,2);
+    \coordinate (K) at (-1,-2);
+    \draw[bxmain,thick] (R)--(S)--(T)--cycle;
+    \draw[bxsol,dashed,thick] (T)--(K)--(R);
+    \draw[bxaccent,->,>=Stealth,thick] (S)--(R);
+    \draw[bxaccent,->,>=Stealth,thick] (T)--(K);
+    \rRight{R}{S}{T}
+    \rPt[bxmain]{R}{right}{R}
+    \rPt[bxmain]{S}{above}{S}
+    \rPt[bxmain]{T}{left}{T}
+    \rPt[bxsol]{K}{below}{K}
+  \end{tikzpicture}
+  \end{figltr}
+  $\vect{TK} = \vect{SR}$، ولدينا $\vect{SR}\begin{pmatrix} 3 - 2 \\ -1 - 3 \end{pmatrix} = \begin{pmatrix} 1 \\ -4 \end{pmatrix} = \vect{TK}\begin{pmatrix} x_K + 2 \\ y_K - 2 \end{pmatrix} \implies x_K = -1$ و $y_K = -2$؛ إذن $K(-1\,;\,-2)$. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][الدالة التآلفية وتقاطع مستقيمين]
+$f$ دالة تآلفية، تمثيلها البياني يشمل النقطتين: $H(2\,;\,5)$ و $K(3\,;\,8)$.
+\begin{questions}
+  \item أوجد العبارة الجبرية للدالة $f$.
+  \item لتكن الدالة $g$ المعرّفة بالعبارة: $g(x) = 5x - 7$.
+        \begin{harfs}
+          \item احسب $g(1)$.
+          \item بيّن حسابياً أنّ التمثيلين البيانيين للدالتين $f$ و $g$ يتقاطعان في نقطة يُطلب تعيين إحداثيّتَيها.
+        \end{harfs}
+\end{questions}
+\begin{solution}
+  \khatwa{1. العبارة الجبرية للدالة $f$:}
+  $f(x) = ax + b$ حيث $a = \dfrac{8 - 5}{3 - 2} = 3$. وبما أنّ $f(2) = 5$ فإنّ $3(2) + b = 5 \implies b = -1$. إذن $f(x) = 3x - 1$. \pts{1.25}\\
+  \khatwa{2. أ) حساب $g(1)$:}
+  $g(1) = 5(1) - 7 = -2$. \pts{0.25}\\
+  \khatwa{2. ب) تقاطع التمثيلين البيانيين:}
+  بما أنّ $3 \neq 5$ فالمستقيمان متقاطعان. نحلّ $f(x) = g(x)$: $3x - 1 = 5x - 7 \implies -2x = -6 \implies x = 3$، و $y = f(3) = 8$. إذن يتقاطع التمثيلان في النقطة $(3\,;\,8)$. \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{center}\bfseries\large الجزء الثاني: الوضعية الإدماجية (08 نقاط)\end{center}
+
+\begin{exercice}[8][النسب المثلثية وطالس: مسار سباق]
+الشكل أدناه يمثّل تصميماً لمسار سباق منافسة في العَدْوِ نظّمته إحدى البلديّات بمناسبة الاحتفال بذكرى مجازر 08 ماي 1945 شاركت فيه ثلاث فئات:
+\begin{itemize}[nosep]
+  \item \textbf{الفئة (أ):} تلاميذ من السنة الخامسة ابتدائي يقطعون المسافة من $A$ إلى $C$ مروراً بالنقطة $B$.
+  \item \textbf{الفئة (ب):} تلاميذ من السنة الرابعة متوسّط يقطعون المسافة من $A$ إلى $E$ مروراً بالنقطتين $B$ و $C$ على الترتيب.
+  \item \textbf{الفئة (ج):} تلاميذ من السنة الثالثة ثانوي يقطعون المسافة من $A$ إلى $G$ مروراً بالنقط $B$، $C$، $E$، $F$، $D$ على الترتيب.
+\end{itemize}
+\cotecote{0.58}{%
+إذا علمت أنّ: $G$ نقطة من $[AD]$ حيث $(FG) \parallel (AC)$ و $\tan\widehat{CEF} = 0{,}75$.
+\begin{questions}
+  \item احسب كلاًّ ممّا يلي:
+        \begin{itemize}[nosep]
+          \item المسافة التي يقطعها متسابقو الفئة (أ).
+          \item المسافة التي يقطعها متسابقو الفئة (ب).
+          \item المسافة التي يقطعها متسابقو الفئة (ج).
+        \end{itemize}
+  \item إذا كان باستطاعة متسابق أن يقطع مسافة $30\,\mathrm{km}$ في ظرف $3$ ساعات، فما هي المدّة (بالساعة $\mathrm{h}$) التي يستغرقها لقطع مسافة $6\,\mathrm{km}$ بنفس السرعة؟
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.56,line cap=round,line join=round]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (0,3.0);
+  \coordinate (C) at (2.25,3.0);
+  \coordinate (D) at (2.25,0);
+  \coordinate (E) at (5.45,3.0);
+  \coordinate (F) at (2.25,0.60);
+  \coordinate (G) at (1.80,0);
+  \fill[bxmain!6] (A)--(B)--(C)--(D)--cycle;
+  \fill[bxsol!8] (C)--(E)--(F)--cycle;
+  \draw[bxmain,thick] (A)--(B)--(E)--(F)--(D)--cycle;
+  \draw[bxmain,thick] (C)--(D);
+  \draw[bxgrid!60!black,thick,dashed] (A)--(C);
+  \draw[bxsol,thick] (F)--(G);
+  \rRight{A}{B}{C} \rRight{B}{C}{D} \rRight{F}{C}{E} \rRight{C}{D}{A}
+  \draw[bxaccent,thick] ($(E)+(-0.55,0)$) arc (180:216.87:0.55);
+  \node[below left,font=\scriptsize\bfseries,bxmain] at (A) {$A$};
+  \node[above left,font=\scriptsize\bfseries,bxmain] at (B) {$B$};
+  \node[above right=0pt,font=\scriptsize\bfseries,bxmain] at (C) {$C$};
+  \node[below right,font=\scriptsize\bfseries,bxmain] at (D) {$D$};
+  \node[above right,font=\scriptsize\bfseries,bxmain] at (E) {$E$};
+  \node[left,font=\scriptsize\bfseries,bxsol] at (F) {$F$};
+  \node[below,font=\scriptsize\bfseries,bxsol] at (G) {$G$};
+  \draw[<->,bxgrid!60!black,thin,dashed] (-0.32,0)--(-0.32,3.0) node[midway,left,font=\scriptsize\bfseries,bxmain]{$1500\,\mathrm{m}$};
+  \draw[<->,bxgrid!60!black,thin,dashed] (0,3.52)--(2.25,3.52) node[midway,above,font=\scriptsize\bfseries,bxmain]{$1125\,\mathrm{m}$};
+  \draw[<->,bxgrid!60!black,thin,dashed] (2.55,0)--(2.55,0.60) node[midway,right,font=\scriptsize\bfseries,bxmain]{$300\,\mathrm{m}$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  \khatwa{1. حساب مسافات الفئات الثلاث:}
+  \textbf{الفئة (أ):} $AB + BC = 1500 + 1125 = 2625\,\mathrm{m}$. \pts{1.0}\\
+  \textbf{الفئة (ب):} لدينا $CF = 1500 - 300 = 1200\,\mathrm{m}$. في المثلث $CEF$ القائم في $C$: $\tan\widehat{CEF} = \dfrac{CF}{CE} \implies 0{,}75 = \dfrac{1200}{CE} \implies CE = 1600\,\mathrm{m}$.\\
+  إذن مسافة الفئة (ب) هي: $2625 + 1600 = 4225\,\mathrm{m}$. \pts{1.5}\\
+  \textbf{الفئة (ج):} بفيثاغورس في $CEF$: $EF = \sqrt{1200^2 + 1600^2} = \sqrt{4\,000\,000} = 2000\,\mathrm{m}$.\\
+  وبطالس في المثلث $DAC$ ($(FG) \parallel (AC)$): $\dfrac{DA}{DG} = \dfrac{DC}{DF} \implies \dfrac{1125}{DG} = \dfrac{1500}{300} \implies DG = 225\,\mathrm{m}$.\\
+  ومنه مسافة الفئة (ج) هي: $4225 + 2000 + 300 + 225 = 6750\,\mathrm{m}$. \pts{2.5}\\
+  \khatwa{2. المدّة المستغرقة لقطع $6\,\mathrm{km}$:}
+  بالتناسبية: $t = \dfrac{3 \times 6}{30} = 0{,}6\,\mathrm{h}$ (أي $36$ دقيقة). \pts{1.0}\\
+  انسجام الإجابة ($1{,}0$) وتنظيم وتقديم الورقة ($1{,}0$). \pts{2.0}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

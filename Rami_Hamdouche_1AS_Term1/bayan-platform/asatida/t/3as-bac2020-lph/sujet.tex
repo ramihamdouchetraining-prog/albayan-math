@@ -1,0 +1,167 @@
+% =====================================================================
+% مكتبة البيان للمواضيع — أرشيف الشهادات
+% بكالوريا 2020، شعبتا آداب وفلسفة ولغات أجنبية: نص الموضوع الرسمي (الديوان الوطني للامتحانات والمسابقات)
+% مرقوناً بـ LaTeX، مع حل مفصّل وسلّم تنقيط من إعداد البيان (ليس التصحيح الرسمي).
+% صرّف بـ XeLaTeX. الحل: صرّف corrige.tex
+% =====================================================================
+\documentclass[bac]{bayan-exam}
+
+\session{2020}
+\niveau{آداب وفلسفة، لغات أجنبية}
+\duree{02 سا و30 د}
+\titre{اختبار في مادة: الرياضيات}
+
+% ترويسة الموضوع الرسمي (بدل ترويسة «البكالوريا التجريبية» في الصنف)
+\makeatletter
+\def\bx@entete@bac{%
+  {\centering\large\bfseries\bx@republique\par\bx@ministere\par الديوان الوطني للامتحانات والمسابقات\par}\vspace{3pt}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries امتحان بكالوريا التعليم الثانوي}{\bfseries الدورة: \bx@session}
+  \bx@bacline{\bfseries الشعبة: \bx@niveau}{}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries\bx@titre}{\bfseries\bx@lblduree: \bx@duree}
+  \hrule height 1.2pt\vspace{3pt}
+  {\centering\small نص الموضوع الرسمي مرقوناً%
+    \ifbx@sol\ — \textbf{الحل وسلّم التنقيط من إعداد منصة البيان، وليسا التصحيح الرسمي}\fi\par}
+  \vspace{4pt}
+  {\centering\bfseries على المترشح أن يختار أحد الموضوعين الآتيين:\par}\vspace{4pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\bx@titre\ / الشعبة: \bx@niveau\ / بكالوريا \bx@session\fi}
+\makeatother
+
+\begin{document}
+\entete
+
+%% =================================================================== الموضوع الأول
+\sujetbac{الأول}
+
+\begin{exercice}[6]
+لتكن الأعداد الطبيعية $a$ ، $b$ و $c$ حيث: $a=2020$ ، $b=2970$ و $c=1441$.
+\begin{questions}
+  \item عيّن باقي القسمة الإقليدية لكلّ من الأعداد $a$ ، $b$ و $c$ على $9$.
+  \item تحقّق أنّ العددين $b$ و $(a+5)$ متوافقان بترديد $9$.
+  \item تحقّق أنّ: $2a\equiv-1\,[9]$ ثمّ استنتج باقي القسمة الإقليدية للعدد $(2a)^{31}$ على $9$.
+  \item بيّن أنّ العدد $\left(3a-2b-12c^2\right)$ يقبل القسمة على $9$.
+\end{questions}
+\begin{solution}
+  $2020=9\times224+4$ ، $2970=9\times330$ ، $1441=9\times160+1$: البواقي $4$ ، $0$ ، $1$. \pts{1.5}
+  $a+5\equiv9\equiv0\equiv b\,[9]$ \pts{1.5}
+  $2a\equiv8\equiv-1\,[9]$ ، ومنه $(2a)^{31}\equiv(-1)^{31}=-1\equiv8\,[9]$: الباقي $8$. \pts{1.5}
+  $3a-2b-12c^2\equiv12-0-12=0\,[9]$ \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[6]
+لتكن $(u_n)$ متتالية حسابية حدّها الأول $u_0$ و أساسها $r$ حيث: $u_2-u_0=4$ و $u_1+u_3=16$.
+\begin{questions}
+  \item احسب الحدّ $u_2$ ، ثمّ الحدّ $u_0$ و استنتج الأساس $r$ للمتتالية $(u_n)$.
+  \item أ) بيّن أنّ الحدّ العام للمتتالية $(u_n)$ معرّف بـ: $u_n=4+2n$. \quad ب) حدّد مع التّبرير اتجاه تغيّر المتتالية $(u_n)$.
+  \item بيّن أنّ العدد $2020$ حدّ من حدود المتتالية $(u_n)$ ، محدّداً رُتبته.
+  \item احسب المجموع $S$ المعرّف بـ: $S=u_0+u_1+\dots+u_{1008}$.
+\end{questions}
+\begin{solution}
+  $u_1+u_3=2u_2=16$ ومنه $u_2=8$ ؛ $u_2-u_0=2r=4$ ومنه $r=2$ و $u_0=4$. \pts{1.5}
+  $u_n=u_0+nr=4+2n$ \pts{1} ؛ $r=2>0$: متزايدة تماماً. \pts{1}
+  $4+2n=2020$ يعطي $n=1008$: $2020=u_{1008}$ ، وهو الحد ذو الرتبة $1009$. \pts{1}
+  $S=\dfrac{1009\left(u_0+u_{1008}\right)}2=\dfrac{1009\times2024}2=1\,021\,108$ \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[8]
+الدالة العددية $f$ معرّفة على $\R$ بـ: $f(x)=x^3-6x^2+9x-4$ ، و $(C_f)$ التّمثيل البياني لـ $f$ في المستوي المنسوب الى المعلم المتعامد المتجانس $\repere$.
+\begin{questions}
+  \item احسب نهاية الدّالة $f$ عند كلّ من $-\infty$ و $+\infty$.
+  \item أ) بيّن أنّه من أجل كلّ عدد حقيقي $x$: $f'(x)=3(x-1)(x-3)$ ، ثمّ ادرس إشارة $f'(x)$ على $\R$. \quad ب) استنتج اتجاه تغيّر $f$ ثمّ شكّل جدول تغيّراتها.
+  \item اكتب معادلة لـ $(T)$ المماس للمنحنى $(C_f)$ في النّقطة $A$ التي فاصلتها $2$.
+  \item أ) تحقّق أنّه من أجل كلّ عدد حقيقي $x$: $f(x)=(x-1)^2(x-4)$. \quad ب) حل في $\R$ المعادلة $f(x)=0$ ثمّ استنتج نقط تقاطع $(C_f)$ وحامل محور الفواصل.
+  \item احسب $f(0)$ ثمّ ارسم كلاً من $(T)$ و $(C_f)$.
+\end{questions}
+\begin{solution}
+  $\lim\limits_{-\infty}f=-\infty$ و $\lim\limits_{+\infty}f=+\infty$ \pts{1}
+  $f'(x)=3x^2-12x+9=3(x-1)(x-3)$: موجبة على $]-\infty;1[\,\cup\,]3;+\infty[$ ، سالبة على $]1;3[$. \pts{1.5}
+  $f$ متزايدة على $]-\infty;1]$ و $[3;+\infty[$ ، متناقصة على $[1;3]$ ؛ $f(1)=0$ و $f(3)=-4$. \pts{1.5}
+  $f(2)=-2$ و $f'(2)=-3$: $(T):\ y=-3x+4$ \pts{1}
+  $(x-1)^2(x-4)=\left(x^2-2x+1\right)(x-4)=x^3-6x^2+9x-4$ \pts{0.75}
+  $f(x)=0\iff x=1$ أو $x=4$: النقطتان $(1;0)$ و $(4;0)$. \pts{0.75}
+  $f(0)=-4$ \pts{0.5}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.55]
+    \bxrepere{-1}{5}{-5}{2}
+    \draw[thick,dashed,bxaccent,domain=1.2:2.9] plot (\x,{-3*\x+4}) node[right,font=\scriptsize]{$(T)$};
+    \draw[bx curve,domain=-0.15:4.45,samples=120] plot (\x,{\x*\x*\x-6*\x*\x+9*\x-4});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1}
+\end{solution}
+\end{exercice}
+
+\finsujetbac[\par\vspace{10pt}]{الأول}
+
+%% =================================================================== الموضوع الثاني
+\sujetbac{الثاني}
+
+\begin{exercice}[6]
+لتكن $(u_n)$ متتالية هندسية حدّها الأول $u_1$ ، حدودها موجبة تماماً حيث: $u_3\times u_5=2916$.
+\begin{questions}
+  \item احسب الحد $u_4$.
+  \item علماً أنّ $u_3=18$ ، تحقّق أنّ أساس المتتالية $(u_n)$ هو $3$.
+  \item احسب الحدّ الأول $u_1$ ، ثمّ اكتب عبارة الحد العام $u_n$ بدلالة $n$.
+  \item عيّن رتبة الحدّ الذي قيمته $1458$. \ (لاحظ أنّ: $729=3^6$)
+  \item احسب بدلالة $n$ المجموع $S_n$ حيث: $S_n=u_1+u_2+\dots+u_n$.
+\end{questions}
+\begin{solution}
+  $u_3\times u_5=u_4^2=2916$ و $u_4>0$: $u_4=54$. \pts{1.25}
+  $q=\dfrac{u_4}{u_3}=\dfrac{54}{18}=3$ \pts{1}
+  $u_1=\dfrac{u_3}{q^2}=2$ و $u_n=2\times3^{\,n-1}$ \pts{1.25}
+  $2\times3^{\,n-1}=1458$ أي $3^{\,n-1}=729=3^6$ ومنه $n=7$: الحد السابع. \pts{1.25}
+  $S_n=2\times\dfrac{3^n-1}{3-1}=3^n-1$ \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[6]
+$a$ و $b$ عددان صحيحان حيث: $a\equiv2\,[7]$ ، $b=2020$.
+\begin{questions}
+  \item عيّن باقي القسمة الإقليدية للعدد $b$ على $7$.
+  \item بيّن أنّ: $a^2+b^2\equiv-1\,[7]$ ثمّ استنتج أنّ العدد $\left(a^2+b^2\right)^{1962}-8$ يقبل القسمة على $7$.
+  \item أ) عيّن بواقي القسمة الإقليدية لكلّ من الأعداد $4$ ، $4^2$ و $4^3$ على $7$.\par
+        ب) بيّن أنّه من أجل كلّ عدد طبيعي $n$: $4^{3n}\equiv1\,[7]$ ثمّ استنتج أنّ: $4^{3n+1}\equiv4\,[7]$. \quad جـ) بيّن أنّ: $b^{21}\equiv1\,[7]$.
+  \item عيّن الأعداد الطبيعية $n$ بحيث يكون: $4^n+a+b^{21}\equiv0\,[7]$.
+\end{questions}
+\begin{solution}
+  $2020=7\times288+4$: الباقي $4$. \pts{1}
+  $a^2+b^2\equiv4+16=20\equiv6\equiv-1\,[7]$ ؛ $(-1)^{1962}-8=1-8=-7\equiv0\,[7]$ \pts{1.5}
+  $4\equiv4$ ، $4^2\equiv2$ ، $4^3=64\equiv1\,[7]$ \pts{0.75}
+  $4^{3n}=\left(4^3\right)^n\equiv1$ ، ومنه $4^{3n+1}\equiv4\,[7]$. \pts{0.75}
+  $b\equiv4\,[7]$ ، فـ $b^{21}\equiv4^{3\times7}\equiv1\,[7]$. \pts{0.75}
+  $4^n+2+1\equiv0$ أي $4^n\equiv4\,[7]$ ، ومنه $n=3k+1$ ، $k\in\N$. \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[8]
+نعتبر الدّالة العددية $f$ المعرّفة على $\R$ بـ: $f(x)=\dfrac13x^3+2x^2+3x$ ، و $(C_f)$ التمثيل البياني للدّالة $f$ في المستوي المنسوب إلى المعلم المتعامد المتجانس $\repere$.
+\begin{questions}
+  \item احسب نهاية الدّالة $f$ عند كلّ من $-\infty$ و $+\infty$.
+  \item أ) بيّن أنّه من أجل كلّ عدد حقيقي $x$: $f'(x)=(x+3)(x+1)$ ، ثمّ ادرس إشارة $f'(x)$ على $\R$. \quad ب) استنتج اتجاه تغيّر $f$ ، ثمّ شكّل جدول تغيّراتها.
+  \item بيّن أنّ النقطة $A\left(-2;-\dfrac23\right)$ هي نقطة انعطاف للمنحنى $(C_f)$.
+  \item اكتب معادلة لـ $(D)$ المماس للمنحنى $(C_f)$ في النقطة $A$.
+  \item احسب $f(0)$ ثمّ ارسم كلاً من $(D)$ و $(C_f)$.
+\end{questions}
+\begin{solution}
+  $\lim\limits_{-\infty}f=-\infty$ و $\lim\limits_{+\infty}f=+\infty$ \pts{1}
+  $f'(x)=x^2+4x+3=(x+3)(x+1)$: موجبة على $]-\infty;-3[\,\cup\,]-1;+\infty[$ ، سالبة على $]-3;-1[$. \pts{1.5}
+  $f$ متزايدة على $]-\infty;-3]$ و $[-1;+\infty[$ ، متناقصة على $[-3;-1]$ ؛ $f(-3)=0$ و $f(-1)=-\frac43$. \pts{1.5}
+  $f''(x)=2x+4$ تنعدم عند $-2$ مغيّرة إشارتها، و $f(-2)=-\frac83+8-6=-\frac23$: $A$ نقطة انعطاف. \pts{1.25}
+  $f'(-2)=-1$: $(D):\ y=-(x+2)-\dfrac23=-x-\dfrac83$ \pts{1}
+  $f(0)=0$ \pts{0.5}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.6]
+    \bxrepere{-5}{1}{-3}{2}
+    \draw[thick,dashed,bxaccent,domain=-3.5:-0.5] plot (\x,{-\x-8/3}) node[right,font=\scriptsize]{$(D)$};
+    \draw[bx curve,domain=-4.6:0.55,samples=120] plot (\x,{\x*\x*\x/3+2*\x*\x+3*\x});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1.25}
+\end{solution}
+\end{exercice}
+
+\finsujetbac[]{الثاني}
+\end{document}

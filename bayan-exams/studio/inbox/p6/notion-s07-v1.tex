@@ -1,0 +1,577 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1.1cm,headheight=15pt,headsep=7pt,footskip=17pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+
+\providecommand\UseMathForPositioningText{}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\setotherlanguage{english}
+\setmainfont{Amiri}
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.03]{Amiri}
+
+\definecolor{caseink}{HTML}{292F35}
+\definecolor{caseaccent}{HTML}{7B5B32}
+\definecolor{casepaper}{HTML}{F6F3EC}
+\definecolor{caseline}{HTML}{D1C8B8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\linespread{1.06}
+\setlist[enumerate]{itemsep=6pt,topsep=4pt,parsep=0pt,partopsep=0pt}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small ورقة تحقيق \quad | \quad اختبار الفصل الأول}
+\fancyhead[L]{\small الثالثة ثانوي \quad • \quad علوم تجريبية}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\newcommand{\EvidenceHeading}[3]{%
+  \vspace{3pt}%
+  \begin{tcolorbox}[
+    colback=casepaper,
+    colframe=caseline,
+    boxrule=0.5pt,
+    arc=0pt,
+    borderline east={3pt}{0pt}{caseaccent},
+    left=8pt,right=10pt,top=4pt,bottom=4pt
+  ]
+  {\large\bfseries\color{caseink} الدليل #1 \quad | \quad #2}
+  \hfill {\bfseries #3 نقاط}
+  \end{tcolorbox}%
+}
+
+\newenvironment{SolutionFrame}
+  {\begin{tcolorbox}[
+    enhanced,
+    breakable,
+    colback=white,
+    colframe=caseaccent,
+    boxrule=0.6pt,
+    arc=0pt,
+    left=7pt,right=7pt,top=5pt,bottom=5pt,
+    before skip=5pt,after skip=5pt,
+    title={محضر التصحيح وتوزيع النقاط},
+    colbacktitle=caseink,
+    coltitle=white,
+    fonttitle=\bfseries
+  ]}
+  {\end{tcolorbox}}
+
+\begin{document}
+
+% ترويسة المحضر والبصمة.
+\begin{LTR}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \path[fill=caseink] (0,0) rectangle (18.65,2.10);
+
+  % بصمة مبسطة من أقواس متداخلة.
+  \draw[white,line width=0.65pt]
+    (0.47,0.46)
+    .. controls (0.42,1.39) and (0.70,1.82) ..
+    (1.21,1.82)
+    .. controls (1.75,1.82) and (2.02,1.39) ..
+    (1.96,0.49);
+  \draw[white,line width=0.65pt]
+    (0.66,0.43)
+    .. controls (0.59,1.24) and (0.80,1.61) ..
+    (1.21,1.61)
+    .. controls (1.62,1.61) and (1.81,1.23) ..
+    (1.76,0.40);
+  \draw[white,line width=0.65pt]
+    (0.86,0.39)
+    .. controls (0.78,1.10) and (0.92,1.39) ..
+    (1.21,1.39)
+    .. controls (1.50,1.39) and (1.62,1.09) ..
+    (1.57,0.37);
+  \draw[white,line width=0.65pt]
+    (1.05,0.38)
+    .. controls (0.99,0.98) and (1.04,1.18) ..
+    (1.21,1.18)
+    .. controls (1.37,1.18) and (1.43,0.96) ..
+    (1.37,0.38);
+  \draw[white,line width=0.65pt]
+    (1.21,0.34) -- (1.21,0.97);
+
+  \draw[white,opacity=0.65,line width=0.6pt]
+    (2.40,0.25) -- (2.40,1.85);
+
+  \node[anchor=east,text=white,font=\large\bfseries]
+    at (18.20,1.56)
+    {\RL{اختبار الفصل الأول \quad | \quad ورقة تحقيق}};
+  \node[anchor=east,text=white,font=\small]
+    at (18.20,0.82)
+    {\RL{السنة الثالثة ثانوي \quad • \quad شعبة العلوم التجريبية}};
+  \node[anchor=west,text=white,font=\small\bfseries]
+    at (2.72,1.36)
+    {\RL{المدة: ساعتان}};
+  \node[anchor=west,text=white,font=\small]
+    at (2.72,0.70)
+    {\RL{المجموع: 20 نقطة}};
+\end{tikzpicture}
+\end{center}
+\end{LTR}
+
+\begin{tcolorbox}[
+  colback=white,
+  colframe=caseline,
+  boxrule=0.45pt,
+  arc=0pt,
+  left=7pt,right=7pt,top=4pt,bottom=4pt
+]
+{\bfseries بطاقة التلميذ}\quad
+الاسم واللقب: \dotfill
+\quad القسم: \dotfill
+\quad التاريخ: \dotfill
+\end{tcolorbox}
+
+\begin{tcolorbox}[
+  colback=casepaper,
+  colframe=caseline,
+  boxrule=0.4pt,
+  arc=0pt,
+  left=7pt,right=7pt,top=3pt,bottom=3pt
+]
+{\bfseries تنبيه هادئ}\quad
+القراءة البيانية تساعد على التخمين؛ ويُطلب التبرير بالحساب أو بالبرهان.
+\end{tcolorbox}
+
+\EvidenceHeading{01}{الحكم والتعليل}{05}
+
+%%EXO points=05 title="الحكم والتعليل" idea="اختبار ادعاءات بالنهايات والاشتقاق والاستمرارية والمعادلات التفاضلية مع تبرير أو مثال مضاد"
+لكل ادعاء، ضع علامة في خانة الحكم، ثم برّر الحكم ببرهان أو بمثال مضاد. لكل ادعاء نقطة واحدة.
+
+\begin{enumerate}
+  \item \(\square\) صحيح \quad \(\square\) خطأ.\quad
+  إذا كانت \(f\) مستمرة على \([0;1]\) وكان \(f(0)f(1)>0\)، فإن المعادلة \(f(x)=0\) لا تقبل حلاً في \([0;1]\).
+
+  \item \(\square\) صحيح \quad \(\square\) خطأ.\quad
+  إذا كانت \(f\) قابلة للاشتقاق عند \(a\) و\(f'(a)=0\)، فإن \(f\) تقبل قيمة حدية محلية عند \(a\).
+
+  \item \(\square\) صحيح \quad \(\square\) خطأ.\quad
+  إذا \(\lim_{x\to+\infty}f(x)=0\)، فلا بد أن تصبح \(f(x)=0\) ابتداءً من عدد حقيقي معيّن.
+
+  \item \(\square\) صحيح \quad \(\square\) خطأ.\quad
+  إذا كانت \(y\) حلاً على \(\mathbb{R}\) للمعادلة \(y'=-2y+4\)، ووجد \(t_0\) بحيث \(y(t_0)=2\)، فإن \(y\) ثابتة على \(\mathbb{R}\).
+
+  \item \(\square\) صحيح \quad \(\square\) خطأ.\quad
+  إذا كانت \(f\) مستمرة على \([-2;2]\) وتحقق \(f(-2)<0<f(2)\)، فإن المعادلة \(f(x)=0\) تقبل حلاً وحيداً في \(]-2;2[\).
+\end{enumerate}
+%%ENDEXO
+
+\ifdefined\BayanSol
+\begin{SolutionFrame}
+%%SOL
+لكل ادعاء: \(0{,}25\) نقطة للحكم و\(0{,}75\) نقطة للتبرير.
+
+\begin{enumerate}
+  \item \textbf{خطأ.} خذ
+  \[
+  f(x)=\left(x-\frac12\right)^2-\frac1{16}.
+  \]
+  الدالة مستمرة، و\(f(0)=f(1)=\frac3{16}>0\)، لكن \(f(\frac14)=0\). تساوي إشارتي الطرفين لا يمنع وجود حلول داخل المجال.
+
+  \item \textbf{خطأ.} خذ \(f(x)=x^3\) و\(a=0\). لدينا \(f'(0)=0\)، لكن \(f(x)<0\) عندما \(x<0\)، و\(f(x)>0\) عندما \(x>0\)، فلا قيمة حدية محلية عند \(0\).
+
+  \item \textbf{خطأ.} الدالة \(f(x)=e^{-x}\) تؤول إلى \(0\) عند \(+\infty\)، لكنها موجبة تماماً لكل \(x\).
+
+  \item \textbf{صحيح.} حلول المعادلة هي
+  \[
+  y(t)=2+C e^{-2t}.
+  \]
+  من \(y(t_0)=2\) نحصل على \(C e^{-2t_0}=0\). والأسية غير منعدمة، لذا \(C=0\)، وبالتالي \(y(t)=2\) لكل \(t\).
+
+  \item \textbf{خطأ.} خذ \(f(x)=x^3-x\). لدينا
+  \[
+  f(-2)=-6<0<6=f(2),
+  \]
+  لكن للمعادلة ثلاثة حلول في المجال: \(-1\) و\(0\) و\(1\). مبرهنة القيم المتوسطة تضمن الوجود هنا، لا الوحدانية.
+\end{enumerate}
+%%ENDSOL
+\end{SolutionFrame}
+\fi
+
+\EvidenceHeading{02}{جدول ناقص وشاهد بياني}{05}
+
+%%EXO points=05 title="جدول ناقص وشاهد بياني" idea="استكمال جدول تغيرات واستنتاج عدد حلول مع تجنّب عدّ نقطة حدية مرتين"
+نعتبر الدالة \(g\) المعرّفة على \([-2;2]\) بـ
+\[
+g(x)=x^3-3x.
+\]
+في الجدول الآتي ثلاث خانات ناقصة:
+
+\[
+\begin{array}{c|ccccccc}
+x & -2 & & \square & & 1 & & 2\\
+\hline
+g'(x) & & + & 0 & - & 0 & + &\\
+\hline
+g(x) & -2 & \nearrow & \square & \searrow & \square & \nearrow & 2
+\end{array}
+\]
+
+يمثّل الرسم منحنى \(g\) والمستقيم الأفقي \(y=1\).
+
+\begin{LTR}
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=0.95cm]
+  \begin{scope}
+    \clip (-2.15,-2.45) rectangle (2.15,2.45);
+    \foreach \x in {-2,-1,0,1,2}{
+      \draw[gray!25,line width=0.3pt] (\x,-2.45) -- (\x,2.45);
+    }
+    \foreach \y in {-2,-1,0,1,2}{
+      \draw[gray!25,line width=0.3pt] (-2.15,\y) -- (2.15,\y);
+    }
+    \draw[black,dashed,line width=0.75pt] (-2.15,1) -- (2.15,1);
+    \draw[black,line width=1.1pt,domain=-2:2,samples=200]
+      plot (\x,{\x*\x*\x-3*\x});
+  \end{scope}
+
+  \draw[->] (-2.35,0) -- (2.45,0) node[right] {$x$};
+  \draw[->] (0,-2.65) -- (0,2.65) node[above] {$y$};
+
+  \foreach \x in {-2,-1,1,2}{
+    \draw (\x,-0.06) -- (\x,0.06);
+    \node[below] at (\x,-0.08) {$\x$};
+  }
+  \foreach \y in {-2,2}{
+    \draw (-0.06,\y) -- (0.06,\y);
+    \node[left] at (-0.08,\y) {$\y$};
+  }
+  \node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\end{center}
+\end{LTR}
+
+\begin{enumerate}
+  \item {\small (\(0{,}75\) نقطة)} احسب \(g'(x)\)، واستنتج العدد الناقص في سطر الفواصل.
+
+  \item {\small (\(0{,}75\) نقطة)} احسب القيمتين الناقصتين في سطر \(g\)، ثم استكمل جدول التغيرات.
+
+  \item {\small (\(0{,}75\) نقطة)} حلّ المعادلة \(g(x)=0\) على \([-2;2]\).
+
+  \item {\small (1 نقطة)} حسب قيم \(k\in\mathbb{R}\)، ناقش عدد حلول \(g(x)=k\) على \([-2;2]\). انتبه إلى النقط المشتركة بين مجالات الرتابة.
+
+  \item {\small (1 نقطة)} خمّن من الرسم عدد حلول \(g(x)=1\)، ثم أثبت أن هناك حلاً وحيداً في كلٍّ من المجالات \(]-2;-1[\) و\(]-1;0[\) و\(]1;2[\).
+
+  \item {\small (\(0{,}75\) نقطة)} دون حل معادلة جديدة جبرياً، حدّد مجموعة حلول المتراجحة \(g(x)\geq2\) على المجال المعطى.
+\end{enumerate}
+%%ENDEXO
+
+\ifdefined\BayanSol
+\begin{SolutionFrame}
+%%SOL
+\begin{enumerate}
+  \item
+  \[
+  g'(x)=3x^2-3=3(x-1)(x+1).
+  \]
+  تنعدم المشتقة عند \(-1\) و\(1\)، فالعدد الناقص هو \(-1\).
+  \textbf{التنقيط:} \(0{,}75\) نقطة.
+
+  \item
+  \[
+  g(-1)=2,\qquad g(1)=-2.
+  \]
+  الجدول المستكمل هو
+  \[
+  \begin{array}{c|ccccccc}
+  x & -2 & & -1 & & 1 & & 2\\
+  \hline
+  g'(x) & & + & 0 & - & 0 & + &\\
+  \hline
+  g(x) & -2 & \nearrow & 2 & \searrow & -2 & \nearrow & 2
+  \end{array}
+  \]
+  \textbf{التنقيط:} \(0{,}75\) نقطة.
+
+  \item
+  \[
+  g(x)=x(x^2-3)=0.
+  \]
+  الحلول هي \(-\sqrt3\) و\(0\) و\(\sqrt3\)، وكلها تنتمي إلى \([-2;2]\).
+  \textbf{التنقيط:} \(0{,}75\) نقطة.
+
+  \item من الجدول، كل فرع من الفروع الثلاثة يأخذ القيم بين \(-2\) و\(2\). وعليه:
+  \[
+  \begin{array}{c|c}
+  \text{قيمة }k & \text{عدد الحلول}\\
+  \hline
+  k<-2\text{ أو }k>2 & 0\\
+  k=-2\text{ أو }k=2 & 2\\
+  -2<k<2 & 3
+  \end{array}
+  \]
+  عند \(k=2\) الحلّان هما \(-1\) و\(2\)، وعند \(k=-2\) هما \(-2\) و\(1\). لا نعدّ نقطة الحد المحلي مرتين.
+  \textbf{التنقيط:} \(1\) نقطة.
+
+  \item يوحي الرسم بوجود ثلاثة حلول. الدالة مستمرة، و
+  \[
+  \begin{aligned}
+  g(-2)&=-2<1<2=g(-1),\\
+  g(0)&=0<1<2=g(-1),\\
+  g(1)&=-2<1<2=g(2).
+  \end{aligned}
+  \]
+  بمبرهنة القيم المتوسطة يوجد حل في كل مجال مطلوب. وهو وحيد فيه لأن \(g\) رتيبة تماماً على كل مجال.
+  \textbf{التنقيط:} \(0{,}5\) للوجود و\(0{,}5\) للوحدانية.
+
+  \item أكبر قيمة للدالة على المجال هي \(2\)، وتتحقق عند \(-1\) و\(2\) فقط. إذن مجموعة الحلول هي \(\{-1;2\}\).
+  \textbf{التنقيط:} \(0{,}75\) نقطة.
+\end{enumerate}
+%%ENDSOL
+\end{SolutionFrame}
+\fi
+
+% الفاصل القسري خاص بنسخة الموضوع؛ التصحيح يتدفق دون صفحة فارغة.
+\ifdefined\BayanSol
+\else
+\clearpage
+\begin{tcolorbox}[
+  colback=caseink,
+  colframe=caseink,
+  boxrule=0pt,
+  arc=0pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt
+]
+\color{white}
+{\bfseries ورقة تحقيق \quad / \quad متابعة الاختبار}
+\hfill
+{\small المدة الإجمالية: ساعتان}
+\end{tcolorbox}
+\fi
+
+\EvidenceHeading{03}{الدالة الناطقة والقرينة المساعدة}{10}
+
+%%EXO points=10 title="الدالة الناطقة والقرينة المساعدة" idea="ربط دالة مساعدة بجدول التغيرات ثم استعمال التناظر لنقل حلول معادلة إلى أخرى"
+نعتبر الدالة \(f\) المعرّفة على
+\(\mathbb{R}\setminus\{1\}\) بـ
+\[
+f(x)=\frac{x^2+1}{x-1},
+\]
+والدالة المساعدة \(h\) المعرّفة على \(\mathbb{R}\) بـ
+\[
+h(x)=x^2-2x-1.
+\]
+يمثّل الرسم منحنى \(f\) بخط متصل، ومستقيمين متقطعين مرشّحين للمقاربة.
+
+\begin{LTR}
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=0.68cm]
+  \begin{scope}
+    \clip (-3,-5) rectangle (5,9);
+
+    \foreach \x in {-3,-2,...,5}{
+      \draw[gray!25,line width=0.25pt] (\x,-5) -- (\x,9);
+    }
+    \foreach \y in {-5,-4,...,9}{
+      \draw[gray!25,line width=0.25pt] (-3,\y) -- (5,\y);
+    }
+
+    \draw[black,dashed,line width=0.75pt] (1,-5) -- (1,9);
+    \draw[black,dashed,line width=0.75pt] (-3,-2) -- (5,6);
+
+    \draw[black,line width=1.15pt,domain=-3:0.90,samples=260]
+      plot (\x,{(\x*\x+1)/(\x-1)});
+    \draw[black,line width=1.15pt,domain=1.10:5,samples=260]
+      plot (\x,{(\x*\x+1)/(\x-1)});
+  \end{scope}
+
+  \draw[->,black,line width=0.7pt] (-3.25,0) -- (5.35,0)
+    node[right] {$x$};
+  \draw[->,black,line width=0.7pt] (0,-5.30) -- (0,9.35)
+    node[above] {$y$};
+
+  \foreach \x in {-3,-2,-1,2,3,4,5}{
+    \draw (\x,-0.07) -- (\x,0.07);
+    \node[below] at (\x,-0.09) {$\x$};
+  }
+  \draw (1,-0.07) -- (1,0.07);
+  \node[above right] at (1,0) {$1$};
+
+  \foreach \y in {-4,-2,2,4,6,8}{
+    \draw (-0.06,\y) -- (0.06,\y);
+    \node[left] at (-0.08,\y) {$\y$};
+  }
+  \node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\end{center}
+\end{LTR}
+
+\begin{enumerate}
+  \item {\small (\(1{,}5\) نقطة)} خمّن نهايتَي \(f\) عند \(1\) من الجهتين من الرسم، ثم احسبهما. احسب أيضاً نهايتَي \(f\) عند \(-\infty\) و\(+\infty\).
+
+  \item {\small (\(1{,}5\) نقطة)} أوجد عددين حقيقيين \(a\) و\(b\) بحيث
+  \[
+  f(x)=x+a+\frac{b}{x-1}.
+  \]
+  استنتج المستقيمين المقاربين، وادرس الوضع النسبي للمنحنى والمقارب المائل.
+
+  \item {\small (1 نقطة)} اكتب \(h(x)\) باستعمال مربع كامل، ثم عيّن جذريها وادرس إشارتها.
+
+  \item {\small (2 نقطتان)} احسب \(f'(x)\) بدلالة \(h(x)\)، واستنتج جدول تغيرات \(f\).
+
+  \item {\small (1 نقطة)} حدّد مركز تناظر لمنحنى \(f\)، وأثبت اختيارك.
+
+  \item {\small (\(1{,}5\) نقطة)} حسب قيم \(k\in\mathbb{R}\)، ناقش عدد حلول المعادلة \(f(x)=k\).
+
+  \item {\small (1 نقطة)} حلّ المعادلة \(f(x)=-2\) باستعمال مربع كامل، وتحقّق من قبول الحلول.
+
+  \item {\small (\(0{,}5\) نقطة)} دون حل معادلة جديدة، استنتج جميع حلول \(f(x)=6\) من السؤالين السابقين.
+\end{enumerate}
+%%ENDEXO
+
+\ifdefined\BayanSol
+\begin{SolutionFrame}
+%%SOL
+\begin{enumerate}
+  \item البسط \(x^2+1\) موجب ويتجه إلى \(2\) عند \(1\). لذلك
+  \[
+  \lim_{x\to1^-}f(x)=-\infty,
+  \qquad
+  \lim_{x\to1^+}f(x)=+\infty.
+  \]
+  وعند اللانهايتين يكون سلوك الكسر كسلوك \(x\)، ومنه
+  \[
+  \lim_{x\to-\infty}f(x)=-\infty,
+  \qquad
+  \lim_{x\to+\infty}f(x)=+\infty.
+  \]
+  \textbf{التنقيط:} \(0{,}75\) لنهايتَي \(1\)، و\(0{,}75\) لنهايتَي اللانهاية.
+
+  \item بما أن
+  \[
+  x^2+1=(x-1)(x+1)+2,
+  \]
+  فإن \(a=1\) و\(b=2\)، و
+  \[
+  f(x)=x+1+\frac{2}{x-1}.
+  \]
+  المستقيم \(x=1\) مقارب عمودي، و\(y=x+1\) مقارب مائل عند اللانهايتين لأن
+  \[
+  f(x)-(x+1)=\frac{2}{x-1}\longrightarrow0.
+  \]
+  الفرق سالب إذا \(x<1\) وموجب إذا \(x>1\). إذن المنحنى تحت المقارب المائل يسار \(1\)، وفوقه يمين \(1\)، ولا يلتقيانه لأن الفرق لا ينعدم.
+  \textbf{التنقيط:} \(0{,}5\) للتفكيك، و\(0{,}5\) للمقاربين، و\(0{,}5\) للوضع النسبي.
+
+  \item
+  \[
+  h(x)=(x-1)^2-2.
+  \]
+  جذراها هما
+  \[
+  a=1-\sqrt2,\qquad b=1+\sqrt2.
+  \]
+  إشارتها موجبة خارج \([a;b]\)، وسالبة داخل \(]a;b[\)، ومنعدمة عند الطرفين.
+  \textbf{التنقيط:} \(1\) نقطة.
+
+  \item لكل \(x\ne1\):
+  \[
+  f'(x)
+  =\frac{2x(x-1)-(x^2+1)}{(x-1)^2}
+  =\frac{h(x)}{(x-1)^2}.
+  \]
+  المقام موجب، فتكون إشارة المشتقة إشارة \(h\). كما أن
+  \[
+  f(a)=2-2\sqrt2,
+  \qquad
+  f(b)=2+2\sqrt2.
+  \]
+  جدول التغيرات:
+  \[
+  \begin{array}{c|ccccc}
+  x & -\infty & & a & & 1^-\\
+  \hline
+  f'(x) & & + & 0 & - &\\
+  \hline
+  f(x) & -\infty & \nearrow & 2-2\sqrt2 & \searrow & -\infty
+  \end{array}
+  \]
+  \[
+  \begin{array}{c|ccccc}
+  x & 1^+ & & b & & +\infty\\
+  \hline
+  f'(x) & & - & 0 & + &\\
+  \hline
+  f(x) & +\infty & \searrow & 2+2\sqrt2 & \nearrow & +\infty
+  \end{array}
+  \]
+  \textbf{التنقيط:} \(1\) للمشتقة و\(1\) للجدول والقيم.
+
+  \item النقطة \(I(1;2)\) مركز تناظر. فعند كل \(x\ne1\)، يكون \(2-x\ne1\)، وباستعمال التفكيك:
+  \[
+  \begin{aligned}
+  f(2-x)
+  &=3-x-\frac{2}{x-1}\\
+  &=4-f(x).
+  \end{aligned}
+  \]
+  إذن النقطتان ذواتا الفاصلتين \(x\) و\(2-x\) متناظرتان بالنسبة إلى \(I\).
+  \textbf{التنقيط:} \(1\) نقطة.
+
+  \item نضع
+  \[
+  A=2-2\sqrt2,\qquad B=2+2\sqrt2.
+  \]
+  من الجدول والاستمرارية على فروع الرتابة:
+  \[
+  \begin{array}{c|c}
+  \text{قيمة }k & \text{عدد الحلول}\\
+  \hline
+  k<A & 2\\
+  k=A & 1\\
+  A<k<B & 0\\
+  k=B & 1\\
+  k>B & 2
+  \end{array}
+  \]
+  \textbf{التنقيط:} \(1{,}5\) نقطة، مع تعليل عدد الحلول من التغيرات.
+
+  \item لكل \(x\ne1\):
+  \[
+  f(x)=-2
+  \quad\Longleftrightarrow\quad
+  x^2+1=-2(x-1)
+  \quad\Longleftrightarrow\quad
+  (x+1)^2=2.
+  \]
+  الحلّان هما
+  \[
+  x=-1-\sqrt2
+  \qquad\text{أو}\qquad
+  x=-1+\sqrt2.
+  \]
+  كلاهما مختلف عن \(1\)، فهما مقبولان.
+  \textbf{التنقيط:} \(1\) نقطة.
+
+  \item من التناظر، إذا \(f(x)=-2\) فإن
+  \[
+  f(2-x)=4-(-2)=6.
+  \]
+  وبما أن التحويل \(x\mapsto2-x\) يعكس نفسه، فإنه يعطي جميع الحلول. إذن حلول \(f(x)=6\) هي
+  \[
+  3+\sqrt2
+  \qquad\text{و}\qquad
+  3-\sqrt2.
+  \]
+  \textbf{التنقيط:} \(0{,}5\) نقطة.
+\end{enumerate}
+%%ENDSOL
+\end{SolutionFrame}
+\fi
+
+\end{document}

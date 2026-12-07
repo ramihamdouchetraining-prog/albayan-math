@@ -1,0 +1,410 @@
+% !TeX program = xelatex
+\documentclass[11pt, a4paper]{article}
+
+% ======================================================================
+% 1. PACKAGES & CONFIGURATIONS
+% ======================================================================
+\usepackage{amsmath, amssymb, mathrsfs, amsthm}
+\usepackage[margin=1.5cm, right=3.5cm, top=1.5cm, bottom=1.5cm, headheight=18pt]{geometry}
+\usepackage{xcolor} 
+\usepackage{tikz}
+\usepackage{tkz-tab} 
+\usepackage{pgfplots}
+\usepackage{fancyhdr}
+\usepackage{eso-pic} 
+\usepackage{fontawesome5}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins} 
+
+% ======================================================================
+% 2. LANGUAGE & FONTS SETTINGS (Polyglossia MUST be last)
+% ======================================================================
+\usepackage{fontspec}
+\usepackage{polyglossia}
+
+\setmainlanguage[numerals=maghrib]{arabic}
+\setotherlanguage{french} 
+
+\setmainfont[Script=Arabic]{Amiri}
+\newfontfamily\arabicfont[Script=Arabic, Scale=1.2]{Amiri}
+
+% ======================================================================
+% 3. TIKZ & PGFPLOTS LIBRARIES
+% ======================================================================
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{calc, positioning, shadows, shapes.geometric, arrows.meta, mindmap, trees, decorations.pathmorphing}
+
+% ======================================================================
+% 4. PREMIUM COLOR PALETTE
+% ======================================================================
+\definecolor{primary}{RGB}{12, 52, 94}       
+\definecolor{secondary}{RGB}{139, 0, 0}      
+\definecolor{accent}{RGB}{204, 153, 0}       
+\definecolor{successgreen}{RGB}{46, 139, 87} 
+\definecolor{danger}{RGB}{220, 20, 60}       
+\definecolor{noteblue}{RGB}{160, 210, 255}   
+\definecolor{notered}{RGB}{255, 80, 80}      
+
+% ======================================================================
+% 5. CUSTOM BOXES & CARD MACROS
+% ======================================================================
+\newtcolorbox{masterbox}[2][]{
+    enhanced, colback=white, colframe=primary,
+    title={#2}, coltitle=white, fonttitle=\bfseries\large, coltext=black,
+    attach boxed title to top right={yshift=-2mm, xshift=-2mm},
+    boxed title style={sharp corners, rounded corners=northeast, colback=primary},
+    drop shadow, before=\par\smallskip\pagebreak[0], #1
+}
+
+\newtcolorbox{astucebox}[1][]{
+    enhanced, colback=accent!5, colframe=accent,
+    title={\faLightbulb \quad \textbf{\textarabic{أسرار العباقرة (لي ما يقولوهاش في القسم!)}}},
+    coltitle=white, fonttitle=\bfseries\large, coltext=black,
+    attach boxed title to top right={yshift=-2mm, xshift=-2mm},
+    boxed title style={sharp corners, rounded corners=northeast, colback=accent},
+    drop shadow, before=\par\smallskip\pagebreak[0], #1
+}
+
+\newtcolorbox{dangerbox}[1][]{
+    enhanced, colback=secondary!5, colframe=secondary,
+    title={\faSkull \quad \textbf{\textarabic{منطقة ألغام (أخطاء كارثية)}}},
+    coltitle=white, fonttitle=\bfseries\large, coltext=black,
+    attach boxed title to top right={yshift=-2mm, xshift=-2mm},
+    boxed title style={sharp corners, rounded corners=northeast, colback=secondary},
+    drop shadow, before=\par\smallskip\pagebreak[0], #1
+}
+
+\newcommand{\twocolcard}[4]{
+    \begin{tcolorbox}[colback=white, colframe=primary!20, boxrule=1pt, arc=4pt, left=4pt, right=4pt, top=4pt, bottom=4pt, before=\vspace{0.1cm}\par, after=\par]
+    \begin{minipage}[c]{#1\textwidth}
+    #3
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.05\textwidth}
+    \centering \textcolor{accent}{\faArrowLeft}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{#2\textwidth}
+    #4
+    \end{minipage}
+    \end{tcolorbox}
+}
+
+% ======================================================================
+% 6. NOTEBOOK BACKGROUND
+% ======================================================================
+\AddToShipoutPictureBG{%
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw[color=noteblue, line width=0.6pt, step=0.8cm, opacity=0.7] 
+            (current page.south west) grid (current page.north east);
+        \draw[color=notered, line width=1.5pt, opacity=0.8] 
+            ([xshift=-2.5cm]current page.north east) -- ([xshift=-2.5cm]current page.south east);
+        \draw[color=notered, line width=0.5pt, opacity=0.8] 
+            ([xshift=-2.6cm]current page.north east) -- ([xshift=-2.6cm]current page.south east);
+
+        \node at ([shift={(-1.25cm,-2.5cm)}]current page.north east) {
+            \IfFileExists{rihab.png}{
+                \includegraphics[width=2.5cm]{rihab.png}
+            }{
+                \begin{tikzpicture}
+                    \draw[primary, thick, dashed, fill=white] (0,0) circle (0.7cm) node[text width=2cm, align=center] {\includegraphics[width=2cm]{rihab.png}};
+                \end{tikzpicture}
+            }
+        };
+    \end{tikzpicture}
+}
+
+% ======================================================================
+% 7. HEADER & MACROS
+% ======================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+
+\newcommand{\maintitle}[1]{
+    \vspace{-0.5cm}
+    \begin{center} \textbf{\Huge\textcolor{primary}{#1}} \end{center}
+    \vspace{0.4cm}
+}
+\newcommand{\sectiontitle}[2]{
+    \vspace{0.6cm}
+    \noindent\textbf{\Large\textcolor{primary}{\faIcon{#1} \quad #2}}
+    \vspace{0.3cm}\par
+}
+
+% ======================================================================
+% DOCUMENT START
+% ======================================================================
+\begin{document}
+
+% ----------------------------------------------------------------------
+% HEADER INFO
+% ----------------------------------------------------------------------
+\noindent\begin{minipage}[t]{0.50\textwidth}
+\textbf{\textcolor{primary}{الجمهورية الجزائرية الديمقراطية الشعبية}}\\
+\textbf{\textcolor{primary}{ثانوية شافعي احمد - برج منايل ولاية بومرداس}}\\
+\textbf{\textcolor{primary}{مخصصة للتلميذة النجيبة: رحاب بن نعمان}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+\begin{flushleft}
+\textbf{\textcolor{secondary}{المستوى:} السنة الثالثة ثانوي (العلوم التجريبية)}\\
+\textbf{\textcolor{secondary}{الميدان:} التحليل ودراسة الدوال}\\
+\textbf{\textcolor{secondary}{المذكرة رقم:} 03 (النسخة الاحترافية)}\\
+\textbf{\textcolor{secondary}{الهدف:} تفكيك الدوال بالبصيرة الهندسية}
+\end{flushleft}
+\end{minipage}
+ 
+\vspace{0.8cm}
+\maintitle{ترسانة الدوال: خريطة الطريق نحو العلامة الكاملة}
+
+\vspace{0.2cm}
+\begin{center}
+\textit{\textcolor{secondary}{"الدوال ماشي غير حسابات ديريها وانتي مغمضة... الدالة هي قصة حياة نقطة تتحرك في المعلم. إذا فهمتي هندسياً واش راه صاري، حتى سؤال في الباك ما يقدر يحبسك. ليوم رايحين نستعرضو العضلات تاع الصح، ركزي معايا مليح!"}}
+\end{center}
+\vspace{0.4cm}
+
+% ======================================================================
+% SECTION 1: THE MASTER MIND MAP
+% ======================================================================
+\sectiontitle{project-diagram}{أولاً: الخريطة الذهنية الشاملة لفك شفرة الدوال}
+
+\textarabic{هذه الخريطة هي الرادار تاعك. قبل ما تحلي أي تمرين دالة، لازم عقلك يكون مبرمج على هذي الروابط العصبية:}
+
+\vspace{0.3cm}
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[
+    auto,
+    node distance=1.5cm and 2.5cm,
+    block/.style={rectangle, draw=primary, thick, fill=white, text=primary, align=center, rounded corners, minimum height=3em, drop shadow},
+    root/.style={rectangle, draw=secondary, ultra thick, fill=secondary!10, text=secondary, align=center, rounded corners, minimum height=4em, font=\Large\bfseries, drop shadow},
+    line/.style={draw, ultra thick, -{Latex[length=3mm]}, primary}
+]
+    % Root Node
+    \node [root] (func) {\textarabic{دراسة الدالة} $\mathbf{f(x)}$};
+
+    % Level 1 Nodes
+    \node [block, above left=1cm and 2cm of func] (limits) {\textarabic{النهايات والمقاربات}\\ $\lim f(x)$};
+    \node [block, left=2.5cm of func] (deriv) {\textarabic{الاشتقاقية والمماس}\\ $f'(x_0)$};
+    \node [block, below left=1cm and 2cm of func] (sym) {\textarabic{عناصر التناظر}\\ $\Omega(\alpha, \beta), x=\alpha$};
+    
+    \node [block, above right=1cm and 2cm of func] (tvi) {\textarabic{مبرهنة القيم المتوسطة}\\ $f(\alpha)=k$};
+    \node [block, right=2.5cm of func] (graph) {\textarabic{التحويلات النقطية}\\ $|f(x)|, f(|x|)$};
+    \node [block, below right=1cm and 2cm of func] (discuss) {\textarabic{المناقشة البيانية}\\ $f(x)=mx+k$};
+
+    % Connectors
+    \path [line] (func) -- (limits);
+    \path [line] (func) -- (deriv);
+    \path [line] (func) -- (sym);
+    \path [line] (func) -- (tvi);
+    \path [line] (func) -- (graph);
+    \path [line] (func) -- (discuss);
+
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+% ======================================================================
+% SECTION 2: TANGENTS (DEEP DIVE)
+% ======================================================================
+\vspace{0.6cm}
+\sectiontitle{crosshairs}{ثانياً: أسرار المماس الستة \textfrench{(The Tangent Matrix)}}
+
+\textarabic{في الباك، كاين 6 طرق باش يطرحو سؤال المماس. السر والخدعة كلها راهي في \textbf{إيجاد الفاصلة $\mathbf{x_0}$}. بمجرد ما تلقاي $x_0$، تعوضيها في الدستور العام وتكملي.}
+
+\begin{masterbox}{\faCogs \quad مصفوفة استخراج الفاصلة $\mathbf{x_0}$}
+
+\begin{tcolorbox}[colback=primary!10, colframe=primary, boxrule=1pt, arc=4pt, left=4pt, right=4pt, top=4pt, bottom=4pt]
+    \begin{minipage}[c]{0.45\textwidth}
+    \textbf{\textcolor{primary}{\textarabic{السؤال أو الصيغة في البكالوريا}}}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.05\textwidth}
+    \centering\textcolor{primary}{\faQuestionCircle}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.45\textwidth}
+    \textbf{\textcolor{secondary}{\textarabic{الترجمة الرياضية (كيف نجد $\mathbf{x_0}$؟)}}}
+    \end{minipage}
+\end{tcolorbox}
+\vspace{-0.2cm}
+
+\twocolcard{0.45}{0.45}{\textbf{\textarabic{1. أكتب معادلة المماس عند الفاصلة $x_0$}}}{\textarabic{مباشرة! نعوض $x_0$ في الدستور.}} 
+\twocolcard{0.45}{0.45}{\textbf{\textarabic{2. أكتب معادلة المماس عند الترتيبة $y_0$}}}{\textarabic{نحل المعادلة $\mathbf{f(x_0) = y_0}$ لنجد $x_0$.}} 
+\twocolcard{0.45}{0.45}{\textbf{\textarabic{3. المماس يوازي المستقيم $y = ax + b$}}}{\textarabic{الميل متساوي. نحل: $\mathbf{f'(x_0) = a}$.}} 
+\twocolcard{0.45}{0.45}{\textbf{\textarabic{4. المماس يُعامد المستقيم $y = ax + b$}}}{\textarabic{جداء الميلين $-1$. نحل: $\mathbf{a \times f'(x_0) = -1}$.}} 
+\twocolcard{0.45}{0.45}{\textbf{\textarabic{5. المماس يشمل نقطة خارجية $A(\alpha, \beta)$}}}{\textarabic{نعوض في الدستور ونحل: $\mathbf{\beta = f'(x_0)(\alpha - x_0) + f(x_0)}$.}} 
+\twocolcard{0.45}{0.45}{\textbf{\textarabic{6. المماس معامل توجيهه يساوي $a$}}}{\textarabic{مباشرة نحل المعادلة $\mathbf{f'(x_0) = a}$.}} 
+
+\end{masterbox}
+
+% ======================================================================
+% SECTION 3: DIFFERENTIABILITY VISUALIZED
+% ======================================================================
+\newpage
+\sectiontitle{eye}{ثالثاً: الاشتقاقية بلغة المنحنيات (ما لا تراه الأرقام!)}
+
+\textarabic{حساب النهاية $\lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0}$ يعطينا 4 حالات هندسية نلخصها في هذه اللوحات:}
+
+\vspace{0.4cm}
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[scale=0.85, transform shape]
+    % Graph 1: Horizontal Tangent
+    \begin{scope}[shift={(0,0)}]
+        \draw[->, thick] (-2,0) -- (2,0) node[right] {$x$};
+        \draw[->, thick] (0,-0.5) -- (0,3) node[above] {$y$};
+        \draw[ultra thick, primary, smooth, domain=-1.5:1.5] plot (\x, {-\x*\x + 2.5});
+        \draw[<->, ultra thick, secondary] (-1, 2.5) -- (1, 2.5);
+        \filldraw (0, 2.5) circle (2pt) node[above right] {$A$};
+        \node[align=center, accent, font=\bfseries] at (0,-1.5) {\textarabic{$\mathbf{f'(x_0) = 0}$}\\ \textarabic{مماس أفقي (ذروة)}}; 
+    \end{scope}
+
+    % Graph 2: Angular Point
+    \begin{scope}[shift={(6,0)}]
+        \draw[->, thick] (-2,0) -- (2,0) node[right] {$x$};
+        \draw[->, thick] (0,-0.5) -- (0,3) node[above] {$y$};
+        \draw[ultra thick, primary, smooth, domain=-1.5:0] plot (\x, {-\x + 1});
+        \draw[ultra thick, primary, smooth, domain=0:1.5] plot (\x, {\x*2 + 1});
+        \draw[->, ultra thick, secondary] (0,1) -- (-1, 2);
+        \draw[->, ultra thick, successgreen] (0,1) -- (0.5, 2);
+        \filldraw (0, 1) circle (2pt) node[below] {$A$};
+        \node[align=center, accent, font=\bfseries] at (0,-1.5) {\textarabic{$\mathbf{f'_d(x_0) \neq f'_g(x_0)}$}\\ \textarabic{نقطة زاوية (مماسين)}}; 
+    \end{scope}
+
+    % Graph 3: Vertical Tangent
+    \begin{scope}[shift={(12,0)}]
+        \draw[->, thick] (-1,0) -- (3,0) node[right] {$x$};
+        \draw[->, thick] (0,-0.5) -- (0,3) node[above] {$y$};
+        \draw[ultra thick, primary, smooth, domain=0.01:2.5, samples=100] plot (\x, {sqrt(\x)});
+        \draw[->, ultra thick, secondary] (0,0) -- (0, 1.5);
+        \filldraw (0, 0) circle (2pt) node[below right] {$A$};
+        \node[align=center, accent, font=\bfseries] at (1,-1.5) {\textarabic{$\mathbf{= \pm\infty}$}\\ \textarabic{نصف مماس عمودي}}; 
+    \end{scope}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+% ======================================================================
+% SECTION 4: SYMMETRY & TRANSFORMATIONS
+% ======================================================================
+\vspace{0.4cm}
+\sectiontitle{clone}{رابعاً: التناظر واستنتاج المنحنيات (فن التخيل)}
+
+\begin{masterbox}{\faBalanceScale \quad إثبات مركز ومحور التناظر (القوانين الذهبية)}
+\begin{itemize}[itemsep=8pt, label=\textcolor{primary}{\faCube}]
+    \item \textbf{\textarabic{مركز التناظر $\mathbf{\Omega(\alpha, \beta)}$:}} \textarabic{نحسب ونثبت أن: $\mathbf{f(2\alpha - x) + f(x) = 2\beta}$ أو $f(\alpha-x)+f(\alpha+x)=2\beta$.} 
+    \item \textbf{\textarabic{محور التناظر $\mathbf{x = \alpha}$:}} \textarabic{نحسب ونثبت أن: $\mathbf{f(2\alpha - x) = f(x)}$ أو $f(\alpha-x)=f(\alpha+x)$.} 
+    \item \textbf{\textarabic{الدالة الزوجية والفردية:}} \textarabic{الزوجية تقبل محور التراتيب كمحور تناظر، والفردية تقبل المبدأ كمركز تناظر.} 
+\end{itemize}
+\end{masterbox}
+
+\begin{astucebox}[title={\faMagic \quad كيف نستنتج منحنى من آخر بدون رسم من الصفر؟}]
+\textarabic{هذي هي العضلات تاع الصح! شوفي مليح كيفاش نتعاملو مع القيمة المطلقة والانسحاب:}
+
+\vspace{0.3cm}
+\begin{tcolorbox}[colback=accent!20, colframe=primary, boxrule=1pt, arc=4pt, left=4pt, right=4pt, top=4pt, bottom=4pt]
+    \begin{minipage}[c]{0.25\textwidth}
+    \centering\textbf{\textcolor{primary}{\textarabic{الدالة الجديدة}}}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.05\textwidth}
+    \centering\textcolor{primary}{\faLink}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.65\textwidth}
+    \textbf{\textcolor{primary}{\textarabic{الاستنتاج الهندسي الدقيق}}}
+    \end{minipage}
+\end{tcolorbox}
+\vspace{-0.2cm}
+
+\twocolcard{0.25}{0.65}{\centering $\mathbf{h(x) = |f(x)|}$}{\textarabic{نحتفظ بـ $(C_f)$ لما يكون فوق محور الفواصل. ونُناظر الجزء الموجود تحت المحور ليصبح فوقه.}} 
+\twocolcard{0.25}{0.65}{\centering $\mathbf{h(x) = f(|x|)}$}{\textarabic{نحتفظ بـ $(C_f)$ لما يكون $x>0$ (الجهة اليمنى). ثم نرسم نظير هذا الجزء بالنسبة لمحور التراتيب (لأن الدالة زوجية).}} 
+\twocolcard{0.25}{0.65}{\centering $\mathbf{h(x) = f(x+a) + b}$}{\textarabic{انسحاب للمنحنى $(C_f)$ بشعاع $\mathbf{\vec{V}(-a, b)}$. (حذار من إشارة $a$ تُعكس!)}} 
+\twocolcard{0.25}{0.65}{\centering $\mathbf{h(x) = -f(x)}$}{\textarabic{تناظر $(C_f)$ بالنسبة لمحور الفواصل (انقلاب علوي/سفلي).}} 
+
+\end{astucebox}
+
+% ======================================================================
+% SECTION 5: GRAPHICAL DISCUSSIONS
+% ======================================================================
+\newpage
+\sectiontitle{layer-group}{خامساً: المناقشة البيانية (الرعب الذي أصبح متعة!)}
+
+\textarabic{المناقشة البيانية لحلول المعادلة هي مجرد دراسة لتقاطع منحنى الدالة $(C_f)$ مع مستقيم يتحرك! حسب طبيعة هذا المستقيم، عندنا 3 أنواع للمناقشة في البكالوريا:} 
+
+\vspace{0.4cm}
+\begin{masterbox}{\faArrowsAltV \quad الأنواع الثلاثة للمناقشة البيانية}
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[scale=0.9, transform shape]
+    % 1. Horizontal
+    \begin{scope}[shift={(0,0)}]
+        \draw[->, thick] (-2,0) -- (2,0) node[right] {$x$};
+        \draw[->, thick] (0,-1) -- (0,3) node[above] {$y$};
+        \draw[ultra thick, primary, smooth, domain=-1.5:1.5] plot (\x, {\x*\x});
+        
+        \draw[ultra thick, secondary, dashed] (-2, 1.5) -- (2, 1.5);
+        \draw[ultra thick, secondary, dashed] (-2, 0.5) -- (2, 0.5);
+        \draw[<->, thick, accent] (1.5, 0.6) -- (1.5, 1.4);
+        
+        \node[align=center, font=\bfseries] at (0,-2) {\textarabic{\textbf{1. أفقية}} \textfrench{(Horizontal)}\\ $\mathbf{f(x) = m}$ \\ $\mathbf{f(x) = k}$}; 
+        \node[align=center, font=\small, text=secondary] at (0,-3) {\textarabic{المستقيم يصعد وينزل موازياً}\\ \textarabic{لمحور الفواصل.}}; 
+    \end{scope}
+
+    % 2. Oblique
+    \begin{scope}[shift={(5,0)}]
+        \draw[->, thick] (-2,0) -- (2,0) node[right] {$x$};
+        \draw[->, thick] (0,-1) -- (0,3) node[above] {$y$};
+        \draw[ultra thick, primary, smooth, domain=-1.5:1.5] plot (\x, {\x*\x});
+        
+        \draw[ultra thick, successgreen, dashed] (-1.5, -0.5) -- (1.5, 2.5);
+        \draw[ultra thick, successgreen, dashed] (-0.5, -1) -- (2.5, 2);
+        \draw[<->, thick, accent] (1, 1) -- (0, 2);
+        
+        \node[align=center, font=\bfseries] at (0,-2) {\textarabic{\textbf{2. مائلة}} \textfrench{(Oblique)}\\ $\mathbf{f(x) = x + m}$ \\ $\mathbf{f(x) = kx + m}$}; 
+        \node[align=center, font=\small, text=successgreen] at (0,-3) {\textarabic{المستقيم ينسحب بميل ثابت}\\ \textarabic{موازياً لمستقيم مقارب.}}; 
+    \end{scope}
+
+    % 3. Rotational
+    \begin{scope}[shift={(10,0)}]
+        \draw[->, thick] (-2,0) -- (2,0) node[right] {$x$};
+        \draw[->, thick] (0,-1) -- (0,3) node[above] {$y$};
+        \draw[ultra thick, primary, smooth, domain=-1.5:1.5] plot (\x, {\x*\x});
+        
+        \filldraw[accent] (0,1) circle (2.5pt) node[above left, text=black] {$A(0, k)$};
+        \draw[ultra thick, danger, dashed] (-1.5, -0.5) -- (1.5, 2.5);
+        \draw[ultra thick, danger, dashed] (-2, 1) -- (2, 1);
+        \draw[ultra thick, danger, dashed] (-1.5, 2.5) -- (1.5, -0.5);
+        \draw[->, thick, accent] (1.5, 1) arc (0:45:1.5);
+        
+        \node[align=center, font=\bfseries] at (0,-2) {\textarabic{\textbf{3. دورانية}} \textfrench{(Rotational)}\\ $\mathbf{f(x) = mx + k}$}; 
+        \node[align=center, font=\small, text=danger] at (0,-3) {\textarabic{المستقيم يدور حول النقطة}\\ \textarabic{الثابتة $\mathbf{A(0, k)}$.}}; 
+    \end{scope}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+\end{masterbox}
+
+% ======================================================================
+% SECTION 6: TVI & ASYMPTOTES WRAP UP
+% ======================================================================
+\vspace{0.4cm}
+\sectiontitle{check-double}{سادساً: المقاربات المائلة ومبرهنة القيم المتوسطة (TVI)}
+
+\begin{dangerbox}[title={\faBullseye \quad المقارب المائل (أسرار الإثبات والاستنتاج)}]
+\textarabic{هناك طريقتان في الباك للتعامل مع المقارب المائل $(\Delta): y = ax+b$:}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item \textarabic{\textbf{يعطيك المعادلة ويقولك بيّن:} نحسب النهاية $\lim_{x \to \pm\infty} [f(x) - (ax+b)]$ ولازم نلقاوها $\mathbf{0}$.} 
+    \item \textarabic{\textbf{يعطيك دالة مفككة من الشكل $f(x) = ax + b + g(x)$:} هنا يكفي أن نُبين أن $\lim_{x \to \pm\infty} g(x) = 0$، ونستنتج مباشرة أن $y = ax+b$ هو مقارب مائل.} 
+    \item \textarabic{\textbf{لشعبتي الرياضيات والتقني رياضي (حالة مجهولة):} إذا طُلب تعيين $a$ و $b$، نحسب $a = \lim_{x \to \pm\infty} \frac{f(x)}{x}$، ثم $b = \lim_{x \to \pm\infty} [f(x) - ax]$.} 
+\end{enumerate}
+\end{dangerbox}
+
+\begin{astucebox}[title={\faBalanceScale \quad مبرهنة القيم المتوسطة (TVI)}]
+\textarabic{لإثبات أن المعادلة $f(x) = k$ تقبل حلاً وحيداً $\alpha$ في المجال $[a, b]$، نذكر 3 شروط سحرية:}
+\begin{itemize}[itemsep=6pt, label=\textcolor{primary}{\faCheckSquare}]
+    \item \textbf{\textarabic{الاستمرارية والرتابة:}} \textarabic{الدالة $f$ مستمرة ورتيبة تماماً (متزايدة أو متناقصة) على المجال $[a, b]$.} 
+    \item \textbf{\textarabic{الحصر:}} \textarabic{نحسب $f(a)$ و $f(b)$ ونبين أن العدد $k$ محصور بينهما. وإذا كانت المعادلة $f(x)=0$، نبين أن $\mathbf{f(a) \times f(b) < 0}$.} 
+\end{itemize}
+\end{astucebox}
+
+\end{document}

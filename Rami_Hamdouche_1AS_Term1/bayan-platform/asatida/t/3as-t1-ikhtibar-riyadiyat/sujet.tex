@@ -1,0 +1,125 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[couleur]{bayan-exam}
+\theme[D4A24C]{7A1F3D}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{3 رياضيات}
+\duree{3 ساعات}
+\titre{اختبار الفصل الأول في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+%% ===================================================================
+\begin{exercice}[4][الموافقات في $\Z$]
+\begin{questions}
+  \item ادرس، حسب قيم العدد الطبيعي $n$، بواقي القسمة الإقليدية للعدد $2^n$ على $7$.
+  \item استنتج باقي قسمة العدد $2^{2026}$ على $7$.
+  \item عيّن الأعداد الطبيعية $n$ التي من أجلها: \ $2^n+3\equiv0\ [7]$.
+  \item من أجل كل عدد طبيعي غير معدوم $k$، نضع: \ $A_k=1+2+2^2+\dots+2^{3k-1}$.\\
+        بيّن أن $A_k=2^{3k}-1$، ثم استنتج أن $A_k$ يقبل القسمة على $7$.
+\end{questions}
+\begin{solution}
+  $2^0\equiv1$ ، $2^1\equiv2$ ، $2^2\equiv4$ ، $2^3\equiv1\ [7]$: البواقي دورية دورها $3$: \pts{0.5}\\
+  $2^{3p}\equiv1$ ، $2^{3p+1}\equiv2$ ، $2^{3p+2}\equiv4\ [7]$ \ ($p\in\N$). \pts{0.5}\\
+  $2026=3\times675+1$ ومنه $2^{2026}\equiv2\ [7]$: الباقي $2$. \pts{0.75}\\
+  $2^n+3\equiv0\ [7]$ معناه $2^n\equiv4\ [7]$، أي $n=3p+2$ مع $p\in\N$. \pts{1}\\
+  $A_k$ مجموع حدود متتالية هندسية أساسها $2$: $A_k=\dfrac{2^{3k}-1}{2-1}=2^{3k}-1$. \pts{0.75}\\
+  $2^{3k}\equiv1\ [7]$ إذن $A_k\equiv0\ [7]$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+%% ===================================================================
+\begin{exercice}[4][معادلة ديوفانتية]
+\begin{questions}
+  \item تحقّق أن الثنائية $(6;11)$ حل للمعادلة $(E):\ 13x-7y=1$، ثم حلّ في $\Z^2$ المعادلة $(E)$.
+  \item $N$ عدد طبيعي باقي قسمته على $13$ هو $3$، وباقي قسمته على $7$ هو $2$.
+  \begin{questions}
+    \item بيّن أنه توجد ثنائية $(x;y)$ من $\Z^2$ تحقق: \ $13x-7y=-1$ و $N=13x+3$.
+    \item استنتج أن $N\equiv16\ [91]$، ثم عيّن قيم $N$ المحصورة بين $100$ و $200$.
+  \end{questions}
+\end{questions}
+\begin{solution}
+  $13\times6-7\times11=78-77=1$ \pts{0.5}\\
+  بالطرح: $13(x-6)=7(y-11)$. $7$ يقسم $13(x-6)$ و $\operatorname{PGCD}(7;13)=1$، إذن حسب مبرهنة غوص $7$ يقسم $x-6$: \pts{0.75}\\
+  $x=6+7k$ و $y=11+13k$ مع $k\in\Z$. \pts{0.5}\\
+  $N=13x+3=7y+2$ ومنه $13x-7y=-1$. \pts{0.5}\\
+  حلول $13x-7y=-1$: $x=-6+7k$، إذن $N=13(-6+7k)+3=91k-75=91(k-1)+16$، أي $N\equiv16\ [91]$. \pts{1}\\
+  $100<91m+16<200$ معناه $m\in\{1;2\}$: \ $N\in\{107;198\}$ \pts{0.75}
+  \begin{masyada}[شرط مبرهنة غوص وشرط إيجاب نهاية المتتالية الجذرية]
+    \textbf{1) شرط مبرهنة غوص:} عند الانتقال من المساواة $13(x-6) = 7(y-11)$ إلى الاستنتاج بأن $7$ يقسم $(x-6)$، \textbf{يجب وجوباً} التصريح بأن $\operatorname{PGCD}(13; 7) = 1$. إغفال هذا الشرط خطأ منهجي رسمي يُفقد التلميذ نقطة التبرير.\\
+    \textbf{2) حلول معادلة النهاية:} عند حل المعادلة $\ell = \sqrt{3\ell+4}$ بتربيع الطرفين $\ell^2-3\ell-4=0$ نجد $\ell = 4$ أو $\ell = -1$. إياك أن تقبل الحلين معاً أو ترفض حلاً دون تعليل؛ فالجذر التربيعي موجب دائماً والحدود موجبة ($u_n \geqslant 0$) مما يفرض حتماً $\ell \geqslant 0$ ورفض $\ell = -1$.
+  \end{masyada}
+\end{solution}
+\end{exercice}
+
+%% ---- تمرين مُدرج (إثراء 2026-11)
+\begin{exercice}[4][متتالية بالتراجع]
+$(u_n)$ المتتالية المعرّفة على $\N$ بـ: \ $u_0=0$ \ و \ $u_{n+1}=\sqrt{3u_n+4}$.
+\begin{questions}
+  \item برهن بالتراجع أنه من أجل كل $n\in\N$: \ $0\leqslant u_n<4$.
+  \item بيّن أن $(u_n)$ متزايدة تماماً، واستنتج أنها متقاربة.
+  \item بيّن أن: \ $4-u_{n+1}\leqslant\dfrac34\left(4-u_n\right)$ ، ثم أن: \ $0<4-u_n\leqslant4\left(\dfrac34\right)^n$.
+  \item استنتج $\lim\limits_{n\to+\infty}u_n$.
+\end{questions}
+\begin{solution}
+  $u_0=0$ ؛ إذا كان $0\leqslant u_n<4$ فإن $4\leqslant3u_n+4<16$ ومنه $2\leqslant u_{n+1}<4$. \pts{0.75}
+  $u_{n+1}^2-u_n^2=-(u_n-4)(u_n+1)>0$ مع $u_n\geqslant0$: متزايدة تماماً، محدودة من الأعلى بـ $4$: متقاربة. \pts{1}
+  $4-u_{n+1}=\dfrac{16-(3u_n+4)}{4+u_{n+1}}=\dfrac{3(4-u_n)}{4+u_{n+1}}\leqslant\dfrac34(4-u_n)$ ، وبالتراجع $4-u_n\leqslant4\left(\frac34\right)^n$. \pts{1.25}
+  $\left(\frac34\right)^n\to0$ ومنه $\lim u_n=4$. \pts{1}
+\end{solution}
+\end{exercice}
+
+%% ===================================================================
+\begin{exercice}[8][دراسة دالة ناطقة]
+$f$ الدالة المعرّفة على $\R\setminus\{-1\}$ بـ: \quad $f(x)=\dfrac{x^2+3}{x+1}$،
+و $(C_f)$ تمثيلها البياني في معلم متعامد ومتجانس $\repere$.
+\begin{questions}
+  \item عيّن الأعداد الحقيقية $a$ ، $b$ و $c$ بحيث: \ $f(x)=ax+b+\dfrac{c}{x+1}$.
+  \item احسب النهايات عند أطراف مجموعة التعريف، وفسّر النتيجة بيانياً عند $-1$.
+  \item بيّن أن المستقيم $(\Delta):\ y=x-1$ مقارب مائل لـ $(C_f)$، وادرس وضعيتهما النسبية.
+  \item بيّن أن $f'(x)=\dfrac{(x-1)(x+3)}{(x+1)^2}$، ثم شكّل جدول تغيّرات الدالة $f$.
+  \item بيّن أن النقطة $\Omega(-1;-2)$ مركز تناظر للمنحنى $(C_f)$.
+  \item عيّن فواصل نقط $(C_f)$ التي يكون فيها المماس موازياً للمستقيم ذي المعادلة $y=-3x$.
+  \item ارسم $(\Delta)$ و $(C_f)$، ثم ناقش بيانياً حسب قيم الوسيط $m$ عدد حلول المعادلة $f(x)=m$.
+\end{questions}
+\begin{solution}
+  $f(x)=x-1+\dfrac{4}{x+1}$ (بالقسمة أو بالمطابقة): $a=1$ ، $b=-1$ ، $c=4$. \pts{1}\\
+  $\lim\limits_{x\to\pm\infty}f(x)=\pm\infty$ ؛ \ $\lim\limits_{x\to-1^-}f(x)=-\infty$ و $\lim\limits_{x\to-1^+}f(x)=+\infty$: المستقيم $x=-1$ مقارب عمودي. \pts{0.75}\\
+  $f(x)-(x-1)=\dfrac4{x+1}\xrightarrow[x\to\pm\infty]{}0$: $(\Delta)$ مقارب مائل. $(C_f)$ فوق $(\Delta)$ على $]-1;+\infty[$ وتحته على $]-\infty;-1[$. \pts{1.25}\\
+  $f'(x)=1-\dfrac4{(x+1)^2}=\dfrac{(x+1)^2-4}{(x+1)^2}=\dfrac{(x-1)(x+3)}{(x+1)^2}$ \pts{0.75}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.8]
+    \tkzTabInit[lgt=1.5,espcl=2]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.6}{$-\infty$,$-3$,$-1$,$1$,$+\infty$}
+    \tkzTabLine{,+,z,-,d,-,z,+,}
+    \tkzTabVar{-/$-\infty$,+/$-6$,-D+/$-\infty$/$+\infty$,-/$2$,+/$+\infty$}
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{1.25}\\
+  $f(-2-x)+f(x)=\left(-3-x-\dfrac4{x+1}\right)+\left(x-1+\dfrac4{x+1}\right)=-4=2\times(-2)$ \pts{0.75}\\
+  $f'(x)=-3$ معناه $(x+1)^2=1$، أي $x=0$ أو $x=-2$. \pts{0.75}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.32,>=Stealth]
+    \draw[bx grid] (-9,-12) grid (7,10);
+    \draw[bx axes] (-9,0)--(7.4,0) node[below left,font=\scriptsize]{$x$};
+    \draw[bx axes] (0,-12)--(0,10.4) node[below left,font=\scriptsize]{$y$};
+    \foreach \k in {-8,-6,...,6}{\ifnum\k=0\else\node[below,font=\tiny] at (\k,0){$\k$};\fi}
+    \foreach \k in {-10,-6,...,10}{\ifnum\k=0\else\node[left,font=\tiny] at (0,\k){$\k$};\fi}
+    \draw[dashed,thick] (-1,-12)--(-1,10);
+    \draw[thick,bxaccent,domain=-9:7] plot (\x,\x-1) node[above left,font=\scriptsize]{$(\Delta)$};
+    \draw[bx curve,domain=-9:-1.42,samples=80] plot (\x,{\x-1+4/(\x+1)});
+    \draw[bx curve,domain=-0.65:7,samples=80] plot (\x,{\x-1+4/(\x+1)});
+    \fill (-3,-6) circle (5pt) (1,2) circle (5pt) (-1,-2) circle (5pt) node[left,font=\tiny]{$\Omega$};
+    \node[bxmain,font=\scriptsize] at (3.6,8.3){$(C_f)$};
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{0.75}\\
+  $m<-6$ أو $m>2$: حلان ؛ \ $m=-6$ أو $m=2$: حل وحيد ؛ \ $-6<m<2$: لا توجد حلول. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

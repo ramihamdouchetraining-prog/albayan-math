@@ -1,0 +1,294 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(self), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/js/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/books/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/vendor/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/admin.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/supabase/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/asatida/t/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/admin",
+      "destination": "/admin.html",
+      "permanent": false
+    },
+    {
+      "source": "/admin.html.",
+      "destination": "/admin.html",
+      "permanent": false
+    },
+    {
+      "source": "/admin.html,",
+      "destination": "/admin.html",
+      "permanent": false
+    },
+    {
+      "source": "/bac",
+      "destination": "/bac.html",
+      "permanent": false
+    },
+    {
+      "source": "/bac.html.",
+      "destination": "/bac.html",
+      "permanent": false
+    },
+    {
+      "source": "/bac.html,",
+      "destination": "/bac.html",
+      "permanent": false
+    },
+    {
+      "source": "/1as",
+      "destination": "/1as.html",
+      "permanent": false
+    },
+    {
+      "source": "/1as.html.",
+      "destination": "/1as.html",
+      "permanent": false
+    },
+    {
+      "source": "/1as.html,",
+      "destination": "/1as.html",
+      "permanent": false
+    },
+    {
+      "source": "/4am",
+      "destination": "/4am.html",
+      "permanent": false
+    },
+    {
+      "source": "/4am.html.",
+      "destination": "/4am.html",
+      "permanent": false
+    },
+    {
+      "source": "/4am.html,",
+      "destination": "/4am.html",
+      "permanent": false
+    },
+    {
+      "source": "/bem",
+      "destination": "/4am.html#q=bem",
+      "permanent": false
+    },
+    {
+      "source": "/book",
+      "destination": "/#book",
+      "permanent": false
+    },
+    {
+      "source": "/kitab",
+      "destination": "/#book",
+      "permanent": false
+    },
+    {
+      "source": "/pdf",
+      "destination": "/#book",
+      "permanent": false
+    },
+    {
+      "source": "/live",
+      "destination": "/live.html",
+      "permanent": false
+    },
+    {
+      "source": "/bac-blanc",
+      "destination": "/live.html",
+      "permanent": false
+    },
+    {
+      "source": "/asatida",
+      "destination": "/asatida.html",
+      "permanent": false
+    },
+    {
+      "source": "/profs",
+      "destination": "/asatida.html",
+      "permanent": false
+    },
+    {
+      "source": "/asatida.html.",
+      "destination": "/asatida.html",
+      "permanent": false
+    },
+    {
+      "source": "/asatida.html,",
+      "destination": "/asatida.html",
+      "permanent": false
+    },
+    {
+      "source": "/murakkib",
+      "destination": "/asatida-murakkib.html",
+      "permanent": false
+    },
+    {
+      "source": "/composer",
+      "destination": "/asatida-murakkib.html",
+      "permanent": false
+    },
+    {
+      "source": "/musahama",
+      "destination": "/asatida-musahama.html",
+      "permanent": false
+    },
+    {
+      "source": "/share",
+      "destination": "/asatida-musahama.html",
+      "permanent": false
+    },
+    {
+      "source": "/w",
+      "destination": "/waraqa.html",
+      "permanent": false
+    },
+    {
+      "source": "/khata",
+      "destination": "/khata.html",
+      "permanent": false
+    },
+    {
+      "source": "/challenge",
+      "destination": "/khata.html",
+      "permanent": false
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html",
+      "permanent": false
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html",
+      "permanent": false
+    },
+    {
+      "source": "/license",
+      "destination": "/license.html",
+      "permanent": false
+    },
+    {
+      "source": "/disclaimer",
+      "destination": "/disclaimer.html",
+      "permanent": false
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html",
+      "permanent": false
+    },
+    {
+      "source": "/conditions",
+      "destination": "/terms.html",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/w/:code",
+      "destination": "/waraqa.html"
+    },
+    {
+      "source": "/W/:code",
+      "destination": "/waraqa.html"
+    }
+  ]
+}

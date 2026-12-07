@@ -1,0 +1,351 @@
+\documentclass[11pt,a4paper,landscape]{article}
+
+\usepackage[margin=0.75cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{adjustbox}
+\usepackage{fontspec}
+\providecommand\UseMathForPositioningText{}
+\usepackage{polyglossia}
+\setdefaultlanguage[numerals=maghrib]{arabic}
+\setotherlanguage{english}
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.08]{Amiri}
+\newfontfamily\englishfont{Amiri}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% لإظهار مفتاح التصحيح في الصفحة الثانية، عرّف \ShowKey قبل الترجمة.
+% في النسخة الافتراضية يبقى المفتاح محجوباً حتى لا تنكشف الفراغات.
+
+\definecolor{ink}{HTML}{20252A}
+\definecolor{paper}{HTML}{F6F5F0}
+\definecolor{power}{HTML}{335C67}
+\definecolor{deriv}{HTML}{72546B}
+\definecolor{limit}{HTML}{526D49}
+\definecolor{solve}{HTML}{9A6437}
+\definecolor{cube}{HTML}{4D6282}
+
+\newcommand{\Blank}[1]{\boxed{\phantom{XXXX}}_{\text{#1}}}
+
+\newcommand{\MindMap}[1]{%
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+  \path[use as bounding box] (0,0) rectangle (27.7,19.2);
+
+  % شريط العنوان
+  \fill[ink] (0,18.1) rectangle (27.7,19.2);
+  \node[anchor=east,text=white,font=\large\bfseries]
+    at (27.35,18.65)
+    {\RL{طيف الجذور: خمس عدسات لفكرة واحدة}};
+  \node[anchor=west,text=white,font=\small]
+    at (0.35,18.65)
+    {\RL{السنة الثالثة ثانوي ـ الشعب العلمية}};
+  \draw[white,line width=0.7pt] (12.10,18.42)--(15.60,18.42);
+  \foreach \x in {12.25,12.95,13.65,14.35,15.05}
+    \fill[white] (\x,18.42) circle (1.2pt);
+
+  % الخلفيات: ثلاثة فروع في الأعلى وفرعان في الأسفل
+  \fill[power!8] (0.05,10.25) rectangle (8.90,17.85);
+  \draw[power,line width=0.8pt] (0.05,10.25) rectangle (8.90,17.85);
+  \fill[power] (0.05,17.05) rectangle (8.90,17.85);
+
+  \fill[deriv!8] (9.45,10.25) rectangle (18.25,17.85);
+  \draw[deriv,line width=0.8pt] (9.45,10.25) rectangle (18.25,17.85);
+  \fill[deriv] (9.45,17.05) rectangle (18.25,17.85);
+
+  \fill[limit!8] (18.80,10.25) rectangle (27.65,17.85);
+  \draw[limit,line width=0.8pt] (18.80,10.25) rectangle (27.65,17.85);
+  \fill[limit] (18.80,17.05) rectangle (27.65,17.85);
+
+  \fill[solve!8] (0.05,4.05) rectangle (8.90,9.35);
+  \draw[solve,line width=0.8pt] (0.05,4.05) rectangle (8.90,9.35);
+  \fill[solve] (0.05,8.55) rectangle (8.90,9.35);
+
+  \fill[cube!8] (18.80,4.05) rectangle (27.65,9.35);
+  \draw[cube,line width=0.8pt] (18.80,4.05) rectangle (27.65,9.35);
+  \fill[cube] (18.80,8.55) rectangle (27.65,9.35);
+
+  % المركز
+  \fill[paper] (9.45,4.05) rectangle (18.25,9.35);
+  \draw[ink,line width=1pt] (9.45,4.05) rectangle (18.25,9.35);
+  \fill[ink] (9.45,8.55) rectangle (18.25,9.35);
+  \node[anchor=east,text=white,font=\bfseries]
+    at (17.95,8.95) {\RL{من أين أبدأ؟}};
+
+  % وصلات بين الفروع، في الممرات خارج الصناديق
+  \draw[->,dashed,line width=0.8pt]
+    (4.45,10.22)--(4.45,9.38);
+  \node[anchor=west,fill=white,inner sep=1pt,font=\footnotesize]
+    at (4.60,9.79) {\RL{الشرط قبل الحل}};
+
+  \draw[->,dashed,line width=0.8pt]
+    (23.20,10.22)--(23.20,9.38);
+  \node[anchor=east,fill=white,inner sep=1pt,font=\footnotesize]
+    at (23.05,9.79) {\RL{أداة لحساب النهاية}};
+
+  \draw[->,line width=0.8pt] (13.85,10.22)--(13.85,9.38);
+  \draw[->,line width=0.8pt] (9.42,6.45)--(8.93,6.45);
+  \draw[->,line width=0.8pt] (18.28,6.45)--(18.77,6.45);
+
+  % رؤوس الفروع
+  \node[anchor=east,text=white,font=\bfseries]
+    at (8.60,17.45) {\RL{1 ـ الجذر والقوة}};
+  \node[anchor=east,text=white,font=\bfseries]
+    at (17.95,17.45) {\RL{2 ـ المشتقة والتغير}};
+  \node[anchor=east,text=white,font=\bfseries]
+    at (27.35,17.45) {\RL{3 ـ النهايات والمقارنة}};
+  \node[anchor=east,text=white,font=\bfseries]
+    at (8.60,8.95) {\RL{4 ـ المعادلة والمتراجحة}};
+  \node[anchor=east,text=white,font=\bfseries]
+    at (27.35,8.95) {\RL{5 ـ المرافق التكعيبي}};
+
+  % الفرع الأول
+  \node[anchor=north west,inner sep=0] at (0.38,16.78) {%
+    \RL{\begin{minipage}[t]{8.15cm}
+    \setRTL\small
+    لتكن \(n\geq2\) عدداً طبيعياً.
+    إذا كانت \(n\) زوجية فالجذر معرف للمدخل غير السالب؛
+    وإذا كانت فردية فهو معرف على \(\mathbb{R}\).
+
+    \smallskip
+    إذا كانت \(n\) زوجية، فلكل \(x\in\mathbb{R}\):
+    \[
+      \sqrt[n]{x^n}=
+      \ifnum#1=1 |x| \else \Blank{01} \fi
+    \]
+    أما إذا كانت \(n\) فردية فالقيمة هي \(x\).
+
+    \smallskip
+    إذا \(a>0\) و\(m\) عدد صحيح:
+    \[
+      \sqrt[n]{a^m}=a^{
+      \ifnum#1=1 m/n \else \Blank{02} \fi}.
+    \]
+    ولـ \(a=0\) تصح العبارة عندما \(m>0\).
+    \end{minipage}}};
+
+  % الفرع الثاني
+  \node[anchor=north west,inner sep=0] at (9.78,16.78) {%
+    \RL{\begin{minipage}[t]{8.10cm}
+    \setRTL\small
+    الجذر النوني دالة متزايدة تماماً على مجال تعريفها.
+
+    \smallskip
+    إذا كانت \(u\) قابلة للاشتقاق و\(u(x)>0\):
+    \[
+      \left(\sqrt[n]{u(x)}\right)'=
+      \frac{u'(x)}{
+      \ifnum#1=1
+        n\left(\sqrt[n]{u(x)}\right)^{n-1}
+      \else
+        \Blank{03}
+      \fi}.
+    \]
+
+    \smallskip
+    عند الصفر، لـ \(x\mapsto\sqrt[n]{x}\)، حيث \(n\geq2\):
+    \[
+      \ifnum#1=1
+        \text{\RL{لا توجد مشتقة منتهية}}
+      \else
+        \Blank{04}
+      \fi
+    \]
+    ويؤول معدل التغير إلى \(+\infty\) من جهة المجال الموجبة.
+    \end{minipage}}};
+
+  % الفرع الثالث
+  \node[anchor=north west,inner sep=0] at (19.13,16.78) {%
+    \RL{\begin{minipage}[t]{8.15cm}
+    \setRTL\small
+    عندما \(x\to+\infty\)، ولـ \(r<s\) ناطقين:
+    \[
+      \frac{x^r}{x^s}=x^{
+      \ifnum#1=1 r-s \else \Blank{05} \fi}
+      \longrightarrow 0.
+    \]
+
+    \smallskip
+    ولكل \(r\) ناطق:
+    \[
+      \lim_{x\to+\infty}\frac{\mathrm e^x}{x^r}
+      =
+      \ifnum#1=1 +\infty \else \Blank{06} \fi.
+    \]
+
+    \smallskip
+    نهاية المركبة: إذا \(u(x)\to\ell\)، وكانت قيم \(u\)
+    و\(\ell\) في مجال الجذر النوني، فإن:
+    \[
+      \sqrt[n]{u(x)}\longrightarrow\sqrt[n]{\ell}.
+    \]
+    \end{minipage}}};
+
+  % الفرع الرابع
+  \node[anchor=north west,inner sep=0] at (0.38,8.30) {%
+    \RL{\begin{minipage}[t]{8.15cm}
+    \setRTL\small
+    إذا كانت \(n\) زوجية و\(a>0\)، فإن:
+    \[
+      x^n=a
+      \quad\Longleftrightarrow\quad
+      x=
+      \ifnum#1=1 \pm\sqrt[n]{a} \else \Blank{07} \fi.
+    \]
+    إذا \(a=0\) فالحل \(0\)، وإذا \(a<0\) فلا حل حقيقي.
+    ولـ \(n\) فردية يوجد حل حقيقي وحيد لكل \(a\).
+
+    \smallskip
+    متى كان الجذران معرفين:
+    \[
+      \sqrt[n]{u}\leq\sqrt[n]{v}
+      \quad\Longleftrightarrow\quad
+      \ifnum#1=1 u\leq v \else \Blank{08} \fi.
+    \]
+    \end{minipage}}};
+
+  % الفرع الخامس
+  \node[anchor=north west,inner sep=0] at (19.13,8.30) {%
+    \RL{\begin{minipage}[t]{8.15cm}
+    \setRTL\small
+    الهوية التي تزيل فرق الجذرين:
+    \[
+      a^3-b^3=(a-b)
+      \left(a^2+
+      \ifnum#1=1 ab \else \Blank{09} \fi
+      +b^2\right).
+    \]
+
+    \smallskip
+    إذا \(x\ne1\)، فإن:
+    \[
+      \frac{\sqrt[3]{x}-1}{x-1}
+      =
+      \ifnum#1=1
+        \frac{1}{x^{2/3}+x^{1/3}+1}
+      \else
+        \Blank{10}
+      \fi.
+    \]
+    ومنه عند \(x\to1\) تؤول العبارة إلى
+    \(\ifnum#1=1 \dfrac13 \else \Blank{11} \fi\).
+    \end{minipage}}};
+
+  % نص المركز
+  \node[anchor=north west,inner sep=0] at (9.78,8.28) {%
+    \RL{\begin{minipage}[t]{8.10cm}
+    \setRTL\small
+    \textbf{انظر إلى شكل السؤال أولاً:}
+
+    \smallskip
+    قوة ناطقة أو جذر \(\longrightarrow\) العدسة \(1\).
+
+    مشتقة أو اتجاه تغير \(\longrightarrow\) العدسة \(2\).
+
+    نهاية أو مقارنة نمو \(\longrightarrow\) العدسة \(3\).
+
+    معادلة أو متراجحة \(\longrightarrow\) العدسة \(4\).
+
+    فرق جذرين تكعيبيين \(\longrightarrow\) العدسة \(5\).
+
+    \smallskip
+    \textbf{قبل الحساب:} حدّد مجال التعريف،
+    وافحص زوجية رتبة الجذر.
+    \end{minipage}}};
+
+  % الشريط السفلي: محتوى مختلف في ورقة المراجعة وورقة الاسترجاع
+  \ifnum#1=1
+    \fill[gray!10] (0.05,2.15) rectangle (27.65,3.80);
+    \draw[ink,line width=0.6pt] (0.05,2.15) rectangle (27.65,3.80);
+    \node[anchor=north west,inner sep=0] at (0.38,3.62) {%
+      \RL{\begin{minipage}[t]{26.95cm}
+      \setRTL\small
+      \textbf{أفخاخ شائعة:}
+      الجذر الزوجي الرئيسي غير سالب؛ لذلك
+      \(\sqrt{x^2}=|x|\) وليس \(x\) دائماً.
+      وللمعادلة \(x^2=4\) حلان، بينما \(\sqrt4=2\) قيمة واحدة.
+      لا يجوز رفع طرفي متراجحة لقوة زوجية دون فحص الإشارات.
+      \end{minipage}}};
+
+    \fill[paper] (0.05,0.10) rectangle (27.65,1.95);
+    \draw[ink,line width=0.6pt] (0.05,0.10) rectangle (27.65,1.95);
+    \node[anchor=north west,inner sep=0] at (0.38,1.78) {%
+      \RL{\begin{minipage}[t]{26.95cm}
+      \setRTL\small
+      \textbf{اختبار سريع للشروط:}
+      \(\sqrt[3]{-8}=-2\)، لكن \(\sqrt[4]{-8}\) غير معرف في
+      \(\mathbb{R}\).
+      عند استعمال المرافق التكعيبي لا تختزل قبل التأكد من أن العامل
+      المختزل غير منعدم. في مثال العدسة \(5\)، الشرط هو \(x\ne1\).
+      \end{minipage}}};
+  \else
+    \fill[gray!10] (0.05,2.15) rectangle (27.65,3.80);
+    \draw[ink,line width=0.6pt] (0.05,2.15) rectangle (27.65,3.80);
+    \node[anchor=north west,inner sep=0] at (0.38,3.63) {%
+      \RL{\begin{minipage}[t]{26.95cm}
+      \setRTL\footnotesize
+      \textbf{اربط بين فرعين:}
+      \(1\) ـ حدّد مجال \(x\mapsto\sqrt[4]{x}\)، وادرس اشتقاقيتها
+      عند \(0\).
+      \quad
+      \(2\) ـ احسب
+      \(\displaystyle\lim_{x\to1}
+      \frac{\sqrt[3]{x^2}-1}{x-1}\).
+      \quad
+      \(3\) ـ حل في \(\mathbb{R}\):
+      \(\sqrt[3]{x^6}=4\).
+      \end{minipage}}};
+
+    \fill[paper] (0.05,0.10) rectangle (27.65,1.95);
+    \draw[ink,line width=0.6pt] (0.05,0.10) rectangle (27.65,1.95);
+    \node[anchor=north west,inner sep=0] at (0.38,1.78) {%
+      \RL{\begin{minipage}[t]{26.95cm}
+      \setRTL\footnotesize
+      \ifdefined\ShowKey
+        \textbf{مفتاح الفراغات:}
+        \(01:|x|\)؛
+        \(02:m/n\)؛
+        \(03:n(\sqrt[n]{u(x)})^{n-1}\)؛
+        \(04:\) لا مشتقة منتهية؛
+        \(05:r-s\)؛
+        \(06:+\infty\)؛
+        \(07:\pm\sqrt[n]{a}\)؛
+        \(08:u\leq v\)؛
+        \(09:ab\)؛
+        \(10:\dfrac1{x^{2/3}+x^{1/3}+1}\)؛
+        \(11:\dfrac13\).
+
+        \textbf{الربط:}
+        \(1\) ـ المجال \([0\,;+\infty[\)، ولا مشتقة منتهية عند \(0\).
+        \(2\) ـ النهاية \(\dfrac23\)، بالمرافق التكعيبي.
+        \(3\) ـ بما أن \(\sqrt[3]{x^6}=x^2\)، فالحلان \(-2\) و\(2\).
+      \else
+        \textbf{مفتاح التصحيح محجوب في نسخة الاسترجاع.}
+        املأ الفراغات وأجب عن أسئلة الربط قبل إظهار المفتاح.
+        يمكن إظهاره في نسخة التصحيح بتعريف مفتاح التصحيح في المصدر.
+      \fi
+      \end{minipage}}};
+  \fi
+\end{tikzpicture}%
+}
+
+\begin{document}
+
+\begin{LTR}
+\noindent
+\begin{adjustbox}{max width=\textwidth,max totalheight=\textheight}
+  \MindMap{1}
+\end{adjustbox}
+\end{LTR}
+
+\clearpage
+
+\begin{LTR}
+\noindent
+\begin{adjustbox}{max width=\textwidth,max totalheight=\textheight}
+  \MindMap{0}
+\end{adjustbox}
+\end{LTR}
+
+\end{document}

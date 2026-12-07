@@ -1,0 +1,52 @@
+/* الصفحة الرئيسية الجامعة للمستويات */
+main.hub { max-width: 980px; }
+.hub-hero { padding: 34px 26px; }
+.hub-hero h1 { font-size: clamp(30px, 7vw, 50px); }
+.hub-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; max-width: 560px; }
+.hub-stats div { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 10px; text-align: center; }
+.hub-stats b { display: block; font: 700 28px/1.2 var(--head); color: var(--gold-2); }
+.hub-stats small { font-size: 12px; opacity: .85; }
+.levels { display: grid; gap: 16px; }
+@media (min-width: 820px) { .levels { grid-template-columns: 1.15fr 1fr; } }
+.level { display: flex; gap: 16px; align-items: stretch; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-3); padding: 16px; text-decoration: none; color: var(--ink); box-shadow: var(--shadow-1); transition: transform .18s, box-shadow .18s; position: relative; overflow: hidden; }
+.level:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); }
+.level.bac { border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); background: linear-gradient(140deg, var(--card), color-mix(in srgb, var(--gold) 10%, var(--card))); }
+.level img { width: 120px; height: auto; aspect-ratio: 120 / 170; object-fit: cover; border-radius: 10px; box-shadow: 0 10px 24px rgba(11,37,69,.3); flex: none; transform: rotate(-2deg); }
+.lv-body { display: grid; gap: 4px; align-content: start; min-width: 0; }
+.lv-body b { font: 700 24px/1.4 var(--head); color: var(--navy); }
+.lv-body small { color: var(--muted); }
+.lv-badge { justify-self: start; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 99px; background: var(--warn-bg); color: var(--warn-ink); }
+.lv-badge.teal { background: var(--ok-bg); color: var(--ok-ink); }
+.lv-feats { display: grid; gap: 2px; margin: 6px 0 8px; font-size: 14px; color: var(--ink-2); }
+.lv-feats i { font-style: normal; }
+.lv-body .btn { justify-self: start; }
+@media (max-width: 420px) { .level { flex-direction: column; } .level img { width: 110px; } }
+.how { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; counter-reset: how; }
+@media (min-width: 720px) { .how { grid-template-columns: repeat(4, 1fr); } }
+.how li { counter-increment: how; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-2); padding: 14px; display: grid; gap: 4px; box-shadow: var(--shadow-1); }
+.how li::before { content: counter(how); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: var(--card); font-weight: 700; }
+.how b { font: 700 19px/1.4 var(--head); color: var(--navy); }
+.how span { font-size: 14px; color: var(--muted); }
+.faq { display: grid; gap: 8px; }
+.faq details { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-2); padding: 12px 16px; box-shadow: var(--shadow-1); }
+.faq summary { cursor: pointer; font: 700 18px/1.6 var(--head); color: var(--navy); list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--gold); font: 700 22px/1 var(--body); transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq p { margin: 8px 0 0; color: var(--ink-2); line-height: 1.9; }
+
+/* بطاقة الرابعة متوسط (عرض كامل) */
+.level.am { grid-column: 1 / -1; border-color: color-mix(in srgb, #8f7ee7 55%, var(--line)); background: linear-gradient(140deg, var(--card), color-mix(in srgb, #8f7ee7 12%, var(--card))); }
+
+/* بطاقة فضاء الأساتذة (عرض كامل تحت المستويين) */
+.level.asatida { grid-column: 1 / -1; border-color: color-mix(in srgb, var(--teal) 45%, var(--line)); background: linear-gradient(140deg, var(--card), color-mix(in srgb, var(--teal) 9%, var(--card))); align-items: center; }
+.lv-badge.navy { background: var(--info-bg); color: var(--info-ink); }
+.ax-sheets { position: relative; width: 120px; height: 150px; flex: none; }
+.ax-sheets i { position: absolute; inset: 0; border-radius: 6px; background: #fff; border: 1px solid #d9d2c2; box-shadow: 0 8px 20px rgba(11,37,69,.18);
+  background-image: linear-gradient(#0e7c86 0 0), linear-gradient(#cfd6de 0 0), linear-gradient(#cfd6de 0 0), linear-gradient(#cfd6de 0 0), linear-gradient(#e9a93b 0 0);
+  background-size: 76% 13px, 70% 3px, 60% 3px, 66% 3px, 30% 3px; background-repeat: no-repeat;
+  background-position: 50% 12px, 80% 44px, 80% 56px, 80% 68px, 80% 92px; }
+.ax-sheets i:nth-child(1) { transform: rotate(-9deg) translate(-8px, 4px); }
+.ax-sheets i:nth-child(2) { transform: rotate(-3deg); }
+.ax-sheets i:nth-child(3) { transform: rotate(4deg) translate(6px, -2px); }
+@media (max-width: 420px) { .ax-sheets { width: 96px; height: 120px; } }

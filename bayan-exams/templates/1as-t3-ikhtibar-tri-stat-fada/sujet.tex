@@ -1,0 +1,210 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[couleur]{bayan-exam}
+\theme[0288D1]{01579B}
+
+\etablissement{ثانوية ....................................}
+\enseignant{الأستاذ: .............................}
+\anneescolaire{2026/2025}
+\niveau{1 ج م علوم وتكنولوجيا}
+\duree{ساعتان}
+\titre{اختبار الفصل الثالث في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{maaloma}[الدائرة المثلثية وقيم الزوايا الشهيرة]
+تُعيّن النقطة $M(x)$ على الدائرة المثلثية الموجهة عكس عقارب الساعة. تذكّر دائماً أن إحداثيات النقطة $M$ هي $(\cos x\,;\, \sin x)$، وأن $\cos^2 x + \sin^2 x = 1$. انتبه لإشارات النسب المثلثية بحسب الأرباع الأربعة.
+\end{maaloma}
+
+\begin{exercice}[6][الحساب المثلثي والدائرة المثلثية]
+\begin{questions}
+  \item علّم على الدائرة المثلثية النقط $M_1$، $M_2$، $M_3$ صور الأعداد الحقيقية التالية على الترتيب:
+  \[
+  \alpha = \frac{13\pi}{6} \quad \text{،} \quad \beta = -\frac{7\pi}{4} \quad \text{،} \quad \gamma = \frac{2025\pi}{3}
+  \]
+  مع تحديد القيس الرئيسي لكل زاوية.
+  \item بسّط العبارة المثلثية $A(x)$ من أجل كل عدد حقيقي $x$:
+  \[
+  A(x) = \cos(\pi - x) + \sin(\pi + x) + \cos\left(\frac{\pi}{2} - x\right) + \sin\left(\frac{\pi}{2} - x\right)
+  \]
+  \item إذا علمت أن $x \in \left[\frac{\pi}{2}\,;\, \pi\right]$ وأن $\sin x = \frac{3}{5}$، احسب القيمة المضبوطة لـ $\cos x$ ثم استنتج $\tan x$.
+  \item حلّ في المجال $[0\,;\, 2\pi]$ المعادلة التالية بوضع المتغير المساعد $X = \cos x$:
+  \[
+  2\cos^2(x) - \cos(x) - 1 = 0
+  \]
+\end{questions}
+\begin{solution}
+  \khatwa{تعيين الأقياس الرئيسية وتمثيل النقط:}
+  \begin{itemize}[leftmargin=*,itemsep=1pt]
+    \item $\alpha = \frac{13\pi}{6} = \frac{12\pi + \pi}{6} = 2\pi + \frac{\pi}{6}$؛ القيس الرئيسي هو $\frac{\pi}{6}$.
+    \item $\beta = -\frac{7\pi}{4} = \frac{-8\pi + \pi}{4} = -2\pi + \frac{\pi}{4}$؛ القيس الرئيسي هو $\frac{\pi}{4}$.
+    \item $\gamma = \frac{2025\pi}{3} = 675\pi = 674\pi + \pi = 337(2\pi) + \pi$؛ القيس الرئيسي هو $\pi$.
+  \end{itemize}
+  \pts{1.5}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=1.1]
+    \draw[->,thick] (-1.4,0)--(1.5,0) node[below left,font=\scriptsize]{$x$};
+    \draw[->,thick] (0,-1.4)--(0,1.5) node[below left,font=\scriptsize]{$y$};
+    \draw[thick,bxmain] (0,0) circle (1.2cm);
+    \node[below left,font=\tiny] at (0,0){$O$};
+    \fill[bxaccent] ({1.2*cos(30)},{1.2*sin(30)}) circle (2pt) node[above right,font=\scriptsize]{$M_1(\frac{\pi}{6})$};
+    \fill[bxaccent] ({1.2*cos(45)},{1.2*sin(45)}) circle (2pt) node[above right,font=\scriptsize]{$M_2(\frac{\pi}{4})$};
+    \fill[bxaccent] (-1.2,0) circle (2pt) node[below left,font=\scriptsize]{$M_3(\pi)$};
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{0.5}
+
+  \khatwa{تبسيط العبارة المثلثية $A(x)$:}
+  باستعمال خواص الزوايا المرفقة:
+  $\cos(\pi - x) = -\cos x$ ، $\sin(\pi + x) = -\sin x$ ، $\cos(\frac{\pi}{2} - x) = \sin x$ ، $\sin(\frac{\pi}{2} - x) = \cos x$.
+  ومنه:
+  $A(x) = (-\cos x) + (-\sin x) + \sin x + \cos x = 0$. \pts{1.5}
+
+  \khatwa{حساب $\cos x$ و $\tan x$:}
+  لدينا $\cos^2 x + \sin^2 x = 1 \implies \cos^2 x = 1 - (\frac{3}{5})^2 = 1 - \frac{9}{25} = \frac{16}{25}$.
+  بما أن $x \in [\frac{\pi}{2}\,;\, \pi]$ (الربع الثاني)، فإن $\cos x \le 0$، وعليه:
+  $\cos x = -\sqrt{\frac{16}{25}} = -\frac{4}{5}$.
+  ثم: $\tan x = \dfrac{\sin x}{\cos x} = \dfrac{3/5}{-4/5} = -\frac{3}{4}$. \pts{1}
+
+  \khatwa{حل المعادلة $2\cos^2 x - \cos x - 1 = 0$ في $[0\,;\, 2\pi]$:}
+  نضع $X = \cos x$ فتصبح: $2X^2 - X - 1 = 0$.
+  المميز: $\Delta = (-1)^2 - 4(2)(-1) = 1 + 8 = 9 > 0$.
+  الجذران هما: $X_1 = \frac{1+3}{4} = 1$ و $X_2 = \frac{1-3}{4} = -\frac{1}{2}$.
+  \begin{itemize}[leftmargin=*,itemsep=1pt]
+    \item إذا كان $\cos x = 1$ في المجال $[0\,;\, 2\pi]$ فإن: $x = 0$ أو $x = 2\pi$.
+    \item إذا كان $\cos x = -\frac{1}{2}$ في المجال $[0\,;\, 2\pi]$ فإن: $x = \pi - \frac{\pi}{3} = \frac{2\pi}{3}$ أو $x = \pi + \frac{\pi}{3} = \frac{4\pi}{3}$.
+  \end{itemize}
+  مجموعة الحلول هي: $S = \left\{0\,;\, \frac{2\pi}{3}\,;\, \frac{4\pi}{3}\,;\, 2\pi\right\}$. \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[6][الإحصاء ومؤشرات الموقع والتشتت]
+إليك سلسلة علامات 40 تلميذاً في فرض مادة الرياضيات للثلاثي الثالث موزعة على فئات:
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{فئات العلامات} & $[4\,;\,8[$ & $[8\,;\,12[$ & $[12\,;\,16[$ & $[16\,;\,20]$ & \textbf{المجموع} \\ \hline
+\textbf{التكرار $n_i$} & $6$ & $14$ & $12$ & $8$ & $40$ \\ \hline
+\end{tabular}
+\end{center}
+\begin{questions}
+  \item أنجز جدولاً إحصائياً يتضمن: مراكز الفئات $c_i$، التكرارات النسبية $f_i$، النسب المئوية، والتكرار المجمع الصاعد.
+  \item احسب الوسط الحسابي المتوازن $\bar{x}$، التباين $V$، والانحراف المعياري $\sigma$ لهذه السلسلة (تُدوّر النتائج إلى $0{,}01$).
+  \item عيّن الفئة الوسيطية، ثم استنتج قيمة الوسيط $Me$ بيانياً وجبرياً (باستعمال الاستيفاء الخطي).
+  \item احسب النسبة المئوية للتلاميذ الذين حققوا المعدل أو أكثر (العلامة $\ge 10$).
+\end{questions}
+\begin{solution}
+  \khatwa{الجدول الإحصائي:}
+  \begin{center}
+  \renewcommand{\arraystretch}{1.15}\small
+  \begin{tabular}{|c|c|c|c|c|c|}
+  \hline
+  \textbf{الفئات} & $[4\,;\,8[$ & $[8\,;\,12[$ & $[12\,;\,16[$ & $[16\,;\,20]$ & \textbf{المجموع} \\ \hline
+  $n_i$ & $6$ & $14$ & $12$ & $8$ & $40$ \\ \hline
+  $c_i$ & $6$ & $10$ & $14$ & $18$ & — \\ \hline
+  $f_i$ & $0{,}15$ & $0{,}35$ & $0{,}30$ & $0{,}20$ & $1{,}00$ \\ \hline
+  النسبة \% & $15\%$ & $35\%$ & $30\%$ & $20\%$ & $100\%$ \\ \hline
+  ت.م.ص & $6$ & $20$ & $32$ & $40$ & — \\ \hline
+  \end{tabular}
+  \end{center}
+  \pts{1.5}
+
+  \khatwa{حساب المؤشرات الإحصائية:}
+  الوسط الحسابي:
+  $\bar{x} = \frac{6(6) + 14(10) + 12(14) + 8(18)}{40} = \frac{36 + 140 + 168 + 144}{40} = \frac{488}{40} = 12{,}20$. \pts{0.75}
+
+  التباين:
+  $V = \frac{\sum n_i c_i^2}{40} - \bar{x}^2 = \frac{6(36) + 14(100) + 12(196) + 8(324)}{40} - (12{,}20)^2$
+  $= \frac{216 + 1400 + 2352 + 2592}{40} - 148{,}84 = \frac{6560}{40} - 148{,}84 = 164 - 148{,}84 = 15{,}16$. \pts{0.75}
+
+  الانحراف المعياري: $\sigma = \sqrt{V} = \sqrt{15{,}16} \approx 3{,}89$. \pts{0.5}
+
+  \khatwa{تعيين الوسيط $Me$:}
+  نصف التكرار الكلي هو $\frac{N}{2} = \frac{40}{2} = 20$.
+  الفئة الوسيطية هي $[8\,;\,12[$ لأن التكرار المجمع الصاعد عندها يبلغ $20$.
+  وبما أن التكرار المجمع الصاعد عند الحد الأعلى للفئة ($12$) يساوي $20$ تماماً، فإن الوسيط هو: $Me = 12$.
+  بالاستيفاء الخطي: $\dfrac{Me - 8}{12 - 8} = \dfrac{20 - 6}{20 - 6} \implies \dfrac{Me - 8}{4} = 1 \implies Me = 12$. \pts{1.5}
+
+  \khatwa{نسبة التلاميذ الذين حققوا المعدل أو أكثر ($\ge 10$):}
+  في الفئة $[8\,;\,12[$، عدد التلاميذ الحاصلين على علامة $\ge 10$ بافتراض التوزيع المنتظم هو: $\frac{12-10}{12-8} \times 14 = 7$ تلاميذ.
+  مجموع الحاصلين على المعدل هو: $7 + 12 + 8 = 27$ تلميذاً.
+  النسبة المئوية: $\frac{27}{40} \times 100\% = 67{,}5\%$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\newpage
+
+\begin{exercice}[8][الهندسة في الفضاء والمجسمات والحجوم]
+\cotecote{0.60}{%
+يتكون مجسم من مخروط دوران مركب فوق أسطوانة دورانية قاعدتاهما متطابقتان دائرة نصف قطرها $R = 4\,\mathrm{cm}$.
+ارتفاع الأسطوانة هو $H = 6\,\mathrm{cm}$، وارتفاع المخروط هو $h = 9\,\mathrm{cm}$ (انظر الشكل المقابل).
+\begin{questions}
+  \item احسب مساحة القاعدة المشتركة $B$ بالقيمة المضبوطة بدلالة $\pi$ ثم قرّبها إلى $0{,}01\,\mathrm{cm}^2$.
+  \item احسب الحجم الكلي للمجسم $V_T$ بالسنتيمتر المكعب بدلالة $\pi$ ثم بالتدوير إلى الوحدة، وحوّل الحجم إلى اللتر ($\mathrm{L}$).
+  \item نقوم بقطع المخروط بمستوٍ موازٍ لقاعدته على بعد $3\,\mathrm{cm}$ من رأسه $S$.
+  \begin{questions}
+    \item ما هو معامل التصغير $k$؟
+    \item احسب مساحة مقطع القطع الجديد $B'$.
+    \item احسب حجم المخروط المصغر $V'$ وحجم جذع المخروط المتبقي $V_{\text{جذع}}$.
+  \end{questions}
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.48]
+  % الاسطوانة
+  \draw[thick,bxmain] (-2.2,0) arc (180:360:2.2 and 0.65);
+  \draw[dashed,bxmain] (-2.2,0) arc (180:0:2.2 and 0.65);
+  \draw[thick,bxmain] (-2.2,3.3) arc (180:360:2.2 and 0.65);
+  \draw[dashed,bxmain] (-2.2,3.3) arc (180:0:2.2 and 0.65);
+  \draw[thick,bxmain] (-2.2,0)--(-2.2,3.3) (2.2,0)--(2.2,3.3);
+  % المخروط
+  \coordinate (S) at (0,8.2);
+  \draw[thick,bxmain] (-2.2,3.3)--(S)--(2.2,3.3);
+  % مقطع التصغير
+  \draw[very thick,bxaccent] (-0.73,6.57) arc (180:360:0.73 and 0.22);
+  \draw[dashed,bxaccent] (-0.73,6.57) arc (180:0:0.73 and 0.22);
+  % أبعاد
+  \draw[dashed,gray] (0,0)--(S);
+  \draw[<->,bxaccent] (2.7,0)--(2.7,3.3) node[midway,right,font=\tiny]{$H=6$};
+  \draw[<->,bxmain] (-2.7,3.3)--(-2.7,8.2) node[midway,left,font=\tiny]{$h=9$};
+  \draw[<->,bxaccent] (-1.2,6.57)--(-1.2,8.2) node[midway,left,font=\tiny]{$3$};
+  \draw[->] (0,3.3)--(2.2,3.3) node[midway,above,font=\tiny]{$R=4$};
+  \fill (S) circle (2pt) node[above,font=\tiny]{$S$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  \khatwa{حساب مساحة القاعدة المشتركة $B$:}
+  $B = \pi R^2 = \pi \times 4^2 = 16\pi\,\mathrm{cm}^2 \approx 50{,}27\,\mathrm{cm}^2$. \pts{1}
+
+  \khatwa{حساب الحجم الكلي للمجسم $V_T$ وتحويله إلى اللتر:}
+  حجم الأسطوانة: $V_1 = B \times H = 16\pi \times 6 = 96\pi\,\mathrm{cm}^3$.
+  حجم المخروط: $V_2 = \frac{1}{3} B \times h = \frac{1}{3} \times 16\pi \times 9 = 48\pi\,\mathrm{cm}^3$.
+  الحجم الكلي: $V_T = V_1 + V_2 = 96\pi + 48\pi = 144\pi\,\mathrm{cm}^3 \approx 452{,}39\,\mathrm{cm}^3 \approx 452\,\mathrm{cm}^3$. \pts{1.5}
+  التحويل إلى اللتر: بما أن $1\,\mathrm{L} = 1\,\mathrm{dm}^3 = 1000\,\mathrm{cm}^3$ فإن:
+  $V_T = \frac{452{,}39}{1000} \approx 0{,}452\,\mathrm{L}$. \pts{0.5}
+
+  \khatwa{مقطع المخروط بمستوٍ موازٍ للقاعدة:}
+  \begin{questions}
+    \item معامل التصغير هو نسبة الارتفاع الجديد إلى الارتفاع الكلي:
+    $k = \frac{h'}{h} = \frac{3}{9} = \frac{1}{3}$. \pts{1.5}
+    \item مساحة مقطع القطع الجديد:
+    $B' = k^2 \times B = \left(\frac{1}{3}\right)^2 \times 16\pi = \frac{16\pi}{9}\,\mathrm{cm}^2 \approx 5{,}59\,\mathrm{cm}^2$. \pts{1.5}
+    \item حجم المخروط المصغر:
+    $V' = k^3 \times V_2 = \left(\frac{1}{3}\right)^3 \times 48\pi = \frac{48\pi}{27} = \frac{16\pi}{9}\,\mathrm{cm}^3 \approx 5{,}59\,\mathrm{cm}^3$. \pts{1}
+    حجم جذع المخروط المتبقي:
+    $V_{\text{جذع}} = V_2 - V' = 48\pi - \frac{16\pi}{9} = \frac{416\pi}{9}\,\mathrm{cm}^3 \approx 145{,}21\,\mathrm{cm}^3$. \pts{1}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{masyada}[إشارة النسب المثلثية وتكعيب معامل التصغير في الفضاء]
+\small
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{إشارة جيب التمام في الربع الثاني:} إذا كانت الزاوية $x \in [\frac{\pi}{2}\,;\, \pi]$ فإن $\cos x \le 0$؛ لذا وجب أخذ القيمة السالبة للجذر: $\cos x = -\sqrt{1 - \sin^2 x} = -\frac{4}{5}$.
+  \item \textbf{معامل التصغير في الفضاء:} عند تصغير مجسم بنسبة $k$، تُضرب الأطوال في $k$، وتُضرب المساحات في $k^2$، بينما تُضرب الحجوم في $k^3$ وليس $k$.
+\end{itemize}
+\end{masyada}
+
+\finsujet
+\end{document}

@@ -1,0 +1,441 @@
+\documentclass[12pt,a4paper]{article}
+
+\providecommand\UseMathForPositioningText{}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\setotherlanguage{english}
+\setmainfont{Amiri}
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.0]{Amiri}
+
+\usepackage[a4paper,top=1.35cm,bottom=1.35cm,left=1.5cm,right=1.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate]{label=\arabic*.,itemsep=3pt,topsep=3pt}
+
+% العناوين والزخرفة خارج مناطق استخراج التمارين.
+\newcommand{\MoveHeading}[2]{%
+  \par\medskip
+  \noindent
+  \colorbox{black}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \color{white}\bfseries #1 \hfill #2%
+    }%
+  }%
+  \par\smallskip
+}
+
+\newcommand{\SolutionHeading}[1]{%
+  \par\medskip
+  \noindent
+  \fcolorbox{black}{gray!12}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \bfseries تصحيح #1 وتوزيع النقاط%
+    }%
+  }%
+  \par\smallskip
+}
+
+\begin{document}
+\ifdefined\BayanSol\else
+  \setlist[enumerate]{label=\arabic*.,itemsep=10pt,topsep=6pt}
+  \linespread{1.16}\selectfont
+\fi
+
+% ترويسة الرقعة: كل النصوص في العقد العربية داخل RL واحدة.
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[black] (0,0) rectangle (17.8,3.15);
+
+  % رقعة صغيرة على الحافة اليسرى.
+  \foreach \i in {0,...,3}{
+    \foreach \j in {0,...,5}{
+      \pgfmathtruncatemacro{\cellshade}{mod(\i+\j,2)}
+      \ifnum\cellshade=0
+        \fill[white!72!black]
+          (0.15+0.30*\i,0.15+0.30*\j)
+          rectangle ++(0.30,0.30);
+      \else
+        \fill[white!28!black]
+          (0.15+0.30*\i,0.15+0.30*\j)
+          rectangle ++(0.30,0.30);
+      \fi
+    }
+  }
+
+  % قطعة بيدق مرسومة بخط أبيض.
+  \draw[white,line width=0.9pt] (2.05,2.42) circle (0.19);
+  \draw[white,line width=0.9pt]
+    (1.94,2.24) -- (1.86,1.85) -- (1.65,1.68)
+    -- (2.45,1.68) -- (2.24,1.85) -- (2.16,2.24);
+  \draw[white,line width=0.9pt]
+    (1.57,1.58) -- (2.53,1.58) -- (2.53,1.43)
+    -- (1.57,1.43) -- cycle;
+
+  \node[anchor=east,text=white,font=\large\bfseries]
+    at (17.35,2.62) {\RL{فرض الفصل الأول | رقعة الاستدلال}};
+  \node[anchor=east,text=white]
+    at (17.35,2.02)
+    {\RL{السنة الثالثة ثانوي ـ شعبة الرياضيات ـ المدة: ساعة واحدة}};
+  \node[anchor=east,text=white]
+    at (17.35,1.42) {\RL{الاسم واللقب:}};
+  \draw[white,line width=0.5pt] (9.2,1.29) -- (15.1,1.29);
+
+  % ورقة تسجيل النقاط.
+  \node[anchor=east,text=white]
+    at (17.35,0.62) {\RL{سجل النقاط:}};
+  \draw[white] (7.1,0.28) rectangle (12.9,0.92);
+  \draw[white] (9.0,0.28) -- (9.0,0.92);
+  \draw[white] (10.95,0.28) -- (10.95,0.92);
+  \node[text=white] at (11.93,0.60) {\RL{الأولى: \(6\)}};
+  \node[text=white] at (9.98,0.60) {\RL{الثانية: \(6\)}};
+  \node[text=white] at (8.05,0.60) {\RL{الثالثة: \(8\)}};
+  \node[anchor=west,text=white] at (2.9,0.60) {\RL{المجموع: \(20\)}};
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\textbf{تعليمة:} تُبرَّر الإجابات، وتُبيَّن شروط تطبيق المبرهنات.
+يمكن استعمال نتائج سؤال في الأسئلة التي تليه.
+
+\MoveHeading{النقلة الأولى | ضبط نقطة الوصل}{\(6\) نقاط}
+
+%%EXO points=06 title="نقطة الوصل" idea="تحديد وسيطين بالاستمرارية والاشتقاقية ثم دراسة معادلة"
+لتكن \(a\) و\(b\) عددين حقيقيين، ولتكن الدالة \(f\) معرفة على
+\(\mathbb{R}\) بما يأتي:
+\[
+f(x)=
+\begin{cases}
+ax+b & x<1,\\
+x^2 & x\geq 1.
+\end{cases}
+\]
+
+\begin{enumerate}
+  \item احسب نهايتي \(f\) عند \(1\) من اليسار ومن اليمين.
+  \hfill \((1{,}5\ \text{ن})\)
+
+  \item استنتج شرط استمرارية \(f\) عند \(1\).
+  \hfill \((1\ \text{ن})\)
+
+  \item بافتراض تحقق الاستمرارية عند \(1\)، حدّد \(a\) و\(b\)
+  حتى تكون \(f\) قابلة للاشتقاق عند \(1\).
+  \hfill \((1{,}5\ \text{ن})\)
+
+  \item باستعمال القيمتين المتحصل عليهما، ادرس اتجاه تغير \(f\)
+  على \(\mathbb{R}\)، واحسب نهايتيها عند طرفي مجال تعريفها.
+  \hfill \((1\ \text{ن})\)
+
+  \item بالقيمتين نفسيهما، أثبت أن المعادلة \(f(x)=2\) تقبل حلاً
+  وحيداً في \(\mathbb{R}\)، ثم احصره بين \(\dfrac75\) و\(\dfrac32\).
+  \hfill \((1\ \text{ن})\)
+\end{enumerate}
+%%ENDEXO
+
+\ifdefined\BayanSol
+\SolutionHeading{النقلة الأولى}
+%%SOL
+\begin{enumerate}
+  \item من اليسار النهاية \(a+b\)، ومن اليمين النهاية \(1\).
+  \hfill \((1{,}5\ \text{ن})\)
+
+  \item بما أن \(f(1)=1\)، فإن شرط الاستمرارية هو
+  \(a+b=1\).
+  \hfill \((1\ \text{ن})\)
+
+  \item في حالة الاستمرارية، المشتق على اليسار هو \(a\)،
+  والمشتق على اليمين هو \(2\). تتساوى القيمتان إذا وفقط إذا
+  \(a=2\)، ومن شرط الاستمرارية \(b=-1\).
+  \hfill \((1{,}5\ \text{ن})\)
+
+  \item تصبح \(f(x)=2x-1\) عندما \(x<1\)، و\(f(x)=x^2\)
+  عندما \(x\geq1\). كل فرع متزايد تماماً على مجاله، وعند
+  الانتقال عبر \(1\) تكون قيم الفرع الأول أصغر من \(1\)
+  وقيم الفرع الثاني أكبر من \(1\) أو تساويه. إذن \(f\)
+  متزايدة تماماً على \(\mathbb{R}\)، و
+  \[
+  \lim_{x\to-\infty}f(x)=-\infty,\qquad
+  \lim_{x\to+\infty}f(x)=+\infty.
+  \]
+  \hfill \((1\ \text{ن})\)
+
+  \item الاستمرارية والرتابة التامة، مع النهايتين السابقتين،
+  تضمنان وجود حل وحيد. على الفرع الأول \(f(x)<1\)،
+  وعلى الفرع الثاني الحل هو \(x=\sqrt2\). وبما أن
+  \[
+  \left(\frac75\right)^2<2<\left(\frac32\right)^2,
+  \]
+  فإن \(\dfrac75<\sqrt2<\dfrac32\).
+  \hfill \((1\ \text{ن})\)
+\end{enumerate}
+%%ENDSOL
+\fi
+
+\MoveHeading{النقلة الثانية | المربع الذي يعود إلى نفسه}{\(6\) نقاط}
+
+%%EXO points=06 title="نقطة صامدة" idea="إثبات وجود نقطة صامدة ثم اختبار الوحدانية وتطبيق النتيجة"
+نقول إن \(c\) نقطة صامدة للدالة \(F\) إذا كان \(F(c)=c\).
+لتكن \(F\) دالة مستمرة على \([0\,;1]\)، وتحقق
+\(F([0\,;1])\subseteq[0\,;1]\).
+
+\begin{enumerate}
+  \item بتطبيق مبرهنة القيم المتوسطة على دالة مناسبة،
+  أثبت أن لـ\(F\) نقطة صامدة في \([0\,;1]\).
+  \hfill \((1{,}5\ \text{ن})\)
+
+  \item هل تكفي الفرضيات السابقة لضمان وحدانية النقطة الصامدة؟
+  برّر بمثال أو ببرهان.
+  \hfill \((1\ \text{ن})\)
+
+  \item نأخذ الآن
+  \[
+    F(x)=\frac{1}{1+x}\qquad (x\in[0\,;1]).
+  \]
+  تحقّق من فرضيات السؤال الأول، وادرس اتجاه تغير \(F\).
+  \hfill \((1{,}5\ \text{ن})\)
+
+  \item أثبت أن لهذه الدالة نقطة صامدة وحيدة في \([0\,;1]\)،
+  واحسب قيمتها المضبوطة.
+  \hfill \((1\ \text{ن})\)
+
+  \item احصر هذه النقطة بين \(\dfrac35\) و\(\dfrac23\).
+  \hfill \((1\ \text{ن})\)
+\end{enumerate}
+%%ENDEXO
+
+\ifdefined\BayanSol
+\SolutionHeading{النقلة الثانية}
+%%SOL
+\begin{enumerate}
+  \item نضع \(G(x)=F(x)-x\). الدالة \(G\) مستمرة على
+  \([0\,;1]\)، ولدينا \(G(0)=F(0)\geq0\) و
+  \(G(1)=F(1)-1\leq0\). إذا انعدمت إحدى القيمتين الطرفيتين
+  نحصل على نقطة صامدة؛ وإلا فتضمن مبرهنة القيم المتوسطة
+  وجود \(c\in]0\,;1[\) بحيث \(G(c)=0\).
+  \hfill \((1{,}5\ \text{ن})\)
+
+  \item لا. مثال مضاد: \(F(x)=x\) على \([0\,;1]\).
+  فهي تحقق الفرضيات، وكل نقطة من المجال نقطة صامدة.
+  \hfill \((1\ \text{ن})\)
+
+  \item الدالة مستمرة لأن مقامها لا ينعدم على المجال، و
+  \[
+    F'(x)=-\frac{1}{(1+x)^2}<0.
+  \]
+  إذن هي متناقصة تماماً، وصورتها هي
+  \([\frac12\,;1]\)، وهي محتواة في \([0\,;1]\).
+  \hfill \((1{,}5\ \text{ن})\)
+
+  \item الوجود مضمون بالسؤال الأول. الدالة \(G(x)=F(x)-x\)
+  متناقصة تماماً، فتقبل صفراً واحداً على الأكثر. كما أن
+  \(F(x)=x\) يكافئ \(x^2+x-1=0\). الحل الذي ينتمي إلى
+  \([0\,;1]\) هو
+  \[
+    c=\frac{\sqrt5-1}{2}.
+  \]
+  \hfill \((1\ \text{ن})\)
+
+  \item بما أن \(G\) متناقصة تماماً،
+  \[
+    G\!\left(\frac35\right)=\frac1{40}>0,
+    \qquad
+    G\!\left(\frac23\right)=-\frac1{15}<0.
+  \]
+  إذن \(\dfrac35<c<\dfrac23\).
+  \hfill \((1\ \text{ن})\)
+\end{enumerate}
+%%ENDSOL
+\fi
+
+% فاصل في نسخة الموضوع فقط؛ لا يفرض صفحة فارغة في التصحيح.
+\ifdefined\BayanSol
+\else
+  \clearpage
+  \noindent
+  \fcolorbox{black}{gray!10}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \textbf{رقعة الاستدلال | الصفحة الثانية}
+      \hfill السنة الثالثة ثانوي ـ شعبة الرياضيات%
+    }%
+  }
+  \par\medskip
+\fi
+
+\MoveHeading{النقلة الثالثة | جذور تتقدم نحو الحافة}{\(8\) نقاط}
+
+%%EXO points=08 title="جذور على الرقعة" idea="دراسة جذور متتابعة وحصرها باستعمال هوية المجموع الهندسي"
+لكل عدد طبيعي \(n\geq1\)، نعرّف الدالة \(P_n\) على \(\mathbb{R}\) بـ
+\[
+  P_n(x)=x^n+x-1.
+\]
+
+يمثل الرسم الآتي، على المجال \([0\,;1]\)، منحنيات
+\(P_1\) و\(P_2\) و\(P_3\). الخطوط مختلفة النمط لتمييزها
+عند الطبع بالأبيض والأسود.
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=1.25cm,y=1.25cm]
+  % شبكة خفيفة ومحاور.
+  \draw[gray!30,step=0.5] (0,-2) grid (4,2);
+  \draw[->,black,line width=0.6pt] (-0.15,0) -- (4.25,0)
+    node[right] {\(x\)};
+  \draw[->,black,line width=0.6pt] (0,-2.18) -- (0,2.24)
+    node[above] {\(y\)};
+
+  \draw (4,0.06) -- (4,-0.06);
+  \node[below right] at (4,0) {\(1\)};
+  \draw (-0.06,2) -- (0.06,2);
+  \node[left] at (-0.06,2) {\(1\)};
+  \draw (-0.06,-2) -- (0.06,-2);
+  \node[left] at (-0.06,-2) {\(-1\)};
+  \node[below left] at (0,0) {\(0\)};
+
+  % Les trois courbes sont tracées à partir de leurs expressions.
+  \draw[black,line width=0.9pt,domain=0:1,samples=70]
+    plot ({4*\x},{2*(2*\x-1)});
+  \draw[black,line width=0.9pt,dashed,domain=0:1,samples=70]
+    plot ({4*\x},{2*(\x*\x+\x-1)});
+  \draw[black,line width=1pt,dotted,domain=0:1,samples=70]
+    plot ({4*\x},{2*(\x*\x*\x+\x-1)});
+
+  % Légende placée hors de la zone des courbes.
+  \draw[black,line width=0.9pt] (4.75,1.1) -- (5.5,1.1);
+  \node[anchor=west] at (5.65,1.1) {\(P_1\)};
+  \draw[black,line width=0.9pt,dashed] (4.75,0.45) -- (5.5,0.45);
+  \node[anchor=west] at (5.65,0.45) {\(P_2\)};
+  \draw[black,line width=1pt,dotted] (4.75,-0.2) -- (5.5,-0.2);
+  \node[anchor=west] at (5.65,-0.2) {\(P_3\)};
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{enumerate}
+  \item انطلاقاً من الرسم، ضع تخميناً حول ترتيب فواصل نقط تقاطع
+  المنحنيات الثلاثة مع محور الفواصل. ثم أثبت أنه من أجل كل
+  \(n\geq1\)، تقبل المعادلة \(P_n(x)=0\) حلاً وحيداً
+  \(u_n\) في \(]0\,;1[\).
+  \hfill \((1{,}5\ \text{ن})\)
+
+  \item احسب القيمتين المضبوطتين للعددين \(u_1\) و\(u_2\).
+  \hfill \((1\ \text{ن})\)
+
+  \item عيّن إشارة \(P_{n+1}(u_n)\)، ثم استنتج اتجاه تغيّر
+  المتتالية \((u_n)\).
+  \hfill \((1{,}5\ \text{ن})\)
+
+  \item باستعمال تحليل العبارة \(1-u_n^n\)، بيّن أنّ
+  \[
+    n(1-u_n)^2\leq u_n.
+  \]
+  \hfill \((1{,}5\ \text{ن})\)
+
+  \item استنتج، من أجل كل \(n\geq1\)، حصراً للعدد \(u_n\)
+  يظهر فيه \(\dfrac1{\sqrt n}\)، ثم عيّن نهاية المتتالية \((u_n)\).
+  \hfill \((1{,}5\ \text{ن})\)
+
+  \item ادرس، حسب شفعية \(n\)، العدد الكلي للحلول الحقيقية للمعادلة
+  \(P_n(x)=0\). وفي حالة وجود حل سالب، احصره بين عددين
+  صحيحين متتاليين.
+  \hfill \((1\ \text{ن})\)
+\end{enumerate}
+%%ENDEXO
+
+\ifdefined\BayanSol
+\SolutionHeading{النقلة الثالثة}
+%%SOL
+\begin{enumerate}
+  \item يبدو من الرسم أن \(u_1<u_2<u_3\).
+  لكل \(n\geq1\)، الدالة \(P_n\) مستمرة ومتزايدة تماماً على
+  \([0\,;1]\): الحد \(x^n\) متزايد و\(x\) متزايد تماماً.
+  وبما أن \(P_n(0)=-1\) و\(P_n(1)=1\)، تضمن مبرهنة
+  القيم المتوسطة وجود جذر في \(]0\,;1[\)، وتضمن الرتابة
+  التامة وحدانيته.
+  \hfill \((1{,}5\ \text{ن})\)
+
+  \item من \(2x-1=0\) نجد \(u_1=\dfrac12\). وبحل
+  \(x^2+x-1=0\) واختيار الجذر الواقع في \(]0\,;1[\)، نجد
+  \[
+    u_2=\frac{\sqrt5-1}{2}.
+  \]
+  \hfill \((1\ \text{ن})\)
+
+  \item بما أن \(u_n^n=1-u_n\) و\(0<u_n<1\)، فإن
+  \[
+    P_{n+1}(u_n)
+    =u_n^n(u_n-1)<0.
+  \]
+  وبما أن \(P_{n+1}\) متزايدة تماماً وتنعدم عند
+  \(u_{n+1}\)، نحصل على \(u_n<u_{n+1}\). إذن المتتالية
+  متزايدة تماماً، وهو ما يثبت التخمين.
+  \hfill \((1{,}5\ \text{ن})\)
+
+  \item من \(u_n^n=1-u_n\) نستنتج
+  \[
+    u_n=1-u_n^n
+    =(1-u_n)(1+u_n+\cdots+u_n^{n-1}).
+  \]
+  كل حد من الحدود \(1,u_n,\ldots,u_n^{n-1}\) أكبر من أو
+  يساوي \(u_n^n=1-u_n\). وعدد هذه الحدود هو \(n\)، ومنه
+  \[
+    u_n\geq n(1-u_n)^2.
+  \]
+  وتبقى الحجة صحيحة عند \(n=1\)، حيث يتكون المجموع من حد واحد.
+  \hfill \((1{,}5\ \text{ن})\)
+
+  \item لأن \(0<u_n<1\)، فإن النتيجة السابقة تعطي
+  \[
+    0<1-u_n\leq\frac1{\sqrt n}.
+  \]
+  أي
+  \[
+    1-\frac1{\sqrt n}\leq u_n<1.
+  \]
+  وبالحصر نحصل على
+  \[
+    \lim_{n\to+\infty}u_n=1.
+  \]
+  \hfill \((1{,}5\ \text{ن})\)
+
+  \item إذا كان \(n\) فردياً، فإن \(x\mapsto x^n\) متزايدة
+  تماماً على \(\mathbb{R}\)، ومنه \(P_n\) متزايدة تماماً؛
+  فالحل الحقيقي الوحيد هو \(u_n\).
+
+  إذا كان \(n\) زوجياً، فالحل غير السالب الوحيد هو \(u_n\).
+  للبحث عن حل سالب نضع \(x=-t\)، حيث \(t>0\)، فنحصل على
+  \[
+    t^n-t-1=0.
+  \]
+  لا يوجد حل عندما \(0<t\leq1\)، لأن \(t^n\leq t\).
+  أما على \([1\,;+\infty[\) فالدالة \(t\mapsto t^n-t-1\)
+  متزايدة تماماً، إذ مشتقتها \(nt^{n-1}-1>0\).
+  قيمتها عند \(1\) هي \(-1\)، وعند \(2\) هي \(2^n-3>0\).
+  إذن لها جذر وحيد في \(]1\,;2[\)، يقابله حل سالب وحيد
+  في \(]-2\,;-1[\). في هذه الحالة يوجد حلان حقيقيان بالضبط.
+  \hfill \((1\ \text{ن})\)
+\end{enumerate}
+%%ENDSOL
+\fi
+
+\ifdefined\BayanSol
+\else
+  \vfill
+  \noindent\rule{\linewidth}{0.5pt}
+
+  \begin{center}
+    \textbf{نهاية الفرض} \qquad
+    النقلة الأولى: \(6\) \quad
+    النقلة الثانية: \(6\) \quad
+    النقلة الثالثة: \(8\) \quad
+    المجموع: \(20\)
+  \end{center}
+\fi
+
+\end{document}

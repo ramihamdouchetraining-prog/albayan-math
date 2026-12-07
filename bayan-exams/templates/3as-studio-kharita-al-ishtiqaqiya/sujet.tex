@@ -1,0 +1,522 @@
+\documentclass[10pt,a4paper,landscape]{article}
+
+\usepackage[landscape,margin=0.55cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[most]{tcolorbox}
+
+\providecommand\UseMathForPositioningText{}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\setotherlanguage{english}
+\setmainfont{Amiri}
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.00]{Amiri}
+
+\definecolor{darklens}{HTML}{1C2442}
+\definecolor{rayA}{HTML}{315C9C}
+\definecolor{rayB}{HTML}{B05228}
+\definecolor{rayC}{HTML}{26735B}
+\definecolor{rayD}{HTML}{77469A}
+\definecolor{rayE}{HTML}{A33D66}
+\definecolor{rayF}{HTML}{216C80}
+\definecolor{washA}{HTML}{EDF3FB}
+\definecolor{washB}{HTML}{FFF1E8}
+\definecolor{washC}{HTML}{ECF7F0}
+\definecolor{washD}{HTML}{F4EDF9}
+\definecolor{washE}{HTML}{FBEFF3}
+\definecolor{washF}{HTML}{EAF5F6}
+\definecolor{highlight}{HTML}{FFE193}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\fboxsep}{5pt}
+
+\newif\ifpractice
+\practicefalse
+
+% تُحافظ الفراغات على العرض نفسه في نسختي الخريطة.
+\newcommand{\Slot}[3]{%
+  \makebox[#2][c]{%
+    \ifpractice
+      \underline{\makebox[#2][c]{\textbf{#1}\ \ldots}}%
+    \else
+      #3%
+    \fi
+  }%
+}
+
+\newcommand{\MSlot}[3]{%
+  \text{\Slot{#1}{#2}{\ensuremath{#3}}}%
+}
+
+% صيغة رئيسية في سطر مستقل ومتوسط.
+\newcommand{\MathLine}[1]{%
+  \par\noindent
+  \hbox to \linewidth{\hfil$#1$\hfil}%
+  \par
+}
+
+% الخريطة نفسها في الصفحتين.
+\newcommand{\FunctionSpectrum}{%
+\begin{tikzpicture}[
+  x=1cm,
+  y=0.95cm,
+  >=Stealth,
+  line cap=round,
+  line join=round
+]
+  \path[use as bounding box] (0,0) rectangle (28.4,15.35);
+
+  % الأشعة الصادرة من العدسة المركزية.
+  \draw[rayA,line width=1.15pt,->] (10.78,9.20) -- (9.50,12.20);
+  \draw[rayB,line width=1.15pt,->] (10.60,7.92) -- (9.50,7.92);
+  \draw[rayC,line width=1.15pt,->] (10.78,6.68) -- (9.50,3.55);
+
+  \draw[rayD,line width=1.15pt,->] (17.62,9.20) -- (18.90,12.20);
+  \draw[rayE,line width=1.15pt,->] (17.80,7.92) -- (18.90,7.92);
+  \draw[rayF,line width=1.15pt,->] (17.62,6.68) -- (18.90,3.55);
+
+  % الجسور المتقطعة بين الفروع.
+  \draw[rayD,dashed,line width=0.8pt,->]
+    (9.20,14.25) -- (9.20,14.75) --
+    (19.20,14.75) -- (19.20,14.25);
+  \node[
+    anchor=south,fill=white,inner sep=1pt,
+    font=\footnotesize,text=rayD
+  ] at (14.20,14.80)
+    {\RL{عند نقطة الانعطاف يخترق المماسُ المنحنى}};
+
+  \draw[rayB,dashed,line width=0.8pt,->]
+    (4.45,10.40) -- (4.45,9.85);
+  \node[
+    anchor=west,fill=white,inner sep=1pt,
+    font=\footnotesize,text=rayB
+  ] at (4.60,10.12)
+    {\RL{الصيغ تحسب معامل المماس}};
+
+  \draw[rayC,dashed,line width=0.8pt,->]
+    (4.45,6.00) -- (4.45,5.45);
+  \node[
+    anchor=west,fill=white,inner sep=1pt,
+    font=\footnotesize,text=rayC
+  ] at (4.60,5.72)
+    {\RL{إشارة المشتقة تقود للتغيرات}};
+
+  \draw[rayD,dashed,line width=0.8pt,->]
+    (23.95,9.85) -- (23.95,10.40);
+  \node[
+    anchor=east,fill=white,inner sep=1pt,
+    font=\footnotesize,text=rayD
+  ] at (23.80,10.12)
+    {\RL{التناظر يختصر دراسة المنحنى}};
+
+  \draw[rayF,dashed,line width=0.8pt,->]
+    (23.95,6.00) -- (23.95,5.45);
+  \node[
+    anchor=east,fill=white,inner sep=1pt,
+    font=\footnotesize,text=rayF
+  ] at (23.80,5.72)
+    {\RL{في الحالة الزوجية تتناظر الحلول}};
+
+  \draw[rayF,dashed,line width=0.8pt,->]
+    (9.20,1.30) -- (9.20,0.72) --
+    (19.20,0.72) -- (19.20,1.30);
+  \node[
+    anchor=south,fill=white,inner sep=1pt,
+    font=\footnotesize,text=rayF
+  ] at (14.20,0.78)
+    {\RL{جدول التغيرات يساعد على عدّ الحلول}};
+
+  % عدسة البداية.
+  \path[fill=darklens]
+    (10.60,7.92) --
+    (11.30,9.62) --
+    (17.10,9.62) --
+    (17.80,7.92) --
+    (17.10,6.22) --
+    (11.30,6.22) -- cycle;
+
+  \node[text=white,font=\small\bfseries]
+    at (14.20,9.02) {\RL{من أين أبدأ؟}};
+  \node[text=white,font=\small]
+    at (14.20,8.42) {\RL{حدّد المجال ونقاطه الخاصة}};
+  \node[text=white,font=\small]
+    at (14.20,7.87) {\RL{اشتقّ، ثم ادرس الإشارة}};
+  \node[text=white,font=\small]
+    at (14.20,7.32) {\RL{اربط الجدول بالسؤال والرسم}};
+  \node[text=white,font=\footnotesize]
+    at (14.20,6.75) {\RL{تحقّق من شروط كل أداة}};
+
+  % ==========================================================
+  % 1: العدد المشتق والمماس.
+  % ==========================================================
+  \path[fill=washA,draw=rayA,line width=0.7pt,rounded corners=2pt]
+    (0.15,10.40) rectangle (9.50,14.25);
+  \path[fill=rayA] (0.15,13.75) rectangle (9.50,14.25);
+
+  \node[anchor=east,text=white,font=\small\bfseries,inner sep=0pt]
+    at (9.22,14.00)
+    {\RL{1 \quad ماذا يحدث عند نقطة؟}};
+
+  % أيقونة: منحنى ومماس.
+  \draw[white,line width=0.8pt] (0.42,13.88) -- (1.65,13.88);
+  \draw[white,line width=0.9pt]
+    (0.45,14.17)
+    .. controls (0.75,13.88) and (1.25,13.88) ..
+    (1.62,14.17);
+
+  \node[anchor=north east,inner sep=0pt]
+    at (9.22,13.66) {%
+    \begin{minipage}[t]{8.78cm}
+    \setRTL
+    \footnotesize
+    \setlength{\parskip}{0pt}
+
+    \RL{إذا كان $a$ داخلياً في المجال، فالعدد المشتق هو النهاية المنتهية:}\par
+    \MathLine{
+      f'(a)=\MSlot{1}{4.00cm}
+      {\lim_{h\to0}(f(a+h)-f(a))/h}
+    }
+    \RL{القابلية للاشتقاق تستلزم الاستمرارية، والعكس غير صحيح: $|x|$ عند $0$.}\par
+    \RL{معادلة المماس عند $a$:}\par
+    \MathLine{y=\MSlot{2}{3.60cm}{f(a)+f'(a)(x-a)}}
+    \RL{إشارة فرق الدالة وعبارة المماس تحدّد الوضع النسبي.}\par
+
+    \end{minipage}%
+  };
+
+  % ==========================================================
+  % 2: قواعد الاشتقاق.
+  % ==========================================================
+  \path[fill=washB,draw=rayB,line width=0.7pt,rounded corners=2pt]
+    (0.15,6.00) rectangle (9.50,9.85);
+  \path[fill=rayB] (0.15,9.35) rectangle (9.50,9.85);
+
+  \node[anchor=east,text=white,font=\small\bfseries,inner sep=0pt]
+    at (9.22,9.60)
+    {\RL{2 \quad أرى جداءً أو تركيباً؟}};
+
+  % أيقونة: رابطا سلسلة.
+  \draw[white,line width=0.9pt] (0.72,9.60) circle (0.16);
+  \draw[white,line width=0.9pt] (1.00,9.60) circle (0.16);
+  \draw[white,line width=0.9pt] (1.28,9.60) circle (0.16);
+
+  \node[anchor=north east,inner sep=0pt]
+    at (9.22,9.26) {%
+    \begin{minipage}[t]{8.78cm}
+    \setRTL
+    \footnotesize
+    \setlength{\parskip}{0pt}
+
+    \RL{نشتق حيث تكون العبارات معرّفة وقابلة للاشتقاق.}\par
+    \MathLine{(uv)'=\MSlot{3}{2.55cm}{u'v+uv'}}
+    \MathLine{(u/v)'=(u'v-uv')/v^2\quad(v\ne0)}
+    \MathLine{(e^u)'=\MSlot{4}{1.50cm}{u'e^u}}
+    \RL{إذا $n\geq2$ و$u>0$، فإن:}\par
+    \MathLine{
+      (\sqrt[n]{u})'=
+      \MSlot{5}{3.65cm}{u'/\bigl(n(\sqrt[n]{u})^{n-1}\bigr)}
+    }
+    \RL{في التركيب نشتق الداخل أيضاً.}\par
+
+    \end{minipage}%
+  };
+
+  % ==========================================================
+  % 3: إشارة المشتقة الأولى.
+  % ==========================================================
+  \path[fill=washC,draw=rayC,line width=0.7pt,rounded corners=2pt]
+    (0.15,1.30) rectangle (9.50,5.45);
+  \path[fill=rayC] (0.15,4.95) rectangle (9.50,5.45);
+
+  \node[anchor=east,text=white,font=\small\bfseries,inner sep=0pt]
+    at (9.22,5.20)
+    {\RL{3 \quad ماذا تقول إشارة $f'$؟}};
+
+  % أيقونة: صعود ثم نزول.
+  \draw[white,line width=1.1pt]
+    (0.42,5.06) -- (0.90,5.35) -- (1.42,5.07);
+  \fill[white] (0.90,5.35) circle (1.2pt);
+
+  \node[anchor=north east,inner sep=0pt]
+    at (9.22,4.86) {%
+    \begin{minipage}[t]{8.78cm}
+    \setRTL
+    \footnotesize
+    \setlength{\parskip}{0pt}
+
+    \RL{على مجال مفتوح، إذا $f'>0$ فالدالة \Slot{6}{2.55cm}{متزايدة تماماً}.}\par
+    \RL{إذا $f'<0$ فهي متناقصة تماماً؛ وإذا $f'\geq0$ فهي متزايدة.}\par
+    \RL{تغيّر إشارة $f'$ من موجب إلى سالب يعطي قيمة}\par
+    \RL{\Slot{7}{1.55cm}{عظمى محلية}؛ والعكس يعطي قيمة صغرى محلية.}\par
+    \RL{انعدام $f'(a)$ وحده لا يكفي لوجود قيمة حدية.}\par
+    \RL{مثال: $f(x)=x^3$ و$f'(0)=0$، لكن لا قيمة حدية عند $0$.}\par
+    \RL{سجّل النهايات والقيم الخاصة في جدول التغيرات.}\par
+
+    \end{minipage}%
+  };
+
+  % ==========================================================
+  % 4: المشتقة الثانية.
+  % ==========================================================
+  \path[fill=washD,draw=rayD,line width=0.7pt,rounded corners=2pt]
+    (18.90,10.40) rectangle (28.25,14.25);
+  \path[fill=rayD] (18.90,13.75) rectangle (28.25,14.25);
+
+  \node[anchor=east,text=white,font=\small\bfseries,inner sep=0pt]
+    at (27.97,14.00)
+    {\RL{4 \quad ماذا تقول $f''$؟}};
+
+  % أيقونة: تقعر للأعلى.
+  \draw[white,line width=1pt]
+    (19.18,14.17)
+    .. controls (19.43,13.80) and (19.93,13.80) ..
+    (20.20,14.17);
+
+  \node[anchor=north east,inner sep=0pt]
+    at (27.97,13.66) {%
+    \begin{minipage}[t]{8.78cm}
+    \setRTL
+    \footnotesize
+    \setlength{\parskip}{0pt}
+
+    \RL{افترض أن $f$ قابلة للاشتقاق مرتين على المجال المدروس.}\par
+    \RL{إذا $f''>0$ على مجال فالدالة $f'$ \Slot{8}{2.00cm}{متزايدة تماماً}.}\par
+    \RL{وإذا $f''<0$ على مجال فالدالة $f'$ متناقصة تماماً.}\par
+    \RL{إذا تغيّرت إشارة $f''$ حول $a$، مع ثبات كل إشارة على جهتها،}\par
+    \RL{فإن $(a;f(a))$ نقطة انعطاف.}\par
+        \RL{لكن $f''(a)=0$ وحده لا يكفي، مثال مضاد: $f(x)=\MSlot{9}{1.10cm}{x^4}$}\par
+    \RL{فعند $0$ لا تتغير إشارة مشتقتها الثانية.}\par
+
+    \end{minipage}%
+  };
+
+  % ==========================================================
+  % 5: التناظر.
+  % ==========================================================
+  \path[fill=washE,draw=rayE,line width=0.7pt,rounded corners=2pt]
+    (18.90,6.00) rectangle (28.25,9.85);
+  \path[fill=rayE] (18.90,9.35) rectangle (28.25,9.85);
+
+  \node[anchor=east,text=white,font=\small\bfseries,inner sep=0pt]
+    at (27.97,9.60)
+    {\RL{5 \quad هل للمنحنى تناظر؟}};
+
+  % أيقونة: نقطتان متناظرتان حول محور.
+  \draw[white,line width=0.8pt] (19.70,9.39) -- (19.70,9.81);
+  \fill[white] (19.36,9.58) circle (1.5pt);
+  \fill[white] (20.04,9.58) circle (1.5pt);
+  \draw[white,dashed,line width=0.6pt] (19.36,9.58) -- (20.04,9.58);
+
+  \node[anchor=north east,inner sep=0pt]
+    at (27.97,9.26) {%
+    \begin{minipage}[t]{8.78cm}
+    \setRTL
+    \footnotesize
+    \setlength{\parskip}{0pt}
+
+    \RL{تحقّق أولاً من استقرار المجال بالتحويل المستعمل.}\par
+    \RL{على مجال متناظر بالنسبة إلى $0$: الزوجية تعني}\par
+    \MathLine{f(-x)=\MSlot{10}{1.35cm}{f(x)}}
+    \RL{فيكون محور التراتيب محور تناظر. والفردية تعني}\par
+    \MathLine{f(-x)=-f(x)}
+    \RL{فيكون الأصل مركز تناظر. بوجه أعم، المركز $(a;b)$ إذا}\par
+    \MathLine{f(2a-x)+f(x)=\MSlot{11}{1.05cm}{2b}}
+    \RL{لكل $x$ في المجال، مع استقراره بالتحويل $x\mapsto2a-x$.}\par
+
+    \end{minipage}%
+  };
+
+  % ==========================================================
+  % 6: المعادلات والمناقشة البيانية.
+  % ==========================================================
+  \path[fill=washF,draw=rayF,line width=0.7pt,rounded corners=2pt]
+    (18.90,1.30) rectangle (28.25,5.45);
+  \path[fill=rayF] (18.90,4.95) rectangle (28.25,5.45);
+
+  \node[anchor=east,text=white,font=\small\bfseries,inner sep=0pt]
+    at (27.97,5.20)
+    {\RL{6 \quad كم حلّاً للمعادلة $f(x)=k$؟}};
+
+  % أيقونة: مستقيم أفقي يقطع منحنى.
+  \draw[white,line width=0.8pt] (19.18,5.20) -- (20.30,5.20);
+  \draw[white,line width=0.9pt]
+    (19.20,5.06)
+    .. controls (19.45,5.42) and (19.72,4.98) ..
+    (20.02,5.35);
+  \fill[white] (19.36,5.20) circle (1.1pt);
+  \fill[white] (19.88,5.20) circle (1.1pt);
+
+  \node[anchor=north east,inner sep=0pt]
+    at (27.97,4.86) {%
+    \begin{minipage}[t]{8.78cm}
+    \setRTL
+    \footnotesize
+    \setlength{\parskip}{0pt}
+
+    \RL{الحلول هي فواصل نقاط تقاطع المنحنى مع المستقيم $y=k$.}\par
+    \RL{إذا كانت $f$ \Slot{12}{1.40cm}{مستمرة} على $[a\,;b]$، وكان $k$ بين}\par
+    \RL{$f(a)$ و$f(b)$، فمبرهنة القيم المتوسطة تضمن حلاً في $[a\,;b]$.}\par
+    \RL{إذا كانت $f$ \Slot{13}{2.45cm}{رتيبة تماماً} أيضاً، فالحل وحيد.}\par
+    \RL{قسّم الجدول إلى مجالات رتابة، ولا تعدّ نقطة مشتركة مرتين.}\par
+    \RL{المقارب لا يضمن تقاطعاً: $e^x>0$، رغم اقترابه من $y=0$.}\par
+
+    \end{minipage}%
+  };
+
+\end{tikzpicture}%
+}
+
+\begin{document}
+
+% ============================================================
+% الصفحة الأولى.
+% ============================================================
+
+\noindent
+\colorbox{darklens}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \color{white}
+    {\large\bfseries طيف المنحنى}
+    \quad
+    {\color{highlight}\bfseries من المشتقة إلى شكل الدالة}
+    \hfill
+    {\small الثالثة ثانوي \quad | \quad علوم تجريبية}
+  }%
+}
+
+\vspace{1pt}
+
+\begin{LTR}
+\begin{center}
+\FunctionSpectrum
+\end{center}
+\end{LTR}
+
+\vspace{1pt}
+
+\noindent
+\begin{minipage}[t]{0.325\linewidth}
+\vspace{0pt}
+\begin{tcolorbox}[
+  colback=washC,colframe=rayC,boxrule=0.5pt,arc=0pt,
+  left=5pt,right=5pt,top=4pt,bottom=4pt
+]
+\footnotesize
+{\bfseries\color{rayC} مشتقة \(\rightarrow\) مماس \(\rightarrow\) انعطاف}
+
+إذا \(f(x)=x^3\)، فإن \(f'(0)=0\) والمماس عند \(0\) أفقي. لكن لا قيمة حدية هناك؛ و\(f''(x)=6x\) تتغير إشارتها، فالأصل نقطة انعطاف.
+\end{tcolorbox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.325\linewidth}
+\vspace{0pt}
+\begin{tcolorbox}[
+  colback=washD,colframe=rayD,boxrule=0.5pt,arc=0pt,
+  left=5pt,right=5pt,top=4pt,bottom=4pt
+]
+\footnotesize
+{\bfseries\color{rayD} المنحنى \(\rightarrow\) المماس}
+
+للدالة \(f(x)=x^2\)، معادلة المماس عند \(a\) هي \(y=2ax-a^2\)، ولدينا
+\[
+x^2-(2ax-a^2)=(x-a)^2\geq0.
+\]
+\end{tcolorbox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.325\linewidth}
+\vspace{0pt}
+\begin{tcolorbox}[
+  colback=washF,colframe=rayF,boxrule=0.5pt,arc=0pt,
+  left=5pt,right=5pt,top=4pt,bottom=4pt
+]
+\footnotesize
+{\bfseries\color{rayF} نهاية \(\rightarrow\) مقارب \(\not\Rightarrow\) حل}
+
+عند \(x\to-\infty\)، فإن \(e^x\to0\)، فيكون \(y=0\) مقارباً أفقياً. لكن \(e^x>0\) لكل \(x\)، فلا حل للمعادلة \(e^x=0\).
+\end{tcolorbox}
+\end{minipage}
+
+\clearpage
+
+% ============================================================
+% الصفحة الثانية.
+% ============================================================
+
+\practicetrue
+
+\noindent
+\colorbox{darklens}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \color{white}
+    {\large\bfseries طيف المنحنى \quad / \quad استدعاء من الذاكرة}
+    \hfill
+    {\color{highlight}\bfseries املأ الفراغات قبل قراءة المفتاح}
+  }%
+}
+
+\vspace{1pt}
+
+\begin{LTR}
+\begin{center}
+\FunctionSpectrum
+\end{center}
+\end{LTR}
+
+\vspace{1pt}
+
+\noindent\begin{minipage}[t]{0.49\linewidth}\vspace{0pt}
+\begin{tcolorbox}[
+  colback=washE,colframe=rayE,boxrule=0.5pt,arc=0pt,
+  left=5pt,right=5pt,top=3pt,bottom=3pt,
+  before skip=1pt,after skip=2pt
+]
+\footnotesize
+{\bfseries\color{rayE} اربط بين فرعين}
+
+1. إذا \(f(x)=x^3\)، فماذا تقول \(f'(0)\) عن المماس، وماذا تقول \(f''\) عن الانعطاف والقيمة الحدية عند \(0\)؟
+
+2. للدالة \(f(x)=x^2\)، اربط التناظر وجدول التغيرات بعدد حلول كلٍّ من المعادلتين \(f(x)=1\) و\(f(x)=0\).
+
+3. للدالة \(f(x)=e^x\)، اربط النهاية عند \(-\infty\) بالمقارب، ثم حدّد عدد حلول \(f(x)=0\).
+\end{tcolorbox}
+\end{minipage}\hfill\begin{minipage}[t]{0.495\linewidth}\vspace{0pt}
+
+\begin{tcolorbox}[
+  colback=washC,colframe=rayC,boxrule=0.5pt,arc=0pt,
+  left=5pt,right=5pt,top=3pt,bottom=3pt,
+  before skip=1pt,after skip=0pt
+]
+\footnotesize
+{\bfseries\color{rayC} مفتاح الفراغات}
+
+1: \(\lim_{h\to0}(f(a+h)-f(a))/h\)؛
+2: \(f(a)+f'(a)(x-a)\)؛
+3: \(u'v+uv'\)؛
+4: \(u'e^u\).
+
+5: \(u'/\bigl(n(\sqrt[n]{u})^{n-1}\bigr)\)؛
+6: متزايدة تماماً؛
+7: عظمى محلية؛
+8: متزايدة تماماً؛
+9: \(x^4\).
+
+10: \(f(x)\)؛
+11: \(2b\)؛
+12: مستمرة؛
+13: رتيبة تماماً.
+
+{\bfseries\color{rayC} أجوبة الربط}
+
+1. المماس \(y=0\)، والأصل نقطة انعطاف، ولا قيمة حدية فيه.
+2. للمعادلة الأولى حلان متقابلان \(-1\) و\(1\)؛ وللثانية حل واحد \(0\).
+3. المستقيم \(y=0\) مقارب أفقي عند \(-\infty\)، ولا حل للمعادلة.
+\end{tcolorbox}
+\end{minipage}
+
+\end{document}

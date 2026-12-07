@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ملصق منصة البيان — للطباعة</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/app.css">
+<style>
+  /* ملصق A4 يُطبع ويُعلَّق في القسم أو قاعة الأساتذة: رمز QR يحمل رمز إحالة صاحبه (سفير البيان) */
+  body { background: #e9edf2; margin: 0; }
+  .tools { display: flex; gap: 10px; justify-content: center; padding: 14px; flex-wrap: wrap; }
+  .sheet { width: 210mm; min-height: 297mm; margin: 0 auto 24px; background: #fff; color: #0B2545; box-sizing: border-box;
+    padding: 18mm 16mm; display: grid; grid-template-rows: auto auto 1fr auto; gap: 8mm; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,.2); }
+  .band { background: #0B2545; color: #fff; border-radius: 6mm; padding: 9mm 6mm; }
+  .band small { color: #f6cf7e; font-weight: 700; font-size: 15pt; }
+  .band h1 { margin: 3mm 0 0; font: 800 34pt/1.35 var(--head, serif); }
+  .sub { font-size: 17pt; line-height: 1.8; margin: 0; }
+  .feats { list-style: none; padding: 0; margin: 0 auto; display: grid; gap: 4mm; text-align: start; font-size: 16pt; max-width: 165mm; }
+  .feats li { background: #f3f6f9; border-inline-start: 2mm solid #0E7C86; border-radius: 3mm; padding: 3.5mm 5mm; }
+  .scan { display: grid; grid-template-columns: auto 1fr; gap: 8mm; align-items: center; text-align: start; border: 1.2mm dashed #E9A93B; border-radius: 6mm; padding: 6mm; }
+  .scan svg { display: block; width: 58mm; height: 58mm; }
+  .scan b { font-size: 22pt; display: block; } .scan span { font-size: 14pt; direction: ltr; unicode-bidi: embed; font-family: Consolas, monospace; }
+  .scan p { margin: 2mm 0 0; font-size: 14pt; }
+  .by { font-size: 12pt; color: #5C677D; margin: 0; }
+  .by [contenteditable] { border-bottom: 1px dashed #aaa; min-width: 40mm; display: inline-block; }
+  @media print { body { background: #fff; } .tools { display: none; } .sheet { margin: 0; box-shadow: none; } .by [contenteditable] { border: 0; } @page { size: A4; margin: 0; } }
+  @media (max-width: 800px) { .sheet { width: auto; min-height: 0; padding: 20px 14px; } .band h1 { font-size: 26px; } .sub, .feats { font-size: 16px; } .scan { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
+</style>
+</head>
+<body>
+<div class="tools">
+  <button class="btn gold" onclick="print()">🖨 اطبع الملصق (A4)</button>
+  <button class="btn" id="swap">بدّل: تلاميذ / أساتذة</button>
+  <a class="btn" href="/">العودة إلى المنصة</a>
+</div>
+<main class="sheet">
+  <div class="band"><small id="k"></small><h1 id="h"></h1></div>
+  <p class="sub" id="s"></p>
+  <ul class="feats" id="f"></ul>
+  <div>
+    <div class="scan"><div id="qr"></div><div><b>امسح الرمز وابدأ الآن</b><span id="u"></span><p>مجاني بالكامل · بلا تسجيل · يعمل على الهاتف</p></div></div>
+    <p class="by">يقترحها عليكم: <span contenteditable="true" spellcheck="false">الأستاذ(ة) ……………………</span></p>
+  </div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+  (() => {
+    const q = new URLSearchParams(location.search);
+    let role = q.get('role') === 'teacher' ? 'teacher' : 'student';
+    const to = (q.get('to') || 'index.html').replace(/[^a-z0-9.\-#]/gi, '');
+    const ref = /^[a-z0-9]{6,10}$/.test(q.get('r') || '') ? q.get('r') : '';
+    const T = {
+      student: { k: 'منصة البيان · الرياضيات', h: 'راجع الرياضيات بذكاء، مجاناً', s: 'من الأولى ثانوي إلى البكالوريا: تعرف أين أنت، وماذا تراجع، وكيف تتجنّب الأخطاء التي تُضيّع النقاط.',
+        f: ['🩺 اختبار قصير يحدد نقاط ضعفك بالضبط', '📝 بكالوريات تجريبية بالتصحيح وسلّم التنقيط', '🎯 «اصطد الخطأ»: تحدٍّ جديد كل أسبوع', '🏅 باك أبيض وطني وترتيب بين الولايات والثانويات'] },
+      teacher: { k: 'فضاء الأساتذة · منصة البيان', h: 'مواضيع رياضيات جاهزة بمصدرها الكامل', s: 'مكتبة مجانية لأساتذة الرياضيات، من الرابعة متوسط إلى البكالوريا، مفتوحة لمساهماتكم.',
+        f: ['📚 أكثر من 100 موضوع LaTeX بالتصحيح وسلّم التنقيط', '🧩 مُركِّب يصنع فرضك من 400+ تمرين محلول', '📱 الورقة الذكية: تقرير مجهول عمّا أخفق فيه قسمك', '🤝 انشر مواضيعك باسمك، بأي صنف تكتب به'] },
+    };
+    const paint = () => {
+      const t = T[role], path = role === 'teacher' && to === 'index.html' ? 'asatida.html' : to;
+      const u = new URL(path, 'https://albayan-math.vercel.app/'); if (ref) u.searchParams.set('r', ref); u.searchParams.set('s', 'qr');
+      k.textContent = t.k; h.textContent = t.h; s.textContent = t.s;
+      f.replaceChildren(...t.f.map((x) => Object.assign(document.createElement('li'), { textContent: x })));
+      document.getElementById('u').textContent = 'albayan-math.vercel.app' + (path === 'index.html' ? '' : '/' + path);
+      try { const c = qrcode(0, 'M'); c.addData(u.href.replace('/index.html', '/')); c.make(); qr.innerHTML = c.createSvgTag({ cellSize: 6, margin: 12, scalable: true }); }
+      catch { qr.textContent = u.href; }
+    };
+    const [k, h, s, f, qr] = ['k', 'h', 's', 'f', 'qr'].map((i) => document.getElementById(i));
+    document.getElementById('swap').onclick = () => { role = role === 'teacher' ? 'student' : 'teacher'; paint(); };
+    paint();
+  })();
+</script>
+<script src="js/legalfoot.js" defer></script>
+</body>
+</html>

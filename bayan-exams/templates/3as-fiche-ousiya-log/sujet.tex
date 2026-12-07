@@ -1,0 +1,60 @@
+% مكتبة البيان للمواضيع — ملخص درس — صرّف بـ XeLaTeX
+\documentclass[fiche]{bayan-exam}
+\theme[EF6C00]{00695C}
+
+\enseignant{.............................}
+\niveau{3 علوم تجريبية / رياضيات / تقني رياضي}
+\axe{خواص جبرية، نهايات، مشتقات وتمثيلات بيانية}
+\titre{الدالة الأسية والدالة اللوغاريتمية}
+
+\begin{document}
+\entete
+
+\cotecote{0.5}{%
+\begin{definition}[الدالتان المتعاكستان]
+$\ln$ معرّفة على $]0;+\infty[$، و $\exp$ على $\R$:\\
+$y=\e^x\iff x=\ln y$ \ ($y>0$).\\
+منحنياهما متناظران بالنسبة إلى المستقيم $y=x$.
+\end{definition}
+\begin{propriete}[قيم مرجعية]
+$\e^0=1$ ، $\e^1=\e\approx2{,}718$ ، $\ln1=0$ ، $\ln\e=1$.
+\end{propriete}}{%
+\begin{LTR}\begin{tikzpicture}[scale=0.62]
+  \bxrepere{-3}{4}{-3}{4}
+  \draw[gray,dashed] (-3,-3)--(4,4);
+  \draw[bx curve,domain=-3:1.38,samples=60] plot (\x,{exp(\x)}) node[left,font=\tiny]{$\e^x$};
+  \draw[bx curve2,domain=0.05:4,samples=80] plot (\x,{ln(\x)}) node[above,font=\tiny]{$\ln x$};
+  \fill (0,1) circle (2.5pt) (1,0) circle (2.5pt);
+\end{tikzpicture}\end{LTR}}
+
+\partie{الخواص الجبرية}
+\begin{center}\renewcommand\arraystretch{1.5}
+\begin{tabular}{|c|c|}\hline
+\rowcolor{bxmain!12}الأسية & اللوغاريتمية ($a,b>0$)\\\hline
+$\e^{a+b}=\e^a\e^b$ & $\ln(ab)=\ln a+\ln b$\\\hline
+$\e^{a-b}=\dfrac{\e^a}{\e^b}$ & $\ln\dfrac ab=\ln a-\ln b$\\\hline
+$\left(\e^a\right)^n=\e^{na}$ & $\ln a^n=n\ln a$ ، $\ln\sqrt a=\frac12\ln a$\\\hline
+$\e^a=\e^b\iff a=b$ & $\ln a<\ln b\iff a<b$\\\hline
+\end{tabular}
+\end{center}
+
+\partie{النهايات والمشتقات}
+\begin{propriete}[نهايات شهيرة]
+$\lim\limits_{-\infty}\e^x=0$ ، $\lim\limits_{+\infty}\dfrac{\e^x}{x}=+\infty$ ، $\lim\limits_{-\infty}x\e^x=0$ ، $\lim\limits_{0}\dfrac{\e^x-1}x=1$\\[3pt]
+$\lim\limits_{0^+}\ln x=-\infty$ ، $\lim\limits_{+\infty}\dfrac{\ln x}{x}=0$ ، $\lim\limits_{0^+}x\ln x=0$ ، $\lim\limits_{0}\dfrac{\ln(1+x)}x=1$
+\end{propriete}
+\begin{propriete}[المشتقات]
+$\left(\e^u\right)'=u'\e^u$ \qquad $\left(\ln u\right)'=\dfrac{u'}{u}$ \ ($u>0$) \qquad $\left(\ln|u|\right)'=\dfrac{u'}{u}$
+\end{propriete}
+\begin{methode}[حل معادلة أو متراجحة]
+نعيّن مجموعة التعريف (شروط $\ln$)، نكتب الطرفين على الشكل $\ln A=\ln B$ أو $\e^A=\e^B$، ثم نستعمل التزايد التام.
+\end{methode}
+\begin{exemple}
+$\ln(x-1)+\ln(x+1)=\ln3$: \ شرط $x>1$؛ $x^2-1=3$ ومنه $x=2$.
+\end{exemple}
+\begin{remarque}
+«الأسية تتغلّب على كل قوة، وكل قوة تتغلّب على اللوغاريتم» عند $+\infty$.
+\end{remarque}
+
+\finsujet
+\end{document}

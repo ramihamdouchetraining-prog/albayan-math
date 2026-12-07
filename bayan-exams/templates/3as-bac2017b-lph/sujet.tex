@@ -1,0 +1,360 @@
+% =====================================================================
+% مكتبة البيان للمواضيع — أرشيف الشهادات
+% بكالوريا 2017 (الدورة الاستثنائية)، شعبتا آداب وفلسفة ولغات أجنبية:
+% نص الموضوع الرسمي (الديوان الوطني للامتحانات والمسابقات) مرقوناً بـ LaTeX،
+% مع حل مفصّل وسلّم تنقيط من إعداد البيان (ليس التصحيح الرسمي).
+% صرّف بـ XeLaTeX. الحل: صرّف corrige.tex
+% =====================================================================
+\documentclass[bac]{bayan-exam}
+
+\session{الدورة الاستثنائية 2017}
+\niveau{آداب وفلسفة، لغات أجنبية}
+\duree{02 سا و30 د}
+\titre{اختبار في مادة: الرياضيات}
+
+% ترويسة الموضوع الرسمي (بدل ترويسة «البكالوريا التجريبية» في الصنف)
+\makeatletter
+\def\bx@entete@bac{%
+  {\centering\large\bfseries\bx@republique\par\bx@ministere\par الديوان الوطني للامتحانات والمسابقات\par}\vspace{3pt}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries امتحان شهادة البكالوريا}{\bfseries \bx@session}
+  \bx@bacline{\bfseries الشعبة: \bx@niveau}{}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries\bx@titre}{\bfseries\bx@lblduree: \bx@duree}
+  \hrule height 1.2pt\vspace{3pt}
+  {\centering\small نص الموضوع الرسمي مرقوناً%
+    \ifbx@sol\ — \textbf{الحل وسلّم التنقيط من إعداد منصة البيان، وليسا التصحيح الرسمي}\fi\par}
+  \vspace{4pt}
+  {\centering\bfseries على المترشح أن يختار أحد الموضوعين الآتيين:\par}\vspace{4pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\bx@titre\ / الشعبة: \bx@niveau\ / بكالوريا \bx@session\fi}
+\makeatother
+
+\begin{document}
+\entete
+
+%% =================================================================== الموضوع الأول
+\sujetbac{الأول}
+
+\begin{exercice}[6]
+\begin{questions}
+  \item \begin{questions}
+          \item[أ)] عيّن باقي القسمة الإقليدية لكل من الأعداد $4$ ، $4^2$ و $4^3$ على $9$.
+          \item[ب)] بيّن أنّ: من أجل كل عدد طبيعي $n$ ، $4^{3n}\equiv 1\,[9]$.
+          \item[جـ)] استنتج أنّ: من أجل كل عدد طبيعي $n$ ، $4^{3n+1}\equiv 4\,[9]$.
+        \end{questions}
+  \item تحقّق أنّ: $2020^{1438}\equiv 4\,[9]$.
+  \item بيّن أنّ العدد $\left(2020^{1438}-2017^2+1995\right)$ يقبل القسمة على $9$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item أ) \textbf{بواقي قسمة $4$ ، $4^2$ و $4^3$ على $9$}:
+          \begin{itemize}[leftmargin=*]
+            \item $4 = 9\times 0 + 4$، ومنه $4 \equiv 4\,[9]$؛ فالباقي هو $4$.
+            \item $4^2 = 16 = 9\times 1 + 7$، ومنه $4^2 \equiv 7\,[9]$؛ فالباقي هو $7$.
+            \item $4^3 = 64 = 9\times 7 + 1$، ومنه $4^3 \equiv 1\,[9]$؛ فالباقي هو $1$.
+          \end{itemize}
+          \pts{1.5}
+          ب) \textbf{تبيين أنّ $4^{3n}\equiv 1\,[9]$}:
+          بما أنّ $4^3 \equiv 1\,[9]$، فبرفع الطرفين إلى القوة $n$ ($n\in\N$):
+          \[ 4^{3n} = \left(4^3\right)^n \equiv 1^n = 1\,[9]. \]
+          \pts{0.75}
+          جـ) \textbf{استنتاج أنّ $4^{3n+1}\equiv 4\,[9]$}:
+          بضرب طرفي الموافقة $4^{3n}\equiv 1\,[9]$ في $4$:
+          \[ 4^{3n+1} = 4^{3n}\times 4 \equiv 1\times 4 = 4\,[9]. \]
+          \pts{0.75}
+
+    \item \textbf{التحقق أنّ $2020^{1438}\equiv 4\,[9]$}:
+          لدينا $2020 = 9\times 224 + 4$، إذن $2020 \equiv 4\,[9]$.
+          وبقسمة الأس $1438$ على $3$: $1438 = 3\times 479 + 1$.
+          باستعمال نتيجة السؤال السابق (لـ $n=479$):
+          \[ 2020^{1438} \equiv 4^{1438} = 4^{3\times 479 + 1} \equiv 4\,[9]. \]
+          \pts{1.5}
+
+    \item \textbf{قابلية قسمة العدد $\left(2020^{1438}-2017^2+1995\right)$ على $9$}:
+          - لدينا $2020^{1438} \equiv 4\,[9]$.
+          - $2017 = 9\times 224 + 1 \equiv 1\,[9]$، ومنه $2017^2 \equiv 1^2 = 1\,[9]$.
+          - $1995 = 9\times 221 + 6 \equiv 6\,[9]$.
+          بالتعويض نجد:
+          \[ 2020^{1438} - 2017^2 + 1995 \equiv 4 - 1 + 6 = 9 \equiv 0\,[9]. \]
+          إذن العدد $\left(2020^{1438}-2017^2+1995\right)$ يقبل القسمة على $9$. \pts{1.5}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[6]
+نعتبر المتتالية الحسابية $(u_n)$ المعرّفة على $\N$ بحدها الأول $u_0$ و أساسها $r$.
+\begin{questions}
+  \item احسب الحد $u_4$ علما أنّ: $u_3+u_5=20$.
+  \item احسب الحد $u_5$ علما أنّ : $2u_4-u_5=7$.
+  \item استنتج قيمة $r$ و احسب $u_0$.
+  \item تحقّق أنّ: من أجل كل عدد طبيعي $n$ ، $u_n=3n-2$.
+  \item احسب بدلالة العدد الطبيعي $n$ المجموع $S_n$: $S_n=u_0+u_1+\dots+u_n$.
+  \item جِد العدد الطبيعي $n$ حيث : $S_n=33$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item \textbf{حساب الحد $u_4$}:
+          الحدود $u_3$، $u_4$ و $u_5$ ثلاثة حدود متتابعة لمتتالية حسابية، فحسب خاصية الوسط الحسابي:
+          \[ u_3 + u_5 = 2u_4 \implies 2u_4 = 20 \implies u_4 = 10. \]
+          \pts{1}
+
+    \item \textbf{حساب الحد $u_5$}:
+          نعوّض $u_4 = 10$ في العلاقة $2u_4 - u_5 = 7$:
+          \[ 2(10) - u_5 = 7 \implies 20 - u_5 = 7 \implies u_5 = 13. \]
+          \pts{1}
+
+    \item \textbf{استنتاج $r$ وحساب $u_0$}:
+          - الأساس: $r = u_5 - u_4 = 13 - 10 = 3$.
+          - الحد الأول: $u_4 = u_0 + 4r \implies u_0 = u_4 - 4r = 10 - 4(3) = -2$. \pts{1}
+
+    \item \textbf{التحقق من عبارة الحد العام $u_n$}:
+          من أجل كل عدد طبيعي $n$:
+          \[ u_n = u_0 + nr = -2 + 3n = 3n - 2. \]
+          \pts{0.75}
+
+    \item \textbf{حساب المجموع $S_n$ بدلالة $n$}:
+          عدد الحدود من $u_0$ إلى $u_n$ هو $n+1$:
+          \[ S_n = \dfrac{n+1}{2}\left(u_0 + u_n\right) = \dfrac{n+1}{2}\left(-2 + 3n - 2\right) = \dfrac{(n+1)(3n-4)}{2}. \]
+          \pts{1}
+
+    \item \textbf{إيجاد $n$ بحيث $S_n = 33$}:
+          \[ \dfrac{(n+1)(3n-4)}{2} = 33 \iff (n+1)(3n-4) = 66 \iff 3n^2 - n - 4 = 66 \iff 3n^2 - n - 70 = 0. \]
+          المميز: $\Delta = (-1)^2 - 4(3)(-70) = 1 + 840 = 841 = 29^2$.
+          الجذران هما: $n_1 = \dfrac{1+29}{6} = 5$ و $n_2 = \dfrac{1-29}{6} = -\dfrac{14}{3} \notin \N$ (مرفوض).
+          إذن قيمة العدد الطبيعي هي $n = 5$. \pts{1.25}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[8]
+نعتبر الدالة $f$ المعرفة على $\R-\{-3\}$ بـ: $f(x)=-2+\dfrac{a}{x+3}$ حيث $a$ عدد حقيقي .\par
+وليكن $(C_f)$ تمثيلها البياني في المستوي المنسوب الى المعلم المتعامد المتجانس $\repere$.\par
+\textbf{I)} جِد قيمة العدد الحقيقي $a$ حتى تنتمي النقطة $A(-2;5)$ إلى المنحنى $(C_f)$ .\par
+\textbf{II)} نضع في كل ما يلي : $a=7$ .
+\begin{questions}
+  \item تحقّق أن: من أجل كل $x$ من $\R-\{-3\}$ ، $f(x)=\dfrac{-2x+1}{x+3}$.
+  \item احسب النهايات الآتية : $\lim\limits_{x\to-\infty}f(x)$ ، $\lim\limits_{\substack{x\to-3\\x<-3}}f(x)$ ، $\lim\limits_{\substack{x\to-3\\x>-3}}f(x)$ ، $\lim\limits_{x\to+\infty}f(x)$ ثم استنتج معادلتي المستقيمين المقاربين للمنحنى $(C_f)$ .
+  \item احسب $f'(x)$ ، ثم استنتج اتجاه تغير الدالة $f$ .
+  \item شكّل جدول تغيرات الدالة $f$ .
+  \item جِد فواصل النّقط من المنحنى $(C_f)$ التي يكون عندها معامل توجيه المماس يساوي $-\dfrac{7}{4}$ .
+  \item جِد إحداثيي نقطتي تقاطع المنحنى $(C_f)$ مع حاملي محوري الإحداثيات.
+  \item ارسم المستقيمين المقاربين و المنحنى $(C_f)$.
+\end{questions}
+\begin{solution}
+  \textbf{I) إيجاد قيمة $a$}:
+  النقطة $A(-2;5) \in (C_f)$ تكافئ $f(-2) = 5$:
+  \[ -2 + \dfrac{a}{-2+3} = 5 \iff -2 + a = 5 \iff a = 7. \]
+  \pts{0.75}
+
+  \textbf{II)} نضع $a=7$:
+  \begin{questions}
+    \item \textbf{التحقق من عبارة $f(x)$}:
+          من أجل كل $x \in \R-\{-3\}$:
+          \[ -2 + \dfrac{7}{x+3} = \dfrac{-2(x+3)+7}{x+3} = \dfrac{-2x-6+7}{x+3} = \dfrac{-2x+1}{x+3} = f(x). \]
+          \pts{0.75}
+
+    \item \textbf{النهايات والمستقيمان المقاربان}:
+          \begin{itemize}[leftmargin=*]
+            \item $\lim\limits_{x\to-\infty}f(x) = \lim\limits_{x\to-\infty}\left(-2+\dfrac{7}{x+3}\right) = -2$.
+            \item $\lim\limits_{x\to+\infty}f(x) = \lim\limits_{x\to+\infty}\left(-2+\dfrac{7}{x+3}\right) = -2$.
+            \item عندما $x \to -3$ بقيم أقل ($x < -3$): $x+3 \to 0^-$، ومنه $\lim\limits_{\substack{x\to-3\\x<-3}}f(x) = -\infty$.
+            \item عندما $x \to -3$ بقيم أكبر ($x > -3$): $x+3 \to 0^+$، ومنه $\lim\limits_{\substack{x\to-3\\x>-3}}f(x) = +\infty$.
+          \end{itemize}
+          \textbf{المقاربان}: المستقيم $y=-2$ مقارب أفقي بجوار $-\infty$ و $+\infty$، والمستقيم $x=-3$ مقارب عمودي لـ $(C_f)$. \pts{1.5}
+
+    \item \textbf{المشتقة واتجاه التغير}:
+          الدالة $f$ قابلة للاشتقاق على كل من $]-\infty;-3[$ و $]-3;+\infty[$:
+          \[ f'(x) = \dfrac{-2(x+3) - 1(-2x+1)}{(x+3)^2} = \dfrac{-2x-6+2x-1}{(x+3)^2} = \dfrac{-7}{(x+3)^2}. \]
+          بما أنّ $(x+3)^2 > 0$ فإنّ $f'(x) < 0$ على كل من $]-\infty;-3[$ و $]-3;+\infty[$.
+          إذن الدالة $f$ متناقصة تماماً على كل من المجالين $]-\infty;-3[$ و $]-3;+\infty[$. \pts{1}
+
+    \item \textbf{جدول تغيرات الدالة $f$}:
+          \begin{center}
+          \begin{tikzpicture}
+            \tkzTabInit[lgt=1.5,espcl=2.2]{$x$/0.7, $f'(x)$/0.7, $f(x)$/1.3}{$-\infty$, $-3$, $+\infty$}
+            \tkzTabLine{,-,d,-,}
+            \tkzTabVar{+/ $-2$, -D+/ $-\infty$ / $+\infty$, -/ $-2$}
+          \end{tikzpicture}
+          \end{center}
+          \pts{0.75}
+
+    \item \textbf{فواصل النقط ذات المماس بمعامل توجيه $-\dfrac{7}{4}$}:
+          نحل المعادلة $f'(x) = -\dfrac{7}{4}$:
+          \[ \dfrac{-7}{(x+3)^2} = -\dfrac{7}{4} \iff (x+3)^2 = 4 \iff x+3 = 2 \ \text{أو}\ x+3 = -2 \iff x = -1 \ \text{أو}\ x = -5. \]
+          إذن الفاصلتان هما $x = -1$ و $x = -5$. \pts{1.25}
+
+    \item \textbf{نقطتا التقاطع مع محوري الإحداثيات}:
+          - مع محور التراتيب ($x=0$): $f(0) = \dfrac{1}{3}$، فالنقطة هي $\left(0\,;\,\dfrac{1}{3}\right)$.
+          - مع محور الفواصل ($f(x)=0$): $-2x+1 = 0 \iff x = \dfrac{1}{2}$، فالنقطة هي $\left(\dfrac{1}{2}\,;\,0\right)$. \pts{0.75}
+
+    \item \textbf{الرسم البياني}:
+          \begin{figltr}
+          \begin{tikzpicture}[scale=0.52]
+            \bxrepere{-7}{3}{-7}{6}
+            \draw[thick,dashed] (-3,-7)--(-3,6) (-7,-2)--(3,-2);
+            \draw[bx curve,domain=-7:-4.45,samples=100] plot (\x,{-2+7/(\x+3)});
+            \draw[bx curve,domain=-2.1:3,samples=100] plot (\x,{-2+7/(\x+3)}) node[below left,font=\scriptsize]{$(C_f)$};
+            \fill (-2,5) circle(2pt) (0,0.333) circle(2pt) (0.5,0) circle(2pt);
+          \end{tikzpicture}
+          \end{figltr}
+          \pts{1.25}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujetbac{الأول}
+
+%% =================================================================== الموضوع الثاني
+\sujetbac{الثاني}
+
+\begin{exercice}[6]
+$a$ و $b$ عددان صحيحان حيث: $a\equiv 14\,[13]$ و $b\equiv -1\,[13]$.
+\begin{questions}
+  \item \begin{questions}
+          \item[أ)] بيّن أنّ باقي القسمة الإقليدية للعددين $a$ و $b$ على $13$ هو $1$ و $12$ على الترتيب .
+          \item[ب)] استنتج باقي القسمة الإقليدية لكل من $a+b$ ، $a-b$ و $2a+b^2$ على $13$ .
+        \end{questions}
+  \item بيّن أنّ العدد $a^{1438}+b^{2017}$ يقبل القسمة على $13$.
+  \item عيّن الأعداد الطبيعية $n$ بحيث : $b^{2017}+n+1438\equiv 0\,[13]$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item أ) \textbf{تبيين باقي قسمة $a$ و $b$ على $13$}:
+          - لدينا $a \equiv 14\,[13]$ و $14 = 13\times 1 + 1 \equiv 1\,[13]$، وبما أنّ $0 \le 1 < 13$، فإنّ باقي قسمة $a$ على $13$ هو $1$.
+          - لدينا $b \equiv -1\,[13]$ و $-1 + 13 = 12 \equiv 12\,[13]$، وبما أنّ $0 \le 12 < 13$، فإنّ باقي قسمة $b$ على $13$ هو $12$. \pts{1}
+          ب) \textbf{استنتاج البواقي على $13$}:
+          \begin{itemize}[leftmargin=*]
+            \item $a+b \equiv 1 + 12 = 13 \equiv 0\,[13]$؛ فالباقي هو $0$.
+            \item $a-b \equiv 1 - (-1) = 2\,[13]$؛ فالباقي هو $2$.
+            \item $2a+b^2 \equiv 2(1) + (-1)^2 = 2 + 1 = 3\,[13]$؛ فالباقي هو $3$.
+          \end{itemize}
+          \pts{1.5}
+
+    \item \textbf{قابلية قسمة $a^{1438}+b^{2017}$ على $13$}:
+          بما أنّ $a \equiv 1\,[13]$ و $b \equiv -1\,[13]$:
+          - $a^{1438} \equiv 1^{1438} = 1\,[13]$.
+          - $b^{2017} \equiv (-1)^{2017} = -1\,[13]$ (لأنّ $2017$ عدد فردي).
+          بالجمع نجد: $a^{1438} + b^{2017} \equiv 1 + (-1) = 0\,[13]$.
+          إذن العدد $a^{1438}+b^{2017}$ يقبل القسمة على $13$. \pts{1.5}
+
+    \item \textbf{تعيين الأعداد الطبيعية $n$}:
+          لدينا:
+          - $b^{2017} \equiv -1\,[13]$.
+          - $1438 = 13\times 110 + 8 \equiv 8\,[13]$.
+          بالتعويض في الموافقة:
+          \[ -1 + n + 8 \equiv 0\,[13] \iff n + 7 \equiv 0\,[13] \iff n \equiv -7 \equiv 6\,[13]. \]
+          إذن الأعداد الطبيعية المطلوبة هي من الشكل:
+          \[ n = 13k + 6 \quad (k\in\N). \]
+          \pts{2}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[6]
+في كل حالة من الحالات الأربع الآتية اقترُحت ثلاث إجابات، واحدة فقط منها صحيحة، يطلب تحديدها مع التعليل.
+\begin{questions}
+  \item الحد السّادس لمتتالية حسابية أساسها $-3$ و حدها الأول $1$ هو :\\
+        أ) $-17$ \qquad ب) $-14$ \qquad جـ) $-11$
+  \item مجموع $100$ حدٍّ الأولى لمتتالية هندسية حدّها الأول هو $1$ وأساسها $3$ هو :\\
+        أ) $\dfrac{3^{101}-1}{2}$ \qquad ب) $\dfrac{1-3^{100}}{2}$ \qquad جـ) $\dfrac{3^{100}-1}{2}$
+  \item نضع من أجل كل عدد حقيقي $x$ : $a=2x+2$ ، $b=6x-3$ ، $c=4x$\\
+        الأعداد الحقيقية $a$ ، $b$ ، $c$ بهذا الترتيب تشكل حدودا متتابعة لمتتالية حسابية عندما يكون :\\
+        أ) $x=\dfrac{4}{3}$ \qquad ب) $x=0$ \qquad جـ) $x=\dfrac{3}{4}$
+  \item المتتالية العددية $(u_n)$ المعرّفة بـ : $u_0=1$ ومن أجل كل عدد طبيعي $n$ ، $u_{n+1}=\dfrac{1}{2}u_n+1$ ، هي متتالية:\\
+        أ) حسابية أساسها $1$ \qquad ب) هندسية أساسها $\dfrac{1}{2}$ \qquad جـ) لا حسابية و لا هندسية.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item \textbf{الإجابة الصحيحة هي ب) $-14$}.\\
+          \textbf{التعليل}: الحد السادس هو $u_5$ (إذا كان الحد الأول $u_0=1$) أو $u_6$ (إذا كان الحد الأول $u_1=1$)، وفي الحالتين يساوي:
+          \[ 1 + (6-1)\times(-3) = 1 - 15 = -14. \]
+          \pts{1.5}
+
+    \item \textbf{الإجابة الصحيحة هي جـ) $\dfrac{3^{100}-1}{2}$}.\\
+          \textbf{التعليل}: مجموع $100$ حدّاً الأولى لمتتالية هندسية حدّها الأول $1$ وأساسها $3$ هو:
+          \[ S = 1 \times \dfrac{3^{100}-1}{3-1} = \dfrac{3^{100}-1}{2}. \]
+          \pts{1.5}
+
+    \item \textbf{الإجابة الصحيحة هي أ) $x=\dfrac{4}{3}$}.\\
+          \textbf{التعليل}: تكون الأعداد $a$، $b$، $c$ حدوداً متتابعة لمتتالية حسابية إذا وفقط إذا حققت خاصية الوسط الحسابي $2b = a + c$:
+          \[ 2(6x-3) = (2x+2) + 4x \iff 12x - 6 = 6x + 2 \iff 6x = 8 \iff x = \dfrac{4}{3}. \]
+          \pts{1.5}
+
+    \item \textbf{الإجابة الصحيحة هي جـ) لا حسابية و لا هندسية}.\\
+          \textbf{التعليل}: نحسب الحدود الثلاثة الأولى:
+          $u_0 = 1$، $u_1 = \dfrac{1}{2}(1)+1 = \dfrac{3}{2}$، $u_2 = \dfrac{1}{2}\left(\dfrac{3}{2}\right)+1 = \dfrac{7}{4}$.
+          - نلاحظ أنّ $u_1 - u_0 = \dfrac{1}{2}$ بينما $u_2 - u_1 = \dfrac{1}{4}$، فليست حسابية.
+          - ونلاحظ أنّ $\dfrac{u_1}{u_0} = \dfrac{3}{2}$ بينما $\dfrac{u_2}{u_1} = \dfrac{7}{6}$، فليست هندسية. \pts{1.5}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[8]
+نعتبر الدالة $f$ المعرّفة على $\R$ بـ $f(x)=-x^3-3x^2+4$\par
+$(C_f)$ التمثيل البياني للدالة $f$ في المستوي المنسوب إلى المعلم المتعامد والمتجانس $\repere$
+\begin{questions}
+  \item احسب $\lim\limits_{x\to-\infty}f(x)$ ، $\lim\limits_{x\to+\infty}f(x)$ .
+  \item تحقّق أنّ: من أجل كل عدد حقيقي $x$ ، $f(x)=(-x+1)(x+2)^2$ ثم جد إحداثيات نقط تقاطع $(C_f)$ مع حاملي محوري الإحداثيات .
+  \item ادرس اتجاه تغير الدالة $f$ ثم شكّل جدول تغيّراتها.
+  \item بيّن أنّ $(C_f)$ يقبل نقطة انعطاف $E$ إحداثياتها $(-1;2)$.
+  \item اكتب معادلة للمماس $(\Delta)$ للمنحني $(C_f)$ في النقطة $E$ .
+  \item ارسم $(\Delta)$ و $(C_f)$.
+\end{questions}
+\begin{solution}
+  \begin{questions}
+    \item \textbf{حساب النهايتين}:
+          الدالة $f$ دالة كثير حدود، فنهايتها عند اللانهاية هي نهاية حدّها الأعلى درجة:
+          \[ \lim\limits_{x\to-\infty}f(x) = \lim\limits_{x\to-\infty}\left(-x^3\right) = +\infty \qquad \text{و} \qquad \lim\limits_{x\to+\infty}f(x) = \lim\limits_{x\to+\infty}\left(-x^3\right) = -\infty. \]
+          \pts{0.75}
+
+    \item \textbf{التحليل ونقط التقاطع مع محوري الإحداثيات}:
+          من أجل كل $x\in\R$:
+          \[ (-x+1)(x+2)^2 = (-x+1)(x^2+4x+4) = -x^3 - 4x^2 - 4x + x^2 + 4x + 4 = -x^3 - 3x^2 + 4 = f(x). \]
+          - مع محور التراتيب ($x=0$): $f(0) = 4$، فالنقطة هي $(0\,;\,4)$.
+          - مع محور الفواصل ($f(x)=0$): $(-x+1)(x+2)^2 = 0 \iff x = 1$ أو $x = -2$، فالنقطتان هما $(-2\,;\,0)$ و $(1\,;\,0)$. \pts{1.5}
+
+    \item \textbf{اتجاه التغير وجدول التغيرات}:
+          $f$ قابلة للاشتقاق على $\R$:
+          \[ f'(x) = -3x^2 - 6x = -3x(x+2). \]
+          تنعدم $f'(x)$ عند $-2$ و $0$، وإشارتها سالبة خارج الجذرين وموجبة بينهما:
+          - $f'(x) < 0$ على $]-\infty;-2[\cup]0;+\infty[$: الدالة $f$ متناقصة تماماً على $]-\infty;-2]$ وعلى $[0;+\infty[$.
+          - $f'(x) > 0$ على $]-2;0[$: الدالة $f$ متزايدة تماماً على $[-2;0]$.
+          لدينا $f(-2)=0$ و $f(0)=4$.
+          \begin{center}
+          \begin{tikzpicture}
+            \tkzTabInit[lgt=1.5,espcl=2]{$x$/0.7, $f'(x)$/0.7, $f(x)$/1.3}{$-\infty$, $-2$, $0$, $+\infty$}
+            \tkzTabLine{,-,0,+,0,-,}
+            \tkzTabVar{+/ $+\infty$, -/ $0$, +/ $4$, -/ $-\infty$}
+          \end{tikzpicture}
+          \end{center}
+          \pts{2}
+
+    \item \textbf{تبيين أنّ $E(-1;2)$ نقطة انعطاف}:
+          نحسب المشتقة الثانية: $f''(x) = -6x - 6 = -6(x+1)$.
+          تنعدم $f''(x)$ عند $x = -1$ وتغيّر إشارتها (موجبة على $]-\infty;-1[$ وسالبة على $]-1;+\infty[$).
+          كما أنّ $f(-1) = -(-1)^3 - 3(-1)^2 + 4 = 1 - 3 + 4 = 2$.
+          إذن النقطة $E(-1\,;\,2)$ هي نقطة انعطاف للمنحني $(C_f)$. \pts{1}
+
+    \item \textbf{معادلة المماس $(\Delta)$ في النقطة $E(-1;2)$}:
+          لدينا $f(-1)=2$ و $f'(-1) = -3(-1)^2 - 6(-1) = -3 + 6 = 3$.
+          معادلة $(\Delta)$ هي:
+          \[ (\Delta):\ y = f'(-1)(x+1) + f(-1) = 3(x+1) + 2 = 3x + 5. \]
+          \pts{1.25}
+
+    \item \textbf{الرسم البياني}:
+          \begin{figltr}
+          \begin{tikzpicture}[scale=0.58]
+            \bxrepere{-4}{2}{-2}{6}
+            \draw[thick,dashed,bxaccent,domain=-2.2:0.3] plot (\x,{3*\x+5}) node[right,font=\scriptsize]{$(\Delta)$};
+            \draw[bx curve,domain=-3.15:1.15,samples=100] plot (\x,{-\x*\x*\x-3*\x*\x+4}) node[right,font=\scriptsize]{$(C_f)$};
+            \fill (-2,0) circle(2pt) (0,4) circle(2pt) (1,0) circle(2pt);
+            \fill[bxaccent] (-1,2) circle(2pt) node[above left,font=\scriptsize]{$E$};
+          \end{tikzpicture}
+          \end{figltr}
+          \pts{1.5}
+  \end{questions}
+\end{solution}
+\end{exercice}
+
+\finsujetbac[]{الثاني}
+\end{document}

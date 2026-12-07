@@ -1,0 +1,146 @@
+% =====================================================================
+%  مكتبة البيان للمواضيع — سلسلة تحضير البكالوريا (3AS): القراءة البيانية والمناقشة
+%  ستة تمارين قصيرة على «أسئلة الأفكار» التي تتكرر في البكالوريا الجزائرية:
+%  قراءة منحنى، تركيب دوال من جدول، مماس يشمل نقطة، مناقشة وسيطية،
+%  تعيين ثوابت دالة من منحناها، ومساحة بين منحنيين.
+%  التصميم العصري (moderne). صرّف بـ XeLaTeX؛ عناصر الحل: corrige.tex
+% =====================================================================
+\documentclass[moderne,serie]{bayan-exam}
+\theme[C8892B]{1B4F72}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{3 علوم تجريبية / رياضيات / تقني رياضي}
+\axe{تحضير البكالوريا — القراءة البيانية}
+\titre{سلسلة تحضير البكالوريا: اقرأ المنحنى وناقش}
+
+\begin{document}
+\entete
+
+%% ------------------------------------------------------------------ 1
+\begin{exercice}[][قراءة منحنى]
+\cotecote{0.55}{%
+المنحنى $(C_g)$ المقابل هو التمثيل البياني لدالة $g$ معرّفة على $\R$ بـ $g(x)=(x-1)\e^x$ ،
+ويقبل مماساً أفقياً في النقطة $(0;-1)$ ، ومحور الفواصل مقارب له بجوار $-\infty$.
+\begin{questions}
+  \item اقرأ $g(0)$ ، $g'(0)$ و $\lim\limits_{x\to-\infty}g(x)$.
+  \item استنتج بيانياً إشارة $g(x)$ حسب قيم $x$.
+  \item ناقش بيانياً عدد حلول المعادلة $g(x)=m$.
+  \item تحقّق جبرياً أن $g'(x)=x\e^x$.
+\end{questions}}{%
+\begin{tikzpicture}[scale=0.95,baseline=0]
+  \draw[bx grid] (-4,-2) grid (2,2);
+  \draw[bx axes] (-4,0)--(2.4,0) node[below left,font=\scriptsize]{$x$};
+  \draw[bx axes] (0,-2)--(0,2.4) node[below left,font=\scriptsize]{$y$};
+  \foreach \k in {-3,-2,-1,1}{\node[below,font=\tiny] at (\k,0){$\k$};}
+  \node[left,font=\tiny] at (0,1){$1$}; \node[right,font=\tiny] at (0,-1){$-1$};
+  \draw[bx curve,domain=-4:1.62,samples=100] plot[domain=-4:1.45] (\x,{(\x-1)*exp(\x)});
+  \draw[thick,bxaccent] (-1,-1)--(1,-1);
+  \node[bxmain,font=\scriptsize] at (1.75,1.6){$(C_g)$};
+\end{tikzpicture}}
+\begin{solution}
+  $g(0)=-1$ ، $g'(0)=0$ (مماس أفقي) ، $\lim\limits_{-\infty}g=0$. \pts{1}
+  $g(x)<0$ على $]-\infty;1[$ ، $g(1)=0$ ، $g(x)>0$ على $]1;+\infty[$. \pts{1}
+  $m<-1$: لا حلول ؛ $m=-1$: حل وحيد ؛ $-1<m<0$: حلان ؛ $m\geqslant0$: حل وحيد. \pts{1}
+  $g'(x)=\e^x+(x-1)\e^x=x\e^x$. \pts{1}
+\end{solution}
+\end{exercice}
+
+%% ------------------------------------------------------------------ 2
+\begin{exercice}[][من الجدول إلى التركيب]
+$u$ دالة معرّفة على $\R$ ، جدول تغيّراتها:
+\begin{figltr}
+\begin{tikzpicture}[scale=0.62]
+  \tkzTabInit[lgt=1.2,espcl=2.4]{$x$/0.7,$u(x)$/1.5}{$-\infty$,$-1$,$2$,$+\infty$}
+  \tkzTabVar{-/$1$,+/$4$,-/$\frac12$,+/$+\infty$}
+\end{tikzpicture}
+\end{figltr}
+\begin{questions}
+  \item برّر أن $u(x)>0$ من أجل كل $x\in\R$.
+  \item استنتج اتجاه تغيّر كل من الدوال: $x\mapsto\e^{u(x)}$ ، $x\mapsto\ln u(x)$ و $x\mapsto\dfrac1{u(x)}$ ، واحسب نهاياتها عند $+\infty$.
+  \item عيّن عدد حلول المعادلة $\ln u(x)=0$.
+\end{questions}
+\begin{solution}
+  أصغر قيمة لـ $u$ هي $\frac12$ (ونهايتها عند $-\infty$ هي $1$): $u(x)>0$. \pts{1}
+  $\e^u$ و $\ln u$ لهما نفس اتجاه تغيّر $u$ (لأن $\exp$ و $\ln$ متزايدتان)، و $\frac1u$ عكسه.
+  عند $+\infty$: $\e^{u}\to+\infty$ ، $\ln u\to+\infty$ ، $\frac1u\to0$. \pts{2}
+  $\ln u(x)=0\iff u(x)=1$: حل في $]-1;2[$ وحل في $]2;+\infty[$ (لا حل على $]-\infty;-1]$ لأن $u>1$ هناك): حلان. \pts{1}
+\end{solution}
+\end{exercice}
+
+%% ------------------------------------------------------------------ 3
+\begin{exercice}[][مماس يشمل نقطة]
+$(C)$ منحنى الدالة $\ln$ في معلم متعامد ومتجانس.
+\begin{questions}
+  \item اكتب معادلة المماس $(T_a)$ لـ $(C)$ في النقطة ذات الفاصلة $a>0$.
+  \item عيّن $a$ حتى يشمل $(T_a)$ المبدأ $O$ ، واكتب معادلته.
+  \item استنتج أنه من أجل كل $x>0$: \ $\ln x\leqslant\dfrac x\e$. \ (يُقبل الاستناد إلى تقعّر المنحنى، أو دراسة دالة).
+\end{questions}
+\begin{solution}
+  $(T_a):\ y=\dfrac1a(x-a)+\ln a=\dfrac xa-1+\ln a$ \pts{1}
+  $O\in(T_a)\iff-1+\ln a=0\iff a=\e$: \ $(T_\e):\ y=\dfrac x\e$ \pts{1}
+  $\varphi(x)=\frac x\e-\ln x$: $\varphi'(x)=\frac1\e-\frac1x$ ، أصغر قيمة $\varphi(\e)=0$: $\varphi\geqslant0$. \pts{1}
+\end{solution}
+\end{exercice}
+
+%% ------------------------------------------------------------------ 4
+\begin{exercice}[][مناقشة وسيطية]
+$h$ الدالة المعرّفة على $\R$ بـ: $h(x)=x\e^{-x}$.
+\begin{questions}
+  \item ادرس تغيّرات $h$ (مع النهايات)، ثم ارسم منحناها.
+  \item ناقش، حسب قيم الوسيط الحقيقي $m$ ، عدد حلول المعادلة: \ $x=m\,\e^{x}$.
+  \item استنتج أنه من أجل كل $x\in\R$: \ $\e^{x}\geqslant\e\,x$.
+\end{questions}
+\begin{solution}
+  $h'(x)=(1-x)\e^{-x}$ ؛ $\lim\limits_{-\infty}h=-\infty$ ، $\lim\limits_{+\infty}h=0$ ؛ أعظمية $h(1)=\frac1\e$. \pts{1.5}
+  $x=m\e^x\iff h(x)=m$: $m\leqslant0$: حل وحيد ؛ $0<m<\frac1\e$: حلان ؛ $m=\frac1\e$: حل وحيد ؛ $m>\frac1\e$: لا حلول. \pts{1.5}
+  $h(x)\leqslant\frac1\e\iff x\e^{-x}\leqslant\frac1\e\iff\e\,x\leqslant\e^x$. \pts{1}
+\end{solution}
+\end{exercice}
+
+%% ------------------------------------------------------------------ 5
+\begin{exercice}[][تعيين دالة من منحناها]
+\cotecote{0.58}{%
+$f$ دالة معرّفة على $\R$ بـ: $f(x)=(ax+b)\e^{-x}$ حيث $a$ و $b$ عددان حقيقيان.
+المنحنى $(C_f)$ المقابل يشمل النقطة $A(0;1)$ ، ويقبل مماساً أفقياً في النقطة ذات الفاصلة $\frac12$.
+\begin{questions}
+  \item عبّر عن $f'(x)$ بدلالة $a$ و $b$.
+  \item استعمل المعطيات البيانية لتعيين $a$ و $b$.
+  \item احسب القيمة الحدية العظمى لـ $f$ ، وتحقّق منها على الشكل.
+\end{questions}}{%
+\begin{tikzpicture}[scale=1.15,baseline=0]
+  \draw[bx grid,step=0.5] (-0.5,-0.5) grid (4,1.5);
+  \draw[bx axes] (-0.5,0)--(4.2,0) node[below left,font=\scriptsize]{$x$};
+  \draw[bx axes] (0,-0.5)--(0,1.7) node[below left,font=\scriptsize]{$y$};
+  \foreach \k in {1,2,3}{\node[below,font=\tiny] at (\k,0){$\k$};}
+  \node[left,font=\tiny] at (0,1){$1$};
+  \draw[bx curve,domain=-0.45:4,samples=80] plot (\x,{(2*\x+1)*exp(-\x)});
+  \draw[thick,bxaccent] (0,1.213)--(1,1.213);
+  \fill[bxmain] (0,1) circle (1.5pt) node[above left,font=\tiny]{$A$};
+\end{tikzpicture}}
+\begin{solution}
+  $f'(x)=a\e^{-x}-(ax+b)\e^{-x}=(a-b-ax)\e^{-x}$ \pts{1}
+  $f(0)=b=1$ ؛ $f'\!\left(\frac12\right)=0\iff a-1-\frac a2=0\iff a=2$: \ $f(x)=(2x+1)\e^{-x}$ \pts{2}
+  $f\!\left(\frac12\right)=2\e^{-\frac12}\approx1{,}21$ \pts{1}
+\end{solution}
+\end{exercice}
+
+%% ------------------------------------------------------------------ 6
+\begin{exercice}[][مساحة بين منحنيين]
+$(C_1)$ و $(C_2)$ منحنيا الدالتين $x\mapsto\ln x$ و $x\mapsto(\ln x)^2$ على $]0;+\infty[$.
+\begin{questions}
+  \item عيّن نقطتي تقاطع $(C_1)$ و $(C_2)$ ، وادرس وضعيتهما النسبية على $[1;\e]$.
+  \item باستعمال التكامل بالتجزئة احسب $\displaystyle\int_1^\e\ln x\dx$ ثم $\displaystyle\int_1^\e(\ln x)^2\dx$.
+  \item استنتج مساحة الحيّز المحصور بين $(C_1)$ و $(C_2)$.
+\end{questions}
+\begin{solution}
+  $\ln x=(\ln x)^2\iff\ln x(1-\ln x)=0\iff x=1$ أو $x=\e$ ؛ على $[1;\e]$: $0\leqslant\ln x\leqslant1$ ومنه $(\ln x)^2\leqslant\ln x$: $(C_2)$ تحت $(C_1)$. \pts{1}
+  $\displaystyle\int_1^\e\ln x\dx=\left[x\ln x-x\right]_1^\e=1$ ؛
+  $\displaystyle\int_1^\e(\ln x)^2\dx=\left[x(\ln x)^2\right]_1^\e-2\int_1^\e\ln x\dx=\e-2$ \pts{2}
+  $\mathcal A=1-(\e-2)=3-\e\approx0{,}28$ وحدة مساحات. \pts{1}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

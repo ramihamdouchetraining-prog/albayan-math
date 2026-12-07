@@ -1,0 +1,494 @@
+% !TeX program = xelatex
+\documentclass[10pt, a4paper]{article}
+
+% ======================================================================
+% 1. الحزم الأساسية (تُحمَّل جميعها قبل polyglossia)
+% ======================================================================
+\usepackage[a4paper, landscape, left=0.65cm, right=0.65cm, top=0.55cm, bottom=0.55cm]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta, shapes.multipart, shadows}
+
+% ======================================================================
+% 2. اللغة العربية والخط (XeLaTeX + polyglossia + Amiri + numerals=maghrib)
+% ======================================================================
+\providecommand\UseMathForPositioningText{}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\setmainfont[Script=Arabic]{Amiri}
+\newfontfamily\arabicfont[Script=Arabic, Scale=1.02]{Amiri}
+\newfontfamily\arabicfontsf[Script=Arabic, Scale=1.00]{Amiri}
+\newfontfamily\arabicfonttt[Script=Arabic, Scale=0.96]{Amiri}
+
+% ======================================================================
+% 3. الهوية البصرية: «البوصلةُ المفاهيميّة للدّالّة الأسّيّة»
+%    (تباين عالٍ، 5 ألوان متناغمة، بلا أي خطّ أصغر من footnotesize)
+% ======================================================================
+\definecolor{cnavy}{RGB}{15, 42, 74}       % المركز والإطار العام
+\definecolor{cgold}{RGB}{178, 126, 20}     % شارات المسار والزخرفة الدقيقة
+\definecolor{bteal}{RGB}{14, 102, 85}      % الفرع 1: التعريف والخواص
+\definecolor{bcobalt}{RGB}{26, 78, 134}    % الفرع 2: المشتقة والتغيّرات
+\definecolor{bplum}{RGB}{104, 42, 114}     % الفرع 3: النهايات والتزايد المقارن
+\definecolor{bamber}{RGB}{170, 88, 16}     % الفرع 4: المعادلات والمتراجحات
+\definecolor{bcrimson}{RGB}{152, 34, 44}   % الفرع 5: المعادلة التفاضلية
+\definecolor{inkdark}{RGB}{24, 32, 42}     % نص داكن مريح للقراءة
+\definecolor{paperbg}{RGB}{251, 250, 246}  % خلفية ناعمة للخريطة
+\definecolor{gridtint}{RGB}{214, 222, 230} % شبكة نقطية هندسية
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\fboxsep}{1.5pt}
+
+% عنصر فراغ مرقّم نقي (خالي من أي TikZ متداخل، بحجم footnotesize)
+\newcommand{\blank}[1]{\,\fcolorbox{bamber}{bamber!10}{\footnotesize\bfseries\textcolor{bamber}{[#1]\;\rule{0.52cm}{0.45pt}}}\,}
+
+% أنماط TikZ للخريطة الذهنية (كلّها بإحداثيات صريحة ودون تراكب)
+\tikzset{
+    branchcard/.style 2 args={
+        rectangle split,
+        rectangle split parts=2,
+        rectangle split part fill={#1, #1!4},
+        rectangle split part align={center, right},
+        draw=#1, line width=1.15pt,
+        rounded corners=5pt,
+        text width=#2,
+        inner xsep=6pt, inner ysep=4.5pt,
+        drop shadow={opacity=0.12},
+        anchor=north
+    },
+    stepbadge/.style={
+        circle, draw=white, line width=1.2pt,
+        fill=#1, text=white,
+        minimum size=0.64cm, inner sep=0pt,
+        font=\footnotesize\bfseries
+    },
+    crosspill/.style={
+        draw=#1, line width=0.8pt,
+        fill=white, rounded corners=3pt,
+        inner xsep=5pt, inner ysep=2.2pt,
+        font=\footnotesize\bfseries, text=#1
+    }
+}
+
+% أمر مساعد لرسم خلفية وإطار الصفحة الأفقية (مشترك بين الصفحتين)
+\newcommand{\MapFrame}[2]{%
+    % الخلفية العاجية والإطار الهندسي مشطوف الزوايا
+    \fill[paperbg] (-13.85, -9.45) rectangle (13.85, 9.45);
+    \draw[gridtint, line width=0.35pt, step=0.75] (-13.65, -9.25) grid (13.65, 9.25);
+    \draw[cnavy, line width=1.15pt]
+        (-13.45, 9.45) -- (13.45, 9.45) -- (13.85, 9.05) -- (13.85, -9.05) --
+        (13.45, -9.45) -- (-13.45, -9.45) -- (-13.85, -9.05) -- (-13.85, 9.05) -- cycle;
+    \draw[cgold, line width=0.55pt] (-13.68, -9.28) rectangle (13.68, 9.28);
+
+    % شريط الترويسة العلوي
+    \fill[cnavy, rounded corners=4pt] (-13.50, 8.10) rectangle (13.50, 9.18);
+    \draw[cgold, line width=0.9pt, rounded corners=4pt] (-13.50, 8.10) rectangle (13.50, 9.18);
+    \node[anchor=east, text=white, font=\Large\bfseries] at (13.15, 8.66) {\RL{#1}};
+    \node[anchor=west, draw=cgold, fill=cgold!20!cnavy, rounded corners=3pt,
+          inner xsep=7pt, inner ysep=3pt, text=white, font=\footnotesize\bfseries]
+          at (-13.15, 8.64) {\RL{#2}};
+    \node[anchor=center, text=paperbg, font=\footnotesize\bfseries] at (-1.35, 8.64)
+          {\RL{السّنة الثّالثة ثانوي \;\textbullet\; شعبة العلوم التّجريبيّة (الجزائر) \;\textbullet\; دون لوغاريتم ولا تكامل}};
+
+    % تذييل رقيق في أسفل الإطار
+    \node[fill=paperbg, inner xsep=6pt, font=\footnotesize\bfseries, text=cnavy] at (0, -9.45)
+          {\RL{خريطةُ البوصلةِ المفاهيميّة للدّالّة الأسّيّة النّيبيريّة}};
+}
+
+% ======================================================================
+% بداية الوثيقة
+% ======================================================================
+\begin{document}
+
+% ======================================================================
+% الصفحة 1 : الخريطة الذهنية الكاملة
+% ======================================================================
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=1cm, y=1cm]
+    \MapFrame{الخريطةُ الذّهنيّةُ الشّاملةُ: الدّالّةُ الأسّيّةُ النّيبيريّةُ}{الصّفحة 1 / 2 • المرجع الكامل}
+
+    % ------------------------------------------------------------------
+    % 1. عقدة البداية «من أين أبدأ؟» (في الفراغ العلوي المركزي)
+    % ------------------------------------------------------------------
+    \node[
+        rectangle split, rectangle split parts=2,
+        rectangle split part fill={cgold, cgold!9},
+        rectangle split part align={center, center},
+        draw=cgold, line width=1.05pt, rounded corners=5pt,
+        text width=6.15cm, inner xsep=5pt, inner ysep=3.5pt,
+        drop shadow={opacity=0.10}, anchor=north
+    ] (startbox) at (0, 7.65) {%
+        \textcolor{white}{\footnotesize\bfseries\RL{من أين أبدأ؟ (مسارُ المراجعة)}}%
+        \nodepart{two}%
+        \footnotesize\textcolor{inkdark}{%
+            \RL{ابدأ من \textbf{الفرع 1} ثمّ اتّبع التّرقيم:}\\[2pt]%
+            \RL{\textbf{\textcolor{bteal}{1}} $\longleftarrow$ \textbf{\textcolor{bcobalt}{2}} $\longleftarrow$ \textbf{\textcolor{bplum}{3}} $\longleftarrow$ \textbf{\textcolor{bamber}{4}} $\longleftarrow$ \textbf{\textcolor{bcrimson}{5}}}\\[2pt]%
+            \RL{الأسهم المتقطّعة تربط المفاهيم بين الفروع.}%
+        }%
+    };
+
+    % ------------------------------------------------------------------
+    % 2. العقدة المركزية
+    % ------------------------------------------------------------------
+    \node[
+        draw=cgold, line width=1.6pt, fill=cnavy,
+        rounded corners=10pt, text width=4.65cm, align=center,
+        inner xsep=6pt, inner ysep=7pt, drop shadow={opacity=0.18},
+        anchor=center
+    ] (center) at (0, 1.35) {%
+        \textcolor{cgold!35!white}{\footnotesize\bfseries\RL{المركزُ المولِّد}}\\[2pt]%
+        \textcolor{white}{\large\bfseries\RL{الدّالّةُ الأسّيّةُ النّيبيريّةُ}}\\[3pt]%
+        \textcolor{white}{\normalsize\bfseries $f(x) = e^x = \exp(x)$}\\[2pt]%
+        \textcolor{paperbg}{\footnotesize\RL{$f'=f$ \;\textbullet\; $f(0)=1$ \;\textbullet\; $e\approx 2{,}718$}}%
+    };
+
+    % ------------------------------------------------------------------
+    % 3. الفروع الخمسة الملوّنة بإحداثيات صريحة (بلا أي تراكب)
+    % ------------------------------------------------------------------
+    % الفرع 1 : التعريف والخواص الجبرية (أعلى اليمين)
+    \node[branchcard={bteal}{8.05cm}] (b1) at (9.15, 7.60) {%
+        \textcolor{white}{\small\bfseries\RL{التّعريفُ والخواصُّ الجبريّةُ}}%
+        \nodepart{two}%
+        \footnotesize\textcolor{inkdark}{%
+            \RL{$\bullet$ وحيدة وقابلة للاشتقاق على $\mathbb{R}$: $f'=f$ و$f(0)=1$.}\\[2pt]%
+            \RL{$\bullet$ الموجبيّة التّامّة: من أجل كلّ $x\in\mathbb{R}$، $e^x > 0$.}\\[2pt]%
+            \RL{$\bullet$ قيم أساسيّة: $e^0 = 1$ و$e^1 = e \approx 2{,}718$.}\\[2pt]%
+            \RL{$\bullet$ الجمع والطّرح: $e^{a+b} = e^a \cdot e^b$ \;\textbullet\; $e^{a-b} = \frac{e^a}{e^b}$.}\\[2pt]%
+            \RL{$\bullet$ المقلوب والقوى: $e^{-a} = \frac{1}{e^a}$ \;\textbullet\; $(e^a)^n = e^{na}$ ($n\in\mathbb{Z}$).}\\[2pt]%
+            \RL{$\bullet$ تبسيط الكسور: نضرب بسطاً ومقاماً في $e^x > 0$.}%
+        }%
+    };
+    \node[stepbadge=bteal] at ([xshift=-0.12cm, yshift=-0.12cm]b1.north east) {1};
+
+    % الفرع 2 : المشتقة، المماس والتغيّرات (أعلى اليسار)
+    \node[branchcard={bcobalt}{8.05cm}] (b2) at (-9.15, 7.60) {%
+        \textcolor{white}{\small\bfseries\RL{المشتقّةُ، المماسُّ والتّغيّراتُ}}%
+        \nodepart{two}%
+        \footnotesize\textcolor{inkdark}{%
+            \RL{$\bullet$ لكلّ $x\in\mathbb{R}$: $(e^x)' = e^x > 0$ (متزايدة تماماً على $\mathbb{R}$).}\\[2pt]%
+            \RL{$\bullet$ مشتقّة المركّبة: $(e^u)' = u' \cdot e^u$ ($u$ قابلة للاشتقاق).}\\[2pt]%
+            \RL{$\bullet$ الرّتابة: للدّالّتين $e^u$ و$u$ نفس اتّجاه التّغيّر (لأنّ $e^u > 0$).}\\[2pt]%
+            \RL{$\bullet$ الحالة التّآلفيّة: $(e^{ax+b})' = a\,e^{ax+b}$.}\\[2pt]%
+            \RL{$\bullet$ جداء: $\big(P(x)e^{ax}\big)' = \big(P'(x) + aP(x)\big)e^{ax}$.}\\[2pt]%
+            \RL{$\bullet$ المماسّ عند $0$: $(T_0): y = x + 1$، ومنه $e^x \ge x + 1$.}%
+        }%
+    };
+    \node[stepbadge=bcobalt] at ([xshift=-0.12cm, yshift=-0.12cm]b2.north east) {2};
+
+    % الفرع 3 : النهايات والتزايد المقارن (وسط اليسار)
+    \node[branchcard={bplum}{7.85cm}] (b3) at (-9.25, 0.90) {%
+        \textcolor{white}{\small\bfseries\RL{النّهاياتُ والتّزايدُ المقارنُ}}%
+        \nodepart{two}%
+        \footnotesize\textcolor{inkdark}{%
+            \RL{$\bullet$ عند اللّانهاية: $\lim_{x\to+\infty} e^x = +\infty$ و$\lim_{x\to-\infty} e^x = 0$.}\\[2pt]%
+            \RL{$\bullet$ التّفسير الهندسيّ: $y = 0$ مقارب أفقيّ عند $-\infty$.}\\[2pt]%
+            \RL{$\bullet$ التّزايد المقارن ($n\in\mathbb{N}^*$): $\lim_{x\to+\infty}\frac{e^x}{x^n} = +\infty$.}\\[2pt]%
+            \RL{$\bullet$ نتائج فوريّة: $\lim_{x\to+\infty}\frac{x^n}{e^x} = 0$ و$\lim_{x\to-\infty} x^n e^x = 0$.}\\[2pt]%
+            \RL{$\bullet$ عند الصّفر: $\lim_{x\to 0}\frac{e^x - 1}{x} = 1$ (العدد المشتقّ).}\\[2pt]%
+            \RL{$\bullet$ إزالة ع.ت: إخراج $e^x$ عند $+\infty$ أو وضع $X = -ax$.}%
+        }%
+    };
+    \node[stepbadge=bplum] at ([xshift=-0.12cm, yshift=-0.12cm]b3.north east) {3};
+
+    % الفرع 4 : المعادلات والمتراجحات (أسفل الوسط)
+    \node[branchcard={bamber}{7.45cm}] (b4) at (0, -1.05) {%
+        \textcolor{white}{\small\bfseries\RL{المعادلاتُ والمتراجحاتُ الأسّيّةُ}}%
+        \nodepart{two}%
+        \footnotesize\textcolor{inkdark}{%
+            \RL{$\bullet$ التّساوي: $e^A = e^B \iff A = B$ (متزايدة تماماً).}\\[2pt]%
+            \RL{$\bullet$ التّرتيب: $e^A < e^B \iff A < B$ (تحفظ الاتّجاه).}\\[2pt]%
+            \RL{$\bullet$ الاستحالة: إذا $k \le 0$ فلا حلّ لـ $e^{u(x)} = k$.}\\[2pt]%
+            \RL{$\bullet$ تغيير المتغيّر: في $ae^{2x}+be^x+c=0$ نضع $X=e^x>0$.}\\[2pt]%
+            \RL{$\bullet$ قاعدة حاسمة: نرفض كلّ حلّ يحقّق $X \le 0$.}\\[2pt]%
+            \RL{$\bullet$ دراسة الإشارة: إشارة $P(x)e^{u(x)}$ هي إشارة $P(x)$.}%
+        }%
+    };
+    \node[stepbadge=bamber] at ([xshift=-0.12cm, yshift=-0.12cm]b4.north east) {4};
+
+    % الفرع 5 : المعادلة التفاضلية y'=ay+b (وسط اليمين)
+    \node[branchcard={bcrimson}{7.85cm}] (b5) at (9.25, 0.90) {%
+        \textcolor{white}{\small\bfseries\RL{المعادلةُ التّفاضليّةُ $y' = ay + b$}}%
+        \nodepart{two}%
+        \footnotesize\textcolor{inkdark}{%
+            \RL{$\bullet$ المعادلة $y' = ay$ ($a\neq 0$): حلولها $f(x) = C e^{ax}$.}\\[2pt]%
+            \RL{$\bullet$ المعادلة $y' = ay + b$: حلولها $f(x) = C e^{ax} - \frac{b}{a}$.}\\[2pt]%
+            \RL{$\bullet$ الحلّ الثّابت الوحيد هو الدّالّة $y_p = -\frac{b}{a}$.}\\[2pt]%
+            \RL{$\bullet$ الشّرط الابتدائيّ $f(x_0) = y_0$ يحدّد $C$ وحيداً.}\\[2pt]%
+            \RL{$\bullet$ التّبريد والشّحن ($a < 0$): $\lim_{x\to+\infty} f(x) = -\frac{b}{a}$.}\\[2pt]%
+            \RL{$\bullet$ التّزايد الحرّ ($a > 0$): $N(t) = N_0 e^{at}$ نحو $+\infty$ ($N_0>0$).}%
+        }%
+    };
+    \node[stepbadge=bcrimson] at ([xshift=-0.12cm, yshift=-0.12cm]b5.north east) {5};
+
+    % ------------------------------------------------------------------
+    % 4. الوصلات الشعاعية الرئيسية + سهم البداية
+    % ------------------------------------------------------------------
+    \draw[-{Latex[length=2.4mm]}, line width=1.6pt, cgold] (startbox.east) -- (4.85, 6.62);
+    \draw[-{Latex[length=2.4mm]}, line width=1.5pt, bteal] (2.52, 2.05) .. controls (3.65, 2.65) .. (4.85, 3.85);
+    \draw[-{Latex[length=2.4mm]}, line width=1.5pt, bcobalt] (-2.52, 2.05) .. controls (-3.65, 2.65) .. (-4.85, 3.85);
+    \draw[-{Latex[length=2.4mm]}, line width=1.5pt, bplum] (-2.52, 0.80) .. controls (-3.85, 0.45) .. (-5.10, -0.35);
+    \draw[-{Latex[length=2.4mm]}, line width=1.5pt, bcrimson] (2.52, 0.80) .. controls (3.85, 0.45) .. (5.10, -0.35);
+    \draw[-{Latex[length=2.4mm]}, line width=1.5pt, bamber] (0, 0.12) -- (0, -1.05);
+
+    % ------------------------------------------------------------------
+    % 5. الأسهم المتقطعة المعنونة التي تربط الفروع (في الممرات المفتوحة تماماً)
+    % ------------------------------------------------------------------
+    % رابط 1 -> 2
+    \draw[-{Latex[length=2.2mm]}, dashed, line width=1.1pt, cnavy] (4.85, 4.65) -- (-4.85, 4.65);
+    \node[crosspill=cnavy] at (0, 4.65) {\RL{التّعريف $f'=f$ والموجبيّة $e^x>0$}};
+
+    % رابط 2 -> 3
+    \draw[-{Latex[length=2.2mm]}, dashed, line width=1.1pt, bcobalt] (-9.25, 3.40) -- (-9.25, 0.95);
+    \node[crosspill=bcobalt] at (-9.25, 2.18) {\RL{العدد المشتقّ عند $0$}};
+
+    % رابط 3 -> 4
+    \draw[-{Latex[length=2.2mm]}, dashed, line width=1.1pt, bplum]
+        (-8.60, -3.55) .. controls (-8.40, -4.55) .. (-4.00, -4.55);
+    \node[crosspill=bplum] at (-7.05, -4.55) {\RL{قيم $e^x$ في $]0\,;+\infty[$}};
+
+    % رابط 4 -> 5
+    \draw[-{Latex[length=2.2mm]}, dashed, line width=1.1pt, bamber]
+        (4.00, -4.55) .. controls (8.40, -4.55) .. (8.60, -3.55);
+    \node[crosspill=bamber] at (7.05, -4.55) {\RL{تعيين الثّابت $C$ بالشّرط}};
+
+    % رابط 5 -> 1 (إغلاق الدائرة المفاهيمية)
+    \draw[-{Latex[length=2.2mm]}, dashed, line width=1.1pt, bcrimson] (9.25, 0.95) -- (9.25, 3.40);
+    \node[crosspill=bcrimson] at (9.25, 2.18) {\RL{المعادلة $y'=y$ تولّد $e^x$}};
+
+    % ------------------------------------------------------------------
+    % 6. الشريط السفلي في الصفحة 1: التمثيل البياني المرجعي + الأفخاخ الأربعة
+    % ------------------------------------------------------------------
+    % الصندوق السفلي الأيمن: التمثيل البياني الدقيق المرسوم بـ TikZ مباشرة
+    \fill[white, rounded corners=5pt] (0.18, -9.02) rectangle (13.45, -5.65);
+    \fill[cnavy, rounded corners=4pt] (0.18, -6.22) rectangle (13.45, -5.65);
+    \draw[cnavy, line width=1pt, rounded corners=5pt] (0.18, -9.02) rectangle (13.45, -5.65);
+    \node[text=white, font=\footnotesize\bfseries] at (6.82, -5.93)
+        {\RL{التمثيلُ البيانيُّ المرجعيُّ ($y=e^x$، $y=e^{-x}$ والمماسّ $y=x+1$) ودليلُ الأسهم}};
+
+    % الرسم الدقيق داخل الصندوق الأيمن (في النصف الأيسر منه)
+    \begin{scope}[shift={(3.15, -8.72)}]
+        % المحوران
+        \draw[-{Latex[length=1.8mm]}, thick, inkdark] (-2.35, 0) -- (2.20, 0);
+        \draw[-{Latex[length=1.8mm]}, thick, inkdark] (0, -0.15) -- (0, 2.30);
+        % المنحنيات بدقة رياضية (المقياس: أفقياً 1.15cm، عمودياً 0.50cm)
+        \draw[bcobalt, line width=1.35pt, domain=-1.85:1.42, samples=60]
+            plot ({1.15*\x}, {0.50*exp(\x)});
+        \draw[bplum, line width=1.1pt, dashed, domain=-1.42:1.80, samples=60]
+            plot ({1.15*\x}, {0.50*exp(-\x)});
+        \draw[bteal, line width=1.0pt, domain=-0.95:1.45, samples=2]
+            plot ({1.15*\x}, {0.50*(\x + 1)});
+        % النقطة (0;1)
+        \filldraw[bcrimson] (0, 0.50) circle (1.8pt);
+        \node[bcrimson, font=\footnotesize\bfseries] at (-0.28, 0.62) {$1$};
+        \node[bcobalt, font=\footnotesize\bfseries] at (2.15, 2.02) {$e^x$};
+        \node[bplum, font=\footnotesize\bfseries] at (-2.12, 1.98) {$e^{-x}$};
+        \node[bteal, font=\footnotesize\bfseries] at (2.28, 1.15) {$x+1$};
+    \end{scope}
+
+    % شروح مرافقة للرسم (في النصف الأيمن من الصندوق)
+    \node[anchor=north east, text width=6.75cm, align=right, font=\footnotesize, text=inkdark]
+        at (13.25, -6.32) {%
+        \RL{$\bullet$ يقع $y=e^x$ فوق محور الفواصل وفوق مماسّه $y=x+1$.}\\[2.5pt]%
+        \RL{$\bullet$ المنحنيان $y=e^x$ و$y=e^{-x}$ متناظران بالنسبة إلى $(Oy)$.}\\[2.5pt]%
+        \RL{$\bullet$ \textbf{\textcolor{cnavy}{سهم متّصل:}} فرع رئيسيّ \;\textbullet\; \textbf{\textcolor{bcobalt}{متقطّع:}} رابط بين فرعين.}\\[2.5pt]%
+        \RL{$\bullet$ \textbf{\textcolor{cgold}{الأرقام 1 إلى 5:}} التّرتيب المنطقيّ للمراجعة.}%
+    };
+
+    % الصندوق السفلي الأيسر: أربعة أفخاخ شائعة
+    \node[branchcard={bcrimson}{12.80cm}] (traps) at (-6.82, -5.65) {%
+        \textcolor{white}{\footnotesize\bfseries\RL{أربعةُ أفخاخ شائعة تجنّبها في الفروض والامتحانات}}%
+        \nodepart{two}%
+        \footnotesize\textcolor{inkdark}{%
+            \RL{$\bullet$ \textbf{\textcolor{bcrimson}{الجمع والضّرب:}} $e^{a+b} \neq e^a + e^b$ (مثلاً $e^0=1\neq 2$)؛ الصّواب $e^{a+b}=e^a\cdot e^b$.}\\[2pt]%
+            \RL{$\bullet$ \textbf{\textcolor{bcrimson}{مشتقّة المركّبة:}} $(e^u)' \neq e^{u'}$ (مشتقّة $e^{x^2}$ هي $2xe^{x^2}$ لا $e^{2x}$).}\\[2pt]%
+            \RL{$\bullet$ \textbf{\textcolor{bcrimson}{المعادلات:}} لا حلّ لـ $e^x \le 0$؛ وعند وضع $X=e^x$ نرفض أيّ حلّ $X \le 0$.}\\[2pt]%
+            \RL{$\bullet$ \textbf{\textcolor{bcrimson}{التّفاضليّة:}} في $y'=ay+b$ الثّابت $C \neq y(0)$ بل $C = y(0) + \frac{b}{a}$.}%
+        }%
+    };
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+% ======================================================================
+% الصفحة 2 : نسخة التّطبيق والتّقييم الذّاتي (فراغات مرقّمة + مفتاح + 3 أسئلة ربط)
+% ======================================================================
+\newpage
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=1cm, y=1cm]
+    \MapFrame{ورقةُ التّثبيتِ الذّاتيّ: أكمِلِ الفراغاتِ المرقّمةَ [1] إلى [15]}{الصّفحة 2 / 2 • التّطبيق والرّبط}
+
+    % ------------------------------------------------------------------
+    % 1. عقدة البداية «من أين أبدأ؟»
+    % ------------------------------------------------------------------
+    \node[
+        rectangle split, rectangle split parts=2,
+        rectangle split part fill={cgold, cgold!9},
+        rectangle split part align={center, center},
+        draw=cgold, line width=1.05pt, rounded corners=5pt,
+        text width=6.15cm, inner xsep=5pt, inner ysep=3.5pt,
+        drop shadow={opacity=0.10}, anchor=north
+    ] (startbox2) at (0, 7.65) {%
+        \textcolor{white}{\footnotesize\bfseries\RL{كيف أستعمل هذه الورقة؟}}%
+        \nodepart{two}%
+        \footnotesize\textcolor{inkdark}{%
+            \RL{املأ الفراغات \textbf{[1]} إلى \textbf{[15]} من ذاكرتك أوّلاً،}\\[2pt]%
+            \RL{ثمّ تحقّق من \textbf{المفتاح أسفل اليسار}،}\\[2pt]%
+            \RL{واختبر فهمك بـ \textbf{أسئلة الرّبط الثّلاثة}.}%
+        }%
+    };
+
+    % ------------------------------------------------------------------
+    % 2. العقدة المركزية بفراغ [1]
+    % ------------------------------------------------------------------
+    \node[
+        draw=cgold, line width=1.6pt, fill=cnavy,
+        rounded corners=10pt, text width=4.65cm, align=center,
+        inner xsep=6pt, inner ysep=7pt, drop shadow={opacity=0.18},
+        anchor=center
+    ] (center2) at (0, 1.35) {%
+        \textcolor{cgold!35!white}{\footnotesize\bfseries\RL{المركزُ المولِّد}}\\[2pt]%
+        \textcolor{white}{\large\bfseries\RL{الدّالّةُ الأسّيّةُ النّيبيريّةُ}}\\[3pt]%
+        \textcolor{white}{\normalsize\bfseries $f(x) = e^x = \exp(x)$}\\[3pt]%
+        \textcolor{paperbg}{\footnotesize\RL{$f'=f$ \;\textbullet\; $f(0) =$ \blank{1}}}%
+    };
+
+    % ------------------------------------------------------------------
+    % 3. الفروع الخمسة نفسها بفراغات مرقّمة [2] إلى [15] (نفس الإحداثيات تماماً)
+    % ------------------------------------------------------------------
+    % الفرع 1 بفراغات [2] و [3] و [4]
+    \node[branchcard={bteal}{8.05cm}] (b1p) at (9.15, 7.60) {%
+        \textcolor{white}{\small\bfseries\RL{التّعريفُ والخواصُّ الجبريّةُ}}%
+        \nodepart{two}%
+        \footnotesize\textcolor{inkdark}{%
+            \RL{$\bullet$ وحيدة وقابلة للاشتقاق على $\mathbb{R}$ وتحقّق $f'=f$.}\\[2pt]%
+            \RL{$\bullet$ الموجبيّة: من أجل كلّ $x\in\mathbb{R}$، $e^x$ \blank{2} $0$.}\\[2pt]%
+            \RL{$\bullet$ قيمة أساسيّة: $e^1 = e \approx 2{,}718$.}\\[2pt]%
+            \RL{$\bullet$ الجمع والطّرح: $e^{a+b} =$ \blank{3} \;\textbullet\; $e^{a-b}=\frac{e^a}{e^b}$.}\\[2pt]%
+            \RL{$\bullet$ المقلوب والقوى: $e^{-a}=\frac{1}{e^a}$ \;\textbullet\; $(e^a)^n =$ \blank{4}.}\\[2pt]%
+            \RL{$\bullet$ تبسيط الكسور: نضرب بسطاً ومقاماً في $e^x$.}%
+        }%
+    };
+    \node[stepbadge=bteal] at ([xshift=-0.12cm, yshift=-0.12cm]b1p.north east) {1};
+
+    % الفرع 2 بفراغات [5] و [6] و [7]
+    \node[branchcard={bcobalt}{8.05cm}] (b2p) at (-9.15, 7.60) {%
+        \textcolor{white}{\small\bfseries\RL{المشتقّةُ، المماسُّ والتّغيّراتُ}}%
+        \nodepart{two}%
+        \footnotesize\textcolor{inkdark}{%
+            \RL{$\bullet$ لكلّ $x\in\mathbb{R}$: $(e^x)' = e^x$ (متزايدة تماماً).}\\[2pt]%
+            \RL{$\bullet$ مشتقّة المركّبة: $(e^u)' =$ \blank{5}.}\\[2pt]%
+            \RL{$\bullet$ الرّتابة: لـ $e^u$ و$u$ نفس اتّجاه التّغيّر (إشارة $e^u$ ثابتة).}\\[2pt]%
+            \RL{$\bullet$ الحالة التّآلفيّة: $(e^{ax+b})' = a\,e^{ax+b}$.}\\[2pt]%
+            \RL{$\bullet$ معادلة المماسّ $(T_0)$ عند $0$: $y =$ \blank{6}.}\\[2pt]%
+            \RL{$\bullet$ المتباينة الشّهيرة لكلّ $x\in\mathbb{R}$: $e^x \ge$ \blank{7}.}%
+        }%
+    };
+    \node[stepbadge=bcobalt] at ([xshift=-0.12cm, yshift=-0.12cm]b2p.north east) {2};
+
+    % الفرع 3 بفراغات [8] و [9] و [10] و [11]
+    \node[branchcard={bplum}{7.85cm}] (b3p) at (-9.25, 0.90) {%
+        \textcolor{white}{\small\bfseries\RL{النّهاياتُ والتّزايدُ المقارنُ}}%
+        \nodepart{two}%
+        \footnotesize\textcolor{inkdark}{%
+            \RL{$\bullet$ اللّانهاية: $\lim_{x\to+\infty} e^x = +\infty$ و$\lim_{x\to-\infty} e^x =$ \blank{8}.}\\[2pt]%
+            \RL{$\bullet$ التّفسير الهندسيّ: للمنحنى مقارب أفقيّ عند $-\infty$.}\\[2pt]%
+            \RL{$\bullet$ التّزايد المقارن ($n\in\mathbb{N}^*$): $\lim_{x\to+\infty}\frac{e^x}{x^n} =$ \blank{9}.}\\[2pt]%
+            \RL{$\bullet$ نهاية الجداء: $\lim_{x\to-\infty} x^n e^x =$ \blank{10}.}\\[2pt]%
+            \RL{$\bullet$ عند الصّفر: $\lim_{x\to 0}\frac{e^x-1}{x} =$ \blank{11}.}\\[2pt]%
+            \RL{$\bullet$ إزالة ع.ت: إخراج $e^x$ عند $+\infty$ أو وضع $X=-ax$.}%
+        }%
+    };
+    \node[stepbadge=bplum] at ([xshift=-0.12cm, yshift=-0.12cm]b3p.north east) {3};
+
+    % الفرع 4 بفراغات [12] و [13]
+    \node[branchcard={bamber}{7.45cm}] (b4p) at (0, -1.05) {%
+        \textcolor{white}{\small\bfseries\RL{المعادلاتُ والمتراجحاتُ الأسّيّةُ}}%
+        \nodepart{two}%
+        \footnotesize\textcolor{inkdark}{%
+            \RL{$\bullet$ التّساوي: $e^A = e^B \iff A = B$.}\\[2pt]%
+            \RL{$\bullet$ التّرتيب: $e^A < e^B \iff$ \blank{12}.}\\[2pt]%
+            \RL{$\bullet$ إذا $k \le 0$ فعدد حلول $e^{u(x)} = k$ هو \blank{13}.}\\[2pt]%
+            \RL{$\bullet$ تغيير المتغيّر: في $ae^{2x}+be^x+c=0$ نضع $X=e^x$.}\\[2pt]%
+            \RL{$\bullet$ شرط حاسم: نرفض كلّ حلّ يحقّق $X \le 0$.}\\[2pt]%
+            \RL{$\bullet$ دراسة الإشارة: إشارة $P(x)e^{u(x)}$ هي إشارة $P(x)$.}%
+        }%
+    };
+    \node[stepbadge=bamber] at ([xshift=-0.12cm, yshift=-0.12cm]b4p.north east) {4};
+
+    % الفرع 5 بفراغات [14] و [15]
+    \node[branchcard={bcrimson}{7.85cm}] (b5p) at (9.25, 0.90) {%
+        \textcolor{white}{\small\bfseries\RL{المعادلةُ التّفاضليّةُ $y' = ay + b$}}%
+        \nodepart{two}%
+        \footnotesize\textcolor{inkdark}{%
+            \RL{$\bullet$ المعادلة $y'=ay$ ($a\neq 0$): حلولها $f(x)=Ce^{ax}$.}\\[2pt]%
+            \RL{$\bullet$ حلول $y'=ay+b$: $f(x) =$ \blank{14}.}\\[2pt]%
+            \RL{$\bullet$ الشّرط الابتدائيّ $f(x_0)=y_0$ يحدّد $C$ وحيداً.}\\[2pt]%
+            \RL{$\bullet$ عند $a<0$ (تبريد/شحن): $\lim_{x\to+\infty} f(x) =$ \blank{15}.}\\[2pt]%
+            \RL{$\bullet$ عند $a>0$ (تزايد حرّ): $N(t)=N_0 e^{at}$ نحو $+\infty$.}\\[2pt]%
+            \RL{$\bullet$ تنبيه: $C = y(0) + \frac{b}{a}$ وليس $y(0)$ مباشرةً.}%
+        }%
+    };
+    \node[stepbadge=bcrimson] at ([xshift=-0.12cm, yshift=-0.12cm]b5p.north east) {5};
+
+    % ------------------------------------------------------------------
+    % 4. الوصلات الشعاعية + الأسهم المتقطعة المعنونة (مطابقة للصفحة 1)
+    % ------------------------------------------------------------------
+    \draw[-{Latex[length=2.4mm]}, line width=1.6pt, cgold] (startbox2.east) -- (4.85, 6.62);
+    \draw[-{Latex[length=2.4mm]}, line width=1.5pt, bteal] (2.52, 2.05) .. controls (3.65, 2.65) .. (4.85, 3.85);
+    \draw[-{Latex[length=2.4mm]}, line width=1.5pt, bcobalt] (-2.52, 2.05) .. controls (-3.65, 2.65) .. (-4.85, 3.85);
+    \draw[-{Latex[length=2.4mm]}, line width=1.5pt, bplum] (-2.52, 0.80) .. controls (-3.85, 0.45) .. (-5.10, -0.35);
+    \draw[-{Latex[length=2.4mm]}, line width=1.5pt, bcrimson] (2.52, 0.80) .. controls (3.85, 0.45) .. (5.10, -0.35);
+    \draw[-{Latex[length=2.4mm]}, line width=1.5pt, bamber] (0, 0.12) -- (0, -1.05);
+
+    \draw[-{Latex[length=2.2mm]}, dashed, line width=1.1pt, cnavy] (4.85, 4.65) -- (-4.85, 4.65);
+    \node[crosspill=cnavy] at (0, 4.65) {\RL{التّعريف $f'=f$ والموجبيّة}};
+
+    \draw[-{Latex[length=2.2mm]}, dashed, line width=1.1pt, bcobalt] (-9.25, 3.40) -- (-9.25, 0.95);
+    \node[crosspill=bcobalt] at (-9.25, 2.18) {\RL{العدد المشتقّ عند $0$}};
+
+    \draw[-{Latex[length=2.2mm]}, dashed, line width=1.1pt, bplum]
+        (-8.60, -3.55) .. controls (-8.40, -4.55) .. (-4.00, -4.55);
+    \node[crosspill=bplum] at (-7.05, -4.55) {\RL{قيم $e^x$ في $]0\,;+\infty[$}};
+
+    \draw[-{Latex[length=2.2mm]}, dashed, line width=1.1pt, bamber]
+        (4.00, -4.55) .. controls (8.40, -4.55) .. (8.60, -3.55);
+    \node[crosspill=bamber] at (7.05, -4.55) {\RL{تعيين الثّابت $C$ بالشّرط}};
+
+    \draw[-{Latex[length=2.2mm]}, dashed, line width=1.1pt, bcrimson] (9.25, 0.95) -- (9.25, 3.40);
+    \node[crosspill=bcrimson] at (9.25, 2.18) {\RL{المعادلة $y'=y$ تولّد $e^x$}};
+
+    % ------------------------------------------------------------------
+    % 5. الشريط السفلي في الصفحة 2: ثلاثة أسئلة ربط + مفتاح صغير
+    % ------------------------------------------------------------------
+    % الصندوق السفلي الأيمن: ثلاثة أسئلة ربط بين الفروع
+    \node[branchcard={cnavy}{15.10cm}] (qbox) at (5.58, -5.65) {%
+        \textcolor{white}{\footnotesize\bfseries\RL{ثلاثةُ أسئلةِ ربطٍ بين الفروع (تُحلّ دون لوغاريتم ولا تكامل)}}%
+        \nodepart{two}%
+        \footnotesize\textcolor{inkdark}{%
+            \RL{\textbf{1) [الفرعان 1 و 4]:} حلّ في $\mathbb{R}$ المعادلة $e^{2x} - (e + 1)e^x + e = 0$ بوضع $X = e^x$ ثمّ استغلال الرّتابة التّامّة.}\\[3pt]%
+            \RL{\textbf{2) [الفرعان 2 و 3]:} احسب $\lim_{x\to 0}\frac{e^{3x} - 1}{x}$ بطريقتين: باستعمال النّهاية الشّهيرة أوّلاً، ثمّ باستعمال العدد المشتقّ.}\\[3pt]%
+            \RL{\textbf{3) [الفروع 5 و 2 و 3]:} عيّن الحلّ الوحيد $f$ للمعادلة $y' + 2y = 6$ بحيث $f(0) = 5$، ثمّ استنتج اتّجاه تغيّر $f$ ومقاربها الأفقيّ عند $+\infty$.}%
+        }%
+    };
+
+    % الصندوق السفلي الأيسر: مفتاح صغير (رموز + تصحيح ذاتي للفراغات [1] إلى [15])
+    \node[branchcard={bteal}{10.40cm}] (keybox) at (-8.02, -5.65) {%
+        \textcolor{white}{\footnotesize\bfseries\RL{مفتاحٌ صغيرٌ (الرّموز والتّحقّق الذّاتيّ للفراغات)}}%
+        \nodepart{two}%
+        \footnotesize\textcolor{inkdark}{%
+            \RL{\textbf{الرّموز:} متّصل: فرع \;\textbullet\; متقطّع: رابط \;\textbullet\; $[k]$: فراغ للملء.}\\[2.5pt]%
+            \RL{\textbf{1–5:} [1]\,$1$ \;\textbullet\; [2]\,$>$ \;\textbullet\; [3]\,$e^a\!\cdot\!e^b$ \;\textbullet\; [4]\,$e^{na}$ \;\textbullet\; [5]\,$u'e^u$}\\[2pt]%
+            \RL{\textbf{6–10:} [6]\,$x+1$ \;\textbullet\; [7]\,$x+1$ \;\textbullet\; [8]\,$0$ \;\textbullet\; [9]\,$+\infty$ \;\textbullet\; [10]\,$0$}\\[2pt]%
+            \RL{\textbf{11–15:} [11]\,$1$ \;\textbullet\; [12]\,$A<B$ \;\textbullet\; [13]\,$0$ \;\textbullet\; [14]\,$Ce^{ax}-\frac{b}{a}$ \;\textbullet\; [15]\,$-\frac{b}{a}$}%
+        }%
+    };
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\end{document}

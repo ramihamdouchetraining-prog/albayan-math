@@ -1,0 +1,817 @@
+% مكتبة البيان للمواضيع — سلسلة تمارين — صرّف بـ XeLaTeX
+\documentclass[serie,colonnes]{bayan-exam}
+\theme[C8892B]{14365D}
+
+\etablissement{متوسطة ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{السنة الرابعة متوسط}
+\axe{الحساب الحرفي — النشر والتحليل}
+\titre{السلسلة 05: الحساب الحرفي (النشر والتحليل والمتطابقات)}
+
+\begin{document}
+\entete
+
+\souspartie{أولاً: التمارين}
+
+\begin{exercice}[][النشر والتبسيط]
+انشر، ثمّ بسّط العبارات التالية:
+\begin{gather*}
+(3x + 1)^2 \quad\text{؛}\quad (x - 5)^2\\
+(2x + \sqrt{3})(2x - \sqrt{3}) \quad\text{؛}\quad (7x + 9)(x - 1)\\
+4x(3x + 6)
+\end{gather*}
+\begin{solution}
+\begin{enumerate}
+\item $(3x + 1)^2 = (3x)^2 + 2(3x)(1) + 1^2$؛ أي $9x^2 + 6x + 1$.
+\item $(x - 5)^2 = x^2 - 2(x)(5) + 5^2$؛ أي $x^2 - 10x + 25$.
+\item $(2x + \sqrt{3})(2x - \sqrt{3}) = (2x)^2 - (\sqrt{3})^2$؛ أي $4x^2 - 3$.
+\item $(7x + 9)(x - 1) = 7x^2 - 7x + 9x - 9$؛ أي $7x^2 + 2x - 9$.
+\item $4x(3x + 6) = 4x \times 3x + 4x \times 6$؛ أي $12x^2 + 24x$.
+\end{enumerate}
+\fakh{انتبه إلى أنّ $(2x)^2 = 4x^2$ (نربّع المعامل $2$ أيضاً وليس $x$ فقط) وأنّ $(\sqrt{3})^2 = 3$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][التحليل بالمتطابقات والعامل]
+حلّل العبارات الجبرية:
+\begin{gather*}
+x^2 + 4x + 4 \quad\text{؛}\quad 9x^2 - 6x + 1\\
+(3x - 4)^2 - (2x + 5)^2
+\end{gather*}
+\[
+5x^2 + 10 \quad\text{؛}\quad (4x + 3)(x - 2) - (4x + 3)(7x - 1)
+\]
+\begin{solution}
+\begin{enumerate}
+\item $x^2 + 4x + 4 = x^2 + 2(x)(2) + 2^2 = (x + 2)^2$.
+\item $9x^2 - 6x + 1 = (3x)^2 - 2(3x)(1) + 1^2$؛ أي $(3x - 1)^2$.
+\item فرق مربّعين:
+\begin{align*}
+&(3x - 4)^2 - (2x + 5)^2\\
+&= [(3x-4)+(2x+5)]\\
+&\quad \times [(3x-4)-(2x+5)]\\
+&= (5x + 1)(3x - 4 - 2x - 5)\\
+&= (5x + 1)(x - 9)
+\end{align*}
+\item نستخرج $5$ عاملاً مشتركاً: $5x^2 + 10 = 5(x^2 + 2)$ (والعبارة $x^2 + 2$ لا تتحلّل في $\R$).
+\item نستخرج العامل المشترك $(4x + 3)$:
+\begin{align*}
+&(4x + 3)(x - 2) - (4x + 3)(7x - 1)\\
+&= (4x + 3)[(x - 2) - (7x - 1)]\\
+&= (4x + 3)(x - 2 - 7x + 1)\\
+&= (4x + 3)(-6x - 1)
+\end{align*}
+(ويمكن كتابتها أيضاً: $-(4x + 3)(6x + 1)$).
+\end{enumerate}
+\fakh{عند فكّ $-(2x + 5)$ و $-(7x - 1)$ داخل العاكفتين، احذر من نسيان عكس إشارة الحدّ الثاني.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][عوامل مشتركة كسرية ومخفية]
+حلّل كلّ عبارة ممّا يلي:
+\begin{align*}
+A &= 2x\left(\frac{2}{7} - x\right) + \left(\frac{2}{7} - x\right)\left(\frac{5x - 4}{3}\right)\\
+B &= 1{,}2x(3{,}4+x) - (x-6{,}5)(3{,}4+x)\\
+  &\quad + (3{,}4+x)\\
+C &= \frac{25}{3}x^2 - \frac{5}{3}x\\
+D &= (x + 5)^2 - (x + 2)^2 + (2x + 7)
+\end{align*}
+\begin{solution}
+\khatwa{تحليل $A$}
+نستخرج العامل المشترك $\left(\dfrac{2}{7} - x\right)$ ثمّ نوحّد المقامات داخل العاكفة:
+\begin{align*}
+A &= \left(\frac{2}{7} - x\right)\left(2x + \frac{5x - 4}{3}\right)\\
+  &= \left(\frac{2}{7} - x\right)\left(\frac{6x + 5x - 4}{3}\right)\\
+  &= \left(\frac{2}{7} - x\right)\left(\frac{11x - 4}{3}\right)
+\end{align*}
+\khatwa{تحليل $B$}
+نلاحظ أنّ الحدّ الأخير هو $+1\times(3{,}4 + x)$:
+\begin{align*}
+B &= (3{,}4 + x)[1{,}2x - (x - 6{,}5) + 1]\\
+  &= (3{,}4 + x)(1{,}2x - x + 6{,}5 + 1)\\
+  &= (3{,}4 + x)(0{,}2x + 7{,}5)
+\end{align*}
+\fakh{لا تنسَ المعامل $+1$ عند استخراج القوس $(3{,}4+x)$ كاملاً كعامل مشترك!}
+\khatwa{تحليل $C$}
+نستخرج العامل المشترك $\dfrac{5}{3}x$:
+\[
+C = \frac{5}{3}x(5x) - \frac{5}{3}x(1) = \frac{5}{3}x(5x - 1)
+\]
+\khatwa{تحليل $D$}
+\limadha{بتحليل فرق المربّعين $(x+5)^2 - (x+2)^2$ أوّلاً، يظهر العامل المشترك المخفي $(2x+7)$!}
+\begin{align*}
+&(x + 5)^2 - (x + 2)^2\\
+&= [(x + 5) - (x + 2)][(x + 5) + (x + 2)]\\
+                      &= 3(2x + 7)
+\end{align*}
+ومنه:
+\begin{align*}
+D &= 3(2x + 7) + (2x + 7)\\
+  &= (2x + 7)(3 + 1) = 4(2x + 7)
+\end{align*}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تحليل ونشر ومقارنة عبارتين]
+\begin{questions}
+\item حلّل كلّ عبارة ممّا يلي:
+\begin{gather*}
+E = (2 - x)^2 - 4x^2\\
+F = (2x + 3)^2 - (x + 1)^2
+\end{gather*}
+\item انشر كلاً من العبارتين $E$ و $F$ وبسّطهما، ثمّ احسب كلاً من $E + F$ و $E - F$.
+\end{questions}
+\begin{solution}
+\khatwa{1. تحليل $E$ و $F$ باستعمال فرق مربّعين}
+\begin{itemize}
+\item $E = [(2 - x) + 2x][(2 - x) - 2x]$؛ أي $(x + 2)(2 - 3x)$.
+\item $F = [(2x + 3) + (x + 1)][(2x + 3) - (x + 1)]$؛ أي $(3x + 4)(x + 2)$.
+\end{itemize}
+\khatwa{2. نشر $E$ و $F$ وحساب $E + F$ و $E - F$}
+\begin{itemize}
+\item $E = (4 - 4x + x^2) - 4x^2$؛ أي $-3x^2 - 4x + 4$.
+\item $F = (4x^2 + 12x + 9) - (x^2 + 2x + 1)$؛ أي $3x^2 + 10x + 8$.
+\item $E + F = (-3x^2 - 4x + 4) + (3x^2 + 10x + 8)$؛ أي $6x + 12$.
+\item $E - F = (-3x^2 - 4x + 4) - (3x^2 + 10x + 8)$؛ أي $-6x^2 - 14x - 4$.
+\end{itemize}
+\tariqaukhra{بجمع التحليلين:
+\begin{align*}
+E + F &= (x + 2)(2 - 3x) + (3x + 4)(x + 2)\\
+      &= (x + 2)(2 - 3x + 3x + 4)\\
+      &= 6(x + 2) = 6x + 12
+\end{align*}}
+\tahaqquq{$(x + 2)(2 - 3x) = 2x - 3x^2 + 4 - 6x$؛ أي $-3x^2 - 4x + 4$ (مطابق للنشر!).}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الحساب الحرفي في المثلث القائم]
+$EFG$ مثلث قائم في $F$، و $x$ عدد موجب، ووحدة الطول هي السنتيمتر.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.88,line cap=round,line join=round]
+  \coordinate (E) at (0,0.16);
+  \coordinate (F) at (2.4,2.2);
+  \coordinate (G) at (3.76,0.6);
+  \fill[ramiGold!32] (E)--(F)--(G)--cycle;
+  \draw[ramiNavy,thick] (E)--(F)--(G)--cycle;
+  \rRight{E}{F}{G}
+  \fill (E) circle (1.6pt) (F) circle (1.6pt) (G) circle (1.6pt);
+  \node[below left,font=\footnotesize\bfseries] at (E) {$E$};
+  \node[above,font=\footnotesize\bfseries] at (F) {$F$};
+  \node[right,font=\footnotesize\bfseries] at (G) {$G$};
+  \node[above left,font=\scriptsize\bfseries,ramiNavy] at (1.15,1.25) {$x+4$};
+  \node[above right,font=\scriptsize\bfseries,ramiNavy] at (3.1,1.45) {$4x$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{questions}
+\item تحقّق من أنّ مساحة المثلث $EFG$ تساوي $2x^2 + 8x$، واحسب هذه المساحة من أجل $x = 1$.
+\item عبّر عن $EG^2$ بدلالة $x$، واكتب العبارة على شكل نشر مبسّط.
+\item احسب الطول $EG$ من أجل $x = 2$.
+\end{questions}
+\begin{solution}
+\khatwa{1. التحقّق من مساحة المثلث $EFG$ وحسابها عند $x = 1$}
+بما أنّ المثلث $EFG$ قائم في $F$، فإنّ مساحته تساوي نصف جداء طولي ضلعي الزاوية القائمة:
+\begin{align*}
+S_{EFG} &= \frac{EF \times FG}{2} = \frac{(x + 4)(4x)}{2}\\
+        &= 2x(x + 4) = 2x^2 + 8x
+\end{align*}
+من أجل $x = 1$:
+\[
+S_{EFG} = 2(1)^2 + 8(1) = 2 + 8 = 10\text{ cm}^2
+\]
+\khatwa{2. التعبير عن $EG^2$ بدلالة $x$}
+في المثلث $EFG$ القائم في $F$، حسب خاصية فيثاغورس:
+\begin{align*}
+EG^2 &= (x + 4)^2 + (4x)^2\\
+     &= x^2 + 8x + 16 + 16x^2\\
+     &= 17x^2 + 8x + 16
+\end{align*}
+\khatwa{3. حساب الطول $EG$ من أجل $x = 2$}
+بتعويض $x = 2$:
+\begin{align*}
+EG^2 &= 17(2)^2 + 8(2) + 16\\
+     &= 68 + 16 + 16 = 100
+\end{align*}
+بما أنّ $EG > 0$: $EG = \sqrt{100} = 10\text{ cm}$.
+\tahaqquq{عند $x = 2$: $EF = 2+4 = 6\text{ cm}$ و $FG = 4\times 2 = 8\text{ cm}$، وفعلاً $\sqrt{6^2 + 8^2} = \sqrt{36+64} = 10\text{ cm}$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][النشر والتحليل واختيار العبارة الأنسب]
+إليك العبارة الجبرية $M$ حيث:
+\[
+M = (1 - 2x)^2 - 9 + (4 - 2x)(5x + 3)
+\]
+\begin{questions}
+\item انشر العبارة $M$.
+\item حلّل $(1 - 2x)^2 - 9$، ثمّ استنتج تحليلاً للعبارة $M$.
+\item استعمل العبارة المناسبة لحساب قيمة $M$ من أجل: $x = 2$ \quad؛\quad $x = 0$ \quad؛\quad $x = -\dfrac{1}{3}$.
+\end{questions}
+\begin{solution}
+\khatwa{1. نشر وتبسيط العبارة $M$}
+\begin{align*}
+M &= (1 - 4x + 4x^2) - 9\\
+  &\quad + 20x + 12 - 10x^2 - 6x\\
+  &= -6x^2 + 10x + 4
+\end{align*}
+\khatwa{2. تحليل $(1 - 2x)^2 - 9$ واستنتاج تحليل $M$}
+\begin{align*}
+(1 - 2x)^2 - 9 &= (1 - 2x)^2 - 3^2\\
+               &= (1 - 2x + 3)(1 - 2x - 3)\\
+               &= (4 - 2x)(-2x - 2)
+\end{align*}
+بالتعويض في $M$ واستخراج العامل المشترك $(4 - 2x)$:
+\begin{align*}
+M &= (4 - 2x)(-2x - 2) + (4 - 2x)(5x + 3)\\
+  &= (4 - 2x)[(-2x - 2) + (5x + 3)]\\
+  &= (4 - 2x)(3x + 1)
+\end{align*}
+(ويمكن إخراج $2$ من العامل الأول: $M = 2(2 - x)(3x + 1)$).
+\khatwa{3. حساب قيمة $M$ باختيار العبارة الأنسب}
+\limadha{نختار الشكل المحلّل عند القيم التي تُعدِم أحد العاملين ($x=2$ و $x=-\frac{1}{3}$)، والشكل المنشور عند $x=0$!}
+\begin{itemize}
+\item من أجل $x = 2$ (بالشكل المحلّل): $M = (4 - 2\times 2)(3\times 2 + 1) = 0 \times 7 = 0$.
+\item من أجل $x = 0$ (بالشكل المنشور): $M = -6(0)^2 + 10(0) + 4 = 4$.
+\item من أجل $x = -\dfrac{1}{3}$ (بالشكل المحلّل): $M = \left(4 + \dfrac{2}{3}\right)(-1 + 1)$؛ ومنه $M = \dfrac{14}{3} \times 0 = 0$.
+\end{itemize}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][توظيف النشر في الحساب الذهني]
+لتكن العبارة $T$ حيث: $T = (x + 1)(x + 9) - (x + 3)^2$.
+\begin{questions}
+\item انشر وبسّط العبارة $T$.
+\item استعمل نتيجة السؤال (1) لحساب كلّ ممّا يلي ذهنياً:
+\[
+101 \times 109 - 103^2 \qquad\text{؛}\qquad 1{,}5 \times 9{,}5 - (3{,}5)^2
+\]
+\end{questions}
+\begin{solution}
+\khatwa{1. نشر وتبسيط $T$}
+\begin{align*}
+T &= (x^2 + 9x + x + 9) - (x^2 + 6x + 9)\\
+  &= x^2 + 10x + 9 - x^2 - 6x - 9 = 4x
+\end{align*}
+\fakh{ضع $(x+3)^2 = x^2 + 6x + 9$ بين قوسين قبل التوزيع لأنّ الإشارة السالبة قبله تُغيّر إشارات الحدود الثلاثة كلّها.}
+\khatwa{2. الحساب الذهني باستعمال $T = 4x$}
+\begin{itemize}
+\item لحساب $101 \times 109 - 103^2$: نلاحظ أنّها توافق قيمة $T$ من أجل $x = 100$ (لأنّ $100+1=101$، $100+9=109$، $100+3=103$)، ومنه:
+\[
+101 \times 109 - 103^2 = 4 \times 100 = 400
+\]
+\item لحساب $1{,}5 \times 9{,}5 - (3{,}5)^2$: نضع $x = 0{,}5$ (لأنّ $0{,}5+1=1{,}5$، $0{,}5+9=9{,}5$، $0{,}5+3=3{,}5$)، ومنه:
+\[
+1{,}5 \times 9{,}5 - (3{,}5)^2 = 4 \times 0{,}5 = 2
+\]
+\end{itemize}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][فرق مربّعين والتحليل]
+\begin{questions}
+\item تحقّق بالنشر من أنّ: $(2x + 7)(2x - 7) = 4x^2 - 49$.
+\item لتكن العبارة $A$: $A = 4x^2 - 49 + (2x + 7)(x - 2)$.\par
+حلّل العبارة $A$ إلى جداء عاملين من الدرجة الأولى.
+\end{questions}
+\begin{solution}
+\khatwa{1. التحقّق بالنشر}
+\[
+(2x + 7)(2x - 7) = (2x)^2 - 7^2 = 4x^2 - 49
+\]
+\khatwa{2. تحليل العبارة $A$}
+نعوّض $4x^2 - 49$ بنتيجة السؤال (1) ليظهر العامل المشترك $(2x + 7)$:
+\begin{align*}
+A &= (2x + 7)(2x - 7) + (2x + 7)(x - 2)\\
+  &= (2x + 7)[(2x - 7) + (x - 2)]\\
+  &= (2x + 7)(3x - 9)
+\end{align*}
+(أو $3(2x + 7)(x - 3)$).
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تجميع الحدود وكشف العامل المخفي]
+لتكن العبارة $F$ حيث:
+\[
+F = (2x - 5)^2 - (1 - x)(2x - 3) - 4
+\]
+\begin{questions}
+\item بيّن أنّ: $F = 6x^2 - 25x + 24$، واحسب $F$ من أجل $x = 2\sqrt{3}$.
+\item حلّل العبارة $F$ إلى جداء عاملين من الدرجة الأولى.
+\end{questions}
+\begin{solution}
+\khatwa{1. إثبات الصيغة المنشورة وحساب $F$ عند $x = 2\sqrt{3}$}
+\begin{align*}
+F &= (4x^2 - 20x + 25) - (5x - 3 - 2x^2) - 4\\
+  &= 4x^2 - 20x + 25 + 2x^2 - 5x + 3 - 4\\
+  &= 6x^2 - 25x + 24
+\end{align*}
+من أجل $x = 2\sqrt{3}$:
+\begin{align*}
+F &= 6(2\sqrt{3})^2 - 25(2\sqrt{3}) + 24\\
+  &= 72 - 50\sqrt{3} + 24 = 96 - 50\sqrt{3}
+\end{align*}
+\khatwa{2. تحليل العبارة $F$}
+\begin{masyada}[أين يختبئ العامل المشترك في $F$؟]
+العبارة المنشورة $6x^2 - 25x + 24$ يصعب تحليلها مباشرةً في الرابعة متوسط؛ السرّ هو إعادة ترتيب حدود $F$ الأصلية وتجميع $(2x - 5)^2 - 4$ معاً!
+\end{masyada}
+نُجمّع الحدّين $(2x - 5)^2 - 4 = (2x - 5)^2 - 2^2$:
+\begin{align*}
+(2x - 5)^2 - 2^2 &= [(2x - 5) - 2][(2x - 5) + 2]\\
+                 &= (2x - 7)(2x - 3)
+\end{align*}
+ومنه يظهر العامل المشترك $(2x - 3)$:
+\begin{align*}
+F &= (2x - 7)(2x - 3) - (1 - x)(2x - 3)\\
+  &= (2x - 3)[(2x - 7) - (1 - x)]\\
+  &= (2x - 3)(3x - 8)
+\end{align*}
+\tahaqquq{$(2x - 3)(3x - 8) = 6x^2 - 16x - 9x + 24$؛ أي $6x^2 - 25x + 24$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][النشر والتحليل (BEM 2007)]
+لتكن العبارة الجبرية $E$ حيث:
+\[
+E = 10^2 - (x - 2)^2 - (x + 8)
+\]
+\begin{questions}
+\item انشر ثمّ بسّط $E$.
+\item حلّل العبارة $10^2 - (x - 2)^2$، ثمّ استنتج تحليل العبارة الجبرية $E$.
+\end{questions}
+\begin{solution}
+\khatwa{1. نشر وتبسيط $E$}
+\begin{align*}
+E &= 100 - (x^2 - 4x + 4) - x - 8\\
+  &= 100 - x^2 + 4x - 4 - x - 8\\
+  &= -x^2 + 3x + 88
+\end{align*}
+\khatwa{2. التحليل}
+\begin{align*}
+10^2 - (x - 2)^2 &= [10 - (x - 2)][10 + (x - 2)]\\
+                 &= (12 - x)(x + 8)\\
+E &= (12 - x)(x + 8) - (x + 8)\\
+  &= (x + 8)[(12 - x) - 1]\\
+  &= (x + 8)(11 - x)
+\end{align*}
+\tahaqquq{$(x + 8)(11 - x) = 11x - x^2 + 88 - 8x$؛ أي $-x^2 + 3x + 88$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الجذور والمتطابقات الشهيرة (BEM 2008)]
+$A$ عدد حيث: $A = (2 - \sqrt{3})^2$.
+\begin{questions}
+\item انشر، ثمّ بسّط $A$.
+\item لتكن العبارة الجبرية $E$ حيث: $E = x^2 - (7 - 4\sqrt{3})$.
+\begin{itemize}
+\item احسب القيمة المضبوطة للعبارة $E$ من أجل $x = \sqrt{7}$.
+\item حلّل $E$ إلى جداء عاملين من الدرجة الأولى.
+\end{itemize}
+\end{questions}
+\begin{solution}
+\khatwa{1. نشر وتبسيط $A$}
+\begin{align*}
+A &= 2^2 + (\sqrt{3})^2 - 2(2)(\sqrt{3})\\
+  &= 4 + 3 - 4\sqrt{3} = 7 - 4\sqrt{3}
+\end{align*}
+\khatwa{2. حساب $E$ عند $x = \sqrt{7}$ وتحليل $E$}
+\begin{itemize}
+\item من أجل $x = \sqrt{7}$:
+\begin{align*}
+E &= (\sqrt{7})^2 - (7 - 4\sqrt{3})\\
+  &= 7 - 7 + 4\sqrt{3} = 4\sqrt{3}
+\end{align*}
+\item نستغلّ نتيجة (1) حيث $7 - 4\sqrt{3} = (2 - \sqrt{3})^2$:
+\begin{align*}
+E &= x^2 - (2 - \sqrt{3})^2\\
+  &= [x - (2 - \sqrt{3})][x + (2 - \sqrt{3})]\\
+  &= (x - 2 + \sqrt{3})(x + 2 - \sqrt{3})
+\end{align*}
+\end{itemize}
+\limadha{لولا السؤال (1) لما انتبه التلميذ بسرعة إلى أنّ $7 - 4\sqrt{3}$ هو مربّع تام للعدد $(2 - \sqrt{3})$؛ في مواضيع \textenglish{BEM}، السؤال الثاني يستعمل غالباً نتيجة السؤال الأول!}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][النشر والتحليل (BEM 2009)]
+لتكن العبارة $E$ حيث: $E = 2x - 10 - (x - 5)^2$.
+\begin{questions}
+\item انشر، ثمّ بسّط العبارة $E$.
+\item حلّل العبارة $E$.
+\end{questions}
+\begin{solution}
+\khatwa{1. النشر والتبسيط}
+\begin{align*}
+E &= 2x - 10 - (x^2 - 10x + 25)\\
+  &= 2x - 10 - x^2 + 10x - 25\\
+  &= -x^2 + 12x - 35
+\end{align*}
+\khatwa{2. التحليل}
+نلاحظ أنّ $2x - 10 = 2(x - 5)$:
+\begin{align*}
+E &= 2(x - 5) - (x - 5)^2\\
+  &= (x - 5)[2 - (x - 5)] = (x - 5)(7 - x)
+\end{align*}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][التحقّق بالنشر والتحليل (BEM 2011)]
+\begin{questions}
+\item تحقّق بالنشر أنّ $(2x - 1)(x - 3) = 2x^2 - 7x + 3$.
+\item لتكن $A = 2x^2 - 7x + 3 + (2x - 1)(3x + 2)$.
+\begin{itemize}
+\item حلّل $A$ إلى جداء عاملين من الدرجة الأولى.
+\end{itemize}
+\end{questions}
+\begin{solution}
+\khatwa{1. التحقّق بالنشر}
+\[
+(2x - 1)(x - 3) = 2x^2 - 6x - x + 3 = 2x^2 - 7x + 3
+\]
+\khatwa{2. تحليل $A$}
+\begin{align*}
+A &= (2x - 1)(x - 3) + (2x - 1)(3x + 2)\\
+  &= (2x - 1)[(x - 3) + (3x + 2)]\\
+  &= (2x - 1)(4x - 1)
+\end{align*}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][النشر والتحليل (BEM 2012)]
+لتكن العبارة $E$ حيث:
+\[
+E = (4x - 1)^2 - (3x + 2)(4x - 1)
+\]
+\begin{questions}
+\item انشر وبسّط العبارة $E$.
+\item حلّل العبارة $E$ إلى جداء عاملين.
+\end{questions}
+\begin{solution}
+\khatwa{1. النشر والتبسيط}
+\begin{align*}
+E &= (16x^2 - 8x + 1) - (12x^2 - 3x + 8x - 2)\\
+  &= 16x^2 - 8x + 1 - 12x^2 - 5x + 2\\
+  &= 4x^2 - 13x + 3
+\end{align*}
+\khatwa{2. التحليل}
+نستخرج العامل المشترك $(4x - 1)$:
+\begin{align*}
+E &= (4x - 1)[(4x - 1) - (3x + 2)]\\
+  &= (4x - 1)(4x - 1 - 3x - 2)\\
+  &= (4x - 1)(x - 3)
+\end{align*}
+\tahaqquq{$(4x - 1)(x - 3) = 4x^2 - 12x - x + 3$؛ أي $4x^2 - 13x + 3$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][فرق مربّعين (BEM 2014)]
+لتكن العبارة $E$ حيث: $E = (2x + 5)^2 - 36$.
+\begin{questions}
+\item تحقّق بالنّشر أنّ: $E = 4x^2 + 20x - 11$.
+\item حلّل العبارة $E$ إلى جداء عاملين.
+\end{questions}
+\begin{solution}
+\khatwa{1. التحقّق بالنشر}
+\[
+E = (4x^2 + 20x + 25) - 36 = 4x^2 + 20x - 11
+\]
+\khatwa{2. التحليل}
+\begin{align*}
+E &= (2x + 5)^2 - 6^2\\
+  &= (2x + 5 - 6)(2x + 5 + 6)\\
+  &= (2x - 1)(2x + 11)
+\end{align*}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][فرق مربّعين والحساب بالجذور (BEM 2015)]
+تُعطى العبارة: $F = (2x - 3)^2 - 16$.
+\begin{questions}
+\item تحقّق بالنّشر أنّ: $F = 4x^2 - 12x - 7$.
+\item حلّل العبارة $F$ إلى جداء عاملين من الدرجة الأولى.
+\item احسب $F$ من أجل $x = 1 + \sqrt{2}$ واكتب النتيجة على الشكل $a + b\sqrt{2}$ حيث $a$ و $b$ عددان نسبيان.
+\end{questions}
+\begin{solution}
+\khatwa{1. التحقّق بالنشر}
+\[
+F = (4x^2 - 12x + 9) - 16 = 4x^2 - 12x - 7
+\]
+\khatwa{2. التحليل}
+\begin{align*}
+F &= (2x - 3)^2 - 4^2\\
+  &= (2x - 3 - 4)(2x - 3 + 4)\\
+  &= (2x - 7)(2x + 1)
+\end{align*}
+\khatwa{3. حساب $F$ من أجل $x = 1 + \sqrt{2}$}
+نعوّض في العبارة الأصلية $F = (2x - 3)^2 - 16$ لأنّها الأسرع:
+\begin{align*}
+F &= [2(1 + \sqrt{2}) - 3]^2 - 16\\
+  &= (2\sqrt{2} - 1)^2 - 16\\
+  &= (8 - 4\sqrt{2} + 1) - 16 = -7 - 4\sqrt{2}
+\end{align*}
+(حيث $a = -7$ و $b = -4$).
+\tariqaukhra{بالتعويض في الشكل المنشور:
+\begin{align*}
+F &= 4(1+\sqrt{2})^2 - 12(1+\sqrt{2}) - 7\\
+  &= 4(3+2\sqrt{2}) - 12 - 12\sqrt{2} - 7\\
+  &= 12 + 8\sqrt{2} - 19 - 12\sqrt{2} = -7 - 4\sqrt{2}
+\end{align*}}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][التحقّق والتحليل بعبارة مساعدة (BEM 2016)]
+\begin{questions}
+\item تحقّق من صحّة المساواة التالية:
+\[
+5(2x + 1)(2x - 1) = 20x^2 - 5
+\]
+\item حلّل $A$ حيث $A = (2x + 1)(3x - 7) - (20x^2 - 5)$.
+\end{questions}
+\begin{solution}
+\khatwa{1. التحقّق من المساواة}
+\begin{align*}
+5(2x + 1)(2x - 1) &= 5[(2x)^2 - 1^2]\\
+                  &= 5(4x^2 - 1) = 20x^2 - 5
+\end{align*}
+\khatwa{2. تحليل العبارة $A = (2x + 1)(3x - 7) - (20x^2 - 5)$}
+نعوّض $20x^2 - 5$ بنتيجة السؤال (1) ثمّ نستخرج العامل المشترك $(2x + 1)$:
+\begin{align*}
+A &= (2x + 1)(3x - 7) - 5(2x + 1)(2x - 1)\\
+  &= (2x + 1)[(3x - 7) - 5(2x - 1)]\\
+  &= (2x + 1)(3x - 7 - 10x + 5)\\
+  &= (2x + 1)(-7x - 2)
+\end{align*}
+(أو $-(2x + 1)(7x + 2)$).
+\fakh{عند توزيع $-5$ على $(2x - 1)$، انتبه إلى أنّ $(-5)\times(-1) = +5$ وليس $-5$!}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][النشر والتحليل (BEM 2017)]
+لتكن العبارة $P$ حيث: $P = (1 - 3x)(3x + 3) - 2(3x + 3)$.
+\begin{questions}
+\item انشر وبسّط العبارة $P$.
+\item حلّل العبارة $P$ إلى جداء عاملين من الدرجة الأولى.
+\end{questions}
+\begin{solution}
+\khatwa{1. النشر والتبسيط}
+\begin{align*}
+P &= (3x + 3 - 9x^2 - 9x) - (6x + 6)\\
+  &= -9x^2 - 6x + 3 - 6x - 6\\
+  &= -9x^2 - 12x - 3
+\end{align*}
+\khatwa{2. التحليل}
+\[
+P = (3x + 3)[(1 - 3x) - 2] = (3x + 3)(-3x - 1)
+\]
+(ويمكن إخراج $3$ والسالب: $P = -3(x + 1)(3x + 1)$).
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][النشر واستنتاج التحليل (BEM 2018)]
+\begin{questions}
+\item تحقّق أنّ: $(3x + 1)(x - 4) = 3x^2 - 11x - 4$.
+\item حلّل إلى جداء عاملين العبارة: $E = 3x^2 - 11x - 4 + (3x + 1)^2$.
+\end{questions}
+\begin{solution}
+\khatwa{1. التحقّق بالنشر}
+\begin{align*}
+(3x + 1)(x - 4) &= 3x^2 - 12x + x - 4\\
+                &= 3x^2 - 11x - 4
+\end{align*}
+\khatwa{2. تحليل العبارة $E$}
+\begin{align*}
+E &= (3x + 1)(x - 4) + (3x + 1)^2\\
+  &= (3x + 1)[(x - 4) + (3x + 1)]\\
+  &= (3x + 1)(4x - 3)
+\end{align*}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][النشر والتحليل (BEM 2019)]
+لتكن العبارة $E$ حيث: $E = (x + 1)^2 - (x + 1)(2x - 3)$.
+\begin{questions}
+\item انشر ثمّ بسّط العبارة $E$.
+\item حلّل العبارة $E$ إلى جداء عاملين من الدرجة الأولى.
+\end{questions}
+\begin{solution}
+\khatwa{1. النشر والتبسيط}
+\begin{align*}
+E &= (x^2 + 2x + 1) - (2x^2 - 3x + 2x - 3)\\
+  &= x^2 + 2x + 1 - 2x^2 + x + 3\\
+  &= -x^2 + 3x + 4
+\end{align*}
+\khatwa{2. التحليل}
+\begin{align*}
+E &= (x + 1)[(x + 1) - (2x - 3)]\\
+  &= (x + 1)(x + 1 - 2x + 3) = (x + 1)(4 - x)
+\end{align*}
+\end{solution}
+\end{exercice}
+
+\souspartie{ثانياً: الوضعيات الإدماجية}
+
+\begin{exercice}[][تغيير أبعاد قطعة أرض مربّعة]
+أرادت البلدية شقّ طريق على حساب قطعة أرض مربّعة الشكل يملكها أحمد، وقد اقترحت عليه تغيير أطوالها، حيث يتمّ اقتطاع $5$ أمتار من أحد الأضلاع، وتعويضها بـ $5$ أمتار في طول الضلع المجاور (كما هو مبيّن في الشكل أدناه).
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.88,line cap=round,line join=round]
+  \fill[ramiGreen!35] (0,0) rectangle (3.0,3.0);
+  \fill[ramiGold!14] (3.0,0.9) rectangle (4.0,3.0);
+  \draw[ramiNavy,thick] (0,0) rectangle (3.0,3.0);
+  \draw[ramiRed,dashed,line width=1.1pt] (0,0.9)--(4.0,0.9);
+  \draw[ramiRed,line width=1.1pt] (3.0,0.9) rectangle (4.0,3.0);
+  \draw[ramiBlue,<->,thick] (-0.35,0)--(-0.35,0.9) node[midway,left,font=\scriptsize\bfseries] {$5\text{ m}$};
+  \draw[ramiBlue,<->,thick] (3.0,3.3)--(4.0,3.3) node[midway,above,font=\scriptsize\bfseries] {$5\text{ m}$};
+  \draw[->,brown!80!black,thick] (0.9,-0.55) node[below,font=\scriptsize\bfseries] {\RL{الطريق الجديد}} -- (1.3,0.45);
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{itemize}
+\item هل سيقبل أحمد بهذا الاقتراح؟ ولماذا؟
+\end{itemize}
+\begin{solution}
+\limadha{للمقارنة بين المساحة القديمة والجديدة دون معرفة طول ضلع المربع، نرمز له بالحرف $x$ ($x > 5$) ونعبّر عن المساحتين بدلالة $x$!}
+نفرض أنّ طول ضلع قطعة الأرض المربّعة الأصلية هو $x$ (حيث $x > 5\text{ m}$):
+\begin{itemize}
+\item مساحة الأرض الأصلية: $S_1 = x^2$.
+\item بعد اقتطاع $5\text{ m}$ وإضافة $5\text{ m}$، يصبح الطول $x + 5$ والعرض $x - 5$، فتكون المساحة الجديدة:
+\[
+S_2 = (x + 5)(x - 5) = x^2 - 25
+\]
+\end{itemize}
+نحسب الفرق $S_2 - S_1$:
+\begin{align*}
+S_2 - S_1 &= (x^2 - 25) - x^2\\
+          &= -25 < 0 \implies S_2 < S_1
+\end{align*}
+\textbf{الإجابة:} \colorbox{bxsol!15}{\textbf{لن يقبل أحمد بهذا الاقتراح}}؛ لأنّه سيخسر دائماً $25\text{ m}^2$ من مساحة أرضه مهما كان طول ضلعها $x > 5$.
+\tahaqquq{لو كان $x = 20\text{ m}$: المساحة الأصلية $20^2 = 400\text{ m}^2$، والمساحة الجديدة $25 \times 15 = 375\text{ m}^2$ (خسارة $25\text{ m}^2$).}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تهيئة شريط منتظم حول حوض مربّع]
+الشكل الملوّن بالأزرق هو حوض شكله مربّع، طول ضلعه $10\text{ m}$. نريد تهيئة شريط منتظم حول هذا الحوض يُخصّص للراجلين عرضه $x$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.88,line cap=round,line join=round]
+  \fill[ramiGray!15] (0,0) rectangle (3.4,3.4);
+  \fill[ramiBlue!45!cyan!45] (0.6,0.6) rectangle (2.8,2.8);
+  \draw[ramiNavy,thick] (0,0) rectangle (3.4,3.4);
+  \draw[ramiNavy,thick] (0.6,0.6) rectangle (2.8,2.8);
+  \draw[ramiGray,densely dotted,thick] (0.6,0)--(0.6,3.4) (2.8,0)--(2.8,3.4) (0,0.6)--(3.4,0.6) (0,2.8)--(3.4,2.8);
+  \draw[ramiRed,<->,thick] (2.8,3.68)--(3.4,3.68) node[midway,above,font=\scriptsize\bfseries] {$x$};
+  \draw[ramiRed,<->,thick] (0.6,-0.3)--(2.8,-0.3) node[midway,below,font=\scriptsize\bfseries] {$10\text{ m}$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{itemize}
+\item ما هي قيمة $x$ حتّى تكون مساحة الشريط تساوي $44\text{ m}^2$؟
+\end{itemize}
+\textbf{مساعدة:} $x^2 + 10x - 11 = (x - 1)(x + 11)$.
+\begin{solution}
+\begin{masyada}[إضافة $x$ مرّة واحدة أم مرّتين؟]
+الشريط يحيط بالحوض من الجهتين اليمنى واليسرى (ومن الأعلى والأسفل)، لذلك فإنّ طول ضلع المربّع الكبير هو $10 + 2x$ وليس $10 + x$!
+\end{masyada}
+\khatwa{1. التعبير عن مساحة الشريط بدلالة $x$ ووضع المعادلة}
+طول ضلع المربّع الخارجي هو $10 + 2x$ (مع $x > 0$). نرمز لمساحة الشريط بالرمز $S$، وهي تساوي مساحة المربّع الكبير مطروحاً منها مساحة الحوض:
+\begin{align*}
+S &= (10 + 2x)^2 - 10^2\\
+  &= (100 + 40x + 4x^2) - 100 = 4x^2 + 40x
+\end{align*}
+نحلّ المعادلة $4x^2 + 40x = 44$:
+\[
+4x^2 + 40x - 44 = 0 \xrightarrow{\div 4} x^2 + 10x - 11 = 0
+\]
+\khatwa{2. الحلّ باستعمال المساعدة}
+\begin{gather*}
+(x - 1)(x + 11) = 0\\
+x - 1 = 0 \text{ أو } x + 11 = 0\\
+\implies x = 1 \text{ أو } x = -11
+\end{gather*}
+بما أنّ العرض $x$ طولٌ موجب تماماً ($x > 0$)، نرفض الحلّ السالب $-11$، ويبقى:
+\[
+x = 1\text{ m}
+\]
+\tahaqquq{عند $x = 1\text{ m}$: ضلع المربّع الخارجي $10 + 2(1) = 12\text{ m}$، ومساحة الشريط $12^2 - 10^2 = 144 - 100 = 44\text{ m}^2$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][مساحة سلّم ذي 5 درجات]
+سلّم يتكوّن من $5$ درجات لها نفس الارتفاع $20\text{ cm}$ ونفس العرض $40\text{ cm}$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.88,line cap=round,line join=round]
+  \foreach \i/\w in {0/4.5, 1/3.6, 2/2.7, 3/1.8, 4/0.9} {
+    \fill[ramiBlue!12] (0,0.45*\i) rectangle (\w,{0.45*(\i+1)});
+    \draw[ramiNavy,thick] (0,0.45*\i) rectangle (\w,{0.45*(\i+1)});
+  }
+  \draw[ramiRed,<->,thick] (0,2.45)--(0.9,2.45) node[midway,above,font=\scriptsize\bfseries] {$40\text{ cm}$};
+  \draw[ramiRed,<->,thick] (-0.25,1.8)--(-0.25,2.25) node[midway,left,font=\scriptsize\bfseries] {$20\text{ cm}$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{itemize}
+\item احسب مساحة الجزء الظاهر في الرسم باستعمال أقلّ عدد ممكن من العمليات.
+\end{itemize}
+\begin{solution}
+\limadha{لإيجاد المساحة بأقلّ عدد من العمليات، نتخيّل تركيب سلّمين متطابقين معاً (أحدهما مقلوب فوق الآخر) فنحصل على مستطيل واحد!}
+\begin{itemize}
+\item ارتفاع المستطيل الناتج عن سلّمين هو: $5 \times 20 = 100\text{ cm}$.
+\item عرض هذا المستطيل هو مجموع عرض الدرجة السفلى والعليا: $5\times 40 + 40 = 6 \times 40 = 240\text{ cm}$.
+\item مساحة السلّم الواحد هي نصف مساحة هذا المستطيل:
+\[
+S = \frac{240 \times 100}{2} = 12\,000\text{ cm}^2 = 1{,}2\text{ m}^2
+\]
+\end{itemize}
+\tariqaukhra{يتكوّن السلّم من $1+2+3+4+5 = 15$ مستطيلاً صغيراً أبعاد كلّ منها $40\text{ cm}\times 20\text{ cm}$ (مساحته $800\text{ cm}^2$)، ومنه $S = 15 \times 800 = 12\,000\text{ cm}^2$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تخطيط أرضية عمارات ومساحة خضراء]
+(وحدة الطول هي $\text{m}$).\par
+هيّأت البلدية قطعة أرض مستطيلة الشكل، طولها $8x$ وعرضها $(7x + 5)$، لإنشاء $4$ عمارات ومساحة خضراء.
+\begin{questions}
+\item أعطِ عبارة المساحة الخضراء $S$ بدلالة $x$ علماً أنّ بُعدي قاعدة العمارة هما $(x + 5)$ و $x$.
+\item ما هي العبارة المبسّطة للمساحة الخضراء؟
+\item أعطِ عبارة المساحة الخضراء على شكل جداء.
+\item احسب المساحة الخضراء إذا كان $x = 25$.
+\end{questions}
+\begin{solution}
+\khatwa{1. عبارة المساحة الخضراء $S$ بدلالة $x$}
+المساحة الكلية للأرض هي $8x(7x + 5)$، ومساحة قواعد العمارات الأربع هي $4x(x + 5)$، إذن:
+\[
+S = 8x(7x + 5) - 4x(x + 5)
+\]
+\khatwa{2. العبارة المبسّطة للمساحة الخضراء}
+\[
+S = 56x^2 + 40x - 4x^2 - 20x = 52x^2 + 20x
+\]
+\khatwa{3. عبارة المساحة الخضراء على شكل جداء (التحليل)}
+نستخرج العامل المشترك $4x$ من العبارة المبسّطة:
+\[
+S = 4x(13x + 5)
+\]
+\khatwa{4. حساب المساحة من أجل $x = 25$}
+باستعمال العبارة المحلّلة:
+\begin{align*}
+S &= 4(25)(13 \times 25 + 5)\\
+  &= 100 \times 330 = 33\,000\text{ m}^2
+\end{align*}
+\tahaqquq{بالشكل المنشور: $52(25)^2 + 20(25) = 32\,500 + 500$؛ أي $33\,000\text{ m}^2$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][قطعة أرض ياسر (فيثاغورس والمتطابقات)]
+لدى ياسر قطعة أرض مهيّأة لزرعها، الشكل المقابل يمثّل مخطّطاً لها (وحدة الطول هي $\text{m}$).
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.88,line cap=round,line join=round]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (3.2,0);
+  \coordinate (C) at (0,2.4);
+  \fill[ramiGreen!25] (A)--(B)--(C)--cycle;
+  \draw[ramiNavy,thick] (A)--(B)--(C)--cycle;
+  \rRight{C}{A}{B}
+  \fill (A) circle (1.6pt) (B) circle (1.6pt) (C) circle (1.6pt);
+  \node[below left,font=\footnotesize\bfseries] at (A) {$A$};
+  \node[right,font=\footnotesize\bfseries] at (B) {$B$};
+  \node[above left,font=\footnotesize\bfseries] at (C) {$C$};
+  \node[left,font=\scriptsize\bfseries,ramiNavy] at (0,1.2) {$x+1$};
+  \node[below,font=\scriptsize\bfseries,ramiNavy] at (1.6,0) {$x+2$};
+  \node[above right,font=\scriptsize\bfseries,ramiNavy] at (1.65,1.25) {$x+3$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{itemize}
+\item ساعد ياسر على إيجاد مساحة هذه الأرض.
+\end{itemize}
+\begin{solution}
+\begin{nasiha}[ربط الهندسة بالحساب الحرفي]
+عندما تُعطى أضلاع مثلث قائم بدلالة $x$، نُطبّق مبرهنة فيثاغورس أوّلاً لتكوين معادلة نجد منها قيمة $x$، ثمّ نعوّض لإيجاد الأطوال الحقيقية والمساحة!
+\end{nasiha}
+\khatwa{1. إيجاد قيمة $x$ باستعمال خاصية فيثاغورس}
+المثلث $ABC$ قائم في $A$، إذن حسب خاصية فيثاغورس:
+\begin{align*}
+AC^2 + AB^2 &= BC^2\\
+(x + 1)^2 + (x + 2)^2 &= (x + 3)^2
+\end{align*}
+ننشر الطرفين باستعمال المتطابقة الأولى:
+\[
+(x^2 + 2x + 1) + (x^2 + 4x + 4) = x^2 + 6x + 9
+\]
+\[
+2x^2 + 6x + 5 = x^2 + 6x + 9 \implies x^2 = 4
+\]
+بما أنّ الأطوال موجبة تماماً ($x > 0$)، نحتفظ بالحلّ الموجب: $x = \sqrt{4} = 2\text{ m}$.
+\khatwa{2. حساب الأطوال والمساحة}
+بتعويض $x = 2$: $AC = 2 + 1 = 3\text{ m}$ و $AB = 2 + 2 = 4\text{ m}$ (والوتر $BC = 5\text{ m}$).\par
+ومنه مساحة قطعة الأرض:
+\[
+S = \frac{AC \times AB}{2} = \frac{3 \times 4}{2} = 6\text{ m}^2
+\]
+\tahaqquq{$3^2 + 4^2 = 9 + 16 = 25 = 5^2$.}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

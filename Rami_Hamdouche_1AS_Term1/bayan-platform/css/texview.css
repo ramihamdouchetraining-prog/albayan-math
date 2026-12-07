@@ -1,0 +1,24 @@
+/* معاينة نصية لتمرين LaTeX (js/texview.js) */
+@counter-style bayan-harf { system: fixed; symbols: "أ" "ب" "ج" "د" "هـ" "و" "ز" "ح" "ط" "ي"; suffix: ""; fallback: decimal; }
+.tv { font-family: 'Amiri', 'Noto Naskh Arabic', serif; font-size: 16px; line-height: 1.85; color: #1d2733; text-align: start; }
+.tv ol, .tv ul { margin: .25em 0; padding-inline-start: 1.6em; }
+.tv ol.tv-q { list-style: none; counter-reset: q; }
+.tv ol.tv-q > li { counter-increment: q; position: relative; }
+.tv ol.tv-q > li::before { content: counter(q) ")"; position: absolute; inset-inline-start: -1.5em; font-weight: 700; color: #14365d; }
+.tv ol.tv-h, .tv ol.tv-q ol.tv-q { list-style: none; counter-reset: h; }
+.tv ol.tv-h > li, .tv ol.tv-q ol.tv-q > li { counter-increment: h; position: relative; }
+.tv ol.tv-h > li::before, .tv ol.tv-q ol.tv-q > li::before { content: counter(h, bayan-harf) ")"; position: absolute; inset-inline-start: -1.4em; }
+.tv .tv-fig { margin: .4em auto; padding: .6em; max-width: 280px; text-align: center; border: 1px dashed #9fb0c4; border-radius: 8px; color: #5b6b7d; font-size: 13px; background: #f6f8fb; }
+.tv .tv-tab { border-collapse: collapse; margin: .4em auto; font-size: 14px; }
+.tv .tv-tab td { border: 1px solid #9fb0c4; padding: 2px 8px; text-align: center; }
+.tv .tv-c { text-align: center; }
+.tv .tv-mini { display: inline-block; vertical-align: top; max-width: 100%; }
+.tv .tv-note { display: block; margin: .3em 0; padding: .3em .6em; border-inline-start: 3px solid #0e7c86; background: #eef7f7; font-size: 14px; }
+.tv .tv-pts { color: #b3261e; font-weight: 700; font-size: 13px; margin-inline-start: .4em; }
+.tv .katex-display { margin: .35em 0; overflow-x: auto; overflow-y: hidden; }
+.tv-sol { margin-top: .8em; padding-top: .6em; border-top: 2px solid #1e6b3a; }
+.tv-solh { color: #1e6b3a; display: block; margin-bottom: .3em; }
+[data-theme="dark"] .tv { color: #e3e9f0; }
+[data-theme="dark"] .tv .tv-fig { background: #1c2632; color: #9fb0c4; border-color: #44566b; }
+[data-theme="dark"] .tv .tv-note { background: #13302f; }
+[data-theme="dark"] .tv ol.tv-q > li::before { color: #8fb7e3; }

@@ -1,0 +1,665 @@
+% !TeX program = xelatex
+\documentclass[10pt, a4paper]{article}
+
+% لتفعيل التصحيح النموذجي المفصّل وسلّم التنقيط، أزل علامة التعليق من السطر التالي أو مرّر \def\BayanSol{} عند التجميع:
+%\def\BayanSol{}
+
+% ======================================================================
+% 1. الحزم الأساسية (تُحمَّل جميعها قبل polyglossia)
+% ======================================================================
+\usepackage[left=1.05cm, right=1.05cm, top=0.95cm, bottom=1.10cm, headheight=13pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta, decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\usepackage{eso-pic}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+
+% ======================================================================
+% 2. اللغة العربية والخط (وفق العقد التقني لـ XeLaTeX / TeX Live 2026)
+% ======================================================================
+\providecommand\UseMathForPositioningText{}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\setmainfont[Script=Arabic]{Amiri}
+\newfontfamily\arabicfont[Script=Arabic, Scale=1.05]{Amiri}
+\newfontfamily\arabicfontsf[Script=Arabic, Scale=1.01]{Amiri}
+\newfontfamily\arabicfonttt[Script=Arabic, Scale=0.96]{Amiri}
+
+% ======================================================================
+% 3. الهوية البصرية: «الزّخرفة الهندسيّة الأندلسيّة» (Andalusian Zellige System)
+%    — نجوم ثمانية مبنية رياضياً بـ TikZ، ثلاث بلاطات تكتمل بها النجمة —
+%    — تباين طباعي عالٍ مقروء تماماً بالأبيض والأسود —
+%    (جميع الألوان والأوامر المخصّصة تُستعمل حصراً خارج علامتي الاستخراج)
+% ======================================================================
+\definecolor{zelcobalt}{RGB}{16, 46, 82}      % أزرق قرميدي أندلسي عميق
+\definecolor{zelterracotta}{RGB}{148, 52, 34} % قرميدي غرناطي داكن
+\definecolor{zelemerald}{RGB}{20, 96, 74}     % زمردي أندلسي للحلول والروابط
+\definecolor{zelochre}{RGB}{164, 114, 24}     % مغرة ذهبية للنجوم الثمانية
+\definecolor{zelivory}{RGB}{251, 249, 243}    % عاجي جصّي خفيف (يطبع أبيض نقياً)
+\definecolor{zelink}{RGB}{22, 28, 36}         % حبر داكن للنصوص
+\definecolor{zelgray}{RGB}{148, 154, 162}     % خطوط هندسية مساعدة
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.9pt}
+\setlength{\columnsep}{0.66cm}
+\setlength{\columnseprule}{0.55pt}
+\def\columnseprulecolor{\color{zelcobalt!40}}
+
+\setlist[enumerate]{leftmargin=*, itemsep=1.7pt, topsep=1.8pt, parsep=0pt}
+\setlist[itemize]{leftmargin=*, itemsep=1.1pt, topsep=1.3pt, parsep=0pt}
+
+\AtBeginDocument{%
+    \setlength{\abovedisplayskip}{3pt}%
+    \setlength{\belowdisplayskip}{3pt}%
+    \setlength{\abovedisplayshortskip}{1.8pt}%
+    \setlength{\belowdisplayshortskip}{1.8pt}%
+}
+
+% ======================================================================
+% 4. مكوّن هندسي رياضي بـ TikZ: النّجمة الثّمانية الأندلسيّة التّراكميّة (ربع الحزب)
+%    #1 = عدد المراحل المكتملة (1 أو 2 أو 3) لتجسيد تقدّم التلميذ في القصة
+%    #2 = نصف القطر بـ cm
+% ======================================================================
+\newcommand{\AndalusStar}[2]{%
+    \LRE{%
+    \begin{tikzpicture}[x=#2 cm, y=#2 cm]
+        % بناء رياضي لربع الحزب: مربعان متقاطعان بزاوية 45 درجة مع مثمّن مركزي
+        \def\R{1.0}
+        \def\r{0.5412} % cos(45)/cos(22.5) * 0.707 = تقاطع دقيق لأضلاع المربعين
+        % البتلات الثمانية (مبنية بالزوايا 0, 45, ..., 315)
+        \foreach \k in {0,1,...,7} {
+            \pgfmathsetmacro{\ang}{\k*45}
+            \pgfmathsetmacro{\angL}{\ang - 22.5}
+            \pgfmathsetmacro{\angR}{\ang + 22.5}
+            % تحديد التعبئة حسب مرحلة الإنجاز (1: 3 بتلات، 2: 6 بتلات، 3: 8 بتلات + المركز)
+            \ifnum#1=1
+                \ifnum\k<3 \def\pfill{zelcobalt!75} \else \def\pfill{white} \fi
+            \fi
+            \ifnum#1=2
+                \ifnum\k<6 \def\pfill{zelcobalt!75} \else \def\pfill{white} \fi
+            \fi
+            \ifnum#1=3
+                \def\pfill{zelcobalt!85}
+            \fi
+            \fill[\pfill] (0,0) -- (\angL:\r) -- (\ang:\R) -- (\angR:\r) -- cycle;
+            \draw[zelcobalt, line width=0.55pt] (\angL:\r) -- (\ang:\R) -- (\angR:\r);
+        }
+        % المثمّن الداخلي والمركز
+        \ifnum#1=3
+            \fill[zelochre!85] (22.5:\r) \foreach \k in {1,...,7} { -- ({22.5+\k*45}:\r) } -- cycle;
+            \fill[white] (0,0) circle (0.24);
+            \fill[zelterracotta] (0,0) circle (0.12);
+        \else
+            \fill[zelivory] (22.5:\r) \foreach \k in {1,...,7} { -- ({22.5+\k*45}:\r) } -- cycle;
+            \draw[zelterracotta, line width=0.5pt] (0,0) circle (0.22);
+        \fi
+        \draw[zelcobalt, line width=0.55pt] (22.5:\r) \foreach \k in {1,...,7} { -- ({22.5+\k*45}:\r) } -- cycle;
+    \end{tikzpicture}%
+    }%
+}
+
+% خلفية الصفحة: إطار أندلسي مزدوج هادئ بنجوم ثمانية زاوية دقيقة (خلف المحتوى تماماً)
+\AddToShipoutPictureBG{%
+    \LRE{%
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw[zelcobalt!85, line width=0.95pt]
+            ([xshift=0.52cm, yshift=0.52cm]current page.south west)
+            rectangle
+            ([xshift=-0.52cm, yshift=-0.52cm]current page.north east);
+        \draw[zelcobalt!40, line width=0.4pt]
+            ([xshift=0.64cm, yshift=0.64cm]current page.south west)
+            rectangle
+            ([xshift=-0.64cm, yshift=-0.64cm]current page.north east);
+
+        % نجمة ثمانية صغيرة مبنية رياضياً عند كلّ زاوية من الزوايا الأربع
+        \foreach \c/\sx/\sy in {north west/1/-1, north east/-1/-1, south west/1/1, south east/-1/1} {
+            \begin{scope}[shift={([xshift=\sx*0.58cm, yshift=\sy*0.58cm]current page.\c)}]
+                \fill[white] (0,0) circle (0.20cm);
+                \draw[zelcobalt, line width=0.55pt, fill=zelivory]
+                    (-0.13cm,-0.13cm) rectangle (0.13cm,0.13cm);
+                \draw[zelcobalt, line width=0.55pt, fill=zelivory, rotate=45]
+                    (-0.13cm,-0.13cm) rectangle (0.13cm,0.13cm);
+                \fill[zelterracotta] (0,0) circle (0.045cm);
+            \end{scope}
+        }
+    \end{tikzpicture}%
+    }%
+}
+
+% التذييل
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{%
+    \footnotesize\textcolor{zelcobalt}{\textbf{منصّةُ البيان — اختبارُ الفصل الأوّل (3 ثانوي شعبة الرّياضيّات)}}%
+    \quad\textcolor{zelterracotta}{\textbf{\textbullet}}\quad%
+    \footnotesize\textcolor{zelcobalt}{\textbf{الصّفحة \thepage}}%
+}
+
+% ======================================================================
+% 5. نظام البلاطات الوظيفي (خارج علامتي الاستخراج حصراً)
+%    — يوضّح مرحلة الإنجاز، مستوى التدرّج، والرابط المعرفي مع البلاطات الأخرى —
+% ======================================================================
+% ترويسة بلاطة تمرين (داخل العمود أو بعرض الصفحة)
+% #1=رقم البلاطة (1/2/3)، #2=العنوان، #3=النقاط، #4=مستوى التدرج، #5=الرابط الوظيفي
+\newcommand{\TileBanner}[5]{%
+    \par\vspace{0.06cm}\noindent%
+    \begin{tcolorbox}[enhanced, colback=zelivory, colframe=zelcobalt, boxrule=0.85pt, arc=2pt,
+                      left=4.5pt, right=4.5pt, top=3pt, bottom=3pt,
+                      before=\par\noindent, after=\par\vspace{0.04cm}]
+        \begin{minipage}[c]{0.11\linewidth}
+            \centering\AndalusStar{#1}{0.34}
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.72\linewidth}
+            \colorbox{zelcobalt}{\textbf{\scriptsize\textcolor{white}{\;البلاطة 0#1 / 03\;}}}%
+            \;\;{\scriptsize\textcolor{zelterracotta}{\textbf{#4}}}\\[1.5pt]
+            {\normalsize\bfseries\textcolor{zelink}{#2}}
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.15\linewidth}
+            \raggedleft
+            \colorbox{zelterracotta}{\textbf{\scriptsize\textcolor{white}{\;#3 ن\;}}}
+        \end{minipage}
+        \par\vspace{2pt}{\color{zelgray!65}\rule{\linewidth}{0.4pt}}\par\vspace{1.5pt}
+        {\scriptsize\textcolor{zelemerald}{\textbf{\faIcon{link}\;\; الخيطُ الرّياضيّ:}} \textcolor{zelink}{#5}}
+    \end{tcolorbox}%
+}
+
+% ترويسة ونهاية التصحيح لكل بلاطة (تظهر فقط مع \BayanSol)
+\newcommand{\TileSolStart}[3]{%
+    \par\vspace{0.10cm}\noindent%
+    \begin{tcolorbox}[enhanced, colback=zelemerald!8, colframe=zelemerald, boxrule=0.85pt, arc=2pt,
+                      left=5pt, right=5pt, top=2.8pt, bottom=2.8pt,
+                      before=\par\noindent, after=\par\vspace{0.05cm}]
+        \colorbox{zelemerald}{\textbf{\scriptsize\textcolor{white}{\;\faIcon{check-double}\; تصحيحُ البلاطة 0#1\;}}}%
+        \;\;\textbf{\footnotesize\textcolor{zelemerald}{#2}}%
+        \hfill%
+        {\scriptsize\textbf{\textcolor{zelink}{(#3 ن)}}}%
+    \end{tcolorbox}%
+}
+\newcommand{\TileSolEnd}{%
+    \par\vspace{0.06cm}\noindent{\color{zelemerald!65}\rule{\linewidth}{0.7pt}}\par\vspace{0.10cm}%
+}
+
+% ======================================================================
+% بداية الوثيقة
+% ======================================================================
+\begin{document}
+
+% ----------------------------------------------------------------------
+% الترويسة الأندلسية الرئيسية (دون أي overlay يغطي النص + خريطة تقدّم البلاطات)
+% ----------------------------------------------------------------------
+\begin{tcolorbox}[enhanced, colback=white, colframe=zelcobalt, boxrule=1.1pt, arc=3pt,
+                  left=0pt, right=0pt, top=0pt, bottom=0pt, before=\noindent, after=\par\vspace{0.07cm}]
+    % الشريط العلوي (نص أبيض صريح على أزرق قرميدي داكن + نجمة ثمانية مكتملة بـ TikZ)
+    \begin{tcolorbox}[colback=zelcobalt, colframe=zelcobalt, boxrule=0pt, sharp corners,
+                      left=8pt, right=8pt, top=5pt, bottom=5pt, before=\noindent, after=\par]
+        \begin{minipage}[c]{0.12\linewidth}
+            \centering
+            \LRE{%
+            \begin{tikzpicture}[x=0.52cm, y=0.52cm]
+                \foreach \k in {0,...,7} {
+                    \pgfmathsetmacro{\a}{\k*45}
+                    \pgfmathsetmacro{\aL}{\a-22.5}
+                    \pgfmathsetmacro{\aR}{\a+22.5}
+                    \fill[white!20!zelcobalt] (0,0) -- (\aL:0.5412) -- (\a:1.0) -- (\aR:0.5412) -- cycle;
+                    \draw[white, line width=0.7pt] (\aL:0.5412) -- (\a:1.0) -- (\aR:0.5412);
+                }
+                \draw[zelochre!65!white, line width=0.65pt, fill=zelcobalt]
+                    (22.5:0.5412) \foreach \k in {1,...,7} { -- ({22.5+\k*45}:0.5412) } -- cycle;
+                \fill[white] (0,0) circle (0.18);
+            \end{tikzpicture}%
+            }
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.64\linewidth}
+            {\scriptsize\textcolor{zelochre!40!white}{\textbf{منصّةُ البيانِ التّعليميّة \;\textbullet\; اختبارُ الفصلِ الأوّلِ — بناءٌ تراكميّ في ثلاث بلاطات}}}\\[1.5pt]
+            {\LARGE\bfseries\textcolor{white}{اختبارُ الفصلِ الأوّلِ في مادّةِ الرّياضيّات}}\\[2pt]
+            {\footnotesize\textcolor{white}{\faIcon{graduation-cap}\; \textbf{المستوى:} السّنة الثّالثة ثانوي \;\textcolor{zelochre!45!white}{|}\; \textbf{الشّعبة:} الرّياضيّات \;\textcolor{zelochre!45!white}{|}\; \textbf{المدّة:} ساعتان}}
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.22\linewidth}
+            \raggedleft
+            \begin{tcolorbox}[colback=white, colframe=zelochre, boxrule=0.8pt, arc=2pt,
+                              left=4pt, right=4pt, top=2.5pt, bottom=2.5pt, before=\noindent, after=\par]
+                \centering\scriptsize\textcolor{zelcobalt}{%
+                    \textbf{التّنقيط: 20 / 20}\\
+                    البلاطة 01: $05$ ن\\
+                    البلاطة 02: $05$ ن\\
+                    البلاطة 03: $10$ ن%
+                }
+            \end{tcolorbox}
+        \end{minipage}
+    \end{tcolorbox}
+
+    % شريط بيانات التلميذ وخريطة التقدّم الوظيفية للبلاطات الثلاث
+    \begin{tcolorbox}[colback=zelivory, colframe=zelcobalt, boxrule=0pt, sharp corners,
+                      left=7pt, right=7pt, top=4pt, bottom=4pt, before=\noindent, after=\par]
+        \footnotesize
+        \textbf{\textcolor{zelcobalt}{الاسم واللّقب:}} \makebox[6.0cm]{\dotfill}
+        \quad\textbf{\textcolor{zelcobalt}{القسم:}} \makebox[2.2cm]{\dotfill}
+        \hfill
+        \colorbox{white}{\textbf{\textcolor{zelcobalt}{\;العلامة:\;\; \makebox[1.4cm]{\dotfill} / 20\;}}}\\[3pt]
+
+        % خريطة التقدّم بين البلاطات الثلاث (تربط ما يُستنتج بما يُستعمل لاحقاً)
+        \begin{LTR}
+        \begin{tikzpicture}[x=1cm, y=1cm]
+            \node[draw=zelcobalt, thick, fill=white, rounded corners=2pt, minimum width=5.3cm, minimum height=0.52cm, font=\scriptsize\bfseries, text=zelcobalt] (t1) at (15.4, 0)
+                {\RL{01 • إعادة بناء $\varphi$ وإصلاح البرهان ($05$ ن)}};
+            \node[draw=zelcobalt, thick, fill=white, rounded corners=2pt, minimum width=5.3cm, minimum height=0.52cm, font=\scriptsize\bfseries, text=zelcobalt] (t2) at (9.15, 0)
+                {\RL{02 • التّفاضليّة والوهم البصريّ ($05$ ن)}};
+            \node[draw=zelterracotta, very thick, fill=zelterracotta!8, rounded corners=2pt, minimum width=5.7cm, minimum height=0.52cm, font=\scriptsize\bfseries, text=zelterracotta] (t3) at (2.85, 0)
+                {\RL{03 • عائلة $(\mathcal{C}_m)$ والغلاف وإغلاق الدّائرة ($10$ ن)}};
+
+            \draw[->, very thick, zelemerald] (t1.west) -- (t2.east);
+            \draw[->, very thick, zelterracotta] (t2.west) -- (t3.east);
+        \end{tikzpicture}
+        \end{LTR}
+    \end{tcolorbox}
+\end{tcolorbox}
+
+% ======================================================================
+% الصفحة الأولى: البلاطة 01 (التمرين الأوّل) + البلاطة 02 (التمرين الثاني)
+% ======================================================================
+\begin{multicols}{2}
+
+% ----------------------------------------------------------------------
+% البلاطة 01 — التمرين الأوّل (05 نقاط — 5 أسئلة)
+% ----------------------------------------------------------------------
+\TileBanner{1}{إعادةُ بناءِ الدّالّة المولّدة $\varphi$ وفحصُ البرهان}{05}{أساسيّ $\longrightarrow$ تحليليّ}{تُبنى الدّالّة $\varphi$ من البيان، وتُستخلَص متباينتها وحلول $\varphi(t)=\frac{1}{4}$ لبناء الغلاف وإغلاق الدّائرة في البلاطة 03}
+
+%%EXO points=05 title="إعادة بناء الدالة المولدة وفحص البرهان" idea="إعادة بناء دالة أسية من قرائن بيانية صرفة ثم كشف خلل منطقي في برهان مبرهنة القيم المتوسطة وإصلاحه لتأسيس متباينة الغلاف"
+نعتبر دالّة عددية $\varphi$ معرّفة على $\mathbb{R}$ بالعبارة $\varphi(t) = (at + b)e^{ct}$، حيث $a$ و$b$ و$c$ أعداد حقيقية مع $a \neq 0$ و$c \neq 0$.
+
+يمثّل المنحنى $(\mathcal{C}_\varphi)$ أسفله التمثيل البياني للدالّة $\varphi$ في معلم متعامد، حيث يشمل المبدأ $O(0\,;0)$، ويقبل عند $O$ مماساً $(T_0)$ يمرّ بالنقطة $K(1\,;1)$، ويقبل مماساً أفقياً عند ذروته العظمى $S$ ذات الفاصلة $1$.
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=7.8cm, height=3.65cm,
+    axis lines=middle,
+    axis line style={->, thick, black},
+    xlabel={$t$}, ylabel={$y$},
+    xmin=-0.65, xmax=4.45, ymin=-0.45, ymax=1.22,
+    xtick={1,2,3,4},
+    ytick={0.5,1},
+    grid=both,
+    grid style={gray!30, thin},
+    tick label style={font=\scriptsize}
+]
+    % منحنى الدالة phi(t) = t * exp(-t)
+    \addplot[blue, very thick, domain=-0.34:4.35, samples=90] {x*exp(-x)};
+    % المماس (T0): y = t عند O(0;0) المار بـ K(1;1)
+    \addplot[teal, thick, dashed, domain=-0.35:1.15, samples=2] {x};
+    % المماس الأفقي عند الذروة S(1 ; 1/e)
+    \draw[red, very thick] (axis cs:0.42,0.3679) -- (axis cs:1.58,0.3679);
+    % إسقاط عمودي عند t=1
+    \draw[dotted, gray, thick] (axis cs:1,0) -- (axis cs:1,1);
+    % النقاط المميزة
+    \filldraw[teal] (axis cs:1,1) circle (1.9pt);
+    \filldraw[red] (axis cs:1,0.3679) circle (2pt);
+    % التسميات في مساحات خالية تماماً
+    \node[teal, font=\scriptsize\bfseries] at (axis cs:1.38, 1.04) {$K(1\,;1)$};
+    \node[teal, font=\scriptsize\bfseries] at (axis cs:0.35, 0.72) {$(T_0)$};
+    \node[red, font=\scriptsize\bfseries] at (axis cs:1.28, 0.50) {$S$};
+    \node[blue, font=\scriptsize\bfseries] at (axis cs:3.25, 0.31) {$(\mathcal{C}_\varphi)$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\textit{(تُعطى القيم المقرّبة عند الحاجة: $e \approx 2{,}72$، $e^2 \approx 7{,}39$، $e^3 \approx 20{,}09$.)}
+
+\begin{enumerate}
+    \item استخرج من القرائن البيانية القيم $\varphi(0)$ و$\varphi'(0)$ و$\varphi'(1)$، ثم عيّن الأعداد الحقيقية $a$ و$b$ و$c$ لتبيان أنّه من أجل كلّ $t\in\mathbb{R}$: $\varphi(t) = t e^{-t}$.
+    \item احسب $\lim\limits_{t\to -\infty}\varphi(t)$ و$\lim\limits_{t\to +\infty}\varphi(t)$، ثم ادرس اتجاه تغيّر $\varphi$ وشكّل جدول تغيّراتها الكامل.
+    \item استنتج أنّه من أجل كلّ $t\in\mathbb{R}$: $\varphi(t) \le \dfrac{1}{e}$، وحدّد الحالة الوحيدة التي يتحقّق فيها التساوي.
+    \item \textbf{(كشف خلل في برهان):} أراد تلميذ تحديد عدد حلول المعادلة $\varphi(t) = \dfrac{1}{4}$ في $\mathbb{R}$، فكتب:
+    \textit{«الدالّة $\varphi$ مستمرّة ومتزايدة تماماً على $[0\,;1]$، ولدينا $\varphi(0) = 0 < \dfrac{1}{4}$ و$\varphi(1) = \dfrac{1}{e} > \dfrac{1}{4}$. إذن، حسب مبرهنة القيم المتوسّطة، تقبل المعادلة $\varphi(t) = \dfrac{1}{4}$ حلاً وحيداً في $\mathbb{R}$.»}\\
+    حدّد بدقّة الخلل المنطقي في هذا البرهان، ثم أصلحه بإثبات أنّ المعادلة تقبل في $\mathbb{R}$ \textbf{حلّين متمايزين} $\alpha_1$ و$\alpha_2$ مع تبرير الحصرين $0 < \alpha_1 < 1$ و$2 < \alpha_2 < 3$.
+    \item ناقش، اعتماداً على جدول تغيّرات $\varphi$، عدد حلول المعادلة $\varphi(t) = k$ في $\mathbb{R}$ حسب قيم الوسيط الحقيقي $k$، واستنتج أنّ المعادلة $\varphi(t) = \dfrac{2}{5}$ لا تقبل أيّ حلّ في $\mathbb{R}$.
+\end{enumerate}
+%%ENDEXO
+
+\ifdefined\BayanSol
+\TileSolStart{1}{إعادة بناء الدّالّة المولّدة $\varphi$ وإصلاح البرهان}{05}
+%%SOL
+\begin{enumerate}
+    \item \textbf{إعادة بناء $\varphi$ ($1{,}25$ ن):}
+    نقرأ $\varphi(0) = 0$؛ والمماس $(T_0)$ يشمل $O(0\,;0)$ و$K(1\,;1)$ إذن $\varphi'(0) = 1$؛ والمماس الأفقي عند $S$ يعطي $\varphi'(1) = 0$ \textbf{($0{,}5$ ن)}.\\
+    من $\varphi(0) = b = 0$ نجد $\varphi(t) = a t e^{ct}$، ومشتقتها $\varphi'(t) = a(1 + ct)e^{ct}$.\\
+    شرط $\varphi'(0) = 1$ يعطي $a = 1$، وشرط $\varphi'(1) = 0$ يعطي $(1 + c)e^c = 0 \implies c = -1$. إذن $\varphi(t) = t e^{-t}$ \textbf{($0{,}75$ ن)}.
+    \item \textbf{النّهايات والتّغيّرات ($1$ ن):}
+    $\lim\limits_{t\to -\infty} t e^{-t} = -\infty$؛ وعند $+\infty$ بوضع $X = -t \to -\infty$ نجد $\lim\limits_{t\to +\infty} t e^{-t} = \lim\limits_{X\to -\infty}(-X e^X) = 0$ \textbf{($0{,}5$ ن)}.\\
+    لدينا $\varphi'(t) = (1 - t)e^{-t}$: متزايدة تماماً على $]-\infty\,;1]$ (من $-\infty$ إلى $\dfrac{1}{e}$) ومتناقصة تماماً على $[1\,;+\infty[$ (من $\dfrac{1}{e}$ إلى $0$) \textbf{($0{,}5$ ن)}.
+    \item \textbf{المتباينة المرجعية ($0{,}5$ ن):}
+    تقبل $\varphi$ قيمة عظمى شاملة وحيدة عند $t = 1$ تساوي $\varphi(1) = \dfrac{1}{e}$؛ إذن لكلّ $t\in\mathbb{R}$: $\varphi(t) \le \dfrac{1}{e}$ مع التساوي فقط عند $t = 1$.
+    \item \textbf{كشف الخلل وإصلاحه ($1{,}25$ ن):}
+    \begin{itemize}
+        \item \textbf{الخلل:} مبرهنة القيم المتوسّطة المطبّقة على $[0\,;1]$ تُثبت وحدانية الحلّ داخل $[0\,;1]$ فقط، ولا تمنع وجود حلول خارج هذا المجال (التلميذ أهمل دراسة المجالين $]-\infty\,;0[$ و$]1\,;+\infty[$) \textbf{($0{,}5$ ن)}.
+        \item \textbf{الإصلاح:} على $]-\infty\,;0]$ لدينا $\varphi(t) \le 0 < \dfrac{1}{4}$ (لا حلول)؛ على $[0\,;1]$ تزداد $\varphi$ تماماً من $0$ إلى $\dfrac{1}{e} > \dfrac{1}{4}$ (حلّ وحيد $\alpha_1 \in ]0\,;1[$)؛ وعلى $[1\,;+\infty[$ تتناقص $\varphi$ تماماً من $\dfrac{1}{e}$ إلى $0$ فتمرّ بـ $\dfrac{1}{4}$ مرّة ثانية في حلّ وحيد $\alpha_2 > 1$. ولدينا $\varphi(2) = \dfrac{2}{e^2} \approx 0{,}271 > 0{,}25$ و$\varphi(3) = \dfrac{3}{e^3} \approx 0{,}149 < 0{,}25$، إذن $2 < \alpha_2 < 3$ \textbf{($0{,}75$ ن)}.
+    \end{itemize}
+    \item \textbf{مناقشة $\varphi(t) = k$ ($1$ ن):}
+    من جدول التغيّرات: إذا $k > \dfrac{1}{e}$: لا حلول؛ إذا $k = \dfrac{1}{e}$: حلّ وحيد ($1$)؛ إذا $0 < k < \dfrac{1}{e}$: حلّان متمايزان (في $]0\,;1[$ و$]1\,;+\infty[$)؛ إذا $k \le 0$: حلّ وحيد (في $]-\infty\,;0]$) \textbf{($0{,}75$ ن)}.\\
+    وبما أنّ $e > 2{,}5 \iff \dfrac{1}{e} < \dfrac{2}{5}$، فإنّ $\varphi(t) = \dfrac{2}{5}$ لا تقبل أيّ حلّ في $\mathbb{R}$ \textbf{($0{,}25$ ن)}.
+\end{enumerate}
+\textbf{الفخّ المقصود:} الانسياق وراء صياغة مبرهنة القيم المتوسّطة السليمة محلياً على $[0\,;1]$ وتعميم وحدانية الحلّ على كامل $\mathbb{R}$ رغم تغيّر رتابة $\varphi$ بعد $t = 1$.\\
+\textbf{طريقٌ ثانٍ (للسؤال 3):} يمكن إثبات $t e^{-t} \le e^{-1}$ مباشرةً من $e^{t-1} \ge 1 + (t-1) = t$ (بمقارنة $e^X$ بمماسها عند $0$) ثم القسمة على $e^t > 0$.
+%%ENDSOL
+\TileSolEnd
+\fi
+
+% ----------------------------------------------------------------------
+% البلاطة 02 — التمرين الثاني (05 نقاط — 5 أسئلة)
+% ----------------------------------------------------------------------
+\TileBanner{2}{التّفاضليّة، استحالةُ المثالِ والوهمُ البصريّ}{05}{متوسّط $\longrightarrow$ استدلاليّ}{يُبرهَن هنا أن $(\mathcal{E})$ فوق $(\Gamma)$ تماماً، وستُكشف هويّتهما في البلاطة 03 كغلافٍ ومحلّ هندسيّ}
+
+%%EXO points=05 title="المعادلة التفاضلية واستحالة المثال والوهم البصري" idea="مسألة مفتوحة لنفي وجود حل ذي حدية لمعادلة تفاضلية وربطها بالجذر التكعيبي ثم نقض وهم بصري بين منحنيين متقاربين جدا"
+\textbf{الجزء الأوّل:} نعتبر المعادلة التفاضلية $(E): y' + y = 1$ على $\mathbb{R}$.
+\begin{enumerate}
+    \item حلّ المعادلة $(E)$ على $\mathbb{R}$، وعيّن الحلّ الوحيد $h$ الذي يحقّق $h(0) = 0$، ثم عيّن العدد الحقيقي $u > 0$ الذي يحقّق $1 - h(u) = \dfrac{1}{\sqrt[3]{e}}$.
+    \item \textbf{(بناء مثال أو برهان استحالة):} ابنِ مثالاً لدالّة \textbf{غير ثابتة} $v$ قابلة للاشتقاق على $\mathbb{R}$ تحقّق المعادلة $(E)$ وتقبل قيمة حدّية محلية عند $0$، أو برهن استحالة وجود مثل هذه الدالّة.
+    \item بدراسة تغيّرات الدالّة $w(u) = e^u - u - 1$ على $[0\,;+\infty[$، أثبت أنّه من أجل كلّ عدد حقيقي $u > 0$: $\;e^u > 1 + u$.
+\end{enumerate}
+
+\textbf{الجزء الثاني:} نعتبر على المجال $]1\,;+\infty[$ الدالتين $\mathcal{E}$ و$\gamma$ المعرّفتين بـ:
+$$\mathcal{E}(x) = \frac{1}{e}\left(1 - \frac{1}{x}\right) \qquad \text{و} \qquad \gamma(x) = e^{-\frac{x}{x-1}}.$$
+يمثّل الرسم الموالي منحنييهما $(\mathcal{E})$ و$(\Gamma)$ على $[1\,;10]$ في معلم متعامد:
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=7.8cm, height=3.45cm,
+    axis lines=left,
+    axis line style={->, thick, black},
+    xlabel={$x$}, ylabel={$y$},
+    xmin=1, xmax=10.3, ymin=0, ymax=0.43,
+    xtick={1,2,4,6,8,10},
+    ytick={0,0.1,0.2,0.3,0.3679},
+    yticklabels={$0$,$0{,}1$,$0{,}2$,$0{,}3$,$\frac{1}{e}$},
+    grid=both,
+    grid style={gray!30, thin},
+    tick label style={font=\scriptsize}
+]
+    % المقارب الأفقي المشترك y = 1/e
+    \draw[dashed, thick, gray] (axis cs:1,0.3679) -- (axis cs:10.2,0.3679);
+    % المنحنى (E)
+    \addplot[blue, very thick, domain=1:10.1, samples=80] {(1 - 1/x)/2.71828};
+    % المنحنى (Gamma)
+    \addplot[red, very thick, dashed, domain=1.02:10.1, samples=90] {exp(-x/(x-1))};
+    % تسميات بعيدة عن المنطقة التي يوهم فيها الرسم بالتطابق
+    \node[blue, font=\scriptsize\bfseries] at (axis cs:2.05, 0.25) {$(\mathcal{E})$};
+    \node[red, font=\scriptsize\bfseries] at (axis cs:2.85, 0.14) {$(\Gamma)$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{enumerate}
+    \setcounter{enumi}{3}
+    \item احسب $\lim\limits_{x\to 1^+}\gamma(x)$ و$\lim\limits_{x\to +\infty}\gamma(x)$ و$\lim\limits_{x\to +\infty}\mathcal{E}(x)$، ثم فسّر النتائج هندسياً.
+    \item \textbf{(حسم الوهم البصريّ):} يوحي الرسم البياني أعلاه بأنّ المنحنيين $(\mathcal{E})$ و$(\Gamma)$ ينطبقان تماماً (أو يتقاطعان) ابتداءً من $x = 6$.\\
+    بوضع $u = \dfrac{1}{x - 1}$ (لكلّ $x > 1$) واستثمار نتيجة السؤال $3$، احسب الفرق $\mathcal{E}(x) - \gamma(x)$ بدلالة $u$، واحسم صحّة هذا الإيحاء البصري محدّداً الوضع النسبي الدقيق لـ $(\mathcal{E})$ و$(\Gamma)$ على $]1\,;+\infty[$.
+\end{enumerate}
+%%ENDEXO
+
+\ifdefined\BayanSol
+\TileSolStart{2}{التّفاضليّة، استحالة المثال والوهم البصريّ}{05}
+%%SOL
+\begin{enumerate}
+    \item \textbf{المعادلة التفاضلية والجذر التكعيبي ($1$ ن):}
+    $(E)$ تكافئ $y' = -y + 1$ ($a=-1$، $-\frac{b}{a}=1$)، فحلولها على $\mathbb{R}$ هي $y(u) = Ce^{-u} + 1$ ($C\in\mathbb{R}$) \textbf{($0{,}5$ ن)}.\\
+    شرط $h(0) = 0$ يعطي $C = -1$، أي $h(u) = 1 - e^{-u}$ \textbf{($0{,}25$ ن)}.\\
+    $1 - h(u) = \dfrac{1}{\sqrt[3]{e}} \iff e^{-u} = e^{-\frac{1}{3}} \iff u = \dfrac{1}{3}$ \textbf{($0{,}25$ ن)}.
+    \item \textbf{برهان استحالة وجود الدالّة $v$ ($1$ ن):}
+    كلّ حلّ للمعادلة $(E)$ على $\mathbb{R}$ يُكتب $v(u) = Ce^{-u} + 1$. لأنّ $v$ غير ثابتة فإنّ $C \neq 0$، ومنه $v'(u) = -Ce^{-u} \neq 0$ لكلّ $u\in\mathbb{R}$. بما أنّ $v'(0) = -C \neq 0$، يستحيل أن تقبل $v$ قيمة حدّية محلية عند $0$.
+    \item \textbf{إثبات $e^u > 1 + u$ ($0{,}75$ ن):}
+    $w$ قابلة للاشتقاق على $[0\,;+\infty[$ و$w'(u) = e^u - 1 > 0$ لكلّ $u > 0$، فهي متزايدة تماماً على $[0\,;+\infty[$. وبما أنّ $w(0) = 0$، نجد لكلّ $u > 0$: $w(u) > 0 \iff e^u > 1 + u$.
+    \item \textbf{النّهايات والتّفسير الهندسي ($1$ ن):}
+    \begin{itemize}
+        \item لما $x\to 1^+$: $-\dfrac{x}{x-1}\to -\infty \implies \lim\limits_{x\to 1^+}\gamma(x) = 0$ \textbf{($0{,}25$ ن)}.
+        \item لما $x\to +\infty$: $-\dfrac{x}{x-1}\to -1 \implies \lim\limits_{x\to +\infty}\gamma(x) = \dfrac{1}{e}$، وكذلك $\lim\limits_{x\to +\infty}\mathcal{E}(x) = \dfrac{1}{e}$ \textbf{($0{,}5$ ن)}.
+        \item المستقيم الأفقي ذو المعادلة $y = \dfrac{1}{e}$ \textbf{مقارب أفقيّ مشترك} للمنحنيين $(\mathcal{E})$ و$(\Gamma)$ بجوار $+\infty$ \textbf{($0{,}25$ ن)}.
+    \end{itemize}
+    \item \textbf{حسم الوهم البصريّ ($1{,}25$ ن):}
+    لكلّ $x > 1$ نضع $u = \dfrac{1}{x-1} > 0$، فنجد $x = 1 + \dfrac{1}{u} = \dfrac{u+1}{u}$، ومنه:
+    $$1 - \frac{1}{x} = \frac{1}{1+u} \quad \text{و} \quad -\frac{x}{x-1} = -(1 + u).$$
+    إذن $\mathcal{E}(x) = \dfrac{1}{e(1+u)}$ و$\gamma(x) = \dfrac{1}{e}e^{-u}$، وبالتالي:
+    $$\mathcal{E}(x) - \gamma(x) = \frac{1}{e}\left(\frac{1}{1+u} - e^{-u}\right) = \frac{e^u - (1 + u)}{e(1+u)e^u}.$$
+    من السؤال $3$ لدينا $e^u - (1+u) > 0$ والمقام موجب تماماً؛ إذن $\mathcal{E}(x) > \gamma(x)$ لكلّ $x > 1$. الإيحاء البصري \textbf{خاطئ}: يقع $(\mathcal{E})$ \textbf{تماماً فوق} $(\Gamma)$ على $]1\,;+\infty[$ ولا ينطبقان ولا يتقاطعان أبداً.
+\end{enumerate}
+\textbf{الفخّ المقصود:} تصديق العين في الرسم عند $x \ge 6$ (حيث يقلّ الفرق عن $0{,}005$) أو نسيان أنّ $(1+u)e^u > 0$ عند توحيد المقامين.\\
+\textbf{طريقٌ ثانٍ (للسؤال 2 دون حلّ $(E)$):} إذا قبلت $v$ قيمة حدّية عند $0$ فإنّ $v'(0) = 0$، ومن $(E)$ نجد $v(0) = 1$. لكن الدالّة الثابتة $1$ تحقّق $(E)$ ونفس الشرط الابتدائي؛ فبوحدانية الحلّ تكون $v$ ثابتة، وهذا تناقض!
+%%ENDSOL
+\TileSolEnd
+\fi
+
+\end{multicols}
+
+% فاصل صفحة دقيق لضمان بقاء الموضوع (دون \BayanSol) صفحتين A4 بالضبط
+\ifdefined\BayanSol
+\else
+\newpage
+\fi
+
+% ======================================================================
+% الصفحة الثانية: البلاطة 03 — المسألة الشاملة (10 نقاط — 9 أسئلة)
+% ======================================================================
+\TileBanner{3}{عائلةُ المنحنيات الأسّيّة $(\mathcal{C}_m)$، المحلّ الهندسيّ والغلافُ المماسّ}{10}{تراكميّ $\longrightarrow$ إبداعيّ}{تكتمل هنا النّجمة الثّمانية بجمع مفتاح البلاطة 01 ($\varphi$) ومفتاح البلاطة 02 ($(\mathcal{E})$ و$(\Gamma)$) لإغلاق الدّائرة على السّؤال الأوّل}
+
+\begin{multicols}{2}
+
+%%EXO points=10 title="عائلة الدوال الأسية والغلاف وإغلاق الدائرة" idea="دراسة عائلة دوال أسية بنقطة مشتركة وحيدة ومحل هندسي للقيم الحدية وغلاف مماس ومناقشة وسيطية ثم إغلاق الدائرة على التمرين الأول"
+من أجل كلّ عدد حقيقي موجب تماماً $m \in ]0\,;+\infty[$، نعتبر الدالّة العددية $f_m$ المعرّفة على $\mathbb{R}$ بالعبارة:
+$$f_m(x) = m(x - 1)e^{-mx}$$
+ونسمّي $(\mathcal{C}_m)$ تمثيلها البياني في معلم متعامد $(O\,;\vec{i},\vec{j})$ وحدتاه $\|\vec{i}\| = 2\text{ cm}$ و$\|\vec{j}\| = 10\text{ cm}$.
+
+\textit{(نذكّر بالدوالّ الواردة سابقاً لاستثمارها مباشرةً عند الحاجة: $\varphi(t) = t e^{-t}$ على $\mathbb{R}$، و$\mathcal{E}(x) = \dfrac{1}{e}\left(1 - \dfrac{1}{x}\right)$ على $]0\,;+\infty[$، و$\gamma(x) = e^{-\frac{x}{x-1}}$ على $]1\,;+\infty[$.)}
+
+\begin{enumerate}
+    \item بيّن أنّ جميع المنحنيات $(\mathcal{C}_m)$ ($m > 0$) تشمل نقطة ثابتة $A$ يُطلب تعيين إحداثييها، ثم أثبت أنّ $A$ هي \textbf{النّقطة المشتركة الوحيدة} بين جميع المنحنيات $(\mathcal{C}_m)$ (يمكن مقارنة $f_1$ و$f_2$ و$f_3$).
+
+    \item احسب $\lim\limits_{x\to -\infty} f_m(x)$ و$\lim\limits_{x\to +\infty} f_m(x)$، ثم فسّر النهاية عند $+\infty$ هندسياً.
+
+    \item \begin{enumerate}
+        \item بيّن أنّ $f_m$ قابلة للاشتقاق على $\mathbb{R}$ وأنّه من أجل كلّ $x\in\mathbb{R}$:
+        $$f_m'(x) = m(1 + m - mx)e^{-mx}.$$
+        \item استنتج اتجاه تغيّر $f_m$ على $\mathbb{R}$ وشكّل جدول تغيّراتها، مع تحديد إحداثيي ذروتها العظمى $S_m(x_m\,; y_m)$ بدلالة $m$.
+    \end{enumerate}
+
+    \item \textbf{(المحلّ الهندسيّ للقيم الحدّية):} أثبت أنّه عندما يمسح الوسيط $m$ المجال $]0\,;+\infty[$، فإنّ الذروة $S_m$ تمسح كامل المنحنى $(\Gamma)$ للدالّة $\gamma(x) = e^{-\frac{x}{x-1}}$ على $]1\,;+\infty[$.
+
+    \item \textbf{(المنحنى المغلّف للعائلة):}
+    \begin{enumerate}
+        \item تحقّق أنّه من أجل كلّ $x > 0$ وكلّ $m > 0$:
+        $$\mathcal{E}(x) - f_m(x) = \frac{x - 1}{x}\left(\frac{1}{e} - \varphi(mx)\right).$$
+        \item باستعمال نتيجة التمرين الأوّل، استنتج الوضع النسبي لكلّ منحنى $(\mathcal{C}_m)$ بالنسبة إلى $(\mathcal{E})$ على كلّ من المجالين $]0\,;1[$ و$]1\,;+\infty[$، وبيّن أنّهما يشتركان في نقطة وحيدة $T_m$ (تُعيَّن إحداثياها بدلالة $m$).
+        \item أثبت أنّ $(\mathcal{C}_m)$ و$(\mathcal{E})$ يقبلان نفس المماس عند $T_m$ (فهو منحنى مغلّف مماسّ للعائلة)، وحدّد قيمة $m$ التي تنطبق عندها $T_m$ على النقطة المشتركة $A$.
+    \end{enumerate}
+
+    \item احسب المشتقة الثانية $f_m''(x)$ من أجل كلّ $x\in\mathbb{R}$، واستنتج أنّ المنحنى $(\mathcal{C}_m)$ يقبل نقطة انعطاف وحيدة $I_m$ يُطلب تعيين إحداثييها بدلالة $m$.
+
+    \item \textbf{(مناقشة حسب الوسيط $m$):} ناقش، حسب قيم الوسيط الحقيقي $m > 0$، عدد حلول المعادلة ذات المجهول $x\in\mathbb{R}$:
+    $$f_m(x) = \frac{1}{e^2}$$
+    محدّداً عند وجود حلول موقعها بالنسبة إلى $1$ وإلى $x_m$.
+
+    \item أنشئ بعناية في نفس المعلم المتعامد $(O\,;\vec{i},\vec{j})$ على المجال $[0\,;5]$ كلاً من المنحنيين $(\mathcal{E})$ و$(\Gamma)$ (على $[1\,;5]$)، ثم المنحنيين $(\mathcal{C}_1)$ و$(\mathcal{C}_{0{,}5})$ بإظهار النقط $A$ و$S_1$ و$T_{0{,}5}$ و$S_{0{,}5}$ (يُعطى $e^{-1{,}5} \approx 0{,}22$ و$\frac{1}{2e} \approx 0{,}18$).
+
+    \item \textbf{(إغلاق الدّائرة على التمرين الأوّل):} نعتبر في المستوي النقطتين $Q\!\left(2\,;\dfrac{1}{5}\right)$ و$P\!\left(2\,;\dfrac{1}{8}\right)$.\\
+    باستثمار نتائج التمرين الأوّل \textbf{دون محاولة حساب أيّ قيمة عددية لـ $m$}:
+    \begin{enumerate}
+        \item عيّن العدد الدقيق لمنحنيات العائلة $(\mathcal{C}_m)$ ($m > 0$) التي تشمل النقطة $Q$، ثم تلك التي تشمل النقطة $P$.
+        \item أثبت أنّه من بين المنحنيين المارّين بالنقطة $P$، يكون أحدهما \textbf{متزايداً تماماً} عند الفاصلة $2$ ويكون الآخر \textbf{متناقصاً تماماً} عندها.
+    \end{enumerate}
+\end{enumerate}
+%%ENDEXO
+
+\ifdefined\BayanSol
+\TileSolStart{3}{عائلة المنحنيات $(\mathcal{C}_m)$، الغلاف وإغلاق الدّائرة}{10}
+%%SOL
+\begin{enumerate}
+    \item \textbf{النقطة المشتركة الوحيدة $A(1\,;0)$ ($1$ ن):}
+    من أجل كلّ $m > 0$، $f_m(1) = m(1-1)e^{-m} = 0$؛ إذن $A(1\,;0)\in(\mathcal{C}_m)$ \textbf{($0{,}25$ ن)}.\\
+    نفرض وجود فاصلة $x_0 \neq 1$ مشتركة بين $(\mathcal{C}_1)$ و$(\mathcal{C}_2)$ و$(\mathcal{C}_3)$:
+    \begin{align*}
+        f_1(x_0) = f_2(x_0) &\implies e^{-x_0} = 2e^{-2x_0} \implies e^{x_0} = 2 \\
+        f_1(x_0) = f_3(x_0) &\implies e^{-x_0} = 3e^{-3x_0} \implies e^{2x_0} = 3.
+    \end{align*}
+    لكن $e^{2x_0} = (e^{x_0})^2 = 4 \neq 3$، تناقض! إذن $A(1\,;0)$ هي النقطة المشتركة الوحيدة \textbf{($0{,}75$ ن)}.
+
+    \item \textbf{النّهايتان والمقارب الأفقي ($1$ ن):}
+    بما أنّ $m > 0$: عند $-\infty$ لدينا $-mx\to +\infty$ و$m(x-1)\to -\infty$، ومنه $\lim\limits_{x\to -\infty} f_m(x) = -\infty$ \textbf{($0{,}25$ ن)}.\\
+    عند $+\infty$ نكتب $f_m(x) = (mx)e^{-mx} - me^{-mx}$. بوضع $X = -mx\to -\infty$: $f_m(x) = -Xe^X - me^X \to 0$ \textbf{($0{,}5$ ن)}.\\
+    هندسياً: محور الفواصل $y = 0$ مقارب أفقي لـ $(\mathcal{C}_m)$ بجوار $+\infty$ \textbf{($0{,}25$ ن)}.
+
+    \item \textbf{المشتقة والذروة $S_m$ ($1{,}25$ ن):}
+    \begin{enumerate}
+        \item لكلّ $x\in\mathbb{R}$:
+        $$f_m'(x) = me^{-mx} - m^2(x-1)e^{-mx} = m(1 + m - mx)e^{-mx}. \quad \textbf{($0{,}5$ ن)}$$
+        \item تنعدم $f_m'$ عند $x_m = 1 + \dfrac{1}{m}$؛ موجبة على $]-\infty\,;x_m[$ وسالبة على $]x_m\,;+\infty[$. والترتيب الأعظمي هو:
+        $$y_m = f_m\!\left(1 + \frac{1}{m}\right) = m\left(\frac{1}{m}\right)e^{-(m+1)} = e^{-(m+1)}. \quad \textbf{($0{,}75$ ن)}$$
+    \end{enumerate}
+    \begin{center}
+    \begin{LTR}
+    \begin{tikzpicture}[x=1cm, y=1cm]
+        \draw[thick, black] (0,0) rectangle (7.4, 1.95);
+        \draw[thick, black] (0,1.45) -- (7.4,1.45);
+        \draw[gray] (0,0.95) -- (7.4,0.95);
+        \draw[thick, black] (1.25,0) -- (1.25,1.95);
+        \node[font=\scriptsize\bfseries] at (0.62, 1.70) {$x$};
+        \node[font=\scriptsize\bfseries] at (0.62, 1.20) {$f_m'(x)$};
+        \node[font=\scriptsize\bfseries, blue] at (0.62, 0.47) {$f_m(x)$};
+        \node[font=\tiny] at (1.72, 1.70) {$-\infty$};
+        \node[font=\tiny\bfseries, red] at (4.30, 1.70) {$1+\frac{1}{m}$};
+        \node[font=\tiny] at (6.92, 1.70) {$+\infty$};
+        \node[font=\tiny\bfseries, teal] at (3.00, 1.20) {$+$};
+        \node[font=\tiny\bfseries] at (4.30, 1.20) {$0$};
+        \node[font=\tiny\bfseries, red] at (5.60, 1.20) {$-$};
+        \node[font=\tiny] (q1) at (1.72, 0.20) {$-\infty$};
+        \node[font=\tiny\bfseries, blue] (q2) at (4.30, 0.78) {$e^{-(m+1)}$};
+        \node[font=\tiny] (q3) at (6.92, 0.20) {$0$};
+        \draw[->, thick, blue] (q1) -- (q2);
+        \draw[->, thick, blue] (q2) -- (q3);
+    \end{tikzpicture}
+    \end{LTR}
+    \end{center}
+
+    \item \textbf{المحلّ الهندسيّ للذرى ($0{,}75$ ن):}
+    لما يمسح $m$ المجال $]0\,;+\infty[$، تمسح الفاصلة $x_m = 1 + \dfrac{1}{m}$ كامل المجال $]1\,;+\infty[$ ولدينا $m = \dfrac{1}{x_m - 1}$. وبالتعويض:
+    $$y_m = e^{-\left(\frac{1}{x_m - 1} + 1\right)} = e^{-\frac{x_m}{x_m - 1}} = \gamma(x_m).$$
+    إذن المحلّ الهندسي لـ $S_m$ هو كامل المنحنى $(\Gamma)$ على $]1\,;+\infty[$.
+
+    \item \textbf{المنحنى المغلّف المماسّ $(\mathcal{E})$ ($1{,}75$ ن):}
+    \begin{enumerate}
+        \item لكلّ $x > 0$:
+        $$\mathcal{E}(x) - f_m(x) = \frac{x-1}{e x} - m(x-1)e^{-mx} = \frac{x-1}{x}\left(\frac{1}{e} - \varphi(mx)\right). \quad \textbf{($0{,}5$ ن)}$$
+        \item من التمرين $1$: $\dfrac{1}{e} - \varphi(mx) \ge 0$ مع التساوي فقط عند $mx = 1 \iff x = \dfrac{1}{m}$.
+        ومنه على $]1\,;+\infty[$: $(\mathcal{C}_m)$ \textbf{تحت} $(\mathcal{E})$؛ وعلى $]0\,;1[$: $(\mathcal{C}_m)$ \textbf{فوق} $(\mathcal{E})$؛ ونقطة الاشتراك الوحيدة هي $T_m\!\left(\dfrac{1}{m}\,; \dfrac{1-m}{e}\right)$ \textbf{($0{,}75$ ن)}.
+        \item لدينا $\mathcal{E}'(x) = \dfrac{1}{ex^2}$، ومنه عند $x = \dfrac{1}{m}$:
+        $$\mathcal{E}'\!\left(\frac{1}{m}\right) = \frac{m^2}{e} \quad \text{و} \quad f_m'\!\left(\frac{1}{m}\right) = m(1+m-1)e^{-1} = \frac{m^2}{e}.$$
+        إذن يقبلان نفس المماس عند $T_m$. وتنطبق $T_m$ على $A(1\,;0)$ عندما $\dfrac{1}{m} = 1 \iff m = 1$ \textbf{($0{,}5$ ن)}.
+    \end{enumerate}
+
+    \item \textbf{نقطة الانعطاف $I_m$ ($0{,}75$ ن):}
+    لكلّ $x\in\mathbb{R}$:
+    $$f_m''(x) = m\big(-m - m(1+m-mx)\big)e^{-mx} = m^2\big(mx - (m+2)\big)e^{-mx}.$$
+    تنعدم $f_m''$ وتغيّر إشارتها عند $x_I = 1 + \dfrac{2}{m}$، وترتيبها $2e^{-(m+2)}$؛ فنقطة الانعطاف الوحيدة هي $I_m\!\left(1+\dfrac{2}{m}\,; 2e^{-(m+2)}\right)$.
+
+    \item \textbf{مناقشة $f_m(x) = e^{-2}$ حسب $m > 0$ ($1$ ن):}
+    على $]-\infty\,;1]$ لدينا $f_m(x) \le 0 < e^{-2}$ (لا حلول). نقارن الذروة $y_m = e^{-(m+1)}$ بالعدد $e^{-2}$ (لأنّ الأسّيّة متزايدة تماماً):
+    \begin{itemize}
+        \item $0 < m < 1 \iff y_m > e^{-2}$: \textbf{حلّان متمايزان}، أحدهما في $]1\,;x_m[$ والآخر في $]x_m\,;+\infty[$؛
+        \item $m = 1 \iff y_1 = e^{-2}$: \textbf{حلّ وحيد} هو $x = x_1 = 2$؛
+        \item $m > 1 \iff y_m < e^{-2}$: \textbf{لا يوجد أيّ حلّ}.
+    \end{itemize}
+
+    \item \textbf{الإنشاء البياني ($1{,}25$ ن):}
+    $S_1(2\,;0{,}135)$، $T_{0{,}5}(2\,;0{,}184)$، $S_{0{,}5}(3\,;0{,}223)$، مع $f_1(0)=-1$ و$f_{0{,}5}(0)=-0{,}5$.
+    \begin{center}
+    \begin{LTR}
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=7.85cm, height=4.45cm,
+        axis lines=middle,
+        axis line style={->, thick, black},
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-0.1, xmax=5.2, ymin=-0.28, ymax=0.39,
+        xtick={1,2,3,4,5},
+        ytick={-0.2,0.1,0.2,0.3,0.3679},
+        yticklabels={$-0{,}2$,$0{,}1$,$0{,}2$,$0{,}3$,$\frac{1}{e}$},
+        grid=both, grid style={gray!26, thin},
+        tick label style={font=\scriptsize}
+    ]
+        % المقارب الأفقي y = 1/e
+        \draw[dotted, gray, thick] (axis cs:0,0.3679) -- (axis cs:5.1,0.3679);
+        % الغلاف (E) والمحل الهندسي (Gamma)
+        \addplot[black, very thick, dashed, domain=0.60:5.05, samples=80] {(1 - 1/x)/2.71828};
+        \addplot[red, very thick, dotted, domain=1.02:5.05, samples=85] {exp(-x/(x-1))};
+        % المنحنيان (C_1) و (C_{0.5})
+        \addplot[blue, very thick, domain=0.72:5.05, samples=80] {(x - 1)*exp(-x)};
+        \addplot[teal, very thick, domain=0.52:5.05, samples=80] {0.5*(x - 1)*exp(-0.5*x)};
+        % النقاط المميزة
+        \filldraw[black] (axis cs:1,0) circle (2pt);
+        \filldraw[blue] (axis cs:2,0.1353) circle (1.8pt);
+        \filldraw[black] (axis cs:2,0.1839) circle (1.8pt);
+        \filldraw[teal] (axis cs:3,0.2231) circle (1.8pt);
+        % تسميات بلا أي تراكب
+        \node[black, font=\tiny\bfseries] at (axis cs:1.22, -0.05) {$A$};
+        \node[blue, font=\tiny\bfseries] at (axis cs:2.12, 0.085) {$S_1$};
+        \node[black, font=\tiny\bfseries] at (axis cs:1.78, 0.235) {$T_{0{,}5}$};
+        \node[teal, font=\tiny\bfseries] at (axis cs:3.05, 0.268) {$S_{0{,}5}$};
+        \node[black, font=\tiny\bfseries] at (axis cs:4.55, 0.325) {$(\mathcal{E})$};
+        \node[red, font=\tiny\bfseries] at (axis cs:4.55, 0.235) {$(\Gamma)$};
+        \node[teal, font=\tiny\bfseries] at (axis cs:4.55, 0.145) {$(\mathcal{C}_{0{,}5})$};
+        \node[blue, font=\tiny\bfseries] at (axis cs:4.35, 0.075) {$(\mathcal{C}_1)$};
+    \end{axis}
+    \end{tikzpicture}
+    \end{LTR}
+    \end{center}
+
+    \item \textbf{إغلاق الدّائرة على التمرين الأوّل ($1{,}25$ ن):}
+    \begin{enumerate}
+        \item $Q\!\left(2\,;\dfrac{1}{5}\right)\in(\mathcal{C}_m) \iff me^{-2m}=\dfrac{1}{5} \iff (2m)e^{-2m}=\dfrac{2}{5} \iff \varphi(2m)=\dfrac{2}{5}$. من التمرين $1$ لا يوجد أيّ حلّ، إذن \textbf{$0$ منحنى} يشمل $Q$ \textbf{($0{,}35$ ن)}.\\
+        $P\!\left(2\,;\dfrac{1}{8}\right)\in(\mathcal{C}_m) \iff (2m)e^{-2m}=\dfrac{1}{4} \iff \varphi(2m)=\dfrac{1}{4}$. من التمرين $1$ (بعد إصلاح البرهان)، توجد بالضبط قيمتان موجبتان $2m_1=\alpha_1\in]0\,;1[$ و$2m_2=\alpha_2\in]2\,;3[$، أي \textbf{منحنيان بالضبط}: $m_1\in\left]0\,;\dfrac{1}{2}\right[$ و$m_2\in\left]1\,;\dfrac{3}{2}\right[$ \textbf{($0{,}45$ ن)}.
+        \item من عبارة المشتقة: $f_m'(2) = m(1 + m - 2m)e^{-2m} = m(1 - m)e^{-2m}$.
+        بما أنّ $0 < m_1 < \dfrac{1}{2} < 1$ فإنّ $f_{m_1}'(2) > 0$ ($(\mathcal{C}_{m_1})$ متزايد تماماً عند $2$)؛ وبما أنّ $m_2 > 1$ فإنّ $f_{m_2}'(2) < 0$ ($(\mathcal{C}_{m_2})$ متناقص تماماً عند $2$) \textbf{($0{,}45$ ن)}.
+    \end{enumerate}
+\end{enumerate}
+\textbf{الفخّ المقصود:} في السؤال $1$ محاولة استعمال $m=1$ و$m=2$ فقط لإثبات وحدانية $A$ (ما يترك جذراً زائفاً $e^{x_0}=2$)؛ وفي السؤال $9$ الظنّ بمرور منحنى وحيد عبر $P$ لمن لم يكشف خلل التمرين الأوّل.\\
+\textbf{طريقٌ ثانٍ (للنقطة $Q$ في السؤال 9):} بما أنّ $2 > 1$، فإنّ كلّ منحنى $(\mathcal{C}_m)$ يقع تحت الغلاف $(\mathcal{E})$، ولدينا $\mathcal{E}(2) = \dfrac{1}{2e} < \dfrac{1}{5}$ (لأنّ $2e > 5$)؛ إذن $Q$ تقع في المنطقة الممنوعة فوق الغلاف ولا يمرّ بها أيّ منحنى.
+%%ENDSOL
+\TileSolEnd
+\fi
+
+\end{multicols}
+
+% ختم اكتمال النّجمة الثّمانية في أسفل الصفحة الثانية (يظهر في نسخة الموضوع دون حلول)
+\ifdefined\BayanSol
+\else
+\vspace{0.08cm}
+\begin{tcolorbox}[enhanced, colback=zelivory, colframe=zelcobalt, boxrule=0.85pt, arc=2.5pt,
+                  left=6pt, right=6pt, top=3.2pt, bottom=3.2pt, before=\noindent, after=\par]
+    \begin{minipage}[c]{0.07\linewidth}
+        \centering\AndalusStar{3}{0.26}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.72\linewidth}
+        \footnotesize\textbf{\textcolor{zelcobalt}{اكتمالُ البلاطاتِ الثّلاث}}
+        \;\textcolor{zelgray}{|}\;
+        \textcolor{zelink}{تُحرَّر خطواتُ الاستدلال، شروطُ المبرهنات، والإنشاءات البيانيّة بدقّة ووضوح.}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.19\linewidth}
+        \raggedleft
+        \colorbox{zelcobalt}{\textbf{\scriptsize\textcolor{white}{\;انتهى الموضوع — 20 / 20\;}}}
+    \end{minipage}
+\end{tcolorbox}
+\fi
+
+\end{document}

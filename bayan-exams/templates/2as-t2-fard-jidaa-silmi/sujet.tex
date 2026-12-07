@@ -1,0 +1,77 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[couleur]{bayan-exam}
+\theme[E9A93B]{5E548E}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{2 رياضيات / تقني رياضي}
+\duree{ساعة ونصف}
+\titre{الفرض الأول للفصل الثاني في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+%% ===================================================================
+\begin{exercice}[7][الجداء السلمي في المثلث]
+\cotecote{0.6}{%
+$ABC$ مثلث حيث: \ $AB=4$ ، $AC=6$ و $\widehat{BAC}=60^\circ$. لتكن $I$ منتصف القطعة $[BC]$.
+\begin{questions}
+  \item احسب الجداء السلمي $\vect{AB}\cdot\vect{AC}$.
+  \item استنتج الطول $BC$.
+  \item باستعمال مبرهنة المتوسط، احسب الطول $AI$.
+  \item احسب $\vect{AI}\cdot\vect{BC}$.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.62]
+  \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (3,5.196);
+  \coordinate (I) at ($(B)!0.5!(C)$);
+  \fill[bxmain!10] (A)--(B)--(C)--cycle;
+  \draw[very thick,bxmain] (A)--(B)--(C)--cycle;
+  \draw[dashed,bxaccent,thick] (A)--(I);
+  \draw (0.9,0) arc (0:60:0.9); \node[font=\scriptsize] at (1.25,0.45){$60^\circ$};
+  \node[left] at (A){$A$}; \node[right] at (B){$B$}; \node[above] at (C){$C$}; \node[right] at (I){$I$};
+  \node[below,font=\scriptsize] at (2,0){$4$}; \node[left,font=\scriptsize] at (1.5,2.6){$6$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  $\vect{AB}\cdot\vect{AC}=AB\times AC\times\cos60^\circ=4\times6\times\frac12=12$ \pts{1.5}\\
+  $BC^2=AB^2+AC^2-2\,\vect{AB}\cdot\vect{AC}=16+36-24=28$ ومنه $BC=2\sqrt7$ \pts{2}\\
+  $AB^2+AC^2=2AI^2+\dfrac{BC^2}{2}$: \ $52=2AI^2+14$، أي $AI^2=19$ و $AI=\sqrt{19}$ \pts{2}\\
+  $\vect{AI}\cdot\vect{BC}=\frac12\left(\vect{AB}+\vect{AC}\right)\cdot\left(\vect{AC}-\vect{AB}\right)=\frac12\left(AC^2-AB^2\right)=10$ \pts{1.5}
+\end{solution}
+\end{exercice}
+
+%% ===================================================================
+\begin{exercice}[7][الجداء السلمي في معلم]
+المستوي منسوب إلى معلم متعامد ومتجانس $\repere$. نعتبر النقط: \ $A(1;2)$ ، $B(4;3)$ ، $C(2;-1)$.
+\begin{questions}
+  \item احسب $\vect{AB}\cdot\vect{AC}$. ماذا تستنتج بالنسبة إلى المثلث $ABC$؟
+  \item اكتب معادلة ديكارتية للمستقيم $(\Delta)$ الذي يشمل $A$ ويعامد $(BC)$.
+  \item اكتب معادلة للدائرة $(\Gamma)$ ذات القطر $[BC]$، وتحقّق أن $A$ تنتمي إليها.
+\end{questions}
+\begin{solution}
+  $\vect{AB}(3;1)$ ، $\vect{AC}(1;-3)$: \ $\vect{AB}\cdot\vect{AC}=3-3=0$: المثلث قائم في $A$. \pts{2}\\
+  $\vect{BC}(-2;-4)$ شعاع ناظمي لـ $(\Delta)$: $-2(x-1)-4(y-2)=0$، أي $(\Delta):\ x+2y-5=0$ \pts{2.5}\\
+  المركز منتصف $[BC]$: $\Omega(3;1)$، ونصف القطر $\frac{BC}{2}=\frac{\sqrt{20}}{2}=\sqrt5$:
+  $(\Gamma):\ (x-3)^2+(y-1)^2=5$ \pts{1.5}\\
+  $(1-3)^2+(2-1)^2=5$: $A\in(\Gamma)$، وهذا منسجم مع كون $\widehat{BAC}$ قائمة. \pts{1}
+\end{solution}
+\end{exercice}
+
+%% ===================================================================
+\begin{exercice}[6][مجموعة نقط]
+$A$ و $B$ نقطتان من المستوي حيث $AB=4$، و $I$ منتصف $[AB]$.
+\begin{questions}
+  \item بيّن أنه من أجل كل نقطة $M$ من المستوي: \ $\vect{MA}\cdot\vect{MB}=MI^2-4$.
+  \item عيّن ثم أنشئ $(E)$ مجموعة النقط $M$ من المستوي التي تحقق: \ $\vect{MA}\cdot\vect{MB}=5$.
+\end{questions}
+\begin{solution}
+  $\vect{MA}\cdot\vect{MB}=\left(\vect{MI}+\vect{IA}\right)\cdot\left(\vect{MI}-\vect{IA}\right)=MI^2-IA^2=MI^2-4$ \pts{3}\\
+  $MI^2-4=5$ معناه $MI=3$: $(E)$ هي الدائرة التي مركزها $I$ ونصف قطرها $3$. \pts{3}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

@@ -1,0 +1,250 @@
+% =====================================================================
+% مكتبة البيان للمواضيع — أرشيف الشهادات
+% بكالوريا 2019، شعبة تقني رياضي: نص الموضوع الرسمي (الديوان الوطني للامتحانات والمسابقات)
+% مرقوناً بـ LaTeX، مع حل مفصّل وسلّم تنقيط من إعداد البيان (ليس التصحيح الرسمي).
+% صرّف بـ XeLaTeX. الحل: صرّف corrige.tex
+% =====================================================================
+\documentclass[bac]{bayan-exam}
+
+\session{2019}
+\niveau{تقني رياضي}
+\duree{04 سا و30 د}
+\titre{اختبار في مادة: الرياضيات}
+
+% ترويسة الموضوع الرسمي (بدل ترويسة «البكالوريا التجريبية» في الصنف)
+\makeatletter
+\def\bx@entete@bac{%
+  {\centering\large\bfseries\bx@republique\par\bx@ministere\par الديوان الوطني للامتحانات والمسابقات\par}\vspace{3pt}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries امتحان بكالوريا التعليم الثانوي}{\bfseries الدورة: \bx@session}
+  \bx@bacline{\bfseries الشعبة: \bx@niveau}{}
+  \hrule height 0.4pt\vspace{3pt}
+  \bx@bacline{\bfseries\bx@titre}{\bfseries\bx@lblduree: \bx@duree}
+  \hrule height 1.2pt\vspace{3pt}
+  {\centering\small نص الموضوع الرسمي مرقوناً%
+    \ifbx@sol\ — \textbf{الحل وسلّم التنقيط من إعداد منصة البيان، وليسا التصحيح الرسمي}\fi\par}
+  \vspace{4pt}
+  {\centering\bfseries على المترشح أن يختار أحد الموضوعين الآتيين:\par}\vspace{4pt}}
+\fancyhead[C]{\ifnum\value{page}>1 \small\bfseries\bx@titre\ / الشعبة: \bx@niveau\ / بكالوريا \bx@session\fi}
+\makeatother
+
+\begin{document}
+\entete
+
+%% =================================================================== الموضوع الأول
+\sujetbac{الأول}
+
+\begin{exercice}[4]
+المتتاليتان العدديتان $(u_n)$ و $(v_n)$ المعرّفتان على $\N$ كما يلي: $\begin{cases}u_0=0\\u_{n+1}=7u_n-18n+9\end{cases}$ و $v_n=u_n-3n+1$.
+\begin{questions}
+  \item أثبت أنّ المتتالية $(v_n)$ هندسية يطلب تعيين أساسها وحدها الأول.
+  \item اكتب $v_n$ بدلالة $n$ ثم استنتج $u_n$ بدلالة $n$.
+  \item احسب بدلالة $n$ المجموع $S_n$ حيث: $S_n=u_0+u_1+\dots+u_n$.
+  \item أ) ادرس حسب قيم العدد الطبيعي $n$ بواقي القسمة الإقليدية لـ $7^n$ على $9$.\par
+        ب) ما هو باقي القسمة الإقليدية على $9$ للعدد $1442^{2019}+1962^{1954}+1954^{1962}$؟\par
+        جـ) أثبت أنه من أجل كلّ عدد طبيعي $n$: $6S_n-7u_n\equiv0\,[9]$.
+\end{questions}
+\begin{solution}
+  $v_{n+1}=7u_n-18n+9-3(n+1)+1=7u_n-21n+7=7v_n$ ؛ هندسية أساسها $7$ وحدها الأول $v_0=1$. \pts{0.75}
+  $v_n=7^n$ و $u_n=7^n+3n-1$ \pts{0.5}
+  $S_n=\dfrac{7^{n+1}-1}6+\dfrac{3n(n+1)}2-(n+1)$ \pts{0.75}
+  $7^n\equiv1,7,4\,[9]$ حسب $n\equiv0,1,2\,[3]$. \pts{0.5}
+  $1442\equiv2$ و $2^6\equiv1\,[9]$ ، $2019\equiv3\,[6]$: $2^{2019}\equiv8$ ؛ $1962\equiv0$ ؛ $1954\equiv1$: المجموع $\equiv9\equiv0$ ، الباقي $0$. \pts{0.75}
+  $6S_n-7u_n=7^{n+1}-1+9n(n+1)-6(n+1)-7^{n+1}-21n+7=9n(n+1)-27n\equiv0\,[9]$ \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+توجد إجابة صحيحة واحدة من بين الأجوبة المقترحة في كل حالة من الحالات التالية. اختر الإجابة الصحيحة مبرّرا اختيارك.\par
+يحتوي كيس على ثلاث كريّات بيضاء تحمل الأرقام $1$ ، $2$ ، $3$ وكريّتين سوداوين تحملان الرقمين $1$ ، $2$ (الكريّات لا نفرّق بينها عند اللمس). نسحب من الكيس $3$ كريّات عشوائيا وفي آن واحد. $X$ المتغير العشوائي الذي يرفق بكل سحب عدد الكريّات السوداء المسحوبة.
+\begin{questions}
+  \item قيم المتغير العشوائي $X$ هي: \quad أ) $\{1;2;3\}$ \qquad ب) $\{0;2;3\}$ \qquad جـ) $\{0;1;2\}$
+  \item الأمل الرياضياتي $E(X)$ لـ $X$ هو: \quad أ) $E(X)=\dfrac45$ \qquad ب) $E(X)=\dfrac65$ \qquad جـ) $E(X)=\dfrac{11}{10}$
+  \item احتمال «الحصول على كريّة واحدة سوداء تحمل الرقم $1$ من الكريّات المسحوبة» يساوي: \quad أ) $\dfrac7{10}$ \qquad ب) $\dfrac9{10}$ \qquad جـ) $\dfrac35$
+  \item احتمال «باقي قسمة مجموع مربّعات الأرقام التي تحملها الكريّات المسحوبة على $13$ هو $1$» يساوي: \quad أ) $\dfrac25$ \qquad ب) $\dfrac3{10}$ \qquad جـ) $\dfrac15$
+\end{questions}
+\begin{solution}
+  \textbf{جـ)} في الكيس كريتان سوداوان فقط، ويمكن ألا نسحب أياً منهما. \pts{1}
+  \textbf{ب)} $\binom53=10$ ؛ $P(X=0)=\frac1{10}$ ، $P(X=1)=\frac{2\times3}{10}$ ، $P(X=2)=\frac3{10}$: $E(X)=\frac{6+6}{10}=\frac65$. \pts{1}
+  \textbf{جـ)} الكرية السوداء ذات الرقم $1$ ضمن المسحوبات: $\dfrac{\binom42}{10}=\dfrac35$. \pts{1}
+  \textbf{أ)} المربعات $1,4,9$ (بيضاء) و $1,4$ (سوداء)؛ المجموع $14\equiv1\,[13]$ في أربع حالات من عشر: $\{1,2,3\}_B$ ، $\{1_B,3_B,2_N\}$ ، $\{2_B,3_B,1_N\}$ ، $\{3_B,1_N,2_N\}$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5]
+المستوي المركب منسوب إلى المعلم المتعامد والمتجانس $\repereortho$. $A$ ، $B$ و $C$ النقط التي لاحقاتها على الترتيب: $z_A=1+\im$ ، $z_B=2+\im$ و $z_C=\dfrac32+\im\left(1+\dfrac{\sqrt3}2\right)$. $(\Gamma)$ الدائرة التي مركزها $A$ وطول نصف قطرها $1$.
+\begin{questions}
+  \item أ) تحقّق أنّ النقطة $C$ من الدائرة $(\Gamma)$.\par
+        ب) عيّن قيسا بالراديان للزاوية $\left(\overrightarrow{AB};\overrightarrow{AC}\right)$ ثم استنتج أنّ $C$ صورة $B$ بالدوران $r$ الذي مركزه $A$ يطلب تعيين زاويته.
+  \item $S$ التشابه المباشر الذي يحوّل النقطة $M$ ذات اللاحقة $z$ إلى النقطة $M'$ ذات اللاحقة $z'$ حيث: $z'=\left(1+\im\sqrt3\right)z+\sqrt3-\im\sqrt3$.\par
+        أ) حدّد العناصر المميزة للتّشابه $S$. \quad ب) عيّن $z_D$ لاحقة $D$ صورة $B$ بالتشابه $S$.
+  \item ماهي نسبة التّحاكي $h$ الذي مركزه $A$ حيث $S=h\circ r$؟ استنتج أنّ النقاط $A$ ، $C$ و $D$ في استقامية.
+  \item $(E)$ مجموعة النقط $M$ من المستوي التي لاحقتها $z$ حيث: $z=z_A+k\e^{\im\frac\pi3}$ مع $k\in\R_+^*$. تحقّق أنّ النقطة $C$ من المجموعة $(E)$ ، ثم حدّد طبيعة $(E)$.
+\end{questions}
+\begin{solution}
+  $z_C-z_A=\dfrac12+\im\dfrac{\sqrt3}2=\e^{\im\frac\pi3}$ ، و $\left|z_C-z_A\right|=1$. \pts{0.75}
+  $z_B-z_A=1$ ، ومنه $\left(\overrightarrow{AB};\overrightarrow{AC}\right)=\frac\pi3$ و $AB=AC=1$: $C=r(B)$ حيث $r$ دوران مركزه $A$ وزاويته $\frac\pi3$. \pts{1}
+  $1+\im\sqrt3=2\e^{\im\frac\pi3}$: نسبته $2$ وزاويته $\frac\pi3$ ؛ النقطة الصامدة: $z=\dfrac{\sqrt3-\im\sqrt3}{-\im\sqrt3}=1+\im=z_A$: مركزه $A$. \pts{1}
+  $z_D=\left(1+\im\sqrt3\right)(2+\im)+\sqrt3-\im\sqrt3=2+\im\left(1+\sqrt3\right)$ \pts{0.75}
+  $S$ و $r$ لهما نفس المركز والزاوية: $h$ تحاكٍ نسبته $2$ ؛ $D=S(B)=h(C)$ ومنه $\overrightarrow{AD}=2\overrightarrow{AC}$: النقط في استقامية. \pts{0.75}
+  $C$ توافق $k=1$ ؛ $(E)$ نصف المستقيم $[AC)$ ماعدا النقطة $A$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+\cotecote{0.6}{%
+\textbf{I)} $g$ الدالة المعرفة على $\R$ كما يلي: $g(x)=(x+3)\e^x-1$ و $(C_g)$ تمثيلها البياني كما هو مبين في الشكل.\par
+\textbf{بقراءة بيانية:}
+\begin{questions}
+  \item أ) حدّد إشارة $g(-1)$ و $g\left(-\frac12\right)$.\par
+        ب) استنتج وجود عدد حقيقي وحيد $\alpha$ من المجال $\left]-1;-\frac12\right[$ بحيث $g(\alpha)=0$ ثم تحقق أنّ: $-0{,}8<\alpha<-0{,}7$.\par
+        جـ) استنتج اشارة $g(x)$ على $\R$.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.75]
+  \draw[gray!30,step=0.5] (-3,-2.3) grid (1.6,4.6);
+  \draw[->] (-3,0)--(1.7,0) node[right,font=\scriptsize]{$x$}; \draw[->] (0,-2.3)--(0,4.7);
+  \foreach \t in {-2,-1,1} \node[below,font=\tiny] at (\t,0){$\t$};
+  \foreach \t in {-2,-1,1,2,3,4} \node[left,font=\tiny] at (0,\t){$\t$};
+  \draw[very thick,bxmain,domain=-3:0.45,samples=100] plot (\x,{(\x+3)*exp(\x)-1});
+  \node[font=\scriptsize,bxmain] at (0.9,3.8){$(C_g)$};
+\end{tikzpicture}
+\end{LTR}}
+\textbf{II)} الدالة $f$ المعرفة على $\R$ بـ: $f(x)=(x+2)\left(\e^x-1\right)$ ، و $(C_f)$ تمثيلها البياني في المستوي المنسوب الى المعلم المتعامد والمتجانس $\repere$.
+\begin{questions}[resume]
+  \item احسب $\lim\limits_{x\to-\infty}f(x)$ و $\lim\limits_{x\to+\infty}f(x)$.
+  \item بيّن أنّه من أجل كلّ عدد حقيقي $x$ ، $f'(x)=g(x)$ ثم شكّل جدول تغيرات الدالة $f$.
+  \item أ) احسب $\lim\limits_{x\to-\infty}\left(f(x)+x\right)$ ثم استنتج أنّ $(C_f)$ يقبل مستقيما مقاربا مائلا $(\Delta)$ يطلب تعيين معادلة له.\par
+        ب) ادرس الوضع النسبي للمنحنى $(C_f)$ و المستقيم $(\Delta)$. \quad جـ) اكتب معادلة لـ $(T)$ مماس $(C_f)$ الموازي للمستقيم $(\Delta)$.
+  \item ارسم المستقيم $(\Delta)$ والمنحني $(C_f)$ على المجال $]-\infty;1]$. \ (يعطى $f(\alpha)\approx-0{,}7$)
+  \item احسب $f(x)-g(x)$ ثم استنتج دالة أصلية للدالة $f$ على $\R$.
+  \item $h$ الدالة المعرفة على $\R$ كما يلي: $h(x)=|x|\left(\e^{|x|-2}-1\right)+1$ و $(C_h)$ تمثيلها البياني في المعلم السابق.\par
+        أ) بيّن أنّ الدالة $h$ زوجية. \quad ب) تأكد أنّه من أجل كل $x$ من المجال $[0;+\infty[$ فإنّ: $h(x)=f(x-2)+1$.\par
+        جـ) اشرح كيف يمكن رسم $(C_h)$ انطلاقا من $(C_f)$ ثم ارسم $(C_h)$ على المجال $[-3;3]$.
+\end{questions}
+\begin{solution}
+  $g(-1)=2\e^{-1}-1<0$ و $g\left(-\frac12\right)=\frac52\e^{-\frac12}-1>0$ ؛ $g$ متزايدة تماماً على $\left[-1;-\frac12\right]$: حل وحيد ؛ $g(-0{,}8)\approx-0{,}01$ ، $g(-0{,}7)\approx0{,}14$. \pts{0.75}
+  $g(x)<0$ على $]-\infty;\alpha[$ و $g(x)>0$ على $]\alpha;+\infty[$. \pts{0.25}
+  $\lim\limits_{-\infty}f=+\infty$ (لأن $\e^x-1\to-1$ و $x+2\to-\infty$) ؛ $\lim\limits_{+\infty}f=+\infty$. \pts{0.5}
+  $f'(x)=\e^x-1+(x+2)\e^x=(x+3)\e^x-1=g(x)$ ؛ $f$ متناقصة على $]-\infty;\alpha]$ ومتزايدة على $[\alpha;+\infty[$. \pts{1}
+  $f(x)+x=(x+2)\e^x-2\xrightarrow[x\to-\infty]{}-2$: $f(x)-(-x-2)\to0$ ، $(\Delta):\ y=-x-2$ \pts{0.75}
+  $f(x)-(-x-2)=(x+2)\e^x$: $(C_f)$ تحت $(\Delta)$ لـ $x<-2$ ، فوقه لـ $x>-2$ ، ويقطعه في $(-2;0)$. \pts{0.5}
+  $f'(x)=-1\iff(x+3)\e^x=0\iff x=-3$ ؛ $f(-3)=1-\e^{-3}$: $(T):\ y=-x-2-\e^{-3}$ \pts{0.75}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.55]
+    \bxrepere{-6}{2}{-2}{5}
+    \draw[thick,dashed,bxaccent,domain=-6:2] plot (\x,{-\x-2}) node[right,font=\scriptsize]{$(\Delta)$};
+    \draw[bx curve,domain=-6:1,samples=120] plot (\x,{(\x+2)*(exp(\x)-1)});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{0.75}
+  $f(x)-g(x)=-\e^x-x-1$ ، ومنه $f=f'-\e^x-x-1$ و $F(x)=f(x)-\e^x-\dfrac{x^2}2-x=(x+1)\e^x-\dfrac{x^2}2-2x-2$ \pts{1}
+  $h(-x)=h(x)$ \pts{0.25} ؛ لـ $x\ge0$: $f(x-2)+1=x\left(\e^{x-2}-1\right)+1=h(x)$. \pts{0.25}
+  على $[0;+\infty[$: $(C_h)$ صورة $(C_f)$ بالانسحاب الذي شعاعه $2\vec\imath+\vec\jmath$ ، ثم نكمله بالتناظر بالنسبة إلى محور التراتيب. \pts{0.25}
+\end{solution}
+\end{exercice}
+
+\finsujetbac{الأول}
+
+%% =================================================================== الموضوع الثاني
+\sujetbac{الثاني}
+
+\begin{exercice}[4]
+\begin{questions}
+  \item نعتبر المعادلة ذات المجهول $(x;y)$: $5x-3y=1\ \dots(E)$ ، حيث $x$ و $y$ عددان صحيحان.\par
+        أ) تحقّق أنّ الثنائية $(6n+2;10n+3)$ حل للمعادلة $(E)$ حيث $n$ عدد طبيعي. \quad ب) استنتج أنّ العددين $10n+3$ و $6n+2$ أوليان فيما بينهما.
+  \item نضع $a=10n+3$ و $b=3n+5$ وليكن $d$ القاسم المشترك الأكبر للعددين $a$ و $b$.\par
+        أ) بيّن أنّ $d=1$ أو $d=41$. \quad ب) بيّن أنّه إذا كان $d=41$ فإنّ $n\equiv12\,[41]$.
+  \item ليكن العددان الطبيعيان $A=20n^2+36n+9$ و $B=6n^2+19n+15$.\par
+        أ) بيّن أنّ العددين $A$ و $B$ يقبلان القسمة على $2n+3$. \quad ب) جد بدلالة $n$ و حسب قيم $n$ القاسم المشترك الأكبر للعددين $A$ و $B$.
+\end{questions}
+\begin{solution}
+  $5(6n+2)-3(10n+3)=1$ \pts{0.5} ؛ حسب بيزو العددان أوليان فيما بينهما. \pts{0.5}
+  $3a-10b=-41$ و $41$ أولي: $d\in\{1;41\}$ \pts{0.75}
+  $41\mid b$ أي $3n\equiv-5\equiv36\,[41]$ ، و $\PGCD(3;41)=1$: $n\equiv12\,[41]$. \pts{0.75}
+  $A=(2n+3)(10n+3)$ و $B=(2n+3)(3n+5)$ \pts{0.75}
+  $\PGCD(A;B)=(2n+3)d$: يساوي $41(2n+3)$ إذا كان $n\equiv12\,[41]$ ، و $2n+3$ في الحالات الأخرى. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[4]
+يحتوي كيس على أربع كريات بيضاء تحمل الأرقام $1$ ، $2$ ، $3$ ، $4$ وثلاث كريات حمراء تحمل الأرقام $1$ ، $2$ ، $3$ وكريتين سوداوين تحملان الرقمين $1$ ، $2$ (كل الكريات متشابهة لا نفرق بينها عند اللمس). نسحب عشوائيا وفي آن واحد ثلاث كريات من هذا الكيس.
+\begin{questions}
+  \item احسب احتمال الحوادث التالية: أ) $A$: «الحصول على كرية بيضاء واحدة». \quad ب) $B$: «الحصول على كريتين بيضاوين على الأكثر». \quad جـ) $C$: «الحصول على ثلاث كريات تحمل أرقاما غير أولية».
+  \item نعتبر المتغير العشوائي $X$ الذي يرفق بكل عملية سحب عدد الكريات التي تحمل أرقاما أولية.\par
+        أ) عيّن قيم المتغير العشوائي $X$ ، ثم عرّف قانون احتماله. \quad ب) احسب $P\left(X^2-X\le0\right)$.
+\end{questions}
+\begin{solution}
+  $\binom93=84$ ؛ $P(A)=\dfrac{4\binom52}{84}=\dfrac{10}{21}$ ؛ $P(B)=1-\dfrac{\binom43}{84}=\dfrac{20}{21}$ \pts{1}
+  الأرقام غير الأولية $1$ و $4$: على $4$ كريات: $P(C)=\dfrac{\binom43}{84}=\dfrac1{21}$ \pts{0.75}
+  الأرقام الأولية ($2$ و $3$) على $5$ كريات: $P(X=0)=\frac4{84}$ ، $P(X=1)=\frac{5\binom42}{84}=\frac{30}{84}$ ، $P(X=2)=\frac{\binom52\times4}{84}=\frac{40}{84}$ ، $P(X=3)=\frac{10}{84}$ \pts{1.5}
+  $X^2-X\le0\iff X\in\{0;1\}$: $\dfrac{34}{84}=\dfrac{17}{42}$ \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[5]
+\textbf{I)} أ) تحقّق أنّ: $\left(2-2\sqrt3\right)^2=16-8\sqrt3$. \quad ب) عيّن على الشكل الجبري الجذرين التّربيعيين $L_1$ و $L_2$ للعدد المركّب $Z$ حيث: $Z=-16\sqrt3-16\im$.\par
+\textbf{II)} في المستوي المركب المنسوب إلى المعلم المتعامد والمتجانس $\repereortho$ ، نعتبر النقط $A$ ، $B$ و $C$ التي لاحقاتها: $z_A=4\e^{\im\frac\pi3}+4\e^{\im\frac{5\pi}6}$ ، $z_B=\dfrac12\im z_A$ و $z_C=-\dfrac14z_A$.
+\begin{questions}
+  \item اكتب $z_A$ على الشكل الجبري، ثمّ بيّن أنّ $z_A=4\sqrt2\,\e^{\im\frac{7\pi}{12}}$.
+  \item استنتج القيمتين المضبوطتين للعددين الحقيقيين $\cos\left(\frac{7\pi}{12}\right)$ و $\sin\left(\frac{7\pi}{12}\right)$.
+  \item $S$ التشابه المباشر الذي يحوّل $A$ إلى $B$ و $B$ إلى $C$. لتكن $M'$ النقطة ذات اللاحقة $z'$ صورة النقطة $M$ ذات اللاحقة $z$ بالتشابه $S$.\par
+        أ) بيّن أنّ: $z'=\dfrac12\im z$. \quad ب) حدّد العناصر المميزة للتشابه $S$.
+  \item $G$ النقطة ذات اللاحقة $z_G$ مرجح الجملة $\{(A;2),(B;-2),(C;4)\}$.\par
+        أ) بيّن أنّ: $z_G=2\e^{\im\frac\pi3}$.\par
+        ب) $(E)$ مجموعة النقط $M$ من المستوي ذات اللاحقة $z$ بحيث: $\left\|\overrightarrow{MA}-\overrightarrow{MB}+2\overrightarrow{MC}\right\|=2\sqrt2$. حدّد طبيعة $(E)$ وعناصرها المميزة، ثم احسب محيط $(E')$ صورة $(E)$ بالتشابه $S$.
+\end{questions}
+\begin{solution}
+  $(2-2\sqrt3)^2=4-8\sqrt3+12=16-8\sqrt3$ ؛ $L=a+\im b$: $a^2-b^2=-16\sqrt3$ ، $a^2+b^2=|Z|=32$ ، $2ab=-16$:
+  $a^2=16-8\sqrt3$ ، $b^2=16+8\sqrt3$: $L_1=\left(2\sqrt3-2\right)-\im\left(2+2\sqrt3\right)$ و $L_2=-L_1=\left(2-2\sqrt3\right)+\im\left(2+2\sqrt3\right)$. \pts{1}
+  $z_A=2+2\im\sqrt3-2\sqrt3+2\im=\left(2-2\sqrt3\right)+\im\left(2+2\sqrt3\right)$ ؛ $|z_A|^2=32$ ، و $\e^{\im\frac\pi3}+\e^{\im\frac{5\pi}6}=2\cos\frac\pi4\,\e^{\im\frac{7\pi}{12}}$: $z_A=4\sqrt2\,\e^{\im\frac{7\pi}{12}}$ \pts{1}
+  $\cos\frac{7\pi}{12}=\dfrac{2-2\sqrt3}{4\sqrt2}=\dfrac{\sqrt2-\sqrt6}4$ و $\sin\frac{7\pi}{12}=\dfrac{\sqrt2+\sqrt6}4$ \pts{0.75}
+  $z'=az+b$: $a\left(z_A-z_B\right)=z_B-z_C$ يعطي $a=\frac\im2$ ، و $b=z_B-az_A=0$. \pts{0.75}
+  $S$ تشابه مباشر مركزه $O$ ونسبته $\frac12$ وزاويته $\frac\pi2$. \pts{0.25}
+  $z_G=\dfrac{2z_A-2z_B+4z_C}4=\dfrac{(1-\im)z_A}4=\dfrac{\sqrt2\,\e^{-\im\frac\pi4}\times4\sqrt2\,\e^{\im\frac{7\pi}{12}}}4=2\e^{\im\frac\pi3}$ \pts{0.5}
+  $\overrightarrow{MA}-\overrightarrow{MB}+2\overrightarrow{MC}=2\overrightarrow{MG}$: $MG=\sqrt2$ ، $(E)$ الدائرة التي مركزها $G$ ونصف قطرها $\sqrt2$ ؛ $(E')$ دائرة نصف قطرها $\frac{\sqrt2}2$ ومحيطها $\pi\sqrt2$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[7]
+\textbf{I)} $g$ الدالة المعرفة والمتزايدة تماما على $]0;+\infty[$ بـ: $g(x)=(x+1)(x+\e)-\e(x\ln x)$. احسب $\lim\limits_{\substack{x\to0\\x>0}}g(x)$ ثم استنتج إشارة $g(x)$ على المجال $]0;+\infty[$.\par
+\textbf{II)} الدالة $f$ المعرفة على $]0;+\infty[$ بـ: $f(x)=\ln(x+1)+\dfrac{\e\ln x}{x+1}$ و $(C_f)$ تمثيلها البياني في المستوي المنسوب إلى المعلم المتعامد والمتجانس $\repere$.
+\begin{questions}
+  \item أ) احسب $\lim\limits_{\substack{x\to0\\x>0}}f(x)$ ، ثم بيّن أنّ $\lim\limits_{x\to+\infty}f(x)=+\infty$. \quad ب) بيّن أنّه من أجل كل $x$ من $]0;+\infty[$: $f'(x)=\dfrac{g(x)}{x(x+1)^2}$.\par
+        جـ) استنتج اتجاه تغير الدالة $f$ ، ثم شكّل جدول تغيراتها.
+  \item اكتب معادلة لـ $(T)$ مماس $(C_f)$ عند النقطة ذات الفاصلة $1$.
+  \item أ) بيّن أنّ المنحنى $(C_f)$ يقطع حامل محور الفواصل في نقطة وحيدة $A$ فاصلتها $\alpha$. \quad ب) تحقّق أنّ: $0{,}7<\alpha<0{,}8$.
+  \item $(\Gamma)$ التمثيل البياني للدالة $x\mapsto\ln(x+1)$ على المجال $[0;+\infty[$.\par
+        أ) احسب $\lim\limits_{x\to+\infty}\left(f(x)-\ln(x+1)\right)$ ثم فسر النتيجة بيانيا. \quad ب) ادرس الوضع النسبي للمنحنيين $(C_f)$ و $(\Gamma)$. \quad جـ) ارسم المماس $(T)$ و $(\Gamma)$ ثم $(C_f)$.
+  \item $m$ وسيط حقيقي، عين قيم $m$ بحيث تقبل المعادلة $f(x)=\dfrac{1+\e}2x-m$ حلين متمايزين.
+  \item نقبل أنّه من أجل كل $x$ من المجال $]1;+\infty[$: $\ln x<x+1$.\par
+        أ) بيّن أنّه من أجل كل $x$ من المجال $]1;+\infty[$: $\ln2<f(x)<\e+\ln(x+1)$.\par
+        ب) تحقّق أنّه من أجل كل $x$ من المجال $]1;+\infty[$: الدالة $x\mapsto(x+1)\ln(x+1)-x$ هي دالة أصلية للدالة $x\mapsto\ln(x+1)$.\par
+        جـ) $S$ مساحة الحيز المستوي المحدّد بالمنحنى $(C_f)$ وحامل محور الفواصل والمستقيمين اللذين معادلتاهما: $x=\e-1$ و $x=\e^2-1$. باستخدام جواب السؤال 6 – أ) ، بيّن أنّ: $\left(\e^2-\e\right)\ln2<S<\e^3$.
+\end{questions}
+\begin{solution}
+  $\lim\limits_{0^+}x\ln x=0$: $\lim\limits_{0^+}g=\e$ ؛ $g$ متزايدة فـ $g(x)>\e>0$ على $]0;+\infty[$. \pts{0.5}
+  $\lim\limits_{0^+}f=-\infty$ ؛ $\dfrac{\ln x}{x+1}\to0$ و $\ln(x+1)\to+\infty$: $\lim\limits_{+\infty}f=+\infty$. \pts{0.5}
+  $f'(x)=\dfrac1{x+1}+\e\dfrac{\frac{x+1}x-\ln x}{(x+1)^2}=\dfrac{x(x+1)+\e(x+1)-\e x\ln x}{x(x+1)^2}=\dfrac{g(x)}{x(x+1)^2}$ \pts{0.75}
+  $f'>0$: $f$ متزايدة تماماً على $]0;+\infty[$. \pts{0.25}
+  $f(1)=\ln2$ و $f'(1)=\dfrac{2(1+\e)}4$: $(T):\ y=\dfrac{1+\e}2(x-1)+\ln2$ \pts{0.5}
+  $f$ مستمرة ومتزايدة تماماً من $-\infty$ إلى $+\infty$: حل وحيد ؛ $f(0{,}7)\approx-0{,}04$ و $f(0{,}8)\approx0{,}25$. \pts{0.75}
+  $f(x)-\ln(x+1)=\dfrac{\e\ln x}{x+1}\to0$: المنحنيان متقاربان عند $+\infty$ ؛ $(C_f)$ تحت $(\Gamma)$ على $]0;1[$ ، فوقه على $]1;+\infty[$ ، ويتقاطعان في $(1;\ln2)$. \pts{0.75}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.7]
+    \bxrepere{-1}{6}{-4}{4}
+    \draw[thick,dotted,bxaccent,domain=0:6] plot (\x,{ln(\x+1)}) node[above,font=\scriptsize]{$(\Gamma)$};
+    \draw[thick,dashed,domain=-0.3:2.8] plot (\x,{(1+exp(1))/2*(\x-1)+ln(2)}) node[right,font=\scriptsize]{$(T)$};
+    \draw[bx curve,domain=0.03:6,samples=150] plot (\x,{max(-4,ln(\x+1)+exp(1)*ln(\x)/(\x+1))});
+  \end{tikzpicture}
+  \end{figltr}
+  \pts{0.75}
+  بيانياً $(C_f)$ تحت مماسه $(T)$: المستقيمات $y=\frac{1+\e}2x-m$ الموازية لـ $(T)$ والواقعة تحته تقطع $(C_f)$ مرتين، أي $-m<\ln2-\frac{1+\e}2$: $m>\dfrac{1+\e}2-\ln2$. \pts{0.75}
+  لـ $x>1$: $\ln x>0$ فـ $f(x)>\ln(x+1)>\ln2$ ؛ و $\dfrac{\e\ln x}{x+1}<\e$ لأن $\ln x<x+1$. \pts{0.5}
+  $\left[(x+1)\ln(x+1)-x\right]'=\ln(x+1)+1-1=\ln(x+1)$ \pts{0.25}
+  بالمكاملة على $\left[\e-1;\e^2-1\right]$ (طوله $\e^2-\e$): $S>\left(\e^2-\e\right)\ln2$ ، و $S<\e\left(\e^2-\e\right)+\left[(x+1)\ln(x+1)-x\right]_{\e-1}^{\e^2-1}=\e^3-\e^2+\e^2=\e^3$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\finsujetbac[]{الثاني}
+\end{document}

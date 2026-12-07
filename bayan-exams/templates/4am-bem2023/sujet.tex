@@ -1,0 +1,190 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[cadre]{bayan-exam}
+
+\etablissement{الديوان الوطني للامتحانات والمسابقات}
+\enseignant{شهادة التعليم المتوسط — موضوع رسمي}
+\anneescolaire{2023/2022}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعتان}
+\titre{شهادة التعليم المتوسط — دورة جوان 2023 — مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{center}\bfseries\large الجزء الأول (12 نقطة)\end{center}
+
+\begin{exercice}[3][اختزال الكسور وتبسيط الجذور التربيعية]
+لتكن الأعداد $A$، $B$، $C$ حيث:
+\[
+A = \frac{756}{216}\text{،}\quad C = \frac{3\sqrt{13}}{\sqrt{3}} \quad\text{و}\quad B = \sqrt{117} + 3\sqrt{52} - \sqrt{637}
+\]
+\begin{questions}
+  \item اكتب العدد $A$ على شكل كسر غير قابل للاختزال.
+  \item بيّن أنّ العدد $B$ يُكتب على الشكل $a\sqrt{13}$ حيث $a$ عدد طبيعي.
+  \item تحقّق أنّ: $B \times C = 26\sqrt{3}$.
+\end{questions}
+\begin{solution}
+  \khatwa{1. اختزال الكسر $A$:}
+  نحسب $\PGCD(756\,;\,216)$ بخوارزمية إقليدس: $756 = 216 \times 3 + 108$؛ $216 = 108 \times 2 + 0 \implies \PGCD(756\,;\,216) = 108$. \pts{0.5}\\
+  إذن $A = \dfrac{756 \div 108}{216 \div 108} = \dfrac{7}{2}$. \pts{0.5}\\
+  \khatwa{2. تبيان أنّ $B = a\sqrt{13}$:}
+  $B = \sqrt{9 \times 13} + 3\sqrt{4 \times 13} - \sqrt{49 \times 13} = 3\sqrt{13} + 6\sqrt{13} - 7\sqrt{13} = 2\sqrt{13}$ (حيث $a = 2$). \pts{1.0}\\
+  \khatwa{3. التحقّق من أنّ $B \times C = 26\sqrt{3}$:}
+  $B \times C = 2\sqrt{13} \times \dfrac{3\sqrt{13}}{\sqrt{3}} = \dfrac{6 \times 13}{\sqrt{3}} = \dfrac{78\sqrt{3}}{3} = 26\sqrt{3}$. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][المساحات والمحيط والتحليل والمتراجحات]
+\cotecote{0.62}{%
+(لا يُطلب إعادة رسم الشكل على ورقة الإجابة). تمعّن في الشكل المقابل حيث $x > 2$ (وحدة الطول هي $\mathrm{cm}$).
+\begin{questions}
+  \item عبّر عن مساحة كلّ من المربّع والمستطيل بدلالة $x$.
+  \item لتكن العبارتان $E$ و $F$ حيث: $E = (x - 2)^2$ و $F = (x + 2)(x - 2)$.\\
+        بيّن أنّ: $E + F = 2x(x - 2)$.
+  \item عيّن قيم $x$ التي يكون من أجلها محيط الشكل يساوي على الأقلّ $20\,\mathrm{cm}$.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.68,line cap=round,line join=round]
+  \coordinate (L) at (0,0);
+  \coordinate (M) at (3.6,0);
+  \coordinate (D) at (3.6,1.4);
+  \coordinate (K) at (0,1.4);
+  \coordinate (C) at (2.2,1.4);
+  \coordinate (B) at (2.2,2.8);
+  \coordinate (A) at (3.6,2.8);
+  \fill[bxmain!7] (C)--(D)--(A)--(B)--cycle;
+  \fill[bxsol!8] (L)--(M)--(D)--(K)--cycle;
+  \draw[bxmain,thick] (L)--(M)--(A)--(B)--(C)--(K)--cycle;
+  \draw[bxmain,thick] (C)--(D);
+  \rRight{B}{C}{D} \rRight{K}{D}{M} \rRight{K}{L}{M}
+  \draw[bxpts,thick] (2.86,2.71)--(2.92,2.89) (2.94,2.71)--(3.00,2.89);
+  \draw[bxpts,thick] (3.51,2.06)--(3.69,2.12) (3.51,2.14)--(3.69,2.20);
+  \draw[bxpts,thick] (2.11,2.06)--(2.29,2.12) (2.11,2.14)--(2.29,2.20);
+  \draw[bxpts,thick] (-0.09,0.66)--(0.09,0.72) (-0.09,0.74)--(0.09,0.80);
+  \draw[bxpts,thick] (3.51,0.66)--(3.69,0.72) (3.51,0.74)--(3.69,0.80);
+  \draw[<->,bxsol,thick] (2.2,3.12)--(3.6,3.12) node[midway,above,font=\scriptsize\bfseries,bxmain]{$x - 2$};
+  \draw[<->,bxsol,thick] (0,-0.32)--(3.6,-0.32) node[midway,below,font=\scriptsize\bfseries,bxmain]{$x + 2$};
+  \node[above right,font=\scriptsize\bfseries,bxmain] at (A) {$A$};
+  \node[above left,font=\scriptsize\bfseries,bxmain] at (B) {$B$};
+  \node[above left,font=\scriptsize\bfseries,bxmain] at (C) {$C$};
+  \node[right,font=\scriptsize\bfseries,bxmain] at (D) {$D$};
+  \node[left,font=\scriptsize\bfseries,bxmain] at (K) {$K$};
+  \node[below left,font=\scriptsize\bfseries,bxmain] at (L) {$L$};
+  \node[below right,font=\scriptsize\bfseries,bxmain] at (M) {$M$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  \khatwa{1. التعبير عن المساحتين بدلالة $x$:}
+  مساحة المربّع $ABCD$ هي $(x - 2)^2$، \pts{0.5}\\
+  ومساحة المستطيل $KDML$ هي $(x + 2)(x - 2)$. \pts{0.5}\\
+  \khatwa{2. تبيان أنّ $E + F = 2x(x - 2)$:}
+  $E + F = (x - 2)^2 + (x + 2)(x - 2) = (x - 2)\big[(x - 2) + (x + 2)\big] = 2x(x - 2)$. \pts{1.0}\\
+  \khatwa{3. قيم $x$ التي يكون من أجلها المحيط $\ge 20\,\mathrm{cm}$:}
+  $KC = (x + 2) - (x - 2) = 4\,\mathrm{cm}$، ومحيط الشكل الخارجي هو $P = 5(x - 2) + (x + 2) + 4 = 6x - 4$.\\
+  $6x - 4 \ge 20 \implies 6x \ge 24 \implies x \ge 4$ (كلّ القيم مقبولة لأنّ $x \ge 4 > 2$). \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][عكس فيثاغورس والنسب المثلثية وطالس]
+\cotecote{0.58}{%
+(لا يُطلب إعادة رسم الشكل على ورقة الإجابة). إليك الشكل المقابل، حيث وحدة الطول هي $\mathrm{cm}$.
+\begin{questions}
+  \item بيّن أنّ المستقيمين $(JK)$ و $(IM)$ متعامدان.
+  \item احسب الطول $IK$.
+  \item المستقيم الموازي لـ $(JM)$ والذي يشمل $K$ يقطع $[IJ]$ في $N$. احسب الطول $NK$.
+\end{questions}}{%
+\begin{LTR}
+\begin{tikzpicture}[scale=0.68,line cap=round,line join=round]
+  \coordinate (I) at (-2.4,0);
+  \coordinate (K) at (0,0);
+  \coordinate (M) at (1.8,0);
+  \coordinate (J) at (0,2.4);
+  \coordinate (N) at (-1.029,1.371);
+  \draw[bxmain,thick] (-2.9,0)--(2.3,0);
+  \draw[bxmain,thick] (0,-0.55)--(0,2.85);
+  \draw[bxmain,thick] (-2.8,-0.4)--(0.45,2.85);
+  \draw[bxmain,thick] (-0.35,2.87)--(2.18,-0.51);
+  \draw[bxsol,thick] (-1.50,2.00)--(0.42,-0.56);
+  \draw[bxaccent,thick] (-1.82,0) arc (0:45:0.58);
+  \node[font=\scriptsize\bfseries,bxaccent!90!black] at (-1.40,0.24) {$45^\circ$};
+  \node[below,font=\scriptsize\bfseries,bxmain] at (-2.4,-0.04) {$I$};
+  \node[below left,font=\scriptsize\bfseries,bxmain] at (-0.02,-0.04) {$K$};
+  \node[below left,font=\scriptsize\bfseries,bxmain] at (1.76,-0.04) {$M$};
+  \node[above left,font=\scriptsize\bfseries,bxmain,fill=white,fill opacity=0.85,text opacity=1,inner sep=1pt] at (-0.04,2.42) {$J$};
+  \node[left,font=\scriptsize\bfseries,bxsol,fill=white,fill opacity=0.85,text opacity=1,inner sep=1pt] at (-1.07,1.37) {$N$};
+  \node[right,font=\scriptsize\bfseries,bxgrid!60!black] at (0.04,1.2) {$4$};
+  \node[below,font=\scriptsize\bfseries,bxgrid!60!black] at (0.9,-0.04) {$3$};
+  \node[above right,font=\scriptsize\bfseries,bxgrid!60!black] at (0.9,1.2) {$5$};
+\end{tikzpicture}
+\end{LTR}}
+\begin{solution}
+  \khatwa{1. تبيان أنّ $(JK) \perp (IM)$:}
+  في المثلث $JKM$: $JM^2 = 5^2 = 25$ و $JK^2 + KM^2 = 4^2 + 3^2 = 16 + 9 = 25$.\\
+  بما أنّ $JK^2 + KM^2 = JM^2$، فحسب الخاصية العكسية لفيثاغورس المثلث $JKM$ قائم في $K$، ومنه $(JK) \perp (IM)$. \pts{1.0}\\
+  \khatwa{2. حساب الطول $IK$:}
+  في المثلث $IKJ$ القائم في $K$، لدينا $\widehat{JIK} = 45^\circ$، إذن $\widehat{IJK} = 45^\circ$، فالمثلث $IKJ$ قائم ومتساوي الساقين في $K$، ومنه $IK = JK = 4\,\mathrm{cm}$. \pts{1.0}\\
+  \khatwa{3. حساب الطول $NK$:}
+  بما أنّ $(NK) \parallel (JM)$ و $IM = IK + KM = 4 + 3 = 7\,\mathrm{cm}$، فبتطبيق خاصية طالس في المثلث $IMJ$:
+  $\dfrac{IK}{IM} = \dfrac{NK}{JM} \implies \dfrac{4}{7} = \dfrac{NK}{5} \implies NK = \dfrac{20}{7}\,\mathrm{cm}$. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][الدالة التآلفية والتمثيل والاستقامية]
+المستوي منسوب إلى معلم متعامد ومتجانس $(O\,;\,\vec{i},\vec{j})$.\\
+المستقيم $(d)$ هو التمثيل البياني للدالة $f$ المعرّفة بالعبارة $f(x) = -2x + 3$.
+\begin{questions}
+  \item $A(x_A\,;\,1)$ و $B(2\,;\,y_B)$ نقطتان من $(d)$، احسب كلاًّ من $x_A$ و $y_B$.
+  \item لتكن النقطتان $C(1\,;\,2)$ و $D(-1\,;\,-2)$، بيّن أنّ النقط $C$ ؛ $O$ ؛ $D$ في استقاميّة.
+  \item أنشئ التمثيل البياني للدالة $f$.
+\end{questions}
+\begin{solution}
+  \khatwa{1. حساب $x_A$ و $y_B$:}
+  $A(x_A\,;\,1) \in (d) \implies -2x_A + 3 = 1 \implies -2x_A = -2 \implies x_A = 1$. \pts{0.5}\\
+  $B(2\,;\,y_B) \in (d) \implies y_B = f(2) = -2(2) + 3 = -1$. \pts{0.5}\\
+  \khatwa{2. إثبات استقامية النقط $C$، $O$، $D$:}
+  لدينا $\vect{OC}\begin{pmatrix} 1 \\ 2 \end{pmatrix}$ و $\vect{DO}\begin{pmatrix} 0 - (-1) \\ 0 - (-2) \end{pmatrix} = \begin{pmatrix} 1 \\ 2 \end{pmatrix}$.\\
+  بما أنّ $\vect{OC} = \vect{DO}$ فإنّ $O$ منتصف $[CD]$، ومنه النقط $C$، $O$، $D$ في استقامية. \pts{1.5}\\
+  \khatwa{3. التمثيل البياني للدالة $f$:}
+  يمرّ المستقيم $(d)$ بالنقطتين $(0\,;\,3)$ و $A(1\,;\,1)$. \pts{0.5}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.40,line cap=round]
+    \rAxes{-2}{4}{-3}{4}
+    \draw[bxmain,thick,domain=-0.4:2.8] plot (\x,{-2*\x+3}) node[below right,font=\scriptsize]{$(d)$};
+    \rPt[bxsol]{0,3}{above right}{(0\,;\,3)}
+    \rPt[bxmain]{1,1}{right}{A}
+    \rPt[bxmain]{2,-1}{right}{B}
+  \end{tikzpicture}
+  \end{figltr}
+\end{solution}
+\end{exercice}
+
+\begin{center}\bfseries\large الجزء الثاني: الوضعية الإدماجية (08 نقاط)\end{center}
+
+\begin{exercice}[8][جملة معادلتين والنسب: روضة أطفال]
+قرّرت إحدى البلديّات تهيئة كلّ من فناء وقاعة استقبال لروضة أطفال عموميّة قصد حمايتهم من حوادث السقوط، فخصّصت مبلغاً قدره $1\,500\,000\,\mathrm{DA}$ لإنجاز هذا المشروع. كلّفت البلديّة أحد المقاولين بإنجاز التهيئة مع شراء عشب اصطناعي لتغطية أرضيّة الفناء وبساط لفرش قاعة الاستقبال. إذا علمت:
+\begin{itemize}[nosep]
+  \item أنّ مساحة أرضيّة الفناء هي $840\,\mathrm{m}^2$، وأنّ أرضيّة قاعة الاستقبال على شكل مثلث قائم طولا ضلعيه القائمين $6\,\mathrm{m}$ و $8\,\mathrm{m}$.
+  \item وأنّ ثمن $3\,\mathrm{m}^2$ من العشب الاصطناعي و $1\,\mathrm{m}^2$ من البساط معاً يقدّر بـ $3500\,\mathrm{DA}$، وثمن $1\,\mathrm{m}^2$ من العشب الاصطناعي و $2\,\mathrm{m}^2$ من البساط معاً يقدّر بـ $3000\,\mathrm{DA}$.
+\end{itemize}
+\begin{questions}
+  \item جِدْ سعر المتر المربّع الواحد من العشب الاصطناعي وسعر المتر المربّع الواحد من البساط.
+  \item إذا علمت أنّ مصاريف الإنجاز (النقل وأجرة العمّال) قُدّرت بـ $20\%$ من المبلغ المخصّص لهذا المشروع، ما هو مقدار ربح أو خسارة المقاول؟ مع التبرير.
+\end{questions}
+\begin{solution}
+  \khatwa{1. سعر المتر المربّع من العشب ومن البساط:}
+  نرمز بـ $x$ لسعر $1\,\mathrm{m}^2$ من العشب الاصطناعي و $y$ لسعر $1\,\mathrm{m}^2$ من البساط:
+  $\begin{cases} 3x + y = 3500 \;\dots (1) \\ x + 2y = 3000 \;\dots (2) \end{cases}$\\
+  من $(1)$: $y = 3500 - 3x$. بالتعويض في $(2)$: $x + 2(3500 - 3x) = 3000 \implies 7000 - 5x = 3000 \implies x = 800\,\mathrm{DA}$، ومنه $y = 3500 - 3(800) = 1100\,\mathrm{DA}$. \pts{3.0}\\
+  \khatwa{2. مقدار ربح أو خسارة المقاول:}
+  مصاريف الإنجاز ($20\%$): $1\,500\,000 \times \dfrac{20}{100} = 300\,000\,\mathrm{DA}$.\\
+  مساحة قاعة الاستقبال: $\mathcal{A} = \dfrac{6 \times 8}{2} = 24\,\mathrm{m}^2$.\\
+  تكلفة العشب والبساط: $840 \times 800 + 24 \times 1100 = 672\,000 + 26\,400 = 698\,400\,\mathrm{DA}$.\\
+  التكلفة الإجمالية للمشروع: $698\,400 + 300\,000 = 998\,400\,\mathrm{DA} < 1\,500\,000\,\mathrm{DA}$.\\
+  إذن حقّق المقاول ربحاً قدره: $1\,500\,000 - 998\,400 = 501\,600\,\mathrm{DA}$. \pts{3.0}\\
+  انسجام الإجابة ($1{,}0$) وتنظيم وتقديم الورقة ($1{,}0$). \pts{2.0}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

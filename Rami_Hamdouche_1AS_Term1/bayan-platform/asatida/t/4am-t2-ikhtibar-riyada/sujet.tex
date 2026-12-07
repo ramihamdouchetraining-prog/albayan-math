@@ -1,0 +1,103 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[cadre]{bayan-exam}
+\theme[6A1B9A]{0B2545}
+
+\etablissement{..............................}
+\enseignant{أستاذ المادة}
+\anneescolaire{2027/2026}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعتان}
+\titre{اختبار الفصل الثاني في مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\partie{الجزء الأول (12 نقطة)}
+
+\begin{exercice}[3][معادلة ومتراجحة]
+\begin{questions}
+  \item حلّل العبارة $4x^2-25$، ثم حل المعادلة $4x^2-25=0$.
+  \item حل المتراجحة $2(x-1)>3x+4$.
+\end{questions}
+\begin{solution}
+  $4x^2-25=(2x-5)(2x+5)$ \pts{0.5}، ومنه $x=\dfrac52$ أو $x=-\dfrac52$. \pts{1}\\
+  $2x-2>3x+4$ أي $-x>6$ ومنه $x<-6$. \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][جملة معادلتين]
+نعتبر الجملة: \quad $\begin{cases}3x+2y=18\\ 2x-y=5\end{cases}$
+\begin{questions}
+  \item هل الثنائية $(2\,;\,6)$ حل لهذه الجملة؟
+  \item حل الجملة.
+\end{questions}
+\begin{solution}
+  $3\times2+2\times6=18$ لكن $2\times2-6=-2\neq5$: ليست حلاً. \pts{1}\\
+  من الثانية $y=2x-5$، نعوّض: $3x+4x-10=18$ أي $x=4$ ثم $y=3$. الحل $(4\,;\,3)$. \pts{2}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][الأشعة والمعالم]
+في معلم متعامد ومتجانس، لدينا النقط: $A(-1\,;\,2)$ ، $B(3\,;\,4)$ ، $C(5\,;\,0)$.
+\begin{questions}
+  \item احسب إحداثيي الشعاع $\overrightarrow{AB}$.
+  \item عيّن إحداثيي النقطة $D$ بحيث يكون الرباعي $ABCD$ متوازي أضلاع.
+  \item احسب الطول $AC$.
+\end{questions}
+\begin{solution}
+  $\overrightarrow{AB}\,(3-(-1)\,;\,4-2)$ أي $\overrightarrow{AB}\,(4\,;\,2)$. \pts{1}\\
+  $ABCD$ متوازي أضلاع يعني $\overrightarrow{AB}=\overrightarrow{DC}$: $5-x_D=4$ و $0-y_D=2$، ومنه $D(1\,;\,-2)$. \pts{1}\\
+  $AC=\sqrt{(5+1)^2+(0-2)^2}=\sqrt{40}=2\sqrt{10}$. \pts{1}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][دالة تآلفية]
+$f$ الدالة التآلفية المعرّفة بـ: $f(x)=-2x+5$.
+\begin{questions}
+  \item احسب $f(-1)$، ثم عيّن العدد الذي صورته $-3$.
+  \item هل النقطة $E(1\,;\,3)$ تنتمي إلى التمثيل البياني للدالة $f$؟
+\end{questions}
+\begin{solution}
+  $f(-1)=2+5=7$ \pts{0.75}؛ $-2x+5=-3$ ومنه $x=4$. \pts{0.75}\\
+  $f(1)=-2+5=3$، إذن $E$ تنتمي إلى التمثيل البياني. \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\newpage
+\partie{الجزء الثاني: الوضعية الإدماجية (8 نقاط)}
+
+\begin{exercice}[8][أي عرض تختار قاعة الرياضة؟]
+تقترح قاعة رياضة عرضين:
+\begin{itemize}
+  \item \textbf{العرض الأول:} $500\,\mathrm{DA}$ للحصة الواحدة.
+  \item \textbf{العرض الثاني:} اشتراك سنوي $6000\,\mathrm{DA}$ ثم $200\,\mathrm{DA}$ للحصة.
+\end{itemize}
+نسمي $x$ عدد الحصص في السنة.
+\begin{questions}
+  \item احسب تكلفة $15$ حصة بكل عرض.
+  \item عبّر بدلالة $x$ عن التكلفة $f_1(x)$ بالعرض الأول و $f_2(x)$ بالعرض الثاني. ما طبيعة كل دالة؟
+  \item مثّل الدالتين $f_1$ و $f_2$ في معلم من أجل $0\le x\le30$ (خذ $1\,\mathrm{cm}$ لكل $5$ حصص على محور الفواصل و $1\,\mathrm{cm}$ لكل $2000\,\mathrm{DA}$ على محور التراتيب).
+  \item حل المعادلة $f_1(x)=f_2(x)$.
+  \item انصح المشترك بالعرض الأنسب حسب عدد الحصص.
+\end{questions}
+\begin{solution}
+  \khatwa{تكلفة $15$ حصة:}
+  العرض الأول $15\times500=7500\,\mathrm{DA}$، والثاني $6000+15\times200=9000\,\mathrm{DA}$. \pts{1.5}
+  \khatwa{العبارتان:}
+  $f_1(x)=500x$: دالة خطية \pts{1}؛ $f_2(x)=200x+6000$: دالة تآلفية. \pts{1}
+  \khatwa{التمثيل:}
+  $(d_1)$ يشمل المبدأ و $(20\,;\,10000)$، و $(d_2)$ يشمل $(0\,;\,6000)$ و $(30\,;\,12000)$. \pts{1.5}
+  \khatwa{المعادلة:}
+  $500x=200x+6000$ أي $300x=6000$ ومنه $x=20$. \pts{1.5}
+  \khatwa{النصيحة:}
+  أقل من $20$ حصة: العرض الأول أنسب؛ أكثر من $20$: العرض الثاني؛ عند $20$ حصة يتساويان ($10000\,\mathrm{DA}$). \pts{1.5}
+\end{solution}
+\end{exercice}
+
+\begin{nasiha}[قراءة التمثيل البياني]
+نقطة تقاطع المستقيمين تفصل بين المجالين: على يسارها المستقيم الأدنى هو العرض الأرخص، وعلى يمينها يتبادل العرضان المكان.
+\end{nasiha}
+
+\finsujet
+\end{document}

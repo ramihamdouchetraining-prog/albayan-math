@@ -1,0 +1,210 @@
+% مكتبة البيان للمواضيع — صرّف بـ XeLaTeX
+% لإظهار الحل وسلّم التنقيط: صرّف الملف corrige.tex
+\documentclass[cadre]{bayan-exam}
+
+\etablissement{الديوان الوطني للامتحانات والمسابقات}
+\enseignant{شهادة التعليم المتوسط — موضوع رسمي}
+\anneescolaire{2012/2011}
+\niveau{السنة الرابعة متوسط}
+\duree{ساعتان}
+\titre{شهادة التعليم المتوسط — دورة جوان 2012 — مادة الرياضيات}
+
+\begin{document}
+\entete
+
+\begin{center}\bfseries\large الجزء الأول (12 نقطة)\end{center}
+
+\begin{exercice}[3][الحساب على الجذور التربيعية وتنطيق المقام]
+ليكن العددان الحقيقيان $m$ و $n$ حيث:
+\[
+m = \sqrt{112} - 3\sqrt{28} + 3\sqrt{7} - \sqrt{25} \qquad\text{؛}\qquad n = (\sqrt{7} + 3)(4 - \sqrt{7})
+\]
+\begin{questions}
+  \item اكتب كلّاً من العددين $m$ و $n$ على الشكل $a\sqrt{7} + b$ حيث $a$ و $b$ عددان نسبيان.
+  \item بيّن أنّ الجداء $m \times n$ عدد ناطق.
+  \item اجعل مقام النسبة $\dfrac{\sqrt{7} - 5}{\sqrt{7}}$ عدداً ناطقاً.
+\end{questions}
+\begin{solution}
+  \khatwa{1. كتابة $m$ و $n$ على الشكل $a\sqrt{7} + b$:}
+  $m = \sqrt{16 \times 7} - 3\sqrt{4 \times 7} + 3\sqrt{7} - 5 = 4\sqrt{7} - 6\sqrt{7} + 3\sqrt{7} - 5 = \sqrt{7} - 5$. \pts{1.5}\\
+  $n = 4\sqrt{7} - (\sqrt{7})^2 + 12 - 3\sqrt{7} = 4\sqrt{7} - 7 + 12 - 3\sqrt{7} = \sqrt{7} + 5$. \pts{0.5}\\
+  \khatwa{2. إثبات أنّ $m \times n$ عدد ناطق:}
+  $m \times n = (\sqrt{7} - 5)(\sqrt{7} + 5) = (\sqrt{7})^2 - 5^2 = 7 - 25 = -18 \in \Q$. \pts{0.5}\\
+  \khatwa{3. تنطيق مقام $\dfrac{\sqrt{7} - 5}{\sqrt{7}}$:}
+  $\dfrac{\sqrt{7} - 5}{\sqrt{7}} = \dfrac{(\sqrt{7} - 5)\sqrt{7}}{(\sqrt{7})^2} = \dfrac{7 - 5\sqrt{7}}{7}$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][النشر والتحليل وحل معادلة ومتراجحة]
+لتكن العبارة $E$ حيث: $E = (4x - 1)^2 - (3x + 2)(4x - 1)$.
+\begin{questions}
+  \item انشر وبسّط العبارة $E$.
+  \item حلّل العبارة $E$ إلى جداء عاملين.
+  \item حلّ المعادلة: $(4x - 1)(x - 3) = 0$.
+  \item حلّ المتراجحة: $4x^2 - 13x + 3 \le 4x^2 + 29$.
+\end{questions}
+\begin{solution}
+  \khatwa{1. نشر وتبسيط $E$:}
+  $E = (16x^2 - 8x + 1) - (12x^2 - 3x + 8x - 2) = 16x^2 - 8x + 1 - 12x^2 - 5x + 2 = 4x^2 - 13x + 3$. \pts{1.0}\\
+  \khatwa{2. تحليل $E$ إلى جداء عاملين:}
+  $E = (4x - 1)\big[(4x - 1) - (3x + 2)\big] = (4x - 1)(4x - 1 - 3x - 2) = (4x - 1)(x - 3)$. \pts{1.0}\\
+  \khatwa{3. حلّ المعادلة $(4x - 1)(x - 3) = 0$:}
+  إمّا $4x - 1 = 0 \implies x = \dfrac{1}{4}$، أو $x - 3 = 0 \implies x = 3$. \pts{0.5}\\
+  \khatwa{4. حلّ المتراجحة $4x^2 - 13x + 3 \le 4x^2 + 29$:}
+  $-13x + 3 \le 29 \implies -13x \le 26 \implies x \ge \dfrac{26}{-13} \implies x \ge -2$.\\
+  حلول المتراجحة هي كلّ الأعداد الحقيقية الأكبر من أو تساوي $-2$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][الدائرة والزوايا المحيطية والمركزية وطالس]
+$(T)$ دائرة مركزها $O$ وقطرها $AB = 8\,\mathrm{cm}$، $C$ نقطة من الدائرة حيث: $BC = 3\,\mathrm{cm}$.
+\begin{questions}
+  \item احسب بالتدوير إلى الوحدة من الدرجة قيس الزاوية $\widehat{BAC}$ ثمّ استنتج قيس الزاوية $\widehat{BOC}$.
+  \item $F$ هي صورة $B$ بالانسحاب الذي شعاعه $\vect{OB}$، المستقيم الذي يشمل $F$ ويوازي $(BC)$ يقطع $(AC)$ في $D$. احسب $DF$.
+\end{questions}
+\textbf{ملاحظة:} يُطلب إنجاز الشكل الهندسي.
+\begin{solution}
+  \khatwa{الشكل الهندسي:}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.42,line cap=round]
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (-4,0); \coordinate (B) at (4,0); \coordinate (F) at (8,0);
+    \coordinate (C) at (2.875,{3*sqrt(55)/8});
+    \coordinate (D) at (6.3125,{4.5*sqrt(55)/8});
+    \draw[bxmain,thick] (O) circle (4);
+    \draw[bxmain,thick] (A)--(F) (A)--(D);
+    \draw[bxpts,thick] (B)--(C) (F)--(D);
+    \draw[bxsol,thick] (O)--(C);
+    \rRight{A}{C}{B}
+    \draw[bxaccent,thick] (2,-0.15)--(2,0.15) (6,-0.15)--(6,0.15);
+    \draw[bxpts,thick] (A) ++(0:1.5) arc (0:22.02:1.5);
+    \draw[bxsol,thick] (O) ++(0:1.1) arc (0:44.05:1.1);
+    \fill (O) circle (2.2pt) (A) circle (2.2pt) (B) circle (2.2pt) (C) circle (2.2pt) (D) circle (2.2pt) (F) circle (2.2pt);
+    \node[below,font=\scriptsize\bfseries] at (O) {$O$};
+    \node[left,font=\scriptsize\bfseries] at (A) {$A$};
+    \node[below,font=\scriptsize\bfseries] at (B) {$B$};
+    \node[below right,font=\scriptsize\bfseries] at (F) {$F$};
+    \node[above=3pt,font=\scriptsize\bfseries] at (C) {$C$};
+    \node[above right,font=\scriptsize\bfseries] at (D) {$D$};
+  \end{tikzpicture}
+  \end{figltr}
+  إنجاز الشكل الهندسي بدقّة. \pts{0.5}\\
+  \khatwa{1. حساب $\widehat{BAC}$ واستنتاج $\widehat{BOC}$:}
+  بما أنّ $C \in (T)$ و $[AB]$ قطر للدائرة $(T)$، فالمثلث $ABC$ قائم في $C$. \pts{0.5}\\
+  في المثلث $ABC$ القائم في $C$: $\sin\widehat{BAC} = \dfrac{BC}{AB} = \dfrac{3}{8} = 0{,}375 \implies \widehat{BAC} \approx 22^\circ$. \pts{0.75}\\
+  الزاوية $\widehat{BOC}$ مركزية تحصر نفس القوس $\wideparen{BC}$ مع المحيطية $\widehat{BAC}$، إذن $\widehat{BOC} = 2\widehat{BAC} \approx 44^\circ$. \pts{0.5}\\
+  \khatwa{2. حساب الطول $DF$:}
+  $F$ صورة $B$ بالانسحاب $\vect{OB}$ معناه $\vect{BF} = \vect{OB}$، إذن $BF = OB = 4\,\mathrm{cm}$ و $AF = 8 + 4 = 12\,\mathrm{cm}$.\\
+  في المثلث $ADF$ لدينا $B \in [AF]$ و $C \in [AD]$ و $(BC) \parallel (DF)$. بتطبيق خاصية طالس:\\
+  $\dfrac{AB}{AF} = \dfrac{BC}{DF} \implies \dfrac{8}{12} = \dfrac{3}{DF} \implies DF = \dfrac{3 \times 12}{8} = 4{,}5\,\mathrm{cm}$. \pts{0.75}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[3][الأشعة في المعلم]
+$(O\,;\,\vec{i},\vec{j})$ معلم متعامد ومتجانس للمستوي.
+\begin{questions}
+  \item علّم النقط: $A(2\,;\,-1)$، $B(-2\,;\,3)$، $C(-4\,;\,-3)$.
+  \item احسب الطول $AC$ واستنتج نوع المثلث $ABC$ علماً أنّ $BC = 2\sqrt{10}$.
+  \item احسب إحداثيّتَي النقطة $D$ حتّى يكون $\vect{CA} = \vect{BD}$.
+  \item بيّن أنّ $(CD) \perp (AB)$.
+\end{questions}
+\begin{solution}
+  \khatwa{1. تعليم النقط في المعلم:}
+  \begin{figltr}
+  \begin{tikzpicture}[scale=0.38,line cap=round]
+    \rAxes{-4.6}{4.8}{-3.6}{5.6}
+    \draw[bxmain,thick] (-4,-3)--(2,-1)--(4,5)--(-2,3)--cycle;
+    \draw[bxsol,dashed] (-4,-3)--(4,5) (2,-1)--(-2,3);
+    \rPt[bxmain]{2,-1}{right}{A}
+    \rPt[bxmain]{-2,3}{above left}{B}
+    \rPt[bxmain]{-4,-3}{below left}{C}
+    \rPt[bxpts]{4,5}{above right}{D}
+  \end{tikzpicture}
+  \end{figltr}
+  تعليم النقط $A(2\,;\,-1)$، $B(-2\,;\,3)$، $C(-4\,;\,-3)$. \pts{0.75}\\
+  \khatwa{2. حساب $AC$ ونوع المثلث $ABC$:}
+  $AC = \sqrt{(2 - (-4))^2 + (-1 - (-3))^2} = \sqrt{6^2 + 2^2} = \sqrt{40} = 2\sqrt{10}$.\\
+  بما أنّ $AC = BC = 2\sqrt{10}$، فالمثلث $ABC$ متساوي الساقين رأسه الأساسي $C$. \pts{0.75}\\
+  \khatwa{3. إحداثيّتا $D$ حيث $\vect{CA} = \vect{BD}$:}
+  $\vect{CA}\binom{2 - (-4)}{-1 - (-3)} = \binom{6}{2}$ و $\vect{BD}\binom{x_D + 2}{y_D - 3}$.\\
+  من $\vect{CA} = \vect{BD}$ نجد: $x_D + 2 = 6 \implies x_D = 4$ و $y_D - 3 = 2 \implies y_D = 5$، إذن $D(4\,;\,5)$. \pts{1.0}\\
+  \khatwa{4. تبيان أنّ $(CD) \perp (AB)$:}
+  بما أنّ $\vect{CA} = \vect{BD}$ فإنّ $CADB$ متوازي أضلاع، وفيه ضلعان متتاليان متقايسان ($CA = CB$)، فهو معيّن وقطراه متعامدان، ومنه $(CD) \perp (AB)$. \pts{0.5}
+\end{solution}
+\end{exercice}
+
+\begin{center}\bfseries\large الجزء الثاني: الوضعية الإدماجية (08 نقاط)\end{center}
+
+\begin{exercice}[8][الدوال الخطية والتآلفية: صيغتا اقتناء الجريدة]
+يقترح مدير صحيفة يومية على زبائنه صيغتين لاقتناء الجريدة:
+\begin{itemize}[nosep]
+  \item \textbf{الصيغة الأولى:} ثمن الجريدة $10\,\mathrm{DA}$.
+  \item \textbf{الصيغة الثانية:} ثمن الجريدة $8\,\mathrm{DA}$ مع اشتراك سنوي قدره $500\,\mathrm{DA}$.
+\end{itemize}
+\begin{questions}
+  \item انقل وأتمم الجدول:
+        \begin{center}
+        \small
+        \begin{tabular}{|c|c|c|c|}
+        \hline
+        عدد الجرائد المشتراة & $50$ & & \\
+        \hline
+        مبلغ الصيغة الأولى بـ $\mathrm{DA}$ & & $1000$ & \\
+        \hline
+        مبلغ الصيغة الثانية بـ $\mathrm{DA}$ & & & $3300$ \\
+        \hline
+        \end{tabular}
+        \end{center}
+  \item ليكن $x$ عدد الجرائد المشتراة. نسمّي $f(x)$ الثمن المدفوع بالصيغة الأولى و $g(x)$ الثمن المدفوع بالصيغة الثانية. عبّر عن $f(x)$ و $g(x)$ بدلالة $x$.
+  \item مثّل بيانياً الدالتين $f(x)$ و $g(x)$ في معلم متعامد ومتجانس $(O\,;\,\vec{i},\vec{j})$ حيث: $2\,\mathrm{cm}$ على محور الفواصل يمثّل $50$ جريدة و $2\,\mathrm{cm}$ على محور التراتيب يمثّل $500\,\mathrm{DA}$.
+  \item حلّ المعادلة $f(x) = g(x)$ وماذا يمثّل الحلّ؟
+  \item ما هي الصيغة الأفضل في الحالتين التاليتين: عند اقتناء $150$ جريدة؛ عند اقتناء $270$ جريدة.
+\end{questions}
+\begin{solution}
+  \khatwa{1. إتمام الجدول:}
+  عند $x=50$: الصيغة الأولى $500\,\mathrm{DA}$ والثانية $900\,\mathrm{DA}$؛ عند $1000\,\mathrm{DA}$ للأولى: $x = 100$ والثانية $1300\,\mathrm{DA}$؛ عند $3300\,\mathrm{DA}$ للثانية: $8x+500=3300 \implies x = 350$ والأولى $3500\,\mathrm{DA}$. \pts{2.0}
+  \begin{center}
+  \small
+  \begin{tabular}{|c|c|c|c|}
+  \hline
+  \rowcolor{bxmain} \hd{عدد الجرائد} & \hd{$50$} & \hd{$100$} & \hd{$350$} \\
+  \hline
+  الصيغة الأولى ($\mathrm{DA}$) & $500$ & $1000$ & $3500$ \\
+  \hline
+  الصيغة الثانية ($\mathrm{DA}$) & $900$ & $1300$ & $3300$ \\
+  \hline
+  \end{tabular}
+  \end{center}
+  \khatwa{2. التعبير بدلالة $x$:}
+  $f(x) = 10x$ \quad و \quad $g(x) = 8x + 500$. \pts{1.5}\\
+  \khatwa{3 و 4. التمثيل البياني وحلّ المعادلة $f(x) = g(x)$:}
+  \begin{figltr}
+  \begin{tikzpicture}
+  \begin{axis}[
+    width=7.0cm,height=4.5cm,
+    axis lines=middle,xlabel={$x$},ylabel={$y\;(\mathrm{DA})$},
+    xmin=0,xmax=370,ymin=0,ymax=3700,
+    xtick={0,50,150,250,350},ytick={0,500,1500,2500,3500},
+    scaled y ticks=false,tick label style={font=\tiny},
+    grid=both,grid style={bxgrid,very thin}
+  ]
+    \addplot[bxmain,line width=1.2pt,domain=0:350]{10*x};
+    \addplot[bxpts,line width=1.2pt,domain=0:350]{8*x+500};
+    \draw[bxsol,dashed,thin](axis cs:250,0)|-(axis cs:0,2500);
+    \fill[bxsol](axis cs:250,2500)circle(2pt);
+    \node[bxmain,font=\tiny\bfseries]at(axis cs:310,3400){$f$};
+    \node[bxpts,font=\tiny\bfseries]at(axis cs:320,2800){$g$};
+  \end{axis}
+  \end{tikzpicture}
+  \end{figltr}
+  تمثيل الدالتين $f$ و $g$ بيانياً باحترام السلم. \pts{1.0}\\
+  $10x = 8x + 500 \implies 2x = 500 \implies x = 250$. يمثّل هذا الحلّ عدد الجرائد التي يتساوى عندها ثمن الصيغتين ($2500\,\mathrm{DA}$). \pts{1.0}\\
+  \khatwa{5. الصيغة الأفضل:}
+  عند اقتناء $150$ جريدة ($150 < 250$): الصيغة الأولى أفضل ($1500\,\mathrm{DA} < 1700\,\mathrm{DA}$).\\
+  عند اقتناء $270$ جريدة ($270 > 250$): الصيغة الثانية أفضل ($2660\,\mathrm{DA} < 2700\,\mathrm{DA}$). \pts{1.5}\\
+  تنظيم وتقديم الورقة وإبراز النتائج. \pts{1.0}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

@@ -1,0 +1,547 @@
+% مكتبة البيان للمواضيع — سلسلة تمارين — صرّف بـ XeLaTeX
+\documentclass[serie,colonnes]{bayan-exam}
+\theme[C8892B]{14365D}
+
+\etablissement{متوسطة ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{السنة الرابعة متوسط}
+\axe{خاصية طاليس وخاصية فيثاغورس}
+\titre{السلسلة 02: خاصية طالس وخاصية فيثاغورس وعكسيتهما}
+
+\begin{document}
+\entete
+
+\souspartie{أولاً: التمارين}
+
+\begin{exercice}[][تطبيق طالس وعكسيتها]
+الشكل المقابل مرسوم بأطوال غير حقيقية (وحدة الطول هي السنتيمتر).\par
+$AN = 1{,}5$ ؛ $BC = 9$ ؛ $AC = 4{,}5$ ؛ $AB = 6$ ؛ $BD = 6$ و $(MN) \parallel (BC)$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.88,line cap=round]
+  \coordinate (A) at (1.6,2.8);
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (3.8,0);
+  \coordinate (M) at ($(A)!0.333!(B)$);
+  \coordinate (N) at ($(A)!0.333!(C)$);
+  \coordinate (D) at ($(B)!0.667!(C)$);
+  \draw[ramiNavy,thick] (A)--(B)--(C)--cycle;
+  \draw[ramiTeal,thick] (M)--(N);
+  \draw[ramiRed,thick] (M)--(D);
+  \node[above,font=\footnotesize\bfseries] at (A) {$A$};
+  \node[below left,font=\footnotesize\bfseries] at (B) {$B$};
+  \node[below right,font=\footnotesize\bfseries] at (C) {$C$};
+  \node[left,font=\footnotesize\bfseries] at (M) {$M$};
+  \node[right,font=\footnotesize\bfseries] at (N) {$N$};
+  \node[below,font=\footnotesize\bfseries] at (D) {$D$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{questions}
+\item احسب الطول $AM$.
+\item بيّن أنّ: $(MD) \parallel (AC)$.
+\end{questions}
+\begin{solution}
+\khatwa{1. حساب الطول $AM$}
+في المثلث $ABC$، لدينا $M \in [AB]$ و $N \in [AC]$ و $(MN) \parallel (BC)$.\par
+بتطبيق خاصية طالس:
+\begin{gather*}
+\frac{AM}{AB} = \frac{AN}{AC} \implies \frac{AM}{6} = \frac{1{,}5}{4{,}5} = \frac{1}{3}\\
+\implies AM = \frac{6 \times 1{,}5}{4{,}5} = 2\text{ cm}
+\end{gather*}
+\khatwa{2. إثبات أنّ $(MD) \parallel (AC)$}
+نحسب أولاً طول القطعة $[BM]$:
+\[
+BM = AB - AM = 6 - 2 = 4\text{ cm}
+\]
+نحسب النسبتين انطلاقاً من الرأس المشترك $B$:
+\[
+\frac{BM}{BA} = \frac{4}{6} = \frac{2}{3} \qquad\text{و}\qquad \frac{BD}{BC} = \frac{6}{9} = \frac{2}{3}
+\]
+نلاحظ أنّ $\dfrac{BM}{BA} = \dfrac{BD}{BC}$، وبما أنّ النقط $B$، $M$، $A$ والنقط $B$، $D$، $C$ في استقامية وبنفس الترتيب، فحسب الخاصية العكسية لطالس فإنّ:
+\[
+(MD) \parallel (AC)
+\]
+\fakh{ابدأ النسبتين في الخاصية العكسية دائماً من الرأس المشترك $B$؛ ولا تنسَ التصريح بشرطي الاستقامية والترتيب.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الدائرة وفيثاغورس وطالس]
+إليك الشكل المقابل مرسوم بأطوال غير حقيقية.\par
+$(S)$ دائرة مركزها $O$ وقطرها $[AC]$.\par
+$AB = 12\text{ cm}$ ؛ $BC = 5\text{ cm}$ ؛ $AF = 2{,}6\text{ cm}$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.85,line cap=round]
+  \coordinate (O) at (0,0);
+  \coordinate (C) at (-2.1,0);
+  \coordinate (A) at (2.1,0);
+  \coordinate (B) at (-1.0,{sqrt(2.1*2.1 - 1.0*1.0)});
+  \coordinate (E) at ($(A)!-0.42!(B)$);
+  \coordinate (F) at ($(A)!-0.42!(C)$);
+  \fill[ramiOrange!22] (A)--(B)--(C)--cycle;
+  \fill[ramiOrange!22] (A)--(E)--(F)--cycle;
+  \draw[ramiNavy,thick] (O) circle (2.1);
+  \draw[ramiNavy,thick] (C)--(F) (B)--(E) (B)--(C) (E)--(F);
+  \rRight{A}{E}{F}
+  \fill (O) circle (1.6pt);
+  \node[below,font=\footnotesize\bfseries] at (O) {$O$};
+  \node[left,font=\footnotesize\bfseries] at (C) {$C$};
+  \node[above right,font=\footnotesize\bfseries] at (A) {$A$};
+  \node[above left,font=\footnotesize\bfseries] at (B) {$B$};
+  \node[right,font=\footnotesize\bfseries] at (F) {$F$};
+  \node[below,font=\footnotesize\bfseries] at (E) {$E$};
+  \node[above,font=\scriptsize,ramiNavy] at (-1.9,1.35) {$(S)$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{questions}
+\item بيّن أنّ المثلث $ABC$ قائم في $B$.
+\item استنتج أنّ: $(BC) \parallel (EF)$.
+\item احسب $AC$ ؛ $AE$ ؛ $EF$.
+\item أيّ من المثلثين $ABC$ و $AEF$ يمثل تكبيراً للآخر؟ اذكر معامل التكبير.
+\end{questions}
+\begin{solution}
+\khatwa{1. إثبات أنّ المثلث $ABC$ قائم في $B$}
+النقطة $B$ تنتمي إلى الدائرة $(S)$ وأحد أضلاع المثلث $ABC$ هو $[AC]$ الذي يمثل قطراً لهذه الدائرة؛ إذن المثلث $ABC$ \textbf{قائم في $B$}.
+\khatwa{2. استنتاج أنّ $(BC) \parallel (EF)$}
+لدينا $(BC) \perp (BE)$ لأنّ $\widehat{ABC} = 90^\circ$ والنقط $B, A, E$ في استقامية.\par
+ومن التشفير في الشكل لدينا $(EF) \perp (BE)$ ($\widehat{AEF} = 90^\circ$).\par
+بما أنّ المستقيمين $(BC)$ و $(EF)$ عموديان على نفس المستقيم $(BE)$، فإنّ: $(BC) \parallel (EF)$.
+\khatwa{3. حساب الأطوال $AC$ و $AE$ و $EF$}
+في المثلث $ABC$ القائم في $B$، حسب خاصية فيثاغورس:
+\begin{gather*}
+AC^2 = AB^2 + BC^2 = 12^2 + 5^2 = 169\\
+\implies AC = \sqrt{169} = 13\text{ cm}
+\end{gather*}
+المستقيمان $(BE)$ و $(CF)$ متقاطعان في $A$ و $(BC) \parallel (EF)$. حسب خاصية طالس:
+\[
+\frac{AE}{AB} = \frac{AF}{AC} = \frac{EF}{BC} \implies \frac{AE}{12} = \frac{2{,}6}{13} = \frac{EF}{5}
+\]
+لدينا $\dfrac{2{,}6}{13} = 0{,}2 = \dfrac{1}{5}$، ومنه:
+\begin{gather*}
+AE = 12 \times 0{,}2 = 2{,}4\text{ cm}\\
+EF = 5 \times 0{,}2 = 1\text{ cm}
+\end{gather*}
+\khatwa{4. تعيين المكبّر ومعامل التكبير}
+المثلث \textbf{$ABC$} هو تكبير للمثلث $AEF$، ومعامل التكبير ($k > 1$) هو:
+\[
+k = \frac{AC}{AF} = \frac{13}{2{,}6} = 5
+\]
+\fakh{السؤال يطلب «معامل التكبير» وهو $5 > 1$ (من الصغير إلى الكبير)، وليس $0{,}2$ الذي هو معامل التصغير!}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][فيثاغورس وعكسية طالس]
+لاحظ الشكل المعطى: المستقيمان $(d_1)$ و $(d_2)$ متعامدان.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.85,line cap=round]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (0,1.3);
+  \coordinate (C) at (0,-2.3);
+  \coordinate (D) at (-2.7,0);
+  \coordinate (B) at (1.5,0);
+  \draw[ramiNavy,thick] (0,-2.8)--(0,1.9) node[right,font=\scriptsize] {$(d_1)$};
+  \draw[ramiNavy,thick] (-3.3,0)--(2.25,0) node[right,font=\scriptsize] {$(d_2)$};
+  \draw[ramiRed,line width=1.1pt] (A)--(B) (D)--(C);
+  \rRight{A}{O}{B}
+  \fill (O) circle (1.5pt) (A) circle (1.5pt) (B) circle (1.5pt) (C) circle (1.5pt) (D) circle (1.5pt);
+  \node[below left,font=\footnotesize\bfseries] at (O) {$O$};
+  \node[left,font=\footnotesize\bfseries] at (A) {$A$};
+  \node[below,font=\footnotesize\bfseries] at (B) {$B$};
+  \node[below right,font=\footnotesize\bfseries] at (C) {$C$};
+  \node[above left,font=\footnotesize\bfseries] at (D) {$D$};
+  \node[left,font=\scriptsize,ramiNavy] at (0,0.65) {$1{,}5$};
+  \node[below,font=\scriptsize,ramiNavy] at (-1.35,0) {$4$};
+  \node[above right,font=\scriptsize,ramiRed] at (0.75,0.65) {$2{,}5$};
+  \node[below left,font=\scriptsize,ramiRed] at (-1.35,-1.15) {$5$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{itemize}
+\item هل $(AB)$ يوازي $(DC)$؟
+\end{itemize}
+\begin{solution}
+\limadha{لإثبات توازي $(AB)$ و $(DC)$ بعكسية طالس نحتاج إلى $OB$ و $OC$؛ وبما أنّ $(d_1)\perp(d_2)$ في $O$ نحسبهما أولاً بخاصية فيثاغورس.}
+\khatwa{1. حساب $OB$ و $OC$ بخاصية فيثاغورس}
+\begin{itemize}
+\item في المثلث $AOB$ القائم في $O$:
+\begin{gather*}
+OB^2 = AB^2 - OA^2 = 2{,}5^2 - 1{,}5^2 = 4\\
+\implies OB = 2
+\end{gather*}
+\item في المثلث $DOC$ القائم في $O$:
+\begin{gather*}
+OC^2 = DC^2 - OD^2 = 5^2 - 4^2 = 9\\
+\implies OC = 3
+\end{gather*}
+\end{itemize}
+\khatwa{2. اختبار التوازي بالخاصية العكسية لطالس}
+نحسب النسبتين:
+\[
+\frac{OA}{OC} = \frac{1{,}5}{3} = 0{,}5 \qquad\text{و}\qquad \frac{OB}{OD} = \frac{2}{4} = 0{,}5
+\]
+لدينا $\dfrac{OA}{OC} = \dfrac{OB}{OD}$، والنقط $A, O, C$ والنقط $B, O, D$ في استقامية وبنفس الترتيب. فحسب الخاصية العكسية لطالس:
+\begin{center}
+\colorbox{bxsol!15}{\textbf{نعم، المستقيمان $(AB)$ و $(DC)$ متوازيان.}}
+\end{center}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][حساب أطوال بخاصية طالس (BEM 2010)]
+في الشكل المقابل $(BC) \parallel (EF)$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.85,line cap=round]
+  \coordinate (B) at (1.5,2.7);
+  \coordinate (C) at (0,0);
+  \coordinate (A) at (3.6,0);
+  \coordinate (E) at ($(A)!0.4!(B)$);
+  \coordinate (F) at ($(A)!0.4!(C)$);
+  \draw[ramiNavy,thick] (A)--(B)--(C)--cycle;
+  \draw[ramiRed,thick] (E)--(F);
+  \node[above,font=\footnotesize\bfseries] at (B) {$B$};
+  \node[below left,font=\footnotesize\bfseries] at (C) {$C$};
+  \node[below right,font=\footnotesize\bfseries] at (A) {$A$};
+  \node[above right,font=\footnotesize\bfseries] at (E) {$E$};
+  \node[below,font=\footnotesize\bfseries] at (F) {$F$};
+  \node[above left,font=\scriptsize,ramiNavy] at (0.7,1.4) {$7$};
+  \node[above right,font=\scriptsize,ramiNavy] at ($(B)!0.5!(E)$) {$3$};
+  \node[above right,font=\scriptsize,ramiNavy] at ($(E)!0.5!(A)$) {$2$};
+  \node[below,font=\scriptsize,ramiNavy] at ($(A)!0.5!(F)$) {$4$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{itemize}
+\item احسب الطولين $FC$ ؛ $EF$.
+\end{itemize}
+\begin{solution}
+\khatwa{1. تحديد المعطيات وتطبيق خاصية طالس}
+في المثلث $ABC$، لدينا $E \in [AB]$ و $F \in [AC]$ و $(BC) \parallel (EF)$، مع $AB = AE + EB = 2 + 3 = 5$.\par
+حسب خاصية طالس:
+\[
+\frac{AE}{AB} = \frac{AF}{AC} = \frac{EF}{BC} \implies \frac{2}{5} = \frac{4}{AC} = \frac{EF}{7}
+\]
+\khatwa{2. حساب $EF$ و $FC$}
+\begin{itemize}
+\item حساب $EF$: $EF = \dfrac{2 \times 7}{5} = \dfrac{14}{5} = 2{,}8$.
+\item حساب $AC$ ثم $FC$: $AC = \dfrac{4 \times 5}{2} = 10$، ومنه:
+\[
+FC = AC - AF = 10 - 4 = 6
+\]
+\end{itemize}
+\tahaqquq{$\dfrac{4}{10} = \dfrac{2}{5}$ و $\dfrac{2{,}8}{7} = \dfrac{2}{5}$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][عكسية طالس وفيثاغورس (BEM 2015)]
+الشكل المقابل مرسوم بأطوال غير حقيقية.\par
+$ABCD$ رباعي قطراه متعامدان ومتقاطعان في $O$ حيث:\par
+$OA = 12\text{ cm}$ ؛ $OB = 18\text{ cm}$ ؛ $OC = 5\text{ cm}$ ؛ $OD = 7{,}5\text{ cm}$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.82,line cap=round]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (-1.152,-1.536);
+  \coordinate (C) at (0.48,0.64);
+  \coordinate (B) at (2.304,-1.728);
+  \coordinate (D) at (-0.96,0.72);
+  \draw[ramiNavy,thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[ramiTeal,thick] (A)--(C) (B)--(D);
+  \rRight{A}{O}{B}
+  \node[below left,font=\footnotesize\bfseries] at (A) {$A$};
+  \node[below right,font=\footnotesize\bfseries] at (B) {$B$};
+  \node[above right,font=\footnotesize\bfseries] at (C) {$C$};
+  \node[above left,font=\footnotesize\bfseries] at (D) {$D$};
+  \node[above,font=\footnotesize\bfseries] at ($(O)+(0,0.08)$) {$O$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{questions}
+\item برهن أنّ المستقيمين $(AB)$ و $(CD)$ متوازيان.
+\item احسب الطول $AB$.
+\end{questions}
+\begin{solution}
+\khatwa{1. البرهان على توازي $(AB)$ و $(CD)$}
+نحسب النسبتين انطلاقاً من نقطة التقاطع $O$:
+\[
+\frac{OA}{OC} = \frac{12}{5} = 2{,}4 \qquad\text{و}\qquad \frac{OB}{OD} = \frac{18}{7{,}5} = 2{,}4
+\]
+لدينا $\dfrac{OA}{OC} = \dfrac{OB}{OD}$، والنقط $A, O, C$ والنقط $B, O, D$ في استقامية وبنفس الترتيب؛ إذن حسب الخاصية العكسية لخاصية طالس فإنّ:
+\[
+(AB) \parallel (CD)
+\]
+\khatwa{2. حساب الطول $AB$}
+بما أنّ القطرين $[AC]$ و $[BD]$ متعامدان في $O$، فالمثلث $OAB$ قائم في $O$. حسب خاصية فيثاغورس:
+\begin{gather*}
+AB^2 = OA^2 + OB^2 = 12^2 + 18^2\\
+= 144 + 324 = 468
+\end{gather*}
+ومنه القيمة المضبوطة:
+\[
+AB = \sqrt{468} = 6\sqrt{13}\text{ cm} \approx 21{,}6\text{ cm}
+\]
+(بالتدوير إلى $0{,}1\text{ cm}$ حسب قاعدة التدوير في الأطوال).
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][فيثاغورس وعكسية طالس (BEM 2018)]
+(وحدة الطول هي السنتيمتر). $ABCD$ مستطيل حيث: $AD = 6$ و $DC = 8$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.65,line cap=round]
+  \coordinate (A) at (0,3.0);
+  \coordinate (B) at (4.2,3.0);
+  \coordinate (C) at (4.2,0);
+  \coordinate (D) at (0,0);
+  \coordinate (E) at (3.15,3.0);
+  \coordinate (F) at (4.2,2.25);
+  \fill[ramiBlue!12] (D) rectangle (B);
+  \draw[ramiNavy,thick] (D) rectangle (B);
+  \draw[ramiNavy,thick] (A)--(C);
+  \draw[ramiRed,thick] (E)--(F);
+  \rRight{A}{D}{C} \rRight{A}{B}{C}
+  \node[above left,font=\footnotesize\bfseries] at (A) {$A$};
+  \node[above right,font=\footnotesize\bfseries] at (B) {$B$};
+  \node[below right,font=\footnotesize\bfseries] at (C) {$C$};
+  \node[below left,font=\footnotesize\bfseries] at (D) {$D$};
+  \node[above,font=\footnotesize\bfseries] at (E) {$E$};
+  \node[below right,font=\footnotesize\bfseries] at (F) {$F$};
+  \node[left,font=\scriptsize,ramiNavy] at (0,1.5) {$6$};
+  \node[below,font=\scriptsize,ramiNavy] at (2.1,0) {$8$};
+  \node[above,font=\scriptsize,ramiRed] at (3.67,3.0) {$2$};
+  \node[right,font=\scriptsize,ramiRed] at (4.2,2.65) {$1{,}5$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{questions}
+\item احسب الطول $AC$.
+\item $E$ و $F$ نقطتان من الضلعين $[AB]$ و $[BC]$ على الترتيب حيث: $BE = 2$ و $BF = 1{,}5$.\par
+-- بيّن أنّ: $(AC)$ يوازي $(EF)$.
+\end{questions}
+\begin{solution}
+\khatwa{1. حساب الطول $AC$}
+بما أنّ $ABCD$ مستطيل فالمثلث $ADC$ قائم في $D$. حسب خاصية فيثاغورس:
+\begin{gather*}
+AC^2 = AD^2 + DC^2 = 6^2 + 8^2 = 100\\
+\implies AC = \sqrt{100} = 10\text{ cm}
+\end{gather*}
+\khatwa{2. إثبات أنّ $(AC) \parallel (EF)$}
+بما أنّ $ABCD$ مستطيل فإنّ $BA = DC = 8\text{ cm}$ و $BC = AD = 6\text{ cm}$.\par
+في المثلث $BAC$ لدينا $E \in [BA]$ و $F \in [BC]$، نحسب النسبتين:
+\[
+\frac{BE}{BA} = \frac{2}{8} = 0{,}25 \qquad\text{و}\qquad \frac{BF}{BC} = \frac{1{,}5}{6} = 0{,}25
+\]
+لدينا $\dfrac{BE}{BA} = \dfrac{BF}{BC}$، والنقط $B, E, A$ والنقط $B, F, C$ في استقامية وبنفس الترتيب؛ إذن حسب الخاصية العكسية لطالس فإنّ: $(AC) \parallel (EF)$.
+\end{solution}
+\end{exercice}
+
+\souspartie{ثانياً: الوضعيات الإدماجية}
+
+\begin{exercice}[][المقص]
+الشكل المقابل يمثل مقصاً، مهما كانت الفتحة فإنّ $(MN) \parallel (BC)$ متوازيان حيث:
+$AB = AC = 5\text{ cm}$ ؛ $AM = AN = 6\text{ cm}$.\par
+عند استعمال هذا المقص فإنّ أكبر فتحة بين $M$ و $N$ تساوي $9\text{ cm}$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.85,line cap=round]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (-2.0,0.85);
+  \coordinate (C) at (-2.0,-0.85);
+  \coordinate (M) at (2.4,1.02);
+  \coordinate (N) at (2.4,-1.02);
+  \draw[ramiGray!70,line width=2.2pt] (B)--(N) (C)--(M);
+  \draw[ramiRed,dashed,thick] (B)--(C) (M)--(N);
+  \draw[ramiNavy,thick] (2.7,1.28) circle (0.36);
+  \draw[ramiNavy,thick] (2.7,-1.28) circle (0.36);
+  \fill[ramiNavy] (A) circle (2.2pt);
+  \node[above,font=\footnotesize\bfseries] at (0,0.12) {$A$};
+  \node[above left,font=\footnotesize\bfseries] at (B) {$B$};
+  \node[below left,font=\footnotesize\bfseries] at (C) {$C$};
+  \node[above left=2pt,font=\footnotesize\bfseries] at (M) {$M$};
+  \node[below left=2pt,font=\footnotesize\bfseries] at (N) {$N$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{itemize}
+\item احسب أكبر فتحة بين $B$ و $C$.
+\end{itemize}
+\begin{solution}
+المستقيمان $(BN)$ و $(CM)$ متقاطعان في $A$ ولدينا $(BC) \parallel (MN)$ (وضعية فراشة لطالس).\par
+حسب خاصية طالس:
+\[
+\frac{AB}{AN} = \frac{AC}{AM} = \frac{BC}{MN}
+\]
+بالتعويض ($AB = 5$، $AN = 6$، $MN = 9$):
+\[
+\frac{5}{6} = \frac{BC}{9} \implies BC = \frac{5 \times 9}{6} = \frac{45}{6} = 7{,}5\text{ cm}
+\]
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][عمق الحفرة]
+تمعّن في الشكل الآتي:
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.9,line cap=round]
+  \coordinate (B) at (0,0);
+  \coordinate (A) at (0,1.6);
+  \coordinate (M) at (1.5,0);
+  \coordinate (E) at (3.375,0);
+  \coordinate (F) at (3.375,-2.0);
+  % الأرض وجدار الحفرة
+  \fill[ramiOrange!12] (-0.6,-2.2) rectangle (1.5,0);
+  \fill[ramiOrange!12] (3.375,-2.2) rectangle (4.2,0);
+  \fill[ramiOrange!12] (1.5,-2.2) rectangle (3.375,-2.0);
+  \draw[ramiNavy,thick] (-0.6,0)--(1.5,0)--(1.5,-2.0)--(3.375,-2.0)--(3.375,0)--(4.2,0);
+  \draw[ramiGray,dashed] (1.5,0)--(3.375,0);
+  % القامة وخط البصر
+  \draw[ramiTeal,line width=1.4pt] (B)--(A);
+  \draw[ramiRed,dashed,thick] (A)--(F);
+  \rRight{A}{B}{M} \rRight{M}{E}{F}
+  \node[below left,font=\footnotesize\bfseries] at (B) {$B$};
+  \node[above,font=\footnotesize\bfseries] at (A) {$A$};
+  \node[above,font=\footnotesize\bfseries] at (M) {$M$};
+  \node[above right,font=\footnotesize\bfseries] at (E) {$E$};
+  \node[below right,font=\footnotesize\bfseries] at (F) {$F$};
+  \node[left,font=\scriptsize,ramiTeal] at (0,0.8) {$1{,}6\text{ m}$};
+  \node[above,font=\scriptsize,ramiNavy] at (0.75,0.05) {$1{,}2\text{ m}$};
+  \node[above,font=\scriptsize,ramiNavy] at (2.44,0.05) {$1{,}5\text{ m}$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{itemize}
+\item أوجد عمق الحفرة باستعمال المعطيات الموضحة في الشكل.
+\end{itemize}
+\begin{solution}
+\khatwa{1. إثبات التوازي}
+من تشفير الشكل لدينا $(AB) \perp (BE)$ و $(EF) \perp (BE)$، إذن $(AB) \parallel (EF)$.
+\khatwa{2. حساب عمق الحفرة $EF$ بخاصية طالس}
+المستقيمان $(AF)$ و $(BE)$ متقاطعان في $M$ و $(AB) \parallel (EF)$. حسب خاصية طالس في المثلثين $ABM$ و $FEM$:
+\begin{gather*}
+\frac{MB}{ME} = \frac{AB}{EF} \implies \frac{1{,}2}{1{,}5} = \frac{1{,}6}{EF}\\
+\implies EF = \frac{1{,}5 \times 1{,}6}{1{,}2} = 2\text{ m}
+\end{gather*}
+إذن عمق الحفرة هو \textbf{$2\text{ m}$}.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][عرض نهر]
+أراد أحمد تقدير عرض نهر، لهذا رسم مستقيمين متوازيين $(MN)$ و $(EF)$. عن طريق البصر جعل على استقامية النقط $A$، $M$، $E$ من ناحية والنقط $A$، $N$، $F$ من الجانب الآخر.\par
+قام أحمد بقياس الأطوال $MN$، $EF$، $EM$ فوجد:
+\[
+MN = 2\text{ m} \quad\text{؛}\quad EF = 5\text{ m} \quad\text{؛}\quad EM = 6\text{ m}
+\]
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.88,line cap=round]
+  % شريط النهر
+  \fill[ramiTeal!18] (0.5,0.2) .. controls (2.2,0.5) and (3.5,-0.1) .. (5.2,0.2)
+    -- (5.2,1.25) .. controls (3.5,0.95) and (2.2,1.55) .. (0.5,1.25) -- cycle;
+  \coordinate (A) at (2.8,-0.5);
+  \coordinate (E) at (1.0,2.1);
+  \coordinate (F) at (4.5,2.1);
+  \coordinate (M) at ($(A)!0.4!(E)$);
+  \coordinate (N) at ($(A)!0.4!(F)$);
+  \draw[ramiNavy,thick] (E)--(A)--(F);
+  \draw[ramiRed,thick] (E)--(F) (M)--(N);
+  \node[below,font=\footnotesize\bfseries] at (A) {$A$};
+  \node[above left,font=\footnotesize\bfseries] at (E) {$E$};
+  \node[above right,font=\footnotesize\bfseries] at (F) {$F$};
+  \node[left,font=\footnotesize\bfseries] at (M) {$M$};
+  \node[right,font=\footnotesize\bfseries] at (N) {$N$};
+  \node[above,font=\scriptsize,ramiRed] at (2.75,2.1) {$EF$};
+  \node[below,font=\scriptsize,ramiRed] at (2.8,0.55) {$MN$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{itemize}
+\item احسب $AM$.
+\end{itemize}
+\begin{solution}
+\khatwa{1. تطبيق خاصية طالس}
+في المثلث $AEF$، لدينا $M \in [AE]$ و $N \in [AF]$ و $(MN) \parallel (EF)$. حسب خاصية طالس:
+\[
+\frac{AM}{AE} = \frac{MN}{EF}
+\]
+\khatwa{2. حل المعادلة وإيجاد $AM$}
+نضع $AM = x$ (بالمتر)، فيكون $AE = AM + ME = x + 6$. بالتعويض بالمعطيات ($MN = 2\text{ m}$، $EF = 5\text{ m}$، $EM = 6\text{ m}$):
+\begin{gather*}
+\frac{x}{x + 6} = \frac{2}{5} \implies 5x = 2(x + 6)\\
+\implies 5x = 2x + 12 \implies 3x = 12\\
+\implies x = 4\text{ m}
+\end{gather*}
+إذن الطول المطلوب هو $AM = 4\text{ m}$.
+\tahaqquq{$AE = 4 + 6 = 10\text{ m}$، ومنه $\dfrac{AM}{AE} = \dfrac{4}{10} = \dfrac{2}{5} = \dfrac{MN}{EF}$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الكسوف الحلقي بالجزائر]
+الكسوف هو ظاهرة تحجب فيها الشمس بمرور القمر بين الأرض والشمس، وهي ظاهرة تحدث كلّ $6$ أشهر، إلّا أنّها تلاحظ في أماكن معينة من الكرة الأرضية. في $03$ أكتوبر $2005$ حدث كسوف حلقي بالجزائر. إليك مخطط الكسوف.\par
+إذا علمت أنّ: نصف قطر الشمس هو $695\,000\text{ km}$، نصف قطر القمر هو $1736\text{ km}$، وبعد مركز الشمس عن مركز الأرض هو $150\,000\,000\text{ km}$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.88,line cap=round]
+  \coordinate (S) at (0,0);
+  \coordinate (L) at (4.5,0);
+  \coordinate (T) at (6.7,0);
+  \coordinate (M) at (0,1.45);
+  \coordinate (N) at (4.5,0.476);
+  \coordinate (Mp) at (0,-1.45);
+  \coordinate (Np) at (4.5,-0.476);
+  % ظل القمر
+  \fill[ramiGray!25] (L)--(N)--(T)--(Np)--cycle;
+  % الأجرام السماوية
+  \fill[ramiGold!70] (S) circle (1.45);
+  \draw[ramiOrange!90!black,thick] (S) circle (1.45);
+  \fill[ramiGray!55] (L) circle (0.476);
+  \draw[ramiNavy,thick] (L) circle (0.476);
+  \fill[ramiBlue!65] (T) circle (0.72);
+  \draw[ramiNavy,thick] (T) circle (0.72);
+  % المحور والمماسات وأنصاف الأقطار
+  \draw[ramiNavy,thick] (S)--(T);
+  \draw[ramiRed,thick] (M)--(T) (Mp)--(T);
+  \draw[ramiNavy,thick] (S)--(M) (L)--(N);
+  \rRight{M}{S}{T} \rRight{N}{L}{T}
+  \node[below,font=\footnotesize\bfseries] at (S) {$S$};
+  \node[above,font=\footnotesize\bfseries] at (M) {$M$};
+  \node[below,font=\footnotesize\bfseries] at (L) {$L$};
+  \node[above,font=\footnotesize\bfseries] at (N) {$N$};
+  \node[below right,font=\footnotesize\bfseries] at (T) {$T$};
+  \node[below=1.55cm,font=\scriptsize\bfseries,ramiOrange!90!black] at (S) {\RL{الشمس}};
+  \node[below=0.55cm,font=\scriptsize\bfseries,ramiNavy] at (L) {\RL{القمر}};
+  \node[below=0.8cm,font=\scriptsize\bfseries,ramiBlue] at (T) {\RL{الأرض}};
+  \node[font=\scriptsize,ramiGray] at (5.45,-0.95) {\RL{ظل القمر}};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{itemize}
+\item ما هو بعد مركز القمر عن مركز الأرض؟
+\end{itemize}
+\begin{solution}
+\khatwa{1. إثبات التوازي}
+من الشكل لدينا $(SM) \perp (ST)$ و $(LN) \perp (ST)$، إذن المستقيمان $(LN)$ و $(SM)$ متوازيان.
+\khatwa{2. حساب بعد مركز القمر عن مركز الأرض ($TL$)}
+في المثلث $TSM$ لدينا $L \in [TS]$ و $N \in [TM]$ و $(LN) \parallel (SM)$. حسب خاصية طالس:
+\[
+\frac{TL}{TS} = \frac{LN}{SM}
+\]
+بالتعويض ($TS = 150\,000\,000\text{ km}$، $LN = 1736\text{ km}$، $SM = 695\,000\text{ km}$):
+\begin{align*}
+\frac{TL}{150\,000\,000} &= \frac{1736}{695\,000}\\
+\implies TL &= \frac{1736 \times 150\,000\,000}{695\,000}\\
+            &= \frac{52\,080\,000}{139}\text{ km}
+\end{align*}
+نحسب النتيجة المدوّرة إلى $0{,}1\text{ km}$ وإلى الوحدة:
+\[
+TL \approx 374\,676{,}3\text{ km}
+\]
+(أي حوالي $374\,676\text{ km}$).
+\tahaqquq{المتوسط الحقيقي لبعد القمر عن الأرض يقارب $384\,400\text{ km}$، والنتيجة منسجمة تماماً مع معطيات المسألة الفلكية.}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

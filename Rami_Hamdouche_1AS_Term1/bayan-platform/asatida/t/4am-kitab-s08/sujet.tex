@@ -1,0 +1,664 @@
+% مكتبة البيان للمواضيع — سلسلة تمارين — صرّف بـ XeLaTeX
+\documentclass[serie,colonnes]{bayan-exam}
+\theme[C8892B]{14365D}
+
+\etablissement{متوسطة ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{السنة الرابعة متوسط}
+\axe{جملة معادلتين من الدرجة الأولى بمجهولين}
+\titre{السلسلة 08: جملة معادلتين من الدرجة الأولى بمجهولين}
+
+\begin{document}
+\entete
+
+\souspartie{أولاً: التمارين}
+
+\begin{exercice}[][التحقّق من حلّ معادلة بمجهولين]
+نعتبر المعادلة التالية $x - y = 4$ من الدرجة الأولى بمجهولين.
+\begin{itemize}
+\item اذكر إن كانت كلّ من الثنائيات الآتية حلّاً لهذه المعادلة مع التعليل:
+\[
+(0\,;\,1) \quad\text{؛}\quad (2\,;\,-2) \quad\text{؛}\quad (-2\,;\,2)
+\]
+\end{itemize}
+\begin{solution}
+لتحديد ما إذا كانت الثنائية $(x\,;\,y)$ حلّاً للمعادلة $x - y = 4$، نعوّض قيمتَي $x$ و $y$ في الطرف الأيسر ونقارن الناتج بالعدد $4$:
+\begin{itemize}
+\item من أجل $(0\,;\,1)$: $0 - 1 = -1 \neq 4$، إذن الثنائية $(0\,;\,1)$ \textbf{ليست حلّاً} للمعادلة.
+\item من أجل $(2\,;\,-2)$: $2 - (-2) = 2 + 2 = 4$، إذن الثنائية $(2\,;\,-2)$ \textbf{حلّ للمعادلة}.
+\item من أجل $(-2\,;\,2)$: $-2 - 2 = -4 \neq 4$، إذن الثنائية $(-2\,;\,2)$ \textbf{ليست حلّاً} للمعادلة.
+\end{itemize}
+\fakh{انتبه إلى ترتيب إحداثيّي الثنائية $(x\,;\,y)$ وإلى قاعدة الإشارات: $2 - (-2) = 4$ أمّا $-2 - 2 = -4$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][إيجاد حلول لمعادلة بمجهولين]
+اذكر حلّين مختلفين لكلّ معادلة من المعادلات الآتية:
+\begin{harfs}
+\item $x - y = 0$
+\item $4x + 2y = 5$
+\item $4x - 5y = -2$
+\end{harfs}
+\begin{solution}
+نختار قيماً بسيطة لأحد المجهولين ونحسب المجهول الآخر:
+\begin{harfs}
+\item المعادلة $x - y = 0$ تكافئ $y = x$:
+  \begin{itemize}
+  \item من أجل $x = 0$ نجد $y = 0$؛ من أجل $x = 1$ نجد $y = 1$. إذن الحلّان: $(0\,;\,0)$ و $(1\,;\,1)$.
+  \end{itemize}
+\item المعادلة $4x + 2y = 5$:
+  \begin{itemize}
+  \item من أجل $x = 0$: $2y = 5 \implies y = 2{,}5$.
+  \item من أجل $x = 1$: $4 + 2y = 5 \implies 2y = 1 \implies y = 0{,}5$.
+  \item إذن الحلّان: $(0\,;\,2{,}5)$ و $(1\,;\,0{,}5)$.
+  \end{itemize}
+\item المعادلة $4x - 5y = -2$:
+  \begin{itemize}
+  \item من أجل $y = 0$: $4x = -2 \implies x = -0{,}5$.
+  \item من أجل $y = 2$: $4x - 10 = -2 \implies 4x = 8 \implies x = 2$.
+  \item إذن الحلّان: $(-0{,}5\,;\,0)$ و $(2\,;\,2)$.
+  \end{itemize}
+\end{harfs}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][اختبار حلّ جملة معادلتين]
+لتكن الجملة التالية:
+\[
+\begin{cases}
+3x + y = 7 \\
+5x + 2y = 11
+\end{cases}
+\]
+\begin{itemize}
+\item عيّن الحلّ المناسب لهذه الجملة: $(3\,;\,2)$ ؛ $(3\,;\,-2)$ ؛ $(-3\,;\,-2)$.
+\end{itemize}
+\begin{solution}
+تكون الثنائية $(x\,;\,y)$ حلّاً للجملة إذا حقّقت \textbf{المعادلتين معاً}:
+\begin{itemize}
+\item الثنائية $(3\,;\,2)$: $3(3) + 2 = 11 \neq 7$ (لا تحقّق المعادلة الأولى).
+\item الثنائية $(3\,;\,-2)$:
+  \[
+  \begin{cases}
+  3(3) + (-2) = 9 - 2 = 7 \\
+  5(3) + 2(-2) = 15 - 4 = 11
+  \end{cases}
+  \]
+  المعادلتان محقّقتان معاً!
+\item الثنائية $(-3\,;\,-2)$: $3(-3) + (-2) = -11 \neq 7$ (لا تحقّق الأولى).
+\end{itemize}
+إذن الحلّ المناسب للجملة هو الثنائية $(3\,;\,-2)$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][حلّ جمل معادلتين بطرق مختلفة]
+حلّ جمل المعادلتين مع اختيار أيّ طريقة مع توضيح جميع الخطوات:
+{\small
+\begin{gather*}
+\begin{cases} 3x - 15y = -2 \\ 6x + 10y = 4 \end{cases}
+\;\text{؛}\;
+\begin{cases} x + 1{,}5y = 2 \\ 2{,}5x + 0{,}5y = -1{,}5 \end{cases} \\
+\begin{cases} \dfrac{x}{3} - \dfrac{y}{6} = 2 \\[5pt] \dfrac{x}{2} + \dfrac{y}{3} = -\dfrac{1}{2} \end{cases}
+\end{gather*}}
+\begin{solution}
+\khatwa{1. حلّ الجملة الأولى: $\begin{cases} 3x - 15y = -2 & (1) \\ 6x + 10y = 4 & (2) \end{cases}$}
+\limadha{لاحظ أنّ $6 = 2 \times 3$؛ بضرب $(1)$ في $-2$ نتخلّص من $x$ بخطوة واحدة!}
+نضرب طرفي المعادلة $(1)$ في $-2$:
+\[
+\begin{cases} -6x + 30y = 4 & (3) \\ 6x + 10y = 4 & (2) \end{cases}
+\]
+بجمع $(3)$ و $(2)$ طرفاً لطرف:
+\[
+40y = 8 \implies y = \frac{8}{40} = \frac{1}{5} = 0{,}2
+\]
+نعوّض $y = \dfrac{1}{5}$ في $(1)$:
+\begin{align*}
+3x - 15\left(\frac{1}{5}\right) &= -2 \implies 3x - 3 = -2 \\
+&\implies 3x = 1 \implies x = \frac{1}{3}
+\end{align*}
+إذن حلّ الجملة الأولى هو الثنائية $\left(\dfrac{1}{3}\,;\,\dfrac{1}{5}\right)$.
+
+\khatwa{2. حلّ الجملة الثانية: $\begin{cases} x + 1{,}5y = 2 & (1) \\ 2{,}5x + 0{,}5y = -1{,}5 & (2) \end{cases}$}
+من المعادلة $(1)$ نعزل $x$: $x = 2 - 1{,}5y \quad (3)$.\\
+نعوّض في $(2)$:
+\begin{align*}
+2{,}5(2 - 1{,}5y) + 0{,}5y &= -1{,}5 \\
+5 - 3{,}75y + 0{,}5y &= -1{,}5 \\
+-3{,}25y &= -6{,}5 \implies y = \frac{-6{,}5}{-3{,}25} = 2
+\end{align*}
+نعوّض $y = 2$ في $(3)$: $x = 2 - 1{,}5(2) = 2 - 3 = -1$.\\
+إذن حلّ الجملة الثانية هو الثنائية $(-1\,;\,2)$.
+
+\khatwa{3. حلّ الجملة الثالثة: $\begin{cases} \dfrac{x}{3} - \dfrac{y}{6} = 2 & (1) \\ \dfrac{x}{2} + \dfrac{y}{3} = -\dfrac{1}{2} & (2) \end{cases}$}
+نتخلّص من المقامات أوّلاً: نضرب $(1)$ في $6$ و $(2)$ في $6$:
+\[
+\begin{cases} 2x - y = 12 & (3) \\ 3x + 2y = -3 & (4) \end{cases}
+\]
+من $(3)$ نجد $y = 2x - 12 \quad (5)$؛ نعوّض في $(4)$:
+\begin{align*}
+3x + 2(2x - 12) &= -3 \implies 7x - 24 = -3 \\
+&\implies 7x = 21 \implies x = 3
+\end{align*}
+نعوّض $x = 3$ في $(5)$: $y = 2(3) - 12 = -6$.\\
+إذن حلّ الجملة الثالثة هو الثنائية $(3\,;\,-6)$.
+\tahaqquq{$\dfrac{3}{3} - \dfrac{-6}{6} = 1 + 1 = 2$ و $\dfrac{3}{2} + \dfrac{-6}{3} = 1{,}5 - 2 = -0{,}5$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][ترييض علاقة عددية]
+أوجد عددين علماً أنّ مجموعهما $-3$ وأنّ الفرق بين ضعف العدد الأوّل وثلاثة أمثال العدد الثاني هو $14$.
+\begin{solution}
+نرمز للعدد الأوّل بـ $x$ وللعدد الثاني بـ $y$. نترجم المعطيات إلى جملة معادلتين:
+\[
+\begin{cases} x + y = -3 & (1) \\ 2x - 3y = 14 & (2) \end{cases}
+\]
+من $(1)$ نجد $x = -3 - y \quad (3)$. نعوّض في $(2)$:
+\begin{align*}
+2(-3 - y) - 3y &= 14 \\
+-6 - 2y - 3y &= 14 \\
+-5y &= 20 \implies y = -4
+\end{align*}
+نعوّض $y = -4$ في $(3)$: $x = -3 - (-4) = 1$.\\
+إذن العددان هما $1$ (الأوّل) و $-4$ (الثاني).
+\tahaqquq{$1 + (-4) = -3$ و $2(1) - 3(-4) = 2 + 12 = 14$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][عددان طبيعيان بمجموع وفرق معلومين]
+عددان طبيعيان مجموعهما $2020$ والفرق بينهما $32$.
+\begin{itemize}
+\item عيّن هذين العددين.
+\end{itemize}
+\begin{solution}
+نفرض العدد الأكبر $x$ والعدد الأصغر $y$ ($x > y$):
+\[
+\begin{cases} x + y = 2020 & (1) \\ x - y = 32 & (2) \end{cases}
+\]
+بجمع المعادلتين $(1)$ و $(2)$ طرفاً لطرف:
+\[
+2x = 2052 \implies x = \frac{2052}{2} = 1026
+\]
+نعوّض في $(1)$: $1026 + y = 2020 \implies y = 2020 - 1026 = 994$.\\
+إذن العددان الطبيعيان هما $1026$ و $994$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][البحث عن كسر]
+أوجد كسراً، إذا أضفنا إلى بسطه $1$ وأنقصنا من مقامه $1$ يكون ناتج الكسر هو $1$، وإذا أضفنا إلى المقام $1$ يكون ناتج الكسر مساوياً $\dfrac{1}{2}$.
+\begin{solution}
+نرمز لبسط الكسر بالرمز $x$ ولمقامه بالرمز $y$ ($y \neq 0$، $y \neq 1$، $y \neq -1$):
+\begin{gather*}
+\begin{cases} \dfrac{x+1}{y-1} = 1 \\[5pt] \dfrac{x}{y+1} = \dfrac{1}{2} \end{cases}
+\iff
+\begin{cases} x + 1 = y - 1 \\ 2x = y + 1 \end{cases} \\
+\iff
+\begin{cases} x - y = -2 & (1) \\ 2x - y = 1 & (2) \end{cases}
+\end{gather*}
+بطرح $(1)$ من $(2)$ طرفاً لطرف:
+\[
+(2x - y) - (x - y) = 1 - (-2) \implies x = 3
+\]
+نعوّض $x = 3$ في $(1)$: $3 - y = -2 \implies y = 5$.\\
+إذن الكسر المطلوب هو $\dfrac{3}{5}$.
+\tahaqquq{$\dfrac{3+1}{5-1} = \dfrac{4}{4} = 1$ و $\dfrac{3}{5+1} = \dfrac{3}{6} = \dfrac{1}{2}$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][القسمة الإقليدية ومجموع عددين]
+أوجد عددين علماً أنّ مجموعهما $260$ وإذا قسمنا أكبرهما على أصغرهما يكون الحاصل $2$ والباقي $50$.
+\begin{solution}
+ليكن $x$ العدد الأكبر و $y$ العدد الأصغر (حيث $y > 50$ لأنّ الباقي أصغر من القاسم):
+\[
+\begin{cases} x + y = 260 & (1) \\ x = 2y + 50 & (2) \end{cases}
+\]
+نعوّض $x = 2y + 50$ من $(2)$ في $(1)$:
+\[
+(2y + 50) + y = 260 \implies 3y = 210 \implies y = 70
+\]
+(وهو يحقّق الشرط $70 > 50$). نعوّض في $(2)$: $x = 2(70) + 50 = 190$.\\
+إذن العددان هما $190$ و $70$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][زاويتان متتامّتان]
+$x$ و $y$ هما قيسا زاويتين بالدرجات. أوجد $x$ و $y$، إذا كان $x$ ينقص عن $y$ بـ $30^\circ$ وكانت الزاويتان متتامّتين.
+\begin{solution}
+\tadhkir{مجموع قيسَي زاويتين متتامّتين هو $90^\circ$، ومجموع قيسَي زاويتين متكاملتين هو $180^\circ$.}
+تُترجَم المعطيات إلى الجملة:
+\[
+\begin{cases} x + y = 90 & (1) \\ x = y - 30 & (2) \end{cases}
+\]
+نعوّض $(2)$ في $(1)$:
+\[
+(y - 30) + y = 90 \implies 2y = 120 \implies y = 60^\circ
+\]
+ومنه $x = 60 - 30 = 30^\circ$. إذن $x = 30^\circ$ و $y = 60^\circ$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][زاويتان متكاملتان]
+$\alpha$ و $\beta$ هما قيسا زاويتين بالدرجات. أوجد $\alpha$ و $\beta$، إذا كان $\alpha$ يزيد عن $\beta$ بـ $40^\circ$ وكانت الزاويتان متكاملتين.
+\begin{solution}
+بما أنّ الزاويتين متكاملتان فإنّ $\alpha + \beta = 180$، وبما أنّ $\alpha$ يزيد عن $\beta$ بـ $40$ فإنّ $\alpha = \beta + 40$:
+\[
+\begin{cases} \alpha + \beta = 180 & (1) \\ \alpha - \beta = 40 & (2) \end{cases}
+\]
+بجمع $(1)$ و $(2)$ طرفاً لطرف: $2\alpha = 220 \implies \alpha = 110^\circ$.\\
+ومنه $\beta = 180 - 110 = 70^\circ$. إذن $\alpha = 110^\circ$ و $\beta = 70^\circ$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][المثلث القائم والمحيط]
+$ABC$ مثلث قائم في $A$ حيث: $AB = 4\,\mathrm{cm}$. إذا علمت أنّ محيط المثلث $ABC$ يساوي $12\,\mathrm{cm}$، احسب الطولين $AC$ و $BC$.
+\begin{solution}
+نضع $AC = x$ و $BC = y$ (مع $y > x > 0$).
+\begin{itemize}
+\item من المحيط: $AB + AC + BC = 12$، أي $4 + x + y = 12$، ومنه $x + y = 8 \quad (1)$.
+\item من مبرهنة فيثاغورس في المثلث القائم في $A$: $BC^2 = AB^2 + AC^2 \implies y^2 - x^2 = 16 \quad (2)$.
+\end{itemize}
+نحلّل الطرف الأيسر لـ $(2)$ باستعمال المتطابقة الشهيرة $y^2 - x^2 = (y - x)(y + x)$:
+\begin{align*}
+(y - x)(y + x) &= 16 \implies 8(y - x) = 16 \\
+&\implies y - x = 2 \quad (3)
+\end{align*}
+نحلّ الجملة $\begin{cases} y + x = 8 \\ y - x = 2 \end{cases}$ بجمعهما: $2y = 10 \implies y = 5\,\mathrm{cm}$، ومنه $x = 3\,\mathrm{cm}$.\\
+إذن $AC = 3\,\mathrm{cm}$ و $BC = 5\,\mathrm{cm}$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][أبعاد حقل مستطيل الشكل]
+حقل مستطيل الشكل محيطه يساوي $220\,\mathrm{m}$. عند إنقاص $2\,\mathrm{m}$ من طوله وزيادة $2\,\mathrm{m}$ إلى عرضه، تزداد مساحته بـ $16\,\mathrm{m}^2$.
+\begin{itemize}
+\item أوجد بُعْدَي الحقل في البداية.
+\end{itemize}
+\begin{solution}
+نرمز لطول الحقل بـ $x$ ولعرضه بـ $y$ (بالمتر، $x > y > 0$):
+\begin{itemize}
+\item المحيط $2(x + y) = 220 \implies x + y = 110 \quad (1)$.
+\item المساحة الجديدة تساوي القديمة زائداً $16$:
+  \begin{align*}
+  (x - 2)(y + 2) &= xy + 16 \\
+  xy + 2x - 2y - 4 &= xy + 16 \\
+  2x - 2y &= 20 \\
+  \implies x - y &= 10 \quad (2)
+  \end{align*}
+\end{itemize}
+بجمع $(1)$ و $(2)$: $2x = 120 \implies x = 60\,\mathrm{m}$، ومنه $y = 110 - 60 = 50\,\mathrm{m}$.\\
+إذن بُعْدا الحقل في البداية هما: الطول $60\,\mathrm{m}$ والعرض $50\,\mathrm{m}$.
+\tahaqquq{المساحة الابتدائية $60 \times 50 = 3000\,\mathrm{m}^2$، والمساحة الجديدة $58 \times 52 = 3016\,\mathrm{m}^2$ (زيادة بـ $16\,\mathrm{m}^2$).}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][أطوال أضلاع بجذور تربيعية]
+$ABC$ مثلث مجموع طولا ضلعيه $[AB]$ و $[BC]$ يساوي $9\sqrt{3}$، وطول الضلع $[BC]$ يزيد عن طول الضلع $[AB]$ بـ $\sqrt{3}$.
+\begin{itemize}
+\item احسب الطولين $AB$ و $BC$.
+\end{itemize}
+\begin{solution}
+نضع $AB = x$ و $BC = y$:
+\[
+\begin{cases} x + y = 9\sqrt{3} & (1) \\ y - x = \sqrt{3} & (2) \end{cases}
+\]
+بجمع $(1)$ و $(2)$ طرفاً لطرف: $2y = 10\sqrt{3} \implies BC = y = 5\sqrt{3}$.\\
+بالتعويض في $(1)$: $x + 5\sqrt{3} = 9\sqrt{3} \implies AB = x = 4\sqrt{3}$.
+\end{solution}
+\end{exercice}
+
+\souspartie{ثانياً: الوضعيات الإدماجية}
+
+\begin{exercice}[][قارورات العسل]
+تحصّل فلّاح مختصّ في تربية النحل على $7\,\mathrm{kg}$ من العسل. لتسويق هذه الكمية، تمكّن من توزيعها على $18$ علبة زجاجية، بعضها من فئة $500\,\mathrm{g}$ والأخرى من فئة $250\,\mathrm{g}$، ممتلئة بالعسل.
+\begin{itemize}
+\item ما هو عدد قارورات كلّ فئة؟
+\end{itemize}
+\begin{solution}
+\khatwa{1. اختيار المجهولين وتوحيد الوحدات}
+نحوّل الكتلة الإجمالية إلى الغرام: $7\,\mathrm{kg} = 7000\,\mathrm{g}$.\\
+نفرض $x$ عدد قارورات فئة $500\,\mathrm{g}$ و $y$ عدد قارورات فئة $250\,\mathrm{g}$.
+\khatwa{2. تشكيل الجملة وحلّها}
+\[
+\begin{cases} x + y = 18 & (1) \\ 500x + 250y = 7000 & (2) \end{cases}
+\]
+بقسمة المعادلة $(2)$ على $250$ نحصل على: $2x + y = 28 \quad (3)$.\\
+بطرح $(1)$ من $(3)$:
+\[
+(2x + y) - (x + y) = 28 - 18 \implies x = 10
+\]
+نعوّض في $(1)$: $10 + y = 18 \implies y = 8$.\\
+إذن عدد قارورات فئة $500\,\mathrm{g}$ هو $10\text{ قارورات}$، وعدد قارورات فئة $250\,\mathrm{g}$ هو $8\text{ قارورات}$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الموزّع الآلي للأوراق النقدية]
+خلال يوم واحد، سُحب من موزّع آلي للأوراق النقدية $356$ ورقة نقدية كلّها من فئة $1000\,\mathrm{DA}$ أو $2000\,\mathrm{DA}$، وبلغ المبلغ الإجمالي الموزّع $454000\,\mathrm{DA}$.
+\begin{itemize}
+\item ما هو عدد أوراق كلّ فئة؟
+\end{itemize}
+\begin{solution}
+نفرض $x$ عدد الأوراق من فئة $1000\,\mathrm{DA}$ و $y$ عدد الأوراق من فئة $2000\,\mathrm{DA}$:
+\[
+\begin{cases} x + y = 356 & (1) \\ 1000x + 2000y = 454000 & (2) \end{cases}
+\]
+بقسمة $(2)$ على $1000$: $x + 2y = 454 \quad (3)$.\\
+بطرح $(1)$ من $(3)$:
+\[
+(x + 2y) - (x + y) = 454 - 356 \implies y = 98
+\]
+ومنه $x = 356 - 98 = 258$.\\
+إذن عدد الأوراق من فئة $1000\,\mathrm{DA}$ هو $258\text{ ورقة}$، ومن فئة $2000\,\mathrm{DA}$ هو $98\text{ ورقة}$.
+\tahaqquq{$258 \times 1000 + 98 \times 2000 = 258000 + 196000$، والمجموع $= 454000\,\mathrm{DA}$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تذاكر قاعة المسرح]
+للدخول إلى قاعة المسرح اشترت عائلة أحمد تذاكر لأربعة أفراد كبار وفرد صغير بمبلغ $1400\,\mathrm{DA}$، أمّا عائلة عمر فقد اشترت تذكرتين للكبار وثلاثة تذاكر للصغار بمبلغ $1200\,\mathrm{DA}$.
+\begin{questions}
+\item أوجد ثمن التذكرة للكبار وثمن التذكرة للصغار.
+\item كم تدفع عائلة خالد لشراء $5$ تذاكر للكبار و $4$ تذاكر للصغار؟
+\end{questions}
+\begin{solution}
+\khatwa{1. إيجاد ثمن تذكرة الكبار والصغار}
+نفرض $x$ ثمن تذكرة الكبار و $y$ ثمن تذكرة الصغار:
+\[
+\begin{cases} 4x + y = 1400 & (1) \\ 2x + 3y = 1200 & (2) \end{cases}
+\]
+من $(1)$ نجد $y = 1400 - 4x \quad (3)$. نعوّض في $(2)$:
+\begin{align*}
+2x + 3(1400 - 4x) &= 1200 \\
+2x + 4200 - 12x &= 1200 \\
+-10x &= -3000 \implies x = 300\,\mathrm{DA}
+\end{align*}
+نعوّض في $(3)$: $y = 1400 - 4(300) = 200\,\mathrm{DA}$.\\
+إذن ثمن تذكرة الكبار $300\,\mathrm{DA}$ وثمن تذكرة الصغار $200\,\mathrm{DA}$.
+\khatwa{2. المبلغ الذي تدفعه عائلة خالد}
+\[
+5x + 4y = 5(300) + 4(200) = 1500 + 800 = 2300\,\mathrm{DA}
+\]
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الجراد والعناكب]
+\begin{questions}
+\item حلّ الجملة الآتية:
+\[
+\begin{cases} x + y = 75 \\ 3x + 4y = 255 \end{cases}
+\]
+\item علبة تحتوي على مجموعة من الجراد والعناكب، عدد الرؤوس الإجمالي هو $75$ رأساً وعدد الأرجل هو $510$.
+  \begin{itemize}
+  \item أوجد عدد الجراد وعدد العناكب.
+  \end{itemize}
+\end{questions}
+\begin{solution}
+\khatwa{1. حلّ الجملة}
+نضرب المعادلة الأولى في $-3$:
+\[
+\begin{cases} -3x - 3y = -225 \\ 3x + 4y = 255 \end{cases}
+\]
+بجمع المعادلتين: $y = 30$، وبالتعويض في الأولى: $x + 30 = 75 \implies x = 45$.\\
+إذن حلّ الجملة هو الثنائية $(45\,;\,30)$.
+\khatwa{2. إيجاد عدد الجراد وعدد العناكب}
+لكلّ جرادة $6$ أرجل ولكلّ عنكبوت $8$ أرجل، ولكلّ منهما رأس واحد. نفرض $x$ عدد الجراد و $y$ عدد العناكب:
+\[
+\begin{cases} x + y = 75 \\ 6x + 8y = 510 \end{cases}
+\iff
+\begin{cases} x + y = 75 \\ 3x + 4y = 255 \end{cases}
+\]
+(بقسمة المعادلة الثانية على $2$). وهي نفس الجملة السابقة، ومنه عدد الجراد $45\text{ جرادة}$ وعدد العناكب $30\text{ عنكبوتاً}$.
+
+\begin{shakl}
+\begin{bxfit}
+\footnotesize
+\begin{tabular}{|c|c|c|c|}
+\hline
+\rowcolor{ramiNavy} \hd{الصنف} & \hd{العدد} & \hd{أرجل الواحد} & \hd{مجموع الأرجل} \\
+\hline
+الجراد & $45$ & $6$ & $45 \times 6 = 270$ \\
+\hline
+العناكب & $30$ & $8$ & $30 \times 8 = 240$ \\
+\hline
+\rowcolor{ramiTeal!10} \textbf{المجموع} & $75$ & --- & $270 + 240 = 510$ \\
+\hline
+\end{tabular}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][رفّ المصاحف]
+\begin{questions}
+\item حلّ الجملة الآتية:
+\[
+\begin{cases} x + y = 78 \\ 7x + 10y = 642 \end{cases}
+\]
+\item يضمّ أحد رفوف المدرسة القرآنية $78$ مصحفاً. سمك بعض المصاحف $3{,}5\,\mathrm{cm}$ وسمك البعض الآخر $5\,\mathrm{cm}$. هذه المصاحف موضوعة في صفّ طوله $321\,\mathrm{cm}$.
+  \begin{itemize}
+  \item أوجد عدد المصاحف التي سمكها $3{,}5\,\mathrm{cm}$ وعدد المصاحف التي سمكها $5\,\mathrm{cm}$.
+  \end{itemize}
+\end{questions}
+\begin{solution}
+\khatwa{1. حلّ الجملة}
+نضرب المعادلة الأولى في $-7$: $\begin{cases} -7x - 7y = -546 \\ 7x + 10y = 642 \end{cases}$.\\
+بالجمع: $3y = 96 \implies y = 32$، ومنه $x = 78 - 32 = 46$.\\
+حلّ الجملة هو الثنائية $(46\,;\,32)$.
+\khatwa{2. تطبيق على عدد المصاحف}
+نفرض $x$ عدد المصاحف ذات السمك $3{,}5\,\mathrm{cm}$ و $y$ عدد المصاحف ذات السمك $5\,\mathrm{cm}$:
+\[
+\begin{cases} x + y = 78 \\ 3{,}5x + 5y = 321 \end{cases}
+\iff
+\begin{cases} x + y = 78 \\ 7x + 10y = 642 \end{cases}
+\]
+(بضرب الثانية في $2$). إذن عدد المصاحف ذات السمك $3{,}5\,\mathrm{cm}$ هو $46\text{ مصحفاً}$ وذات السمك $5\,\mathrm{cm}$ هو $32\text{ مصحفاً}$.
+
+\begin{shakl}
+\begin{bxfit}
+\footnotesize
+\begin{tabular}{|c|c|c|c|}
+\hline
+\rowcolor{ramiNavy} \hd{النوع} & \hd{العدد} & \hd{السمك} & \hd{الطول الكلّي} \\
+\hline
+النوع الأوّل & $46$ & $3{,}5\,\mathrm{cm}$ & $46 \times 3{,}5 = 161\,\mathrm{cm}$ \\
+\hline
+النوع الثاني & $32$ & $5\,\mathrm{cm}$ & $32 \times 5 = 160\,\mathrm{cm}$ \\
+\hline
+\rowcolor{ramiTeal!10} \textbf{المجموع} & $78$ & --- & $161 + 160 = 321\,\mathrm{cm}$ \\
+\hline
+\end{tabular}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][عُمر يوسف وعُمر علي]
+مجموع عُمْرَي يوسف وعلي $45$ سنة، إذا أنقصنا من عمر يوسف $5$ سنوات يصبح عمر يوسف أربعة أمثال عمر علي.
+\begin{itemize}
+\item ما هو عمر يوسف وعمر علي؟
+\end{itemize}
+\begin{solution}
+نفرض $x$ عمر يوسف و $y$ عمر علي (بالسنوات):
+\[
+\begin{cases} x + y = 45 & (1) \\ x - 5 = 4y & (2) \end{cases}
+\]
+من $(2)$ نجد $x = 4y + 5 \quad (3)$. نعوّض في $(1)$:
+\[
+(4y + 5) + y = 45 \implies 5y = 40 \implies y = 8
+\]
+ومنه $x = 4(8) + 5 = 37$.\\
+إذن عمر يوسف $37\text{ سنة}$ وعمر علي $8\text{ سنوات}$.
+\tahaqquq{$37 + 8 = 45$، و $37 - 5 = 32 = 4 \times 8$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الدجاج والأرانب]
+في مزرعة لتربية الدواجن، يوجد دجاج وأرانب، عدد رؤوسها الإجمالي $78$ رأساً. أمّا العدد الإجمالي لسيقانها فهو $218$ ساقاً.
+\begin{itemize}
+\item ما هو عدد الأرانب وعدد الدجاج؟
+\end{itemize}
+\begin{solution}
+نفرض $x$ عدد الدجاج (لكلّ دجاجة ساقان) و $y$ عدد الأرانب (لكلّ أرنب $4$ سيقان):
+\[
+\begin{cases} x + y = 78 & (1) \\ 2x + 4y = 218 & (2) \end{cases}
+\]
+بقسمة $(2)$ على $2$: $x + 2y = 109 \quad (3)$.\\
+بطرح $(1)$ من $(3)$:
+\[
+y = 109 - 78 = 31
+\]
+ومنه $x = 78 - 31 = 47$.\\
+إذن يوجد في المزرعة $31\text{ أرنباً}$ و $47\text{ دجاجة}$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الذكور والإناث في القسم]
+قسم السنة الرابعة متوسط يتكوّن من $39$ تلميذاً، إذا غاب منها $3$ ذكور يصبح عدد الذكور ضعف عدد الإناث.
+\begin{itemize}
+\item ما هو عدد الذكور وعدد الإناث؟
+\end{itemize}
+\begin{solution}
+نفرض $x$ عدد الذكور و $y$ عدد الإناث في القسم:
+\[
+\begin{cases} x + y = 39 & (1) \\ x - 3 = 2y & (2) \end{cases}
+\]
+من $(2)$ نجد $x = 2y + 3 \quad (3)$. نعوّض في $(1)$:
+\[
+(2y + 3) + y = 39 \implies 3y = 36 \implies y = 12
+\]
+ومنه $x = 2(12) + 3 = 27$.\\
+إذن عدد الذكور $27\text{ تلميذاً}$ وعدد الإناث $12\text{ تلميذة}$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][التقاء الدرّاجة النارية والدرّاجة الهوائية]
+انطلقت درّاجة نارية من مدينة $A$ على الساعة $9$ بسرعة متوسّطة قدرها $45\,\mathrm{km/h}$ متوجّهة نحو مدينة $B$. وفي نفس الوقت انطلقت درّاجة هوائية من المدينة $B$ نحو المدينة $A$ بسرعة متوسّطة قدرها $27\,\mathrm{km/h}$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.82,line cap=round,line join=round]
+  % الطريق
+  \draw[ramiNavy,line width=2.4pt] (0,0) -- (7.4,0);
+  \draw[ramiGray,dashed,line width=0.8pt] (0,0) -- (7.4,0);
+  % المدينة A
+  \fill[ramiTeal!15,draw=ramiTeal,thick,rounded corners=3pt] (-0.5,0.25) rectangle (0.7,1.45);
+  \fill[ramiTeal!70] (-0.35,0.25) rectangle (-0.05,1.05);
+  \fill[ramiNavy!75] (0.05,0.25) rectangle (0.45,1.25);
+  \node[above,font=\footnotesize\bfseries,ramiNavy] at (0.1,1.45) {\RL{المدينة $A$}};
+  % المدينة B
+  \fill[ramiOrange!15,draw=ramiOrange,thick,rounded corners=3pt] (6.7,0.25) rectangle (7.9,1.45);
+  \fill[ramiOrange!75] (6.85,0.25) rectangle (7.25,1.25);
+  \fill[ramiBlue!75] (7.35,0.25) rectangle (7.75,1.0);
+  \node[above,font=\footnotesize\bfseries,ramiNavy] at (7.3,1.45) {\RL{المدينة $B$}};
+  % الأسهم والسرعتان
+  \draw[rvec,ramiRed] (0.8,-0.45) -- (2.5,-0.45) node[midway,below,font=\scriptsize\bfseries,ramiRed] {\RL{$45\,\mathrm{km/h}$ ($9\text{ h}$)}};
+  \draw[rvec,ramiBlue] (6.6,-0.45) -- (4.9,-0.45) node[midway,below,font=\scriptsize\bfseries,ramiBlue] {\RL{$27\,\mathrm{km/h}$ ($9\text{ h}$)}};
+  % نقطة التلاقي التقريبية M (5/8 من المسافة)
+  \fill[ramiGreen!85!black] (4.625,0) circle (3pt);
+  \node[above=2pt,font=\scriptsize\bfseries,ramiGreen!75!black] at (4.625,0.05) {$M$};
+  % المسافة الكلية
+  \draw[<->,ramiNavy,thick] (0,-1.25) -- (7.4,-1.25) node[midway,fill=white,font=\scriptsize\bfseries,ramiNavy] {$180\,\mathrm{km}$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{itemize}
+\item عيّن اللحظة التي تتلاقى فيها الدرّاجة النارية بالدرّاجة الهوائية، وبُعْد نقطة التلاقي عن المدينة $B$، علماً أنّ المسافة بين المدينتين $A$ و $B$ هي $180\,\mathrm{km}$.
+\end{itemize}
+\begin{solution}
+نفرض $x$ المسافة التي تقطعها الدرّاجة النارية انطلاقاً من $A$ و $y$ المسافة التي تقطعها الدرّاجة الهوائية انطلاقاً من $B$ حتى لحظة التلاقي (بالكيلومتر).
+\begin{itemize}
+\item مجموع المسافتين يساوي المسافة بين المدينتين: $x + y = 180 \quad (1)$.
+\item بما أنّهما انطلقتا في الوقت نفسه ($9\text{ h}$)، فمدّة السير $t$ متساوية، أي $\dfrac{x}{45} = \dfrac{y}{27}$، ومنه $27x = 45y$، أي $3x - 5y = 0 \quad (2)$.
+\end{itemize}
+من $(1)$ نجد $x = 180 - y$؛ نعوّض في $(2)$:
+\begin{align*}
+3(180 - y) - 5y &= 0 \implies 540 - 8y = 0 \\
+&\implies y = \frac{540}{8} = 67{,}5\,\mathrm{km}
+\end{align*}
+ومنه $x = 180 - 67{,}5 = 112{,}5\,\mathrm{km}$.\\
+نحسب مدّة السير $t$ حتى التلاقي:
+\[
+t = \frac{x}{45} = \frac{112{,}5}{45} = 2{,}5\,\mathrm{h} = 2\,\mathrm{h}\;30\,\mathrm{min}
+\]
+إذن:
+\begin{itemize}
+\item لحظة التلاقي هي: $9\,\mathrm{h} + 2\,\mathrm{h}\;30\,\mathrm{min} = 11\,\mathrm{h}\;30\,\mathrm{min}$ (الحادية عشرة والنصف صباحاً).
+\item بُعْد نقطة التلاقي عن المدينة $B$ هو $y = 67{,}5\,\mathrm{km}$.
+\end{itemize}
+\tariqaukhra{السرعة النسبية للاقتراب هي $45 + 27 = 72\,\mathrm{km/h}$، إذن زمن التلاقي $t = \dfrac{180}{72} = 2{,}5\,\mathrm{h}$، والبُعد عن $B$ هو $27 \times 2{,}5 = 67{,}5\,\mathrm{km}$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الكراريس والأقلام (BEM 2007)]
+\begin{questions}
+\item حلّ الجملة الآتية:
+\[
+\begin{cases} 4x + 5y = 105 \\ 6x + 4y = 112 \end{cases}
+\]
+\item اشترى رضوان من مكتبة أربعة كراريس وخمسة أقلام بمبلغ $105\,\mathrm{DA}$ واشترت مريم ثلاثة كراريس وقلمين بمبلغ $56\,\mathrm{DA}$.
+  \begin{itemize}
+  \item أوجد ثمن الكرّاس الواحد وثمن القلم الواحد.
+  \end{itemize}
+\end{questions}
+\begin{solution}
+\khatwa{1. حلّ الجملة}
+نضرب المعادلة الأولى في $4$ والثانية في $-5$:
+\[
+\begin{cases} 16x + 20y = 420 \\ -30x - 20y = -560 \end{cases}
+\]
+بجمعهما طرفاً لطرف: $-14x = -140 \implies x = 10$.\\
+نعوّض $x = 10$ في المعادلة الأولى: $4(10) + 5y = 105 \implies 5y = 65 \implies y = 13$.\\
+إذن حلّ الجملة هو الثنائية $(10\,;\,13)$.
+\khatwa{2. إيجاد ثمن الكرّاس والقلم}
+نفرض $x$ ثمن الكرّاس الواحد و $y$ ثمن القلم الواحد:
+\[
+\begin{cases} 4x + 5y = 105 \\ 3x + 2y = 56 \end{cases}
+\]
+بضرب المعادلة الثانية في $2$ تصبح $6x + 4y = 112$، فنحصل على نفس الجملة السابقة!\\
+ومنه ثمن الكرّاس الواحد هو $10\,\mathrm{DA}$ وثمن القلم الواحد هو $13\,\mathrm{DA}$.
+
+\begin{shakl}
+\begin{bxfit}
+\footnotesize
+\begin{tabular}{|c|c|c|c|}
+\hline
+\rowcolor{ramiNavy} \hd{المشتري} & \hd{\RL{الكراريس ($10\,\mathrm{DA}$)}} & \hd{\RL{الأقلام ($13\,\mathrm{DA}$)}} & \hd{المجموع} \\
+\hline
+رضوان & $4 \times 10 = 40$ & $5 \times 13 = 65$ & $105\,\mathrm{DA}$ \\
+\hline
+مريم & $3 \times 10 = 30$ & $2 \times 13 = 26$ & $56\,\mathrm{DA}$ \\
+\hline
+\end{tabular}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][علب الشاي والقاسم المشترك الأكبر (BEM 2009)]
+\begin{questions}
+\item حلّ الجملة التالية:
+\[
+\begin{cases} x + y = 14 \\ x + 4y = 32 \end{cases}
+\]
+\item أوجد القاسم المشترك الأكبر للعددين $500$ و $125$.\\
+ملأ تاجر $4000\,\mathrm{g}$ من الشاي في علب صنف $125\,\mathrm{g}$ وصنف $500\,\mathrm{g}$، إذا علمت أنّ العدد الكلّي للعلب هو $14$، أوجد عدد العلب لكلّ صنف. (لاحظ أنّ: $32 \times 125 = 4000$)
+\end{questions}
+\begin{solution}
+\khatwa{1. حلّ الجملة}
+بطرح المعادلة الأولى من الثانية:
+\begin{align*}
+(x + 4y) - (x + y) &= 32 - 14 \\
+\implies 3y &= 18 \implies y = 6
+\end{align*}
+ومنه $x = 14 - 6 = 8$. إذن حلّ الجملة هو الثنائية $(8\,;\,6)$.
+\khatwa{2. القاسم المشترك الأكبر وعدد علب الشاي}
+\begin{itemize}
+\item بما أنّ $500 = 125 \times 4 + 0$ (أي $125$ يقسم $500$)، فإنّ $\PGCD(500\,;\,125) = 125$.
+\item نفرض $x$ عدد علب صنف $125\,\mathrm{g}$ و $y$ عدد علب صنف $500\,\mathrm{g}$:
+  \[
+  \begin{cases} x + y = 14 \\ 125x + 500y = 4000 \end{cases}
+  \]
+  بقسمة المعادلة الثانية على القاسم المشترك الأكبر $125$ (مع العلم أنّ $4000 \div 125 = 32$) نحصل على الجملة $\begin{cases} x + y = 14 \\ x + 4y = 32 \end{cases}$، وحلّها $(8\,;\,6)$.
+\end{itemize}
+إذن لدى التاجر $8\text{ علب}$ من صنف $125\,\mathrm{g}$ و $6\text{ علب}$ من صنف $500\,\mathrm{g}$.
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

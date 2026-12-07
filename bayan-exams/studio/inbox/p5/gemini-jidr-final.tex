@@ -1,0 +1,901 @@
+% !TeX program = xelatex
+\documentclass[10pt, a4paper]{article}
+
+% ======================================================================
+% 1. الحزم الأساسية (تُحمَّل جميعها قبل polyglossia)
+% ======================================================================
+\usepackage[left=1.1cm, right=3.2cm, top=1.15cm, bottom=1.35cm, headheight=14pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta, positioning, shadows, shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+\usepackage{eso-pic}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+
+% ======================================================================
+% 2. اللغة العربية والخط (وفق العقد التقني لـ XeLaTeX / TeX Live 2026)
+% ======================================================================
+\providecommand\UseMathForPositioningText{}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\setmainfont[Script=Arabic]{Amiri}
+\newfontfamily\arabicfont[Script=Arabic, Scale=1.06]{Amiri}
+\newfontfamily\arabicfontsf[Script=Arabic, Scale=1.02]{Amiri}
+\newfontfamily\arabicfonttt[Script=Arabic, Scale=0.98]{Amiri}
+
+% ======================================================================
+% 3. الهوية البصرية: الكرّاس الأكاديمي المزدوج (منصة البيان)
+%    + العنصر التطويري الجديد: «جسرُ الجذر–الأسّ» (Radical-Exponent Bridge)
+% ======================================================================
+\definecolor{primary}{RGB}{12, 52, 94}       % أزرق ملكي
+\definecolor{secondary}{RGB}{139, 0, 0}      % قرمزي
+\definecolor{accent}{RGB}{190, 136, 0}       % ذهبي
+\definecolor{successgreen}{RGB}{32, 122, 72} % أخضر الحلول
+\definecolor{infoblue}{RGB}{36, 102, 160}    % أزرق مساعد للشارات
+\definecolor{noteblue}{RGB}{168, 212, 252}   % شبكة الكرّاس
+\definecolor{notered}{RGB}{242, 78, 78}      % الهامش الأحمر المزدوج
+\definecolor{ivory}{RGB}{252, 251, 247}      % خلفية ناعمة للصناديق
+\definecolor{inkdark}{RGB}{26, 36, 50}       % نص داكن مريح للقراءة
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\columnsep}{0.65cm}
+\setlength{\columnseprule}{0.65pt}
+\def\columnseprulecolor{\color{primary!38}}
+
+\setlist[itemize]{leftmargin=*, itemsep=1.2pt, topsep=1.4pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=*, itemsep=1.4pt, topsep=1.4pt, parsep=0pt}
+
+% ======================================================================
+% 4. خلفية الكرّاس الملكي: شبكة زرقاء + هامش أحمر مزدوج + دائرة «البيان» بـ TikZ
+% ======================================================================
+\AddToShipoutPictureBG{%
+    \LRE{%
+    \begin{tikzpicture}[remember picture, overlay]
+        % الشبكة الزرقاء
+        \draw[color=noteblue, line width=0.48pt, step=0.75cm, opacity=0.55]
+            (current page.south west) grid (current page.north east);
+        % الهامش الأحمر المزدوج على اليمين
+        \draw[color=notered, line width=1.45pt, opacity=0.82]
+            ([xshift=-2.36cm]current page.north east) -- ([xshift=-2.36cm]current page.south east);
+        \draw[color=notered, line width=0.5pt, opacity=0.82]
+            ([xshift=-2.48cm]current page.north east) -- ([xshift=-2.48cm]current page.south east);
+
+        % دائرة «البيان» في الهامش الأيمن (مرسومة كلياً بـ TikZ دون صور خارجية)
+        \node at ([shift={(-1.18cm, -2.25cm)}]current page.north east) {
+            \begin{tikzpicture}
+                \draw[primary, ultra thick, fill=white] (0,0) circle (0.92cm);
+                \draw[accent, thick, dashed] (0,0) circle (0.79cm);
+                \node[primary, font=\bfseries\large] at (0, 0.22) {\RL{البيان}};
+                \draw[secondary, thick] (-0.42, -0.04) -- (0.42, -0.04);
+                \node[secondary, font=\scriptsize\bfseries] at (0, -0.28) {3AS};
+                \node[accent, font=\tiny\bfseries] at (0, -0.54) {\RL{علوم تجريبية}};
+            \end{tikzpicture}
+        };
+    \end{tikzpicture}%
+    }%
+}
+
+% التذييل
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{%
+    \footnotesize\textcolor{primary}{\textbf{منصّةُ البيان — ملخّصُ الجذر النّوني والقوى ذات الأسّ النّاطق (3 ثانوي ع.ت)}}%
+    \quad\textcolor{secondary}{\textbf{|}}\quad%
+    \footnotesize\textcolor{primary}{\textbf{صفحة \thepage}}%
+}
+
+% ======================================================================
+% 5. الصناديق والشارات البيداغوجية (قابلة للانقسام عبر breakable لمنع الفراغ)
+% ======================================================================
+% شارة محور دائرية الحواف
+\newcommand{\axisbadge}[3]{%
+    \par\vspace{0.15cm}\noindent%
+    \begin{tcolorbox}[enhanced, colback=#1, colframe=#1, boxrule=0.6pt, arc=10pt,
+                      left=6pt, right=6pt, top=2.8pt, bottom=2.8pt,
+                      drop shadow={opacity=0.14}, before=\par\noindent, after=\par\vspace{0.06cm}]
+        \centering\textbf{\small\textcolor{white}{\faIcon{#2}\;\; #3}}
+    \end{tcolorbox}%
+}
+
+% العنصر التطويري الجديد الخاص بالجذور: «جسرُ الجذر–الأسّ» (Radical-Exponent Bridge)
+% المعاملات: #1=الدليل أو الصيغة الجذرية، #2=الصيغة الأسية المكافئة، #3=شرط الصلاحية
+\newcommand{\radicalbridge}[3]{%
+    \par\vspace{2pt}\noindent%
+    {\centering
+    \begin{LTR}
+    \begin{tikzpicture}[x=1cm, y=1cm]
+        % الخلفية الشريطية للجسر
+        \fill[primary!6, rounded corners=3pt] (0,0) rectangle (7.0, 0.92);
+        \draw[primary!55, thick, rounded corners=3pt] (0,0) rectangle (7.0, 0.92);
+        % رسم علامة الجذر الأيقونية على اليسار كعنصر معماري للشريط
+        \draw[accent, line width=1.25pt] (0.14, 0.44) -- (0.28, 0.44) -- (0.42, 0.16) -- (0.62, 0.80) -- (2.75, 0.80);
+        % الصيغة الجذرية تحت السقف
+        \node[primary, font=\footnotesize\bfseries] at (1.68, 0.42) {#1};
+        % سهم التكافؤ المزدوج
+        \draw[<->, very thick, secondary] (2.92, 0.46) -- (3.62, 0.46);
+        % الصيغة الأسّية / القاعدة المكافئة
+        \node[draw=infoblue, thick, fill=white, rounded corners=2.5pt, minimum width=1.62cm, minimum height=0.58cm, font=\footnotesize\bfseries, text=infoblue] at (4.58, 0.46) {#2};
+        % كبسولة الشرط الصارم
+        \node[fill=primary, text=white, rounded corners=2.5pt, minimum width=1.35cm, minimum height=0.58cm, font=\tiny\bfseries, align=center] at (6.20, 0.46) {#3};
+    \end{tikzpicture}
+    \end{LTR}\par}%
+    \vspace{2pt}%
+}
+
+% صندوق القواعد والخصائص (عنوان أزرق داكن — قابل للانقسام)
+\newtcolorbox{rulebox}[2][]{%
+    enhanced, breakable, colback=ivory, colframe=primary, colbacktitle=primary,
+    title={\textbf{\small\textcolor{white}{\faIcon{book-open}\;\; #2}}},
+    coltitle=white, coltext=inkdark,
+    boxrule=0.85pt, arc=3.5pt, left=4.5pt, right=4.5pt, top=3.2pt, bottom=3.2pt,
+    toptitle=2.6pt, bottomtitle=2.6pt, pad at break=2mm,
+    before=\par\vspace{0.06cm}\noindent, after=\par\vspace{0.06cm}, #1
+}
+
+% صندوق المبرهنات المفصلية (عنوان قرمزي — قابل للانقسام)
+\newtcolorbox{thmbox}[2][]{%
+    enhanced, breakable, colback=white, colframe=secondary, colbacktitle=secondary,
+    title={\textbf{\small\textcolor{white}{\faIcon{shield-alt}\;\; #2}}},
+    coltitle=white, coltext=inkdark,
+    boxrule=0.9pt, arc=3.5pt, left=4.5pt, right=4.5pt, top=3.2pt, bottom=3.2pt,
+    toptitle=2.6pt, bottomtitle=2.6pt, pad at break=2mm,
+    before=\par\vspace{0.06cm}\noindent, after=\par\vspace{0.06cm}, #1
+}
+
+% صندوق «مفتاح ذهبي» (طريقة العمل بخطوات — قابل للانقسام)
+\newtcolorbox{keybox}[2][]{%
+    enhanced, breakable, colback=accent!7, colframe=accent, colbacktitle=accent,
+    title={\textbf{\small\textcolor{white}{\faIcon{key}\;\; مفتاح ذهبي: #2}}},
+    coltitle=white, coltext=inkdark,
+    boxrule=0.85pt, arc=3.5pt, left=4.5pt, right=4.5pt, top=3.2pt, bottom=3.2pt,
+    toptitle=2.6pt, bottomtitle=2.6pt, pad at break=2mm,
+    before=\par\vspace{0.06cm}\noindent, after=\par\vspace{0.06cm}, #1
+}
+
+% صندوق «فخ» مع مثال مضاد (قابل للانقسام)
+\newtcolorbox{trapbox}[2][]{%
+    enhanced, breakable, colback=secondary!5, colframe=secondary, colbacktitle=secondary,
+    title={\textbf{\small\textcolor{white}{\faIcon{exclamation-triangle}\;\; فخ شائع: #2}}},
+    coltitle=white, coltext=inkdark,
+    boxrule=0.85pt, arc=3.5pt, left=4.5pt, right=4.5pt, top=3.2pt, bottom=3.2pt,
+    toptitle=2.6pt, bottomtitle=2.6pt, pad at break=2mm,
+    before=\par\vspace{0.06cm}\noindent, after=\par\vspace{0.06cm}, #1
+}
+
+% صندوق مثال تطبيقي (قابل للانقسام)
+\newtcolorbox{exbox}[2][]{%
+    enhanced, breakable, colback=white, colframe=primary!65, colbacktitle=primary!85,
+    title={\textbf{\small\textcolor{white}{\faIcon{calculator}\;\; مثال محلول: #2}}},
+    coltitle=white, coltext=inkdark,
+    boxrule=0.8pt, arc=3.5pt, left=4.5pt, right=4.5pt, top=3.2pt, bottom=3.2pt,
+    toptitle=2.4pt, bottomtitle=2.4pt, pad at break=2mm,
+    before=\par\vspace{0.06cm}\noindent, after=\par\vspace{0.06cm}, #1
+}
+
+% سطر «الحل التفصيلي» الأخضر داخل المثال
+\newcommand{\solline}{%
+    \par\vspace{0.05cm}\noindent%
+    \colorbox{successgreen!13}{\textbf{\footnotesize\textcolor{successgreen}{\faIcon{check-circle}\;\; الحلّ التّفصيليّ:}}}%
+    \par\vspace{0.03cm}\noindent%
+}
+
+% سطر لجدول «بماذا أبدأ؟» (عرض كامل مضبوط)
+\newcommand{\startrow}[3]{%
+    \begin{tcolorbox}[colback=#1, colframe=primary!28, boxrule=0.55pt, arc=2pt,
+                      left=5pt, right=5pt, top=2.5pt, bottom=2.5pt,
+                      before=\par\vspace{0.035cm}\noindent, after=\par]
+        \begin{minipage}[c]{0.42\linewidth}
+            \footnotesize\textbf{\textcolor{primary}{#2}}
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.04\linewidth}
+            \centering\textcolor{accent}{\faIcon{arrow-left}}
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.52\linewidth}
+            \footnotesize\textcolor{inkdark}{#3}
+        \end{minipage}
+    \end{tcolorbox}%
+}
+
+% ضبط تباعد المعادلات لمنع الفراغات الزائدة داخل الأعمدة
+\AtBeginDocument{%
+    \setlength{\abovedisplayskip}{3.5pt}%
+    \setlength{\belowdisplayskip}{3.5pt}%
+    \setlength{\abovedisplayshortskip}{2pt}%
+    \setlength{\belowdisplayshortskip}{2pt}%
+}
+
+% ======================================================================
+% بداية الوثيقة
+% ======================================================================
+\begin{document}
+
+% ----------------------------------------------------------------------
+% الترويسة الرسمية بعرض الصفحة (منصة البيان فقط)
+% ----------------------------------------------------------------------
+\begin{tcolorbox}[enhanced, colback=primary, colframe=accent, boxrule=1.15pt, arc=5pt,
+                  left=9pt, right=9pt, top=5.5pt, bottom=5.5pt, drop shadow={opacity=0.18},
+                  before=\noindent, after=\par\vspace{0.08cm}]
+    \begin{minipage}[c]{0.70\linewidth}
+        {\scriptsize\textcolor{accent!40!white}{\textbf{منصّةُ البيان التّعليميّة \;\textbullet\; الفصل الأوّل: الدّوالّ العدديّة}}}\\[2pt]
+        {\LARGE\bfseries\textcolor{white}{الجذرُ النّونيّ والقوى ذاتُ الأسّ النّاطق}}\\[2pt]
+        {\small\textcolor{ivory}{مرجعٌ تركيبيّ شاملٌ لتلاميذ السنة الثالثة ثانوي — شعبة العلوم التجريبيّة}}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.28\linewidth}
+        \raggedleft
+        {\scriptsize\textcolor{white}{\faIcon{layer-group}\; 6 محاور مضبوطة بالشّروط}}\\
+        {\scriptsize\textcolor{noteblue}{\faIcon{square-root-alt}\; جسور تحويل ورسوم دقيقة}}\\
+        {\scriptsize\textcolor{accent!40!white}{\faIcon{clipboard-check}\; اختبار ذاتيّ بـ 8 أسئلة مبرّرة}}
+    \end{minipage}
+\end{tcolorbox}
+
+% ----------------------------------------------------------------------
+% شريط «خارطة طريق» أفقي في الصفحة الأولى
+% ----------------------------------------------------------------------
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=1cm, y=1cm]
+    \node[draw=primary, very thick, fill=primary, text=white, rounded corners=4pt, minimum width=2.30cm, minimum height=0.92cm, align=center, drop shadow={opacity=0.14}] (s1) at (13.25, 0)
+        {\scriptsize\bfseries\RL{1. الجذر النّوني}\\ \tiny\RL{التّعريف والخواص}};
+    \node[draw=infoblue, very thick, fill=infoblue, text=white, rounded corners=4pt, minimum width=2.30cm, minimum height=0.92cm, align=center, drop shadow={opacity=0.14}] (s2) at (10.60, 0)
+        {\scriptsize\bfseries\RL{2. الأسّ النّاطق}\\ \tiny $x^{\frac{p}{q}}$ \RL{ وقواعده}};
+    \node[draw=accent, very thick, fill=accent, text=white, rounded corners=4pt, minimum width=2.30cm, minimum height=0.92cm, align=center, drop shadow={opacity=0.14}] (s3) at (7.95, 0)
+        {\scriptsize\bfseries\RL{3. المعادلات}\\ \tiny $x^n=a$ \RL{ والمتراجحات}};
+    \node[draw=secondary, very thick, fill=secondary, text=white, rounded corners=4pt, minimum width=2.30cm, minimum height=0.92cm, align=center, drop shadow={opacity=0.14}] (s4) at (5.30, 0)
+        {\scriptsize\bfseries\RL{4. دوالّ الجذر}\\ \tiny\RL{نهايات واشتقاق}};
+    \node[draw=successgreen, very thick, fill=successgreen, text=white, rounded corners=4pt, minimum width=2.30cm, minimum height=0.92cm, align=center, drop shadow={opacity=0.14}] (s5) at (2.65, 0)
+        {\scriptsize\bfseries\RL{5. المقارنة}\\ \tiny\RL{مع القوى والحدّية}};
+    \node[draw=primary!85, very thick, fill=primary!85, text=white, rounded corners=4pt, minimum width=2.30cm, minimum height=0.92cm, align=center, drop shadow={opacity=0.14}] (s6) at (0, 0)
+        {\scriptsize\bfseries\RL{6. إزالة ع.ت}\\ \tiny\RL{توحيد ومرافق نوني}};
+
+    \draw[->, very thick, primary] (s1.west) -- (s2.east);
+    \draw[->, very thick, infoblue] (s2.west) -- (s3.east);
+    \draw[->, very thick, accent] (s3.west) -- (s4.east);
+    \draw[->, very thick, secondary] (s4.west) -- (s5.east);
+    \draw[->, very thick, successgreen] (s5.west) -- (s6.east);
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+\vspace{-0.18cm}
+
+% ======================================================================
+% بداية التدفق بعمودين مع خط فاصل
+% ======================================================================
+\begin{multicols}{2}
+
+% ======================================================================
+% المحور الأول: تعريف الجذر النوني وخواصه الجبرية
+% ======================================================================
+\axisbadge{primary}{square-root-alt}{المحور 1: تعريفُ الجذرِ النّونيّ وخواصّه الجبريّة}
+
+\begin{rulebox}{تعريف الجذر النوني وخواص العمليات عليه}
+\footnotesize
+ليكن $n$ عدداً طبيعياً غير معدوم ($n\ge 2$). الدالة $x\mapsto x^n$ مستمرّة ومتزايدة تماماً على $[0\,;+\infty[$ وصورة $[0\,;+\infty[$ بها هي $[0\,;+\infty[$.\\
+بمبرهنة القيم المتوسّطة، لكلّ عدد حقيقي \textbf{موجب} $a\ge 0$، تقبل المعادلة $x^n = a$ حلاً \textbf{وحيداً موجباً} نُسمّيه \textbf{الجذر النوني للعدد $a$} ونرمز له بـ $\sqrt[n]{a}$ (أو $a^{\frac{1}{n}}$)، ويُسمّى $n$ \textbf{دليل الجذر}:
+$$y = \sqrt[n]{a} \iff \big(y \ge 0 \quad \text{و} \quad y^n = a\big).$$
+\radicalbridge{$\sqrt[n]{a^p} = (\sqrt[n]{a})^p$}{$a^{\frac{p}{n}}$}{$a \ge 0$ \\ $n,p \in \mathbb{N}^*$}
+\textbf{الخواص الأساسية:} لكلّ $a\ge 0$، $b\ge 0$، ولكلّ $n,m,p \in \mathbb{N}^*$ ($n,m\ge 2$):
+\begin{align*}
+    \sqrt[n]{a\cdot b} &= \sqrt[n]{a}\cdot\sqrt[n]{b} & \sqrt[n]{\frac{a}{b}} &= \frac{\sqrt[n]{a}}{\sqrt[n]{b}}\;\;(b>0) \\
+    \sqrt[n]{\sqrt[m]{a}} &= \sqrt[nm]{a} & \sqrt[np]{a^{mp}} &= \sqrt[n]{a^m}
+\end{align*}
+\begin{itemize}
+    \item \textbf{تعميم للدليل الفردي على $\mathbb{R}$:} إذا كان $n$ فردياً و$a<0$، فإنّ المعادلة $x^n=a$ تقبل حلاً وحيداً سالباً هو $-\sqrt[n]{|a|}$ (ويُكتب أحياناً $\sqrt[n]{a}=-\sqrt[n]{-a}$).
+    \item \textbf{التّفسير الهندسيّ:} كما يوضّح الرسم أسفله، يُقرأ $\sqrt[n]{a}$ كفاصلة وحيدة موجبة لتقاطع المنحنى $y=x^n$ مع المستقيم الأفقي $y=a$.
+\end{itemize}
+\par\vspace{2pt}
+{\centering
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=6.4cm, height=3.05cm,
+    axis lines=left, axis line style={->, thick, primary},
+    xmin=0, xmax=2.35, ymin=0, ymax=9.2,
+    xtick={1,2}, ytick={1,8}, tick label style={font=\tiny},
+    grid=both, grid style={noteblue!45, thin}
+]
+    \addplot[primary, very thick, domain=0:2.08, samples=60] {x^3};
+    \draw[dashed, thick, secondary] (axis cs:0,8) -- (axis cs:2,8) -- (axis cs:2,0);
+    \filldraw[secondary] (axis cs:2,8) circle (1.9pt);
+    \filldraw[successgreen] (axis cs:2,0) circle (1.8pt);
+    \node[primary, font=\tiny\bfseries] at (axis cs:1.35, 6.2) {$y=x^3$};
+    \node[secondary, font=\tiny\bfseries] at (axis cs:0.85, 8.55) {$a=8$};
+    \node[successgreen, font=\tiny\bfseries] at (axis cs:1.68, 1.35) {$\sqrt[3]{8}=2$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}\par}
+\end{rulebox}
+
+\begin{keybox}{تبسيط الجذور المتداخلة ومقارنتها بتوحيد الدليل}
+\footnotesize
+\begin{enumerate}
+    \item حلّل الأعداد داخل الجذور إلى جداء عوامل أوّلية (مثل $16=2^4$ و$9=3^2$).
+    \item احسب المضاعف المشترك الأصغر $\text{PPCM}$ لأدلّة الجذور، ثم طبّق القاعدة $\sqrt[n]{a^m}=\sqrt[np]{a^{mp}}$ لتوحيد الدليل.
+    \item بعد توحيد الدليل، ادمج الجداءات والكسور تحت جذر واحد، أو قارن ما بداخل الجذور مباشرةً (لأنّ $x\mapsto\sqrt[d]{x}$ متزايدة تماماً).
+\end{enumerate}
+\end{keybox}
+
+\begin{exbox}{تبسيط عبارة جذرية ومقارنة عددين دون آلة حاسبة}
+\footnotesize
+\textbf{1)} بسّط العدد $A = \dfrac{\sqrt[3]{16}\times\sqrt[6]{2}}{\sqrt{2}}$. \quad \textbf{2)} قارن دون حاسبة بين $X=\sqrt[3]{5}$ و$Y=\sqrt[4]{9}$.
+\solline
+\textbf{1)} نوحّد جميع الأدلّة إلى $\text{PPCM}(3,6,2)=6$ مع $16=2^4$:
+\begin{align*}
+    \sqrt[3]{16} &= \sqrt[3]{2^4} = \sqrt[6]{2^8} & \sqrt{2} &= \sqrt[6]{2^3}.
+\end{align*}
+ومنه ندمج تحت الجذر السادس:
+$$A = \sqrt[6]{\frac{2^8 \times 2^1}{2^3}} = \sqrt[6]{2^{8+1-3}} = \sqrt[6]{2^6} = \mathbf{2}.$$
+\textbf{2)} نلاحظ أنّ $Y=\sqrt[4]{3^2}=\sqrt{3}$، فيكفي توحيد الدليل بين $3$ و$2$ إلى $6$ (أو بين $3$ و$4$ إلى $12$):
+\begin{align*}
+    X &= \sqrt[3]{5} = \sqrt[6]{5^2} = \sqrt[6]{25} \\
+    Y &= \sqrt{3} = \sqrt[6]{3^3} = \sqrt[6]{27}.
+\end{align*}
+بما أنّ $0 < 25 < 27$ والدالة $x\mapsto\sqrt[6]{x}$ متزايدة تماماً على $[0\,;+\infty[$، نستنتج أنّ $\mathbf{X < Y}$.
+\end{exbox}
+
+\begin{trapbox}{كتابة $\sqrt[n]{a^n}=a$ دون التّحقّق من إشارة $a$ وزوجيّة $n$}
+\footnotesize
+\textbf{الخطأ:} اختزال الجذر مع الأسّ مباشرةً بكتابة $\sqrt[4]{a^4}=a$ لكلّ $a\in\mathbb{R}$.\\
+\textbf{المثال المضاد:} من أجل $a=-2$: $\sqrt[4]{(-2)^4}=\sqrt[4]{16}=+2 \neq -2$.\\
+\textbf{الصّواب:} من أجل كلّ $n$ \textbf{زوجي} وكلّ $a\in\mathbb{R}$، لدينا $\mathbf{\sqrt[n]{a^n}=|a|}$ (لأنّ الجذر النوني لعدد موجب هو دائماً موجب).
+\end{trapbox}
+
+% ======================================================================
+% المحور الثاني: القوى ذات الأس الناطق
+% ======================================================================
+\axisbadge{infoblue}{superscript}{المحور 2: القوى ذاتُ الأسّ النّاطق ($x^r$ حيث $r\in\mathbb{Q}$)}
+
+\begin{rulebox}{تعريف $x^r$ وقواعد الحساب الجبري (دون لوغاريتم)}
+\footnotesize
+ليكن $x$ عدداً حقيقياً \textbf{موجباً تماماً} ($x>0$)، وليكن $r=\dfrac{p}{q}\in\mathbb{Q}$ ($p\in\mathbb{Z}$، $q\in\mathbb{N}^*$). نُعرّف \textbf{القوة ذات الأسّ الناطق} بـ:
+\begin{gather*}x^{\frac{p}{q}} = \sqrt[q]{x^p} = \big(\sqrt[q]{x}\big)^p \quad (p>0)\\ x^{-\frac{p}{q}} = \frac{1}{\sqrt[q]{x^p}}\quad (x>0)\end{gather*}
+\radicalbridge{$\dfrac{1}{\sqrt[q]{x^p}}$}{$x^{-\frac{p}{q}}$}{$x > 0$ \\ $p,q \in \mathbb{N}^*$}
+\textbf{ملاحظة:} إذا كان $r > 0$ يمتدّ التعريف إلى $x=0$ بوضع $0^r = 0$؛ أمّا إذا كان $r \le 0$ فيُشترط حتماً $\mathbf{x > 0}$.\\[2pt]
+\textbf{قواعد الحساب:} من أجل كلّ $x>0$، $y>0$ وكلّ $r,r'\in\mathbb{Q}$:
+\begin{align*}
+    x^r \cdot x^{r'} &= x^{r+r'} & \frac{x^r}{x^{r'}} &= x^{r-r'} \\
+    (x^r)^{r'} &= x^{r\cdot r'} & (xy)^r &= x^r y^r
+\end{align*}
+\textbf{اتّجاه التّغيّر لـ $x\mapsto x^r$ على $]0\,;+\infty[$:} متزايدة تماماً إذا $r>0$ (وتؤول إلى $+\infty$ عند $+\infty$)؛ متناقصة تماماً إذا $r<0$ (وتؤول إلى $0$ عند $+\infty$ وإلى $+\infty$ عند $0^+$)، كما يبيّن الرسم أسفله.
+\par\vspace{2pt}
+{\centering
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=6.4cm, height=3.05cm,
+    axis lines=left, axis line style={->, thick, primary},
+    xmin=0, xmax=3.8, ymin=0, ymax=3.8,
+    xtick={1,2,3}, ytick={1,2,3}, tick label style={font=\tiny},
+    grid=both, grid style={noteblue!45, thin}
+]
+    \addplot[primary, very thick, domain=0:2.4, samples=60] {x^(3/2)};
+    \addplot[successgreen, very thick, domain=0:3.7, samples=60] {x^(2/3)};
+    \addplot[secondary, very thick, dashed, domain=0.08:3.7, samples=65] {x^(-1/2)};
+    \filldraw[accent] (axis cs:1,1) circle (1.9pt);
+    \node[primary, font=\tiny\bfseries] at (axis cs:1.85, 3.35) {$x^{\frac{3}{2}}$};
+    \node[successgreen, font=\tiny\bfseries] at (axis cs:3.25, 2.55) {$x^{\frac{2}{3}}$};
+    \node[secondary, font=\tiny\bfseries] at (axis cs:3.05, 0.88) {$x^{-\frac{1}{2}}$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}\par}
+\end{rulebox}
+
+\begin{keybox}{الانتقال الذكي بين الجذور والأسس الناطقة}
+\footnotesize
+\begin{enumerate}
+    \item تحقّق أوّلاً من أنّ الأساس \textbf{موجب تماماً} ($x>0$) قبل التحويل إلى الأسس الناطقة.
+    \item حوّل كلّ جذر $\sqrt[q]{x^p}$ إلى $x^{\frac{p}{q}}$ وكلّ مقام إلى أسّ سالب، ثم اجمع الأسس بكسور متجانسة المقام.
+    \item في المعادلات من الشكل $ax^{2r}+bx^r+c=0$، ضع متغيّراً مساعداً $X=x^r > 0$ لتعود إلى معادلة من الدرجة الثانية.
+\end{enumerate}
+\end{keybox}
+
+\begin{exbox}{تبسيط عبارة أسّيّة ناطقة وحلّ معادلة بتغيير متغيّر}
+\footnotesize
+\textbf{1)} من أجل $x>0$، بسّط $E(x)=\dfrac{\sqrt[3]{x^2}\cdot x^{-\frac{1}{6}}}{\sqrt{x}}$.\\
+\textbf{2)} حلّ في $]0\,;+\infty[$ المعادلة: $x^{\frac{2}{3}} - 5x^{\frac{1}{3}} + 6 = 0$.
+\solline
+\textbf{1)} نحوّل جميع الحدود إلى قوى ناطقة للأساس $x>0$:
+\begin{align*}
+    E(x) &= \frac{x^{\frac{2}{3}} \cdot x^{-\frac{1}{6}}}{x^{\frac{1}{2}}} = x^{\frac{2}{3}-\frac{1}{6}-\frac{1}{2}} \\
+         &= x^{\frac{4-1-3}{6}} = x^0 = \mathbf{1}.
+\end{align*}
+\textbf{2)} نضع $X = x^{\frac{1}{3}} = \sqrt[3]{x}$ (مع الشرط $X>0$). بما أنّ $x^{\frac{2}{3}}=(x^{\frac{1}{3}})^2=X^2$، تصبح المعادلة:
+$$X^2 - 5X + 6 = 0 \iff (X-2)(X-3) = 0.$$
+إذن $X=2$ أو $X=3$ (كلاهما موجب تماماً)، ومنه:
+\begin{align*}
+    x^{\frac{1}{3}} = 2 &\iff x = 2^3 = 8 \\
+    x^{\frac{1}{3}} = 3 &\iff x = 3^3 = 27.
+\end{align*}
+مجموعة الحلول هي $\mathbf{S = \{8\,;27\}}$.
+\end{exbox}
+
+\begin{trapbox}{تطبيق قواعد الأسس الناطقة على أساس سالب!}
+\footnotesize
+\textbf{الخطأ:} اختزال الكسر في الأسّ عندما يكون الأساس سالباً، بكتابة $(-8)^{\frac{1}{3}} = (-8)^{\frac{2}{6}}$.\\
+\textbf{المثال المضاد:} $\sqrt[3]{-8} = -2$، بينما $\sqrt[6]{(-8)^2} = \sqrt[6]{64} = +2 \neq -2$!\\
+\textbf{القاعدة الحاسمة:} كتابة $x^r$ ($r\in\mathbb{Q}$) وقواعدها صالحة \textbf{حصراً} للأساس الموجب تماماً $x>0$ (أو $x\ge 0$ إذا $r>0$).
+\end{trapbox}
+
+% ======================================================================
+% المحور الثالث: المعادلات والمتراجحات من الشكل x^n = a
+% ======================================================================
+\axisbadge{accent}{balance-scale}{المحور 3: المعادلات والمتراجحات من الشّكل $x^n = a$}
+
+\begin{thmbox}{تصنيف حلول $x^n = a$ و$x^n \le a$ حسب زوجيّة الدليل $n$}
+\footnotesize
+ليكن $n\in\mathbb{N}^*$ ($n\ge 2$) و$a\in\mathbb{R}$. تختلف بنية الحلول جذرياً حسب \textbf{زوجيّة $n$}:
+\begin{itemize}
+    \item \textbf{الحالة الأولى: $n$ زوجيّ ($n=2k$)} — الدالة $x\mapsto x^n$ زوجيّة، متناقصة على $]-\infty\,;0]$ ومتزايدة على $[0\,;+\infty[$:
+    \begin{itemize}
+        \item $a < 0$: لا يوجد أيّ حلّ لـ $x^n = a$ ($S=\emptyset$) ولا لـ $x^n \le a$.
+        \item $a = 0$: حلّ وحيد $x = 0$.
+        \item $a > 0$: \textbf{حلّان متعاكسان} $x = \sqrt[n]{a}$ أو $x = -\sqrt[n]{a}$.\\
+        وللمتراجحة: $x^n \le a \iff |x| \le \sqrt[n]{a} \iff x\in[-\sqrt[n]{a}\,;\sqrt[n]{a}]$.
+    \end{itemize}
+    \item \textbf{الحالة الثانية: $n$ فرديّ ($n=2k+1$)} — الدالة $x\mapsto x^n$ فرديّة ومتزايدة تماماً على $\mathbb{R}$:
+    \begin{itemize}
+        \item مهما كان $a\in\mathbb{R}$، يوجد \textbf{حلّ وحيد} في $\mathbb{R}$: هو $\sqrt[n]{a}$ إذا $a\ge 0$، وهو $-\sqrt[n]{|a|}$ إذا $a<0$.
+        \item وللمتراجحة (لأنّ $x\mapsto x^n$ تحفظ الترتيب على $\mathbb{R}$):
+        $$x^n \le a \iff x \le \begin{cases} \sqrt[n]{a} & (a\ge 0) \\ -\sqrt[n]{|a|} & (a<0) \end{cases}.$$
+    \end{itemize}
+\end{itemize}
+يُبرز الرسمان أسفله لماذا يعطي $a>0$ حلّين عند $n$ زوجي (يسار) وحلاً وحيداً مهما كانت إشارة $a$ عند $n$ فردي (يمين).
+\par\vspace{2pt}
+{\centering
+\begin{LTR}
+\begin{tikzpicture}
+    \begin{axis}[
+        name=pL, width=3.35cm, height=2.95cm,
+        axis lines=middle, axis line style={->, thin, primary},
+        xmin=-1.75, xmax=1.75, ymin=-1.1, ymax=3.1,
+        xtick={-1.19,1.19}, xticklabels={$-\sqrt[4]{a}$,$\sqrt[4]{a}$},
+        ytick={2}, yticklabels={$a$}, tick label style={font=\tiny},
+        grid=both, grid style={noteblue!40, thin}
+    ]
+        \addplot[primary, very thick, domain=-1.35:1.35, samples=55] {x^4};
+        \draw[dashed, thick, secondary] (axis cs:-1.7,2) -- (axis cs:1.7,2);
+        \draw[dotted, secondary] (axis cs:-1.189,0) -- (axis cs:-1.189,2);
+        \draw[dotted, secondary] (axis cs:1.189,0) -- (axis cs:1.189,2);
+        \filldraw[secondary] (axis cs:-1.189,2) circle (1.6pt);
+        \filldraw[secondary] (axis cs:1.189,2) circle (1.6pt);
+        \node[primary, font=\tiny\bfseries] at (axis cs:0, 2.75) {$n$ \RL{ زوجي } ($x^4$)};
+    \end{axis}
+    \begin{axis}[
+        at={($(pL.east)+(0.40cm,0)$)}, anchor=west,
+        width=3.35cm, height=2.95cm,
+        axis lines=middle, axis line style={->, thin, primary},
+        xmin=-1.65, xmax=1.65, ymin=-2.6, ymax=2.6,
+        xtick={-1.26}, xticklabels={$-\sqrt[3]{|a|}$},
+        ytick={-2}, yticklabels={$a$}, tick label style={font=\tiny},
+        grid=both, grid style={noteblue!40, thin}
+    ]
+        \addplot[infoblue, very thick, domain=-1.38:1.38, samples=55] {x^3};
+        \draw[dashed, thick, secondary] (axis cs:-1.6, -2) -- (axis cs:1.6, -2);
+        \draw[dotted, secondary] (axis cs:-1.26,0) -- (axis cs:-1.26,-2);
+        \filldraw[secondary] (axis cs:-1.26,-2) circle (1.6pt);
+        \node[infoblue, font=\tiny\bfseries] at (axis cs:0.35, 2.15) {$n$ \RL{ فردي } ($x^3$)};
+    \end{axis}
+\end{tikzpicture}
+\end{LTR}\par}
+\end{thmbox}
+
+\begin{keybox}{خطوات حلّ $(u(x))^n = a$ ومعادلات $\sqrt[n]{u(x)} = v(x)$}
+\footnotesize
+\begin{enumerate}
+    \item فحص \textbf{زوجية $n$} أوّلاً قبل أيّ خطوة، ثم فحص \textbf{إشارة الطرف $a$}.
+    \item عند $n$ زوجي و$a>0$: اكتب دائماً $|u(x)| = \sqrt[n]{a}$ لتفادي نسيان الحلّ السالب.
+    \item عند حلّ $\sqrt[n]{u(x)} = v(x)$: ارفع للأسّ $n$ مع إضافة شرطي الصلاحية $\mathbf{u(x)\ge 0}$ و$\mathbf{v(x)\ge 0}$ (لأنّ $\sqrt[n]{u(x)}\ge 0$).
+\end{enumerate}
+\end{keybox}
+
+\begin{exbox}{معادلات ومتراجحات متنوّعة الدليل والزوجيّة}
+\footnotesize
+حلّ في $\mathbb{R}$ كلاً من: \textbf{1)} $(2x-1)^4 = 16$ و$(2x-1)^4 < 81$؛ \quad \textbf{2)} $(x+2)^3 \ge -8$؛ \quad \textbf{3)} $\sqrt[3]{x^2-7} = 2$.
+\solline
+\textbf{1)} الدليل $n=4$ زوجيّ و$16=2^4>0$:
+\begin{align*}
+    (2x-1)^4 = 16 &\iff |2x-1| = 2 \\
+                  &\iff 2x-1 = 2 \;\text{أو}\; 2x-1 = -2.
+\end{align*}
+نجد $x=\dfrac{3}{2}$ أو $x=-\dfrac{1}{2}$، أي $\mathbf{S_1=\left\{-\dfrac{1}{2}\,;\dfrac{3}{2}\right\}}$.\\
+وللمتراجحة ($81=3^4$):
+\begin{align*}
+    (2x-1)^4 < 81 &\iff |2x-1| < 3 \iff -3 < 2x-1 < 3 \\
+                  &\iff -2 < 2x < 4 \iff \mathbf{x \in ]-1\,;2[}.
+\end{align*}
+\textbf{2)} الدليل $n=3$ فرديّ والدالة $t\mapsto t^3$ متزايدة تماماً على $\mathbb{R}$، ولدينا $-8=(-2)^3$:
+$$(x+2)^3 \ge (-2)^3 \iff x+2 \ge -2 \iff \mathbf{x \in [-4\,;+\infty[}.$$
+\textbf{3)} الطرفان موجبان، وبالرفع للأسّ $3$ مع شرط $x^2-7\ge 0$ (متحقّق تلقائياً لأنّ $8\ge 0$):
+$$\sqrt[3]{x^2-7} = 2 \iff x^2 - 7 = 8 \iff x^2 = 15.$$
+ومنه $\mathbf{S_3 = \{-\sqrt{15}\,;\sqrt{15}\}}$.
+\end{exbox}
+
+\begin{trapbox}{نسيان الحلّ السّالب عند $n$ زوجي أو نفي الحلّ عند $n$ فردي}
+\footnotesize
+\textbf{الخطأ 1:} حلّ $x^4=16$ بالاكتفاء بـ $x=2$. \textbf{المثال المضاد:} $(-2)^4=16$ حلّ صحيح أيضاً!\\
+\textbf{الخطأ 2:} القول إنّ $x^3=-8$ مستحيلة الحلّ في $\mathbb{R}$. \textbf{المثال المضاد:} $(-2)^3=-8$، فالحلّ الوحيد هو $-2$.
+\end{trapbox}
+
+% ======================================================================
+% المحور الرابع: دوال الجذر النوني (مجموعة التعريف، النهايات، الاشتقاق، المنحنى)
+% ======================================================================
+\axisbadge{secondary}{chart-line}{المحور 4: دوالّ الجذر النّوني (النّهايات، الاشتقاق والمنحنى)}
+
+\begin{rulebox}{دراسة الدالة $f_n(x)=\sqrt[n]{x}$ والدالة المركّبة $\sqrt[n]{u(x)}$ ($n\ge 2$)}
+\footnotesize
+\begin{itemize}
+    \item \textbf{مجموعة التّعريف والنّهايات:} $\mathcal{D}_{f_n}=[0\,;+\infty[$؛ $f_n$ مستمرّة ومتزايدة تماماً على $[0\,;+\infty[$، مع $f_n(0)=0$ و$\lim\limits_{x\to+\infty}\sqrt[n]{x}=+\infty$.
+    \item \textbf{قابلية الاشتقاق عند $0^+$:} من أجل $x>0$:
+    $$\frac{\sqrt[n]{x}-0}{x-0} = \frac{1}{\sqrt[n]{x^{n-1}}} \xrightarrow[x\to 0^+]{} +\infty.$$
+    إذن $f_n$ \textbf{غير قابلة للاشتقاق عند $0$}، ويقبل منحناها عند المبدأ $O(0\,;0)$ \textbf{نصف مماس عمودي} موجّه نحو الأعلى ($x=0$ و$y\ge 0$).
+    \item \textbf{المشتقة على $]0\,;+\infty[$ ومشتقة المركّبة:}
+\end{itemize}
+\radicalbridge{$\big(\sqrt[n]{u}\big)' = \dfrac{u'}{n\sqrt[n]{u^{n-1}}}$}{$\dfrac{1}{n}u'\,u^{\frac{1}{n}-1}$}{$u(x) > 0$ \\ $u$ \RL{قابلة للاشتقاق}}
+\begin{itemize}
+    \item \textbf{خاصّةً:} $(\sqrt[n]{x})' = \dfrac{1}{n\sqrt[n]{x^{n-1}}} > 0$ على $]0\,;+\infty[$، ولكلّ $r\in\mathbb{Q}^*$: $(u^r)' = r\,u'\,u^{r-1}$ حيث $u>0$.
+    \item \textbf{التّناظر الهندسيّ:} في معلم متعامد ومتجانس، منحنى $y=\sqrt[n]{x}$ هو \textbf{نظير} منحنى $y=x^n$ (على $[0\,;+\infty[$) بالنسبة إلى المنصّف الأوّل $(D): y=x$ (انظر الرسم أسفله لـ $n=3$).
+\end{itemize}
+\par\vspace{2pt}
+{\centering
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=6.4cm, height=3.3cm,
+    axis lines=left, axis line style={->, thick, primary},
+    xmin=0, xmax=3.3, ymin=0, ymax=3.3,
+    xtick={1,2,3}, ytick={1,2,3}, tick label style={font=\tiny},
+    grid=both, grid style={noteblue!45, thin}
+]
+    \addplot[gray, thick, dashed, domain=0:3.2, samples=2] {x};
+    \addplot[primary, very thick, domain=0:1.48, samples=60] {x^3};
+    \addplot[secondary, very thick, domain=0:3.2, samples=70] {x^(1/3)};
+    \draw[->, ultra thick, successgreen] (axis cs:0,0) -- (axis cs:0,1.25);
+    \filldraw[accent] (axis cs:1,1) circle (1.9pt);
+    \node[primary, font=\tiny\bfseries] at (axis cs:1.05, 2.75) {$y=x^3$};
+    \node[secondary, font=\tiny\bfseries] at (axis cs:2.55, 1.05) {$y=\sqrt[3]{x}$};
+    \node[gray, font=\tiny\bfseries, rotate=38] at (axis cs:2.55, 2.78) {$y=x$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}\par}
+\end{rulebox}
+
+\begin{keybox}{خطوات دراسة دالّة تتضمّن جذراً نونيّاً $\sqrt[n]{u(x)}$}
+\footnotesize
+\begin{enumerate}
+    \item عيّن مجموعة التعريف بشرط $\mathbf{u(x)\ge 0}$؛ ثم استبعد قيم انعدام $u(x)$ من مجال الاشتقاق وادرسها بتعريف نسبة التزايد.
+    \item احسب المشتقة بصيغة الأسّ الناطق $\frac{1}{n}u'u^{\frac{1}{n}-1}$ ثم أعدها إلى شكل جذري موجّب المقام لتسهيل دراسة الإشارة.
+    \item استثمر خاصّية $\lim_{x\to+\infty}\frac{\sqrt[n]{x}}{x}=0$ لإزالة عدم التعيين في النهايات عند $+\infty$.
+\end{enumerate}
+\end{keybox}
+
+\begin{exbox}{دراسة كاملة للدّالّة $f(x)=\sqrt[3]{x}-\dfrac{x}{3}$ على $[0\,;+\infty[$}
+\footnotesize
+نضع $f(x)=\sqrt[3]{x}-\dfrac{x}{3}$ على $[0\,;+\infty[$. ادرس قابلية اشتقاق $f$ عند $0^+$، احسب نهايتها عند $+\infty$، ادرس تغيّراتها وأنشئ منحناها.
+\solline
+\textbf{1) الاشتقاق عند $0^+$:} لدينا $f(0)=0$، ومن أجل $x>0$:
+$$\frac{f(x)-f(0)}{x-0} = \frac{1}{\sqrt[3]{x^2}} - \frac{1}{3} \xrightarrow[x\to 0^+]{} +\infty.$$
+إذن $f$ غير قابلة للاشتقاق عند $0^+$، ويقبل $(\mathcal{C}_f)$ عند $O(0\,;0)$ \textbf{نصف مماس عمودي موجّه نحو الأعلى}.\\[2pt]
+\textbf{2) النهاية عند $+\infty$:} نُخرج $x$ عاملاً مشتركاً ($x>0$):
+$$f(x) = x\left(\frac{\sqrt[3]{x}}{x} - \frac{1}{3}\right) = x\left(\frac{1}{\sqrt[3]{x^2}} - \frac{1}{3}\right) \xrightarrow[x\to+\infty]{} -\infty.$$
+\textbf{3) المشتقة والتّغيّرات والإنشاء:} على $]0\,;+\infty[$:
+$$f'(x) = \frac{1}{3\sqrt[3]{x^2}} - \frac{1}{3} = \frac{1 - \sqrt[3]{x^2}}{3\sqrt[3]{x^2}}.$$
+تنعدم $f'$ عند $\sqrt[3]{x^2}=1 \iff x=1$؛ وهي موجبة على $]0\,;1[$ وسالبة على $]1\,;+\infty[$. إذن تبلغ $f$ \textbf{قيمة عظمى} هي $f(1)=\mathbf{\dfrac{2}{3}}$، وتنعدم عند $x=0$ وعند $x=3\sqrt{3}\approx 5.20$ (كما في المنحنى أسفله).
+\par\vspace{2pt}
+{\centering
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=6.4cm, height=3.0cm,
+    axis lines=middle, axis line style={->, thick, primary},
+    xmin=-0.3, xmax=6.2, ymin=-0.7, ymax=1.15,
+    xtick={1,3,5.196}, xticklabels={$1$,$3$,$3\sqrt{3}$},
+    ytick={0.667}, yticklabels={$\frac{2}{3}$},
+    tick label style={font=\tiny},
+    grid=both, grid style={noteblue!45, thin}
+]
+    \addplot[primary, very thick, domain=0:6.0, samples=90] {x^(1/3) - x/3};
+    \draw[successgreen, very thick] (axis cs:0.35,0.667) -- (axis cs:1.65,0.667);
+    \draw[->, ultra thick, secondary] (axis cs:0,0) -- (axis cs:0,0.65);
+    \filldraw[successgreen] (axis cs:1,0.667) circle (1.7pt);
+    \filldraw[secondary] (axis cs:5.196,0) circle (1.7pt);
+    \node[primary, font=\tiny\bfseries] at (axis cs:3.65, 0.52) {$(\mathcal{C}_f)$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}\par}
+\end{exbox}
+
+\begin{trapbox}{الخلط في أسّ المقام داخل مشتقة الجذر النّوني}
+\footnotesize
+\textbf{الخطأ:} قياس مشتقة الجذر التكعيبي على الجذر التربيعي بكتابة $(\sqrt[3]{x})' = \dfrac{1}{3\sqrt[3]{x}}$.\\
+\textbf{المثال المضاد:} عند $x=8$ تعطي الصيغة الخاطئة $\dfrac{1}{3\times 2}=\dfrac{1}{6}$، بينما المشتقة الحقيقية هي $\dfrac{1}{3\sqrt[3]{x^2}} = \dfrac{1}{3\sqrt[3]{64}} = \mathbf{\dfrac{1}{12}}$! تذكّر دائماً الأسّ $\mathbf{(n-1)}$ تحت الجذر.
+\end{trapbox}
+
+% ======================================================================
+% المحور الخامس: المقارنة مع القوى والوضع النسبي
+% ======================================================================
+\axisbadge{successgreen}{sort-amount-up}{المحور 5: المقارنة مع القوى والتّرتيب على $[0\,;1]$ و$[1\,;+\infty[$}
+
+\begin{thmbox}{هرمُ التّرتيب بين الجذور والقوى والتّزايد المقارن النّاطق}
+\footnotesize
+من أجل كلّ عددين طبيعيين $n > m \ge 2$:
+\begin{itemize}
+    \item \textbf{على المجال المفتوح $]0\,;1[$ (الأسّ الأصغر هو الأكبر!):}
+    $$0 < x^n < x^m < x < \sqrt[m]{x} < \sqrt[n]{x} < 1.$$
+    \item \textbf{على المجال المفتوح $]1\,;+\infty[$ (الأسّ الأكبر هو الأكبر!):}
+    $$1 < \sqrt[n]{x} < \sqrt[m]{x} < x < x^m < x^n.$$
+    \item \textbf{عند $x=0$ و$x=1$:} تتقاطع جميع المنحنيات في $(0\,;0)$ و$(1\,;1)$.
+    \item \textbf{التّزايد المقارن للقوى النّاطقة:} من أجل كلّ $r, s \in \mathbb{Q}$ حيث $r < s$:
+    $$\lim_{x\to+\infty}\frac{x^r}{x^s} = \lim_{x\to+\infty}\frac{1}{x^{s-r}} = 0 \qquad \text{و} \qquad \lim_{x\to 0^+}\frac{x^s}{x^r} = 0.$$
+\end{itemize}
+تُظهر \textbf{مروحة القوى والجذور} أسفله انقلاب التّرتيب تماماً عند عبور النقطة المحورية $A(1\,;1)$.
+\par\vspace{2pt}
+{\centering
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=6.4cm, height=3.35cm,
+    axis lines=left, axis line style={->, thick, primary},
+    xmin=0, xmax=2.35, ymin=0, ymax=2.55,
+    xtick={1,2}, ytick={1,2}, tick label style={font=\tiny},
+    grid=both, grid style={noteblue!45, thin}
+]
+    \addplot[secondary, very thick, domain=0:2.3, samples=65] {x^(1/3)};
+    \addplot[infoblue, thick, domain=0:2.3, samples=65] {x^(1/2)};
+    \addplot[accent, thick, dashed, domain=0:2.3, samples=2] {x};
+    \addplot[primary, thick, domain=0:1.6, samples=55] {x^2};
+    \addplot[successgreen, very thick, domain=0:1.36, samples=55] {x^3};
+    \filldraw[secondary] (axis cs:1,1) circle (2pt) node[below right=-1pt, font=\tiny\bfseries, secondary] {$A$};
+    \node[successgreen, font=\tiny\bfseries] at (axis cs:1.12, 2.35) {$x^3$};
+    \node[primary, font=\tiny\bfseries] at (axis cs:1.72, 2.30) {$x^2$};
+    \node[accent, font=\tiny\bfseries] at (axis cs:2.12, 2.25) {$x$};
+    \node[infoblue, font=\tiny\bfseries] at (axis cs:2.15, 1.62) {$\sqrt{x}$};
+    \node[secondary, font=\tiny\bfseries] at (axis cs:2.15, 1.12) {$\sqrt[3]{x}$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}\par}
+\end{thmbox}
+
+\begin{keybox}{استراتيجية مقارنة جذور وحساب نهايات خليطة}
+\footnotesize
+\begin{enumerate}
+    \item \textbf{نفس الأساس $a>0$ وأسس مختلفة:} افحص موضع $a$ بالنسبة إلى $1$ ($a\in]0\,;1[$ يعكس ترتيب الأسس؛ $a>1$ يحفظه).
+    \item \textbf{أساسات وأدلّة مختلفة ($\sqrt[p]{a}$ و$\sqrt[q]{b}$):} وحّد الدليل إلى $d=\text{PPCM}(p,q)$ ثم قارن القوّتين الصحيحتين $a^{d/p}$ و$b^{d/q}$.
+    \item \textbf{نهاية كسر من جذور مختلفة عند $+\infty$:} حوّل كلّ جذر إلى $x^r$ وأخرج $x^{r_{\max}}$ (أكبر أسّ ناطق) عاملاً مشتركاً.
+\end{enumerate}
+\end{keybox}
+
+\begin{exbox}{مقارنة دقيقة لعددين متقاربين + نهاية كسر جذري خليط}
+\footnotesize
+\textbf{1)} قارن دون حاسبة بين $u=\sqrt[3]{4}$ و$v=\sqrt[5]{10}$.\\
+\textbf{2)} احسب $\displaystyle L = \lim_{x\to+\infty}\dfrac{2\sqrt[3]{x^2}-5\sqrt{x}+1}{\sqrt[3]{x^2}+4\sqrt[4]{x}}$.
+\solline
+\textbf{1)} المضاعف المشترك الأصغر للدليلين $3$ و$5$ هو $15$:
+\begin{align*}
+    u &= \sqrt[3]{4} = \sqrt[15]{4^5} = \sqrt[15]{1024} \\
+    v &= \sqrt[5]{10} = \sqrt[15]{10^3} = \sqrt[15]{1000}.
+\end{align*}
+بما أنّ $0 < 1000 < 1024$ والدالة $x\mapsto\sqrt[15]{x}$ متزايدة تماماً على $[0\,;+\infty[$، نستنتج أنّ $\mathbf{v < u}$ (رغم تقاربهما الشديد!).\\[2pt]
+\textbf{2)} نقارن الأسس الناطقة: $\dfrac{2}{3} > \dfrac{1}{2} > \dfrac{1}{4} > 0$. نخرج $x^{\frac{2}{3}}=\sqrt[3]{x^2}$ عاملاً مشتركاً في البسط والمقام ($x>0$):
+$$\frac{2\sqrt[3]{x^2}-5\sqrt{x}+1}{\sqrt[3]{x^2}+4\sqrt[4]{x}} = \frac{2 - 5x^{-\frac{1}{6}} + x^{-\frac{2}{3}}}{1 + 4x^{-\frac{5}{12}}}.$$
+بما أنّ جميع الأسس المتبقية سالبة تماماً، فإنّ $x^{-\frac{1}{6}}\to 0$ و$x^{-\frac{2}{3}}\to 0$ و$x^{-\frac{5}{12}}\to 0$ عند $+\infty$، ومنه $\mathbf{L = \dfrac{2}{1} = 2}$.
+\end{exbox}
+
+\begin{trapbox}{تعميم المتباينة $\sqrt[3]{x} < \sqrt{x} < x$ على كامل $]0\,;+\infty[$}
+\footnotesize
+\textbf{الخطأ:} الاعتقاد أنّ الجذر الأكبر دليلاً أصغر دائماً من الجذر الأصغر دليلاً.\\
+\textbf{المثال المضاد:} من أجل $x=\dfrac{1}{64}\in]0\,;1[$، نجد $x=\dfrac{1}{64}$، $\sqrt{x}=\dfrac{1}{8}$، و$\sqrt[3]{x}=\dfrac{1}{4}$؛ إذن $x < \sqrt{x} < \sqrt[3]{x}$ (انقلب الترتيب!).
+\end{trapbox}
+
+% ======================================================================
+% المحور السادس: توحيد دليل الجذر والمرافق النوني لرفع عدم التعيين
+% ======================================================================
+\axisbadge{primary}{magic}{المحور 6: توحيدُ الدّليل والمرافقُ النّونيّ لرفع عدم التّعيين}
+
+\begin{rulebox}{المتطابقة النونية والمرافق التكعيبي لإزالة حالات ع.ت}
+\footnotesize
+لإزالة حالات عدم التّعيين $\frac{0}{0}$ أو $\infty-\infty$ بوجود جذور من الرتبة $n$، نرتكز على المتطابقة الجبرية:
+$$A^n - B^n = (A - B)\big(A^{n-1} + A^{n-2}B + \dots + AB^{n-2} + B^{n-1}\big).$$
+\radicalbridge{$\sqrt[3]{u} - \sqrt[3]{v}$}{$\dfrac{u-v}{\sqrt[3]{u^2}+\sqrt[3]{uv}+\sqrt[3]{v^2}}$}{\RL{المرافق}\\ \RL{التّكعيبيّ}}
+\begin{itemize}
+    \item \textbf{المرافق التّكعيبيّ ($n=3$):}
+    \begin{align*}
+        A - B &= \frac{A^3 - B^3}{A^2 + AB + B^2} \\
+        A + B &= \frac{A^3 + B^3}{A^2 - AB + B^2}.
+    \end{align*}
+    \item \textbf{توحيد دليل الجذر وتغيير المتغيّر:} في نهاية $\dfrac{\sqrt[p]{x}-1}{\sqrt[q]{x}-1}$ عند $1$، نضع $d=\text{PPCM}(p,q)$ ثم $t=\sqrt[d]{x}$ فتتحوّل الجذور إلى كثيرات حدود قابلة للتحليل بالاختزال على $(t-1)$.
+    \item \textbf{النّهاية بالعدد المشتق:} $\lim\limits_{x\to a}\dfrac{\sqrt[n]{x}-\sqrt[n]{a}}{x-a} = (\sqrt[n]{x})'(a) = \dfrac{1}{n\sqrt[n]{a^{n-1}}}$ ($a>0$).
+\end{itemize}
+\end{rulebox}
+
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=1cm, y=1cm]
+    % مخطط انسيابي صغير لاختيار أداة رفع ع.ت في الجذور النونية
+    \node[draw=primary, thick, fill=primary, text=white, rounded corners=3pt, minimum width=6.4cm, minimum height=0.52cm, font=\scriptsize\bfseries] (top) at (3.4, 2.05) {\RL{حالة عدم تعيين فيها جذر نونيّ}};
+    \node[draw=infoblue, thick, fill=infoblue!10, rounded corners=3pt, minimum width=1.95cm, minimum height=0.95cm, align=center, font=\tiny\bfseries, text=primary] (c1) at (1.05, 0.55) {\RL{دليلان مختلفان}\\ $\frac{\sqrt[p]{x}-1}{\sqrt[q]{x}-1}$\\ \textcolor{infoblue}{$t=\sqrt[\text{PPCM}]{x}$}};
+    \node[draw=secondary, thick, fill=secondary!10, rounded corners=3pt, minimum width=2.05cm, minimum height=0.95cm, align=center, font=\tiny\bfseries, text=primary] (c2) at (3.4, 0.55) {\RL{فرق جذرين تكعيبيّين}\\ $\infty-\infty$ \RL{ أو } $\frac{0}{0}$\\ \textcolor{secondary}{\RL{المرافق } $A^2+AB+B^2$}};
+    \node[draw=successgreen, thick, fill=successgreen!10, rounded corners=3pt, minimum width=1.95cm, minimum height=0.95cm, align=center, font=\tiny\bfseries, text=primary] (c3) at (5.75, 0.55) {\RL{صيغة } $\frac{\sqrt[n]{u(x)}-c}{x-a}$\\ \RL{عند عدد } $a$\\ \textcolor{successgreen}{\RL{العدد المشتق}}};
+    \draw[->, thick, infoblue] (top.south) -| (c1.north);
+    \draw[->, thick, secondary] (top.south) -- (c2.north);
+    \draw[->, thick, successgreen] (top.south) -| (c3.north);
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+
+\begin{keybox}{خطوات رفع ع.ت $\infty-\infty$ لجذر تكعيبي عند $+\infty$}
+\footnotesize
+\begin{enumerate}
+    \item تحقّق من تكافؤ الحدّين المسيطرين (مثلاً $\sqrt[3]{x^3}=x$) لتأكيد وجود ع.ت؛ إن كانا غير متكافئين أخرج $x$ عاملاً مشتركاً مباشرةً دون مرافق!
+    \item اضرب واقسم على المرافق التكعيبي $A^2+AB+B^2$ لتبسيط البسط $A^3-B^3$.
+    \item اقسم البسط والمقام على أعلى قوّة في المقام (غالباً $x^2$) واستنتج النهاية.
+\end{enumerate}
+\end{keybox}
+
+\begin{exbox}{ثلاث نهايات جذرية مركّبة (توحيد، مرافق تكعيبي، مشتق)}
+\footnotesize
+احسب: \textbf{1)} $\lim\limits_{x\to 1}\dfrac{\sqrt[3]{x}-1}{\sqrt{x}-1}$ \quad \textbf{2)} $\lim\limits_{x\to+\infty}\big(\sqrt[3]{x^3+6x^2}-x\big)$ \quad \textbf{3)} $\lim\limits_{x\to 8}\dfrac{\sqrt[3]{x}-2}{x-8}$.
+\solline
+\textbf{1)} نوحّد الدليل إلى $\text{PPCM}(3,2)=6$ بوضع $t=\sqrt[6]{x}$ (لما $x\to 1$ فإنّ $t\to 1$، $\sqrt[3]{x}=t^2$ و$\sqrt{x}=t^3$):
+\begin{align*}
+    \frac{\sqrt[3]{x}-1}{\sqrt{x}-1} &= \frac{t^2-1}{t^3-1} = \frac{(t-1)(t+1)}{(t-1)(t^2+t+1)} \\
+    &= \frac{t+1}{t^2+t+1} \xrightarrow[t\to 1]{} \mathbf{\frac{2}{3}}.
+\end{align*}
+\textbf{2)} نضع $A=\sqrt[3]{x^3+6x^2}$ و$B=x$، ونستعمل المرافق التكعيبي $A^2+AB+B^2$:
+$$A - B = \frac{(x^3+6x^2)-x^3}{\sqrt[3]{(x^3+6x^2)^2} + x\sqrt[3]{x^3+6x^2} + x^2}.$$
+نقسم البسط والمقام على $x^2 > 0$:
+$$\frac{6}{\sqrt[3]{\left(1+\frac{6}{x}\right)^2} + \sqrt[3]{1+\frac{6}{x}} + 1} \xrightarrow[x\to+\infty]{} \frac{6}{1+1+1} = \mathbf{2}.$$
+\textbf{3)} نضع $u(x)=\sqrt[3]{x}$؛ لدينا $u(8)=2$ و$u'(x)=\dfrac{1}{3\sqrt[3]{x^2}}$، فبالعدد المشتق:
+$$\lim_{x\to 8}\frac{\sqrt[3]{x}-2}{x-8} = u'(8) = \frac{1}{3\sqrt[3]{64}} = \mathbf{\frac{1}{12}}.$$
+\end{exbox}
+
+\begin{trapbox}{ضرب جذر تكعيبي $\sqrt[3]{u}-b$ في $\sqrt[3]{u}+b$!}
+\footnotesize
+\textbf{الخطأ:} الاعتقاد أنّ مرافق $\sqrt[3]{x}-2$ هو $\sqrt[3]{x}+2$ مثل الجذر التربيعي.\\
+\textbf{المثال المضاد:} $(\sqrt[3]{x}-2)(\sqrt[3]{x}+2)=(\sqrt[3]{x})^2-4$؛ الجذر التكعيبي لم يختفِ ولم تُزَل حالة ع.ت عند $8$! المرافق الصحيح هو $(\sqrt[3]{x})^2+2\sqrt[3]{x}+4$.
+\end{trapbox}
+
+\end{multicols}
+
+% ======================================================================
+% جدول «بماذا أبدأ؟» (عرض الصفحة الكامل — بوصلة القرار السريع)
+% ======================================================================
+\vspace{0.04cm}
+\begin{tcolorbox}[enhanced, colback=ivory, colframe=primary, colbacktitle=primary,
+                  boxrule=1pt, arc=4pt, left=6pt, right=6pt, top=4.2pt, bottom=4.2pt,
+                  toptitle=3pt, bottomtitle=3pt, drop shadow={opacity=0.14},
+                  title={\textbf{\normalsize\textcolor{white}{\faIcon{sitemap}\;\; جدول «بماذا أبدأ؟» — بوصلةُ القرار السّريع (شكل السّؤال $\longleftarrow$ الأداة والخطوة الأولى)}}}]
+    \begin{tcolorbox}[colback=primary!12, colframe=primary!40, boxrule=0.6pt, arc=2pt,
+                      left=5pt, right=5pt, top=2.2pt, bottom=2.2pt, before=\noindent, after=\par\vspace{0.03cm}]
+        \begin{minipage}[c]{0.42\linewidth}
+            \centering\footnotesize\textbf{\textcolor{primary}{شكل السّؤال أو الوضعيّة}}
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.04\linewidth}
+            \centering\textcolor{secondary}{\faIcon{bolt}}
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.52\linewidth}
+            \centering\footnotesize\textbf{\textcolor{secondary}{الأداة المناسبة والخطوة الأولى}}
+        \end{minipage}
+    \end{tcolorbox}
+
+    \startrow{white}{1) تبسيط جداء أو كسر من جذور مختلفة الدّليل لأساس موجب}{تحويل كلّ جذر إلى قوّة ناطقة $x^{\frac{p}{q}}$ (أو توحيد الدليل بـ $\text{PPCM}$) ثم جمع الأسس.}
+    \startrow{primary!4}{2) مقارنة عددين $\sqrt[p]{a}$ و$\sqrt[q]{b}$ دون آلة حاسبة}{توحيد الدليل إلى $d=\text{PPCM}(p,q)$ ثم مقارنة $a^{d/p}$ و$b^{d/q}$ (أو موقع الأساس بالنسبة لـ $1$ إن تساوى).}
+    \startrow{white}{3) حلّ معادلة أو متراجحة من الشكل $(u(x))^n = a$ أو $\le a$}{تحديد زوجية $n$ وإشارة $a$: عند $n$ زوجي و$a>0$ نكتب $|u(x)|=\sqrt[n]{a}$؛ عند $n$ فردي حلّ وحيد دائماً.}
+    \startrow{primary!4}{4) حلّ معادلة على شكل $ax^{\frac{2}{n}}+bx^{\frac{1}{n}}+c=0$ ($x\ge 0$)}{وضع $X=\sqrt[n]{x}\ge 0$، حلّ معادلة الدرجة الثانية، رفض $X<0$، ثم الرفع للأسّ $n$.}
+    \startrow{white}{5) اشتقاق دالّة جذرية نونية $\sqrt[n]{u(x)}$ أو $u(x)^r$}{التحقّق من $u(x)>0$ ثم تطبيق $(\sqrt[n]{u})'=\frac{u'}{n\sqrt[n]{u^{n-1}}}$ (ودراسة حدّ انعدام $u$ بنسبة التزايد).}
+    \startrow{primary!4}{6) نهاية كسر من جذور مختلفة الدليل عند $+\infty$}{إخراج أعلى أسّ ناطق $x^{r_{\max}}$ عاملاً مشتركاً لاستعمال $\lim_{x\to+\infty}x^{-\alpha}=0$ ($\alpha>0$).}
+    \startrow{white}{7) نهاية من الشكل $\frac{0}{0}$ فيها جذران بدليلين $p$ و$q$ عند $1$}{توحيد الدليل إلى $d=\text{PPCM}(p,q)$ ووضع $t=\sqrt[d]{x}$ للتحويل إلى كسر ناطق يُختزل على $(t-1)$.}
+    \startrow{primary!4}{8) نهاية $\infty-\infty$ أو $\frac{0}{0}$ بوجود فرق جذرين تكعيبيّين}{تطبيق المرافق التكعيبي $A^2+AB+B^2$ (حيث $A^3-B^3=(A-B)(A^2+AB+B^2)$) أو العدد المشتق.}
+\end{tcolorbox}
+
+% ======================================================================
+% الصفحة الأخيرة: اختبار ذاتي من 8 أسئلة متدرّجة بأجوبتها المبرّرة
+% ======================================================================
+\newpage
+\begin{tcolorbox}[enhanced, colback=secondary, colframe=accent, boxrule=1.1pt, arc=5pt,
+                  left=9pt, right=9pt, top=5pt, bottom=5pt, drop shadow={opacity=0.16},
+                  before=\noindent, after=\par\vspace{0.08cm}]
+    \textbf{\large\textcolor{white}{\faIcon{clipboard-check}\;\; الاختبارُ الذّاتيّ الشّامل (8 أسئلة متدرّجة) مع الأجوبة المبرّرة}}
+    \hfill
+    {\footnotesize\textcolor{ivory}{\textbf{قيّم تمكّنك قبل مراجعة الأجوبة أسفله}}}
+\end{tcolorbox}
+
+\begin{multicols}{2}
+
+\begin{rulebox}[breakable=false]{الأسئلة (من الخواص إلى المعادلات)}
+\footnotesize
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item \textbf{(تبسيط ومقارنة):} بسّط $A=\dfrac{\sqrt[4]{27}\times\sqrt[12]{3}}{\sqrt[3]{3}}$، ثم قارن دون حاسبة بين $u=\sqrt[3]{3}$ و$v=\sqrt[4]{4}$.
+    \item \textbf{(القوى ذات الأسّ النّاطق):} من أجل $x>0$، بسّط العبارة $B(x)=\dfrac{(x^{\frac{3}{4}})^2\cdot\sqrt[6]{x}}{x^{\frac{2}{3}}}$، وعلّل لماذا لا نكتب $(-1)^{\frac{1}{3}}=(-1)^{\frac{2}{6}}$.
+    \item \textbf{(معادلة ومتراجحة $x^n=a$):} حلّ في $\mathbb{R}$ كلاً من المعادلة $(x-3)^4=81$ والمتراجحة $(2x+1)^3\le -27$.
+    \item \textbf{(معادلة بتغيير متغيّر):} حلّ في $[0\,;+\infty[$ المعادلة:
+    $$\sqrt{x} - 5\sqrt[4]{x} + 4 = 0.$$
+\end{enumerate}
+\end{rulebox}
+
+\begin{rulebox}[breakable=false]{تابع الأسئلة (الدّوالّ، الاشتقاق وإزالة ع.ت)}
+\footnotesize
+\begin{enumerate}[label=\textbf{\arabic*.}, start=5]
+    \item \textbf{(الاشتقاقية عند $0^+$ والمماس):} لتكن $f(x)=\sqrt[4]{x}$ على $[0\,;+\infty[$. ادرس قابلية اشتقاقها عند $0^+$ (فسّر هندسياً)، ثم اكتب معادلة المماس عند $x_0=16$.
+    \item \textbf{(اشتقاق مركّبة وحدّية):} نضع $g(x)=\sqrt[3]{x^2-4x+12}$ على $\mathbb{R}$. علّل قابلية اشتقاق $g$ على $\mathbb{R}$، احسب $g'(x)$ وعيّن القيمة الصغرى لـ $g$.
+    \item \textbf{(توحيد الدّليل في نهاية):} احسب النهاية:
+    $$L_1 = \lim_{x\to 1}\frac{\sqrt[4]{x}-1}{\sqrt[3]{x}-1}.$$
+    \item \textbf{(المرافق التّكعيبي عند $+\infty$):} احسب النهاية:
+    $$L_2 = \lim_{x\to+\infty}\left(\sqrt[3]{8x^3+12x^2+1} - 2x\right).$$
+\end{enumerate}
+\end{rulebox}
+
+\end{multicols}
+
+\vspace{0.02cm}
+\begin{tcolorbox}[enhanced, colback=successgreen, colframe=successgreen, boxrule=0.8pt, arc=4pt,
+                  left=8pt, right=8pt, top=3.2pt, bottom=3.2pt, before=\noindent, after=\par\vspace{0.05cm}]
+    \textbf{\small\textcolor{white}{\faIcon{check-double}\;\; الأجوبةُ المبرّرة للاختبار الذّاتيّ (تظهر دائماً للمراجعة الفوريّة)}}
+\end{tcolorbox}
+
+\begin{multicols}{2}
+
+\begin{tcolorbox}[enhanced, colback=ivory, colframe=successgreen, boxrule=0.8pt, arc=3.5pt,
+                  left=4.5pt, right=4.5pt, top=3.5pt, bottom=3.5pt]
+\footnotesize
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item \textbf{التبسيط $A=\sqrt{3}$ والمقارنة $v < u$:}
+    \begin{itemize}
+        \item $A = 3^{\frac{3}{4}+\frac{1}{12}-\frac{1}{3}} = 3^{\frac{9+1-4}{12}} = 3^{\frac{1}{2}} = \mathbf{\sqrt{3}}$.
+        \item بتوحيد الدليل إلى $12$: $u=\sqrt[12]{3^4}=\sqrt[12]{81}$ و$v=\sqrt[12]{4^3}=\sqrt[12]{64}$. لأنّ $64<81$ فإنّ $\mathbf{v < u}$.
+    \end{itemize}
+
+    \item \textbf{التبسيط $B(x)=x$ وشرط الأساس:}
+    \begin{itemize}
+        \item $B(x) = x^{\frac{3}{2}+\frac{1}{6}-\frac{2}{3}} = x^{\frac{9+1-4}{6}} = x^1 = \mathbf{x}$.
+        \item الأسس الناطقة تُشترط لها قواعد الأساس الموجب؛ فـ $\sqrt[6]{(-1)^2}=1\neq -1=\sqrt[3]{-1}$.
+    \end{itemize}
+
+    \item \textbf{الحلّان $S_1=\{0\,;6\}$ و$S_2=]-\infty\,;-2]$:}
+    \begin{itemize}
+        \item $(x-3)^4=3^4 \iff |x-3|=3 \iff x\in\mathbf{\{0\,;6\}}$.
+        \item $(2x+1)^3\le (-3)^3 \iff 2x+1\le -3 \iff x\le -2$.
+    \end{itemize}
+
+    \item \textbf{حلّ المعادلة $S=\{1\,;256\}$:}
+    نضع $X=\sqrt[4]{x}\ge 0$ فيكون $\sqrt{x}=X^2$:
+    $$X^2-5X+4=(X-1)(X-4)=0 \implies X=1 \;\text{أو}\; X=4.$$
+    برفع الطرفين للأسّ $4$ نجد $x=1$ أو $x=256$.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[enhanced, colback=ivory, colframe=successgreen, boxrule=0.8pt, arc=3.5pt,
+                  left=4.5pt, right=4.5pt, top=3.5pt, bottom=3.5pt]
+\footnotesize
+\begin{enumerate}[label=\textbf{\arabic*.}, start=5]
+    \item \textbf{نصف مماس عمودي عند $0^+$ ومماس عند $16$:}
+    \begin{itemize}
+        \item $\dfrac{\sqrt[4]{x}-0}{x}=\dfrac{1}{\sqrt[4]{x^3}}\xrightarrow[x\to 0^+]{}+\infty$: غير قابلة للاشتقاق عند $0^+$، نصف مماس عمودي نحو الأعلى.
+        \item $f'(x)=\dfrac{1}{4\sqrt[4]{x^3}}$؛ عند $16$: $f(16)=2$ و$f'(16)=\dfrac{1}{4\times 8}=\dfrac{1}{32}$. المماس: $y=\dfrac{1}{32}(x-16)+2=\mathbf{\dfrac{1}{32}x+\dfrac{3}{2}}$.
+    \end{itemize}
+
+    \item \textbf{القيمة الصغرى لـ $g$ تساوي $2$:}
+    لدينا $u(x)=x^2-4x+12=(x-2)^2+8\ge 8>0$ دوماً، فهي قابلة للاشتقاق على $\mathbb{R}$ و:
+    $$g'(x) = \frac{2x-4}{3\sqrt[3]{(x^2-4x+12)^2}}.$$
+    تنعدم $g'$ عند $2$ وتغيّر إشارتها ($-\to +$)، فالقيمة الصغرى هي $g(2)=\sqrt[3]{8}=\mathbf{2}$.
+
+    \item \textbf{النهاية $L_1 = \dfrac{3}{4}$:} بوضع $t=\sqrt[12]{x}\to 1$:
+    \begin{align*}\frac{t^3-1}{t^4-1} &= \frac{(t-1)(t^2+t+1)}{(t-1)(t+1)(t^2+1)}\\ &= \frac{t^2+t+1}{(t+1)(t^2+1)} \xrightarrow[t\to 1]{} \mathbf{\frac{3}{4}}.\end{align*}
+
+    \item \textbf{النهاية $L_2 = 1$:} بالمرافق التكعيبي ($A^3-B^3=12x^2+1$) والقسمة على $x^2>0$:
+    نضع $w=8+\dfrac{12}{x}+\dfrac{1}{x^3}$ (و$w\to 8$)، فنجد:
+    $$\frac{12+\frac{1}{x^2}}{\sqrt[3]{w^2} + 2\sqrt[3]{w} + 4} \xrightarrow[x\to+\infty]{} \frac{12}{4+4+4}=\mathbf{1}.$$
+\end{enumerate}
+\end{tcolorbox}
+
+\end{multicols}
+
+\end{document}

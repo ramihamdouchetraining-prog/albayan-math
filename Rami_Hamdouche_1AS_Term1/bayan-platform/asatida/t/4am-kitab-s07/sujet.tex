@@ -1,0 +1,623 @@
+% مكتبة البيان للمواضيع — سلسلة تمارين — صرّف بـ XeLaTeX
+\documentclass[serie,colonnes]{bayan-exam}
+\theme[C8892B]{14365D}
+
+\etablissement{متوسطة ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{السنة الرابعة متوسط}
+\axe{الأشعة والانسحاب}
+\titre{السلسلة 07: الأشعة والانسحاب}
+
+\begin{document}
+\entete
+
+\souspartie{أولاً: التمارين}
+
+\begin{exercice}[][الإنشاء بمتوازي الأضلاع ومجاميع]
+$ABC$ مثلث، $E$ منتصف $[AC]$.
+\begin{questions}
+\item أنشئ النقطة $D$ حيث: $\vect{AB} + \vect{AC} = \vect{AD}$.
+\item ما هي صورة $D$ بالانسحاب الذي شعاعه $\vect{CA}$؟
+\item احسب المجاميع الآتية مع الشرح:
+\[
+\vect{AE} + \vect{CE} \quad\text{؛}\quad \vect{AB} - \vect{CB} \quad\text{؛}\quad \vect{CD} + \vect{BD}
+\]
+\end{questions}
+\begin{solution}
+\khatwa{1. إنشاء النقطة $D$}
+باستعمال قاعدة متوازي الأضلاع، بما أنّ $\vect{AB} + \vect{AC} = \vect{AD}$ فإنّ $D$ هي الرأس الرابع لمتوازي الأضلاع $ABDC$ (أي $\vect{BD} = \vect{AC}$ و $\vect{CD} = \vect{AB}$).
+\khatwa{2. صورة $D$ بالانسحاب الذي شعاعه $\vect{CA}$}
+من متوازي الأضلاع $ABDC$ لدينا $\vect{BD} = \vect{AC}$، ومنه الشعاع المعاكس $\vect{DB} = \vect{CA}$.\par
+إذن صورة $D$ بالانسحاب الذي شعاعه $\vect{CA}$ هي النقطة $B$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.68,line cap=round]
+  \coordinate (A) at (0,0); \coordinate (B) at (3.0,0);
+  \coordinate (C) at (1.1,2.0); \coordinate (E) at (0.55,1.0);
+  \coordinate (D) at (4.1,2.0);
+  \draw[ramiNavy,thick] (A)--(B) (A)--(C);
+  \draw[rdash] (B)--(D) (C)--(D);
+  \draw[rvec,ramiGreen!75!black] (A)--(D);
+  \draw[rvec,ramiRed] (D)--(B);
+  \draw[ramiRed,line width=0.9pt] ($ (A)!0.5!(E)!0.12cm!90:(E) $) -- ($ (A)!0.5!(E)!0.12cm!-90:(E) $); \draw[ramiRed,line width=0.9pt] ($ (E)!0.5!(C)!0.12cm!90:(C) $) -- ($ (E)!0.5!(C)!0.12cm!-90:(C) $);
+  \fill (A) circle (1.6pt) (B) circle (1.6pt) (C) circle (1.6pt) (D) circle (1.6pt) (E) circle (1.6pt);
+  \node[below left,font=\scriptsize\bfseries] at (A) {$A$};
+  \node[below right,font=\scriptsize\bfseries] at (B) {$B$};
+  \node[above left,font=\scriptsize\bfseries] at (C) {$C$};
+  \node[left,font=\scriptsize\bfseries] at (E) {$E$};
+  \node[above right,font=\scriptsize\bfseries] at (D) {$D$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\khatwa{3. حساب المجاميع مع الشرح}
+\begin{itemize}
+\item $\vect{AE} + \vect{CE}$: بما أنّ $E$ منتصف $[AC]$ فإنّ $\vect{AE} = \vect{EC}$ أي $\vect{CE} = -\vect{AE} = \vect{EA}$، ومنه:
+\[
+\vect{AE} + \vect{CE} = \vect{AE} + \vect{EA} = \vec{0}
+\]
+\item $\vect{AB} - \vect{CB} = \vect{AB} + \vect{BC} = \vect{AC}$ (بتحويل الطرح إلى جمع المعاكس ثمّ علاقة شال).
+\item $\vect{CD} + \vect{BD}$: من متوازي الأضلاع $ABDC$ لدينا $\vect{CD} = \vect{AB}$ و $\vect{BD} = \vect{AC}$، إذن:
+\[
+\vect{CD} + \vect{BD} = \vect{AB} + \vect{AC} = \vect{AD}
+\]
+\end{itemize}
+\fakh{في المجموع $\vect{AE} + \vect{CE}$ انتبه إلى الترتيب: لو كان $\vect{AE} + \vect{EC}$ لكان $\vect{AC}$، أمّا هنا فهما متعاكسان ومجموعهما $\vec{0}$!}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الإنشاءات وإثبات تساوي شعاعين]
+$ABCD$ متوازي الأضلاع.
+\begin{questions}
+\item أنشئ النقطة $E$ بحيث: $\vect{AC} + \vect{AD} = \vect{AE}$.
+\begin{itemize}
+\item ما نوع الرباعي $ACED$؟ مع التعليل.
+\end{itemize}
+\item أنشئ النقطة $F$ بحيث: $\vect{CA} + \vect{CF} = \vec{0}$.
+\item أنشئ $G$ نظيرة $D$ بالنسبة إلى $C$.
+\item بيّن أنّ: $\vect{GB} = \vect{CA}$.
+\end{questions}
+\begin{solution}
+\khatwa{1. إنشاء $E$ ونوع الرباعي $ACED$}
+بما أنّ $\vect{AC} + \vect{AD} = \vect{AE}$ والنقط $A, C, D$ ليست على استقامة واحدة، فحسب قاعدة متوازي الأضلاع، الرباعي $ACED$ \colorbox{bxsol!15}{\textbf{متوازي أضلاع}}.
+\khatwa{2 و 3. إنشاء $F$ و $G$}
+\begin{itemize}
+\item $\vect{CA} + \vect{CF} = \vec{0} \iff \vect{CF} = -\vect{CA} = \vect{AC}$، أي أنّ $C$ منتصف $[AF]$ ($F$ نظيرة $A$ بالنسبة إلى $C$).
+\item $G$ نظيرة $D$ بالنسبة إلى $C$ معناه $C$ منتصف $[DG]$، أي $\vect{DC} = \vect{CG}$.
+\end{itemize}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.66,line cap=round]
+  \coordinate (D) at (0,0); \coordinate (C) at (2.4,0);
+  \coordinate (B) at (3.2,1.6); \coordinate (A) at (0.8,1.6);
+  \coordinate (E) at (1.6,-1.6); \coordinate (F) at (4.0,-1.6);
+  \coordinate (G) at (4.8,0);
+  \fill[ramiBlue!10] (A)--(B)--(C)--(D)--cycle;
+  \draw[ramiNavy,thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[rdash] (C)--(E)--(D) (A)--(E);
+  \draw[ramiTeal,thick] (A)--(F) (C)--(G);
+  \draw[rvec,ramiRed] (G)--(B);
+  \draw[rvec,ramiRed] (C)--(A);
+  \draw[ramiRed,line width=0.9pt] ($ (D)!0.5!(C)!0.12cm!90:(C) $) -- ($ (D)!0.5!(C)!0.12cm!-90:(C) $); \draw[ramiRed,line width=0.9pt] ($ (C)!0.5!(G)!0.12cm!90:(G) $) -- ($ (C)!0.5!(G)!0.12cm!-90:(G) $);
+  \fill (A) circle (1.6pt) (B) circle (1.6pt) (C) circle (1.6pt) (D) circle (1.6pt) (E) circle (1.6pt) (F) circle (1.6pt) (G) circle (1.6pt);
+  \node[above left,font=\scriptsize\bfseries] at (A) {$A$};
+  \node[above,font=\scriptsize\bfseries] at (B) {$B$};
+  \node[above left,font=\scriptsize\bfseries] at (C) {$C$};
+  \node[below left,font=\scriptsize\bfseries] at (D) {$D$};
+  \node[below,font=\scriptsize\bfseries] at (E) {$E$};
+  \node[below right,font=\scriptsize\bfseries] at (F) {$F$};
+  \node[right,font=\scriptsize\bfseries] at (G) {$G$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\khatwa{4. إثبات أنّ $\vect{GB} = \vect{CA}$}
+من متوازي الأضلاع $ABCD$ لدينا $\vect{AB} = \vect{DC}$، ومن كون $C$ منتصف $[DG]$ لدينا $\vect{DC} = \vect{CG}$.\par
+بالتعدّي: $\vect{AB} = \vect{CG}$، إذن الرباعي $ABGC$ متوازي أضلاع، ومنه $\vect{BG} = \vect{AC}$، وبعكس الاتّجاه:
+\[
+\vect{GB} = \vect{CA}
+\]
+\tariqaukhra{بعلاقة شال مباشرةً: $\vect{GB} = \vect{GC} + \vect{CB} = \vect{CD} + \vect{DA} = \vect{CA}$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][متوازيا أضلاع ومنتصف قطعة]
+$A$، $B$، $C$ ثلاث نقاط ليست في استقامية.
+\begin{questions}
+\item أنشئ النقطة $D$ بحيث أنّ: $D$ صورة النقطة $A$ بالانسحاب الذي شعاعه $\vect{BC}$.
+\item أنشئ النقطة $K$ بحيث: $\vect{AK} = \vect{AB} + \vect{AC}$.
+\item بيّن أنّ: $\vect{KC} = \vect{CD}$، واستنتج أنّ $C$ منتصف $[DK]$.
+\end{questions}
+\begin{solution}
+\khatwa{1 و 2. الإنشاءان}
+\begin{itemize}
+\item $D$ صورة $A$ بالانسحاب $\vect{BC} \implies \vect{AD} = \vect{BC}$، إذن $ADCB$ متوازي أضلاع.
+\item $\vect{AK} = \vect{AB} + \vect{AC} \implies ABKC$ متوازي أضلاع (قاعدة متوازي الأضلاع).
+\end{itemize}
+\khatwa{3. إثبات أنّ $\vect{KC} = \vect{CD}$ والاستنتاج}
+\begin{itemize}
+\item من متوازي الأضلاع $ADCB$: $\vect{CD} = \vect{BA}$.
+\item من متوازي الأضلاع $ABKC$: $\vect{AB} = \vect{CK}$ أي $\vect{KC} = \vect{BA}$.
+\end{itemize}
+نستنتج أنّ $\vect{KC} = \vect{CD}$، وبما أنّ للشعاعين $\vect{DC}$ و $\vect{CK}$ نفس المنحى والاتّجاه والطول، فإنّ \colorbox{bxsol!15}{\textbf{$C$ منتصف القطعة $[DK]$}}.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.68,line cap=round]
+  \coordinate (A) at (0,1.4); \coordinate (B) at (2.2,1.8);
+  \coordinate (C) at (1.2,0); \coordinate (D) at (-1.0,-0.4);
+  \coordinate (K) at (3.4,0.4);
+  \draw[ramiNavy,thick] (A)--(B)--(C)--cycle;
+  \draw[rdash] (A)--(D)--(C) (B)--(K)--(C);
+  \draw[rvec,ramiGreen!75!black] (A)--(K);
+  \draw[ramiRed,thick] (D)--(K);
+  \draw[ramiRed,line width=0.9pt] ($ (D)!0.5!(C)!0.12cm!90:(C) $) -- ($ (D)!0.5!(C)!0.12cm!-90:(C) $); \draw[ramiRed,line width=0.9pt] ($ (C)!0.5!(K)!0.12cm!90:(K) $) -- ($ (C)!0.5!(K)!0.12cm!-90:(K) $);
+  \fill (A) circle (1.6pt) (B) circle (1.6pt) (C) circle (1.6pt) (D) circle (1.6pt) (K) circle (1.6pt);
+  \node[above left,font=\scriptsize\bfseries] at (A) {$A$};
+  \node[above,font=\scriptsize\bfseries] at (B) {$B$};
+  \node[below,font=\scriptsize\bfseries] at (C) {$C$};
+  \node[below left,font=\scriptsize\bfseries] at (D) {$D$};
+  \node[right,font=\scriptsize\bfseries] at (K) {$K$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][المعيّن والمستطيل والأشعة]
+\begin{questions}
+\item ارسم معيّناً $ABCD$ قطراه $AC = 6\text{ cm}$ ؛ $BD = 4\text{ cm}$.
+\item احسب $AB$.
+\item عيّن النقطة $E$ حيث $C$ منتصف $[BE]$.
+\item أنشئ النقطة $M$ صورة $C$ بالانسحاب الذي شعاعه $\vect{DC}$.
+\item ما نوع الرباعي $DBME$؟ علّل.
+\end{questions}
+\begin{solution}
+\khatwa{1 و 2. رسم المعيّن وحساب $AB$}
+قطرا المعيّن متعامدان ومتناصفان في $O$، إذن $OA = \dfrac{6}{2} = 3\text{ cm}$ و $OB = \dfrac{4}{2} = 2\text{ cm}$.\par
+في المثلث $OAB$ القائم في $O$، حسب خاصية فيثاغورس:
+\begin{align*}
+AB^2 &= OA^2 + OB^2 = 3^2 + 2^2 = 13\\
+\implies AB &= \sqrt{13}\text{ cm} \approx 3{,}61\text{ cm}
+\end{align*}
+\khatwa{3 و 4. إنشاء $E$ و $M$}
+\begin{itemize}
+\item $C$ منتصف $[BE]$ معناه $E$ نظيرة $B$ بالنسبة إلى $C$.
+\item $M$ صورة $C$ بالانسحاب $\vect{DC}$ معناه $\vect{CM} = \vect{DC}$، أي $C$ منتصف $[DM]$.
+\end{itemize}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.45,line cap=round]
+  \coordinate (O) at (0,0); \coordinate (A) at (0,3); \coordinate (C) at (0,-3);
+  \coordinate (B) at (2,0); \coordinate (D) at (-2,0);
+  \coordinate (E) at (-2,-6); \coordinate (M) at (2,-6);
+  \fill[ramiGold!18] (A)--(B)--(C)--(D)--cycle;
+  \draw[ramiNavy,thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[ramiGray,thin] (A)--(C) (B)--(D);
+  \draw[ramiTeal,dashed,thick] (D)--(E)--(M)--(B);
+  \draw[ramiRed,thick] (B)--(E) (D)--(M);
+  \rRight{A}{O}{B}
+  \node[above,font=\scriptsize\bfseries] at (A) {$A$};
+  \node[right,font=\scriptsize\bfseries] at (B) {$B$};
+  \node[left,font=\scriptsize\bfseries] at (D) {$D$};
+  \node[right,font=\scriptsize\bfseries] at (0.1,-2.7) {$C$};
+  \node[below left,font=\scriptsize\bfseries] at (E) {$E$};
+  \node[below right,font=\scriptsize\bfseries] at (M) {$M$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\khatwa{5. نوع الرباعي $DBME$ والتعليل}
+\begin{itemize}
+\item بما أنّ $C$ منتصف $[BE]$ ومنتصف $[DM]$، فإنّ قطري الرباعي $DBME$ متناصفان؛ إذن $DBME$ \textbf{متوازي أضلاع}.
+\item علاوة على ذلك: $BE = 2\,BC$ و $DM = 2\,DC$. وبما أنّ $ABCD$ معيّن فإنّ $BC = DC$، ومنه $BE = DM$.
+\end{itemize}
+متوازي أضلاع قطراه متقايسان هو \colorbox{bxsol!15}{\textbf{مستطيل}} (وليس مربّعاً لأنّ القطرين غير متعامدين).
+\begin{masyada}[لا تتوقّف عند «متوازي أضلاع»!]
+كثير من التلاميذ يثبتون تناصف القطرين ويتوقّفون؛ تذكّر دائماً التحقّق من الشرط الإضافي: إذا كان $ABCD$ معيّناً فـ $BC=DC$ ممّا يجعل القطرين $[BE]$ و $[DM]$ متقايسين، فيتحوّل متوازي الأضلاع إلى \textbf{مستطيل}!
+\end{masyada}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][البرهان على استقامية نقط بالأشعة]
+$ABC$ مثلث قائم في $A$ حيث: $AB = 4\text{ cm}$ و $AC = 5\text{ cm}$.
+\begin{questions}
+\item أنشئ النقطة $M$ صورة $B$ بالانسحاب الذي شعاعه $\vect{AC}$.
+\item أنشئ $D$ بحيث: $\vect{BD} = \vect{BA} + \vect{BC}$.
+\item برهن أنّ النقط $M$، $C$، $D$ في استقامية.
+\end{questions}
+\begin{solution}
+\tadhkir{لإثبات استقامية ثلاث نقط $M$، $C$، $D$ بالأشعة، يكفي إثبات أنّ $\vect{MC} = \vect{CD}$ (أو $\vect{CD} = -\vect{CM}$) فتكون $C$ منتصف $[MD]$.}
+\khatwa{1 و 2. الإنشاءان}
+\begin{itemize}
+\item $M$ صورة $B$ بالانسحاب $\vect{AC} \implies \vect{BM} = \vect{AC}$، وبما أنّ $\widehat{BAC}=90^\circ$ فـ $ACMB$ مستطيل، ومنه $\vect{CM} = \vect{AB}$.
+\item $\vect{BD} = \vect{BA} + \vect{BC} \implies BADC$ متوازي أضلاع (قاعدة متوازي الأضلاع)، ومنه $\vect{CD} = \vect{BA}$.
+\end{itemize}
+\khatwa{3. إثبات استقامية $M$، $C$، $D$}
+لدينا $\vect{CM} = \vect{AB}$ و $\vect{CD} = \vect{BA} = -\vect{AB}$، إذن:
+\[
+\vect{CD} = -\vect{CM} \iff \vect{MC} = \vect{CD}
+\]
+ومنه $C$ منتصف القطعة $[MD]$، وبالتالي النقط $M$، $C$، $D$ \colorbox{bxsol!15}{\textbf{في استقامية}}.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.48,line cap=round]
+  \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (0,5);
+  \coordinate (M) at (4,5); \coordinate (D) at (-4,5);
+  \draw[ramiNavy,thick] (A)--(B)--(C)--cycle;
+  \draw[rdash] (B)--(M) (B)--(D) (A)--(D);
+  \draw[ramiRed,line width=1.2pt] (D)--(M);
+  \rRight{C}{A}{B}
+  \draw[ramiRed,line width=0.9pt] ($ (D)!0.5!(C)!0.12cm!90:(C) $) -- ($ (D)!0.5!(C)!0.12cm!-90:(C) $); \draw[ramiRed,line width=0.9pt] ($ (C)!0.5!(M)!0.12cm!90:(M) $) -- ($ (C)!0.5!(M)!0.12cm!-90:(M) $);
+  \fill (A) circle (2pt) (B) circle (2pt) (C) circle (2pt) (M) circle (2pt) (D) circle (2pt);
+  \node[below left,font=\scriptsize\bfseries] at (A) {$A$};
+  \node[below right,font=\scriptsize\bfseries] at (B) {$B$};
+  \node[above,font=\scriptsize\bfseries] at (C) {$C$};
+  \node[above right,font=\scriptsize\bfseries] at (M) {$M$};
+  \node[above left,font=\scriptsize\bfseries] at (D) {$D$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\tahaqquq{في المعلم المتعامد المنسوب إلى $A$: النقط $D(-4\,;\,5)$ و $C(0\,;\,5)$ و $M(4\,;\,5)$ تقع كلّها على المستقيم الأفقي $y = 5$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][حفظ الأطوال والمساحات بالانسحاب]
+\begin{questions}
+\item أنشئ دائرة مركزها $O$ ونصف قطرها $4\text{ cm}$. ليكن $[AB]$ قطر هذه الدائرة.
+\item عيّن النقطة $C$ من الدائرة بحيث: $AC = 6\text{ cm}$.
+\item أنشئ النقط $F$، $N$، $E$ صور النقط $A$، $C$، $B$ على الترتيب بالانسحاب الذي شعاعه $\vect{OC}$.
+\item احسب محيط ومساحة المثلث $FEN$.
+\end{questions}
+\begin{solution}
+\khatwa{1. طبيعة المثلث $ABC$ وحساب $BC$}
+بما أنّ $C$ نقطة من الدائرة التي قطرها $[AB]$، فإنّ المثلث $ABC$ \textbf{قائم في $C$}.\par
+لدينا $AB = 2 \times 4 = 8\text{ cm}$ و $AC = 6\text{ cm}$؛ حسب خاصية فيثاغورس:
+\begin{align*}
+BC^2 &= AB^2 - AC^2 = 8^2 - 6^2 = 28\\
+\implies BC &= \sqrt{28} = 2\sqrt{7}\text{ cm}
+\end{align*}
+\khatwa{2. استنتاج طبيعة وأطوال $FEN$ وحساب محيطه ومساحته}
+المثلث $FEN$ هو صورة المثلث $ACB$ بالانسحاب الذي شعاعه $\vect{OC}$؛ ولأنّ الانسحاب يحفظ الأطوال وأقياس الزوايا، فالمثلث $FEN$ \textbf{قائم في $N$} وأطواله:
+\begin{gather*}
+FE = AB = 8\text{ cm} \quad\text{،}\quad FN = AC = 6\text{ cm}\\
+NE = CB = 2\sqrt{7}\text{ cm}
+\end{gather*}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.38,line cap=round]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (-4,0); \coordinate (B) at (4,0);
+  \coordinate (C) at (0.5,{3*sqrt(7)/2});
+  \coordinate (F) at (-3.5,{3*sqrt(7)/2});
+  \coordinate (N) at (1.0,{3*sqrt(7)});
+  \coordinate (E) at (4.5,{3*sqrt(7)/2});
+  \draw[ramiGray,thick] (O) circle (4);
+  \draw[ramiNavy,thick] (A)--(B)--(C)--cycle;
+  \draw[ramiTeal,thick] (F)--(N)--(E)--cycle;
+  \draw[->,ramiRed,dashed] (O)--(C);
+  \draw[->,ramiRed,dashed] (A)--(F);
+  \draw[->,ramiRed,dashed] (B)--(E);
+  \draw[->,ramiRed,dashed] (C)--(N);
+  \rRight{A}{C}{B} \rRight{F}{N}{E}
+  \node[below,font=\scriptsize\bfseries] at (O) {$O$};
+  \node[left,font=\scriptsize\bfseries] at (A) {$A$};
+  \node[right,font=\scriptsize\bfseries] at (B) {$B$};
+  \node[above left,font=\scriptsize\bfseries] at (C) {$C$};
+  \node[left,font=\scriptsize\bfseries] at (F) {$F$};
+  \node[above,font=\scriptsize\bfseries] at (N) {$N$};
+  \node[right,font=\scriptsize\bfseries] at (E) {$E$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{itemize}
+\item \textbf{المحيط:} $P_{FEN} = 8 + 6 + 2\sqrt{7}$، أي $14 + 2\sqrt{7}\text{ cm} \approx 19{,}29\text{ cm}$.
+\item \textbf{المساحة:} $S_{FEN} = \dfrac{6 \times 2\sqrt{7}}{2}$، أي $6\sqrt{7}\text{ cm}^2 \approx 15{,}87\text{ cm}^2$.
+\end{itemize}
+\fakh{انتبه للترتيب: $(F, N, E)$ صور $(A, C, B)$ على الترتيب؛ إذن الزاوية القائمة في المثلث $FEN$ هي عند الرأس $N$ (صورة $C$) وليس عند $F$ أو $E$!}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][التناظر المركزي والانسحاب]
+\begin{questions}
+\item ارسم مثلثاً $ABC$ ثمّ عيّن النقطة $E$ منتصف القطعة $[BC]$.
+\item أنشئ النقطة $M$ نظيرة النقطة $A$ بالنسبة للنقطة $E$.
+\begin{itemize}
+\item أثبت أنّ: $\vect{MC} = -\vect{AB}$.
+\end{itemize}
+\item أنشئ النقطة $N$ صورة النقطة $C$ بالانسحاب الذي شعاعه $\vect{BA}$.
+\begin{itemize}
+\item بيّن أنّ النقطة $C$ هي منتصف القطعة $[MN]$، ثمّ استنتج نوع الرباعي $ABCN$.
+\end{itemize}
+\end{questions}
+\begin{solution}
+\khatwa{1 و 2. إثبات أنّ $\vect{MC} = -\vect{AB}$}
+بما أنّ $E$ منتصف $[BC]$ ومنتصف $[AM]$ (لأنّ $M$ نظيرة $A$ بالنسبة إلى $E$)، فإنّ قطري الرباعي $ABMC$ متناصفان، إذن $ABMC$ \textbf{متوازي أضلاع}.\par
+ومنه $\vect{AB} = \vect{CM}$، أي:
+\[
+\vect{MC} = -\vect{AB}
+\]
+\khatwa{3. إثبات أنّ $C$ منتصف $[MN]$ ونوع $ABCN$}
+\begin{itemize}
+\item $N$ صورة $C$ بالانسحاب $\vect{BA}$ معناه $\vect{CN} = \vect{BA} = -\vect{AB}$.
+\item وبما أنّ $\vect{MC} = -\vect{AB}$ أيضاً، فإنّ $\vect{MC} = \vect{CN}$، وعليه \colorbox{bxsol!15}{\textbf{$C$ منتصف القطعة $[MN]$}}.
+\item بما أنّ $\vect{CN} = \vect{BA}$ فإنّ $\vect{AB} = \vect{NC}$، إذن الرباعي $ABCN$ \colorbox{bxsol!15}{\textbf{متوازي أضلاع}}.
+\end{itemize}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.68,line cap=round]
+  \coordinate (A) at (0,2.2); \coordinate (B) at (-1.0,0);
+  \coordinate (C) at (2.2,0); \coordinate (E) at (0.6,0);
+  \coordinate (M) at (1.2,-2.2); \coordinate (N) at (3.2,2.2);
+  \draw[ramiNavy,thick] (A)--(B)--(C)--cycle;
+  \draw[rdash] (B)--(M)--(C) (A)--(M) (A)--(N)--(C);
+  \draw[ramiRed,thick] (M)--(N);
+  \draw[ramiRed,line width=0.9pt] ($ (M)!0.5!(C)!0.12cm!90:(C) $) -- ($ (M)!0.5!(C)!0.12cm!-90:(C) $); \draw[ramiRed,line width=0.9pt] ($ (C)!0.5!(N)!0.12cm!90:(N) $) -- ($ (C)!0.5!(N)!0.12cm!-90:(N) $);
+  \fill (A) circle (1.6pt) (B) circle (1.6pt) (C) circle (1.6pt) (E) circle (1.6pt) (M) circle (1.6pt) (N) circle (1.6pt);
+  \node[above left,font=\scriptsize\bfseries] at (A) {$A$};
+  \node[left,font=\scriptsize\bfseries] at (B) {$B$};
+  \node[below right,font=\scriptsize\bfseries] at (C) {$C$};
+  \node[above left,font=\scriptsize\bfseries] at (E) {$E$};
+  \node[below,font=\scriptsize\bfseries] at (M) {$M$};
+  \node[above right,font=\scriptsize\bfseries] at (N) {$N$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][الدائرة والانسحاب وطالس (BEM 2012)]
+$(T)$ دائرة مركزها $O$ وقطرها $AB = 8\text{ cm}$، $C$ نقطة من الدائرة حيث: $BC = 3\text{ cm}$.
+\begin{questions}
+\item احسب بالتدوير إلى الوحدة من الدرجة قيس الزاوية $\widehat{BAC}$ ثمّ استنتج قيس الزاوية $\widehat{BOC}$.
+\begin{itemize}
+\item $F$ هي صورة $B$ بالانسحاب الذي شعاعه $\vect{OB}$، المستقيم الذي يشمل $F$ ويوازي $(BC)$ يقطع $(AC)$ في $D$.
+\end{itemize}
+\item احسب $DF$.
+\end{questions}
+\textbf{ملاحظة:} يُطلب إنجاز الشكل الهندسي.
+\begin{solution}
+\tadhkir{في الدائرة $(T)$: (1) كلّ مثلث مرسوم في الدائرة وأحد أضلاعه قطر فيها هو مثلث قائم؛ (2) الزاوية المركزية تساوي ضعف الزاوية المحيطية التي تحصر معها نفس القوس!}
+\khatwa{1. حساب $\widehat{BAC}$ واستنتاج $\widehat{BOC}$}
+\begin{itemize}
+\item بما أنّ $C \in (T)$ و $[AB]$ قطر للدائرة $(T)$، فالمثلث $ABC$ \textbf{قائم في $C$}.
+\item في المثلث $ABC$ القائم في $C$:
+\begin{align*}
+\sin\widehat{BAC} &= \frac{BC}{AB} = \frac{3}{8} = 0{,}375\\
+\implies \widehat{BAC} &\approx 22{,}02^\circ \approx 22^\circ
+\end{align*}
+\item الزاوية $\widehat{BOC}$ مركزية تحصر القوس $\wideparen{BC}$ نفسها التي تحصرها المحيطية $\widehat{BAC}$، إذن:
+\[
+\widehat{BOC} = 2\,\widehat{BAC} \approx 2 \times 22^\circ = 44^\circ
+\]
+\end{itemize}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.40,line cap=round]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (-4,0); \coordinate (B) at (4,0); \coordinate (F) at (8,0);
+  \coordinate (C) at (2.875,{3*sqrt(55)/8});
+  \coordinate (D) at (6.3125,{4.5*sqrt(55)/8});
+  \draw[ramiNavy,thick] (O) circle (4);
+  \draw[ramiNavy,thick] (A)--(F) (A)--(D);
+  \draw[ramiRed,thick] (B)--(C) (F)--(D);
+  \draw[ramiTeal,thick] (O)--(C);
+  \rRight{A}{C}{B}
+  \draw[ramiRed,line width=0.9pt] ($ (O)!0.5!(B)!0.12cm!90:(B) $) -- ($ (O)!0.5!(B)!0.12cm!-90:(B) $); \draw[ramiRed,line width=0.9pt] ($ (B)!0.5!(F)!0.12cm!90:(F) $) -- ($ (B)!0.5!(F)!0.12cm!-90:(F) $);
+  \draw[ramiRed,thick] (A) ++(0:1.5) arc (0:22.02:1.5);
+  \draw[ramiTeal,thick] (O) ++(0:1.1) arc (0:44.05:1.1);
+  \fill (O) circle (2.2pt) (A) circle (2.2pt) (B) circle (2.2pt) (C) circle (2.2pt) (D) circle (2.2pt) (F) circle (2.2pt);
+  \node[below,font=\scriptsize\bfseries] at (O) {$O$};
+  \node[left,font=\scriptsize\bfseries] at (A) {$A$};
+  \node[below,font=\scriptsize\bfseries] at (B) {$B$};
+  \node[below right,font=\scriptsize\bfseries] at (F) {$F$};
+  \node[above=3pt,font=\scriptsize\bfseries] at (C) {$C$};
+  \node[above right,font=\scriptsize\bfseries] at (D) {$D$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\khatwa{2. حساب الطول $DF$}
+\limadha{لإيجاد $DF$ مع وجود التوازي $(BC)\parallel(DF)$، نستعمل خاصية طالس في المثلث $ADF$ بعد تحديد الطول الكلي $AF$!}
+$F$ صورة $B$ بالانسحاب $\vect{OB}$ معناه $\vect{BF} = \vect{OB}$، إذن النقط $O, B, F$ على استقامة واحدة بنفس الترتيب و $BF = OB = \dfrac{AB}{2} = 4\text{ cm}$، ومنه:
+\[
+AF = AB + BF = 8 + 4 = 12\text{ cm}
+\]
+في المثلث $ADF$ لدينا $B \in [AF]$ و $C \in [AD]$ و $(BC) \parallel (DF)$. حسب \textbf{خاصية طالس}:
+\begin{align*}
+\frac{AB}{AF} &= \frac{BC}{DF} \implies \frac{8}{12} = \frac{3}{DF}\\
+\implies DF &= \frac{3 \times 12}{8} = \frac{36}{8} = 4{,}5\text{ cm}
+\end{align*}
+\fakh{طول القطعة الكلّية $[AF]$ هو $AB + BF = 8 + 4 = 12\text{ cm}$ وليس $8\text{ cm}$ أو $4\text{ cm}$!}
+\tahaqquq{$\dfrac{4{,}5}{3} = 1{,}5 = \dfrac{12}{8}$.}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][المثلث القائم والمربّع والأشعة (BEM 2016)]
+\begin{questions}
+\item أنشئ المثلث $EFG$ القائم في $F$ حيث: $EF = FG = 4\text{ cm}$.
+\item أنشئ النقطتين: $D$ صورة النقطة $F$ بالانسحاب الذي شعاعه $\vect{EF}$، و $C$ صورة النقطة $E$ بالانسحاب الذي شعاعه $\vect{GD}$.
+\item بيّن أنّ الرباعي $EGDC$ مربّع.
+\begin{itemize}
+\item احسب مساحته.
+\end{itemize}
+\item ليكن الشعاع $\vec{U}$ حيث: $\vec{U} = \vect{EF} + \vect{EC} + \vect{FG}$، بيّن أنّ: $\vec{U} = \vect{ED}$.
+\end{questions}
+\begin{solution}
+\khatwa{1 و 2. الإنشاءان}
+$D$ صورة $F$ بالانسحاب $\vect{EF} \implies \vect{FD} = \vect{EF}$، أي $F$ منتصف $[ED]$ ($ED = 8\text{ cm}$).\par
+$C$ صورة $E$ بالانسحاب $\vect{GD} \implies \vect{EC} = \vect{GD}$.
+\khatwa{3. إثبات أنّ $EGDC$ مربّع وحساب مساحته}
+\begin{itemize}
+\item بما أنّ $\vect{EC} = \vect{GD}$ (والنقط $E, G, D$ ليست على استقامية)، فالرباعي $EGDC$ \textbf{متوازي أضلاع}.
+\item في المثلث $EFG$ القائم والمتساوي الساقين في $F$: $EF = FG = 4\text{ cm}$ و $\widehat{EGF} = 45^\circ$.
+\item وكذلك في المثلث $DFG$ القائم والمتساوي الساقين في $F$ ($FD = FG = 4\text{ cm}$): $EG = GD = \sqrt{4^2 + 4^2} = 4\sqrt{2}\text{ cm}$ و $\widehat{FGD} = 45^\circ$.
+\item إذن $EG = GD$ (ضلعان متتاليان متقايسان) و $\widehat{EGD} = 45^\circ + 45^\circ = 90^\circ$ (زاوية قائمة)؛ ومنه $EGDC$ \colorbox{bxsol!15}{\textbf{مربّع}}.
+\end{itemize}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.58,line cap=round]
+  \coordinate (F) at (0,0); \coordinate (E) at (-4,0);
+  \coordinate (G) at (0,4); \coordinate (D) at (4,0); \coordinate (C) at (0,-4);
+  \fill[ramiTeal!14] (E)--(G)--(D)--(C)--cycle;
+  \fill[ramiGold!24] (E)--(F)--(G)--cycle;
+  \draw[ramiTeal,thick] (E)--(G)--(D)--(C)--cycle;
+  \draw[ramiNavy,thick] (E)--(D) (G)--(C);
+  \rRight{E}{F}{G} \rRight{E}{G}{D}
+  \draw[ramiRed,line width=0.9pt] ($ (E)!0.5!(F)!0.12cm!90:(F) $) -- ($ (E)!0.5!(F)!0.12cm!-90:(F) $); \draw[ramiRed,line width=0.9pt] ($ (F)!0.5!(D)!0.12cm!90:(D) $) -- ($ (F)!0.5!(D)!0.12cm!-90:(D) $); \draw[ramiRed,line width=0.9pt] ($ (F)!0.5!(G)!0.12cm!90:(G) $) -- ($ (F)!0.5!(G)!0.12cm!-90:(G) $); \draw[ramiRed,line width=0.9pt] ($ (F)!0.5!(C)!0.12cm!90:(C) $) -- ($ (F)!0.5!(C)!0.12cm!-90:(C) $);
+  \node[below left,font=\scriptsize\bfseries] at (F) {$F$};
+  \node[left,font=\scriptsize\bfseries] at (E) {$E$};
+  \node[above,font=\scriptsize\bfseries] at (G) {$G$};
+  \node[right,font=\scriptsize\bfseries] at (D) {$D$};
+  \node[below,font=\scriptsize\bfseries] at (C) {$C$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\tariqaukhra{عبر القطرين: $F$ منتصف $[ED]$ و $[GC]$ ومتعامدان لأنّ $(GF)\perp(EF)$، و $ED = GC = 8\text{ cm}$؛ فالقطران متناصفان ومتقايسان ومتعامدان $\implies$ $EGDC$ مربّع!}
+\begin{itemize}
+\item \textbf{مساحة المربّع $EGDC$:}
+\begin{align*}
+S_{EGDC} &= EG^2 = (4\sqrt{2})^2 = 32\text{ cm}^2\\
+&\left(\text{أو } \frac{8 \times 8}{2} = 32\text{ cm}^2\right)
+\end{align*}
+\end{itemize}
+\khatwa{4. إثبات أنّ $\vec{U} = \vect{ED}$}
+\begin{align*}
+\vec{U} &= \vect{EF} + \vect{EC} + \vect{FG}\\
+        &= (\vect{EF} + \vect{FG}) + \vect{EC} = \vect{EG} + \vect{EC}
+\end{align*}
+وبما أنّ $EGDC$ مربّع (متوازي أضلاع)، فبقاعدة متوازي الأضلاع $\vect{EG} + \vect{EC} = \vect{ED}$ (أو بتعويض $\vect{EC} = \vect{GD}$ نجد $\vect{EG} + \vect{GD} = \vect{ED}$ بعلاقة شال).
+\end{solution}
+\end{exercice}
+
+\souspartie{ثانياً: الوضعيات الإدماجية}
+
+\begin{exercice}[][السعي بين الصفا والمروة]
+السعي بين الصفا والمروة هو ركن من أركان الحجّ، ولهذا الغرض خُصّص رواقان متوازيان لتسهيل حركة الحجيج؛ ينطلق الحاج هيثم من الصفا والحاج عبد النور من المروة في نفس الوقت.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.86,line cap=round,line join=round]
+  % الرواقان المتوازيان المائلان
+  \begin{scope}[rotate=15]
+    \fill[ramiGray!14] (0.5,-0.55) rectangle (6.7,0.55);
+    \draw[ramiNavy!60,thick] (0.5,-0.55)--(6.7,-0.55) (0.5,0.55)--(6.7,0.55);
+    \draw[ramiGray,dashed,thick] (0.5,0)--(6.7,0);
+    % الميلان الأخضران
+    \draw[ramiGreen!80!black,line width=2pt] (2.8,-0.55)--(2.8,0.55) (4.2,-0.55)--(4.2,0.55);
+    \node[below,rotate=15,font=\tiny\bfseries,ramiGreen!75!black] at (3.5,-0.65) {\RL{إذا وصل بين الميلين ازداد في السعي واشتدّ}};
+    % الشعاعان
+    \draw[rvec,ramiRed] (1.0,-0.28)--(6.2,-0.28) node[midway,below,font=\scriptsize\bfseries,ramiRed] {$\vec{u}$};
+    \draw[rvec,ramiBlue] (6.2,0.28)--(1.0,0.28) node[midway,above,font=\scriptsize\bfseries,ramiBlue] {$\vec{v}$};
+    % الصفا والمروة
+    \fill[ramiGold!35] (0.2,0) ellipse (0.55 and 0.72);
+    \draw[ramiOrange!85!black,thick] (0.2,0) ellipse (0.55 and 0.72);
+    \node[font=\scriptsize\bfseries,ramiNavy] at (0.2,0) {\RL{الصفا}};
+    \fill[ramiGold!35] (7.0,0) ellipse (0.55 and 0.72);
+    \draw[ramiOrange!85!black,thick] (7.0,0) ellipse (0.55 and 0.72);
+    \node[font=\scriptsize\bfseries,ramiNavy] at (7.0,0) {\RL{المروة}};
+    % الكعبة المشرفة (رمز مبسّط)
+    \fill[ramiNavy!90!black] (3.15,1.05) rectangle (3.95,1.85);
+    \fill[ramiGold] (3.15,1.56) rectangle (3.95,1.70);
+    \draw[ramiGold,thin] (3.15,1.05) rectangle (3.95,1.85);
+  \end{scope}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{questions}
+\item مثّل مسار الحاجّين بشعاعين.
+\item فسّر ملاحظاتك.
+\end{questions}
+\begin{solution}
+\begin{nasiha}[منهجية نمذجة الوضعية الشعاعية]
+لمقارنة شعاعين ناتجين عن مسارين حقيقيين، نفحص العناصر الثلاثة للشعاع بالترتيب: \textbf{المنحى} (التوازي)، \textbf{الطويلة} (المسافة)، و\textbf{الاتّجاه}.
+\end{nasiha}
+\khatwa{1. التمثيل بشعاعين}
+نرمز لموضع الصفا بالرمز $S$ ولموضع المروة بالرمز $M$:
+\begin{itemize}
+\item مسار الحاج هيثم (من الصفا نحو المروة) يمثَّل بالشعاع $\vec{u} = \vect{SM}$ (موضّح باللون الأحمر).
+\item مسار الحاج عبد النور (من المروة نحو الصفا) يمثَّل بالشعاع $\vec{v} = \vect{M'S'}$ الموازي له (باللون الأزرق).
+\end{itemize}
+\khatwa{2. تفسير الملاحظات}
+\begin{itemize}
+\item بما أنّ الرواقين متوازيان، فللشعاعين $\vec{u}$ و $\vec{v}$ \textbf{نفس المنحى}.
+\item وبما أنّ المسافة بين الصفا والمروة واحدة في الرواقين، فللشعاعين \textbf{نفس الطول (الطويلة)}.
+\item وبما أنّ الحاج هيثم ينطلق من الصفا إلى المروة بينما الحاج عبد النور ينطلق من المروة إلى الصفا، فلهما \textbf{اتّجاهان متعاكسان}.
+\end{itemize}
+\textbf{الاستنتاج:} الشعاعان $\vec{u}$ و $\vec{v}$ \colorbox{bxsol!15}{\textbf{متعاكسان}}، أي: $\vec{u} = -\vec{v}$ و $\vec{u} + \vec{v} = \vec{0}$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][خريطة كنز الواحة]
+في إحدى مناطق الصحراء وجد أحمد في خزانة جدّه خريطة كنز مخبّأ في إحدى الواحات. في هذه الواحة توجد نخلة $A$، صخرة $B$ وبركة ماء $C$ حيث: $AB = 3\text{ m}$، $AC = 4\text{ m}$ و $BC = 5\text{ m}$.
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.85,line cap=round]
+  \fill[ramiGold!16] (0,0) rectangle (5.6,2.8);
+  \draw[ramiOrange!80!black,thick,rounded corners=6pt] (0,0) rectangle (5.6,2.8);
+  % البركة C (يسار أعلى)
+  \fill[ramiBlue!30] (1.35,1.95) ellipse (0.55 and 0.28);
+  \draw[ramiTeal,thick] (1.35,1.95) ellipse (0.55 and 0.28);
+  \node[ramiRed,font=\small\bfseries] at (1.35,1.95) {$\times$};
+  \node[left,font=\footnotesize\bfseries,ramiNavy] at (0.72,1.95) {$C$};
+  % النخلة A (يمين أعلى)
+  \draw[brown!75!black,line width=1.8pt] (4.3,1.8)--(4.3,2.35);
+  \draw[ramiGreen!80!black,thick] (4.3,2.35)..controls(4.0,2.55)..(3.85,2.35) (4.3,2.35)..controls(4.6,2.55)..(4.75,2.35) (4.3,2.35)--(4.3,2.62);
+  \node[ramiRed,font=\small\bfseries] at (4.3,1.8) {$\times$};
+  \node[right,font=\footnotesize\bfseries,ramiNavy] at (4.45,1.8) {$A$};
+  % الصخرة B (يمين أسفل)
+  \fill[ramiGray!45] (4.1,0.65)--(4.5,0.65)--(4.6,0.9)--(4.3,1.05)--(4.0,0.85)--cycle;
+  \draw[ramiGray!80!black,thick] (4.1,0.65)--(4.5,0.65)--(4.6,0.9)--(4.3,1.05)--(4.0,0.85)--cycle;
+  \node[ramiRed,font=\small\bfseries] at (4.3,0.65) {$\times$};
+  \node[right,font=\footnotesize\bfseries,ramiNavy] at (4.65,0.72) {$B$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{questions}
+\item بيّن أنّ المثلث $ABC$ قائم في $A$.
+\item أنشئ المثلث $ABC$ (نأخذ $1\text{ cm}$ لكلّ $1\text{ m}$) مع تمثيل الأشعة $\vect{BA}$، $\vect{AC}$، $\vect{BC}$ مستنتجاً العلاقة بين الأشعة الثلاثة.
+\item قرأ أحمد في الخريطة العبارة: «ابحث عن البئر $E$ الذي هو مركز الدائرة المحيطة بالنخلة والصخرة وبركة الماء». أنشئ النقطة $E$.
+\item عندما عثر أحمد على البئر وجد مكتوباً على جداره العبارة: «اذهب إلى القبّة مكان الكنز $F$ الذي هو نظير النخلة $A$ بالنسبة إلى البركة $C$». أنشئ النقطة $F$ مكان الكنز.
+\end{questions}
+\begin{solution}
+\khatwa{1. إثبات أنّ المثلث $ABC$ قائم في $A$}
+أطول ضلع هو $[BC]$. نحسب:
+\begin{align*}
+BC^2 &= 5^2 = 25\\
+AB^2 + AC^2 &= 3^2 + 4^2 = 9 + 16 = 25
+\end{align*}
+بما أنّ $BC^2 = AB^2 + AC^2$، فحسب \textbf{الخاصية العكسية لمبرهنة فيثاغورس}، المثلث $ABC$ \colorbox{bxsol!15}{\textbf{قائم في $A$}}.
+\khatwa{2. الإنشاء واستنتاج العلاقة الشعاعية}
+بمقياس $1\text{ cm}$ لكلّ $1\text{ m}$ نرسم $AB = 3\text{ cm}$ و $AC = 4\text{ cm}$ متعامدين في $A$، ثمّ نمثّل $\vect{BA}$ و $\vect{AC}$ و $\vect{BC}$.\par
+حسب \textbf{علاقة شال}، لدينا العلاقة:
+\[
+\vect{BA} + \vect{AC} = \vect{BC}
+\]
+\fakh{علاقة شال تتطلّب تطابق نهاية الشعاع الأوّل مع مبدأ الثاني: $\vect{BA} + \vect{AC} = \vect{BC}$ (وليس $\vect{AB} + \vect{AC}$!).}
+\khatwa{3. إنشاء البئر $E$}
+\tadhkir{مركز الدائرة المحيطة بمثلث قائم هو \textbf{منتصف وتره}!}
+بما أنّ $ABC$ قائم في $A$، فالبئر $E$ هو \colorbox{bxsol!15}{\textbf{منتصف الوتر $[BC]$}} (ونصف قطر الدائرة المحيطة هو $2{,}5\text{ cm}$ على الرسم، أي $2{,}5\text{ m}$ في الواقع).
+\khatwa{4. إنشاء الكنز $F$}
+$F$ نظيرة $A$ بالنسبة إلى $C$ معناه $C$ منتصف القطعة $[AF]$، أي $\vect{CF} = \vect{AC}$؛ نمدّد نصف المستقيم $[AC)$ بعد $C$ بمسافة $CF = AC = 4\text{ cm}$ (فتكون $AF = 8\text{ m}$ في الواقع).
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.68,line cap=round]
+  \coordinate (A) at (0,0); \coordinate (B) at (0,-3); \coordinate (C) at (4,0);
+  \coordinate (E) at (2,-1.5); \coordinate (F) at (8,0);
+  \draw[ramiTeal,dashed,thick] (E) circle (2.5);
+  \draw[ramiNavy,thick] (A)--(B)--(C)--cycle;
+  \draw[ramiNavy,thick] (C)--(F);
+  \draw[rvec,ramiRed] (B)--(A);
+  \draw[rvec,ramiRed] (A)--(C);
+  \draw[rvec,ramiGreen!75!black] (B)--(C);
+  \rRight{B}{A}{C}
+  \draw[ramiRed,line width=0.9pt] ($ (A)!0.5!(C)!0.12cm!90:(C) $) -- ($ (A)!0.5!(C)!0.12cm!-90:(C) $); \draw[ramiRed,line width=0.9pt] ($ (C)!0.5!(F)!0.12cm!90:(F) $) -- ($ (C)!0.5!(F)!0.12cm!-90:(F) $);
+  \fill (A) circle (2pt) (B) circle (2pt) (C) circle (2pt) (E) circle (2.2pt) (F) circle (2.2pt);
+  \node[above left,font=\scriptsize\bfseries] at (A) {$A$};
+  \node[below left,font=\scriptsize\bfseries] at (B) {$B$};
+  \node[above,font=\scriptsize\bfseries] at (C) {$C$};
+  \node[below right,font=\scriptsize\bfseries,ramiTeal] at (E) {$E$};
+  \node[above right,font=\scriptsize\bfseries,ramiRed] at (F) {$F$};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}

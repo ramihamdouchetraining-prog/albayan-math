@@ -1,0 +1,865 @@
+% !TeX program = xelatex
+\documentclass[10pt, a4paper]{article}
+
+% ======================================================================
+% 1. الحزم الأساسية (تُحمَّل جميعها قبل polyglossia)
+% ======================================================================
+\usepackage[left=1.1cm, right=3.2cm, top=1.15cm, bottom=1.35cm, headheight=14pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta, positioning, shadows, shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{eso-pic}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+
+% ======================================================================
+% 2. اللغة العربية والخط (وفق العقد التقني لـ XeLaTeX / TeX Live 2026)
+% ======================================================================
+\providecommand\UseMathForPositioningText{}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\setmainfont[Script=Arabic]{Amiri}
+\newfontfamily\arabicfont[Script=Arabic, Scale=1.06]{Amiri}
+\newfontfamily\arabicfontsf[Script=Arabic, Scale=1.02]{Amiri}
+\newfontfamily\arabicfonttt[Script=Arabic, Scale=0.98]{Amiri}
+
+% ======================================================================
+% 3. الهوية البصرية: الكرّاس الأكاديمي المزدوج (منصة البيان)
+% ======================================================================
+\definecolor{primary}{RGB}{12, 52, 94}       % أزرق ملكي
+\definecolor{secondary}{RGB}{139, 0, 0}      % قرمزي
+\definecolor{accent}{RGB}{190, 136, 0}       % ذهبي
+\definecolor{successgreen}{RGB}{32, 122, 72} % أخضر الحلول
+\definecolor{infoblue}{RGB}{36, 102, 160}    % أزرق مساعد للشارات
+\definecolor{noteblue}{RGB}{168, 212, 252}   % شبكة الكرّاس
+\definecolor{notered}{RGB}{242, 78, 78}      % الهامش الأحمر المزدوج
+\definecolor{ivory}{RGB}{252, 251, 247}      % خلفية ناعمة للصناديق
+\definecolor{inkdark}{RGB}{26, 36, 50}       % نص داكن مريح للقراءة
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\columnsep}{0.65cm}
+\setlength{\columnseprule}{0.65pt}
+\def\columnseprulecolor{\color{primary!38}}
+
+\setlist[itemize]{leftmargin=*, itemsep=1.2pt, topsep=1.4pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=*, itemsep=1.4pt, topsep=1.4pt, parsep=0pt}
+
+% ======================================================================
+% 4. خلفية الكرّاس الملكي: شبكة زرقاء + هامش أحمر مزدوج + دائرة «البيان» بـ TikZ
+% ======================================================================
+\AddToShipoutPictureBG{%
+    \LRE{%
+    \begin{tikzpicture}[remember picture, overlay]
+        % الشبكة الزرقاء
+        \draw[color=noteblue, line width=0.48pt, step=0.75cm, opacity=0.55]
+            (current page.south west) grid (current page.north east);
+        % الهامش الأحمر المزدوج على اليمين
+        \draw[color=notered, line width=1.45pt, opacity=0.82]
+            ([xshift=-2.36cm]current page.north east) -- ([xshift=-2.36cm]current page.south east);
+        \draw[color=notered, line width=0.5pt, opacity=0.82]
+            ([xshift=-2.48cm]current page.north east) -- ([xshift=-2.48cm]current page.south east);
+
+        % دائرة «البيان» في الهامش الأيمن (مرسومة كلياً بـ TikZ دون صور خارجية)
+        \node at ([shift={(-1.18cm, -2.25cm)}]current page.north east) {
+            \begin{tikzpicture}
+                \draw[primary, ultra thick, fill=white] (0,0) circle (0.92cm);
+                \draw[accent, thick, dashed] (0,0) circle (0.79cm);
+                \node[primary, font=\bfseries\large] at (0, 0.22) {\RL{البيان}};
+                \draw[secondary, thick] (-0.42, -0.04) -- (0.42, -0.04);
+                \node[secondary, font=\scriptsize\bfseries] at (0, -0.28) {3AS};
+                \node[accent, font=\tiny\bfseries] at (0, -0.54) {\RL{علوم تجريبية}};
+            \end{tikzpicture}
+        };
+    \end{tikzpicture}%
+    }%
+}
+
+% التذييل
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{%
+    \footnotesize\textcolor{primary}{\textbf{منصّةُ البيان — ملخّصُ الدّالّة الأسّيّة النّيبيريّة والمعادلة التّفاضليّة $y'=ay+b$ (3 ثانوي ع.ت)}}%
+    \quad\textcolor{secondary}{\textbf{|}}\quad%
+    \footnotesize\textcolor{primary}{\textbf{صفحة \thepage}}%
+}
+
+% ======================================================================
+% 5. الصناديق والشارات البيداغوجية (جميع النصوص في العناوين الداكنة بيضاء صريحة)
+% ======================================================================
+% شارة محور دائرية الحواف
+\newcommand{\axisbadge}[3]{%
+    \par\vspace{0.14cm}\noindent%
+    \begin{tcolorbox}[enhanced, colback=#1, colframe=#1, boxrule=0.6pt, arc=10pt,
+                      left=6pt, right=6pt, top=2.8pt, bottom=2.8pt,
+                      drop shadow={opacity=0.14}, before=\par\noindent, after=\par\vspace{0.06cm}]
+        \centering\textbf{\small\textcolor{white}{\faIcon{#2}\;\; #3}}
+    \end{tcolorbox}%
+}
+
+% صندوق القواعد والخصائص (عنوان أزرق داكن)
+\newtcolorbox{rulebox}[2][]{%
+    enhanced, breakable, colback=ivory, colframe=primary, colbacktitle=primary,
+    title={\textbf{\small\textcolor{white}{\faIcon{book-open}\;\; #2}}},
+    coltitle=white, coltext=inkdark,
+    boxrule=0.85pt, arc=3.5pt, left=4.5pt, right=4.5pt, top=3.2pt, bottom=3.2pt,
+    toptitle=2.6pt, bottomtitle=2.6pt, drop shadow={opacity=0.10},
+    before=\par\vspace{0.06cm}\noindent, after=\par\vspace{0.06cm}, #1
+}
+
+% صندوق المبرهنات المفصلية (عنوان قرمزي)
+\newtcolorbox{thmbox}[2][]{%
+    enhanced, breakable, colback=white, colframe=secondary, colbacktitle=secondary,
+    title={\textbf{\small\textcolor{white}{\faIcon{shield-alt}\;\; #2}}},
+    coltitle=white, coltext=inkdark,
+    boxrule=0.9pt, arc=3.5pt, left=4.5pt, right=4.5pt, top=3.2pt, bottom=3.2pt,
+    toptitle=2.6pt, bottomtitle=2.6pt, drop shadow={opacity=0.10},
+    before=\par\vspace{0.06cm}\noindent, after=\par\vspace{0.06cm}, #1
+}
+
+% صندوق «مفتاح ذهبي» (طريقة العمل بخطوات)
+\newtcolorbox{keybox}[2][]{%
+    enhanced, breakable, colback=accent!7, colframe=accent, colbacktitle=accent,
+    title={\textbf{\small\textcolor{white}{\faIcon{key}\;\; مفتاح ذهبي: #2}}},
+    coltitle=white, coltext=inkdark,
+    boxrule=0.85pt, arc=3.5pt, left=4.5pt, right=4.5pt, top=3.2pt, bottom=3.2pt,
+    toptitle=2.6pt, bottomtitle=2.6pt,
+    before=\par\vspace{0.06cm}\noindent, after=\par\vspace{0.06cm}, #1
+}
+
+% صندوق «فخ» مع مثال مضاد
+\newtcolorbox{trapbox}[2][]{%
+    enhanced, breakable, colback=secondary!5, colframe=secondary, colbacktitle=secondary,
+    title={\textbf{\small\textcolor{white}{\faIcon{exclamation-triangle}\;\; فخ شائع: #2}}},
+    coltitle=white, coltext=inkdark,
+    boxrule=0.85pt, arc=3.5pt, left=4.5pt, right=4.5pt, top=3.2pt, bottom=3.2pt,
+    toptitle=2.6pt, bottomtitle=2.6pt,
+    before=\par\vspace{0.06cm}\noindent, after=\par\vspace{0.06cm}, #1
+}
+
+% صندوق مثال تطبيقي
+\newtcolorbox{exbox}[2][]{%
+    enhanced, breakable, colback=white, colframe=primary!65, colbacktitle=primary!85,
+    title={\textbf{\small\textcolor{white}{\faIcon{calculator}\;\; مثال محلول: #2}}},
+    coltitle=white, coltext=inkdark,
+    boxrule=0.8pt, arc=3.5pt, left=4.5pt, right=4.5pt, top=3.2pt, bottom=3.2pt,
+    toptitle=2.4pt, bottomtitle=2.4pt,
+    before=\par\vspace{0.06cm}\noindent, after=\par\vspace{0.06cm}, #1
+}
+
+% سطر «الحل التفصيلي» الأخضر داخل المثال
+\newcommand{\solline}{%
+    \par\vspace{0.05cm}\noindent%
+    \colorbox{successgreen!13}{\textbf{\footnotesize\textcolor{successgreen}{\faIcon{check-circle}\;\; الحلّ التّفصيليّ:}}}%
+    \par\vspace{0.03cm}\noindent%
+}
+
+% سطر لجدول «بماذا أبدأ؟» (عرض كامل مضبوط)
+\newcommand{\startrow}[3]{%
+    \begin{tcolorbox}[colback=#1, colframe=primary!28, boxrule=0.55pt, arc=2pt,
+                      left=5pt, right=5pt, top=2.6pt, bottom=2.6pt,
+                      before=\par\vspace{0.035cm}\noindent, after=\par]
+        \begin{minipage}[c]{0.42\linewidth}
+            \footnotesize\textbf{\textcolor{primary}{#2}}
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.04\linewidth}
+            \centering\textcolor{accent}{\faIcon{arrow-left}}
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.52\linewidth}
+            \footnotesize\textcolor{inkdark}{#3}
+        \end{minipage}
+    \end{tcolorbox}%
+}
+
+% ضبط تباعد المعادلات لمنع الفراغات الزائدة داخل الأعمدة
+\AtBeginDocument{%
+    \setlength{\abovedisplayskip}{3.5pt}%
+    \setlength{\belowdisplayskip}{3.5pt}%
+    \setlength{\abovedisplayshortskip}{2pt}%
+    \setlength{\belowdisplayshortskip}{2pt}%
+}
+
+% ======================================================================
+% بداية الوثيقة
+% ======================================================================
+\begin{document}
+
+% ----------------------------------------------------------------------
+% الترويسة الرسمية بعرض الصفحة (منصة البيان فقط)
+% ----------------------------------------------------------------------
+\begin{tcolorbox}[enhanced, colback=primary, colframe=accent, boxrule=1.15pt, arc=5pt,
+                  left=9pt, right=9pt, top=5.5pt, bottom=5.5pt, drop shadow={opacity=0.18},
+                  before=\noindent, after=\par\vspace{0.08cm}]
+    \begin{minipage}[c]{0.70\linewidth}
+        {\scriptsize\textcolor{accent!40!white}{\textbf{منصّةُ البيان التّعليميّة \;\textbullet\; الدّوالّ الأسّيّة والمعادلات التّفاضليّة}}}\\[2pt]
+        {\LARGE\bfseries\textcolor{white}{الدّالّةُ الأسّيّةُ النّيبيريّةُ و $y'=ay+b$}}\\[2pt]
+        {\small\textcolor{ivory}{مرجعٌ تركيبيّ شاملٌ لتلاميذ السنة الثالثة ثانوي — شعبة العلوم التجريبيّة}}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.28\linewidth}
+        \raggedleft
+        {\scriptsize\textcolor{white}{\faIcon{layer-group}\; 6 محاور مضبوطة بالشروط}}\\
+        {\scriptsize\textcolor{noteblue}{\faIcon{drafting-compass}\; رسوم مفسّرة وأفخاخ مضادّة}}\\
+        {\scriptsize\textcolor{accent!40!white}{\faIcon{clipboard-check}\; اختبار ذاتيّ بـ 8 أسئلة مبرّرة}}
+    \end{minipage}
+\end{tcolorbox}
+
+% ----------------------------------------------------------------------
+% شريط «خارطة طريق» أفقي في الصفحة الأولى
+% ----------------------------------------------------------------------
+\begin{center}
+\begin{LTR}
+\begin{tikzpicture}[x=1cm, y=1cm]
+    \node[draw=primary, very thick, fill=primary, text=white, rounded corners=4pt, minimum width=2.30cm, minimum height=0.92cm, align=center, drop shadow={opacity=0.14}] (s1) at (13.25, 0)
+        {\scriptsize\bfseries\RL{1. التّعريف}\\ \tiny\RL{والخواص الجبريّة}};
+    \node[draw=infoblue, very thick, fill=infoblue, text=white, rounded corners=4pt, minimum width=2.30cm, minimum height=0.92cm, align=center, drop shadow={opacity=0.14}] (s2) at (10.60, 0)
+        {\scriptsize\bfseries\RL{2. المعادلات}\\ \tiny\RL{والمتراجحات}};
+    \node[draw=accent, very thick, fill=accent, text=white, rounded corners=4pt, minimum width=2.30cm, minimum height=0.92cm, align=center, drop shadow={opacity=0.14}] (s3) at (7.95, 0)
+        {\scriptsize\bfseries\RL{3. النّهايات}\\ \tiny\RL{والتّزايد المقارن}};
+    \node[draw=secondary, very thick, fill=secondary, text=white, rounded corners=4pt, minimum width=2.30cm, minimum height=0.92cm, align=center, drop shadow={opacity=0.14}] (s4) at (5.30, 0)
+        {\scriptsize\bfseries\RL{4. الاشتقاق}\\ \tiny\RL{ودراسة } $e^u$};
+    \node[draw=successgreen, very thick, fill=successgreen, text=white, rounded corners=4pt, minimum width=2.30cm, minimum height=0.92cm, align=center, drop shadow={opacity=0.14}] (s5) at (2.65, 0)
+        {\scriptsize\bfseries\RL{5. التّفاضليّة}\\ \tiny $y'=ay+b$};
+    \node[draw=primary!85, very thick, fill=primary!85, text=white, rounded corners=4pt, minimum width=2.30cm, minimum height=0.92cm, align=center, drop shadow={opacity=0.14}] (s6) at (0, 0)
+        {\scriptsize\bfseries\RL{6. النّمذجة}\\ \tiny\RL{تبريد وتزايد}};
+
+    \draw[->, very thick, primary] (s1.west) -- (s2.east);
+    \draw[->, very thick, infoblue] (s2.west) -- (s3.east);
+    \draw[->, very thick, accent] (s3.west) -- (s4.east);
+    \draw[->, very thick, secondary] (s4.west) -- (s5.east);
+    \draw[->, very thick, successgreen] (s5.west) -- (s6.east);
+\end{tikzpicture}
+\end{LTR}
+\end{center}
+\vspace{-0.18cm}
+
+% ======================================================================
+% بداية التدفق بعمودين مع خط فاصل
+% ======================================================================
+\begin{multicols}{2}
+
+% ======================================================================
+% المحور الأول: تعريف الدالة الأسية وخواصها الجبرية
+% ======================================================================
+\axisbadge{primary}{atom}{المحور 1: التّعريف، الخواص الجبريّة والبيان}
+
+\begin{rulebox}{تعريف الدالة الأسية النيبيرية وخواصها}
+\footnotesize
+توجد دالّة وحيدة قابلة للاشتقاق على $\mathbb{R}$ تحقّق:
+$$f'(x) = f(x) \quad \text{و} \quad f(0) = 1.$$
+تُسمّى \textbf{الدالة الأسّيّة النيبيرية} ويُرمز لها بـ $\exp(x) = e^x$، حيث $e = \exp(1) \approx 2.718$.
+\begin{itemize}
+    \item \textbf{الموجبيّة التامّة:} من أجل كل $x\in\mathbb{R}$، $\mathbf{e^x > 0}$ (لا تنعدم ولا تكون سالبة أبداً).
+    \item \textbf{الخواص الجبريّة:} لكلّ $a,b\in\mathbb{R}$ وكلّ $n\in\mathbb{Z}$:
+    \begin{align*}
+        e^{a+b} &= e^a \cdot e^b & e^{-a} &= \frac{1}{e^a} \\
+        e^{a-b} &= \frac{e^a}{e^b} & (e^a)^n &= e^{na}
+    \end{align*}
+    \item \textbf{البيان والمماس عند $0$:} كما يبيّن الرسم أسفله، يقبل منحنى $y=e^x$ مماساً $(T_0): y=x+1$ عند $A(0\,;1)$ ويقع فوقه دوماً ($e^x \ge x+1$)، بينما يناظره منحنى $y=e^{-x}$ بالنسبة إلى محور التراتيب.
+\end{itemize}
+\vspace{1pt}
+\centering
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=6.4cm, height=3.15cm,
+    axis lines=middle, axis line style={->, thick, primary},
+    xmin=-2.4, xmax=2.3, ymin=-0.5, ymax=4.8,
+    xtick={-1,1}, ytick={1,2.718}, yticklabels={$1$,$e$},
+    tick label style={font=\tiny},
+    grid=both, grid style={noteblue!45, thin}
+]
+    \addplot[primary, very thick, domain=-2.3:1.55, samples=60] {exp(x)};
+    \addplot[infoblue, thick, dashed, domain=-1.55:2.2, samples=60] {exp(-x)};
+    \addplot[successgreen, thick, domain=-1.4:2.1, samples=2] {x+1};
+    \filldraw[secondary] (axis cs:0,1) circle (1.8pt) node[above left=-1pt, font=\tiny\bfseries, secondary] {$A$};
+    \filldraw[primary] (axis cs:1,2.718) circle (1.6pt);
+    \draw[dotted, gray] (axis cs:1,0) -- (axis cs:1,2.718) -- (axis cs:0,2.718);
+    \node[primary, font=\tiny\bfseries] at (axis cs:1.85, 4.15) {$y=e^x$};
+    \node[infoblue, font=\tiny\bfseries] at (axis cs:-1.75, 4.05) {$y=e^{-x}$};
+    \node[successgreen, font=\tiny\bfseries, rotate=24] at (axis cs:1.45, 2.0) {$(T_0)$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{rulebox}
+
+\begin{keybox}{تبسيط العبارات الأسّيّة وإثبات المتطابقات}
+\footnotesize
+\begin{enumerate}
+    \item لتجنّب الأسس السالبة في الكسور، اضرب البسط والمقام في $e^x$ (أو $e^{-x}$) لأنّه موجب تماماً وغير معدوم.
+    \item استثمر المتطابقات الشهيرة بعد قراءة $e^{2x}=(e^x)^2$ و$e^{-2x}=(e^{-x})^2$.
+    \item لإثبات شفعية دالّة أسّيّة (زوجية أو فردية)، احسب $f(-x)$ ثم اضرب البسط والمقام في $e^x$ لإرجاعها إلى الشكل الأصلي.
+\end{enumerate}
+\end{keybox}
+
+\begin{exbox}{تبسيط كسرين أسّيّين وإثبات الشّفعيّة}
+\footnotesize
+لكلّ $x\in\mathbb{R}$، بسّط $A(x)=\dfrac{e^{2x}-e^{-2x}}{e^x+e^{-x}}$، ثم أثبت أنّ $B(x)=\dfrac{e^x-1}{e^x+1}$ دالّة فرديّة.
+\solline
+\textbf{1)} المقام $e^x+e^{-x}>0$ دوماً، ونحلّل البسط كفرق مربّعين:
+\begin{align*}
+    A(x) &= \frac{(e^x)^2 - (e^{-x})^2}{e^x + e^{-x}} \\
+         &= \frac{(e^x - e^{-x})(e^x + e^{-x})}{e^x + e^{-x}} = \mathbf{e^x - e^{-x}}.
+\end{align*}
+\textbf{2)} مجموعة تعريف $B$ هي $\mathbb{R}$ متناظرة بالنسبة إلى $0$. نحسب $B(-x)$ ونضرب البسط والمقام في $e^x>0$:
+\begin{align*}
+    B(-x) &= \frac{e^{-x} - 1}{e^{-x} + 1} = \frac{e^x(e^{-x} - 1)}{e^x(e^{-x} + 1)} \\
+          &= \frac{1 - e^x}{1 + e^x} = -\frac{e^x - 1}{e^x + 1} = -B(x).
+\end{align*}
+إذن $B$ دالّة \textbf{فرديّة} ومنحناها متناظر بالنسبة إلى المبدأ $O$.
+\end{exbox}
+
+\begin{trapbox}{الخلط بين الجمع والضرب وبين $(e^x)^2$ و$e^{x^2}$}
+\footnotesize
+\textbf{الخطأ 1:} كتابة $e^{a+b}=e^a+e^b$.\\
+\textbf{المثال المضاد:} لـ $a=b=0$: $e^{0+0}=1$ بينما $e^0+e^0=2$.\\
+\textbf{الخطأ 2:} كتابة $(e^x)^2=e^{x^2}$.\\
+\textbf{المثال المضاد:} لـ $x=3$: $(e^3)^2=e^6$ بينما $e^{3^2}=e^9 \neq e^6$.
+\end{trapbox}
+
+% ======================================================================
+% المحور الثاني: المعادلات والمتراجحات الأسية
+% ======================================================================
+\axisbadge{infoblue}{balance-scale}{المحور 2: المعادلات والمتراجحات الأسّيّة}
+
+\begin{thmbox}{استغلال الرّتابة التّامّة والموجبيّة في الحلّ}
+\footnotesize
+لأنّ الدالّة الأسّيّة مستمرّة و\textbf{متزايدة تماماً} على $\mathbb{R}$ (وموجبة تماماً)، فمن أجل كلّ عددين حقيقيين $A$ و$B$:
+\begin{align*}
+    e^A = e^B &\iff A = B \\
+    e^A < e^B &\iff A < B \quad (\text{و } e^A \le e^B \iff A \le B)
+\end{align*}
+\begin{itemize}
+    \item \textbf{حالة الاستحالة:} إذا كان $k\le 0$ فإنّ المعادلة $e^{u(x)}=k$ لا تقبل أيّ حلّ في $\mathbb{R}$ (وكذلك المتراجحة $e^{u(x)}\le 0$).
+    \item \textbf{قيم مرجعيّة أساسيّة:} $1=e^0$، $e=e^1$، $\dfrac{1}{e}=e^{-1}$، $\sqrt{e}=e^{\frac{1}{2}}$.
+    \item \textbf{التّفسير البيانيّ:} يوضّح الرسم أسفله كيف يُقرأ الحلّ الوحيد $x=1$ لـ $e^x=e$، ومجال حلول $e^x\le 1$ ($x\le 0$)، وعدم تقاطع $y=e^x$ مع $y=-1$.
+\end{itemize}
+\vspace{1pt}
+\centering
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=6.4cm, height=3.1cm,
+    axis lines=middle, axis line style={->, thick, primary},
+    xmin=-2.4, xmax=2.2, ymin=-1.4, ymax=4.0,
+    xtick={1}, ytick={-1,1,2.718}, yticklabels={$-1$,$1$,$e$},
+    tick label style={font=\tiny},
+    grid=both, grid style={noteblue!45, thin}
+]
+    \addplot[primary, very thick, domain=-2.3:1.38, samples=55] {exp(x)};
+    \draw[dashed, thick, successgreen] (axis cs:-2.4,2.718) -- (axis cs:2.1,2.718);
+    \draw[dotted, thick, successgreen] (axis cs:1,0) -- (axis cs:1,2.718);
+    \draw[dashed, thick, secondary] (axis cs:-2.4,-1) -- (axis cs:2.1,-1);
+    \draw[ultra thick, infoblue] (axis cs:-2.3,0) -- (axis cs:0,0);
+    \filldraw[successgreen] (axis cs:1,2.718) circle (1.8pt);
+    \filldraw[infoblue] (axis cs:0,1) circle (1.8pt);
+    \node[infoblue, font=\tiny\bfseries] at (axis cs:-1.3, 0.45) {$e^x\le 1$};
+    \node[secondary, font=\tiny\bfseries] at (axis cs:1.25, -0.68) {\RL{لا حلّ لـ } $e^x=-1$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{thmbox}
+
+\begin{keybox}{ثلاث طرق لحلّ المعادلات والمتراجحات الأسّيّة}
+\footnotesize
+\begin{enumerate}
+    \item \textbf{توحيد الأساس $e$:} اكتب الطرفين على الشكل $e^{u(x)}$ و$e^{v(x)}$ ثم احذف الأساس $e$ مع الحفاظ على اتجاه المتراجحة.
+    \item \textbf{تغيير المتغيّر $X=e^x$:} في عبارة من الشكل $ae^{2x}+be^x+c$، ضع $\mathbf{X=e^x>0}$، حلّ بالنسبة إلى $X$، \textbf{ارفض كلّ قيمة $X\le 0$}، ثم عد إلى $x$.
+    \item \textbf{دراسة الإشارة:} عند وجود جداء $P(x)e^{u(x)}$، تذكّر أنّ $e^{u(x)}>0$ دوماً، فإشارة الجداء هي إشارة $P(x)$ وحدها.
+\end{enumerate}
+\end{keybox}
+
+\begin{exbox}{معادلة برفض جذر سالب ومتراجحة أسّيّة مركّبة}
+\footnotesize
+حلّ في $\mathbb{R}$: \textbf{1)} $e^{2x}+e^x-2=0$ \quad \textbf{2)} $e^{2x}-(e+1)e^x+e\le 0$.
+\solline
+\textbf{1)} نضع $X=e^x$ مع الشرط $\mathbf{X>0}$. تصبح المعادلة:
+$$X^2 + X - 2 = 0 \iff (X-1)(X+2) = 0.$$
+الحلّان هما $X=1$ أو $X=-2$. نرفض $X=-2$ لأنّ $e^x>0$ دوماً. يبقى $e^x=1=e^0 \iff \mathbf{x=0}$، إذن $S_1=\{0\}$.\\[2pt]
+\textbf{2)} بوضع $X=e^x>0$، نحلّل ثلاثي الحدود:
+$$X^2 - (e+1)X + e = (X-1)(X-e) \le 0.$$
+بما أنّ $1 < e$، تكون العبارة سالبة أو معدومة بين الجذرين:
+$$1 \le X \le e \iff e^0 \le e^x \le e^1.$$
+ولأنّ الدالة الأسّيّة متزايدة تماماً على $\mathbb{R}$، نستنتج $0 \le x \le 1$، أي $\mathbf{S_2 = [0\,;1]}$.
+\end{exbox}
+
+\begin{trapbox}{قبول حلّ سالب لـ $X=e^x$ أو الخوف من انعدام $e^x$ في مقام}
+\footnotesize
+\textbf{الخطأ:} عند حلّ $(e^x-e)(e^x+1)=0$، البحث عن حلّ لـ $e^x=-1$ أو القول بأنّ $\dfrac{1}{e^x}$ غير معرّفة عند $0$.\\
+\textbf{المثال المضاد:} $e^0=1\neq 0$، وقيم $e^x$ موجبة تماماً في $]0\,;+\infty[$؛ فلا يقبل $e^x+1=0$ أيّ حلّ، والدالة $x\mapsto\dfrac{1}{e^x}$ معرّفة على كامل $\mathbb{R}$.
+\end{trapbox}
+
+% ======================================================================
+% المحور الثالث: النهايات الشهيرة والتزايد المقارن مع القوى
+% ======================================================================
+\axisbadge{accent}{rocket}{المحور 3: النّهايات الشّهيرة والتّزايد المقارن}
+
+\begin{rulebox}{النهايات الأساسية والتزايد المقارن مع القوى ($n\in\mathbb{N}^*$)}
+\footnotesize
+\begin{itemize}
+    \item \textbf{عند اللانهاية:}
+    $$\lim_{x\to +\infty} e^x = +\infty \qquad \text{و} \qquad \lim_{x\to -\infty} e^x = 0^+.$$
+    \item \textbf{التّزايد المقارن (الأسّيّة تغلب كلّ القوى $x^n$):} لكلّ $n\in\mathbb{N}^*$:
+    \begin{align*}
+        \lim_{x\to +\infty}\frac{e^x}{x^n} &= +\infty & \lim_{x\to +\infty}\frac{x^n}{e^x} &= 0 \\
+        \lim_{x\to -\infty} x^n e^x &= 0 & (\text{خاصّة: } \lim_{x\to -\infty} x e^x &= 0)
+    \end{align*}
+    \item \textbf{نهاية العدد المشتق عند $0$:}
+    $$\lim_{x\to 0}\frac{e^x - 1}{x} = 1.$$
+    (وبالتركيب: إذا كان $u(x)\to 0$ مع $u(x)\neq 0$ فإنّ $\dfrac{e^{u(x)}-1}{u(x)}\to 1$.)
+\end{itemize}
+كما يبيّن الرسم أسفله، يقفز منحنى $e^x$ فوق $x$ و$x^2$ عند $+\infty$، ويستقرّ نحو $0$ عند $-\infty$.
+\vspace{1pt}
+\centering
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=6.4cm, height=3.15cm,
+    axis lines=middle, axis line style={->, thick, primary},
+    xmin=-2.4, xmax=3.7, ymin=-0.8, ymax=14.5,
+    xtick={-2,-1,1,2,3}, ytick={5,10},
+    tick label style={font=\tiny},
+    grid=both, grid style={noteblue!45, thin}
+]
+    \addplot[secondary, very thick, domain=-2.3:2.65, samples=60] {exp(x)};
+    \addplot[primary, thick, dashed, domain=-2.3:3.55, samples=60] {x^2};
+    \addplot[accent, thick, dotted, domain=-0.8:3.55, samples=2] {x};
+    \node[secondary, font=\tiny\bfseries] at (axis cs:1.85, 11.8) {$y=e^x$};
+    \node[primary, font=\tiny\bfseries] at (axis cs:3.25, 8.2) {$y=x^2$};
+    \node[accent, font=\tiny\bfseries] at (axis cs:3.2, 2.0) {$y=x$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{rulebox}
+
+\begin{keybox}{إزالة حالات عدم التعيين في الدوال الأسّيّة}
+\footnotesize
+\begin{enumerate}
+    \item \textbf{عند $+\infty$ ($\infty-\infty$ أو $\frac{\infty}{\infty}$):} أخرج $e^x$ (أو أعلى قوّة أسّيّة مثل $e^{2x}$) عاملاً مشتركاً لإظهار النسبة $\dfrac{x^n}{e^x}\to 0$.
+    \item \textbf{عند وجود $e^{-ax}$ ($a>0$) لما $x\to+\infty$:} بدّل المتغيّر بوضع $X=-ax$ (فيؤول $X\to-\infty$) لاستعمال $X^n e^X\to 0$.
+    \item \textbf{عند عدد حقيقي $a$ ($\frac{0}{0}$):} أظهر البنية $\dfrac{e^{u(x)}-1}{u(x)}$ بضرب وقسمة المقام على المعامل المناسب.
+\end{enumerate}
+\end{keybox}
+
+\begin{exbox}{ثلاث نهايات غير مألوفة (تزايد مقارن وتغيير متغيّر)}
+\footnotesize
+احسب: \textbf{1)} $\lim\limits_{x\to+\infty}(e^{2x}-5x^3 e^x)$ \quad \textbf{2)} $\lim\limits_{x\to+\infty} x^2 e^{-3x}$ \quad \textbf{3)} $\lim\limits_{x\to 1}\dfrac{e^{2x-2}-1}{x^2-1}$.
+\solline
+\textbf{1)} نخرج $e^{2x}$ عاملاً مشتركاً (حالة ع.ت $+\infty-\infty$):
+$$e^{2x}-5x^3 e^x = e^{2x}\left(1 - 5\frac{x^3}{e^x}\right).$$
+بالتزايد المقارن $\lim\limits_{x\to+\infty}\dfrac{x^3}{e^x}=0$ و$\lim\limits_{x\to+\infty}e^{2x}=+\infty$، إذن النهاية هي $\mathbf{+\infty}$.\\[2pt]
+\textbf{2)} نضع $X=-3x$؛ لما $x\to+\infty$ فإنّ $X\to-\infty$ و$x=-\dfrac{X}{3}$:
+$$x^2 e^{-3x} = \frac{1}{9} X^2 e^X \xrightarrow[X\to-\infty]{} \frac{1}{9}\times 0 = \mathbf{0}.$$
+\textbf{3)} نحلّل المقام $x^2-1=(x-1)(x+1)$ ونُظهر $2(x-1)$:
+$$\frac{e^{2(x-1)}-1}{x^2-1} = \frac{e^{2(x-1)}-1}{2(x-1)} \cdot \frac{2}{x+1}.$$
+بوضع $X=2(x-1)\to 0$، يؤول الكسر الأوّل إلى $1$ والثاني إلى $\dfrac{2}{2}=1$، فتكون النهاية $\mathbf{1}$.
+\end{exbox}
+
+\begin{trapbox}{تطبيق $\lim\frac{e^x-1}{x}=1$ عند $+\infty$ أو نسيان معامل $x$}
+\footnotesize
+\textbf{المثال المضاد 1:} عند $+\infty$، النهاية $\lim\limits_{x\to+\infty}\dfrac{e^x-1}{x}=+\infty$ (تزايد مقارن) وليست $1$! القاعدة صالحة عند $\mathbf{0}$ فقط.\\
+\textbf{المثال المضاد 2:} $\lim\limits_{x\to 0}\dfrac{e^{3x}-1}{x} = 3\lim\limits_{x\to 0}\dfrac{e^{3x}-1}{3x} = \mathbf{3}\neq 1$.
+\end{trapbox}
+
+% ======================================================================
+% المحور الرابع: الاشتقاقية ودراسة دوال من الشكل e^u
+% ======================================================================
+\axisbadge{secondary}{chart-line}{المحور 4: الاشتقاقيّة ودراسة الدّوالّ من الشّكل $e^u$}
+
+\begin{rulebox}{مشتقة الدالة المركّبة $e^u$ واتجاه تغيّرها}
+\footnotesize
+إذا كانت $u$ دالّة قابلة للاشتقاق على مجال $I$، فإنّ الدالة $f=e^u$ قابلة للاشتقاق على $I$ ومشتقتها هي:
+$$(e^u)'(x) = u'(x)\cdot e^{u(x)}.$$
+\begin{itemize}
+    \item \textbf{تطابق الرّتابة:} بما أنّ $e^{u(x)}>0$ دوماً، فإنّ إشارة $f'(x)$ هي نفسها إشارة $u'(x)$؛ إذن للدالّتين $e^u$ و$u$ \textbf{نفس اتّجاه التّغيّر} على $I$.
+    \item \textbf{حالة تآلفيّة:} $(e^{ax+b})' = a e^{ax+b}$.
+    \item \textbf{جداء كثير حدود في أسّيّة:} $\big(P(x)e^{ax}\big)' = \big(P'(x)+aP(x)\big)e^{ax}$.
+\end{itemize}
+\end{rulebox}
+
+\begin{keybox}{خطوات دراسة دالّة أسّيّة من الشكل $e^{u(x)}$}
+\footnotesize
+\begin{enumerate}
+    \item حدّد $\mathcal{D}_f=\mathcal{D}_u$ وابحث عن تناظر إن وُجد (محور $x=\alpha$ إذا $u(2\alpha-x)=u(x)$).
+    \item احسب نهايات $u(x)$ عند أطراف $\mathcal{D}_u$ ثم ركّبها مع نهايات الأسّيّة (إذا $u\to-\infty$ فـ $e^u\to 0$ ومقارب أفقي $y=0$).
+    \item احسب $f'(x)=u'(x)e^{u(x)}$، ادرس إشارة $u'(x)$ فقط وشكّل جدول التّغيّرات، ثم أنشئ المنحنى بدقّة.
+\end{enumerate}
+\end{keybox}
+
+\begin{exbox}{دراسة كاملة لدالّة جرسيّة $f(x)=e^{2x-x^2}$ على $\mathbb{R}$}
+\footnotesize
+ادرس تغيّرات الدالة $f(x)=e^{2x-x^2}$ على $\mathbb{R}$، أثبت أنّ $x=1$ محور تناظر لـ $(\mathcal{C}_f)$، ثم أنشئ جدول تغيّراتها وبيانها.
+\solline
+\textbf{1) النّهايات والمقارب:} نضع $u(x)=2x-x^2$. لدينا $\lim\limits_{x\to\pm\infty}u(x)=\lim\limits_{x\to\pm\infty}(-x^2)=-\infty$، وبتركيب الدالّتين نجد $\lim\limits_{x\to\pm\infty}f(x)=0$. إذن محور الفواصل ($y=0$) \textbf{مقارب أفقيّ} لـ $(\mathcal{C}_f)$ عند $-\infty$ و$+\infty$.\\[2pt]
+\textbf{2) محور التّناظر:} لكلّ $x\in\mathbb{R}$:
+\begin{align*}
+    u(2-x) &= 2(2-x)-(2-x)^2 \\
+           &= 4-2x-(4-4x+x^2) = 2x-x^2 = u(x).
+\end{align*}
+إذن $f(2-x)=f(x)$؛ المستقيم $x=1$ محور تناظر لـ $(\mathcal{C}_f)$.\\[2pt]
+\textbf{3) المشتقة وجدول التّغيّرات والإنشاء:} لكلّ $x\in\mathbb{R}$:
+$$f'(x) = (2-2x)e^{2x-x^2} = 2(1-x)e^{2x-x^2}.$$
+إشارة $f'(x)$ من إشارة $(1-x)$: موجبة على $]-\infty\,;1[$ وسالبة على $]1\,;+\infty[$، والقيمة العظمى هي $f(1)=e \approx 2.72$ (كما يظهر في الجدول والمنحنى أسفله، مع $f(0)=f(2)=1$).
+
+\vspace{2pt}
+\centering
+\begin{LTR}
+\begin{tikzpicture}[x=1cm, y=1cm]
+    \draw[thick, primary] (0,0) rectangle (6.6, 1.85);
+    \draw[thick, primary] (0,1.40) -- (6.6,1.40);
+    \draw[primary!65] (0,0.95) -- (6.6,0.95);
+    \draw[thick, primary] (1.1,0) -- (1.1,1.85);
+    \node[font=\scriptsize\bfseries, primary] at (0.55, 1.62) {$x$};
+    \node[font=\scriptsize\bfseries, primary] at (0.55, 1.17) {$f'(x)$};
+    \node[font=\scriptsize\bfseries, primary] at (0.55, 0.47) {$f(x)$};
+    \node[font=\tiny] at (1.52, 1.62) {$-\infty$};
+    \node[font=\tiny\bfseries, secondary] at (3.85, 1.62) {$1$};
+    \node[font=\tiny] at (6.20, 1.62) {$+\infty$};
+    \node[font=\tiny\bfseries, successgreen] at (2.65, 1.17) {$+$};
+    \node[font=\tiny\bfseries] at (3.85, 1.17) {$0$};
+    \node[font=\tiny\bfseries, secondary] at (5.05, 1.17) {$-$};
+    \node[font=\tiny] (b1) at (1.55, 0.18) {$0$};
+    \node[font=\tiny\bfseries, secondary] (b2) at (3.85, 0.78) {$e$};
+    \node[font=\tiny] (b3) at (6.18, 0.18) {$0$};
+    \draw[->, thick, primary] (b1) -- (b2);
+    \draw[->, thick, primary] (b2) -- (b3);
+\end{tikzpicture}
+\end{LTR}
+
+\vspace{2pt}
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=6.4cm, height=3.05cm,
+    axis lines=middle, axis line style={->, thick, primary},
+    xmin=-1.3, xmax=3.3, ymin=-0.25, ymax=3.35,
+    xtick={-1,1,2,3}, ytick={1,2.718}, yticklabels={$1$,$e$},
+    tick label style={font=\tiny},
+    grid=both, grid style={noteblue!45, thin}
+]
+    \draw[dashed, thick, accent] (axis cs:1,-0.25) -- (axis cs:1,3.3);
+    \addplot[primary, very thick, domain=-1.2:3.2, samples=75] {exp(2*x - x^2)};
+    \draw[successgreen, very thick] (axis cs:0.45,2.718) -- (axis cs:1.55,2.718);
+    \filldraw[secondary] (axis cs:1,2.718) circle (1.8pt) node[above right=-1pt, font=\tiny\bfseries, secondary] {$S(1\,;e)$};
+    \filldraw[primary] (axis cs:0,1) circle (1.5pt);
+    \filldraw[primary] (axis cs:2,1) circle (1.5pt);
+    \node[primary, font=\tiny\bfseries] at (axis cs:2.55, 1.65) {$(\mathcal{C}_f)$};
+    \node[accent, font=\tiny\bfseries] at (axis cs:1.45, 0.35) {$x=1$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{exbox}
+
+\begin{trapbox}{كتابة $(e^u)' = e^{u'}$ أو نسيان الاشتقاق الداخلي $u'$}
+\footnotesize
+\textbf{الخطأ:} اشتقاق $e^{x^2}$ كـ $e^{2x}$، أو اشتقاق $e^{-3x}$ كـ $e^{-3x}$.\\
+\textbf{المثال المضاد:} للدالّة $g(x)=e^{x^2}$، المشتقة الحقيقية هي $g'(x)=2x e^{x^2}$ وتنعدم عند $0$، في حين تعطي العبارة الخاطئة $e^{2(0)}=1\neq 0$!
+\end{trapbox}
+
+% ======================================================================
+% المحور الخامس: المعادلات التفاضلية y'=ay و y'=ay+b
+% ======================================================================
+\axisbadge{successgreen}{project-diagram}{المحور 5: المعادلات التّفاضليّة $y'=ay$ و $y'=ay+b$}
+
+\begin{thmbox}{حلول $y'=ay$ و$y'=ay+b$ والشرط الابتدائي}
+\footnotesize
+ليكن $a\in\mathbb{R}^*$ و$b\in\mathbb{R}$، وليكن $(x_0\,;y_0)\in\mathbb{R}^2$:
+\begin{enumerate}
+    \item \textbf{المعادلة $(E_0): y' = ay$:}
+    \begin{itemize}
+        \item مجموعة حلولها على $\mathbb{R}$ هي الدوال $f(x) = C e^{ax}$ ($C\in\mathbb{R}$).
+        \item الحلّ الوحيد الذي يحقّق $f(x_0)=y_0$ هو $f(x)=y_0 e^{a(x-x_0)}$.
+    \end{itemize}
+    \item \textbf{المعادلة $(E): y' = ay + b$ ($a\neq 0$):}
+    \begin{itemize}
+        \item تقبل حلاً ثابتاً وحيداً $y_p = -\dfrac{b}{a}$.
+        \item مجموعة حلولها على $\mathbb{R}$ هي الدوال:
+        $$f(x) = C e^{ax} - \frac{b}{a} \qquad (C\in\mathbb{R}).$$
+        \item يوجد \textbf{حلّ وحيد} $f$ يحقّق الشرط الابتدائي $f(x_0)=y_0$ (يُحدِّد $C$ وحيداً).
+    \end{itemize}
+\end{enumerate}
+يوضّح البيان أسفله حزمة حلول $y'=-y+2$ ($f_C(x)=Ce^{-x}+2$): تقترب كلّ المنحنيات من الحلّ الثابت $y=2$، ويمرّ حلّ وحيد بـ $A(0\,;4)$.
+\vspace{1pt}
+\centering
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=6.4cm, height=3.1cm,
+    axis lines=middle, axis line style={->, thick, primary},
+    xmin=-0.6, xmax=3.6, ymin=-0.6, ymax=5.2,
+    xtick={1,2,3}, ytick={2,4},
+    tick label style={font=\tiny},
+    grid=both, grid style={noteblue!45, thin}
+]
+    \draw[dashed, very thick, secondary] (axis cs:-0.6,2) -- (axis cs:3.6,2);
+    \addplot[successgreen, very thick, domain=-0.35:3.5, samples=55] {2*exp(-x) + 2};
+    \addplot[infoblue, thick, domain=-0.35:3.5, samples=55] {-2*exp(-x) + 2};
+    \addplot[accent, thick, dotted, domain=-0.1:3.5, samples=55] {3*exp(-x) + 2};
+    \filldraw[successgreen] (axis cs:0,4) circle (1.9pt) node[above right=-1pt, font=\tiny\bfseries, successgreen] {$A(0\,;4)$};
+    \node[successgreen, font=\tiny\bfseries] at (axis cs:2.25, 3.1) {$C=2$};
+    \node[secondary, font=\tiny\bfseries] at (axis cs:2.85, 2.38) {$y_p=2$};
+    \node[infoblue, font=\tiny\bfseries] at (axis cs:1.85, 1.15) {$C=-2$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{thmbox}
+
+\begin{keybox}{بروتوكول حلّ معادلة تفاضليّة من 4 خطوات}
+\footnotesize
+\begin{enumerate}
+    \item \textbf{العزل الإجباري:} إذا أُعطيت $my'+py=q$ ($m\neq 0$)، اقسم أوّلاً على $m$ للحصول على $y'=ay+b$ وحدّد $a$ و$b$ بإشارتيهما.
+    \item \textbf{الحلّ العامّ:} اكتب مباشرةً $f(x)=Ce^{ax}-\dfrac{b}{a}$ مع ذكر $C\in\mathbb{R}$.
+    \item \textbf{تعيين الثابت $C$:} عوّض الشرط المعطى (نقطة $f(x_0)=y_0$ أو معامل توجيه مماس $f'(x_0)=k$).
+    \item \textbf{التّحقّق الذّاتي:} اشتقّ عبارتك النهائية وتحقّق أنّها ترضي المعادلة والشرط معاً.
+\end{enumerate}
+\end{keybox}
+
+\begin{exbox}{معادلة تفاضليّة بشرط مماس لا بشرط نقطة}
+\footnotesize
+حلّ المعادلة $(E): 2y'+y=3$، ثم عيّن الحلّ الوحيد $f$ الذي يقبل منحناه عند $x_0=2$ مماساً يوازي المستقيم $(D): y=-2x+5$.
+\solline
+\textbf{1) العزل والحلّ العامّ:}
+$$2y'+y=3 \iff y' = -\frac{1}{2}y + \frac{3}{2}.$$
+هنا $a=-\dfrac{1}{2}$ و$b=\dfrac{3}{2}$، ومنه $-\dfrac{b}{a}=3$. إذن الحلول العامّة على $\mathbb{R}$ هي:
+$$f(x) = C e^{-\frac{1}{2}x} + 3 \qquad (C\in\mathbb{R}).$$
+\textbf{2) توظيف شرط المماس:} التوازي مع $(D)$ يعني $f'(2)=-2$. نشتقّ $f$:
+$$f'(x) = -\frac{1}{2} C e^{-\frac{1}{2}x}.$$
+عند $x=2$:
+$$f'(2) = -\frac{1}{2} C e^{-1} = -2 \implies C e^{-1} = 4 \implies C = 4e.$$
+بالتعويض نجد الحلّ الوحيد:
+$$f(x) = 4e \cdot e^{-\frac{1}{2}x} + 3 = \mathbf{4 e^{1-\frac{1}{2}x} + 3}.$$
+\textit{تحقّق سريع:} من $(E)$، $f(2)=3-2f'(2)=3-2(-2)=7$، وعبارتنا تعطي فعلاً $f(2)=4e^0+3=7$.
+\end{exbox}
+
+\begin{trapbox}{إهمال معامل $y'$ أو إشارة الناقص في $-\dfrac{b}{a}$}
+\footnotesize
+\textbf{الخطأ:} حلّ $2y'-4y=6$ بوضع $a=-4$ و$b=6$، أو كتابة $+\dfrac{b}{a}$ بدل $-\dfrac{b}{a}$.\\
+\textbf{المثال المضاد:} الصيغة الخاطئة $Ce^{-4x}+\frac{3}{2}$ لا تحقّق المعادلة! الصواب هو $y'=2y+3$ ($a=2$، $b=3$)، ومنه $f(x)=Ce^{2x}-\dfrac{3}{2}$.
+\end{trapbox}
+
+% ======================================================================
+% المحور السادس: النمذجة (التبريد والتزايد) والتفسير الهندسي
+% ======================================================================
+\axisbadge{primary}{thermometer-half}{المحور 6: النّمذجة (التّبريد والتّزايد) والتّفسير}
+
+\begin{rulebox}{نموذجا التزايد الأسي وقانون نيوتن للتبريد}
+\footnotesize
+تخضع عدّة ظواهر فيزيائية وبيولوجية للمعادلة التفاضلية $y'=ay+b$:
+\begin{itemize}
+    \item \textbf{التّزايد أو التّناقص الحرّ ($y'=ky$):} حلّه $N(t)=N_0 e^{kt}$. إذا $k>0$ تزايد بكتيري غير محدود؛ وإذا $k<0$ تناقص إشعاعي نحو $0$.
+    \item \textbf{قانون نيوتن للتّبريد:} قطعة درجة حرارتها $T_0$ في وسط ثابت حرارته $T_a$ تحقّق $T'(t)=-k\big(T(t)-T_a\big)$ ($k>0$)، أي:
+    $$T(t) = (T_0 - T_a)e^{-kt} + T_a.$$
+    \item \textbf{خواص فيزيائيّة مفتاحيّة:}
+    \begin{itemize}
+        \item التوازن الحراري: $\lim\limits_{t\to+\infty}T(t)=T_a$ (مقارب أفقي).
+        \item \textbf{الزمن المميّز $\tau=\dfrac{1}{k}$:} يقطع المماس عند $t=0$ المقارب الأفقي $y=T_a$ بالضبط عند اللحظة $t=\tau$.
+    \end{itemize}
+\end{itemize}
+\end{rulebox}
+
+\begin{keybox}{دراسة ظاهرة فيزيائية وإثبات بلوغ عتبة دون حلّ جبري}
+\footnotesize
+\begin{enumerate}
+    \item ترجم النصّ إلى معادلة تفاضلية وشرط ابتدائي عند $t=0$ لإيجاد عبارة المقدار $T(t)$.
+    \item أوجد النهاية عند $+\infty$ (النظام الدائم) وتقاطع المماس عند $0$ مع المقارب الأفقي لتحديد الزمن المميّز $\tau$.
+    \item لإثبات بلوغ عتبة $S$ عند لحظة وحيدة $t_1\in]t_a\,;t_b[$، وظّف \textbf{مبرهنة القيم المتوسّطة} (الاستمرارية + الرتابة التامّة + حصر $S$ بين $T(t_a)$ و$T(t_b)$).
+\end{enumerate}
+\end{keybox}
+
+\begin{exbox}{تبريد قطعة معدنيّة (توازن حراري، مماس وم.ق.م)}
+\footnotesize
+تبرد قطعة معدنية حرارتها الابتدائية $T(0)=80^\circ\text{C}$ في غرفة حرارتها $20^\circ\text{C}$ وفق المعادلة $5T'(t)+T(t)=20$ ($t\ge 0$ بالدقائق).\\
+\textbf{1)} عيّن $T(t)$ و$\lim\limits_{t\to+\infty}T(t)$. \textbf{2)} أوجد تقاطع المماس عند $0$ مع $y=20$. \textbf{3)} أثبت بلوغ $40^\circ\text{C}$ في لحظة وحيدة $t_1\in]5\,;10[$ ($e^{-1}\approx 0.37$ و$e^{-2}\approx 0.14$).
+\solline
+\textbf{1)} المعادلة تكافئ $T'=-0.2T+4$ ($a=-0.2$، $-\frac{b}{a}=20$)، فحلّها العامّ $T(t)=Ce^{-0.2t}+20$. من $T(0)=80$ نجد $C=60$، إذن:
+$$T(t) = 60 e^{-0.2t} + 20.$$
+بما أنّ $-0.2t\to-\infty$، فإنّ $\lim\limits_{t\to+\infty}T(t)=20^\circ\text{C}$ (التوازن مع الغرفة).\\[2pt]
+\textbf{2)} $T'(0)=-0.2\times 60=-12$ و$T(0)=80$، فمعادلة المماس عند $0$ هي $(D): y=-12t+80$. تقاطعه مع $y=20$:
+$$-12t+80=20 \iff 12t=60 \iff \mathbf{t=\tau=5\text{ min}}.$$
+\textbf{3)} $T$ مستمرّة ومتناقصة تماماً على $[0\,;+\infty[$ لأنّ $T'(t)=-12e^{-0.2t}<0$. لدينا:
+\begin{align*}
+    T(5)  &= 60 e^{-1}+20 \approx 42.2 > 40 \\
+    T(10) &= 60 e^{-2}+20 \approx 28.4 < 40
+\end{align*}
+بمبرهنة القيم المتوسّطة، توجد لحظة وحيدة $\mathbf{t_1\in]5\,;10[}$ تبلغ فيها القطعة $40^\circ\text{C}$ (كما يوضّح البيان أسفله).
+
+\vspace{1pt}
+\centering
+\begin{LTR}
+\begin{tikzpicture}
+\begin{axis}[
+    width=6.4cm, height=3.1cm,
+    axis lines=left, axis line style={->, thick, primary},
+    xmin=0, xmax=13.5, ymin=0, ymax=88,
+    xtick={0,5,10}, ytick={20,40,80},
+    tick label style={font=\tiny},
+    grid=both, grid style={noteblue!45, thin}
+]
+    \draw[dashed, thick, secondary] (axis cs:0,20) -- (axis cs:13.5,20);
+    \draw[dotted, thick, accent] (axis cs:0,40) -- (axis cs:10,40);
+    \addplot[primary, very thick, domain=0:13, samples=60] {60*exp(-0.2*x) + 20};
+    \addplot[successgreen, thick, dashed, domain=0:5.5, samples=2] {-12*x + 80};
+    \draw[dotted, successgreen] (axis cs:5,0) -- (axis cs:5,20);
+    \filldraw[successgreen] (axis cs:5,20) circle (1.7pt);
+    \filldraw[accent] (axis cs:5.49,40) circle (1.7pt) node[above right=-1pt, font=\tiny\bfseries, accent] {$t_1$};
+    \node[successgreen, font=\tiny\bfseries] at (axis cs:2.1, 66) {$(D)$};
+    \node[secondary, font=\tiny\bfseries] at (axis cs:11.2, 12) {$T_a=20$};
+    \node[primary, font=\tiny\bfseries] at (axis cs:9.5, 48) {$T(t)$};
+\end{axis}
+\end{tikzpicture}
+\end{LTR}
+\end{exbox}
+
+\begin{trapbox}{أخذ $C = T_0$ مباشرةً في معادلة $y' = ay + b$}
+\footnotesize
+\textbf{الخطأ:} كتابة $T(t)=80e^{-0.2t}+20$ انطلاقاً من $T(0)=80$.\\
+\textbf{المثال المضاد:} هذه العبارة تعطي $T(0)=80+20=100\neq 80$! الثابت $C$ في $Ce^{ax}-\frac{b}{a}$ ليس $y(0)$، بل يساوي $y(0)+\frac{b}{a}=80-20=60$.
+\end{trapbox}
+
+\end{multicols}
+
+% ======================================================================
+% جدول «بماذا أبدأ؟» (عرض الصفحة الكامل — مرجع القرار السريع)
+% ======================================================================
+\vspace{0.05cm}
+\begin{tcolorbox}[enhanced, colback=ivory, colframe=primary, colbacktitle=primary,
+                  boxrule=1pt, arc=4pt, left=6pt, right=6pt, top=4.5pt, bottom=4.5pt,
+                  toptitle=3.2pt, bottomtitle=3.2pt, drop shadow={opacity=0.14},
+                  title={\textbf{\normalsize\textcolor{white}{\faIcon{sitemap}\;\; جدول «بماذا أبدأ؟» — بوصلةُ القرار السّريع (شكل السّؤال $\longleftarrow$ الأداة والخطوة الأولى)}}}]
+    \begin{tcolorbox}[colback=primary!12, colframe=primary!40, boxrule=0.6pt, arc=2pt,
+                      left=5pt, right=5pt, top=2.4pt, bottom=2.4pt, before=\noindent, after=\par\vspace{0.03cm}]
+        \begin{minipage}[c]{0.42\linewidth}
+            \centering\footnotesize\textbf{\textcolor{primary}{شكل السّؤال أو الوضعيّة}}
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.04\linewidth}
+            \centering\textcolor{secondary}{\faIcon{bolt}}
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.52\linewidth}
+            \centering\footnotesize\textbf{\textcolor{secondary}{الأداة المناسبة والخطوة الأولى}}
+        \end{minipage}
+    \end{tcolorbox}
+
+    \startrow{white}{1) تبسيط كسر يحتوي على $e^x$ و$e^{-x}$ أو إثبات شفعية}{الضرب بسطاً ومقاماً في $e^x>0$ للتخلص من الأس السالب، أو تحليل $e^{2x}-1=(e^x-1)(e^x+1)$.}
+    \startrow{primary!4}{2) معادلة أو متراجحة من الشكل $e^{u(x)}=e^{v(x)}$ أو $e^{u(x)}<e^{v(x)}$}{استغلال الرتابة التامّة للأسية: حذف الأساس $e$ مع الحفاظ على نفس اتجاه المتراجحة.}
+    \startrow{white}{3) معادلة أو متراجحة من الشكل $ae^{2x}+be^x+c=0$}{تغيير المتغيّر $X=e^x>0$، حلّ بالنسبة لـ $X$، رفض أيّ قيمة $X\le 0$، ثم التعبير عن $X$ كقوّة لـ $e$.}
+    \startrow{primary!4}{4) نهاية من الشكل $\infty-\infty$ أو $\frac{\infty}{\infty}$ عند $+\infty$}{إخراج $e^x$ (أو أعلى أسية) عاملاً مشتركاً لتوظيف التزايد المقارن $\frac{x^n}{e^x}\to 0$.}
+    \startrow{white}{5) نهاية من الشكل $0\times\infty$ بوجود $x^n e^{-ax}$ ($a>0$) عند $+\infty$}{وضع $X=-ax$ (يؤول إلى $-\infty$) للعودة إلى النهاية الشهيرة $\lim_{X\to-\infty}X^n e^X=0$.}
+    \startrow{primary!4}{6) نهاية من الشكل $\frac{0}{0}$ عند $a$ بوجود $e^{u(x)}$}{إبراز البنية $\frac{e^{u(x)}-1}{u(x)}\to 1$ عند $u(x)\to 0$، أو توظيف العدد المشتق $f'(a)$.}
+    \startrow{white}{7) اشتقاق $e^{u(x)}$ أو $P(x)e^{ax}$ ودراسة الإشارة}{تطبيق $(e^u)'=u'e^u$ وإخراج $e^{u(x)}>0$ عاملاً مشتركاً؛ الإشارة هي إشارة العامل الجبري فقط.}
+    \startrow{primary!4}{8) معادلة تفاضلية $my'+py=q$ مع نقطة أو مماس}{عزل $y'=ay+b$، كتابة $f(x)=Ce^{ax}-\frac{b}{a}$، ثم تعيين الثابت $C$ من الشرط المعطى.}
+    \startrow{white}{9) إثبات بلوغ مقدار فيزيائي لعتبة $S$ في نموذج تبريد أو تزايد}{إثبات الاستمرارية والرتابة التامّة وحصر $S$ بين صورتين ثم تطبيق مبرهنة القيم المتوسّطة.}
+\end{tcolorbox}
+
+% ======================================================================
+% الصفحة الأخيرة: اختبار ذاتي من 8 أسئلة متدرّجة بأجوبتها المبرّرة
+% ======================================================================
+\newpage
+\begin{tcolorbox}[enhanced, colback=secondary, colframe=accent, boxrule=1.1pt, arc=5pt,
+                  left=9pt, right=9pt, top=5pt, bottom=5pt, drop shadow={opacity=0.16},
+                  before=\noindent, after=\par\vspace{0.08cm}]
+    \textbf{\large\textcolor{white}{\faIcon{clipboard-check}\;\; الاختبارُ الذّاتيّ الشّامل (8 أسئلة متدرّجة) مع الأجوبة المبرّرة}}
+    \hfill
+    {\footnotesize\textcolor{ivory}{\textbf{قيّم تمكّنك قبل مراجعة الأجوبة أسفله}}}
+\end{tcolorbox}
+
+\begin{multicols}{2}
+
+\begin{rulebox}{الأسئلة (من القواعد إلى النهايات)}
+\footnotesize
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item \textbf{(خواص جبرية):} أثبت أنّه من أجل كلّ $x\in\mathbb{R}$:
+    $$\frac{e^x - e^{-x}}{e^x + e^{-x}} = 1 - \frac{2}{e^{2x}+1}.$$
+    \item \textbf{(معادلة أسّيّة):} حلّ في $\mathbb{R}$ المعادلة $e^{x^2-3} = e^{2x}$.
+    \item \textbf{(متراجحة بتغيير متغيّر):} حلّ في $\mathbb{R}$ المتراجحة:
+    $$e^{2x} + (1-e)e^x - e \ge 0.$$
+    \item \textbf{(تزايد مقارن):} احسب النهايتين:
+    $$\lim_{x\to+\infty}\frac{e^x - x^2}{2e^x + 3x} \quad \text{و} \quad \lim_{x\to-\infty}(x^2-3x)e^x.$$
+\end{enumerate}
+\end{rulebox}
+
+\begin{rulebox}{تابع الأسئلة (الاشتقاق، التفاضلية والنمذجة)}
+\footnotesize
+\begin{enumerate}[label=\textbf{\arabic*.}, start=5]
+    \item \textbf{(نهاية شهيرة عند $0$):} احسب $\displaystyle \lim_{x\to 0}\dfrac{e^{4x}-e^x}{x}$.
+    \item \textbf{(دراسة دالّة وانعطاف):} نضع $f(x)=(2-x)e^x$ على $\mathbb{R}$. احسب $f'(x)$، عيّن القيمة الحدّية العظمى، وحدّد إحداثيي نقطة الانعطاف.
+    \item \textbf{(معادلة تفاضليّة):} حلّ المعادلة $y'-3y=6$، ثم عيّن الحلّ الوحيد $g$ الذي يحقّق $g(0)=1$.
+    \item \textbf{(نمذجة تزايد بكتيري):} يتطوّر عدد بكتيريا $N(t)$ (بالآلاف، $t$ بالساعات) وفق $N'(t)=0.5N(t)$ مع $N(0)=4$. عيّن $N(t)$، احسب $N(2)$، وأثبت دون حلّ جبري أنّ العدد يبلغ $20$ ألفاً في لحظة وحيدة $t_0\in]2\,;4[$ ($e\approx 2.72$ و$e^2\approx 7.39$).
+\end{enumerate}
+\end{rulebox}
+
+\end{multicols}
+
+\vspace{0.02cm}
+\begin{tcolorbox}[enhanced, colback=successgreen, colframe=successgreen, boxrule=0.8pt, arc=4pt,
+                  left=8pt, right=8pt, top=3.2pt, bottom=3.2pt, before=\noindent, after=\par\vspace{0.05cm}]
+    \textbf{\small\textcolor{white}{\faIcon{check-double}\;\; الأجوبةُ المبرّرة للاختبار الذّاتيّ (تظهر دائماً للمراجعة الفوريّة)}}
+\end{tcolorbox}
+
+\begin{multicols}{2}
+
+\begin{tcolorbox}[enhanced, colback=ivory, colframe=successgreen, boxrule=0.8pt, arc=3.5pt,
+                  left=4.5pt, right=4.5pt, top=3.5pt, bottom=3.5pt]
+\footnotesize
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item \textbf{إثبات المتطابقة:} نضرب بسطاً ومقاماً في $e^x>0$:
+    \begin{align*}
+        \frac{e^x-e^{-x}}{e^x+e^{-x}} &= \frac{e^{2x}-1}{e^{2x}+1} = \frac{(e^{2x}+1)-2}{e^{2x}+1} \\
+        &= \mathbf{1 - \frac{2}{e^{2x}+1}}.
+    \end{align*}
+
+    \item \textbf{حلّ المعادلة $S=\{-1\,;3\}$:}
+    \begin{align*}
+        e^{x^2-3}=e^{2x} &\iff x^2-2x-3=0 \\
+        &\iff (x-3)(x+1)=0.
+    \end{align*}
+    ومنه $x=-1$ أو $x=3$.
+
+    \item \textbf{حلّ المتراجحة $S=[1\,;+\infty[$:} نضع $X=e^x>0$:
+    $$X^2+(1-e)X-e = (X+1)(X-e) \ge 0.$$
+    بما أنّ $X+1>0$ دوماً، تكافئ المتراجحة $X\ge e$، أي $e^x\ge e^1 \iff \mathbf{x\ge 1}$.
+
+    \item \textbf{النّهايتان $\dfrac{1}{2}$ و$0$:}
+    \begin{itemize}
+        \item نخرج $e^x$: $\dfrac{1-\frac{x^2}{e^x}}{2+3\frac{x}{e^x}} \xrightarrow[x\to+\infty]{} \dfrac{1-0}{2+0}=\mathbf{\dfrac{1}{2}}$.
+        \item بالنشر: $x^2e^x-3xe^x \xrightarrow[x\to-\infty]{} 0-0=\mathbf{0}$.
+    \end{itemize}
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[enhanced, colback=ivory, colframe=successgreen, boxrule=0.8pt, arc=3.5pt,
+                  left=4.5pt, right=4.5pt, top=3.5pt, bottom=3.5pt]
+\footnotesize
+\begin{enumerate}[label=\textbf{\arabic*.}, start=5]
+    \item \textbf{النّهاية تساوي $3$:} نكتب البسط بإخراج $e^x$:
+    $$\frac{e^{4x}-e^x}{x} = 3e^x\cdot\frac{e^{3x}-1}{3x}.$$
+    لما $x\to 0$: $e^x\to 1$ و$\dfrac{e^{3x}-1}{3x}\to 1$، فتكون النهاية $3\times 1\times 1=\mathbf{3}$.
+
+    \item \textbf{القيمة العظمى $e$ والانعطاف $I(0\,;2)$:}
+    \begin{itemize}
+        \item $f'(x)=-e^x+(2-x)e^x=(1-x)e^x$؛ تنعدم عند $1$ مغيّرة إشارتها ($+\to -$)، فالقيمة العظمى هي $f(1)=\mathbf{e}$.
+        \item $f''(x)=-e^x+(1-x)e^x=-xe^x$؛ تنعدم وتغيّر إشارتها عند $0$، فنقطة الانعطاف هي $\mathbf{I(0\,;2)}$.
+    \end{itemize}
+
+    \item \textbf{الحلّ الوحيد $g(x)=3e^{3x}-2$:}
+    المعادلة هي $y'=3y+6$ ($a=3$، $-\frac{b}{a}=-2$)، فالحلّ العامّ $g(x)=Ce^{3x}-2$. الشرط $g(0)=1$ يعطي $C-2=1 \implies C=3$.
+
+    \item \textbf{نموذج التّزايد:}
+    \begin{itemize}
+        \item حلّ $N'=0.5N$ مع $N(0)=4$ هو $\mathbf{N(t)=4e^{0.5t}}$.
+        \item $N(2)=\mathbf{4e}\approx 10.88$ ألفاً، و$N(4)=4e^2\approx 29.56$ ألفاً.
+        \item $N$ مستمرّة ومتزايدة تماماً على $[2\,;4]$ ($N'(t)=2e^{0.5t}>0$)، ومع $N(2)<20<N(4)$ توجد بم.ق.م لحظة وحيدة $\mathbf{t_0\in]2\,;4[}$ يبلغ فيها العدد $20$ ألفاً.
+    \end{itemize}
+\end{enumerate}
+\end{tcolorbox}
+
+\end{multicols}
+
+\end{document}

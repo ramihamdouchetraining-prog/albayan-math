@@ -1,0 +1,140 @@
+% مكتبة البيان للمواضيع — كتيّب — صرّف بـ XeLaTeX
+\documentclass[livret]{bayan-exam}
+\theme[F4B400]{0B2545}
+
+\etablissement{ثانوية ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{السنة الثالثة ثانوي — كل الشعب العلمية}
+\axe{كتيّب منهجي: من مجموعة التعريف إلى الرسم، بمثال محلول كامل}
+\titre{منهجية دراسة دالة}
+
+\newcommand\minifig[1]{\begin{tikzpicture}[scale=0.42]
+  \draw[bx axes] (-2.2,0)--(2.4,0); \draw[bx axes] (0,-1.8)--(0,2.4); #1\end{tikzpicture}}
+
+\begin{document}
+\couverture[{\begin{scope}[scale=0.55]
+  \draw[bx axes] (-5,0)--(5.5,0); \draw[bx axes] (0,-4.5)--(0,5.5);
+  \draw[dashed,bxaccent,thick] (1,-4.5)--(1,5.5); \draw[bxaccent,thick] (-4.5,-4.5)--(5.5,5.5);
+  \draw[bx curve,domain=-4.5:0.78,samples=80] plot (\x,{\x+1/(\x-1)});
+  \draw[bx curve,domain=1.22:5,samples=80] plot (\x,{\x+1/(\x-1)});
+\end{scope}}]
+
+\sommaire
+
+\partie{مجموعة التعريف}
+\begin{center}\renewcommand\arraystretch{1.45}
+\begin{tabular}{|c|l|}\hline
+\rowcolor{bxmain!12}العبارة & الشرط\\\hline
+$\dfrac{u(x)}{v(x)}$ & $v(x)\neq0$\\\hline
+$\sqrt{u(x)}$ & $u(x)\geqslant0$\\\hline
+$\ln u(x)$ & $u(x)>0$\\\hline
+$\e^{u(x)}$ ، كثير حدود & لا شرط\\\hline
+\end{tabular}
+\end{center}
+\begin{remarque}
+إذا كانت $D_f$ متناظرة بالنسبة إلى $0$، نبحث هل $f$ زوجية ($f(-x)=f(x)$) أو فردية ($f(-x)=-f(x)$): يكفي حينها دراستها على نصف المجال.
+\end{remarque}
+
+\partie{النهايات وحالات عدم التعيين}
+\begin{center}\renewcommand\arraystretch{1.4}
+\begin{tabular}{|c|l|}\hline
+\rowcolor{bxmain!12}الحالة & تقنيات رفعها\\\hline
+$\infty-\infty$ & إخراج الحد الأعلى درجة عاملاً، أو الضرب في المرافق\\\hline
+$\dfrac\infty\infty$ & القسمة على أعلى قوة، أو نهايات شهيرة ($\frac{\e^x}x$ ، $\frac{\ln x}x$)\\\hline
+$\dfrac00$ & التحليل والاختزال، المرافق، أو العدد المشتق\\\hline
+$0\times\infty$ & إعادة الكتابة كحاصل قسمة، أو $x\ln x$ ، $x\e^x$\\\hline
+\end{tabular}
+\end{center}
+\begin{methode}[النهاية بالعدد المشتق]
+$\lim\limits_{x\to a}\dfrac{f(x)-f(a)}{x-a}=f'(a)$. مثلاً: $\lim\limits_{x\to0}\dfrac{\sin x}{x}=\sin'(0)=\cos0=1$.
+\end{methode}
+
+\partie{المستقيمات المقاربة}
+\begin{center}\renewcommand\arraystretch{1.5}
+\begin{tabular}{|c|c|c|}\hline
+\rowcolor{bxmain!12}عمودي $x=a$ & أفقي $y=b$ & مائل $y=ax+b$\\\hline
+$\lim\limits_{x\to a}f(x)=\pm\infty$ & $\lim\limits_{x\to\pm\infty}f(x)=b$ & $\lim\limits_{x\to\pm\infty}\left[f(x)-(ax+b)\right]=0$\\\hline
+\LR{\minifig{\draw[dashed,bxaccent] (1,-1.8)--(1,2.4);\draw[bx curve,domain=1.25:2.3] plot (\x,{0.5/(\x-1)});}} &
+\LR{\minifig{\draw[dashed,bxaccent] (-2.2,1)--(2.4,1);\draw[bx curve,domain=-2:2.3] plot (\x,{1-0.8*exp(-\x*\x)});}} &
+\LR{\minifig{\draw[dashed,bxaccent] (-1.8,-1.8)--(2.4,2.4);\draw[bx curve,domain=0.2:2.3] plot (\x,{\x+0.4/\x});}}\\\hline
+\end{tabular}
+\end{center}
+\begin{methode}[الوضع النسبي]
+ندرس إشارة $d(x)=f(x)-(ax+b)$: إذا كانت $d(x)>0$ فالمنحنى فوق المقارب، وإذا كانت $d(x)<0$ فهو تحته، وتقاطعهما عند $d(x)=0$.
+\end{methode}
+
+\partie{الاشتقاق واتجاه التغيّر}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item نحسب $f'(x)$ ونكتبها على شكل يسهّل دراسة الإشارة (جداء، حاصل قسمة).
+  \item إذا تعذّرت دراسة الإشارة مباشرة نلجأ إلى \textbf{دالة مساعدة} $g$ ندرس تغيّراتها لنستنتج إشارتها.
+  \item نلخّص في جدول التغيّرات: الإشارة، الأسهم، القيم الحدية والنهايات.
+\end{enumerate}
+
+\partie{الاستمرارية ومبرهنة القيم المتوسطة}
+\cotecote{0.6}{%
+\begin{theoreme}[القيم المتوسطة]
+إذا كانت $f$ مستمرة ورتيبة تماماً على $[a;b]$ و $f(a)\times f(b)<0$، فإن المعادلة $f(x)=0$ تقبل حلاً \textbf{وحيداً} $\alpha$ في $]a;b[$.
+\end{theoreme}
+\begin{methode}[حصر $\alpha$]
+بالتنصيف أو بجدول قيم بخطوة $0{,}1$ ثم $0{,}01$ (الحاسبة).
+\end{methode}}{%
+\begin{LTR}\begin{tikzpicture}[scale=0.9]
+  \draw[bx axes] (-0.3,0)--(4,0); \draw[bx axes] (0,-1.4)--(0,2);
+  \draw[bx curve,domain=0.5:3.5] plot (\x,{0.25*(\x-2)^3+0.3*(\x-2)+0.3});
+  \draw[dashed] (0.5,0)--(0.5,-1.01) (3.5,0)--(3.5,1.59);
+  \node[below,font=\tiny] at (0.5,0){$a$}; \node[above,font=\tiny] at (3.5,0){$b$};
+  \fill[bxaccent] (1.24,0) circle (2pt) node[above left,font=\tiny]{$\alpha$};
+\end{tikzpicture}\end{LTR}}
+
+\partie{المماسات ونقط الانعطاف}
+\begin{propriete}[المماس]
+$(T_a):\ y=f'(a)(x-a)+f(a)$. يكون أفقياً إذا كان $f'(a)=0$.
+\end{propriete}
+\begin{propriete}[نقطة الانعطاف]
+إذا انعدمت $f''$ عند $a$ مغيّرة إشارتها، فإن $A(a;f(a))$ نقطة انعطاف: المنحنى يقطع مماسه فيها.
+\end{propriete}
+
+\partie{عناصر التناظر}
+\begin{center}\renewcommand\arraystretch{1.6}
+\begin{tabular}{|c|c|}\hline
+\rowcolor{bxmain!12}مركز تناظر $\Omega(a;b)$ & محور تناظر $x=a$\\\hline
+$f(2a-x)+f(x)=2b$ & $f(2a-x)=f(x)$\\\hline
+\end{tabular}
+\end{center}
+
+\partie{مثال محلول: $f(x)=x+\dfrac{1}{x-1}$}
+\begin{exemple}[الدراسة الكاملة]
+\textbf{التعريف:} $D_f=\R\setminus\{1\}$.\par
+\textbf{النهايات:} $\lim\limits_{\pm\infty}f=\pm\infty$ ؛ $\lim\limits_{1^-}f=-\infty$ و $\lim\limits_{1^+}f=+\infty$: المستقيم $x=1$ مقارب عمودي.\par
+\textbf{المقارب المائل:} $f(x)-x=\dfrac1{x-1}\to0$: المستقيم $y=x$ مقارب مائل؛ $(C_f)$ فوقه لـ $x>1$ وتحته لـ $x<1$.\par
+\textbf{المشتقة:} $f'(x)=1-\dfrac{1}{(x-1)^2}=\dfrac{x(x-2)}{(x-1)^2}$.
+\begin{figltr}
+\begin{tikzpicture}[scale=0.72]
+  \tkzTabInit[lgt=1.4,espcl=1.9]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.5}{$-\infty$,$0$,$1$,$2$,$+\infty$}
+  \tkzTabLine{,+,z,-,d,-,z,+,}
+  \tkzTabVar{-/$-\infty$,+/$-1$,-D+/$-\infty$/$+\infty$,-/$3$,+/$+\infty$}
+\end{tikzpicture}
+\end{figltr}
+\textbf{التناظر:} $f(2-x)+f(x)=(2-x)+\dfrac1{1-x}+x+\dfrac1{x-1}=2$: النقطة $\Omega(1;1)$ مركز تناظر.
+\end{exemple}
+\begin{figltr}
+\begin{tikzpicture}[scale=0.45]
+  \bxrepere{-4}{6}{-4}{6}
+  \draw[dashed,bxaccent,thick] (1,-4)--(1,6); \draw[bxaccent,thick] (-4,-4)--(6,6);
+  \draw[bx curve,domain=-4:0.78,samples=80] plot (\x,{\x+1/(\x-1)});
+  \draw[bx curve,domain=1.22:6,samples=80] plot (\x,{\x+1/(\x-1)});
+  \fill (0,-1) circle (4pt) (2,3) circle (4pt) (1,1) circle (4pt) node[right,font=\tiny]{$\Omega$};
+\end{tikzpicture}
+\end{figltr}
+
+\partie{أخطاء شائعة}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item نسيان شروط مجموعة التعريف قبل حل معادلة فيها $\ln$ أو جذر.
+  \item استنتاج «حل وحيد» دون ذكر الرتابة التامة في مبرهنة القيم المتوسطة.
+  \item الخلط بين «$f'(a)=0$» و«نقطة انعطاف»: الانعطاف يخص $f''$.
+  \item رسم المنحنى يقطع مقارباً عمودياً، أو يبتعد عن مقاربه المائل عند اللانهاية.
+\end{itemize}
+
+\finsujet
+\end{document}

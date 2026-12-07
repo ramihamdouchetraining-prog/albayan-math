@@ -1,0 +1,542 @@
+% مكتبة البيان للمواضيع — سلسلة تمارين — صرّف بـ XeLaTeX
+\documentclass[serie,colonnes]{bayan-exam}
+\theme[C8892B]{14365D}
+
+\etablissement{متوسطة ....................................}
+\enseignant{.............................}
+\anneescolaire{2026/2025}
+\niveau{السنة الرابعة متوسط}
+\axe{الإحصاء}
+\titre{السلسلة 12: الإحصاء}
+
+\begin{document}
+\entete
+
+\souspartie{أولاً: التمارين}
+
+\begin{exercice}[][التكرارات والمجمّع الصاعد ومؤشرات سلسلة]
+إليك السلسلة الإحصائية التالية:
+\[
+1 \;\text{؛}\; 2 \;\text{؛}\; 3 \;\text{؛}\; 2 \;\text{؛}\; 4 \;\text{؛}\; 2 \;\text{؛}\; 7 \;\text{؛}\; 8 \;\text{؛}\; 9 \;\text{؛}\; 6 \;\text{؛}\; 6 \;\text{؛}\; 5 \;\text{؛}\; 10 \;\text{؛}\; 2
+\]
+\begin{questions}
+\item ما هو تكرار القيم الأكبر تماماً من القيمة $6$؟
+\item ما هو تكرار القيم الأصغر من $5$ أو تساويها؟
+\item أعطِ الجدول الممثّل للتكرارات والتكرارات المجمّعة الصاعدة والتواترات النسبية المجمّعة الصاعدة.
+\item احسب مدى، وسيط ومتوسط هذه السلسلة.
+\item عيّن منوال هذه السلسلة (القيمة التي توافق أكبر تكرار).
+\end{questions}
+\begin{solution}
+\khatwa{1 و 2. التكرارات المطلوبة}
+التكرار الكلي هو $N = 14$.
+\begin{itemize}
+\item القيم الأكبر تماماً من $6$ هي $7,8,9,10$، ومجموع تكراراتها: $1+1+1+1 = 4$.
+\item القيم الأصغر من أو تساوي $5$ هي $1,2,3,4,5$، ومجموع تكراراتها: $1+4+1+1+1 = 8$.
+\end{itemize}
+\khatwa{3. الجدول الإحصائي}
+\begin{center}
+\renewcommand{\arraystretch}{1.1}\tiny
+\begin{bxfit}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\rowcolor{ramiNavy} \hd{القيمة} & \hd{1} & \hd{2} & \hd{3} & \hd{4} & \hd{5} & \hd{6} & \hd{7} & \hd{8} & \hd{9} & \hd{10} \\ \hline
+التكرار & $1$ & $4$ & $1$ & $1$ & $1$ & $2$ & $1$ & $1$ & $1$ & $1$ \\ \hline
+\rowcolor{ramiTeal!8} الصاعد & $1$ & $5$ & $6$ & $7$ & $8$ & $10$ & $11$ & $12$ & $13$ & $14$ \\ \hline
+التواتر & $\frac{1}{14}$ & $\frac{5}{14}$ & $\frac{6}{14}$ & $0{,}5$ & $\frac{8}{14}$ & $\frac{10}{14}$ & $\frac{11}{14}$ & $\frac{12}{14}$ & $\frac{13}{14}$ & $1$ \\ \hline
+\end{tabular}
+\end{bxfit}
+\end{center}
+\khatwa{4 و 5. المدى، الوسيط، المتوسط والمنوال}
+\begin{itemize}
+\item \textbf{المدى:} $e = 10 - 1 = 9$.
+\item \textbf{الوسيط:} بما أنّ $N=14$ زوجي، فالوسيط هو معدل القيمتين اللتين رتبتاهما $7$ و $8$، وهما $4$ و $5$؛ إذن $\mathrm{Med} = \dfrac{4+5}{2} = 4{,}5$.
+\item \textbf{المتوسط:} مجموع القيم يساوي $67$، إذن $\bar{X} = \dfrac{67}{14} \approx 4{,}79$.
+\item \textbf{المنوال:} القيمة ذات أكبر تكرار ($4$) هي $2$.
+\end{itemize}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][مقارنة المتوسط بالوسيط]
+إليك السلسلة الإحصائية التالية:
+\[
+1 \;\text{؛}\; 3 \;\text{؛}\; 4 \;\text{؛}\; 5 \;\text{؛}\; 7 \;\text{؛}\; 8 \;\text{؛}\; 9 \;\text{؛}\; 10 \;\text{؛}\; 11 \;\text{؛}\; 12 \;\text{؛}\; 13
+\]
+\begin{questions}
+\item احسب متوسط هذه السلسلة.
+\item أوجد الوسيط لهذه السلسلة.
+\item قارن بين المتوسط لهذه السلسلة ووسيطها، ماذا تستنتج؟
+\end{questions}
+\begin{solution}
+\khatwa{1. حساب المتوسط}
+عدد القيم $N = 11$ ومجموعها $1+3+4+5+7+8+9+10+11+12+13 = 83$؛ إذن:
+\[
+\bar{X} = \dfrac{83}{11} \approx 7{,}55
+\]
+\khatwa{2. إيجاد الوسيط}
+السلسلة مرتّبة تصاعدياً وعدد قيمها $11$ فردي، إذن رتبة الوسيط هي $\dfrac{11+1}{2} = 6$؛ القيمة السادسة هي $\mathrm{Med} = 8$.
+\khatwa{3. المقارنة والاستنتاج}
+نلاحظ أنّ $\bar{X} \approx 7{,}55 < \mathrm{Med} = 8$. نستنتج أنّ المتوسط والوسيط لا يتطابقان دوماً (إذ يتأثّر المتوسط بالقيم الصغرى المتباعدة في السلسلة بينما يعتمد الوسيط على الترتيب الوسطي فقط).
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تعيين مجهولين من المتوسط والمدى]
+السلسلة الإحصائية الموالية مرتّبة ترتيباً تصاعدياً:
+\[
+X \;\text{؛}\; 4 \;\text{؛}\; 5 \;\text{؛}\; 6 \;\text{؛}\; 6 \;\text{؛}\; 8 \;\text{؛}\; 8 \;\text{؛}\; Y
+\]
+إذا علمت أنّ متوسط هذه السلسلة هو $6$ ومداها هو $5$:
+\begin{itemize}
+\item احسب العددين $X$ و $Y$.
+\end{itemize}
+\begin{solution}
+\khatwa{1. ترجمة المعطيات إلى معادلتين}
+السلسلة مرتّبة وتضمّ $8$ قيم، إذن أصغر قيمة هي $X$ وأكبرها $Y$:
+\begin{itemize}
+\item من المدى: $Y - X = 5 \quad \dots (1)$.
+\item من المتوسط: $\dfrac{X+4+5+6+6+8+8+Y}{8} = 6$؛ أي $X+Y+37 = 48$ ومنه $X+Y = 11 \quad \dots (2)$.
+\end{itemize}
+\khatwa{2. حلّ الجملة}
+بجمع $(1)$ و $(2)$: $2Y = 16 \implies Y = 8$، وبالتعويض في $(2)$: $X = 11 - 8 = 3$ (نلاحظ أنّ $3\le 4$ و $8\le 8$ فالترتيب محفوظ).
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][هل الوسيط من قيم السلسلة؟]
+إليك السلسلة الإحصائية التالية: $1 \;\text{؛}\; 3 \;\text{؛}\; 8 \;\text{؛}\; 6 \;\text{؛}\; 4 \;\text{؛}\; 2 \;\text{؛}\; 7 \;\text{؛}\; 5$.
+\begin{questions}
+\item رتّبها.
+\item أوجد وسيطها.
+\item هل الوسيط هو إحدى قيم السلسلة؟
+\item هل الوسيط هو دائماً قيمة من قيم السلسلة الإحصائية؟
+\end{questions}
+\begin{solution}
+\khatwa{1 و 2. الترتيب والوسيط}
+الترتيب التصاعدي: $1 \;\text{؛}\; 2 \;\text{؛}\; 3 \;\text{؛}\; 4 \;\text{؛}\; 5 \;\text{؛}\; 6 \;\text{؛}\; 7 \;\text{؛}\; 8$.\\
+عدد القيم $N=8$ زوجي؛ القيمتان الوسطيتان (الرتبتان $4$ و $5$) هما $4$ و $5$، إذن $\mathrm{Med} = \dfrac{4+5}{2} = 4{,}5$.
+\khatwa{3 و 4. الإجابة والتعميم}
+\begin{itemize}
+\item \textbf{لا}، الوسيط $4{,}5$ ليس من قيم السلسلة.
+\item \textbf{لا}، لا يكون الوسيط دائماً من قيم السلسلة (يحدث ذلك مضموناً عندما يكون $N$ فردياً، أمّا عند $N$ زوجي فقد يكون معدّل قيمتين مختلفتين غير موجود في السلسلة).
+\end{itemize}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تغيّر المعدّل والوسيط عند حذف علامات]
+معدّل سلسلة علامات قسم في اختبار هو $11{,}5$، ووسيطها $11$.
+\begin{questions}
+\item حُذفت أصغر علامة وهي $4$ التي تحصل عليها تلميذ واحد وأكبر علامة وهي $19$ التي تحصل عليها كذلك تلميذ واحد.
+  \begin{itemize}
+  \item ما هو معدّل العلامات ووسيطها بعد هذا الحذف؟
+  \end{itemize}
+\item حُذفت فقط أكبر علامة وهي $19$ التي تحصل عليها تلميذ واحد وأصبح معدّل العلامات $11{,}25$.
+  \begin{itemize}
+  \item ما هو عدد تلاميذ هذا القسم؟
+  \end{itemize}
+\end{questions}
+\begin{solution}
+نرمز لعدد تلاميذ القسم بالرمز $N$؛ مجموع العلامات قبل الحذف هو $S = 11{,}5\,N$.
+\khatwa{1. المعدّل والوسيط بعد حذف $4$ و $19$}
+\begin{itemize}
+\item مجموع العلامتين المحذوفتين هو $4 + 19 = 23$، ومتوسطهما $\dfrac{23}{2} = 11{,}5$ (مساوٍ تماماً للمعدّل الأصلي!). إذن المعدّل الجديد:
+  \[
+  \bar{X}' = \dfrac{11{,}5\,N - 23}{N - 2} = \dfrac{11{,}5(N-2)}{N-2} = 11{,}5
+  \]
+\item لأنّنا حذفنا قيمة واحدة من اليسار (أصغر قيمة) وقيمة واحدة من اليمين (أكبر قيمة)، يبقى الترتيب الوسطي نفسه، فيبقى الوسيط $11$.
+\end{itemize}
+\khatwa{2. حساب عدد التلاميذ $N$}
+عند حذف العلامة $19$ وحدها يصبح المجموع $11{,}5\,N - 19$ وعدد التلاميذ $N-1$:
+\begin{align*}
+\dfrac{11{,}5\,N - 19}{N - 1} &= 11{,}25\\
+11{,}5\,N - 19 &= 11{,}25\,N - 11{,}25
+\end{align*}
+ومنه $0{,}25\,N = 7{,}75 \implies N = \dfrac{7{,}75}{0{,}25} = 31\text{ تلميذاً}$.
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تنظيم $50$ قيمة في فئات متساوية المدى]
+تمثّل القائمة التالية الاستهلاك السنوي للكهرباء ($\mathrm{MW}$) بمجمّع سكني يضمّ $50$ عائلة:
+\begin{center}
+\renewcommand{\arraystretch}{1.15}\scriptsize
+\begin{bxfit}
+\begin{tabular}{|*{10}{c|}}
+\hline
+\cellcolor{ramiGreen!28}1,8 & \cellcolor{ramiGray!20}2 & \cellcolor{ramiPurple!20}1,3 & \cellcolor{ramiGray!20}2,4 & \cellcolor{ramiGold!25}0,5 & \cellcolor{ramiGreen!28}0,9 & \cellcolor{ramiRed!22}1,4 & \cellcolor{ramiGold!25}0,6 & \cellcolor{ramiGold!25}0,7 & \cellcolor{ramiGray!20}1 \\ \hline
+\cellcolor{ramiGold!25}0,5 & \cellcolor{ramiRed!22}1,2 & \cellcolor{ramiRed!22}1,1 & \cellcolor{ramiGold!25}0,8 & \cellcolor{ramiOrange!25}1,7 & \cellcolor{ramiGray!20}2,4 & \cellcolor{ramiGray!20}1 & \cellcolor{ramiRed!22}2,2 & \cellcolor{ramiGreen!28}1,8 & \cellcolor{ramiGold!25}0,5 \\ \hline
+\cellcolor{ramiGreen!28}1,3 & \cellcolor{ramiGray!20}2,4 & \cellcolor{ramiRed!22}1,4 & \cellcolor{ramiGreen!28}1,8 & \cellcolor{ramiGold!25}0,5 & \cellcolor{ramiGray!20}2 & \cellcolor{ramiPurple!20}1,3 & \cellcolor{ramiOrange!25}1,7 & \cellcolor{ramiRed!22}1,1 & \cellcolor{ramiPurple!20}1,3 \\ \hline
+\cellcolor{ramiGreen!28}0,9 & \cellcolor{ramiRed!22}2,2 & \cellcolor{ramiOrange!25}1,7 & \cellcolor{ramiGold!25}0,6 & \cellcolor{ramiRed!22}1,1 & \cellcolor{ramiGreen!28}0,9 & \cellcolor{ramiRed!22}1,4 & \cellcolor{ramiRed!22}1,2 & \cellcolor{ramiGold!25}0,5 & \cellcolor{ramiGreen!28}1,8 \\ \hline
+\cellcolor{ramiGold!25}0,6 & \cellcolor{ramiGold!25}0,8 & \cellcolor{ramiGold!25}0,5 & \cellcolor{ramiRed!22}1,2 & \cellcolor{ramiGreen!28}1,8 & \cellcolor{ramiGray!20}2 & \cellcolor{ramiOrange!25}1,7 & \cellcolor{ramiGold!25}0,7 & \cellcolor{ramiGreen!28}0,9 & \cellcolor{ramiGray!20}2,4 \\ \hline
+\end{tabular}
+\end{bxfit}
+\end{center}
+\begin{questions}
+\item اجمع هذه المعطيات في فئات متساوية المدى الذي يساوي $0{,}5$ وعيّن تكرارات هذه الفئات في جدول.
+\item احسب المتوسط لهذه السلسلة الإحصائية.
+\item عيّن الفئة الوسيطية لهذه السلسلة الإحصائية.
+\end{questions}
+\begin{solution}
+\khatwa{1. الجدول التكراري بالفئات (مداها $0{,}5$)}
+أصغر قيمة هي $0{,}5$ وأكبرها $2{,}4$، فنقسّم إلى $4$ فئات مداها $0{,}5$:
+\begin{center}
+\renewcommand{\arraystretch}{1.1}\scriptsize
+\begin{bxfit}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\rowcolor{ramiNavy} \hd{\RL{الاستهلاك ($\mathrm{MW}$)}} & \hd{$[0{,}5\,;\,1[$} & \hd{$[1\,;\,1{,}5[$} & \hd{$[1{,}5\,;\,2[$} & \hd{$[2\,;\,2{,}5[$} & \hd{م} \\ \hline
+التكرار & $17$ & $15$ & $9$ & $9$ & $50$ \\ \hline
+\rowcolor{ramiTeal!8} المجمّع الصاعد & $17$ & $32$ & $41$ & $50$ & — \\ \hline
+مركز الفئة & $0{,}75$ & $1{,}25$ & $1{,}75$ & $2{,}25$ & — \\ \hline
+\end{tabular}
+\end{bxfit}
+\end{center}
+\khatwa{2. المتوسط الحسابي}
+\begin{align*}
+\bar{X} &= \dfrac{17\times 0{,}75 + 15\times 1{,}25 + 9\times 1{,}75 + 9\times 2{,}25}{50}\\
+        &= \dfrac{67{,}5}{50} = 1{,}35\,\mathrm{MW}
+\end{align*}
+\khatwa{3. الفئة الوسيطية}
+التكرار الكلي $N=50$ زوجي؛ الرتبتان الوسطيتان هما $25$ و $26$. من سطر التكرار المجمّع الصاعد ($17$ ثمّ $32$) تقع الرتبتان في الفئة $[1\,;\,1{,}5[$.
+\end{solution}
+\end{exercice}
+
+\souspartie{ثانياً: الوضعيات الإدماجية}
+
+\begin{exercice}[][فصائل الدم ومخطط نصف دائري]
+يبيّن الجدول التالي فصائل دم تلاميذ في قسم السنة الرابعة متوسط:
+\begin{center}
+\renewcommand{\arraystretch}{1.1}\scriptsize
+\begin{bxfit}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\rowcolor{ramiNavy} \hd{فصيلة الدم} & \hd{\textenglish{A}} & \hd{\textenglish{B}} & \hd{\textenglish{AB}} & \hd{\textenglish{O}} & \hd{المجموع} \\ \hline
+التكرار & $12$ & $5$ & $9$ & $4$ & \\ \hline
+التكرار النسبي & & & & & \\ \hline
+\RL{النسبة المئوية ($\%$)} & & & & & \\ \hline
+الزاوية (نصف دائري) & & & & & \\ \hline
+\end{tabular}
+\end{bxfit}
+\end{center}
+\begin{questions}
+\item انقل ثمّ أتمم هذا الجدول.
+\item مثّل معطيات الجدول بمخطط نصف دائري.
+\end{questions}
+\begin{solution}
+\khatwa{1. إتمام الجدول}
+المجموع $N = 12+5+9+4 = 30$. نقسم كلّ تكرار على $30$ للتواتر، ونضرب في $100$ للنسبة، ونضرب التواتر في $180^\circ$ لزاوية نصف الدائرة:
+\begin{center}
+\renewcommand{\arraystretch}{1.12}\scriptsize
+\begin{bxfit}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\rowcolor{ramiNavy} \hd{الفصيلة} & \hd{\textenglish{A}} & \hd{\textenglish{B}} & \hd{\textenglish{AB}} & \hd{\textenglish{O}} & \hd{المجموع} \\ \hline
+التكرار & $12$ & $5$ & $9$ & $4$ & $30$ \\ \hline
+التواتر & $0{,}4$ & $\frac{1}{6}$ & $0{,}3$ & $\frac{2}{15}$ & $1$ \\ \hline
+النسبة ($\%$) & $40\%$ & $16{,}67\%$ & $30\%$ & $13{,}33\%$ & $100\%$ \\ \hline
+\rowcolor{ramiTeal!10} الزاوية ($180^\circ$) & $72^\circ$ & $30^\circ$ & $54^\circ$ & $24^\circ$ & $180^\circ$ \\ \hline
+\end{tabular}
+\end{bxfit}
+\end{center}
+\khatwa{2. التمثيل بمخطط نصف دائري}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.80]
+  \fill[ramiBlue!75,draw=white,thick] (0,0)--(180:2.0) arc (180:108:2.0)--cycle;
+  \fill[ramiOrange!80,draw=white,thick] (0,0)--(108:2.0) arc (108:78:2.0)--cycle;
+  \fill[ramiTeal!75,draw=white,thick] (0,0)--(78:2.0) arc (78:24:2.0)--cycle;
+  \fill[ramiRed!75,draw=white,thick] (0,0)--(24:2.0) arc (24:0:2.0)--cycle;
+  \draw[ramiNavy,thick] (180:2.0) arc (180:0:2.0) -- cycle;
+  \node[white,font=\scriptsize\bfseries] at (144:1.25) {\textenglish{A ($72^\circ$)}};
+  \node[white,font=\tiny\bfseries,align=center,inner sep=0pt] at (93:1.48) {\textenglish{B}\\[-2pt]\textenglish{$30^\circ$}};
+  \node[white,font=\scriptsize\bfseries] at (51:1.25) {\textenglish{AB ($54^\circ$)}};
+  \draw[ramiRed!80!black,line width=0.6pt] (12:2.02)--(12:2.22);
+  \node[ramiRed!80!black,font=\scriptsize\bfseries,anchor=west,inner sep=1.5pt] at (12:2.22) {\textenglish{O ($24^\circ$)}};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][قامات التلاميذ ومدرّج تكراري]
+سجّل الطبيب المدرسي في الجدول الآتي قامات تلاميذ قسم السنة الرابعة متوسط في فئات متساوية المدى:
+\begin{center}
+\renewcommand{\arraystretch}{1.1}\scriptsize
+\begin{bxfit}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\rowcolor{ramiNavy} \hd{\RL{طول القامة $T$ ($\mathrm{cm}$)}} & \hd{$160\le T<165$} & \hd{$165\le T<170$} & \hd{$170\le T<175$} \\ \hline
+عدد التلاميذ & $15$ & $10$ & $7$ \\ \hline
+\end{tabular}
+\end{bxfit}
+\end{center}
+\begin{questions}
+\item احسب معدّل أطوال القامات لهذا القسم.
+\item ما هو عدد التلاميذ الذين تقلّ قاماتهم عن: $165\,\mathrm{cm}$؟ $175\,\mathrm{cm}$؟
+\item ما هو عدد التلاميذ الذين تفوق قاماتهم عن: $160\,\mathrm{cm}$؟ $170\,\mathrm{cm}$؟
+\item عيّن الفئة الوسيطية لهذه السلسلة الإحصائية.
+\item عيّن الفئة المنوالية لهذه السلسلة الإحصائية (الفئة التي توافق أكبر تكرار).
+\item مثّل معطيات الجدول بمدرّج تكراري.
+\end{questions}
+\begin{solution}
+\khatwa{1. معدّل أطوال القامات}
+التكرار الكلي $N = 15+10+7 = 32$؛ ومراكز الفئات هي $162{,}5$، $167{,}5$، $172{,}5$:
+\begin{align*}
+\bar{T} &= \dfrac{15\times 162{,}5 + 10\times 167{,}5 + 7\times 172{,}5}{32}\\
+        &= \dfrac{5320}{32} = 166{,}25\,\mathrm{cm}
+\end{align*}
+\khatwa{2 و 3. قراءة التكرارات}
+\begin{itemize}
+\item تقلّ قاماتهم عن $165\,\mathrm{cm}$: $15$ تلميذاً؛ وعن $175\,\mathrm{cm}$: $32$ تلميذاً (الكلّ).
+\item تفوق قاماتهم $160\,\mathrm{cm}$: $32$ تلميذاً؛ وتفوق $170\,\mathrm{cm}$: $7$ تلاميذ.
+\end{itemize}
+\khatwa{4 و 5. الفئتان الوسيطية والمنوالية}
+\begin{itemize}
+\item التكرارات المجمّعة الصاعدة: $15$، $25$، $32$. الرتبتان $16$ و $17$ تقعان في الفئة الوسيطية $165\le T<170$.
+\item أكبر تكرار هو $15$، إذن الفئة المنوالية هي $160\le T<165$.
+\end{itemize}
+\khatwa{6. المدرّج التكراري}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.80]
+  \draw[->,ramiNavy,thick] (0,0)--(4.2,0) node[right,font=\tiny\bfseries]{$T\,(\mathrm{cm})$};
+  \draw[->,ramiNavy,thick] (0,0)--(0,2.1) node[above,font=\tiny\bfseries]{\RL{التكرار}};
+  \fill[ramiTeal!70,draw=ramiNavy] (0.5,0) rectangle (1.5,1.5) node[midway,white,font=\tiny\bfseries]{15};
+  \fill[ramiTeal!70,draw=ramiNavy] (1.5,0) rectangle (2.5,1.0) node[midway,white,font=\tiny\bfseries]{10};
+  \fill[ramiTeal!70,draw=ramiNavy] (2.5,0) rectangle (3.5,0.7) node[midway,white,font=\tiny\bfseries]{7};
+  \foreach \xx/\lbl in {0.5/160,1.5/165,2.5/170,3.5/175} \node[below,font=\tiny] at (\xx,0) {\lbl};
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][أهداف فريق كرة السلة (مخطط أعمدة)]
+يمثّل مخطط الأعمدة التالي عدد الأهداف المسجّلة لفريق كرة السلّة:
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.4cm,height=3.6cm,
+  ybar,bar width=8pt,ymin=0,ymax=46,
+  ylabel={\tiny\RL{عدد الأهداف}},
+  symbolic x coords={M1,M2,M3,M4},
+  xticklabels={\RL{المقابلة 1},\RL{المقابلة 2},\RL{المقابلة 3},\RL{المقابلة 4}},
+  xtick=data,xticklabel style={font=\tiny},
+  ytick={0,10,20,30,40},yticklabel style={font=\tiny},
+  ymajorgrids=true,grid style={gray!25,very thin},
+  nodes near coords,every node near coord/.append style={font=\tiny\bfseries,ramiNavy}
+]
+  \addplot[fill=ramiTeal!75,draw=ramiNavy] coordinates {(M1,10) (M2,30) (M3,20) (M4,40)};
+\end{axis}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{questions}
+\item نظّم معطيات المخطط في جدول.
+\item ما هو معدّل الأهداف المسجّلة؟
+\item ما هي النسبة المئوية لعدد الأهداف المسجّلة في المقابلة الثالثة؟
+\end{questions}
+\begin{solution}
+\khatwa{1. تنظيم المعطيات في جدول}
+\begin{center}
+\renewcommand{\arraystretch}{1.1}\scriptsize
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\rowcolor{ramiNavy} \hd{المقابلة} & \hd{1} & \hd{2} & \hd{3} & \hd{4} & \hd{المجموع} \\ \hline
+عدد الأهداف & $10$ & $30$ & $20$ & $40$ & $100$ \\ \hline
+\end{tabular}
+\end{center}
+\khatwa{2 و 3. المعدّل والنسبة المئوية}
+\begin{itemize}
+\item \textbf{معدّل الأهداف في المقابلة:} $\dfrac{10+30+20+40}{4} = \dfrac{100}{4} = 25\text{ هدفاً}$.
+\item \textbf{نسبة المقابلة الثالثة:} $\dfrac{20}{100} \times 100\% = 20\%$.
+\end{itemize}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][تنظيم علامات قسم السنة الرابعة متوسط]
+إليك علامات أحد اختبارات مادة الرياضيات لقسم السنة الرابعة متوسط:
+\begin{center}
+\renewcommand{\arraystretch}{1.1}\scriptsize
+\begin{bxfit}
+\begin{tabular}{|*{8}{c|}}
+\hline
+18 & 16 & 14 & 12 & 10 & 5 & 7 & 12 \\ \hline
+12 & 10 & 5 & 14 & 16 & 14 & 12 & 10 \\ \hline
+18 & 12 & 14 & 16 & 12 & 5 & 12 & 5 \\ \hline
+\end{tabular}
+\end{bxfit}
+\end{center}
+\begin{questions}
+\item نظّم هذه المعطيات في جدول.
+\item ما هو عدد تلاميذ هذا القسم؟
+\item احسب معدّل القسم.
+\item ما هي نسبة التلاميذ الذين نقاطهم تساوي أو تقلّ عن: $10$، $14$؟
+\item ما هي نسبة التلاميذ الذين نقاطهم تساوي أو تفوق عن: $7$، $12$؟
+\item أوجد النقطة الوسيطية لنقاط القسم.
+\item احسب مدى نقاط القسم.
+\item مثّل معطيات الجدول بمخطط مستطيلات.
+\end{questions}
+\begin{solution}
+\khatwa{1 و 2. الجدول التكراري وعدد التلاميذ}
+عدد التلاميذ $N = 3 \times 8 = 24\text{ تلميذاً}$:
+\begin{center}
+\renewcommand{\arraystretch}{1.1}\scriptsize
+\begin{bxfit}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline
+\rowcolor{ramiNavy} \hd{العلامة} & \hd{5} & \hd{7} & \hd{10} & \hd{12} & \hd{14} & \hd{16} & \hd{18} & \hd{م} \\ \hline
+التكرار & $4$ & $1$ & $3$ & $7$ & $4$ & $3$ & $2$ & $24$ \\ \hline
+\rowcolor{ramiTeal!8} المجمّع الصاعد & $4$ & $5$ & $8$ & $15$ & $19$ & $22$ & $24$ & — \\ \hline
+\end{tabular}
+\end{bxfit}
+\end{center}
+\khatwa{3. معدّل القسم}
+مجموع النقاط هو $5\times 4+7+10\times 3+12\times 7+14\times 4+16\times 3+18\times 2 = 281$، ومنه:
+\[
+\bar{X} = \dfrac{281}{24} \approx 11{,}71
+\]
+\khatwa{4 و 5. النسب المئوية}
+\begin{itemize}
+\item $\le 10$: $8$ تلاميذ $\implies \dfrac{8}{24}\times 100\% \approx 33{,}33\%$؛ و $\le 14$: $19$ تلميذاً $\implies \dfrac{19}{24}\times 100\% \approx 79{,}17\%$.
+\item $\ge 7$: $20$ تلميذاً $\implies \dfrac{20}{24}\times 100\% \approx 83{,}33\%$؛ و $\ge 12$: $16$ تلميذاً $\implies \dfrac{16}{24}\times 100\% \approx 66{,}67\%$.
+\end{itemize}
+\khatwa{6 و 7. الوسيط والمدى}
+الرتبتان $12$ و $13$ تقعان في العلامة $12$، إذن $\mathrm{Med} = 12$؛ والمدى $e = 18 - 5 = 13$.
+\khatwa{8. مخطط المستطيلات}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.4cm,height=3.5cm,
+  ybar,bar width=7pt,ymin=0,ymax=8,
+  symbolic x coords={5,7,10,12,14,16,18},xtick=data,
+  xticklabel style={font=\tiny},ytick={0,2,4,6,8},yticklabel style={font=\tiny},
+  ymajorgrids=true,grid style={gray!25,very thin}
+]
+  \addplot[fill=ramiOrange!75,draw=ramiNavy] coordinates {(5,4)(7,1)(10,3)(12,7)(14,4)(16,3)(18,2)};
+\end{axis}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][وسائل النقل إلى المتوسطة (مخطط دائري)]
+تمّ استجواب $200$ تلميذ حول الوسيلة المستعملة للتنقل إلى المتوسطة. لخّصت النتائج في المخطط التالي:
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.80]
+  % الحافلة 30% (108°), السيارة 20% (72°), الدراجة 10% (36°), مشياً 40% (144°)
+  \fill[ramiGreen!70!black,draw=white,thick] (0,0)--(90:1.6) arc (90:-18:1.6)--cycle;
+  \fill[ramiBlue!75,draw=white,thick] (0,0)--(-18:1.6) arc (-18:-90:1.6)--cycle;
+  \fill[ramiRed!80,draw=white,thick] (0,0)--(-90:1.6) arc (-90:-126:1.6)--cycle;
+  \fill[ramiOrange!80,draw=white,thick] (0,0)--(-126:1.6) arc (-126:-270:1.6)--cycle;
+  \draw[ramiNavy,thick] (0,0) circle (1.6);
+  \node[white,font=\scriptsize\bfseries] at (36:0.95) {$30\%$};
+  \node[white,font=\scriptsize\bfseries] at (-54:0.95) {$20\%$};
+  \node[white,font=\tiny\bfseries] at (-108:1.15) {$10\%$};
+  \node[white,font=\scriptsize\bfseries] at (-198:0.95) {$40\%$};
+  % مفتاح الرسم
+  \begin{scope}[shift={(2.2,0.9)}]
+    \fill[ramiGreen!70!black] (0,0) rectangle (0.3,0.22); \node[right,font=\tiny\bfseries] at (0.38,0.11) {\RL{الحافلة}};
+    \fill[ramiBlue!75] (0,-0.45) rectangle (0.3,-0.23); \node[right,font=\tiny\bfseries] at (0.38,-0.34) {\RL{السيارة}};
+    \fill[ramiRed!80] (0,-0.90) rectangle (0.3,-0.68); \node[right,font=\tiny\bfseries] at (0.38,-0.79) {\RL{الدراجة}};
+    \fill[ramiOrange!80] (0,-1.35) rectangle (0.3,-1.13); \node[right,font=\tiny\bfseries] at (0.38,-1.24) {\RL{مشياً}};
+  \end{scope}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\begin{questions}
+\item نظّم معطيات المخطط في جدول يدرس الوسيلة المستعملة من طرف التلاميذ للالتحاق بالمدرسة، ثمّ احسب تكراراتها النسبية لكلّ وسيلة يستغلّها التلاميذ.
+\item ما هي الوسيلة الأكثر استعمالاً؟
+\item مثّل هذه المعطيات بمنحنى بياني.
+\end{questions}
+\begin{solution}
+\khatwa{1 و 2. الجدول التكراري والوسيلة الأكثر استعمالاً}
+نضرب كلّ نسبة مئوية في $200$ فنجد عدد التلاميذ، والتكرار النسبي هو النسبة مقسومة على $100$:
+\begin{center}
+\renewcommand{\arraystretch}{1.1}\scriptsize
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\rowcolor{ramiNavy} \hd{الوسيلة} & \hd{الحافلة} & \hd{السيارة} & \hd{الدراجة} & \hd{مشياً} & \hd{المجموع} \\ \hline
+التكرار & $60$ & $40$ & $20$ & $80$ & $200$ \\ \hline
+التكرار النسبي & $0{,}3$ & $0{,}2$ & $0{,}1$ & $0{,}4$ & $1$ \\ \hline
+\end{tabular}
+\end{center}
+الوسيلة الأكثر استعمالاً هي \colorbox{bxsol!15}{\textbf{التنقّل مشياً}} (بنسبة $40\%$ أي $80$ تلميذاً).
+\khatwa{3. التمثيل بمنحنى بياني}
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.0cm,height=3.4cm,
+  ymin=0,ymax=95,
+  symbolic x coords={Bus,Car,Bike,Walk},
+  xticklabels={\RL{الحافلة},\RL{السيارة},\RL{الدراجة},\RL{مشياً}},
+  xtick=data,xticklabel style={font=\tiny},
+  ytick={0,20,40,60,80},yticklabel style={font=\tiny},
+  grid=both,grid style={gray!25,very thin}
+]
+  \addplot[ramiTeal,line width=1.4pt,mark=*,mark options={fill=ramiRed}] coordinates {(Bus,60)(Car,40)(Bike,20)(Walk,80)};
+\end{axis}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\begin{exercice}[][رادار الدرك الوطني ومراقبة السرعة]
+نُصب رادار للدرك الوطني لمراقبة سرعة مجموعة من السيارات على الطريق السيّار، الجدول التالي يبيّن سرعات $200$ سيارة:
+\begin{center}
+\renewcommand{\arraystretch}{1.1}\scriptsize
+\begin{bxfit}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\rowcolor{ramiNavy} \hd{\RL{السرعة $V$ ($\mathrm{km/h}$)}} & \hd{$[50\,;\,80[$} & \hd{$[80\,;\,110[$} & \hd{$[110\,;\,140[$} \\ \hline
+عدد السيارات & $110$ & $60$ & $30$ \\ \hline
+\end{tabular}
+\end{bxfit}
+\end{center}
+\begin{questions}
+\item ماذا نقصد بجدول متساوي المدى؟
+\item احسب القيمة المتوسطة لسرعة السيارات.
+\item عيّن الفئة الوسيطية لهذه السلسلة.
+\item مثّل معطيات الجدول بمخطط دائري.
+\end{questions}
+\begin{solution}
+\khatwa{1. معنى جدول متساوي المدى}
+نقصد أنّ \textbf{كلّ الفئات لها نفس السعة (نفس المدى)}: $80-50 = 110-80 = 140-110 = 30\,\mathrm{km/h}$.
+\khatwa{2. السرعة المتوسطة}
+مراكز الفئات هي $65$، $95$، $125$:
+\begin{align*}
+\bar{V} &= \dfrac{110\times 65 + 60\times 95 + 30\times 125}{200}\\
+        &= \dfrac{16600}{200} = 83\,\mathrm{km/h}
+\end{align*}
+\khatwa{3. الفئة الوسيطية}
+التكرارات المجمّعة الصاعدة: $110$، $170$، $200$. الرتبتان $100$ و $101$ تنتميان إلى الفئة $[50\,;\,80[$.
+\khatwa{4. التمثيل بمخطط دائري}
+الزوايا هي:
+$\alpha_1 = \dfrac{110}{200}\times 360^\circ = 198^\circ$؛
+$\alpha_2 = \dfrac{60}{200}\times 360^\circ = 108^\circ$؛
+$\alpha_3 = \dfrac{30}{200}\times 360^\circ = 54^\circ$ (المجموع $360^\circ$).
+\begin{shakl}
+\begin{bxfit}
+\begin{tikzpicture}[scale=0.80]
+  \fill[ramiBlue!75,draw=white,thick] (0,0)--(90:1.5) arc (90:-108:1.5)--cycle;
+  \fill[ramiOrange!80,draw=white,thick] (0,0)--(-108:1.5) arc (-108:-216:1.5)--cycle;
+  \fill[ramiRed!75,draw=white,thick] (0,0)--(-216:1.5) arc (-216:-270:1.5)--cycle;
+  \draw[ramiNavy,thick] (0,0) circle (1.5);
+  \node[white,font=\scriptsize\bfseries] at (-9:0.88) {$198^\circ$};
+  \node[white,font=\scriptsize\bfseries] at (-162:0.88) {$108^\circ$};
+  \node[white,font=\tiny\bfseries] at (-243:1.0) {$54^\circ$};
+  \begin{scope}[shift={(2.0,0.6)}]
+    \fill[ramiBlue!75] (0,0) rectangle (0.28,0.20); \node[right,font=\tiny\bfseries] at (0.35,0.10) {$[50\,;\,80[$};
+    \fill[ramiOrange!80] (0,-0.45) rectangle (0.28,-0.25); \node[right,font=\tiny\bfseries] at (0.35,-0.35) {$[80\,;\,110[$};
+    \fill[ramiRed!75] (0,-0.90) rectangle (0.28,-0.70); \node[right,font=\tiny\bfseries] at (0.35,-0.80) {$[110\,;\,140[$};
+  \end{scope}
+\end{tikzpicture}
+\end{bxfit}
+\end{shakl}
+\end{solution}
+\end{exercice}
+
+\finsujet
+\end{document}
